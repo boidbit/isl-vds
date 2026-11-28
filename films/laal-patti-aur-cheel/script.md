@@ -56,7 +56,7 @@ Source: `films/laal-patti-aur-cheel/source.md` (https://sunnah.com/bukhari:439, 
    - N: Usne laal chamde ko gosht samjha tha!
 8. **s8-begunaah**: khatoon patti haath mein uthaye, aansu magar sar ooncha; ulta shot: sardar aur bachchi ki maa
    sar jhuka lete hain.
-   - K: Yahi hai woh, jiska tumne mujh par ilzaam lagaya… main begunaah thi!
+   - K: Yahi hai woh, jiska tumne mujh par ilzaam lagaya… main begunaah thi, aur yeh raha!
 9. **s9-islam**: fajr ke waqt woh akeli registan paar karti hai, door Madinah ke khajoor aur masjid ki deewar;
    masjid ke darwaze se roshni, woh andar jaati hai (andar koi nahi dikhaya).
    - N: Phir woh Rasoolullah ﷺ ke paas aayi, aur Islam qubool kar liya.
