@@ -56,11 +56,13 @@ const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }>
   const scene = sceneAt(plan.scenes, frame);
   const local = frame - scene.start;
   const nominal = localToNominal(scene, local);
+  const content = visuals.scenes[scene.id].render(nominal, makeCtx(scene, local));
+  if (visuals.html) return <AbsoluteFill>{content}</AbsoluteFill>;
   return (
     <AbsoluteFill>
       <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
         <BlurDefs />
-        {visuals.scenes[scene.id].render(nominal, makeCtx(scene, local))}
+        {content}
       </svg>
     </AbsoluteFill>
   );

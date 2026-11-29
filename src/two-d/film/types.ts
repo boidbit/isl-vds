@@ -36,6 +36,9 @@ export type FilmVisuals = {
   ambience?: { file: string; volume: number };
   /** One-shot sounds on the nominal timeline (moved with their scene). */
   sfx: SfxCue[];
+  /** Scenes return HTML (e.g. a 3D <ThreeCanvas> + SVG/Lottie overlays) instead of SVG content; the player then does
+   * not wrap them in an <svg> (hybrid 3D films). Each SVG overlay must include its own <BlurDefs/>. */
+  html?: boolean;
   /** HTML overlays (title cards, end text) on the nominal timeline. Use `tr(lang, {ur, en})` for on-screen text. */
   overlay?: (nominalFrame: number, lang: Lang) => React.ReactNode;
 };

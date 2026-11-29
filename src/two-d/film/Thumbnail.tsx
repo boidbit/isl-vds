@@ -43,10 +43,16 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur" }) => 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <LookGrade look={look} frame={0} w={width} h={height}>
-        <svg width={width} height={height} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="xMidYMid slice">
-          <BlurDefs />
-          <g transform={`translate(${tx} ${ty}) scale(${z})`}>{scene.render(t.at, ctx)}</g>
-        </svg>
+        {visuals.html ? (
+          <AbsoluteFill style={{ transformOrigin: "0 0", transform: `scale(${width / sw}) translate(${tx}px, ${ty}px) scale(${z})`, width: sw, height: sh }}>
+            {scene.render(t.at, ctx)}
+          </AbsoluteFill>
+        ) : (
+          <svg width={width} height={height} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="xMidYMid slice">
+            <BlurDefs />
+            <g transform={`translate(${tx} ${ty}) scale(${z})`}>{scene.render(t.at, ctx)}</g>
+          </svg>
+        )}
       </LookGrade>
       {/* punchier colour + vignette + dark band behind the text */}
       <AbsoluteFill style={{ backdropFilter: "saturate(1.25) contrast(1.08)" }} />

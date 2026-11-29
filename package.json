@@ -15,16 +15,19 @@
     "voice": "tsx scripts/voice.ts",
     "sfx": "bash scripts/make-sfx.sh",
     "fetch:sfx": "tsx scripts/fetch-sfx.ts",
-    "hadith": "tsx scripts/hadith.ts"
+    "hadith": "tsx scripts/hadith.ts",
+    "lottie": "tsx scripts/lottie.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "@remotion/bundler": "^4.0.546",
     "@remotion/cli": "^4.0.546",
+    "@remotion/lottie": "4.0.546",
     "@remotion/motion-blur": "^4.0.546",
     "@remotion/renderer": "^4.0.546",
     "@remotion/three": "^4.0.546",
+    "lottie-web": "5.12.2",
     "postprocessing": "^6.39.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

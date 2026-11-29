@@ -216,4 +216,9 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "spindle": { description: "Desert.tsx Spindle: hanging drop spindle (takli) with wool cop, thread sways, whorl spins", tags: ["prop"], builtFor: "laal-patti-aur-cheel" },
   "masjid-court": { description: "Masjid.tsx MasjidCourt + MasjidFloor: early Madinah masjid courtyard: date palms beyond a mud-brick wall, palm-leaf roof on palm-trunk pillars, shade + light shafts through the gaps, pebbled floor; warm 0 morning..1 golden. Places only, no figures", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
   "masjid-gate": { description: "Masjid.tsx MasjidGate: the masjid from outside: mud-brick wall, doorway with palm-beam lintel and an open door, light spilling out (glow), palm roof over the wall, date palms", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
+  "lottie-dust-puff": { description: "Dust puffs rising (sand-coloured) (Lottie, public/lottie/dust-puff.json, 30 fps, 106 frames)", tags: ["lottie", "effect"], builtFor: "library" },
+  "lottie-dust-plume": { description: "Tall dust plume rising (Lottie, public/lottie/dust-plume.json, 30 fps, 60 frames)", tags: ["lottie", "effect"], builtFor: "library" },
+  "lottie-birds-flock": { description: "Flock of birds flying (dark) (Lottie, public/lottie/birds-flock.json, 60 fps, 180 frames)", tags: ["lottie", "effect"], builtFor: "library" },
+  "lottie-sparkles": { description: "Gold four-point sparkles (glint) (Lottie, public/lottie/sparkles.json, 60 fps, 59 frames)", tags: ["lottie", "effect"], builtFor: "library" },
+  "lottie-ripple": { description: "Water ripple rings (white) (Lottie, public/lottie/ripple.json, 60 fps, 211 frames)", tags: ["lottie", "effect"], builtFor: "library" },
 };
