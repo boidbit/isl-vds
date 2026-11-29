@@ -55,6 +55,22 @@ Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the ref
 - **Countdown/clock**: a deadline the viewer can feel (the loan date, the thirst).
 Write which one in the script header.
 
+## 4a. Clear on the first listen (owner, 2026-11-29: "story 1 baar hi padne mein samajh aa jaye")
+A Short is heard once, at speed, often without subtitles. If a line makes the viewer think "matlab?", it is lost.
+- **Plain before clever.** The hook is a clear question in everyday words ("…uske paas sirf ek hi neki thi. Jaante
+  ho woh kya thi?"), not a riddle ("…aur woh bhi uske naukar karte the" confused the owner).
+- **Always say who.** Every sentence names who does or says what; never "hukm hua", "lafz bole gaye", "usne kaha"
+  when two people are near. Write "Allah ne farishton se farmaaya", "tajir ne naukaron se kaha".
+- **Lines that flow, not broken pieces.** Join with jo / jab / to / phir / aur / lekin; no three clipped 2-4 word
+  sentences in a row; at most one short punch line per scene. One idea per sentence.
+- **Events in order.** Tell things in the order they happen (a flash-forward hook is fine, then go back clearly:
+  "Bahut pehle…"). No jumps the ear cannot follow.
+- **Say the twist in words once.** If the reveal is an echo or a replay, the narrator says it plainly ("jo baat woh
+  saari zindagi doosron ke liye kehta raha, aakhir mein wahi baat uske liye kahi gayi").
+- **Read-aloud test before showing the owner:** read the whole narration once at speaking speed; any line you
+  have to read twice → rewrite it. When the owner asks for the narration, give only the plain narration (no scene
+  notes, no brackets); visuals and notes come after the confirmation.
+
 ## 4. Narration that sounds told
 - Short sentences, spoken words; one new surprising detail per scene; one colour or sound word
   (laal chamda, aari ki khar-khar) so the ear sees it.
@@ -105,7 +121,7 @@ Say clearly which parts are tasawwur.
 | Teen ghalat haathon mein sadqa | Bukhari 1421, Muslim 1022 | charity to a thief, a sinner, a rich man… and all accepted | no sinful scenes |
 | Juraij aur bolne wala bachcha | Bukhari 3436, Muslim 2550 | a baby in the cradle speaks the truth | Juraij is not a Prophet; the Hadith also names Isa (AS): narration only, never shown; keep the accusation discreet |
 | Raakh bana do mujhe | Bukhari 3481 | a man who feared Allah so much he asked to be burnt | Allah not depicted; gathering told by narration |
-| Qarz maaf karne wala tajir | Bukhari 2078 | "forgive him" - and he was forgiven | simple, warm |
+| Badal ki awaaz | Muslim 2984 | a voice in a cloud: "water the garden of so-and-so"; a stranger follows the water to a farmer | the voice is narration only (never a figure or an acted voice); the farmer giving a third in charity is the reveal |
 | Ek khajoor, do betiyan | Muslim 2630 | a mother splits her last date | very short, emotional |
 | Raaste ki kaantedar daali | Bukhari 652 | a small act that forgave a man | short |
 | Ladka, jaadugar aur badshah | Muslim 3005 | the boy tells the king how to defeat him | violence not shown, for older audience |

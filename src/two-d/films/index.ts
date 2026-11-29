@@ -5,6 +5,7 @@ import samundarJson from "../../../films/samundar-mein-1000-dinar/film.json";
 import teenAadmiJson from "../../../films/teen-aadmi-ek-imtihaan/film.json";
 import pyasaKuttaJson from "../../../films/pyasa-kutta/film.json";
 import soneKaMatkaJson from "../../../films/sone-ka-matka/film.json";
+import qarzMaafTajirJson from "../../../films/qarz-maaf-karne-wala-tajir/film.json";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { billiAurAuratVisuals } from "./BilliAurAurat";
@@ -13,6 +14,7 @@ import { samundarMeinDinarVisuals } from "./SamundarMeinDinar";
 import { teenAadmiVisuals } from "./TeenAadmi";
 import { pyasaKuttaVisuals } from "./PyasaKuttaFilm";
 import { soneKaMatkaVisuals } from "./SoneKaMatka";
+import { qarzMaafTajirVisuals } from "./QarzMaafTajir";
 
 export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "billi-aur-aurat": { film: FilmSchema.parse(billiAurAuratJson), visuals: billiAurAuratVisuals },
@@ -21,4 +23,5 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "teen-aadmi-ek-imtihaan": { film: FilmSchema.parse(teenAadmiJson), visuals: teenAadmiVisuals },
   "pyasa-kutta": { film: FilmSchema.parse(pyasaKuttaJson), visuals: pyasaKuttaVisuals },
   "sone-ka-matka": { film: FilmSchema.parse(soneKaMatkaJson), visuals: soneKaMatkaVisuals },
+  "qarz-maaf-karne-wala-tajir": { film: FilmSchema.parse(qarzMaafTajirJson), visuals: qarzMaafTajirVisuals },
 };

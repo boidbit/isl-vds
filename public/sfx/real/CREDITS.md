@@ -40,3 +40,6 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `stick-tap.mp3` | [Wooden_Stick_Put Down](https://freesound.org/people/maatre/sounds/735435/) | maatre | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `heartbeat.mp3` | [Heart beats](https://freesound.org/people/Urra/sounds/667164/) | Urra | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `flock.mp3` | [flock of sheep](https://freesound.org/people/eguaus/sounds/244552/) | eguaus | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `bazaar.mp3` | [Evening Bazaar Ambience at Souq Al Bashorah, Ramallah – Palestine](https://freesound.org/people/sounds_from_palestine/sounds/819223/) | sounds_from_palestine | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `quill.mp3` | [Ink Quill Writing on Parchment ASMR](https://freesound.org/people/brktkrgll/sounds/856167/) | brktkrgll | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `page-turn.mp3` | [Turn Page](https://freesound.org/people/KikeVilaplana/sounds/511402/) | KikeVilaplana | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
