@@ -216,4 +216,17 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "spindle": { description: "Desert.tsx Spindle: hanging drop spindle (takli) with wool cop, thread sways, whorl spins", tags: ["prop"], builtFor: "laal-patti-aur-cheel" },
   "masjid-court": { description: "Masjid.tsx MasjidCourt + MasjidFloor: early Madinah masjid courtyard: date palms beyond a mud-brick wall, palm-leaf roof on palm-trunk pillars, shade + light shafts through the gaps, pebbled floor; warm 0 morning..1 golden. Places only, no figures", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
   "masjid-gate": { description: "Masjid.tsx MasjidGate: the masjid from outside: mud-brick wall, doorway with palm-beam lintel and an open door, light spilling out (glow), palm roof over the wall, date palms", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
+  // "Do khazane"
+  rehan: { description: "Young idle man: mustard kurta, cap, short beard, round face, big eyes, broad (LOOKS)", tags: ["character"], builtFor: "do-khazane" },
+  "rehan-bimar": { description: "Same man years later after a fever: grey kurta + shawl, greying beard, thin, stooped, pale (LOOKS)", tags: ["character"], builtFor: "do-khazane" },
+  imran: { description: "Young carpenter: teal kurta, brown vest, turban, long face, hook nose, goatee, thin and tall (LOOKS)", tags: ["character"], builtFor: "do-khazane" },
+  "imran-ustaad": { description: "Same carpenter years later as a master: white turban, longer greying beard (LOOKS)", tags: ["character"], builtFor: "do-khazane" },
+  najjar: { description: "Old master carpenter (ustaad): brown kurta, cloth on the shoulder, white beard, square face, stooped (LOOKS)", tags: ["character"], builtFor: "do-khazane" },
+  shagird: { description: "Apprentice boy: red kurta, cap (LOOKS, scale ~0.65)", tags: ["character"], builtFor: "do-khazane" },
+  hourglass: { description: "Workshop.tsx Hourglass: ret-ghadi with wooden frame; sand runs top -> bottom (sand 0..1, stream + bouncing grains), flip via rot, warm glow", tags: ["prop", "time"], builtFor: "do-khazane" },
+  "workshop-room": { description: "Workshop.tsx WorkshopRoom: carpenter's shop: brick-patched wall, beams, window light shaft, tool board, shelf, leaning planks, bright doorway, sawdust floor; warm 0..1 (cold winter)", tags: ["interior", "environment"], builtFor: "do-khazane" },
+  workbench: { description: "Workshop.tsx Workbench: heavy bench with vice, plank on top, shavings pile", tags: ["prop", "interior"], builtFor: "do-khazane" },
+  randa: { description: "Workshop.tsx Randa: wood plane (block, blade, knob) to hold in the fist or drop", tags: ["prop", "tool"], builtFor: "do-khazane" },
+  shavings: { description: "Workshop.tsx Shavings: curly wood shavings flying from a plane and falling", tags: ["effect"], builtFor: "do-khazane" },
+  "plank-stack": { description: "Workshop.tsx PlankStack: stack of finished planks (n grows over the years)", tags: ["prop"], builtFor: "do-khazane" },
 };

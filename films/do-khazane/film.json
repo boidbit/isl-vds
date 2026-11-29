@@ -1,0 +1,109 @@
+{
+  "id": "do-khazane",
+  "title": "Do Khazane",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "look": "sawdust-ochre",
+  "source": {
+    "references": ["Sahih al-Bukhari 6412"],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "natural, conversational Hindi storyteller like a gripping YouTube Short; mysterious and low in the first line, light and a little playful about the young lazy days (a lazy smile on 'kal se!'), slower and heavy at the fever, quiet and sad at 'randa utha hi nahi paaye', curious at 'pata hai', reverent and clear at the Hadith words 'sehat aur fursat', soft and slow for the last question; never robotic",
+        "styleEn": "natural, conversational English storyteller like a gripping YouTube Short; mysterious and low in the first line, light and a little playful about the young lazy days (a lazy smile on 'from tomorrow!'), slower and heavy at the fever, quiet and sad at 'could not even lift the plane', curious at 'do you know', reverent and clear at 'health and free time', soft and slow for the last question"
+      }
+    }
+  },
+  "assets": [
+    "rehan", "rehan-bimar", "imran", "imran-ustaad", "najjar", "shagird", "raahgir", "musafir-front",
+    "hourglass", "workshop-room", "workbench", "randa", "shavings", "plank-stack",
+    "village-tree", "date-stall", "far-houses", "dirt-ground", "mud-house", "time-sky", "charpai", "laalten",
+    "mud-room", "sleeper", "birds", "perched-bird", "dust-motes", "light-rays", "hand-reach",
+    "fx-rewind", "fx-whip", "fx-flash", "fx-light-leak", "fx-memory",
+    "sfx-chisel", "sfx-saw", "sfx-pigeon", "sfx-wings", "sfx-birds", "sfx-village-ambience", "sfx-children-play",
+    "sfx-crickets", "sfx-heartbeat-slow", "sfx-breeze", "sfx-cloth", "sfx-door", "sfx-tak", "sfx-rewind",
+    "sfx-whoosh", "sfx-chime", "sfx-shimmer", "sfx-pad", "sfx-slowmo", "sfx-step-sand", "sfx-riser", "sfx-impact"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Uske paas do khazane the… aur muft mein kho diye 😢 Kaunse?",
+      "alts": [
+        "Har baar ek hi jawab: \"kal se\"… phir ek sardi kya hua? ⏳",
+        "Yeh kahani aakhir tak dekhna… shayad aapki bhi ho 💔"
+      ],
+      "description": "Ek jawaan, taaqatwar ladka… jiske paas waqt hi waqt tha. Ustaad bulaate to har baar ek hi jawab: \"kal se\".\nPhir ek sardi sab badal gaya… aur do khazane haath se nikal gaye. Kaunse khazane?\n\n💬 Aur aap… kaunsa kaam kal par taal rahe hain?\n\n📖 Reference: Sahih al-Bukhari 6412 https://sunnah.com/bukhari:6412\nRasoolullah ﷺ ne farmaya: do nematein hain jinke baare mein bahut se log dhoke aur ghaate mein hain: sehat aur fursat.\nKahani ke kirdaar aur manzar tasawwur par mabni hain; Hadith asal ke mutabiq hai.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#Bukhari", "#IslamicShorts", "#IslamicCartoon", "#UrduKahani", "#IslamicKahani", "#Waqt", "#Sehat", "#Motivation"]
+    },
+    "en": {
+      "title": "He had two treasures… and lost both for nothing 😢 What were they?",
+      "alts": [
+        "Every time the same answer: \"from tomorrow\"… then one winter came ⏳",
+        "Watch till the end… this story might be yours 💔"
+      ],
+      "description": "A young, strong man… with all the time in the world. Whenever his master called, the answer was always the same: \"from tomorrow\".\nThen one winter changed everything… and two treasures slipped out of his hands. Which treasures?\n\n💬 And you… what are you putting off till tomorrow?\n\n📖 Reference: Sahih al-Bukhari 6412 https://sunnah.com/bukhari:6412\nThe Prophet ﷺ said: there are two blessings in which many people are deceived and lose out: health and free time.\nThe characters and scenes are imagined; the Hadith follows the source.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#Bukhari", "#IslamicShorts", "#IslamicCartoon", "#IslamicKidsStories", "#TimeManagement", "#Procrastination", "#Health", "#Motivation"]
+    }
+  },
+  "thumbnail": {
+    "at": 110,
+    "text": { "ur": "2 Khazane… gaye?", "en": "2 treasures… gone?" },
+    "zoom": 1.25,
+    "focus": [0.5, 0.45],
+    "circle": { "at": [0.78, 0.62], "r": 0.1 }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        { "text": "Ek aadmi ke paas do khazane the… aur usne dono muft mein kho diye!", "voiceText": "एक आदमी के पास दो ख़ज़ाने थे… और उसने दोनों मुफ़्त में खो दिए!", "en": { "text": "One man had two treasures… and he lost them both for nothing!" } }
+      ]
+    },
+    {
+      "id": "s2-rehan",
+      "lines": [
+        { "text": "Rehan jawaan tha, taaqatwar… aur din bhar khaali.", "voiceText": "रेहान जवान था, ताक़तवर… और दिन भर ख़ाली।", "en": { "text": "Rehan was young and strong… and free all day long." } },
+        { "text": "Ustaad bulaate, to har baar ek hi jawab… kal se!", "voiceText": "उस्ताद बुलाते, तो हर बार एक ही जवाब… कल से!", "en": { "text": "When the master called him, the answer was always the same… from tomorrow!" } }
+      ]
+    },
+    {
+      "id": "s3-imran",
+      "lines": [
+        { "text": "Uska dost Imran har subah randa chalaata.", "voiceText": "उसका दोस्त इमरान हर सुबह रंदा चलाता।", "en": { "text": "His friend Imran was at the workbench every morning." } },
+        { "text": "Aur Rehan ki shaamein gappon mein, raatein khel mein guzar jaatin.", "voiceText": "और रेहान की शामें गप्पों में, रातें खेल में गुज़र जातीं।", "en": { "text": "And Rehan's evenings went in chatter, his nights in games." } }
+      ]
+    },
+    {
+      "id": "s4-bukhaar",
+      "lines": [
+        { "text": "Saal guzar gaye… phir ek sardi aisa bukhaar aaya, ki mahino bistar se uth na saka.", "voiceText": "साल गुज़र गए… फिर एक सर्दी ऐसा बुख़ार आया, कि महीनों बिस्तर से उठ न सका।", "en": { "text": "Years went by… then one winter a fever came, and for months he could not leave his bed." } }
+      ]
+    },
+    {
+      "id": "s5-randa",
+      "lines": [
+        { "text": "Aaj woh seekhne aaya tha… lekin uske haath randa utha hi nahi paaye.", "voiceText": "आज वो सीखने आया था… लेकिन उसके हाथ रंदा उठा ही नहीं पाए।", "en": { "text": "Today he finally came to learn… but his hands could not even lift the plane." } }
+      ]
+    },
+    {
+      "id": "s6-reveal",
+      "subtitleMax": 0.72,
+      "lines": [
+        { "text": "Pata hai woh do khazane kya the?", "voiceText": "पता है वो दो ख़ज़ाने क्या थे?", "en": { "text": "Do you know what those two treasures were?" } },
+        { "text": "Rasoolullah ﷺ ne bataya… do nematein hain jinmein bahut se log ghaate mein hain… sehat aur fursat.", "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया… दो नेमतें हैं जिनमें बहुत से लोग घाटे में हैं… सेहत और फ़ुरसत।", "en": { "text": "The Messenger of Allah ﷺ said… there are two blessings many people lose out on… health and free time.", "voiceText": "The Messenger of Allah, peace be upon him, said… there are two blessings many people lose out on… health and free time." } }
+      ]
+    },
+    {
+      "id": "s7-end",
+      "lines": [
+        { "text": "Aur aap… kaunsa kaam kal par taal rahe hain?", "voiceText": "और आप… कौन सा काम कल पर टाल रहे हैं?", "en": { "text": "And you… what are you putting off till tomorrow?" } }
+      ]
+    }
+  ],
+  "languages": ["ur", "en"]
+}
