@@ -353,8 +353,11 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
   const l = f - S2;
   if (l < 100) {
     // crane down over the lantern bazaar onto the shop: the merchant hands a sack of grain on credit
-    const k = kf(l, [[0, 0], [100, 1]], ease);
-    const cam: Cam = { x: mix(SX, SX + 160, k), y: mix(G - 1200, G - 470, k), zoom: mix(0.62, 1.0, k) };
+    const k = kf(l, [[0, 0], [55, 1]], ease);
+    const cam: Cam =
+      l < 55
+        ? { x: mix(SX, SX + 160, k), y: mix(G - 1200, G - 560, k), zoom: mix(0.62, 0.9, k) }
+        : { x: kf(l, [[55, SX + 180], [100, SX + 220]], lin), y: PT - 250, zoom: kf(l, [[55, 1.18], [100, 1.25]], lin) };
     const give = kf(l, [[40, 0], [70, 1]]);
     const cp = pose(f, { armF: [mix(10, 70, give), 20], grip: give > 0.6, look: -0.2, headTilt: 4 }, 5);
     return (
@@ -452,7 +455,8 @@ const Scene3: React.FC<{ f: number }> = ({ f }) => {
         bg={roomBg(f)}
         look={GAREEB}
         p={fp(f, { lookY: kf(l, [[200, -0.2], [240, 0.6]]), lookX: -0.2, brow: -0.8, mouth: "sad", tilt: Math.sin(l * 0.12) * 4, turn: -0.3 }, 3)}
-        push={[1.9, 2.05]}
+        push={l < 250 ? [1.9, 1.98] : [2.25, 2.4]}
+        y={l < 250 ? 1540 : 1760}
         x={VW * 0.56}
         light="r"
         tint="#c8d0ec"
@@ -486,6 +490,16 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
     const k = kf(l, [[0, 0], [100, 1]], lin);
     const cam: Cam = { x: mix(SX - 160, SX - 100, k), y: PT - 300, zoom: mix(1.4, 1.5, k) };
     const nod = Math.max(0, Math.sin(l * 0.11)) * 8;
+    if (l >= 55) {
+      const cam2: Cam = { x: kf(l, [[55, SX - 330], [100, SX - 290]], lin), y: PT - 230, zoom: 1.22 };
+      return (
+        <Bazaar cam={cam2} f={f}>
+          <Tajir f={f} flip x={SX - 60} p={{ headTilt: nod + 4, brow: mix(-0.3, 0.3, k), look: -0.2, armF: [20, 60] }} />
+          <Musafir x={SX - 520} y={G + 30} look={BADA} light="l" pose={pose(f, { armF: [40 + Math.sin(l * 0.3) * 15, 50], talk: talk(f, l < 90 ? 1 : 0), brow: -0.4, look: 0.3 }, 8)} />
+          <Musafir x={SX - 720} y={G + 44} look={NAUKAR} light="l" pose={pose(f, { grip: true, armF: [10, 20], headTilt: 10, brow: -0.5 }, 7)} />
+        </Bazaar>
+      );
+    }
     return (
       <Bazaar
         cam={cam}
@@ -576,7 +590,7 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
   }
   if (l < 225) {
     // sunset: a poor mother with her child shows empty hands; the merchant shakes his head gently
-    const cam: Cam = { x: SX + 200, y: PT - 220, zoom: 1.45 };
+    const cam: Cam = { x: kf(l, [[180, SX + 170], [225, SX + 230]], lin), y: PT - 220, zoom: kf(l, [[180, 1.42], [225, 1.5]], lin) };
     const shakeHead = Math.sin((l - 180) * 0.35) * kf(l, [[196, 0], [204, 1], [220, 0]]) * 8;
     return (
       <Bazaar cam={cam} f={f} time={1} lit={0.4}>
@@ -590,7 +604,7 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
     // insert: struck
     const k = kf(l, [[226, 0], [246, 1]]);
     return (
-      <Desk f={f} z={1.2} rot={2}>
+      <Desk f={f} z={kf(l, [[225, 1.15], [250, 1.26]], lin)} rot={2}>
         <Ledger x={LX} y={LY} s={LS} strikes={[1, 1, 1, 1, k]} oldStruck seed={15} />
         <WritingHand tip={ledgerTip(LX, LY, LS, 4, k)} t={t} />
       </Desk>
@@ -613,7 +627,10 @@ const Scene6: React.FC<{ f: number }> = ({ f }) => {
   const out = kf(l, [[46, 0], [62, 1]]);
   const lit = (1 - out) * (0.8 + Math.sin(t * 23) * 0.2 * kf(l, [[20, 0], [46, 1]]));
   const shut = kf(l, [[72, 0], [128, 1]], Easing.in(Easing.quad));
-  const cam: Cam = { x: SX - 120, y: mix(PT - 330, PT - 420, k), zoom: mix(1.25, 0.95, k) };
+  const cam: Cam =
+    l < 70
+      ? { x: kf(l, [[0, SX - 420], [70, SX - 400]], lin), y: PT - 700, zoom: kf(l, [[0, 2.0], [70, 2.15]], lin) }
+      : { x: SX - 120, y: kf(l, [[70, PT - 330], [150, PT - 420]], lin), zoom: kf(l, [[70, 1.2], [150, 0.92]], lin) };
   return (
     <>
       <Bazaar cam={cam} f={f} lit={lit} shut={shut} people={false}>
@@ -625,11 +642,11 @@ const Scene6: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ------------------------------------------------------------------ scene 7: the question (nothing shown but the ledger)
-const DarkLedger: React.FC<{ f: number; l: number; z: number; glow?: number; rays?: number }> = ({ f, l, z, glow = 0, rays = 0 }) => {
+const DarkLedger: React.FC<{ f: number; l: number; z: number; glow?: number; rays?: number; rot?: number }> = ({ f, l, z, glow = 0, rays = 0, rot = 0 }) => {
   const t = f / 30;
   return (
     <>
-      <Desk f={f} z={z} rot={1 - l * 0.004} cold={1 - rays * 0.7} gold={rays}>
+      <Desk f={f} z={z} rot={rot + 1 - l * 0.004} cold={1 - rays * 0.7} gold={rays}>
         <Ledger x={LX} y={LY} s={LS * 0.92} closed glow={glow} />
       </Desk>
       <g style={{ mixBlendMode: "screen" }}>
@@ -638,7 +655,7 @@ const DarkLedger: React.FC<{ f: number; l: number; z: number; glow?: number; ray
       {rays > 0.01 && (
         <g opacity={rays}>
           <LightRays x={VW * 0.5} y={-260} t={t} o={0.2} />
-          <HealGlow x={LX} y={LY} k={glow} t={t} r={420} color="#ffe6a0" />
+          <HealGlow x={LX} y={LY} k={glow * 0.55} t={t} r={360} color="#ffe6a0" />
           {[0, 1, 2, 3, 4].map((i) => (
             <Sparkle key={i} x={LX - 260 + i * 130} y={LY - 200 + Math.sin(t * 2 + i) * 60} s={0.6 + 0.3 * Math.sin(t * 3 + i)} a={(t * 40 + i * 30) % 360} />
           ))}
@@ -653,7 +670,7 @@ const Scene7: React.FC<{ f: number }> = ({ f }) => {
   const l = f - S7;
   if (l < 150) {
     // "Farishton ne usse poocha…": only the closed ledger in the dark, moonlight through the shutter planks
-    return <DarkLedger f={f} l={l} z={kf(l, [[0, 1.0], [150, 1.16]], lin)} />;
+    return l < 75 ? <DarkLedger f={f} l={l} z={kf(l, [[0, 1.0], [75, 1.1]], lin)} /> : <DarkLedger f={f} l={l} z={kf(l, [[75, 1.8], [150, 1.95]], lin)} rot={-10} />;
   }
   if (l < 240) {
     // beat (line 2): his answer is his life; memory 1: telling his servants
@@ -679,10 +696,16 @@ const Scene7: React.FC<{ f: number }> = ({ f }) => {
       </Mem>
     );
   }
-  // memory 3: the poor man's tears of relief
+  // memory 3: at the poor man's door the servant shows the struck name; he holds his children
+  const cam3: Cam = { x: kf(l, [[310, 420], [390, 480]], lin), y: G - 400, zoom: 1.45 };
+  const p3 = pose(f, { grip: true, armF: [75, 10], look: 0.3, brow: 0.4, mouth: "smile" }, 8);
   return (
     <Mem f={f} k={kf(l, [[310, 1], [320, 0.6]])}>
-      <Close f={f} a={S7 + 310} b={S8} bg={roomBg(f)} look={GAREEB} p={fp(f, { lookY: -0.3, brow: 0.6, mouth: "smile", turn: 0.25, tilt: -4 }, 3)} push={[2.0, 2.1]} light="r" tear={1} />
+      <Room cam={cam3} f={f} door={0.85}>
+        <Musafir x={190} y={G + 10} look={BADA} light="r" pose={p3} holdF={book(p3, BADA)} />
+        <Musafir x={520} y={G + 20} flip look={GAREEB} light="r" pose={pose(f, { armF: [70, 100], armB: [60, 90], headTilt: -6, brow: 0.7, mouth: "smile", lean: -4 }, 3)} />
+        <Musafir x={700} y={G + 40} flip scale={0.6} look={LOOKS.bachcha} light="r" pose={pose(f, { look: -0.5, brow: 0.5, mouth: "smile", armF: [60, 40] }, 11)} />
+      </Room>
     </Mem>
   );
 };
@@ -696,7 +719,7 @@ const Scene8: React.FC<{ f: number }> = ({ f }) => {
     const rays = kf(l, [[10, 0], [80, 1]]);
     return (
       <>
-        <DarkLedger f={f} l={150 + l} z={kf(l, [[0, 1.16], [120, 1.28]], lin)} glow={kf(l, [[60, 0], [100, 1]])} rays={rays} />
+        <DarkLedger f={f} l={150 + l} z={l < 60 ? kf(l, [[0, 1.1], [60, 1.2]], lin) : kf(l, [[60, 1.7], [120, 1.85]], lin)} rot={l < 60 ? 0 : 8} glow={kf(l, [[50, 0], [100, 1]])} rays={rays} />
         <FlashFx k={kf(l, [[84, 0], [88, 0.6], [104, 0]], lin)} w={VW} h={VH} color="#fff2c8" />
       </>
     );
@@ -736,8 +759,8 @@ const Scene9: React.FC<{ f: number }> = ({ f }) => {
   const l = f - S9;
   if (l < 170) {
     // morning in the lane: the family at their door, children play, smoke from the stove
-    const k = kf(l, [[0, 0], [170, 1]], lin);
-    const cam: Cam = { x: mix(950, 1150, k), y: G - 420, zoom: mix(1.15, 1.25, k) };
+    const k = kf(l, [[0, 0], [85, 1]], lin);
+    const cam: Cam = l < 85 ? { x: mix(950, 1100, k), y: G - 420, zoom: mix(1.15, 1.25, k) } : { x: kf(l, [[85, 1040], [170, 1000]], lin), y: G - 330, zoom: kf(l, [[85, 1.75], [170, 1.85]], lin) };
     const run = (i: number) => 1300 + Math.sin(t * 1.6 + i * 2) * 260;
     return (
       <>
