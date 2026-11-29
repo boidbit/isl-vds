@@ -12,7 +12,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
   structure, heart, reveal, ending from the source; story ideas list), `film-assets`
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
-  `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks).
+  `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
+  (owner-approved 3D world + 2D cut-outs style: colour, full frames, camera, transitions).
 - Anything else: answer directly, read only the files you need.
 
 ## Project map

@@ -67,8 +67,16 @@ Write which one in the script header.
 
 ## 5. Ending: the source's own words
 The strongest last line is usually inside the Hadith (a quoted sentence, the Prophet's ﷺ conclusion as narration,
-the repeated line). Narrator says it, then the 3-6 word end line on screen (+ small reference), then a comment
-question that the viewer can answer from their own life.
+the repeated line). Narrator (or the character) says it, then the 3-6 word end line on screen (+ small reference,
+not spoken), then the signature question.
+
+**Signature question = our channel's identity (every film, Urdu and English):**
+- Always starts "Aur aap…" / "And you…", 6-8 words, spoken in max 2-3 s, soft and slow, the narrator's last line.
+- Comes from the story's lesson, asked to the viewer personally, answerable in one comment line.
+  E.g. "Aur aap… kya kabhi bina saboot kisi par shaq kiya?" / "And you… ever blamed someone without proof?"
+- Never "like/subscribe", never shaming or a fatwa tone; heart-touching, not preachy.
+- Same look every film: end-card chime, last shot held on the main face or the clue in warm light, the question
+  in the normal captions. The same question is the 💬 line in the description.
 
 ## 6. Score before building (0-2 each, total 10)
 | | 0 | 1 | 2 |
