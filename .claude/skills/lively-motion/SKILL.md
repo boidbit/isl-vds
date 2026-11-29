@@ -112,11 +112,14 @@ Side view is only the default because the puppets were drawn that way. Mix angle
 - Motion blur: `film.json` `motionBlur` 5 (player wraps the picture in `CameraMotionBlur`). Fast moves then
   look smooth; do not fake blur by hand.
 - Text: pop in (scale 0.8 → 1 with `easeBack` over 4-6 frames), small rotate (-2°..-4°) for hooks, never over faces.
+- Stagger, never all at once: hook words, end-card lines and list items come in one by one, ~2 frames apart.
+  Bigger things move slower: title ~8 frames, sub-line ~6, small reference text ~5 (at 30 fps). Never text on text.
 - Depth: blur only far background layers (`L blur={n}`), both characters sharp in a two-shot.
 
 ## Self-check before the contact sheet (no extra renders)
 For each scene write in your head: camera move? each character's action? 3 background movers? sound cues?
-cut every ≤3 s? If any answer is "no", fix the code first. In the contact sheet, frames of the same scene must
+cut every ≤3 s? text on text or on a face? last frame matches frame 0 (loop seam, nothing jumps)? Every value
+comes from the frame number only (no clock, no unseeded random). If any answer is "no", fix the code first. In the contact sheet, frames of the same scene must
 look clearly different (angle, size, pose).
 
 ## Remotion skills (checked)
