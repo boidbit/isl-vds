@@ -6,6 +6,8 @@ description: Use after a film is pushed, or when the owner asks to render, check
 # Render on GitHub and check
 
 ## 0. How rendering is wired
+- `lang: both` renders Urdu and English in two parallel jobs (one machine each, ~1-1.5 h for a ~90 s Short);
+  a `publish` job then uploads whatever rendered.
 - `render-film.yml` renders, then uploads full MP4 + 720p preview + poster + `meta.json` to the release
   `film-<id>` and starts `pages.yml`, which rebuilds the videos page (https://boidbit.github.io/isl-vds/) from all
   `film-*` releases. The owner can also render from the page: it opens an issue `render: <id> <lang>` which
@@ -21,13 +23,13 @@ Do not poll in a tight loop: check the run status every few minutes (a render ta
 Read only the failing step log (`get_job_logs` with failed-only / tail). Common: "Missing assets" (build it, skill
 `film-assets`), Gemini 429 (quota: wait or use the other key), schema error in film.json.
 
-## 3. Download + check (artifact `<id>-video`: `out/<id>.mp4`, `out/<id>-en.mp4`, voice folders)
+## 3. Download + check (artifacts `<id>-video-ur` / `<id>-video-en`: `out/<id>.mp4`, `out/<id>-en.mp4`, voice folders)
 - Length: `ffprobe -show_entries format=duration` (Short ≤ 60 s; tell the owner if longer).
 - Lines: `public/voice/<id>[-en]/timing.json`: every line present, none under 0.5 s or cut off.
 - Levels: `ffmpeg -i x.mp4 -af volumedetect -f null -` → max_volume below -1 dB, mean around -16..-20 dB.
   Per-second peaks: `ffmpeg -i x.mp4 -af astats=metadata=1:reset=30,ametadata=print:key=lavfi.astats.Overall.Peak_level -f null -`
   A sound louder than the narration → lower its volume in the film visuals.
-- One frame from the middle of each language to make sure captions are in the right language.
+- One frame from the middle of each language: the Urdu video has no subtitles, the English one has English captions.
 
 ## 4. Report (short Hinglish)
 Run link, both MP4 lengths, any issue fixed, reminder: reference check karke `source.verified: true` karo, phir

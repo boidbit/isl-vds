@@ -35,7 +35,9 @@ the improved script + score in the first reply. Build from the improved version.
 Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Short). Rules:
 - `"format": "short"`, `"motionBlur": 5`, `"languages": ["ur", "en"]`.
 - Each scene uses `lines`: `{ "speaker", "text", "voiceText", "en": { "text" } }`
-  - `text` = Roman Urdu caption (simple, short, 2-4 words per caption chunk read well).
+  - `text` = Roman Urdu line (kept for the record and the script; the Urdu video shows **no subtitles**, see
+    `captions` in film.json, default `{ur: false, en: true}`). Put on-screen words the Urdu viewer must read
+    (hook, labels, end line) in the overlay instead.
   - `voiceText` = same line in Devanagari, Urdu vocabulary (Gemini has no Urdu TTS; Hindustani speech sounds the same).
     Use Urdu words: "ज़िंदगी, मुश्किल, इंसान, शुक्रिया, अल्लाह", nuqta letters (ज़ फ़ ख़ ग़ क़).
   - `en.text` = natural, simple spoken English of the same line (it is both caption and voice text). Faithful to the

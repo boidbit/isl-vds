@@ -30,13 +30,17 @@ permissions:
   actions: write
 
 jobs:
+  # One job per language, in parallel (Urdu and English render at the same time on two machines).
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 200 # long Shorts with motion blur, cel shading and two languages take 1.5-2 h
+    timeout-minutes: 200 # long Shorts with motion blur and cel shading take 1-1.5 h per language
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJSON(inputs.lang == 'both' && '["ur","en"]' || format('["{0}"]', inputs.lang)) }}
     env:
       FILM: ${{ inputs.film }}
-      LANGS: ${{ inputs.lang == 'both' && 'ur en' || inputs.lang }}
-      GH_TOKEN: ${{ github.token }}
+      L: ${{ matrix.lang }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,31 +60,57 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # optional second key for the English track (own quota); falls back to GEMINI_API_KEY
           GEMINI_API_KEY_EN: ${{ secrets.GEMINI_API_KEY_EN }}
-        run: for L in $LANGS; do npm run voice -- "$FILM" --lang "$L"; done
+        run: npm run voice -- "$FILM" --lang "$L"
       - name: Render video (+ small preview and poster for the videos page)
         run: |
-          for L in $LANGS; do
-            if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
-            npx remotion render src/index.ts "$ID" "out/$N.mp4" --crf=18
-            ffmpeg -hide_banner -loglevel error -y -i "out/$N.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
-              -c:a aac -b:a 96k -movflags +faststart "out/$N-preview.mp4"
-            ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i "out/$N.mp4" -frames:v 1 -vf "scale=480:-2" "out/$N.jpg"
-            if node -e "process.exit(require('./films/$FILM/film.json').thumbnail ? 0 : 1)"; then
-              T="thumb-$FILM"; [ "$L" = ur ] || T="thumb-$FILM-$L"
-              npx remotion still src/index.ts "$T" "out/$N-thumb.png"
-            fi
-          done
-          npx tsx scripts/film-meta.ts "$FILM" "$LANGS"
+          if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
+          npx remotion render src/index.ts "$ID" "out/$N.mp4" --crf=18
+          ffmpeg -hide_banner -loglevel error -y -i "out/$N.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
+            -c:a aac -b:a 96k -movflags +faststart "out/$N-preview.mp4"
+          ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i "out/$N.mp4" -frames:v 1 -vf "scale=480:-2" "out/$N.jpg"
+          if node -e "process.exit(require('./films/$FILM/film.json').thumbnail ? 0 : 1)"; then
+            T="thumb-$FILM"; [ "$L" = ur ] || T="thumb-$FILM-$L"
+            npx remotion still src/index.ts "$T" "out/$N-thumb.png"
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.film }}-video
+          name: ${{ inputs.film }}-video-${{ matrix.lang }}
           path: |
             out/
             public/voice/${{ inputs.film }}/
             public/voice/${{ inputs.film }}-en/
           retention-days: 14
+
+  # After all languages: write meta.json, upload to the release film-<id>, rebuild the videos page.
+  publish:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      FILM: ${{ inputs.film }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.film }}-video-*
+          merge-multiple: true
       - name: Publish to release film-<id> and rebuild the videos page
         run: |
+          # languages that really rendered (a failed language is left out, the other one is still published)
+          LANGS=""
+          [ -f "out/$FILM.mp4" ] && LANGS="ur"
+          [ -f "out/$FILM-en.mp4" ] && LANGS="$LANGS en"
+          LANGS="$(echo $LANGS)"
+          if [ -z "$LANGS" ]; then echo "Nothing rendered"; exit 1; fi
+          npx tsx scripts/film-meta.ts "$FILM" "$LANGS"
           TAG="film-$FILM"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$FILM" --notes "Rendered videos of films/$FILM (Urdu + English). Videos page: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" --latest=false
           if [ "$LANGS" != "ur en" ] && gh release download "$TAG" -p meta.json -D old 2>/dev/null; then

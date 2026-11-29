@@ -74,7 +74,8 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
         interpolate(frame, [end - 18, end], [0, 1], { extrapolateLeft: "clamp" }),
       );
   const dip = short ? 0 : plan.scenes.slice(1).reduce((m, s) => Math.max(m, 1 - Math.min(1, Math.abs(frame - s.start) / 4)), 0) * 0.55;
-  const line = scene.lines.find((l) => local >= l.from && local < l.from + l.frames + 6);
+  const captionsOn = film.captions[lang] ?? true;
+  const line = captionsOn ? scene.lines.find((l) => local >= l.from && local < l.from + l.frames + 6) : undefined;
   const chunk = line && short ? captionChunks(line).find((c) => local >= c.from && local < c.to + 4) : null;
   const pop = chunk ? Math.min(1, (local - chunk.from) / 4) : 0;
 
