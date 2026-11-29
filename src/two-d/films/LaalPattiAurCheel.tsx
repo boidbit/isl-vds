@@ -286,13 +286,13 @@ const MW = 1240; // wall foot (depth 0.6)
 const KH = { x: 250, y: MG - 70 }; // her khaima
 const courtCam = (x: number, zoom: number, groundY = 1560, rot = 0): Cam => ({ x, y: MG - (groundY - 960) / zoom, zoom, rot });
 
-const Court: React.FC<{ cam: Cam; f: number; warm?: number; bgBlur?: number; nearBlur?: number; fly?: number; kite?: boolean; children?: React.ReactNode; front?: React.ReactNode }> = ({ cam, f, warm = 0, bgBlur = 0, nearBlur = 0, fly = 0, kite, children, front }) => {
+const Court: React.FC<{ cam: Cam; f: number; warm?: number; bgBlur?: number; nearBlur?: number; fly?: number; kite?: boolean; kiteAt?: [number, number]; children?: React.ReactNode; front?: React.ReactNode }> = ({ cam, f, warm = 0, bgBlur = 0, nearBlur = 0, fly = 0, kite, kiteAt = [800, 340], children, front }) => {
   const t = f / 30;
   return (
     <g>
       <L cam={cam} depth={0.05}>
         <TimeSky time={warm > 0.5 ? 0.78 : 3} t={t} x0={-1200} x1={3200} y0={-300} y1={1450} />
-        {kite && <SkyKite t={t} x={800} y={340} s={0.3} />}
+        {kite && <SkyKite t={t} x={kiteAt[0]} y={kiteAt[1]} s={0.3} />}
       </L>
       <L cam={cam} depth={0.6} blur={bgBlur}>
         <MasjidCourt g={MW} t={t} warm={warm} x0={-1800} x1={3800} />
@@ -390,64 +390,12 @@ const Scene1: React.FC<{ f: number }> = ({ f }) => {
           </g>
         }
       />
-      <WhipFx k={kf(l, [[108, 0], [120, 1]], lin)} t={t} w={VW} h={VH} />
+      <RewindFx k={kf(l, [[106, 0], [120, 1]], lin)} t={t} w={VW} h={VH} />
     </>
   );
 };
 
-// ------------------------------------------------------------------ scene 2: Madinah, years later (the frame)
-const Scene2: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
-  const t = f / 30;
-  const l = f - S2;
-  const talk = ctx.talk("khatoon");
-  if (l < 40) {
-    const cam: Cam = { x: kf(l, [[0, 760], [40, 640]]), y: kf(l, [[0, 980], [40, 1210]]), zoom: kf(l, [[0, 1.02], [40, 1.28]]) };
-    return (
-      <>
-        <Court cam={cam} f={f} fly={kf(l, [[8, 0], [40, 0.5]], lin)}>
-          <Spinner f={f} />
-        </Court>
-        <LightRays x={980} y={-200} t={t} o={0.14} />
-        <DustMotes t={t} x={0} y={500} w={VW} h={1200} n={20} o={0.4} />
-        <WhipFx k={kf(l, [[0, 1], [10, 0]], lin)} t={t} w={VW} h={VH} dir={-1} />
-      </>
-    );
-  }
-  if (l < 105) {
-    // her front close-up, 3/4 to someone off-screen right (never shown), a quiet smile
-    return (
-      <Close
-        f={f}
-        a={S2 + 40}
-        b={S2 + 105}
-        bg={courtBg(f, 900)}
-        look={KM}
-        p={fp(f, { turn: 0.35, lookX: 0.6, lookY: kf(l, [[40, -0.3], [70, -0.1]]), mouth: "smile", talk, brow: 0.25, tilt: 3 }, 2)}
-        push={[1.8, 1.9]}
-        y={1520}
-        tint="#f2eeff"
-        warm={false}
-        light="l"
-        fg={<DustMotes t={t} x={0} y={300} w={VW} h={1300} n={18} o={0.5} />}
-      />
-    );
-  }
-  // side view on the mat, spinning; push in on "lekin kyun?"; rewind into the past
-  const zoom = kf(l, [[105, 1.7], [190, 1.82], [214, 2.4]]);
-  const cam = courtCam(kf(l, [[105, 600], [214, 700]]), zoom, 1600, kf(l, [[190, 0], [214, -2]]));
-  const ps = { headTilt: kf(l, [[150, -4], [175, -10], [200, -4]]), look: 0.7, brow: kf(l, [[170, 0], [195, -0.3]]) };
-  return (
-    <>
-      <Court cam={cam} f={f}>
-        <Spinner f={f} p={ps} />
-      </Court>
-      <LightRays x={1000} y={-260} t={t} o={0.12} />
-      <RewindFx k={kf(l, [[214, 0], [240, 1]], lin)} t={t} w={VW} h={VH} />
-    </>
-  );
-};
-
-// ------------------------------------------------------------------ scene 3: the tribe (flashback)
+// ------------------------------------------------------------------ scene 3: the tribe (the story begins)
 const Sardar: React.FC<{ f: number; x?: number }> = ({ f, x = TB.x - 180 }) => {
   const t = f / 30;
   return <Musafir x={x} y={TB.y + 40} scale={0.95} look={SARDAR} pose={pose(f, { kneel: 1, lean: 6, armF: [44 + Math.sin(t * 2.2) * 16, 40], armB: [20, 30], look: 0.7, talk: Math.max(0, Math.sin(t * 7)) * 0.4 }, 12)} light="r" />;
@@ -905,13 +853,14 @@ const Scene10: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       />
     );
   }
-  // beat: line 2. Pull out over the courtyard; pigeons take off; a kite glides high in the evening sky
-  const k = kf(l, [[170, 0], [270, 1]], ease);
-  const cam: Cam = { x: mix(640, 660, k), y: mix(MG - 600 / 1.9, 1050, k), zoom: mix(1.9, 1.02, k) };
+  // beat: line 2 = the signature question "Aur aap…?": hold on her in warm light (a slow push), pigeons take off,
+  // the kite glides high above the masjid wall; end card on top
+  const k = kf(l, [[170, 0], [340, 1]], ease);
+  const cam = courtCam(mix(660, 640, k), mix(1.7, 1.95, k), 1520);
   return (
     <>
-      <Court cam={cam} f={f} warm={1} fly={kf(l, [[190, 0], [290, 1]], lin)} kite>
-        <Spinner f={f} />
+      <Court cam={cam} f={f} warm={1} fly={kf(l, [[190, 0], [290, 1]], lin)} kite kiteAt={[760, 150]}>
+        <Spinner f={f} p={{ headTilt: kf(l, [[170, -4], [230, -12]]), brow: 0.3, mouth: "smile", look: 0.9 }} />
       </Court>
       <LightRays x={1000} y={-200} t={t} o={0.16} />
       <DustMotes t={t} x={0} y={400} w={VW} h={1300} n={16} o={0.45} />
@@ -932,13 +881,7 @@ const SFX: FilmVisuals["sfx"] = [
   s("kite-cry.wav", S1 + 50, 0.22),
   s("heartbeat.wav", S1 + 60, 0.5, S2),
   s("impact.wav", S1 + 60, 0.25),
-  s("whoosh.wav", S1 + 108, 0.45),
-  // 2 Madinah: pigeons, breeze; rewind into the past
-  s("pigeon.wav", S2 + 8, 0.3, S2 + 100),
-  s("wings.wav", S2 + 14, 0.25),
-  s("breeze.wav", S2 + 40, 0.2, S2 + 200),
-  s("birds.wav", S2 + 110, 0.15, S2 + 215),
-  s("rewind.wav", S2 + 212, 0.45),
+  s("rewind.wav", S1 + 106, 0.45),
   // 3 the camp
   s("tent-flap.wav", S3 + 8, 0.35, S3 + 90),
   s("goat.wav", S3 + 30, 0.35),
@@ -1000,7 +943,7 @@ const SFX: FilmVisuals["sfx"] = [
   s("birds.wav", S10 + 172, 0.2, S10 + 330),
   s("wings.wav", S10 + 196, 0.3),
   s("kite-cry.wav", S10 + 250, 0.15),
-  s("chime.wav", S10 + 206, 0.35),
+  s("chime.wav", S10 + 172, 0.35),
 ];
 
 // ------------------------------------------------------------------ overlays: hook, place labels, end card
@@ -1039,9 +982,8 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
 export const laalPattiAurCheelVisuals: FilmVisuals = {
   scenes: {
     "s1-hook": { nominal: [S1, S2], render: (f) => <Scene1 f={f} /> },
-    "s2-madinah": { nominal: [S2, S3], render: (f, ctx) => <Scene2 f={f} ctx={ctx} />, beats: [null, S2 + 105] },
     "s3-qabeela": { nominal: [S3, S4], render: (f) => <Scene3 f={f} /> },
-    "s4-patti": { nominal: [S4, S5], render: (f) => <Scene4 f={f} />, beats: [null, S4 + 140] },
+    "s4-patti": { nominal: [S4, S5], render: (f) => <Scene4 f={f} />, beats: [null, S4 + 186] },
     "s5-ilzaam": { nominal: [S5, S6], render: (f) => <Scene5 f={f} /> },
     "s6-talaashi": { nominal: [S6, S7], render: (f) => <Scene6 f={f} /> },
     "s7-cheel": { nominal: [S7, S8], render: (f) => <Scene7 f={f} />, beats: [null, S7 + 170] },

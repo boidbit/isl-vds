@@ -94,7 +94,7 @@
         "Sab ne use chor samjha… phir aasmaan se kya gira? 😱",
         "Begunaah thi, phir bhi har ungli usi par… aakhir tak dekhna"
       ],
-      "description": "Registan ka ek qabeela. Ek bachchi ki laal chamde ki patti pal bhar mein gaayab ho gayi… aur sab ka shaq gaya ek akeli, azaad ki hui kaneez par.\nSaalon baad Madinah mein woh har baar ek hi baat kehti thi: \"Patti wala din hamare Rab ka ajooba tha.\" Aakhir kyun?\n\n💬 Kya kabhi aap par bhi bina saboot ilzaam laga hai?\n\n📖 Reference: Sahih al-Bukhari 439 https://sunnah.com/bukhari:439\nHazrat Aisha (RA) ek azaad ki hui kaneez ka waqiya bayan karti hain jis par ek qabeele ne laal patti churane ka ilzaam lagaya tha, aur jo baad mein Rasoolullah ﷺ ke paas aa kar Musalman hui.\nKahani ke kuch manzar tasawwur par mabni hain; Hadith ka hissa asal ke mutabiq hai.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "description": "Registan ka ek qabeela. Ek bachchi ki laal chamde ki patti pal bhar mein gaayab ho gayi… aur sab ka shaq gaya ek akeli, azaad ki hui kaneez par.\nSaalon baad Madinah mein woh har baar ek hi baat kehti thi: \"Patti wala din hamare Rab ka ajooba tha.\" Aakhir kyun?\n\n💬 Aur aap… kya kabhi bina saboot kisi par shaq kiya?\n\n📖 Reference: Sahih al-Bukhari 439 https://sunnah.com/bukhari:439\nHazrat Aisha (RA) ek azaad ki hui kaneez ka waqiya bayan karti hain jis par ek qabeele ne laal patti churane ka ilzaam lagaya tha, aur jo baad mein Rasoolullah ﷺ ke paas aa kar Musalman hui.\nKahani ke kuch manzar tasawwur par mabni hain; Hadith ka hissa asal ke mutabiq hai.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
       "hashtags": [
         "#Shorts",
         "#IslamicStories",
@@ -115,7 +115,7 @@
         "Everyone called her a thief… then something fell from the sky 😱",
         "She was innocent, yet every finger pointed at her… watch till the end"
       ],
-      "description": "A desert tribe. A little girl's red leather sash vanishes in a moment… and every eye turns to one woman: a freed slave with no one on her side.\nYears later in Madinah, she kept saying the same strange words: \"The day of the sash was a wonder of our Lord.\" Why?\n\n💬 Have you ever been blamed without proof?\n\n📖 Reference: Sahih al-Bukhari 439 https://sunnah.com/bukhari:439\nAisha (RA) narrates the story of a freed slave woman whom a tribe accused of stealing a red sash, and who later came to the Messenger of Allah ﷺ and accepted Islam.\nSome scenes are imagined; the Hadith part follows the source.\n🔔 A new Islamic story every week: subscribe.",
+      "description": "A desert tribe. A little girl's red leather sash vanishes in a moment… and every eye turns to one woman: a freed slave with no one on her side.\nYears later in Madinah, she kept saying the same strange words: \"The day of the sash was a wonder of our Lord.\" Why?\n\n💬 And you… ever blamed someone without proof?\n\n📖 Reference: Sahih al-Bukhari 439 https://sunnah.com/bukhari:439\nAisha (RA) narrates the story of a freed slave woman whom a tribe accused of stealing a red sash, and who later came to the Messenger of Allah ﷺ and accepted Islam.\nSome scenes are imagined; the Hadith part follows the source.\n🔔 A new Islamic story every week: subscribe.",
       "hashtags": [
         "#Shorts",
         "#IslamicStories",
@@ -154,31 +154,10 @@
       "id": "s1-hook",
       "lines": [
         {
-          "text": "Ek laal patti gaayab hui… aur ilzaam laga ek begunaah par!",
-          "voiceText": "एक लाल पट्टी ग़ायब हुई… और इल्ज़ाम लगा एक बेगुनाह पर!",
+          "text": "Ek laal patti gaayab hui… aur ilzaam laga ek begunaah aurat par!",
+          "voiceText": "एक लाल पट्टी ग़ायब हुई… और इल्ज़ाम लगा एक बेगुनाह औरत पर!",
           "en": {
             "text": "A red sash vanished… and the blame fell on an innocent woman!"
-          }
-        }
-      ]
-    },
-    {
-      "id": "s2-madinah",
-      "lines": [
-        {
-          "speaker": "khatoon",
-          "text": "Patti wala din… hamare Rab ka ek ajooba tha!",
-          "voiceText": "पट्टी वाला दिन… हमारे रब का एक अजूबा था!",
-          "en": {
-            "text": "The day of the sash… was one of the wonders of our Lord!"
-          }
-        },
-        {
-          "text": "Woh jab bhi Hazrat Aisha (RA) ke paas baithti, yahi kehti… lekin kyun?",
-          "voiceText": "वो जब भी हज़रत आइशा रज़ियल्लाहु अन्हा के पास बैठती, यही कहती… लेकिन क्यों?",
-          "en": {
-            "text": "Whenever she sat with Aisha (RA), she said this… but why?",
-            "voiceText": "Whenever she sat with Aisha, may Allah be pleased with her, she said this… but why?"
           }
         }
       ]
@@ -187,10 +166,10 @@
       "id": "s3-qabeela",
       "lines": [
         {
-          "text": "Woh kabhi ek Arab qabeele ki kaneez thi… azaad hui, magar unhi ke saath rahi.",
-          "voiceText": "वो कभी एक अरब क़बीले की कनीज़ थी… आज़ाद हुई, मगर उन्हीं के साथ रही।",
+          "text": "Registan ke ek qabeele mein ek azaad ki hui kaneez rehti thi.",
+          "voiceText": "रेगिस्तान के एक क़बीले में एक आज़ाद की हुई कनीज़ रहती थी।",
           "en": {
-            "text": "She was once a slave girl of an Arab tribe… they freed her, but she stayed with them."
+            "text": "In a desert tribe lived a woman who had been a slave, and was now free."
           }
         }
       ]
@@ -199,17 +178,17 @@
       "id": "s4-patti",
       "lines": [
         {
-          "text": "Ek din qabeele ki ek bachchi, laal chamde ki patti pehne bahar nikli…",
-          "voiceText": "एक दिन क़बीले की एक बच्ची, लाल चमड़े की पट्टी पहने बाहर निकली…",
+          "text": "Ek din qabeele ki bachchi ki laal chamde ki patti zameen par giri…",
+          "voiceText": "एक दिन क़बीले की बच्ची की लाल चमड़े की पट्टी ज़मीन पर गिरी…",
           "en": {
-            "text": "One day, a little girl of the tribe came out wearing a red leather sash…"
+            "text": "One day, a little girl's red leather sash fell on the ground…"
           }
         },
         {
-          "text": "Patti zameen par reh gayi… aur phir, gaayab!",
-          "voiceText": "पट्टी ज़मीन पर रह गई… और फिर, ग़ायब!",
+          "text": "aur gaayab ho gayi!",
+          "voiceText": "और ग़ायब हो गई!",
           "en": {
-            "text": "It was left lying on the ground… and then, it was gone!"
+            "text": "and it was gone!"
           }
         }
       ]
@@ -218,10 +197,10 @@
       "id": "s5-ilzaam",
       "lines": [
         {
-          "text": "Sabne dhoonda, nahi mili… aur shaq gaya usi par.",
-          "voiceText": "सबने ढूँढा, नहीं मिली… और शक गया उसी पर।",
+          "text": "Sabne dhoondi, nahi mili… to sabne usi par chori ka ilzaam laga diya.",
+          "voiceText": "सबने ढूँढी, नहीं मिली… तो सबने उसी पर चोरी का इल्ज़ाम लगा दिया।",
           "en": {
-            "text": "They searched everywhere, nothing… and suspicion fell on her."
+            "text": "They searched everywhere, nothing… so they all blamed her for the theft."
           }
         }
       ]
@@ -230,8 +209,8 @@
       "id": "s6-talaashi",
       "lines": [
         {
-          "text": "Uski talaashi li gayi… poori be-izzati ke saath.",
-          "voiceText": "उसकी तलाशी ली गई… पूरी बे-इज़्ज़ती के साथ।",
+          "text": "Uski talaashi li gayi… bahut be-izzati ke saath.",
+          "voiceText": "उसकी तलाशी ली गई… बहुत बे-इज़्ज़ती के साथ।",
           "en": {
             "text": "They searched her… in the most humiliating way."
           }
@@ -243,17 +222,17 @@
       "lines": [
         {
           "speaker": "khatoon",
-          "text": "Allah ki qasam! Main unke beech khadi thi… ke wahi cheel aayi, aur patti gira di!",
-          "voiceText": "अल्लाह की क़सम! मैं उनके बीच खड़ी थी… कि वही चील आई, और पट्टी गिरा दी!",
+          "text": "Allah ki qasam! Main wahin khadi thi… ke ek cheel aayi, aur patti neeche gira di!",
+          "voiceText": "अल्लाह की क़सम! मैं वहीं खड़ी थी… कि एक चील आई, और पट्टी नीचे गिरा दी!",
           "en": {
-            "text": "By Allah! I was standing right among them… when that same kite came and dropped the sash!"
+            "text": "By Allah! I was standing right there… when a kite came and dropped the sash!"
           }
         },
         {
-          "text": "Usne laal chamde ko gosht samjha tha!",
-          "voiceText": "उसने लाल चमड़े को गोश्त समझा था!",
+          "text": "Cheel ne laal chamde ko gosht samjha tha!",
+          "voiceText": "चील ने लाल चमड़े को गोश्त समझा था!",
           "en": {
-            "text": "It had mistaken the red leather for meat!"
+            "text": "The kite had taken the red leather for meat!"
           }
         }
       ]
@@ -263,10 +242,10 @@
       "lines": [
         {
           "speaker": "khatoon",
-          "text": "Yahi hai woh, jiska tumne mujh par ilzaam lagaya… main begunaah thi, aur yeh raha!",
-          "voiceText": "यही है वो, जिसका तुमने मुझ पर इल्ज़ाम लगाया… मैं बेगुनाह थी, और ये रहा!",
+          "text": "Yahi hai jiska tumne mujh par ilzaam lagaya… main begunaah thi!",
+          "voiceText": "यही है जिसका तुमने मुझ पर इल्ज़ाम लगाया… मैं बेगुनाह थी!",
           "en": {
-            "text": "This is what you accused me of… I was innocent, and here it is!"
+            "text": "This is what you accused me of… I was innocent!"
           }
         }
       ]
@@ -275,11 +254,11 @@
       "id": "s9-islam",
       "lines": [
         {
-          "text": "Phir woh Rasoolullah ﷺ ke paas aayi, aur Islam qubool kar liya.",
-          "voiceText": "फिर वो रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम के पास आई, और इस्लाम क़ुबूल कर लिया।",
+          "text": "Phir woh Rasoolullah ﷺ ke paas aakar Musalman ho gayi… aur hamesha kehti thi:",
+          "voiceText": "फिर वो रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम के पास आकर मुसलमान हो गई… और हमेशा कहती थी:",
           "en": {
-            "text": "Then she came to the Messenger of Allah ﷺ, and accepted Islam.",
-            "voiceText": "Then she came to the Messenger of Allah, peace be upon him, and accepted Islam."
+            "text": "Then she came to the Messenger of Allah ﷺ and became a Muslim… and she always said:",
+            "voiceText": "Then she came to the Messenger of Allah, peace be upon him, and became a Muslim… and she always said:"
           }
         }
       ]
@@ -290,17 +269,17 @@
       "lines": [
         {
           "speaker": "khatoon",
-          "text": "Patti wala din hamare Rab ka ajooba tha… usi ne mujhe kufr ki basti se nijaat di!",
-          "voiceText": "पट्टी वाला दिन हमारे रब का अजूबा था… उसी ने मुझे कुफ़्र की बस्ती से निजात दी!",
+          "text": "Patti wala din hamare Rab ka ajooba tha… usi ne mujhe kufr ki basti se bachaya!",
+          "voiceText": "पट्टी वाला दिन हमारे रब का अजूबा था… उसी ने मुझे कुफ़्र की बस्ती से बचाया!",
           "en": {
             "text": "The day of the sash was a wonder of our Lord… He saved me from the land of disbelief!"
           }
         },
         {
-          "text": "Ilzaam se pehle… saboot dekho.",
-          "voiceText": "इल्ज़ाम से पहले… सबूत देखो।",
+          "text": "Aur aap… kya kabhi bina saboot kisi par shaq kiya?",
+          "voiceText": "और आप… क्या कभी बिना सबूत किसी पर शक किया?",
           "en": {
-            "text": "Before you blame… look for proof."
+            "text": "And you… ever blamed someone without proof?"
           }
         }
       ]
