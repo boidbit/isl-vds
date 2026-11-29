@@ -1,0 +1,64 @@
+---
+name: hybrid-3d
+description: Use when a film or scene is made in the owner-approved hybrid 3D style (test-3d-qabeela): a real 3D world (three.js) with our 2D puppets standing in it as cut-outs, colourful, full frames, a camera that always moves, same captions. Covers look, the 5 layers of a full frame, camera moves, transitions, building parts and render notes.
+---
+
+# Hybrid 3D style (approved test: composition `test-3d-qabeela`, `src/three-d/QabeelaTest3D.tsx`)
+
+## 1. Look
+- 3D world with `@remotion/three`; our 2D puppets (Musafir, Cheel, Goat, Camel…) stand in it as flat cut-outs:
+  projected from a 3D foot point with the same camera, scaled by distance, a soft 3D contact shadow under the feet,
+  more haze (less saturation, more brightness) the farther away they are.
+- Colourful: sun from the front (behind the camera) so faces and sand are lit; deep blue sky; warm golden ground;
+  saturation +0.28, contrast +0.14 after ACES tone mapping. No washed-out film grade on top.
+- Every film still gets its own palette (docs/ART_DIRECTION.md look table): change sky, ground colour, time of day
+  and sun angle.
+- Captions: same FilmPlayer style (2-4 word chunks at 75% height) on the English video only; the Urdu/Hindi video has
+  no subtitles (owner, 2026-11-29). Hook text and end card stay in both.
+
+## 2. Never an empty frame (5 layers in every shot)
+1. Foreground near the lens: a soft blurred bush, pot or tree trunk.
+2. Action: the character doing something (walking, carrying, twirling).
+3. Life around them: animals, a child, fire, people working.
+4. The set: tents, palms, walls, with fabric, flags and cloths moving.
+5. Sky/air: a flock of birds, the kite, clouds, golden dust, smoke.
+- At least 3 moving things besides the main character.
+- A sky shot lasts at most 1 s and always shows something (bird, kite) plus an edge of the set.
+
+## 3. Camera work (real 3D, never still)
+- Aerial dive: high up behind a bird, then down into the place (opens a location).
+- Tracking: beside the walking character, 5-7 m away; the foreground passes faster (parallax); aim slightly ahead
+  of the walking direction.
+- Low orbit: circle 30-45° around the character at knee height (hero or discovery moment).
+- Push-in: slow push toward a face or a prop (emotion, a clue).
+- Tilt / crane up: from the character up to the sky to end on a clue (the kite).
+- Rules: a new shot every 2-3 s; every move eases in and out; horizon in the top third; the character fills
+  40-70% of the frame height; depth of field focuses on whoever speaks or acts.
+
+## 4. Transitions
+- Cut on motion: a shot ends while the camera moves, the next starts moving the same way.
+- Foreground wipe: something close to the lens (tree trunk, tent pole) crosses the frame and hides the cut.
+- Time or place jump: whip or dissolve. Reveal: a quick flash (2D Fx library works on top).
+
+## 5. Building it
+- Code in `src/three-d/`. Parts of the test to move into `src/three-d/library/` before the first 3D film: Ground
+  (dunes), Sky (gradient + sun glow), Clouds, Tent3D (woven colour bands), Palm3D, Rocks/shrubs, Fire + Smoke, Pot3D,
+  ClothLine3D, Banner, Blob shadow, PostFX (depth of field, bloom, ACES, saturation, contrast).
+- Only code-made models or CC0 models.
+- Cut-outs are drawn far → near. Anything that must be in front of a character is drawn as a 2D foreground layer.
+- R3F's own frame loop does not run in Remotion: drive the camera in render and run the post stack in `useFrame`
+  (see `PostFX` in the test).
+
+## 6. Voice, sound, captions, ending
+Same pipeline as the 2D films (Gemini voice, CC0 sfx cues with `until`, ducking + audio master + QA in the render,
+English captions only). The film ends with the signature
+question "Aur aap…?" (skill `story-craft` §5).
+
+## 7. Render
+- `--gl=angle`. Locally ~8.5 min per 10 s at 1080x1920 (4 cores), so ~50-60 min per 60 s per language. No motion
+  blur in 3D (too slow).
+- Before the first 3D film (one-time): the film player gets a 3D layer under the SVG picture, and the GitHub render
+  workflow must use gl=angle.
+
+## 8. Islamic rules
+Exactly as CLAUDE.md: never show Allah, Prophets, angels or named Companions, not even as a 3D shape, shadow or light.

@@ -67,8 +67,16 @@ Write which one in the script header.
 
 ## 5. Ending: the source's own words
 The strongest last line is usually inside the Hadith (a quoted sentence, the Prophet's ﷺ conclusion as narration,
-the repeated line). Narrator says it, then the 3-6 word end line on screen (+ small reference), then a comment
-question that the viewer can answer from their own life.
+the repeated line). Narrator (or the character) says it, then the 3-6 word end line on screen (+ small reference,
+not spoken), then the signature question.
+
+**Signature question = our channel's identity (every film, Urdu and English):**
+- Always starts "Aur aap…" / "And you…", 6-8 words, spoken in max 2-3 s, soft and slow, the narrator's last line.
+- Comes from the story's lesson, asked to the viewer personally, answerable in one comment line.
+  E.g. "Aur aap… kya kabhi bina saboot kisi par shaq kiya?" / "And you… ever blamed someone without proof?"
+- Never "like/subscribe", never shaming or a fatwa tone; heart-touching, not preachy.
+- Same look every film: end-card chime, last shot held on the main face or the clue in warm light, the question
+  in the normal captions. The same question is the 💬 line in the description.
 
 ## 6. Score before building (0-2 each, total 10)
 | | 0 | 1 | 2 |
@@ -99,7 +107,7 @@ Say clearly which parts are tasawwur.
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms; done films not listed)
 | Idea | Reference | Hook / twist | Care |
 |---|---|---|---|
-| Laal patti aur cheel | Bukhari 439 | a thief that was not a person | woman shown modestly, no search details |
+| "Allah use maaf nahi karega" | Muslim 2621 | a pious man swears a sinner will never be forgiven… and his own deeds are wiped out | Allah's words only as narration ("Rasoolullah ﷺ ne bataya…"); no voice, light or figure for Allah |
 | Sau qatl, phir tauba | Bukhari 3470, Muslim 2766 | the murderer who was forgiven, land measured | angels only by narration |
 | Kodhi, ganja aur andha | Bukhari 3464, Muslim 2964 | the same test, three answers | the angel never shown, as "a stranger" only by narration |
 | Teen ghalat haathon mein sadqa | Bukhari 1421, Muslim 1022 | charity to a thief, a sinner, a rich man… and all accepted | no sinful scenes |
