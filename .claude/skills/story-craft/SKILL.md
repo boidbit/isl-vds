@@ -39,6 +39,23 @@ The best material hides in details that summaries (and GPT) drop. Answer these f
 5. **What is the strangest detail?** (A kite takes leather for meat, money in a log, a dog drinking from a shoe.)
 Every answer that the script ignores is a drift to point out and usually the fix.
 
+## 1b. Our format: the Hadith story, told AND explained (owner's choice, 2026-11-29)
+A Hadith is often one or two sentences: told word for word it feels thin. We keep the Hadith story itself (not a
+made-up modern story) but tell it in three layers, and the viewer must always be able to tell them apart:
+1. **Asal (exact):** the events and every quoted sentence of the Hadith, introduced with "Rasoolullah ﷺ ne
+   bataya…". Nothing is ever added to what is attributed to him ﷺ (Bukhari 110: lying about him is among the gravest
+   sins). Same for Companions and other people of the Hadith: their words only from the source.
+2. **Samjhana (explanation):** the narrator explains in his own voice: the meaning of a key word ("hulla = a costly
+   matching suit"), why it matters, what is allowed and what is not. Strongest: another authentic Hadith or an ayah
+   that explains it, quoted exactly with its reference (fetch it with `npm run hadith`), e.g. Muslim 91 ("Allah is
+   beautiful and loves beauty; pride is rejecting the truth and looking down on people") to explain a Hadith about
+   pride. "Ulama kehte hain…" only with a real sharh source, never invented.
+3. **Rang (tasawwur):** small human details that make it a scene: clothes, the street, a reflection in water, the
+   weather, people passing, a facial expression, "as if" thoughts ("jaise woh soch raha ho…"). Never a new major
+   event, sin, punishment, miracle or ruling; never a claim about the unseen; never contradicting the Hadith.
+   Mark these in the drift list and say "kuch hisse tasawwur par mabni hain" in the description.
+Format B (an original story inspired by a Hadith, with the exact Hadith at the end) only when the owner asks for it.
+
 ## 2. Hook: an open question in the first 3 seconds
 The viewer must want an answer the video gives only near the end. Three kinds that work:
 - **A strange sentence**: "Patti wala din mere Rab ka ajooba tha." (What day? What patti?)
