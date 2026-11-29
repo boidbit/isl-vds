@@ -582,7 +582,7 @@ type Cue = FilmVisuals["sfx"][number];
 const s = (file: string, at: number, volume = 0.8, until?: number): Cue => ({ file: `sfx/${file}`, at, volume, until });
 const SFX: FilmVisuals["sfx"] = [
   // 1 hook
-  s("heartbeat.wav", S1, 0.35, S1 + 40),
+  s("heartbeat-slow.wav", S1, 0.35, S1 + 40),
   s("whoosh.wav", S1 + 40, 0.35),
   s("camel.wav", S1 + 42, 0.35, S1 + 50),
   s("cow.wav", S1 + 52, 0.35, S1 + 60),
@@ -618,10 +618,10 @@ const SFX: FilmVisuals["sfx"] = [
   s("knock.wav", S5 + 52, 0.42),
   s("door.wav", S5 + 62, 0.45),
   s("camel.wav", S5 + 120, 0.2),
-  s("heartbeat.wav", S5 + 180, 0.45, S5 + 240),
+  s("heartbeat-slow.wav", S5 + 180, 0.45, S5 + 240),
   s("whoosh.wav", S5 + 238, 0.3),
-  s("heartbeat.wav", S5 + 430, 0.45, S5 + 470),
-  s("heartbeat.wav", S5 + 620, 0.45, S5 + 650),
+  s("heartbeat-slow.wav", S5 + 430, 0.45, S5 + 470),
+  s("heartbeat-slow.wav", S5 + 620, 0.45, S5 + 650),
   s("desert-wind.mp3", S5 + 655, 0.35, S6),
   // 6 the third gate
   s("flock.wav", S6, 0.25, S6 + 90),

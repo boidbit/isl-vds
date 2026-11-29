@@ -54,8 +54,12 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
   - `voice.speakers.narrator.style` follows the mood of this film (e.g. "suspense at the start, soft and sad in
     the middle, warm at the end"); never just "fast and energetic" for a sad story.
 - **End line every film:** the last scene ends with a 3-6 word memorable line on screen (like "Bejubaan hain,
-  bejaan nahi."), the reference small under it, and the narrator's last words lead to it. If the script has
-  none, write one and tell the owner. Put a matching comment question in the description.
+  bejaan nahi."), the reference small under it. If the script has none, write one and tell the owner. The end
+  line is shown, not spoken.
+- **Signature question (channel identity, every film):** the narrator's last line is always "Aur aap… <question>?"
+  / "And you… <question>?": 6-8 words, max 2-3 s, soft and slow, with the end-card chime, on the last shot held on
+  the main character's face or the story's clue in warm light. Rules in skill `story-craft` §5. The same question
+  is the 💬 line of both descriptions.
 - `assets`: every library name the film uses (characters, places, props, `sfx-*`).
 
 ## 3b. Publish text (shown on the videos page with copy buttons)
