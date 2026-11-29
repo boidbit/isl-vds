@@ -87,7 +87,7 @@ export const FilmSchema = z.object({
   /** Title / description / hashtags per channel. */
   publish: z.object({ ur: PublishSchema.optional(), en: PublishSchema.optional() }).default({}),
   thumbnail: ThumbnailSchema.optional(),
-  /** "hybrid3d" = a three.js world with our 2D cut-outs (skill hybrid-3d): rendered with --gl=angle, no motion blur. */
+  /** "hybrid3d" = a three.js world with our 2D cut-outs (skill hybrid-3d): rendered with --gl=swangle on GitHub (no GPU), no motion blur. */
   engine: z.enum(["2d", "hybrid3d"]).default("2d"),
   /** Film look preset (colour grade, grain, thumbnail colours) from src/two-d/film/looks.ts. Each film picks a
    * different one so the channel's videos and thumbnails do not all look the same. */

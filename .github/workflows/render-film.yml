@@ -64,8 +64,8 @@ jobs:
       - name: Render video (+ small preview and poster for the videos page)
         run: |
           if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
-          # hybrid 3D films need WebGL (ANGLE/SwiftShader on the runner)
-          GL=$(node -e "process.stdout.write(require('./films/$FILM/film.json').engine === 'hybrid3d' ? '--gl=angle' : '')")
+          # hybrid 3D films need WebGL: the runner has no GPU, so SwiftShader via ANGLE (--gl=swangle; plain angle fails there)
+          GL=$(node -e "process.stdout.write(require('./films/$FILM/film.json').engine === 'hybrid3d' ? '--gl=swangle' : '')")
           npx remotion render src/index.ts "$ID" "out/$N.mp4" --crf=18 $GL
           # audio master: -14 LUFS, true peak <= -1.5 dBTP (never fails the render; keeps the original on error)
           bash scripts/master-audio.sh "out/$N.mp4" || echo "::warning::audio master failed, original audio kept"
