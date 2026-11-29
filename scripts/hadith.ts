@@ -66,7 +66,7 @@ if (!col || !num || !NAMES[col] || !/^\d+[a-z]?$/.test(num)) {
   process.exit(1);
 }
 
-const get = (url: string) => JSON.parse(execFileSync("curl", ["-sS", "--fail", "--max-time", "90", url], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+const get = (url: string) => JSON.parse(execFileSync("curl", ["-sS", "--fail", "--max-time", "90", url], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] }));
 
 type H = { hadithnumber: number; arabicnumber?: number | string; text: string; grades?: { name: string; grade: string }[] };
 
@@ -83,8 +83,15 @@ const find = (lang: "eng" | "ara"): H | undefined => {
     };
     return all.hadiths.find(match);
   }
-  const one: { hadiths: H[] } = get(`${CDN}/${lang}-${col}/${num.replace(/[a-z]$/, "")}.json`);
-  return one.hadiths[0];
+  const n = Number(num.replace(/[a-z]$/, ""));
+  try {
+    const one: { hadiths: H[] } = get(`${CDN}/${lang}-${col}/${n}.json`);
+    return one.hadiths[0];
+  } catch {
+    // the CDN sometimes refuses single files: fall back to the whole book
+    const all: { hadiths: H[] } = get(`${CDN}/${lang}-${col}.min.json`);
+    return all.hadiths.find((h) => h.hadithnumber === n);
+  }
 };
 
 const en = find("eng");
