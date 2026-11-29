@@ -49,3 +49,8 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `step-sand.mp3` | [Steps_Fine_Snow_Or_Sand_Strong_26](https://freesound.org/people/BlondPanda/sounds/778565/) | BlondPanda | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `sand-thud.mp3` | [Heavy sand impacts.wav](https://freesound.org/people/200221-WeanBekker/sounds/543699/) | 200221-WeanBekker | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `cloth.mp3` | [Jacket/Cloth Rustle 3](https://freesound.org/people/brandondelehoy/sounds/494789/) | brandondelehoy | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `water-drop.mp3` | [Water_drop_9.wav](https://freesound.org/people/deleted_user_2104797/sounds/166325/) | deleted_user_2104797 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `water-splash.mp3` | [Small Water Splash](https://freesound.org/people/qubodup/sounds/737233/) | qubodup | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `earth-crack.mp3` | [Cracking Earthquake (cracking soil, cracking stone)](https://freesound.org/people/uagadugu/sounds/222521/) | uagadugu | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `debris-fall.mp3` | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/people/Sheyvan/sounds/569746/) | Sheyvan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `water-slosh.mp3` | [water slushing slow and steady.wav](https://freesound.org/people/XxBirdoxX/sounds/52297/) | XxBirdoxX | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

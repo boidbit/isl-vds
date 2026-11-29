@@ -67,6 +67,7 @@ export type Look = typeof C & {
   patches?: number; // 0..1 pale skin patches (leprosy, shown gently)
   blind?: number; // 0..1 clouded eyes, no pupils
   hair?: number; // 0..1 hair on a bare head (headwear "none"): 0 = bald with a shine, 1 = full hair
+  combed?: boolean; // bare head: long hair combed back to the neck with comb lines and an oiled shine
 };
 
 const C = {
@@ -118,6 +119,10 @@ export const LOOKS: Record<string, Partial<Look>> = {
   "khatoon-madinah": { robe: "#7d8c66", robeShade: "#66744f", sash: "#5a6644", headwear: "scarf", turban: "#f1e8d4", turbanShade: "#d8ccb2", beard: "#160c08", beardLength: 0, sandal: "#4a3020", skin: "#714428", skinShade: "#57321c", face: "long", eyes: 1.12, brows: 0.9, build: 0.94, height: 1.02 },
   bachchi: { robe: "#ecc45e", robeShade: "#d2a842", sash: "#c41e2a", headwear: "scarf", turban: "#f4e8cc", turbanShade: "#dccaa4", beard: "#3a2a1e", beardLength: 0, skin: "#dc9e6a", skinShade: "#c08452", face: "round", eyes: 1.15, build: 0.95, height: 0.95 },
   "qabeele-aurat": { robe: "#2f3f6c", robeShade: "#243158", sash: "#8a2a2a", headwear: "scarf", turban: "#211c26", turbanShade: "#15121a", beard: "#1e1610", beardLength: 0, skin: "#d4935e", skinShade: "#b67946", face: "round", nose: "big", eyes: 0.95, brows: 1.3, build: 1.08, height: 0.98 },
+  // "Jo Aaj Bhi Dhans Raha Hai" (Bukhari 5789): the proud man in a costly two-piece suit (hulla), hair combed
+  maghroor: { robe: "#7e1d2c", robeShade: "#5f1420", sash: "#e2b448", shawl: "#9c2c3c", headwear: "none", hair: 1, combed: true, turban: "#ffffff", turbanShade: "#e2ddd2", beard: "#1c120c", beardLength: 0.55, sandal: "#3a2414", skin: "#e4ab7a", skinShade: "#c8905e", face: "long", nose: "small", eyes: 0.95, brows: 1.2, build: 1.06, height: 1.08 },
+  // a well-dressed but humble man (fine clothes are not pride: Sahih Muslim 91)
+  "khush-libaas": { robe: "#f7f3ea", robeShade: "#ddd5c4", sash: "#3f7a5a", shawl: "#2f6a52", headwear: "turban", turban: "#ffffff", turbanShade: "#e0dcd2", beard: "#2a1e16", beardLength: 1.0, skin: "#d99a66", skinShade: "#bd8150", face: "round", nose: "big", eyes: 1.05, build: 1.0, height: 1.02 },
   sardar: { robe: "#7a2c24", robeShade: "#5e2019", sash: "#c9a86a", shawl: "#3a2a20", headwear: "turban", turban: "#f2efe6", turbanShade: "#b8322a", beard: "#dcd6cc", beardGrey: true, beardLength: 1.3, skin: "#c98a58", skinShade: "#aa6e40", face: "long", nose: "hook", eyes: 0.9, brows: 1.4, build: 1.05, height: 1.08, age: 0.8, stoop: 3 },
   "qabeele-jawan": { robe: "#c9b08a", robeShade: "#ad9470", sash: "#4a3a2a", vest: "#5a4632", headwear: "turban", turban: "#3a3632", turbanShade: "#24211e", beard: "#1e1610", beardLength: 0.6, beardStyle: "goatee", skin: "#c58654", skinShade: "#a66c3c", face: "square", nose: "big", brows: 1.2, build: 1.18, height: 1.02 },
 };
@@ -322,7 +327,17 @@ const Head: React.FC<{ p: MusafirPose; c: Look }> = ({ p, c: C }) => {
             opacity={Math.min(1, (C.hair ?? 0) * 1.6)}
             {...stroke}
           />
-        ) : (
+        ) : null
+      ) : null}
+      {C.headwear === "none" && C.combed && (C.hair ?? 0) > 0.5 && (
+        <g>
+          <path d="M -34 -86 Q -58 -56 -50 -18 Q -40 -10 -30 -20 Q -38 -50 -26 -80 Z" fill={C.beard} {...stroke} />
+          <path d="M -24 -104 Q 12 -122 50 -100 M -32 -90 Q -46 -62 -42 -28 M -18 -110 Q 18 -128 46 -110" fill="none" stroke="#ffffff" strokeOpacity={0.32} strokeWidth={3} strokeLinecap="round" />
+          <ellipse cx={14} cy={-112} rx={16} ry={4} fill="#ffffff" opacity={0.42} transform="rotate(-10 14 -112)" />
+        </g>
+      )}
+      {C.headwear === "scarf" ? null : C.headwear === "none" ? (
+        (C.hair ?? 0) > 0.02 ? null : (
           <ellipse cx={14} cy={-96} rx={16} ry={7} fill="#ffffff" opacity={0.45} transform="rotate(-18 14 -96)" />
         )
       ) : C.headwear === "cap" ? (

@@ -124,6 +124,7 @@ grade, split toning, vignette, grain and thumbnail text/stroke/frame colours). A
 | samundar-mein-1000-dinar | `sea-teal` | sea: stone steps + far pier | warm sun vs grey | white text, teal frame |
 | teen-aadmi-ek-imtihaan | `harvest-amber` | hill village, three valleys of herds | golden afternoon, cloud shadow for the two | cream text, amber frame |
 | laal-patti-aur-cheel | `crimson-sand` | Arab desert camp (black tents) + early Madinah masjid | golden afternoon vs cool morning | cream text, crimson frame |
+| jo-aaj-bhi-dhans-raha-hai | `clay-slate` (hybrid 3D) | old mud-brick town street + stone water trough | crisp late morning, cold after the sinking | cream text, slate stroke, orange frame |
 
 Older films get their preset on their next render (check one still first: their scene grades were tuned without it).
 Ideas still free: misty blue-green hills, night market with lamps, snowy north, golden harvest, rainy city.

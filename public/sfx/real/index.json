@@ -43,5 +43,10 @@
   "desert-bed": "desert-bed.mp3",
   "step-sand": "step-sand.mp3",
   "sand-thud": "sand-thud.mp3",
-  "cloth": "cloth.mp3"
+  "cloth": "cloth.mp3",
+  "water-drop": "water-drop.mp3",
+  "water-splash": "water-splash.mp3",
+  "earth-crack": "earth-crack.mp3",
+  "debris-fall": "debris-fall.mp3",
+  "water-slosh": "water-slosh.mp3"
 }

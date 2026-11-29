@@ -96,7 +96,8 @@ export const House3D: React.FC<{ x: number; z: number; w: number; d?: number; h:
     const m = plaster(tones[0], tones[1], tone * 97 + w);
     m.repeat.set(Math.max(1, w / 3), Math.max(1, h / 3));
     return m;
-  }, [tones, tone, w, h]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tone, w, h]);
   const front = d / 2 + 0.01;
   return (
     <group position={[x, 0, z]} rotation={[0, rot, 0]}>
@@ -194,56 +195,74 @@ export const Trough3D: React.FC<{ x: number; z: number; t: number; shake?: numbe
   );
 };
 
-/** Opening in the ground: a dark jagged hole with cracks (k 0..1 how open; 0 = gone). Flat on the ground at (x, z). */
-export const Crack: React.FC<{ x: number; z: number; k: number; r?: number }> = ({ x, z, k, r = 1.6 }) => {
-  const tex = useMemo(
-    () =>
-      canvasTex(512, 512, (c) => {
-        c.clearRect(0, 0, 512, 512);
-        // cracks
-        c.strokeStyle = "rgba(40,22,10,0.9)";
-        c.lineCap = "round";
-        for (let i = 0; i < 9; i++) {
-          let a = (i / 9) * Math.PI * 2 + rnd(i) * 0.4;
-          let px = 256;
-          let py = 256;
-          c.lineWidth = 7;
-          c.beginPath();
-          c.moveTo(px, py);
-          for (let j = 0; j < 7; j++) {
-            a += (rnd(i * 13 + j) - 0.5) * 0.7;
-            px += Math.cos(a) * 32;
-            py += Math.sin(a) * 32;
-            c.lineTo(px, py);
-            c.lineWidth = Math.max(1.5, 7 - j);
-          }
-          c.stroke();
-        }
-        // hole
-        c.beginPath();
-        for (let i = 0; i <= 40; i++) {
-          const a = (i / 40) * Math.PI * 2;
-          const rr = 120 + (rnd(i * 7) - 0.5) * 40;
-          const px = 256 + Math.cos(a) * rr;
-          const py = 256 + Math.sin(a) * rr * 0.9;
-          if (i === 0) c.moveTo(px, py);
-          else c.lineTo(px, py);
-        }
-        const g = c.createRadialGradient(256, 256, 10, 256, 256, 140);
-        g.addColorStop(0, "#050302");
-        g.addColorStop(0.75, "#1a0e06");
-        g.addColorStop(1, "#4a2e18");
-        c.fillStyle = g;
-        c.fill();
-      }),
-    [],
-  );
-  if (k <= 0.01) return null;
+const crackTex = () =>
+  canvasTex(512, 512, (c) => {
+    c.clearRect(0, 0, 512, 512);
+    c.strokeStyle = "rgba(46,24,10,0.92)";
+    c.lineCap = "round";
+    for (let i = 0; i < 11; i++) {
+      let a = (i / 11) * Math.PI * 2 + rnd(i) * 0.4;
+      let px = 256 + Math.cos(a) * 60;
+      let py = 256 + Math.sin(a) * 60;
+      c.beginPath();
+      c.moveTo(px, py);
+      for (let j = 0; j < 7; j++) {
+        a += (rnd(i * 13 + j) - 0.5) * 0.7;
+        px += Math.cos(a) * 30;
+        py += Math.sin(a) * 30;
+        c.lineWidth = Math.max(1.5, 8 - j);
+        c.lineTo(px, py);
+      }
+      c.stroke();
+    }
+    // lifted lips of broken earth around the centre
+    c.fillStyle = "rgba(120,80,46,0.55)";
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      c.beginPath();
+      c.ellipse(256 + Math.cos(a) * 92, 256 + Math.sin(a) * 84, 22, 10, a, 0, Math.PI * 2);
+      c.fill();
+    }
+  });
+const holeTex = () =>
+  canvasTex(256, 256, (c) => {
+    c.clearRect(0, 0, 256, 256);
+    c.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const rr = 110 + (rnd(i * 7) - 0.5) * 30;
+      const px = 128 + Math.cos(a) * rr;
+      const py = 128 + Math.sin(a) * rr * 0.92;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    const g = c.createRadialGradient(128, 128, 6, 128, 128, 124);
+    g.addColorStop(0, "#030201");
+    g.addColorStop(0.7, "#140a04");
+    g.addColorStop(1, "#4a2e18");
+    c.fillStyle = g;
+    c.fill();
+  });
+
+/** Broken ground at (x, z): cracks spread with `k` (0..1), a dark opening of size `hole` (0..1). Flat on the ground. */
+export const Crack: React.FC<{ x: number; z: number; k: number; hole?: number; r?: number }> = ({ x, z, k, hole = k, r = 1.6 }) => {
+  const ct = useMemo(crackTex, []);
+  const ht = useMemo(holeTex, []);
   return (
-    <mesh position={[x, 0.03, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[r * 2 * k, r * 2 * k, 1]}>
-      <planeGeometry args={[1, 1]} />
-      <meshBasicMaterial map={tex} transparent depthWrite={false} />
-    </mesh>
+    <group position={[x, 0, z]}>
+      {k > 0.01 && (
+        <mesh position={[0, 0.025, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[r * 2.4 * k, r * 2.4 * k, 1]}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial map={ct} transparent depthWrite={false} />
+        </mesh>
+      )}
+      {hole > 0.01 && (
+        <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[r * 0.95 * hole, r * 0.8 * hole, 1]}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial map={ht} transparent depthWrite={false} />
+        </mesh>
+      )}
+    </group>
   );
 };
 

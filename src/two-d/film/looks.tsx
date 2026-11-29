@@ -124,6 +124,20 @@ export const FILM_LOOKS: Record<string, FilmLook> = {
     grain: 0.06,
     thumb: { text: "#fff4e2", stroke: "#3a0610", accent: "#e0283a" },
   },
+  "clay-slate": {
+    about: "terracotta mud walls, slate-blue shadows, crisp midday: town / pride and humility stories",
+    saturate: 1.1,
+    contrast: 1.1,
+    brightness: 1.01,
+    hi: "#ffd2a0",
+    hiK: 0.12,
+    lo: "#1f3550",
+    loK: 0.16,
+    vig: "#0c1626",
+    vigK: 0.5,
+    grain: 0.05,
+    thumb: { text: "#fff2e0", stroke: "#14223a", accent: "#ff6a2a" },
+  },
 };
 
 export const lookOf = (name?: string): FilmLook | null => (name && FILM_LOOKS[name]) || null;

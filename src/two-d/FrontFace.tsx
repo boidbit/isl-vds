@@ -247,6 +247,14 @@ export const MusafirFront: React.FC<{
         ) : (
           <ellipse cx={-26} cy={-96} rx={34} ry={14} fill="#ffffff" opacity={0.5} transform="rotate(-14 -26 -96)" />
         ))}
+      {C.headwear === "none" && C.combed && (C.hair ?? 0) > 0.5 && (
+        <g>
+          <path d="M -112 -30 Q -128 40 -104 84 L -88 74 Q -104 24 -98 -40 Z" fill={C.beard} {...st} />
+          <path d="M 112 -30 Q 128 40 104 84 L 88 74 Q 104 24 98 -40 Z" fill={C.beard} {...st} />
+          <path d="M -90 -96 Q -20 -150 60 -128 M -70 -110 Q 0 -146 86 -112 M 20 -140 Q -40 -110 -96 -60" fill="none" stroke="#ffffff" strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />
+          <ellipse cx={-30} cy={-126} rx={34} ry={7} fill="#ffffff" opacity={0.4} transform="rotate(-12 -30 -126)" />
+        </g>
+      )}
       {C.headwear === "scarf" && <path d="M -118 60 Q -130 -150 0 -150 Q 130 -150 118 60 Q 110 -60 0 -84 Q -110 -60 -118 60 Z" fill={C.turban} {...st} />}
     </g>
   );
