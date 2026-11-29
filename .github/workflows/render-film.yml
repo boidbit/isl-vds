@@ -65,6 +65,8 @@ jobs:
         run: |
           if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
           npx remotion render src/index.ts "$ID" "out/$N.mp4" --crf=18
+          # audio master: -14 LUFS, true peak <= -1.5 dBTP (never fails the render; keeps the original on error)
+          bash scripts/master-audio.sh "out/$N.mp4" || echo "::warning::audio master failed, original audio kept"
           ffmpeg -hide_banner -loglevel error -y -i "out/$N.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
             -c:a aac -b:a 96k -movflags +faststart "out/$N-preview.mp4"
           ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i "out/$N.mp4" -frames:v 1 -vf "scale=480:-2" "out/$N.jpg"
@@ -72,6 +74,8 @@ jobs:
             T="thumb-$FILM"; [ "$L" = ur ] || T="thumb-$FILM-$L"
             npx remotion still src/index.ts "$T" "out/$N-thumb.png"
           fi
+          # automatic QA: loudness, black/white/frozen frames, contact sheet (out/$N-qa.md, out/$N-sheet.jpg)
+          npx tsx scripts/qa-video.ts "out/$N.mp4" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::QA failed"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.film }}-video-${{ matrix.lang }}

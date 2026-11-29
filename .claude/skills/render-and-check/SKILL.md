@@ -23,6 +23,13 @@ Do not poll in a tight loop: check the run status every few minutes (a render ta
 Read only the failing step log (`get_job_logs` with failed-only / tail). Common: "Missing assets" (build it, skill
 `film-assets`), Gemini 429 (quota: wait or use the other key), schema error in film.json.
 
+## 2b. Automatic master + QA (in the workflow, per language)
+- `scripts/master-audio.sh`: two-pass loudnorm to -14 LUFS, true peak <= -1.5 dBTP (video copied untouched).
+- The player already ducks sound effects and ambience under the narration (-4.4 dB).
+- `scripts/qa-video.ts` writes `out/<name>-qa.md` (size, length, LUFS, true peak, black/white flashes, frozen
+  stretches >= 1.5 s) and `out/<name>-sheet.jpg` (a frame every 2 s); the table is also in the run summary.
+  Read the qa.md first; look at the sheet for dead or wrong shots instead of extracting frames by hand.
+
 ## 3. Download + check (artifacts `<id>-video-ur` / `<id>-video-en`: `out/<id>.mp4`, `out/<id>-en.mp4`, voice folders)
 - Length: `ffprobe -show_entries format=duration` (Short ≤ 60 s; tell the owner if longer).
 - Lines: `public/voice/<id>[-en]/timing.json`: every line present, none under 0.5 s or cut off.
