@@ -588,8 +588,8 @@ const SFX: FilmVisuals["sfx"] = [
   s("cow.wav", S1 + 52, 0.35, S1 + 60),
   s("goat.wav", S1 + 62, 0.35, S1 + 70),
   ...[74, 80, 86].map((d) => s("steps-mud.wav", S1 + d, 0.2, S1 + d + 5)),
-  s("knock.wav", S1 + 82, 0.8),
-  s("knock.wav", S1 + 90, 0.8),
+  s("knock.wav", S1 + 82, 0.45),
+  s("knock.wav", S1 + 90, 0.45),
   // 2 three sorrows
   s("village-ambience.mp3", S2, 0.25, S3),
   ...[100, 130, 160].map((d) => s("step.wav", S2 + d, 0.2)),
@@ -615,7 +615,7 @@ const SFX: FilmVisuals["sfx"] = [
   s("goat.wav", S4 + 160, 0.3),
   // 5 the test of the two
   ...[4, 18, 32, 46].map((d) => s("steps-mud.wav", S5 + d, 0.22, S5 + d + 6)),
-  s("knock.wav", S5 + 52, 0.7),
+  s("knock.wav", S5 + 52, 0.42),
   s("door.wav", S5 + 62, 0.45),
   s("camel.wav", S5 + 120, 0.2),
   s("heartbeat.wav", S5 + 180, 0.45, S5 + 240),
@@ -626,7 +626,7 @@ const SFX: FilmVisuals["sfx"] = [
   // 6 the third gate
   s("flock.wav", S6, 0.25, S6 + 90),
   ...[4, 18, 32].map((d) => s("steps-mud.wav", S6 + d, 0.22, S6 + d + 6)),
-  s("knock.wav", S6 + 44, 0.7),
+  s("knock.wav", S6 + 44, 0.42),
   s("door.wav", S6 + 56, 0.45),
   ...[98, 106, 114].map((d) => s("stick-tap.wav", S6 + d, 0.45)),
   s("pad.wav", S6 + 150, 0.3, S6 + 270),
