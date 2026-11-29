@@ -55,7 +55,7 @@ English captions only). The film ends with the signature
 question "Aur aap…?" (skill `story-craft` §5).
 
 ## 7. Render
-- `--gl=angle`. Locally ~8.5 min per 10 s at 1080x1920 (4 cores), so ~50-60 min per 60 s per language. No motion
+- GitHub render uses `--gl=swangle` (software WebGL; plain `angle` fails there with "Error creating WebGL context"). Locally `angle` works, ~8.5 min per 10 s at 1080x1920 (4 cores), so ~50-60 min per 60 s per language. No motion
   blur in 3D (too slow).
 - Before the first 3D film (one-time): the film player gets a 3D layer under the SVG picture, and the GitHub render
   workflow must use gl=angle.
