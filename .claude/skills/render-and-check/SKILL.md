@@ -29,7 +29,7 @@ Read only the failing step log (`get_job_logs` with failed-only / tail). Common:
 - Levels: `ffmpeg -i x.mp4 -af volumedetect -f null -` → max_volume below -1 dB, mean around -16..-20 dB.
   Per-second peaks: `ffmpeg -i x.mp4 -af astats=metadata=1:reset=30,ametadata=print:key=lavfi.astats.Overall.Peak_level -f null -`
   A sound louder than the narration → lower its volume in the film visuals.
-- One frame from the middle of each language to make sure captions are in the right language.
+- One frame from the middle of each language: the Urdu video has no subtitles, the English one has English captions.
 
 ## 4. Report (short Hinglish)
 Run link, both MP4 lengths, any issue fixed, reminder: reference check karke `source.verified: true` karo, phir
