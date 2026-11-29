@@ -34,10 +34,10 @@ const S1 = 0;
 const S2 = 150;
 const S3 = 390;
 const S4 = 620;
-const S5 = 840;
-const S6 = 1040;
-const S7 = 1370;
-const END = 1580;
+const S5 = 820;
+const S6 = 1005;
+const S7 = 1335;
+const END = 1515;
 
 // ------------------------------------------------------------------ helpers
 const L: React.FC<{ cam: Cam; depth: number; blur?: number; children: React.ReactNode }> = ({ cam, depth, blur = 0, children }) => (
@@ -454,14 +454,14 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
     <Close
       f={f}
       a={S4 + 150}
-      b={S4 + 220}
+      b={S5}
       bg={
         <L cam={{ x: 1000, y: 1150, zoom: 1.5 }} depth={1} blur={6}>
           <MudRoom g={1500} t={t} time={0.2} door={0} doorX={200} winX={1300} diyaX={820} />
         </L>
       }
       look={RB}
-      p={fp(f, { eyeOpen: 0.4 + Math.sin(t * 2) * 0.05, brow: -0.9, mouth: "sad", lookY: 0.3, tilt: kf(f, [[S4 + 150, 6], [S4 + 220, 9]]) }, 6)}
+      p={fp(f, { eyeOpen: 0.4 + Math.sin(t * 2) * 0.05, brow: -0.9, mouth: "sad", lookY: 0.3, tilt: kf(f, [[S4 + 150, 6], [S5, 9]]) }, 6)}
       push={[1.84, 1.96]}
       y={1530}
       tint="#c4d2e6"
@@ -489,13 +489,13 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
       </Workshop>
     );
   }
-  if (l < 125) {
+  if (l < 120) {
     // insert: his trembling hand grips the plane... it lifts a little and drops (TAK)
-    const reachK = kf(l, [[60, 0], [84, 1]], ease);
-    const lift = kf(l, [[86, 0], [98, 1], [102, 0]], (v) => v);
-    const dropped = l >= 102;
+    const reachK = kf(l, [[60, 0], [82, 1]], ease);
+    const lift = kf(l, [[84, 0], [95, 1], [99, 0]], (v) => v);
+    const dropped = l >= 99;
     const tremble = Math.sin(f * 2.1) * 4 + Math.sin(f * 3.7) * 2;
-    const sh = shake(l, 102, 16, 12);
+    const sh = shake(l, 99, 16, 12);
     const ry = 1240 - lift * 70 + (dropped ? 0 : tremble);
     return (
       <g transform={`translate(${sh.x} ${sh.y})`}>
@@ -511,15 +511,15 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
       </g>
     );
   }
-  if (l < 175) {
+  if (l < 162) {
     return (
       <Close
         f={f}
-        a={S5 + 125}
-        b={S5 + 175}
+        a={S5 + 120}
+        b={S5 + 162}
         bg={workshopCloseBg(f, 1100, 0.7, 0.2)}
         look={RB}
-        p={fp(f, { brow: -0.95, mouth: "sad", lookY: 0.6, tilt: 4, hands: "dua", handsUp: 0.55 + Math.sin(f * 2.2) * 0.02, tear: kf(l, [[132, 0], [175, 1]], lin) }, 6)}
+        p={fp(f, { brow: -0.95, mouth: "sad", lookY: 0.6, tilt: 4, hands: "dua", handsUp: 0.55 + Math.sin(f * 2.2) * 0.02, tear: kf(l, [[126, 0], [162, 1]], lin) }, 6)}
         push={[1.8, 1.95]}
         y={1510}
         tint="#f0dcc8"
@@ -531,8 +531,8 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
   return (
     <Close
       f={f}
-      a={S5 + 175}
-      b={S5 + 200}
+      a={S5 + 162}
+      b={S6}
       bg={workshopCloseBg(f, 700, 0.7, 0.2)}
       look={IU}
       p={fp(f, { brow: -0.6, mouth: "sad", lookX: 0.4, lookY: 0.2, tilt: -4, turn: 0.3 }, 8)}
@@ -560,18 +560,46 @@ const Scene6: React.FC<{ f: number }> = ({ f }) => {
       </Workshop>
     );
   }
-  if (l < 260) {
+  if (l < 140) {
     // the glass glows; slow crane; light from above (no figure, only narration)
-    const k = kf(l, [[80, 0], [260, 1]], lin);
+    const k = kf(l, [[80, 0], [140, 1]], lin);
     return (
       <>
         {workshopCloseBg(f, 760, 0.8, 0)}
         <rect x={0} y={0} width={VW} height={VH} fill="#1a0e06" opacity={0.3} />
         <LightRays x={700} y={-300} t={t} o={0.2 + k * 0.1} />
-        <Hourglass x={540} y={mix(940, 880, k)} s={mix(2.1, 2.35, k)} t={t} sand={0} flow={0} glow={0.5 + k * 0.5} />
+        <Hourglass x={540} y={mix(960, 900, k)} s={mix(2.0, 2.25, k)} t={t} sand={0} flow={0} glow={0.5 + k * 0.4} />
         <DustMotes t={t} x={0} y={200} w={VW} h={1500} n={30} o={0.75} />
-        <LightLeak k={0.2 + k * 0.2} t={t} w={VW} h={VH} />
+        <LightLeak k={0.2 + k * 0.15} t={t} w={VW} h={VH} />
         <Grade tint="#ffe0b0" k={0.2} vig={0.5} />
+      </>
+    );
+  }
+  if (l < 200) {
+    // Rehan at the shelf in the light, low angle, he looks up; crane up
+    const k = kf(l, [[140, 0], [200, 1]], ease);
+    const cam: Cam = { x: GLASS.x - 150, y: mix(1300, 1220, k), zoom: mix(2.4, 2.2, k), rot: 1.5 };
+    const p = pose(f, { armF: [mix(60, 150, k), 20], armB: [-6, 10], lean: -2, headTilt: mix(-6, -18, k), brow: -0.4, mouth: "sad", look: 0.6 }, 3);
+    return (
+      <>
+        <Workshop cam={cam} f={f} warm={0.9} sand={0} stack={8} bench={false}>
+          <Musafir x={GLASS.x - 200} y={G} look={RB} pose={p} light="l" />
+        </Workshop>
+        <LightRays x={GLASS.x - 200} y={-300} t={t} o={0.2} />
+        <LightLeak k={0.25} t={t} w={VW} h={VH} />
+      </>
+    );
+  }
+  if (l < 260) {
+    // macro: the empty top bulb, tilted, the last grain resting; slow orbit
+    const k = kf(l, [[200, 0], [260, 1]], lin);
+    return (
+      <>
+        {workshopCloseBg(f, 900, 0.8, 0)}
+        <rect x={0} y={0} width={VW} height={VH} fill="#1a0e06" opacity={0.35} />
+        <Hourglass x={mix(500, 580, k)} y={1250} s={mix(4.6, 5.0, k)} t={t} sand={0} flow={0} rot={mix(-6, 4, k)} glow={0.8} />
+        <DustMotes t={t} x={0} y={200} w={VW} h={1500} n={26} o={0.7} />
+        <Grade tint="#ffe0b0" k={0.2} vig={0.6} />
       </>
     );
   }
@@ -669,16 +697,16 @@ const SFX: FilmVisuals["sfx"] = [
   s("chisel.wav", S4 + 8, 0.25, S4 + 70),
   s("whoosh.wav", S4 + 40, 0.5),
   s("chime.wav", S4 + 56, 0.2),
-  s("breeze.wav", S4 + 76, 0.4, S4 + 220),
-  s("heartbeat-slow.wav", S4 + 150, 0.4, S4 + 220),
+  s("breeze.wav", S4 + 76, 0.4, S5),
+  s("heartbeat-slow.wav", S4 + 150, 0.4, S5),
   // 5 he walks in, the plane falls
   ...[6, 26, 46].map((d) => s("step-sand.wav", S5 + d, 0.25)),
   s("chisel.wav", S5, 0.3, S5 + 58),
   s("cloth.wav", S5 + 62, 0.3),
-  s("heartbeat-slow.wav", S5 + 70, 0.4, S5 + 125),
-  s("tak.wav", S5 + 102, 0.7),
-  s("impact.wav", S5 + 102, 0.25),
-  s("pad.wav", S5 + 125, 0.25, S5 + 200),
+  s("heartbeat-slow.wav", S5 + 70, 0.4, S5 + 120),
+  s("tak.wav", S5 + 99, 0.7),
+  s("impact.wav", S5 + 99, 0.25),
+  s("pad.wav", S5 + 120, 0.25, S6),
   // 6 replay, the glow, sehat, fursat
   s("rewind.wav", S6, 0.3),
   s("heartbeat-slow.wav", S6, 0.35, S6 + 45),

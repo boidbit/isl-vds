@@ -92,7 +92,6 @@
     },
     {
       "id": "s6-reveal",
-      "subtitleMax": 0.72,
       "lines": [
         { "text": "Pata hai woh do khazane kya the?", "voiceText": "पता है वो दो ख़ज़ाने क्या थे?", "en": { "text": "Do you know what those two treasures were?" } },
         { "text": "Rasoolullah ﷺ ne bataya… do nematein hain jinmein bahut se log ghaate mein hain… sehat aur fursat.", "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया… दो नेमतें हैं जिनमें बहुत से लोग घाटे में हैं… सेहत और फ़ुरसत।", "en": { "text": "The Messenger of Allah ﷺ said… there are two blessings many people lose out on… health and free time.", "voiceText": "The Messenger of Allah, peace be upon him, said… there are two blessings many people lose out on… health and free time." } }
