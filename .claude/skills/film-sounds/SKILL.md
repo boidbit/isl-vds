@@ -33,5 +33,5 @@ plus `ambience`. Volumes: bed 0.25-0.4, one-shot 0.5-0.8, hit 0.8-1. Voice must 
   creak, waves, birds): it stops there with a 0.25 s fade (`dur` in seconds also works).
 - Long beds: one long CC0 recording (20-30 s, `--max 30`) as `ambience` (loops) instead of the same 6 s clip again
   and again (the repeat is audible). Keep it low (0.1-0.18) and add scene-specific cues on top.
-- Real recordings are loud: after a render check peaks; any cue that hits > -1 dB gets its volume lowered
-  (saw/coins needed ~0.3-0.5).
+- The render masters the audio (-14 LUFS, true peak <= -1.5 dBTP) and the player ducks effects under the voice,
+  so levels are safe; still keep hits 0.3-0.6 so they do not drown the narration before the master.

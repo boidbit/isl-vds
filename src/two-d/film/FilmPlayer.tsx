@@ -17,6 +17,19 @@ const usePlan = (filmId: string, timing: Timing | null, lang: Lang = "ur") => {
   return useMemo(() => ({ film, visuals, plan: planFilm(film, visuals, timing, lang) }), [film, visuals, timing, lang]);
 };
 
+/** Sound effects and ambience dip under the narration (ducking, -4.4 dB with short ramps) so the voice stays on top. */
+const DUCK = 0.6;
+const RAMP = 5;
+const duckAt = (spans: [number, number][], frame: number) => {
+  let d = 1;
+  for (const [a, b] of spans) {
+    if (frame < a - RAMP || frame > b + RAMP) continue;
+    const k = frame < a ? (a - frame) / RAMP : frame > b ? (frame - b) / RAMP : 0;
+    d = Math.min(d, DUCK + (1 - DUCK) * k);
+  }
+  return d;
+};
+
 const sceneAt = (scenes: PlannedScene[], frame: number) => scenes.find((s) => frame >= s.start && frame < s.start + s.duration) ?? scenes[scenes.length - 1];
 
 const makeCtx = (scene: PlannedScene, local: number): SceneCtx => {
@@ -62,6 +75,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
   const local = frame - scene.start;
   const nominal = localToNominal(scene, local);
   const look = lookOf(film.look);
+  const speech = useMemo(() => plan.scenes.flatMap((sc) => sc.lines.map((l): [number, number] => [sc.start + l.from, sc.start + l.from + l.frames])), [plan]);
   const end = plan.totalFrames;
   // Shorts loop: no black at the start/end; the last frames blend into frame 0 so the replay is seamless.
   const loop = short && film.loopEnding;
@@ -81,7 +95,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {visuals.ambience && <Audio src={staticFile(sfxPath(visuals.ambience.file))} volume={visuals.ambience.volume} loop />}
+      {visuals.ambience && <Audio src={staticFile(sfxPath(visuals.ambience.file))} volume={(f) => visuals.ambience!.volume * duckAt(speech, f)} loop />}
       {visuals.sfx.map((s, i) => {
         const at = nominalToActual(plan.scenes, s.at);
         if (at === null) return null;
@@ -93,7 +107,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
               src={staticFile(sfxPath(s.file))}
               volume={(f) => {
                 const fade = Math.max(1, film.fps * (s.fade ?? 0.25));
-                return s.volume * Math.max(0, Math.min(1, (len - f) / fade));
+                return s.volume * Math.max(0, Math.min(1, (len - f) / fade)) * duckAt(speech, at + f);
               }}
             />
           </Sequence>
