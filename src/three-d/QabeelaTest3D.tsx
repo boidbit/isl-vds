@@ -12,20 +12,21 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as PP from "postprocessing";
 import * as THREE from "three";
 import { BlurDefs } from "../two-d/film/BlurDefs";
-import { LookGrade, lookOf } from "../two-d/film/looks";
 import { sfxPath } from "../two-d/film/sfx";
 import { captionChunks, type PlannedLine } from "../two-d/film/timeline";
 import { blink, VH, VW } from "../two-d/kit";
 import { BASE_POSE, foreAngle, LOOKS, Musafir, type MusafirPose } from "../two-d/Musafir";
 import { Cheel, DryShrub } from "../two-d/library/Desert";
+import { DustMotes } from "../two-d/library/Courtyard";
+import { Birds } from "../two-d/library/Village";
 import { Goat, Matka } from "../two-d/library/Village";
 import { Camel } from "../two-d/library/Farm";
 import { Palm } from "../two-d/Scenery";
 
 export const TEST3D_FRAMES = 300;
 const FOV = 42;
-const SUN = new THREE.Vector3(-0.45, 0.32, -0.83).normalize();
-const FOG = "#f2cfa2";
+const SUN = new THREE.Vector3(-0.6, 0.32, 0.74).normalize();
+const FOG = "#f6d6ad";
 
 // ------------------------------------------------------------------ camera per shot
 type CamKey = { pos: [number, number, number]; at: [number, number, number] };
@@ -34,6 +35,7 @@ const mixV = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] 
 const seg = (f: number, a: number, b: number, e = ease) => e(Math.max(0, Math.min(1, (f - a) / (b - a))));
 
 // actors' paths (meters, y up, camera looks toward -z)
+const kidX = (f: number) => 8.5 - ((f * 0.05) % 6);
 const kWalkX = (f: number) => interpolate(f, [62, 170], [-8.6, -1.4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const GIRL0: [number, number, number] = [0.6, 0, -3.5];
 const girlPos = (f: number): [number, number, number] => {
@@ -73,7 +75,7 @@ const camAt = (f: number): CamKey => {
   }
   // close on her, then tilt up to the kite circling in the sky
   const g = girlPos(f);
-  const up = seg(f, 258, 296) * 0.6;
+  const up = seg(f, 258, 296) * 0.42;
   return { pos: mixV([g[0] + 0.9, 0.62, g[2] + 2.7], [g[0] + 0.6, 0.45, g[2] + 3.2], seg(f, 232, 300, (v) => v)), at: mixV([g[0], 0.6, g[2]], kitePos(f), up) };
 };
 
@@ -110,7 +112,7 @@ const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => 
   t.anisotropy = 4;
   return t;
 };
-const tentTex = (base: string, stripe: string) =>
+const tentTex = (base: string, stripes: string[]) =>
   canvasTex(256, 256, (c) => {
     c.fillStyle = base;
     c.fillRect(0, 0, 256, 256);
@@ -118,12 +120,22 @@ const tentTex = (base: string, stripe: string) =>
       c.fillStyle = `rgba(255,255,255,${Math.random() * 0.05})`;
       c.fillRect(Math.random() * 256, Math.random() * 256, 3, 1);
     }
-    [40, 52, 150, 162, 232].forEach((y, i) => {
-      c.fillStyle = stripe;
-      c.globalAlpha = i % 2 ? 0.5 : 0.8;
-      c.fillRect(0, y, 256, i % 2 ? 4 : 8);
+    // woven bands: wide colour band with thin cream lines + a zigzag row
+    [36, 150].forEach((y, k) => {
+      c.fillStyle = stripes[k % stripes.length];
+      c.fillRect(0, y, 256, 18);
+      c.fillStyle = "#f2e2c0";
+      c.fillRect(0, y - 4, 256, 3);
+      c.fillRect(0, y + 19, 256, 3);
+      c.fillStyle = stripes[(k + 1) % stripes.length];
+      for (let x = 0; x < 256; x += 16) {
+        c.beginPath();
+        c.moveTo(x, y + 14);
+        c.lineTo(x + 8, y + 4);
+        c.lineTo(x + 16, y + 14);
+        c.fill();
+      }
     });
-    c.globalAlpha = 1;
   });
 const rugTex = () =>
   canvasTex(128, 128, (c) => {
@@ -162,9 +174,9 @@ const Ground: React.FC = () => {
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position as THREE.BufferAttribute;
     const col: number[] = [];
-    const a = new THREE.Color("#e9b679");
-    const b = new THREE.Color("#f6d3a0");
-    const d = new THREE.Color("#c98d55");
+    const a = new THREE.Color("#f0a85e");
+    const b = new THREE.Color("#ffd396");
+    const d = new THREE.Color("#d98a44");
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
@@ -191,7 +203,7 @@ const Sky: React.FC = () => {
         side: THREE.BackSide,
         depthWrite: false,
         fog: false,
-        uniforms: { top: { value: new THREE.Color("#4f86cf") }, mid: { value: new THREE.Color("#a9c6e6") }, low: { value: new THREE.Color("#f6dcb6") }, sun: { value: SUN } },
+        uniforms: { top: { value: new THREE.Color("#1f64d0") }, mid: { value: new THREE.Color("#6fb0f0") }, low: { value: new THREE.Color("#ffdcae") }, sun: { value: SUN } },
         vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
         fragmentShader:
           "uniform vec3 top; uniform vec3 mid; uniform vec3 low; uniform vec3 sun; varying vec3 vDir; void main(){ float h = clamp(vDir.y,0.0,1.0); vec3 c = mix(low, mid, smoothstep(0.0,0.18,h)); c = mix(c, top, smoothstep(0.18,0.7,h)); float s = max(dot(normalize(vDir), sun),0.0); c += vec3(1.0,0.85,0.55)*pow(s,40.0)*0.6 + vec3(1.0,0.95,0.8)*pow(s,900.0)*2.0; gl_FragColor = vec4(c,1.0); }",
@@ -228,7 +240,7 @@ const Clouds: React.FC<{ t: number }> = ({ t }) => (
 /** Bedouin goat-hair tent: ridge with poles, sagging roof sloping to front/back, closed back + sides, open front. */
 const Tent3D: React.FC<{ x: number; z: number; w: number; d: number; h: number; rot?: number; tone?: "black" | "brown"; t: number }> = ({ x, z, w, d, h, rot = 0, tone = "black", t }) => {
   const base = tone === "black" ? "#2c231c" : "#6a4a32";
-  const tex = useMemo(() => tentTex(base, "#d9c4a0"), [base]);
+  const tex = useMemo(() => tentTex(base, tone === "black" ? ["#c8302a", "#f0a030", "#1f8a8a"] : ["#1f6aa8", "#e0b040", "#c8302a"]), [base, tone]);
   const poles = [-w / 3, 0, w / 3];
   const edge = h * 0.5;
   const ridge = (px: number) => h * (0.84 + 0.16 * Math.max(...poles.map((p) => Math.exp(-(((px - p) / 0.7) ** 2))))) * (1 - 0.25 * (Math.abs(px) / (w / 2)) ** 4);
@@ -426,6 +438,62 @@ const Pot3D: React.FC<{ x: number; z: number; s?: number }> = ({ x, z, s = 1 }) 
   );
 };
 
+const ClothLine3D: React.FC<{ a: [number, number]; b: [number, number]; t: number }> = ({ a, b, t }) => {
+  const cols = ["#e0382e", "#f2b632", "#2a8fd0", "#7a3aa8", "#2aa06a", "#ff7a2a"];
+  const n = 5;
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return (
+    <group>
+      {[a, b].map(([x, z], i) => (
+        <mesh key={i} position={[x, 1.1, z]} castShadow>
+          <cylinderGeometry args={[0.04, 0.05, 2.2, 6]} />
+          <meshStandardMaterial color="#6e4a2e" />
+        </mesh>
+      ))}
+      <Rope a={[a[0], 2.1, a[1]]} b={[b[0], 2.1, b[1]]} />
+      {Array.from({ length: n }, (_, i) => {
+        const k = (i + 0.5) / n;
+        const x = a[0] + (b[0] - a[0]) * k;
+        const z = a[1] + (b[1] - a[1]) * k;
+        return (
+          <mesh key={i} position={[x, 1.65, z]} rotation={[Math.sin(t * 2.4 + i) * 0.18, -ang, 0]} castShadow>
+            <planeGeometry args={[(len / n) * 0.8, 0.85]} />
+            <meshStandardMaterial color={cols[i % cols.length]} side={THREE.DoubleSide} roughness={0.9} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+const Banner: React.FC<{ x: number; z: number; h: number; color: string; t: number }> = ({ x, z, h, color, t }) => (
+  <group position={[x, 0, z]}>
+    <mesh position={[0, h / 2 + 0.4, 0]} castShadow>
+      <cylinderGeometry args={[0.025, 0.03, h + 0.8, 6]} />
+      <meshStandardMaterial color="#5a3a22" />
+    </mesh>
+    <mesh position={[0.28, h + 0.55, 0]} rotation={[0, Math.sin(t * 3) * 0.35, 0]}>
+      <planeGeometry args={[0.56, 0.32]} />
+      <meshStandardMaterial color={color} side={THREE.DoubleSide} emissive={color} emissiveIntensity={0.15} />
+    </mesh>
+  </group>
+);
+
+const Smoke: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
+  <group position={[x, 0, z]}>
+    {Array.from({ length: 6 }, (_, i) => {
+      const k = ((t * 0.35 + i / 6) % 1 + 1) % 1;
+      return (
+        <mesh key={i} position={[Math.sin(i * 2 + t) * 0.15 + k * 0.5, 0.8 + k * 2.6, 0]} scale={0.12 + k * 0.32}>
+          <sphereGeometry args={[1, 10, 8]} />
+          <meshBasicMaterial color="#efe6dc" transparent opacity={0.16 * (1 - k)} depthWrite={false} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
 /** Soft round contact shadow under a cut-out. */
 const Blob: React.FC<{ x: number; z: number; r: number }> = ({ x, z, r }) => (
   <mesh position={[x, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[r, r * 0.6, 1]}>
@@ -457,8 +525,10 @@ const PostFX: React.FC<{ focus: [number, number, number]; range: number }> = ({ 
     const bloom = new PP.BloomEffect({ intensity: 0.45, luminanceThreshold: 0.8, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 });
     const tone = new PP.ToneMappingEffect({ mode: PP.ToneMappingMode.ACES_FILMIC });
     const smaa = new PP.SMAAEffect();
+    const hue = new PP.HueSaturationEffect({ saturation: 0.28 });
+    const bc = new PP.BrightnessContrastEffect({ brightness: 0.02, contrast: 0.14 });
     composer.addPass(new PP.EffectPass(camera, dof));
-    composer.addPass(new PP.EffectPass(camera, bloom, tone, smaa));
+    composer.addPass(new PP.EffectPass(camera, bloom, tone, hue, bc, smaa));
     return { composer, dof };
   }, [gl, scene, camera]);
   const size = gl.getSize(new THREE.Vector2());
@@ -474,7 +544,7 @@ const PostFX: React.FC<{ focus: [number, number, number]; range: number }> = ({ 
 const World: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const gl = useThree((s) => s.gl);
-  gl.toneMappingExposure = 1.35;
+  gl.toneMappingExposure = 1.25;
   gl.shadowMap.type = THREE.VSMShadowMap;
   const sunPos = SUN.clone().multiplyScalar(60);
   const c = camAt(f);
@@ -483,9 +553,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
   const range = f < 70 ? 14 : f < 160 ? 3.5 : 2.2;
   return (
     <>
-      <fog attach="fog" args={[FOG, 60, 420]} />
+      <fog attach="fog" args={[FOG, 90, 650]} />
       <CameraRig f={f} />
-      <hemisphereLight args={["#b8d4ff", "#e0aa70", 1.1]} />
+      <hemisphereLight args={["#9cc8ff", "#f0a868", 1.0]} />
       <directionalLight
         position={[sunPos.x + c.at[0], sunPos.y, sunPos.z + c.at[2]]}
         target-position={[c.at[0], 0, c.at[2]]}
@@ -526,6 +596,19 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <Pot3D x={2.9} z={-3.2} s={1.1} />
       <Pot3D x={3.4} z={-3.5} s={0.8} />
       <Pot3D x={-5.4} z={-0.6} s={0.9} />
+      <ClothLine3D a={[4.6, -1.2]} b={[8.4, -3.4]} t={t} />
+      <ClothLine3D a={[-9.5, -2.6]} b={[-6.2, -4.6]} t={t + 1.5} />
+      <Smoke x={-4.4} z={-1.3} t={t} />
+      {[
+        [-2.7, -3.7],
+        [2.7, -3.7],
+        [-11, -9.8],
+        [12, -13],
+      ].map(([x, z], i) => (
+        <Banner key={i} x={x} z={z} h={i < 2 ? 2.6 : 2.4} color={["#d8302a", "#f0b030", "#1f8aa8", "#e0503a"][i]} t={t + i} />
+      ))}
+      <Pot3D x={-1.6} z={-3.4} s={0.7} />
+      <Pot3D x={5.2} z={-1.0} s={0.9} />
       {/* contact shadows under the cut-outs */}
       <Blob x={kWalkX(f) + 0.05} z={1.5} r={0.42} />
       <Blob x={g[0]} z={g[2]} r={0.28} />
@@ -533,6 +616,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <Blob x={-2.6} z={-3.6} r={0.55} />
       <Blob x={-9} z={-7.5} r={1.1} />
       <Blob x={4.4} z={0.2} r={0.45} />
+      <Blob x={6.2} z={-0.6} r={0.4} />
+      <Blob x={5.4} z={1.4} r={0.4} />
+      <Blob x={kidX(f)} z={0.9} r={0.3} />
       <PostFX focus={focus} range={range} />
     </>
   );
@@ -553,7 +639,10 @@ const CutOuts: React.FC<{ f: number }> = ({ f }) => {
   const twirl = f > 236 && f < 262;
   const gp = pose(f, twirl ? { armF: [160, 10], armB: [150, 10], mouth: "smile", brow: 0.6 } : { walk: walking ? 1 : 0, step: g[0] * 7, armF: [60, 30], armB: [-20, 20], mouth: "smile", brow: 0.5 }, 11);
   const cuts: Cut[] = [
-    { key: "camel", at: [-9, 0, -7.5], h: 2.2, draw: (s) => <Camel x={0} y={0} t={t} s={s * 0.0036} saddle={false} /> },
+    { key: "camel", at: [-9, 0, -7.5], h: 2.2, draw: (s) => <Camel x={0} y={0} t={t} s={s * 0.0036} saddle /> },
+    { key: "goat2", at: [6.2, 0, -0.6], h: 0.7, draw: (s) => <Goat x={0} y={0} t={t + 1} s={s * 0.0042} coat="white" graze={0.4} /> },
+    { key: "goat3", at: [5.4, 0, 1.4], h: 0.7, draw: (s) => <Goat x={0} y={0} t={t + 2} s={s * 0.0042} flip coat="black" graze={0.9} /> },
+    { key: "kid", at: [kidX(f), 0, 0.9], h: 1.0, draw: (s) => <Musafir x={0} y={0} scale={s / 370} flip look={LOOKS.bachcha} pose={pose(f, { walk: 1, step: f / 3, armF: [70, 20], armB: [40, 20], mouth: "smile", brow: 0.5 }, 21)} light="r" noShadow /> },
     { key: "aunt", at: [-5.6, 0, -1.6], h: 1.6, draw: (s) => <Musafir x={0} y={0} scale={s / 370} look={LOOKS.maa} pose={pose(f, { kneel: 1, lean: 14, armF: [52 + Math.sin(t * 3) * 10, 34], armB: [22, 30], headTilt: 10 }, 7)} light="r" noShadow /> },
     { key: "sardar", at: [-2.6, 0, -3.6], h: 1.75, draw: (s) => <Musafir x={0} y={0} scale={s / 370} look={LOOKS.sardar} pose={pose(f, { kneel: 1, lean: 6, armF: [44 + Math.sin(t * 2.2) * 16, 40], armB: [20, 30], look: 0.7 }, 12)} light="r" noShadow /> },
     { key: "goat", at: [4.4, 0, 0.2], h: 0.8, draw: (s) => <Goat x={0} y={0} t={t} s={s * 0.0042} flip graze={0.7} coat="brown" /> },
@@ -609,6 +698,33 @@ const CutOuts: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** Things in the air so no frame feels empty: a flock of birds, golden dust in the light, soft foreground near the lens. */
+const AirLife: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30;
+  const close = f >= 160;
+  return (
+    <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
+      <BlurDefs />
+      <g transform="scale(1.6)">
+        <Birds t={t} x={f < 70 ? 120 : 260} y={f < 70 ? 150 : 210} n={6} />
+      </g>
+      <g style={{ mixBlendMode: "screen" }}>
+        <DustMotes t={t} x={0} y={300} w={VW} h={1300} n={34} o={0.75} />
+      </g>
+      {close && (
+        <g filter="url(#blur8)">
+          <DryShrub x={60} y={VH + 30} s={3.6} t={t} />
+          <DryShrub x={VW - 40} y={VH + 60} s={3.2} t={t + 1} />
+          <g transform={`translate(${VW - 120} ${VH - 120}) scale(2.4)`}>
+            <path d="M -60 0 Q -80 -90 -30 -120 L 30 -120 Q 80 -90 60 0 Z" fill="#c4582e" />
+            <path d="M -40 -110 Q 0 -100 40 -110" stroke="#e8904e" strokeWidth={10} fill="none" />
+          </g>
+        </g>
+      )}
+    </svg>
+  );
+};
+
 // ------------------------------------------------------------------ voice + captions exactly like the films
 const LINES: PlannedLine[] = [
   { speaker: "narrator", text: "Woh kabhi ek Arab qabeele ki kaneez thi… azaad hui, magar unhi ke saath rahi.", from: 9, frames: 153, file: "test3d/s3-qabeela-0.wav", env: [] },
@@ -651,7 +767,6 @@ const s = (file: string, at: number, volume: number, dur = 6) => (
 
 export const QabeelaTest3D: React.FC = () => {
   const f = useCurrentFrame();
-  const look = lookOf("crimson-sand");
   return (
     <AbsoluteFill style={{ background: FOG }}>
       <Audio src={staticFile(sfxPath("sfx/desert-bed.wav"))} volume={0.14} loop />
@@ -668,14 +783,15 @@ export const QabeelaTest3D: React.FC = () => {
       {s("children-play.wav", 172, 0.14, 4)}
       {s("shimmer.wav", 238, 0.3, 2)}
       {s("kite-cry.wav", 272, 0.3, 1)}
-      <LookGrade look={look} frame={f} w={VW} h={VH}>
+      <AbsoluteFill>
         <AbsoluteFill>
           <ThreeCanvas width={VW} height={VH} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: FOV, near: 0.05, far: 1500, position: [0, 2, 8] }}>
             <World f={f} />
           </ThreeCanvas>
         </AbsoluteFill>
         <CutOuts f={f} />
-      </LookGrade>
+        <AirLife f={f} />
+      </AbsoluteFill>
       <Caption f={f} />
     </AbsoluteFill>
   );
