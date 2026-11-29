@@ -21,6 +21,11 @@ export type SceneVisual = {
   nominal: [number, number];
   render: (nominalFrame: number, ctx: SceneCtx) => React.ReactNode;
   /**
+   * Optional 3D world (skill `hybrid-3d`): three.js nodes drawn in a ThreeCanvas UNDER the SVG picture, with the
+   * same nominal frame. `render` then draws only the 2D cut-outs, foreground and air life (no full-frame background).
+   */
+  world?: (nominalFrame: number, ctx: SceneCtx) => React.ReactNode;
+  /**
    * Optional: nominal frame where each spoken line (by index) starts. The player then stretches the scene piece by
    * piece so that a cut planned at that nominal frame lands exactly when the line starts (null = no anchor).
    */

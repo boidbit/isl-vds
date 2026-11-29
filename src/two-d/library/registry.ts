@@ -216,4 +216,11 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "spindle": { description: "Desert.tsx Spindle: hanging drop spindle (takli) with wool cop, thread sways, whorl spins", tags: ["prop"], builtFor: "laal-patti-aur-cheel" },
   "masjid-court": { description: "Masjid.tsx MasjidCourt + MasjidFloor: early Madinah masjid courtyard: date palms beyond a mud-brick wall, palm-leaf roof on palm-trunk pillars, shade + light shafts through the gaps, pebbled floor; warm 0 morning..1 golden. Places only, no figures", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
   "masjid-gate": { description: "Masjid.tsx MasjidGate: the masjid from outside: mud-brick wall, doorway with palm-beam lintel and an open door, light spilling out (glow), palm roof over the wall, date palms", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
+  // "Aabid ki kasam" (first hybrid-3d film): 3D set pieces in src/three-d/library/, cast in LOOKS
+  "three-night-town": { description: "3D (src/three-d/library/NightTown.tsx): night stone town: NightSky (indigo gradient, stars, moon, dawn 0..1), NightClouds, NightLights (moon + fill, shadows), Street (cobbles), StoneHouse / TownRows (flat roofs, warm windows lit 0..1, doors open 0..1), far city wall + hills, Porch with prayer mat, LowWall, HangingCloth, WallLamp", tags: ["place", "3d", "night"], builtFor: "aabid-ki-kasam" },
+  "three-diya": { description: "3D Diya3D: clay oil lamp, flickering flame (flame 0..1, 0 = out) + warm point light", tags: ["prop", "3d", "light"], builtFor: "aabid-ki-kasam" },
+  "three-grave": { description: "3D Grave3D: earth mound + headstone; bloom 0..1 small flowers grow; dry = dead twig", tags: ["prop", "3d"], builtFor: "aabid-ki-kasam" },
+  "three-dead-tree": { description: "3D DeadTree3D: bare old tree, branches sway", tags: ["prop", "3d", "nature"], builtFor: "aabid-ki-kasam" },
+  "aabid": { description: "Worshipper: white kurta, grey-brown shawl, white cap, full dark beard, long face, stern brows (LOOKS)", tags: ["character", "man"], builtFor: "aabid-ki-kasam" },
+  "bhai": { description: "Younger man: dark teal kurta, maroon sash, short goatee, round face, full dark hair, no headwear (LOOKS)", tags: ["character", "man"], builtFor: "aabid-ki-kasam" },
 };
