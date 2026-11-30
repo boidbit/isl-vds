@@ -75,7 +75,7 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           for d in dl/plate-*; do
             name=${d#dl/plate-}
-            film=$(jq -r --arg n "$name" '.[] | select(($n | startswith(.film + "-"))) | .film' blender/plates/plates.json | head -1)
+            film=$(jq -r --arg n "$name" '.[] | .film as $f | select($n | startswith($f + "-")) | $f' blender/plates/plates.json | head -1)
             mkdir -p public/plates/$film
             for png in $d/*.png; do
               shot=$(basename "$png" .png)
