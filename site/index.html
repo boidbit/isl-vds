@@ -65,6 +65,10 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{background:var(--chip);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--accent)}
 .empty{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--muted)}
+.ideas{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.idea{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.idea b{display:block}.idea p{margin:4px 0 8px;color:var(--muted);font-size:13px;white-space:pre-wrap;max-height:4.5em;overflow:hidden}
+.idea .row{margin-top:6px}.idea .row button,.idea .row .btn{padding:6px 10px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;transition:.25s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media (max-width:520px){.grid{grid-template-columns:1fr} video{width:120px} h1{font-size:24px}}
@@ -92,6 +96,17 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
       <button id="copyClaude">Copy karke Claude kholo</button>
     </div>
     <div class="hint">Issue save hone ke baad naye Claude chat mein likho: <b>"issue #N wali script banao"</b>, ya seedha script paste kar do. Preview dekhne ke baad Claude push karega, phir neeche "Render" dabao.</div>
+  </details>
+
+  <details class="panel" id="ideaPanel">
+    <summary>💡 Ideas (baad ke liye)</summary>
+    <label for="ideaTitle">Idea ka naam</label>
+    <input id="ideaTitle" placeholder="Sulaiman (AS) aur chinti">
+    <label for="ideaText">Details (kahani, source, visuals: jo yaad aaye)</label>
+    <textarea id="ideaText" style="min-height:110px" placeholder="Quran 27:18 ... chinti ki nazar se ..."></textarea>
+    <div class="row"><button class="primary" id="saveIdea">Idea save karo</button></div>
+    <div class="hint">Idea GitHub issue <code>idea: …</code> ban kar save hota hai. Baad mein idea ke paas <b>"Claude ko do"</b> dabao, ya chat mein likho <b>"idea #N par kaam karo"</b>.</div>
+    <ul class="ideas" id="ideaList"><li class="hint">Load ho raha hai…</li></ul>
   </details>
 
   <div class="toolbar">
@@ -256,6 +271,32 @@ $("#copyClaude").onclick = async () => {
   await copy((id ? `Film id: ${id}\n\n` : "") + s, "Copy ho gaya: Claude mein paste karo");
   window.open("https://claude.ai/code", "_blank");
 };
+$("#saveIdea").onclick = async () => {
+  const t = $("#ideaTitle").value.trim(), d = $("#ideaText").value.trim();
+  if (!t && !d) return toast("Pehle idea likho");
+  const title = `idea: ${t || d.slice(0, 60)}`;
+  if (d.length > 5500) { await copy(d, "Idea lamba hai: copy ho gaya, issue mein paste karo"); window.open(issueUrl(title, "(idea yahan paste karo)"), "_blank"); }
+  else window.open(issueUrl(title, d), "_blank");
+};
+function loadIdeas() {
+  const ul = $("#ideaList"), all = `https://github.com/${DATA.repo}/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+idea%3A`;
+  fetch(`https://api.github.com/repos/${DATA.repo}/issues?state=open&per_page=100`)
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((list) => {
+      const ideas = list.filter((i) => !i.pull_request && /^idea:/i.test(i.title));
+      ul.innerHTML = ideas.length ? ideas.map((i) => `<li class="idea"><b>#${i.number} · ${esc(i.title.replace(/^idea:\s*/i, ""))}</b>
+        ${i.body ? `<p>${esc(i.body)}</p>` : ""}<div class="row">
+        <button class="primary" data-idea="${i.number}">🤖 Claude ko do</button>
+        <a class="btn" href="${esc(i.html_url)}" target="_blank" rel="noopener">Kholo / band karo</a></div></li>`).join("")
+        : `<li class="hint">Abhi koi idea save nahi hai.</li>`;
+    })
+    .catch(() => { ul.innerHTML = `<li class="hint">List load nahi hui. <a href="${all}" target="_blank" rel="noopener">GitHub par saare ideas dekho</a></li>`; });
+}
+$("#ideaList").onclick = async (e) => {
+  const b = e.target.closest("[data-idea]"); if (!b) return;
+  await copy(`idea #${b.dataset.idea} par kaam karo`, "Copy ho gaya: Claude mein paste karo");
+  window.open("https://claude.ai/code", "_blank");
+};
 $("#theme").onclick = () => {
   const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -266,8 +307,8 @@ try { const t = localStorage.getItem("theme"); if (t) document.documentElement.d
 
 fetch("data.json", { cache: "no-store" })
   .then((r) => (r.ok ? r.json() : { films: [] }))
-  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; render(); })
-  .catch(() => render());
+  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; render(); loadIdeas(); })
+  .catch(() => { render(); loadIdeas(); });
 </script>
 </body>
 </html>

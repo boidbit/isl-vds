@@ -7,6 +7,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - **Owner pastes a script (even with no other words), or gives only a topic → use skill `new-film`** and run the
   whole pipeline; its first step is skill `story-craft` (engaging telling, scored). The owner never needs to give a
   Hadith number: find it with `npm run hadith -- search "<english words>"`.
+- **Owner says "idea #N par kaam karo" → read issue #N (title `idea: …`, saved from the page's 💡 Ideas
+  section) with GitHub MCP `issue_read`, then run `new-film` from it** (check the source first). Close it when the film is pushed.
 - **Owner says "suggest karo" / "agli kahani do" → skill `story-craft` step 0:** 3 picks (not made yet, varied),
   then build the chosen one.
 - Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
