@@ -64,7 +64,7 @@ jobs:
           merge-multiple: true
       - name: Join frames + night sounds
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           ls frames | wc -l
           # bed: crickets + distant dogs; steps while he walks; cloth + coins on the handover (frame 250-262)
           ffmpeg -y -loglevel error -framerate 30 -i frames/f_%04d.png \
