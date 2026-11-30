@@ -36,14 +36,14 @@ const cobbleTex = () =>
     512,
     512,
     (c) => {
-      c.fillStyle = "#3a3140";
+      c.fillStyle = "#3a3836";
       c.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 420; i++) {
         const x = hash2(i, 1) * 512;
         const y = hash2(i, 2) * 512;
         const r = 10 + hash2(i, 3) * 12;
         const l = 38 + hash2(i, 4) * 14;
-        c.fillStyle = `hsl(${250 + hash2(i, 5) * 30}, 10%, ${l}%)`;
+        c.fillStyle = `hsl(${30 + hash2(i, 5) * 20}, 6%, ${l}%)`;
         c.beginPath();
         c.ellipse(x, y, r, r * 0.8, hash2(i, 6) * 3, 0, Math.PI * 2);
         c.fill();
@@ -86,9 +86,9 @@ export const NightSky: React.FC<{ dawn?: number; moon?: V3 }> = ({ dawn = 0, moo
         fragmentShader: `uniform float dawn; varying vec3 vP;
           void main(){
             float h = clamp(vP.y, -0.1, 1.0);
-            vec3 top = mix(vec3(0.03,0.04,0.16), vec3(0.16,0.22,0.48), dawn);
-            vec3 mid = mix(vec3(0.10,0.12,0.36), vec3(0.55,0.42,0.62), dawn);
-            vec3 hor = mix(vec3(0.26,0.22,0.52), vec3(1.0,0.62,0.36), dawn);
+            vec3 top = mix(vec3(0.02,0.04,0.11), vec3(0.16,0.22,0.48), dawn);
+            vec3 mid = mix(vec3(0.06,0.10,0.22), vec3(0.55,0.42,0.62), dawn);
+            vec3 hor = mix(vec3(0.17,0.20,0.30), vec3(1.0,0.62,0.36), dawn);
             vec3 c = h < 0.18 ? mix(hor, mid, h / 0.18) : mix(mid, top, (h - 0.18) / 0.82);
             gl_FragColor = vec4(c, 1.0);
           }`,
@@ -135,7 +135,7 @@ export const NightClouds: React.FC<{ t: number }> = ({ t }) => (
     {[0, 1, 2, 3].map((i) => (
       <mesh key={i} position={[-160 + ((t * 2.2 + i * 90) % 360), 110 + i * 14, -250 - i * 10]} scale={[60 + i * 12, 9 + i * 2, 4]}>
         <sphereGeometry args={[1, 24, 12]} />
-        <meshBasicMaterial color="#4a5aa0" transparent opacity={0.32} fog={false} depthWrite={false} />
+        <meshBasicMaterial color="#56607a" transparent opacity={0.32} fog={false} depthWrite={false} />
       </mesh>
     ))}
   </>
@@ -144,10 +144,10 @@ export const NightClouds: React.FC<{ t: number }> = ({ t }) => (
 // ------------------------------------------------------------------ lights
 /** Moonlight (soft blue, shadows) + sky fill + warm bounce. Put once per world. */
 export const NightLights: React.FC<{ at: V3; dawn?: number }> = ({ at, dawn = 0 }) => {
-  const sun = new THREE.Color("#a8b8ff").lerp(new THREE.Color("#ffc890"), dawn);
+  const sun = new THREE.Color("#d4dcf4").lerp(new THREE.Color("#ffc890"), dawn);
   return (
     <>
-      <hemisphereLight args={[new THREE.Color("#6a7ad8").lerp(new THREE.Color("#ffd0a0"), dawn), "#2a1e34", 0.9 + dawn * 0.6]} />
+      <hemisphereLight args={[new THREE.Color("#8e9ab8").lerp(new THREE.Color("#ffd0a0"), dawn), "#3a3230", 0.95 + dawn * 0.6]} />
       <directionalLight
         position={[at[0] + 14, 22, at[2] + 18]}
         target-position={[at[0], 0, at[2]]}
@@ -164,7 +164,7 @@ export const NightLights: React.FC<{ at: V3; dawn?: number }> = ({ at, dawn = 0 
         shadow-bias={-0.0004}
         shadow-radius={5}
       />
-      <ambientLight intensity={0.18} color="#8a80c0" />
+      <ambientLight intensity={0.28} color="#b0b0b8" />
     </>
   );
 };
@@ -176,11 +176,11 @@ export const Street: React.FC = () => {
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -20]} receiveShadow>
         <planeGeometry args={[STREET * 2 + 0.4, 120]} />
-        <meshStandardMaterial map={tex} roughness={0.95} color="#b8aed0" />
+        <meshStandardMaterial map={tex} roughness={0.95} color="#c8c4be" />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, -60]} receiveShadow>
         <planeGeometry args={[400, 400]} />
-        <meshStandardMaterial color="#3a3046" roughness={1} />
+        <meshStandardMaterial color="#3a3634" roughness={1} />
       </mesh>
     </>
   );
@@ -271,7 +271,7 @@ export const TownRows: React.FC<{ t: number; lights?: Record<string, number>; do
       {[-80, -30, 30, 85].map((x, i) => (
         <mesh key={x} position={[x, -6, -160 - i * 10]} scale={[60, 22 + i * 4, 30]}>
           <sphereGeometry args={[1, 16, 8]} />
-          <meshStandardMaterial color="#2e2a52" roughness={1} />
+          <meshStandardMaterial color="#262c3a" roughness={1} />
         </mesh>
       ))}
     </>

@@ -248,15 +248,15 @@ const World: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       {actors.map((a) => (
         <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.24} />
       ))}
-      <PostFX focus={focus} range={range} bloom={0.75} saturation={0.3} contrast={0.12} brightness={0.03} />
+      <PostFX focus={focus} range={range} bloom={0.5} saturation={0.1} contrast={0.06} brightness={0.04} />
     </>
   );
 };
 // fog colour: night indigo -> warm dawn haze
-const fogColor = (dawn: number) => new THREE.Color("#1e2456").lerp(new THREE.Color("#d8a088"), dawn);
+const fogColor = (dawn: number) => new THREE.Color("#1a2030").lerp(new THREE.Color("#d8a088"), dawn);
 
 // ------------------------------------------------------------------ the 2D layer: cut-outs, close-ups, air life
-const NIGHT = "brightness(0.8) saturate(0.95) contrast(1.04)";
+const NIGHT = "brightness(0.92)";
 
 const CutOuts: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   const shot = shotAt(f);
@@ -302,12 +302,12 @@ const FaceCU: React.FC<{ f: number; a: number; b: number; look: Partial<typeof A
   const sh = shakeAt !== undefined && f >= shakeAt && f < shakeAt + 10 ? Math.sin((f - shakeAt) * 2.4) * (10 - (f - shakeAt)) * 2 : 0;
   return (
     <>
-      <g transform={`translate(${VW / 2 + drift + dx + sh} 1540)`} style={{ filter: "brightness(0.86) saturate(0.96)" }}>
+      <g transform={`translate(${VW / 2 + drift + dx + sh} 1540)`} style={{ filter: "brightness(0.95)" }}>
         <MusafirFront x={0} y={0} s={s} look={look} pose={{ t: f / 30, eyeOpen: blink(f, 3), ...p }} light={warm} />
       </g>
       {/* warm lamp light on one cheek, cool moon on the other */}
-      <rect width={VW} height={VH} fill={`url(#warm-${warm})`} style={{ mixBlendMode: "screen" }} opacity={0.45} />
-      <rect width={VW} height={VH} fill="url(#moon-cool)" style={{ mixBlendMode: "multiply" }} opacity={0.5} />
+      <rect width={VW} height={VH} fill={`url(#warm-${warm})`} style={{ mixBlendMode: "screen" }} opacity={0.3} />
+      <rect width={VW} height={VH} fill="url(#moon-cool)" style={{ mixBlendMode: "multiply" }} opacity={0.2} />
     </>
   );
 };
