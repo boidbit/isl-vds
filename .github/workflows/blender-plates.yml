@@ -28,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: echo "matrix=$(jq -c '[.[] as $j | $j.shots[] | {script: $j.script, film: $j.film, shot: .}]' blender/plates/plates.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "matrix=$(jq -c '[.[] as $j | $j.shots[] | {script: $j.script, film: $j.film, shot: .}]' blender/plates/plates.json)" >> "$GITHUB_OUTPUT"
 
   render:
     needs: plan
