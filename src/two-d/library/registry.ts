@@ -257,4 +257,12 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   chor: { description: "Thief: charcoal robe, dark turban, goatee, long face, hook nose, big shifty eyes, thin (LOOKS)", tags: ["character"], builtFor: "teen-ghalat-haath" },
   "gunahgaar-aurat": { description: "Woman, fully covered: plum libaas, dark headscarf, round face (LOOKS)", tags: ["character", "woman"], builtFor: "teen-ghalat-haath" },
   ameer: { description: "Rich man: emerald robe, maroon vest, gold sash, white-gold turban, round face, very broad (LOOKS)", tags: ["character"], builtFor: "teen-ghalat-haath" },
+  // "Ek khajoor, do betiyan" (first film on Blender plates)
+  "plate-madinah-dusk": { description: "Blender plates (blender/plates/madinah_dusk.py -> public/plates/ek-khajoor-do-betiyan): Madinah lane at golden dusk, her door with a stone step, date palms; shots wide/door/low/reverse/end + JSON anchors (px, pxPerM)", tags: ["blender", "plate", "madinah", "environment"], builtFor: "ek-khajoor-do-betiyan" },
+  "plate-image": { description: "Plate.tsx PlateImage (waits for the image), puppetScale(anchor, metres), ContactShadow: stand 2D puppets in a Blender plate", tags: ["blender", "plate", "helper"], builtFor: "ek-khajoor-do-betiyan" },
+  khajoor: { description: "Plate.tsx Khajoor: glossy date fruit; split 0..1 breaks it in two halves (amber flesh, seed)", tags: ["prop", "food"], builtFor: "ek-khajoor-do-betiyan" },
+  "khajoor-plate": { description: "Plate.tsx KhajoorPlate: clay plate with 0-3 dates", tags: ["prop", "food"], builtFor: "ek-khajoor-do-betiyan" },
+  "garib-maa": { description: "Poor mother: faded grey-brown libaas, worn shawl, dark scarf, long face, big eyes, thin (LOOKS)", tags: ["character", "woman"], builtFor: "ek-khajoor-do-betiyan" },
+  "beti-badi": { description: "Elder little girl: terracotta dress, cream scarf, round face (LOOKS, scale ~0.55)", tags: ["character", "child"], builtFor: "ek-khajoor-do-betiyan" },
+  "beti-chhoti": { description: "Younger little girl: sage dress, yellow scarf, round face, big eyes (LOOKS, scale ~0.48)", tags: ["character", "child"], builtFor: "ek-khajoor-do-betiyan" },
 };

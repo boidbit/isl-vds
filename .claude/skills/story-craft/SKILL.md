@@ -115,6 +115,5 @@ Say clearly which parts are tasawwur.
 | Juraij aur bolne wala bachcha | Bukhari 3436, Muslim 2550 | a baby in the cradle speaks the truth | Juraij is not a Prophet; the Hadith also names Isa (AS): narration only, never shown; keep the accusation discreet |
 | Raakh bana do mujhe | Bukhari 3481 | a man who feared Allah so much he asked to be burnt | Allah not depicted; gathering told by narration |
 | Qarz maaf karne wala tajir | Bukhari 2078 | "forgive him" - and he was forgiven | simple, warm |
-| Ek khajoor, do betiyan | Muslim 2630 | a mother splits her last date | very short, emotional |
 | Raaste ki kaantedar daali | Bukhari 652 | a small act that forgave a man | short |
 | Ladka, jaadugar aur badshah | Muslim 3005 | the boy tells the king how to defeat him | violence not shown, for older audience |
