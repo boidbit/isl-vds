@@ -269,4 +269,12 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-axe-chop": { description: "Wood Chop 8.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-baby-coo": { description: "Baby Girl 1 year old - Coos, Gurgles, Drops Toys (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-crowd-gasps": { description: "Crowd murmurs and gasps (courtroom), for a shock reveal (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  // "Jurayj ki gawahi" (Blender plates, hill village)
+  "plate-hill-village": { description: "Blender plates (blender/plates/hill_village.py -> public/plates/jurayj-ki-gawahi): hill village of Bani Israel, square of mud houses, a rocky knoll with a stone-mud hermitage (window above the door, prayer mat + lamp niche inside). 15 shots: wide, inside, inside_cu, window_down, foot, foot_dusk, dusk_cu, path, square_storm, knoll_storm, rubble_storm, cu_storm, square_gold, cu_gold, rebuild_gold; moods noon/dusk/storm/gold; hermitage intact/broken/rebuilt", tags: ["blender", "plate", "village", "environment"], builtFor: "jurayj-ki-gawahi" },
+  jurayj: { description: "Pious hermit (~35): khaki-brown robe, brown shawl, white cap, light beard, long face (LOOKS)", tags: ["character", "man"], builtFor: "jurayj-ki-gawahi" },
+  "jurayj-maa": { description: "Old mother (~60): light blue libaas, white scarf, round face, wrinkles, slight stoop (LOOKS jurayjMaa)", tags: ["character", "woman"], builtFor: "jurayj-ki-gawahi" },
+  charwaha: { description: "Shepherd (~30): mud-coloured robe, plain turban, short beard, square face, broad (LOOKS)", tags: ["character", "man"], builtFor: "jurayj-ki-gawahi" },
+  "bheed-props": { description: "Bheed.tsx Kulhadi (axe), Phawda (spade), MudBasket: held in a fist (forearm space)", tags: ["prop"], builtFor: "jurayj-ki-gawahi" },
+  "baby-bundle": { description: "Bheed.tsx BabyBundle: swaddled newborn held in the arm (side view), eyes, tiny mouth (talk)", tags: ["prop", "character", "child"], builtFor: "jurayj-ki-gawahi" },
+  "baby-face": { description: "Bheed.tsx BabyFace: front close-up of a swaddled newborn: big eyes (open/closed, look), cheeks, mouth with talk, wonder glow", tags: ["character", "close-up", "child"], builtFor: "jurayj-ki-gawahi" },
 };

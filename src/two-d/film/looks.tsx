@@ -180,6 +180,20 @@ export const FILM_LOOKS: Record<string, FilmLook> = {
     grain: 0.04,
     thumb: { text: "#ffe7a8", stroke: "#2a0a2e", accent: "#d9468a" },
   },
+  "hill-ochre": {
+    about: "Blender plates, neutral grade (owner: colours normal): dusty ochre hills at noon, storm grey for the mob, gold at the end; brick-red thumbnail",
+    saturate: 1.02,
+    contrast: 1.03,
+    brightness: 1,
+    hi: "#ffd6a0",
+    hiK: 0.05,
+    lo: "#3a2a4a",
+    loK: 0.05,
+    vig: "#1a0e08",
+    vigK: 0.3,
+    grain: 0,
+    thumb: { text: "#fff1d0", stroke: "#3a1408", accent: "#d2502a" },
+  },
 };
 
 export const lookOf = (name?: string): FilmLook | null => (name && FILM_LOOKS[name]) || null;

@@ -157,11 +157,14 @@ const FX: Record<string, string> = {
   character: "highpass=f=80,bass=g=2:f=140,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=100:makeup=2,aecho=0.8:0.5:22:0.05,loudnorm=I=-16:TP=-1.5:LRA=7",
 };
 
+/** Speed-up for this language (film.json voice.tempo), pitch kept. */
+const TEMPO = film.voice.tempo?.[lang] ?? 1;
+
 const treat = (pcm: Pcm, speaker: string): Pcm => {
   const tmpIn = join(rawDir, "_in.wav");
   const tmpOut = join(rawDir, "_out.wav");
   writeFileSync(tmpIn, writeWav(pcm));
-  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", tmpIn, "-af", speaker === "narrator" ? FX.narrator : FX.character, "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", tmpIn, "-af", (TEMPO !== 1 ? `atempo=${TEMPO},` : "") + (speaker === "narrator" ? FX.narrator : FX.character), "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
   if (r.status !== 0) {
     console.warn(`  ffmpeg treatment failed, using dry voice: ${r.stderr?.toString().slice(0, 200)}`);
     return pcm;
@@ -206,7 +209,7 @@ let calls = 0;
 for (const group of groups) {
   const lines = entries.filter((e) => group.includes(e.speaker));
   const hash = createHash("sha256")
-    .update(JSON.stringify([film.voice.model, lines.map((l) => [l.speaker, l.text]), group.map((s) => speakerVoice(film, s, lang))]))
+    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), lines.map((l) => [l.speaker, l.text]), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
     .slice(0, 16);
   const cached = lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));

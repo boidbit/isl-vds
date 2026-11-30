@@ -10,6 +10,8 @@ import chintiAurLashkarJson from "../../../films/chinti-aur-lashkar/film.json";
 import teenGhalatHaathJson from "../../../films/teen-ghalat-haath/film.json";
 import ekKhajoorJson from "../../../films/ek-khajoor-do-betiyan/film.json";
 import aabidKiKasamJson from "../../../films/aabid-ki-kasam/film.json";
+import jurayjJson from "../../../films/jurayj-ki-gawahi/film.json";
+import { jurayjKiGawahiVisuals } from "./JurayjKiGawahi";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { billiAurAuratVisuals } from "./BilliAurAurat";
@@ -36,4 +38,5 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "ek-khajoor-do-betiyan": { film: FilmSchema.parse(ekKhajoorJson), visuals: ekKhajoorDoBetiyanVisuals },
   "teen-ghalat-haath": { film: FilmSchema.parse(teenGhalatHaathJson), visuals: teenGhalatHaathVisuals },
   "chinti-aur-lashkar": { film: FilmSchema.parse(chintiAurLashkarJson), visuals: chintiAurLashkarVisuals },
+  "jurayj-ki-gawahi": { film: FilmSchema.parse(jurayjJson), visuals: jurayjKiGawahiVisuals },
 };
