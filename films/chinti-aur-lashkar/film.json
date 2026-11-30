@@ -1,0 +1,234 @@
+{
+  "id": "chinti-aur-lashkar",
+  "title": "Chinti aur Lashkar",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "look": "meadow-dew",
+  "source": {
+    "references": [
+      "Quran 27:17-19 (Surah An-Naml)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Charon",
+        "style": "natural Hindi-Urdu storyteller like a gripping YouTube Short; tense and urgent while the ground shakes, a hushed wonder at 'aur unhein pata bhi na chale', warm and gentle at the smile and the dua, the last question soft and slow",
+        "styleEn": "natural English storyteller like a gripping YouTube Short; tense and urgent while the ground shakes, hushed wonder at 'while they do not even know it', warm and gentle at the smile and the prayer, the last question soft and slow"
+      }
+    }
+  },
+  "assets": [
+    "ant",
+    "ant-face",
+    "wheat-grain",
+    "ant-egg",
+    "meadow-sky",
+    "grass-band",
+    "soil-ground",
+    "pebble",
+    "dew-drop",
+    "leaf",
+    "ant-hill",
+    "burrow",
+    "grasshopper",
+    "beetle",
+    "dust-wall",
+    "bird-shadows",
+    "motes",
+    "sfx-meadow",
+    "sfx-army-march",
+    "sfx-hooves",
+    "sfx-pebbles",
+    "sfx-quake",
+    "sfx-rumble",
+    "sfx-heartbeat",
+    "sfx-wings",
+    "sfx-birds",
+    "sfx-breeze",
+    "sfx-whoosh",
+    "sfx-impact",
+    "sfx-riser",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-drip",
+    "sfx-rewind",
+    "sfx-heartbeat-slow"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Ek chinti… aur saamne poora lashkar 😱 usne aakhri pal mein kya kiya?",
+      "alts": [
+        "Zameen kaanp rahi thi… aur ek chinti ne woh baat kahi jo Quran mein likh di gayi",
+        "Ek chinti ki baat sun kar ek Nabi muskura diye… kyun?"
+      ],
+      "description": "Chintiyon ki waadi. Achanak zameen kaanpne lagti hai… door se ek bahut bada lashkar aa raha hai.\nEk choti si pehredar chinti bil ke bilkul paas hai. Woh chahti to pehle bach sakti thi… lekin usne kuch aur kiya.\n\n💬 Aur aap… kya ghalti karne walon ka bhi uzr dhoondte hain?\n\n📖 Reference: Quran, Surah An-Naml 27:17-19 https://quran.com/27/17-19\nMafhoom: Ek chinti ne kaha \"Ae chintiyo, apne bilon mein ghus jao, kahin Sulaiman aur unka lashkar tumhe kuchal na de aur unhein pata bhi na chale.\" Sulaiman (AS) uski baat par muskuraye aur shukr ki taufeeq ki dua ki.\nKahani mein chintiyon ke kuch hisse tasawwur par mabni hain; Quran ke alfaaz bilkul wahi hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#SurahNaml",
+        "#ProphetStories",
+        "#IslamicShorts",
+        "#Chinti",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#HusnEZann",
+        "#IslamicKahani"
+      ]
+    },
+    "en": {
+      "title": "One tiny ant… and a whole army coming 😱 what did she do?",
+      "alts": [
+        "The ground was shaking… and an ant said words the Quran recorded forever",
+        "A Prophet smiled at an ant's words… why?"
+      ],
+      "description": "The valley of the ants. Suddenly the ground starts to shake… a huge army is coming.\nOne little guard ant is right beside her home. She could have saved herself first… but she did something else.\n\n💬 And you… do you find excuses for others' mistakes too?\n\n📖 Reference: Quran, Surah An-Naml 27:17-19 https://quran.com/27/17-19\nMeaning: An ant said, \"O ants, enter your homes so that Sulaiman and his army do not crush you while they do not perceive it.\" Sulaiman (AS) smiled at her words and prayed to be grateful.\nSome details of the ants are imagined for the story; the Quran's words are kept exactly.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#SurahNaml",
+        "#ProphetStories",
+        "#IslamicShorts",
+        "#Ant",
+        "#IslamicCartoon",
+        "#IslamicKidsStories",
+        "#GoodThoughts",
+        "#Kindness"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 40,
+    "text": {
+      "ur": "Lashkar aa raha hai…",
+      "en": "The army is coming…"
+    },
+    "zoom": 1.25,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "text": "Ek chinti ke paas sirf ek pal tha… aur usne woh pal apne liye nahi, sab ke liye istemaal kiya.",
+          "voiceText": "एक चींटी के पास सिर्फ़ एक पल था… और उसने वो पल अपने लिए नहीं, सब के लिए इस्तेमाल किया।",
+          "en": {
+            "text": "One little ant had just one moment… and she didn't spend it on herself."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-waadi",
+      "lines": [
+        {
+          "text": "Yeh chintiyon ki waadi thi. Hazaaron chintiyan… aur ek chinti, jo sabse aage pehra deti thi.",
+          "voiceText": "ये चींटियों की वादी थी। हज़ारों चींटियाँ… और एक चींटी, जो सबसे आगे पहरा देती थी।",
+          "en": {
+            "text": "This was the valley of the ants. Thousands of them… and one who kept watch at the very front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-khatra",
+      "lines": [
+        {
+          "text": "Achanak zameen kaanpne lagi… door se ek lashkar aa raha tha. Insaan, jinn, aur parindon ki qataarein.",
+          "voiceText": "अचानक ज़मीन काँपने लगी… दूर से एक लश्कर आ रहा था। इंसान, जिन्न, और परिंदों की क़तारें।",
+          "en": {
+            "text": "Suddenly the ground began to shake… an army was coming. Men, jinn, and rows of birds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-faisla",
+      "lines": [
+        {
+          "text": "Woh bil ke bilkul paas thi… chahti to pehle bach jaati. Lekin woh mudi.",
+          "voiceText": "वो बिल के बिल्कुल पास थी… चाहती तो पहले बच जाती। लेकिन वो मुड़ी।",
+          "en": {
+            "text": "She was right beside her home… she could have saved herself first. But she turned back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-pukar",
+      "lines": [
+        {
+          "text": "Quran batata hai, usne kaha: Ae chintiyo! Apne bilon mein ghus jao… kahin Sulaiman aur unka lashkar tumhe kuchal na de…",
+          "voiceText": "क़ुरआन बताता है, उसने कहा: ऐ चींटियो! अपने बिलों में घुस जाओ… कहीं सुलैमान और उनका लश्कर तुम्हें कुचल न दे…",
+          "en": {
+            "text": "The Quran tells us she said: O ants, go into your homes… so that Sulaiman and his army do not crush you…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-uzr",
+      "lines": [
+        {
+          "text": "Aur phir usne ek baat aur kahi… aur unhein pata bhi na chale.",
+          "voiceText": "और फिर उसने एक बात और कही… और उन्हें पता भी न चले।",
+          "en": {
+            "text": "And then she added… while they do not even know it."
+          }
+        },
+        {
+          "text": "Maut saamne thi… phir bhi ilzaam nahi, uzr.",
+          "voiceText": "मौत सामने थी… फिर भी इल्ज़ाम नहीं, उज़्र।",
+          "en": {
+            "text": "Death was coming… yet no blame, only an excuse for them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-muskurahat",
+      "lines": [
+        {
+          "text": "Sulaiman alaihissalam ne us chinti ki baat sun li… aur muskura diye.",
+          "voiceText": "सुलैमान अलैहिस्सलाम ने उस चींटी की बात सुन ली… और मुस्कुरा दिए।",
+          "en": {
+            "text": "Sulaiman, peace be upon him, heard her words… and smiled."
+          }
+        },
+        {
+          "text": "Aur dua ki: Ae mere Rab, mujhe taufeeq de ki main teri nemat ka shukr ada karun.",
+          "voiceText": "और दुआ की: ऐ मेरे रब, मुझे तौफ़ीक़ दे कि मैं तेरी नेमत का शुक्र अदा करूँ।",
+          "en": {
+            "text": "And he prayed: My Lord, help me to be grateful for Your favour."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-sawal",
+      "lines": [
+        {
+          "text": "Aur aap… kya ghalti karne walon ka bhi uzr dhoondte hain?",
+          "voiceText": "और आप… क्या ग़लती करने वालों का भी उज़्र ढूँढते हैं?",
+          "en": {
+            "text": "And you… do you find excuses for others' mistakes too?"
+          }
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ]
+}
