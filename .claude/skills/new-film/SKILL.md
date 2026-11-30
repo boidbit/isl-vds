@@ -85,6 +85,9 @@ in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("K
 ## 4. Assets: reuse first, build the rest → skill `film-assets`
 ## 5. Sounds: real recordings → skill `film-sounds`
 
+## 5b. Pace and life → skill `fast-and-alive` (new picture every 1.5-2.5 s in real voice time, quick gestures,
+living faces). Blender backgrounds only if the owner asked for them in this request.
+
 ## 6. Visuals: `src/two-d/films/<PascalName>.tsx`, register in `src/two-d/films/index.ts`
 - Follow skill `lively-motion` (no flat or dead frames). It is the quality bar.
 - **A look of its own (so the channel's thumbnails never look the same):** read the "Look table" in

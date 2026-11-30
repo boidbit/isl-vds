@@ -14,7 +14,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
   structure, heart, reveal, ending from the source; story ideas list), `film-assets`
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
-  `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
+  `fast-and-alive` (pace in real seconds: a new picture every 1.5-2.5 s, faster voice, quick puppets, living front
+  faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
   (owner-approved 3D world + 2D cut-outs style: colour, full frames, camera, transitions).
 - Anything else: answer directly, read only the files you need.
 
@@ -33,6 +34,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). Issues titled
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
+
+## Blender
+Backgrounds are made in code by default. Use Blender plates (skill `film-assets`) **only when the owner says so**
+for that film. Never choose Blender on your own.
 
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no

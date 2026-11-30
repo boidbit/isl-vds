@@ -54,6 +54,8 @@ Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the ref
   (camera goes up: the kite). The replay is the strongest twist we have.
 - **Countdown/clock**: a deadline the viewer can feel (the loan date, the thirst).
 Write which one in the script header.
+Also pick the **transition object**: one thing that travels through the story (potli, patti, log, lantern) and
+carries the match cuts between scenes (rulebook in skill `lively-motion`, "Connected cuts"). Write it in the header too.
 
 ## 4. Narration that sounds told
 - Short sentences, spoken words; one new surprising detail per scene; one colour or sound word
@@ -110,10 +112,8 @@ Say clearly which parts are tasawwur.
 | "Allah use maaf nahi karega" | Muslim 2621 | a pious man swears a sinner will never be forgiven… and his own deeds are wiped out | Allah's words only as narration ("Rasoolullah ﷺ ne bataya…"); no voice, light or figure for Allah |
 | Sau qatl, phir tauba | Bukhari 3470, Muslim 2766 | the murderer who was forgiven, land measured | angels only by narration |
 | Kodhi, ganja aur andha | Bukhari 3464, Muslim 2964 | the same test, three answers | the angel never shown, as "a stranger" only by narration |
-| Teen ghalat haathon mein sadqa | Bukhari 1421, Muslim 1022 | charity to a thief, a sinner, a rich man… and all accepted | no sinful scenes |
 | Juraij aur bolne wala bachcha | Bukhari 3436, Muslim 2550 | a baby in the cradle speaks the truth | Juraij is not a Prophet; the Hadith also names Isa (AS): narration only, never shown; keep the accusation discreet |
 | Raakh bana do mujhe | Bukhari 3481 | a man who feared Allah so much he asked to be burnt | Allah not depicted; gathering told by narration |
 | Qarz maaf karne wala tajir | Bukhari 2078 | "forgive him" - and he was forgiven | simple, warm |
-| Ek khajoor, do betiyan | Muslim 2630 | a mother splits her last date | very short, emotional |
 | Raaste ki kaantedar daali | Bukhari 652 | a small act that forgave a man | short |
 | Ladka, jaadugar aur badshah | Muslim 3005 | the boy tells the king how to defeat him | violence not shown, for older audience |

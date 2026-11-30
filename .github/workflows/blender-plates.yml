@@ -1,0 +1,93 @@
+# Blender background plates for films (Blender backgrounds + our 2D puppets).
+# blender/plates/plates.json lists {script, film, shots}; one machine per shot renders <shot>.png + <shot>.json at
+# 1350x2400 (Cycles CPU + OpenImageDenoise, official Blender 4.2 LTS). The last job converts them to JPEG and commits
+# them to public/plates/<film>/ on the same branch (that commit does not trigger workflows).
+name: Blender plates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["blender/plates/**", ".github/workflows/blender-plates.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blender-plates-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER: blender-4.2.23-linux-x64
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          echo "matrix=$(jq -c '[.[] as $j | $j.shots[] | {script: $j.script, film: $j.film, shot: .}]' blender/plates/plates.json)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/${{ env.BLENDER }}
+          key: ${{ env.BLENDER }}
+      - name: Download Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - name: Render plate
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null || true
+          ~/${BLENDER}/blender -b -P blender/plates/${{ matrix.job.script }} -- --shot ${{ matrix.job.shot }} --out "$PWD/plates" --w 1350 --samples 96 --denoise 1 2>&1 | grep -E "PLATE|Error|Traceback|Time:" || true
+          test -f plates/${{ matrix.job.shot }}.png && test -f plates/${{ matrix.job.shot }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plate-${{ matrix.job.film }}-${{ matrix.job.shot }}
+          path: plates/
+          retention-days: 5
+
+  commit:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          path: dl
+      - name: Convert + commit
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          for d in dl/plate-*; do
+            name=${d#dl/plate-}
+            film=$(jq -r --arg n "$name" '.[] | .film as $f | select($n | startswith($f + "-")) | $f' blender/plates/plates.json | head -1)
+            mkdir -p public/plates/$film
+            for png in $d/*.png; do
+              shot=$(basename "$png" .png)
+              ffmpeg -y -loglevel error -i "$png" -q:v 2 "public/plates/$film/$shot.jpg"
+              cp "$d/$shot.json" "public/plates/$film/$shot.json"
+            done
+          done
+          ls -la public/plates/*/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/plates
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "plates: Blender background plates (run ${{ github.run_id }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

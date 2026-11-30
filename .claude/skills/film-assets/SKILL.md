@@ -48,3 +48,16 @@ Optionally add it to a gallery (`VillageGallery.tsx` / `MountainGallery.tsx`) so
 
 ## 5. Tell the owner
 One line per new asset: "Naya asset: `market-stall` (dukaan, kapde hilte hain) — aage bhi kaam aayega."
+
+## Blender background plates (owner-approved test, first film: ek-khajoor-do-betiyan)
+Backgrounds can be stills rendered in Blender, with our 2D puppets standing in them:
+- A set = one script `blender/plates/<set>.py` (primitives + procedural materials, Nishita sky, Freestyle outline,
+  `--shot <name>` cameras). Each shot writes `<shot>.png` + `<shot>.json` (anchors in plate px + `pxPerM`). Reuse a
+  set by adding cameras/anchors; build big repeated geometry with the `Batch` helper (bmesh), not bpy.ops per piece.
+- List the shots in `blender/plates/plates.json`; pushing the branch runs `blender-plates.yml` (one machine per shot,
+  1350x2400, ~10-15 min) which commits JPEGs to `public/plates/<film>/`. Local preview: Debian Blender, `--w 270
+  --samples 24 --denoise 0` (no OpenImageDenoise there).
+- Film code: `PlateImage` + one camera over plate and puppets (`Shot` helper in EkKhajoorDoBetiyan.tsx), puppets on
+  anchors with `puppetScale(anchor, metres)` + `ContactShadow`, a soft dusk grade over them, front close-ups on a
+  DOF plate (the `reverse` shot). Keep the camera inside the plate (`pcam` clamps).
+

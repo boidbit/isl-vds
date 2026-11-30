@@ -1,0 +1,106 @@
+{
+  "id": "ek-khajoor-do-betiyan",
+  "title": "Ek Khajoor, Do Betiyan",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "look": "palm-dusk",
+  "source": {
+    "references": ["Sahih Muslim 2630"],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Sulafat",
+        "style": "warm, gentle Hindi-Urdu storyteller like a moving YouTube Short, brisk pace with short breaths only at the '…'; a soft curious hook, tender while the mother shares, a hushed slow-down at 'apne munh ki taraf uthaayi', moved at 'dono mein baant di', reverent and clear for the words of Rasoolullah ﷺ, the last question soft and slow; never robotic",
+        "styleEn": "warm, gentle English storyteller like a moving YouTube Short, brisk pace with short breaths only at the '…'; a soft curious hook, tender while the mother shares, hushed at 'lifted it to her mouth', moved at 'shared it between them', reverent and clear for the Prophet's ﷺ words, the last question soft and slow"
+      }
+    }
+  },
+  "assets": [
+    "plate-madinah-dusk",
+    "plate-image",
+    "garib-maa",
+    "beti-badi",
+    "beti-chhoti",
+    "musafir-front",
+    "khajoor",
+    "khajoor-plate",
+    "hand-reach",
+    "dust-motes",
+    "light-rays",
+    "birds",
+    "fx-light-leak",
+    "sfx-breeze",
+    "sfx-birds",
+    "sfx-impact",
+    "sfx-cloth",
+    "sfx-step-sand",
+    "sfx-heartbeat-slow",
+    "sfx-slowmo",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-pad",
+    "sfx-whoosh"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Teen khajoorein, teen bhookay pet… aakhri khajoor kisko mili? 🥺",
+      "alts": [
+        "Ek gareeb maa, do betiyan aur sirf teen khajoorein…",
+        "Maa ne aakhri khajoor ka kya kiya? Aakhir tak dekhna"
+      ],
+      "description": "Madinah ki ek shaam. Ek gareeb maa apni do nanhi betiyon ke saath Aisha (RA) ke darwaze par aayi… aur unhe sirf teen khajoorein mileen.\nTeen khajoorein, teen bhookay pet. Aakhri khajoor uske haath mein thi…\n\n💬 Aur aap… apni maa ko aaj kya denge?\n\n📖 Reference: Sahih Muslim 2630 https://sunnah.com/muslim:2630\nAisha (RA) ne bataya: ek gareeb aurat apni do betiyon ke saath aayi, maine use teen khajoorein deen. Usne ek-ek dono ko di, teesri khud khaane lagi to betiyon ne woh bhi maang li, usne use do hisson mein baant diya. Maine Rasoolullah ﷺ ko bataya to Aap ﷺ ne farmaya: Allah ne is ki wajah se uske liye Jannat wajib kar di, ya use aag se azaad kar diya.\nGali, chehre aur shaam ka manzar tasawwur par mabni hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#Muslim", "#Maa", "#Mother", "#IslamicShorts", "#IslamicCartoon", "#UrduKahani", "#Jannat", "#IslamicKahani"]
+    },
+    "en": {
+      "title": "Three dates, three hungry mouths… who got the last one? 🥺",
+      "alts": [
+        "A poor mother, two little girls and only three dates…",
+        "What did the mother do with the last date? Watch till the end"
+      ],
+      "description": "An evening in Madinah. A poor mother came with her two little daughters to the door of Aisha (RA)… and was given only three dates.\nThree dates, three hungry mouths. The last date was in her hand…\n\n💬 And you… what will you give your mother today?\n\n📖 Reference: Sahih Muslim 2630 https://sunnah.com/muslim:2630\nAisha (RA) said: a poor woman came with her two daughters and I gave her three dates. She gave one to each girl and lifted the third to eat it, but the girls asked for it, so she split it between them. I told the Prophet ﷺ, and he said: Allah has made Paradise certain for her because of it, or freed her from the Fire.\nThe lane, faces and evening scenes are imagined.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#SahihMuslim", "#Mother", "#MothersLove", "#IslamicShorts", "#IslamicCartoon", "#IslamicKidsStories", "#Jannah", "#Faith"]
+    }
+  },
+  "thumbnail": {
+    "at": 640,
+    "text": { "ur": "Aakhri khajoor…?", "en": "The last date…?" },
+    "zoom": 1.3,
+    "focus": [0.5, 0.42]
+  },
+  "scenes": [
+    { "id": "s1-hook", "lines": [
+      { "text": "Teen khajoorein… teen bhookay pet… aur aakhri khajoor kis ki?", "voiceText": "तीन खजूरें… तीन भूखे पेट… और आख़िरी खजूर किस की?", "en": { "text": "Three dates… three hungry mouths… and who gets the last one?" } }
+    ] },
+    { "id": "s2-darwaza", "lines": [
+      { "text": "Aisha (RA) ke darwaze par ek gareeb maa aayi… saath do nanhi betiyan.", "voiceText": "आयशा रज़ियल्लाहु अन्हा के दरवाज़े पर एक ग़रीब माँ आई… साथ दो नन्ही बेटियाँ।", "en": { "text": "A poor mother came to the door of Aisha (RA)… with her two little daughters." } }
+    ] },
+    { "id": "s3-teen", "lines": [
+      { "text": "Aisha (RA) ne use teen khajoorein deen… bas teen.", "voiceText": "आयशा रज़ियल्लाहु अन्हा ने उसे तीन खजूरें दीं… बस तीन।", "en": { "text": "Aisha (RA) gave her three dates… just three." } }
+    ] },
+    { "id": "s4-baant", "lines": [
+      { "text": "Maa ne ek khajoor ek beti ko di… aur ek doosri ko.", "voiceText": "माँ ने एक खजूर एक बेटी को दी… और एक दूसरी को।", "en": { "text": "The mother gave one date to one girl… and one to the other." } }
+    ] },
+    { "id": "s5-aakhri", "lines": [
+      { "text": "Teesri usne apne munh ki taraf uthaayi…", "voiceText": "तीसरी उसने अपने मुँह की तरफ़ उठाई…", "en": { "text": "The third, she lifted to her own mouth…" } },
+      { "text": "Tabhi dono betiyon ne woh bhi maang li.", "voiceText": "तभी दोनों बेटियों ने वह भी माँग ली।", "en": { "text": "And then both girls asked for that one too." } }
+    ] },
+    { "id": "s6-do-tukde", "lines": [
+      { "text": "Maa ne woh khajoor do tukde ki… aur dono mein baant di.", "voiceText": "माँ ने वह खजूर दो टुकड़े की… और दोनों में बाँट दी।", "en": { "text": "She broke that date in two… and shared it between them." } }
+    ] },
+    { "id": "s7-bataya", "lines": [
+      { "text": "Aisha (RA) ko yeh baat itni achhi lagi ke unhone Rasoolullah ﷺ ko bataya.", "voiceText": "आयशा रज़ियल्लाहु अन्हा को यह बात इतनी अच्छी लगी कि उन्होंने रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम को बताया।", "en": { "text": "Aisha (RA) was so moved that she told the Prophet ﷺ." } }
+    ] },
+    { "id": "s8-jannat", "lines": [
+      { "text": "Aap ﷺ ne farmaya: Allah ne is ki wajah se uske liye Jannat wajib kar di… ya use aag se azaad kar diya.", "voiceText": "आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: अल्लाह ने इस की वजह से उसके लिए जन्नत वाजिब कर दी… या उसे आग से आज़ाद कर दिया।", "en": { "text": "He ﷺ said: because of this, Allah made Paradise certain for her… or freed her from the Fire." } }
+    ] },
+    { "id": "s9-end", "subtitleMax": 0.6, "lines": [
+      { "text": "Aur aap… apni maa ko aaj kya denge?", "voiceText": "और आप… अपनी माँ को आज क्या देंगे?", "en": { "text": "And you… what will you give your mother today?" } }
+    ] }
+  ],
+  "languages": ["ur", "en"]
+}

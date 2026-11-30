@@ -48,5 +48,8 @@
   "hooves": "hooves.mp3",
   "meadow": "meadow.mp3",
   "pebbles": "pebbles.mp3",
-  "quake": "quake.mp3"
+  "quake": "quake.mp3",
+  "crowd-murmur": "crowd-murmur.mp3",
+  "whisper": "whisper.mp3",
+  "night-dogs": "night-dogs.mp3"
 }

@@ -54,3 +54,6 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `meadow.mp3` | [Meadow with many insects chirps atmo field recording](https://freesound.org/people/Garuda1982/sounds/529573/) | Garuda1982 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `pebbles.mp3` | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/people/Sheyvan/sounds/569746/) | Sheyvan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `quake.mp3` | [FX - Earthquake](https://freesound.org/people/bolkmar/sounds/529244/) | bolkmar | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crowd-murmur.mp3` | [Walla Teatro](https://freesound.org/people/Mariayolanda511/sounds/850562/) | Mariayolanda511 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `whisper.mp3` | [CrowdWhisper.aiff](https://freesound.org/people/sketchygio/sounds/144904/) | sketchygio | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `night-dogs.mp3` | [Silencyo_COUNTRY_NIGHT_Crickets_Distant_Dogs_Bark_MSd.aif](https://freesound.org/people/silencyo/sounds/81722/) | silencyo | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
