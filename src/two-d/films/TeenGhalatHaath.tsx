@@ -7,6 +7,14 @@
 // Structure: three tries + mystery of the hands: each night only hands in the dark, each morning the gossip reveals.
 // Look "lantern-plum": moon-blue nights with warm lantern pools on the cobbles (owner: night must look good), peach
 // mornings. Night = world drawn in day colours, then a blue multiply grade, then LampGlow (screen) on top.
+// Cuts (rulebook in skill lively-motion; transition object = the pouch):
+//   s1 inserts: the pouch stays at one screen spot, only the hand round it changes (thief, woman, rich man)
+//   s2 close (pouch at his chest) -> street at night: pouch match
+//   s3, s7 night -> morning: whip pan, then hard cut on the reveal (thief / rich man) - no smooth cut on a twist
+//   s4 dua close -> s5 night: sky match (push up into the morning sky, start on the moon, crane down)
+//   s5 woman's hand with the pouch -> morning, the same pouch in her hand: pouch match
+//   s9 the three "shayad" pictures chained by the pouch: thief -> woman -> rich man (pouch matches)
+//   s10 -> s1: loop seam (player blends the last frames into frame 0)
 
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
@@ -14,7 +22,7 @@ import { tr } from "../film/types";
 import type { Lang } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { blink, easeBack, kf, layerTransform, mix, OUT, VH, VW, type Cam } from "../kit";
-import { BASE_POSE, foreAngle, LOOKS, Musafir, type Look, type MusafirPose } from "../Musafir";
+import { BASE_POSE, foreAngle, handPos, LOOKS, Musafir, type Look, type MusafirPose } from "../Musafir";
 import { MusafirFront, type FrontPose } from "../FrontFace";
 import { Palm } from "../Scenery";
 import { DateStall, Donkey, DustMotes, FarHouses, Laalten, PerchedBird, TimeSky } from "../library/Courtyard";
@@ -63,6 +71,28 @@ const fp = (f: number, p: Partial<FrontPose>, seed = 0): Partial<FrontPose> => (
 const lin = (v: number) => v;
 const ease = Easing.inOut(Easing.cubic);
 const level = (p: MusafirPose, look: Partial<Look>) => `rotate(${-foreAngle(p, "F", look)})`;
+
+// ------------------------------------------------------------------ connected cuts (match cut helpers)
+type Pt = { x: number; y: number };
+const MZ = 3.2; // zoom at the seam of a match cut
+/** Screen position of a world point on a layer of the given depth (cam without rot). */
+const toScreen = (cam: Cam, wx: number, wy: number, depth = 1): Pt => {
+  const z = 1 + (cam.zoom - 1) * depth;
+  return { x: VW / 2 + z * (wx - cam.x * depth - (VW / 2) * (1 - depth)), y: VH / 2 + z * (wy - cam.y * depth - (VH / 2) * (1 - depth)) };
+};
+/** Screen position of a pouch hanging from a puppet's front fist (Pouch below, scale s). */
+const pouchAt = (cam: Cam, x: number, y: number, p: MusafirPose, look: Partial<Look>, flip = false, s = 0.42): Pt => {
+  const h = handPos(x, y, p, flip, 1, look);
+  return toScreen(cam, h.x, h.y + 54 - 48 * s);
+};
+const zoomAt = (pt: Pt, z: number) => `translate(${pt.x} ${pt.y}) scale(${z}) translate(${-pt.x} ${-pt.y})`;
+/** End of shot A: zoom into the object at `pt` (k 0..1). */
+const MatchOut: React.FC<{ pt: Pt; k: number; z?: number; children: React.ReactNode }> = ({ pt, k, z = MZ, children }) => <g transform={zoomAt(pt, mix(1, z, Easing.in(Easing.cubic)(k)))}>{children}</g>;
+/** Start of shot B: its object starts at A's spot, big, and settles into place (k 0..1). */
+const MatchIn: React.FC<{ from: Pt; obj: Pt; k: number; children: React.ReactNode }> = ({ from, obj, k, children }) => {
+  const e = Easing.out(Easing.cubic)(k);
+  return <g transform={`translate(${mix(from.x, obj.x, e)} ${mix(from.y, obj.y, e)}) scale(${mix(MZ, 1, e)}) translate(${-obj.x} ${-obj.y})`}>{children}</g>;
+};
 
 /** Pouch hanging from a fist (inside holdF). */
 const Pouch: React.FC<{ p: MusafirPose; look: Partial<Look>; s?: number; open?: number; t?: number }> = ({ p, look, s = 0.42, open = 0, t = 0 }) => (
@@ -291,13 +321,9 @@ const Scene1: React.FC<{ f: number }> = ({ f }) => {
   if (l < 126) {
     const who: Who = l < 74 ? "chor" : l < 100 ? "aurat" : "ameer";
     const a = who === "chor" ? 48 : who === "aurat" ? 74 : 100;
-    const k = kf(l, [[a, 0.1], [a + 22, 0.62]], ease);
-    return (
-      <>
-        <Handover f={f} who={who} k={k} push={kf(l, [[a, 0], [a + 26, 1]], lin)} />
-        <FlashFx k={kf(l, [[a, 0.7], [a + 5, 0]], lin)} w={VW} h={VH} color="#ffe2b0" />
-      </>
-    );
+    // the pouch stays where it is; only the hand round it changes (hook inserts rule)
+    const k = kf(l, [[a, 0.4], [a + 26, 0.5]], lin);
+    return <Handover f={f} who={who} k={k} push={kf(l, [[48, 0], [126, 1]], lin)} />;
   }
   return (
     <Close
@@ -322,6 +348,7 @@ const Room: React.FC<{ cam: Cam; f: number; door?: number; children?: React.Reac
     {children}
   </L>
 );
+const S2_POUCH: Pt = { x: 540, y: 1470 }; // pouch held at his chest in the close-up
 const Scene2: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const l = f - S2;
@@ -342,6 +369,7 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
   if (l < 150) {
     // front close: the decision ("aaj raat…"), pouch held at the chest
     return (
+      <MatchOut pt={S2_POUCH} k={kf(l, [[138, 0], [150, 1]], lin)}>
       <Close
         f={f}
         a={S2 + 80}
@@ -356,19 +384,20 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
         light="r"
         fg={<LightLeak k={0.25} t={t} w={VW} h={VH} />}
       />
+      </MatchOut>
     );
   }
   // the door opens: out into the moonlit lane (whip to the street)
   const k = kf(l, [[150, 0], [210, 1]], lin);
   const x = kf(l, [[150, 2300], [210, 2050]], lin);
   const p = pose(f, { walk: 1, step: x / 34, armF: [24, 40], grip: true, look: 0.3 }, 4);
+  const cam = camAt(mix(2280, 2150, k), 1.8, 1580);
   return (
-    <>
-      <Street cam={camAt(mix(2280, 2150, k), 1.8, 1580)} f={f} houseDoor={kf(l, [[150, 0.4], [170, 1]])} glows={[]}>
+    <MatchIn from={S2_POUCH} obj={pouchAt(cam, x, G, p, SAKHI, true)} k={kf(l, [[150, 0], [162, 1]], lin)}>
+      <Street cam={cam} f={f} houseDoor={kf(l, [[150, 0.4], [170, 1]])} glows={[]}>
         <Musafir x={x} y={G} flip look={SAKHI} pose={p} light="r" holdF={<Pouch p={p} look={SAKHI} t={t} />} />
       </Street>
-      <WhipFx k={kf(l, [[150, 1], [160, 0]], lin)} t={t} w={VW} h={VH} />
-    </>
+    </MatchIn>
   );
 };
 
@@ -474,6 +503,7 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
   // his calm face; hands rise in dua, warm light
   const up = kf(l, [[70, 0], [110, 1]], ease);
   return (
+    <MatchOut pt={SKY_PT} z={7} k={kf(l, [[132, 0], [150, 1]], lin)}>
     <Close
       f={f}
       a={S4 + 55}
@@ -491,10 +521,14 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
         </>
       }
     />
+    </MatchOut>
   );
 };
 
 // ------------------------------------------------------------------ scene 5: the woman
+const SKY_PT: Pt = { x: 540, y: 90 }; // the sky above his raised eyes
+// where the pouch ends in the woman's hand in the handover insert (Handover: pouch at the hand, push z = 1.12)
+const W_POUCH: Pt = { x: VW / 2 + (720 - VW / 2) * 1.12, y: VH / 2 + (1168 - VH / 2) * 1.12 };
 const Scene5: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const l = f - S5;
@@ -502,23 +536,24 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
     // whip back to night; he walks to a doorway with a curtain, she waits half in it
     const x = kf(l, [[0, 300], [45, 480]], lin);
     const p = pose(f, { walk: 1, step: x / 34, armF: [24, 40], grip: true, look: 0.5 }, 9);
+    // sky match: start on the moon, crane down into the lane
+    const crane = kf(l, [[0, 1], [30, 0]], ease);
+    const cam = { ...camAt(560, 1.85, 1580), y: camAt(560, 1.85, 1580).y - 520 * crane };
     return (
-      <>
-        <Street cam={camAt(560, 1.85, 1580)} f={f} curtain={kf(l, [[20, 0], [45, 0.6]])}>
+      <MatchIn from={SKY_PT} obj={toScreen(cam, 350, 420, 0.04)} k={kf(l, [[0, 0], [12, 1]], lin)}>
+        <Street cam={cam} f={f} curtain={kf(l, [[20, 0], [45, 0.6]])}>
           <Musafir x={700} y={G - 30} flip scale={0.95} look={AURAT} pose={pose(f, { headTilt: 18, armF: [20, 30], armB: [10, 20], look: -0.3, brow: -0.4 }, 10)} light="l" />
           <Musafir x={x} y={G} look={SAKHI} pose={p} light="l" holdF={<Pouch p={p} look={SAKHI} t={t} />} />
         </Street>
-        <WhipFx k={kf(l, [[0, 1], [10, 0]], lin)} t={t} w={VW} h={VH} dir={-1} />
-      </>
+      </MatchIn>
     );
   }
   if (l < 100) {
-    const k = kf(l, [[45, 0.05], [88, 1]], ease);
+    const k = kf(l, [[45, 0.05], [84, 1]], ease);
     return (
-      <>
+      <MatchOut pt={W_POUCH} k={kf(l, [[90, 0], [100, 1]], lin)}>
         <Handover f={f} who="aurat" k={k} push={kf(l, [[45, 0], [100, 1]], lin)} />
-        <FlashFx k={kf(l, [[96, 0], [100, 1]], lin)} w={VW} h={VH} color="#fff1d8" />
-      </>
+      </MatchOut>
     );
   }
   if (l < 170) {
@@ -526,14 +561,14 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
     const k = kf(l, [[100, 0], [170, 1]], lin);
     const x = kf(l, [[100, 1100], [170, 820]], lin);
     const p = pose(f, { walk: 0.6, step: x / 30, headTilt: 20, armF: [30, 70], grip: true, look: -0.4, brow: -0.6 }, 14);
+    const cam = camAt(mix(780, 820, k), 1.7, 1600);
     return (
-      <>
-        <Street cam={camAt(mix(780, 820, k), 1.7, 1600)} f={f} time={MORN} stallShut={0}>
+      <MatchIn from={W_POUCH} obj={pouchAt(cam, x, G + 10, p, AURAT, true, 0.36)} k={kf(l, [[100, 0], [112, 1]], lin)}>
+        <Street cam={cam} f={f} time={MORN} stallShut={0}>
           <Gossip f={f} x={460} women point={kf(l, [[120, 0], [135, 1]], easeBack)} />
           <Musafir x={x} y={G + 10} flip look={AURAT} pose={p} light="l" holdF={<Pouch p={p} look={AURAT} s={0.36} t={t} />} />
         </Street>
-        <FlashFx k={kf(l, [[100, 1], [108, 0]], lin)} w={VW} h={VH} color="#fff1d8" />
-      </>
+      </MatchIn>
     );
   }
   // her face, eyes down on the pouch (modest, no sin shown)
@@ -738,49 +773,75 @@ const Scene9: React.FC<{ f: number }> = ({ f }) => {
       />
     );
   }
-  // beat: "shayad…" three imagined pictures (memory look)
+  // beat: "shayad…" three imagined pictures (memory look), chained by the pouch: thief -> woman -> rich man
   const mem = <MemoryFx k={0.8} t={t} w={VW} h={VH} />;
+  const th = shayadThief(f);
+  const wo = shayadWoman(f);
+  const am = shayadAmeer(f);
   if (l < 180) {
-    // the thief: the grin gone, he looks at the pouch, his head bows
-    const k = kf(l, [[110, 0], [180, 1]], lin);
-    const p = pose(f, { headTilt: mix(-4, 22, k), armF: [40, 70], grip: true, brow: -0.5, look: 0.6, mouth: "sad" }, 24);
     return (
       <>
-        <Street cam={camAt(1000, 2.1, 1560)} f={f} time={MORN}>
-          <Musafir x={1000} y={G} look={CHOR} pose={p} light="l" holdF={<Pouch p={p} look={CHOR} t={t} />} />
-        </Street>
+        <MatchOut pt={shayadThief(S9 + 180).pouch} k={kf(l, [[170, 0], [180, 1]], lin)}>
+          <Street cam={th.cam} f={f} time={MORN}>
+            <Musafir x={th.x} y={G} look={CHOR} pose={th.p} light="l" holdF={<Pouch p={th.p} look={CHOR} t={t} />} />
+          </Street>
+        </MatchOut>
         {mem}
         <FlashFx k={kf(l, [[110, 0.8], [118, 0]], lin)} w={VW} h={VH} color="#fff4d8" />
       </>
     );
   }
   if (l < 250) {
-    // the woman: walks into the morning light, head covered, looking up
-    const x = kf(l, [[180, 760], [250, 1000]], lin);
-    const p = pose(f, { walk: 0.8, step: x / 30, headTilt: kf(l, [[180, 16], [240, -10]]), armF: [20, 30], look: 0.5, brow: 0.3, mouth: "smile" }, 25);
     return (
       <>
-        <Street cam={camAt(mix(880, 1000, kf(l, [[180, 0], [250, 1]], lin)), 1.9, 1580)} f={f} time={MORN}>
-          <Musafir x={x} y={G} look={AURAT} pose={p} light="l" />
-        </Street>
+        <MatchIn from={shayadThief(S9 + 180).pouch} obj={shayadWoman(S9 + 180).pouch} k={kf(l, [[180, 0], [192, 1]], lin)}>
+          <MatchOut pt={shayadWoman(S9 + 250).pouch} k={kf(l, [[240, 0], [250, 1]], lin)}>
+            <Street cam={wo.cam} f={f} time={MORN}>
+              <Musafir x={wo.x} y={G} look={AURAT} pose={wo.p} light="l" holdF={<Pouch p={wo.p} look={AURAT} s={0.36} t={t} />} />
+            </Street>
+          </MatchOut>
+        </MatchIn>
         <LightRays x={1000} y={-200} t={t} o={0.2} />
         {mem}
       </>
     );
   }
   // the rich man: gives from his own pouch to a poor child at his gate
-  const give = kf(l, [[260, 0], [290, 1]], easeBack);
-  const ap = pose(f, { lean: 14 * give, armF: [mix(20, 70, give), mix(40, 10, give)], armB: [10, 30], headTilt: 14, look: 0.8, brow: 0.5, mouth: "smile", grip: true }, 26);
   return (
     <>
-      <Street cam={camAt(1700, 2.0, 1580)} f={f} time={MORN} gate={0.7}>
-        <Musafir x={1600} y={G} look={AMEER} pose={ap} light="l" holdF={<Pouch p={ap} look={AMEER} s={0.36} open={give} t={t} />} />
-        <Musafir x={1840} y={G} flip scale={0.6} look={KID} pose={pose(f, { armF: [mix(10, 70, give), 30], armB: [10, 20], headTilt: -14, look: -0.8, mouth: give > 0.8 ? "smile" : "neutral", brow: 0.6 }, 27)} light="r" />
-      </Street>
+      <MatchIn from={shayadWoman(S9 + 250).pouch} obj={shayadAmeer(S9 + 250).pouch} k={kf(l, [[250, 0], [262, 1]], lin)}>
+        <Street cam={am.cam} f={f} time={MORN} gate={0.7}>
+          <Musafir x={1600} y={G} look={AMEER} pose={am.p} light="l" holdF={<Pouch p={am.p} look={AMEER} s={0.36} open={am.give} t={t} />} />
+          <Musafir x={1840} y={G} flip scale={0.6} look={KID} pose={pose(f, { armF: [mix(10, 70, am.give), 30], armB: [10, 20], headTilt: -14, look: -0.8, mouth: am.give > 0.8 ? "smile" : "neutral", brow: 0.6 }, 27)} light="r" />
+        </Street>
+      </MatchIn>
       {mem}
     </>
   );
 };
+
+// the three "shayad" shots as data, so a cut can ask where the pouch is at any frame
+function shayadThief(f: number) {
+  const l = f - S9;
+  const k = kf(l, [[110, 0], [180, 1]], lin);
+  const p = pose(f, { headTilt: mix(-4, 22, k), armF: [40, 70], grip: true, brow: -0.5, look: 0.6, mouth: "sad" }, 24);
+  const cam = camAt(1000, 2.1, 1560);
+  return { cam, x: 1000, p, pouch: pouchAt(cam, 1000, G, p, CHOR) };
+}
+function shayadWoman(f: number) {
+  const l = f - S9;
+  const x = kf(l, [[180, 760], [250, 1000]], lin);
+  const p = pose(f, { walk: 0.8, step: x / 30, headTilt: kf(l, [[180, 16], [240, -10]]), armF: [30, 60], grip: true, look: 0.5, brow: 0.3, mouth: "smile" }, 25);
+  const cam = camAt(mix(880, 1000, kf(l, [[180, 0], [250, 1]], lin)), 1.9, 1580);
+  return { cam, x, p, pouch: pouchAt(cam, x, G, p, AURAT, false, 0.36) };
+}
+function shayadAmeer(f: number) {
+  const l = f - S9;
+  const give = kf(l, [[266, 0], [292, 1]], easeBack);
+  const p = pose(f, { lean: 14 * give, armF: [mix(20, 70, give), mix(40, 10, give)], armB: [10, 30], headTilt: 14, look: 0.8, brow: 0.5, mouth: "smile", grip: true }, 26);
+  const cam = camAt(1700, 2.0, 1580);
+  return { cam, give, p, pouch: pouchAt(cam, 1600, G, p, AMEER, false, 0.36) };
+}
 
 // ------------------------------------------------------------------ scene 10: sunrise, his face held, end card
 const Scene10: React.FC<{ f: number }> = ({ f }) => {

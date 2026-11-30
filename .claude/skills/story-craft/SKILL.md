@@ -54,6 +54,8 @@ Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the ref
   (camera goes up: the kite). The replay is the strongest twist we have.
 - **Countdown/clock**: a deadline the viewer can feel (the loan date, the thirst).
 Write which one in the script header.
+Also pick the **transition object**: one thing that travels through the story (potli, patti, log, lantern) and
+carries the match cuts between scenes (rulebook in skill `lively-motion`, "Connected cuts"). Write it in the header too.
 
 ## 4. Narration that sounds told
 - Short sentences, spoken words; one new surprising detail per scene; one colour or sound word
