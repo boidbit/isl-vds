@@ -265,4 +265,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "garib-maa": { description: "Poor mother: faded grey-brown libaas, worn shawl, dark scarf, long face, big eyes, thin (LOOKS)", tags: ["character", "woman"], builtFor: "ek-khajoor-do-betiyan" },
   "beti-badi": { description: "Elder little girl: terracotta dress, cream scarf, round face (LOOKS, scale ~0.55)", tags: ["character", "child"], builtFor: "ek-khajoor-do-betiyan" },
   "beti-chhoti": { description: "Younger little girl: sage dress, yellow scarf, round face, big eyes (LOOKS, scale ~0.48)", tags: ["character", "child"], builtFor: "ek-khajoor-do-betiyan" },
+  "sfx-crowd-angry": { description: "angry mob loop.aiff (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-axe-chop": { description: "Wood Chop 8.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-baby-coo": { description: "Baby Girl 1 year old - Coos, Gurgles, Drops Toys (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-crowd-gasps": { description: "Crowd murmurs and gasps (courtroom), for a shock reveal (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
