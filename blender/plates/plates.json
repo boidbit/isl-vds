@@ -1,3 +1,35 @@
 [
-  { "script": "madinah_dusk.py", "film": "ek-khajoor-do-betiyan", "shots": ["wide", "door", "low", "reverse", "end"] }
+ {
+  "script": "madinah_dusk.py",
+  "film": "ek-khajoor-do-betiyan",
+  "shots": [
+   "wide",
+   "door",
+   "low",
+   "reverse",
+   "end"
+  ],
+  "done": true
+ },
+ {
+  "script": "hill_village.py",
+  "film": "jurayj-ki-gawahi",
+  "shots": [
+   "wide",
+   "inside",
+   "inside_cu",
+   "window_down",
+   "foot",
+   "foot_dusk",
+   "dusk_cu",
+   "path",
+   "square_storm",
+   "knoll_storm",
+   "rubble_storm",
+   "cu_storm",
+   "square_gold",
+   "cu_gold",
+   "rebuild_gold"
+  ]
+ }
 ]
