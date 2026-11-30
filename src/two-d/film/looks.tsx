@@ -152,6 +152,20 @@ export const FILM_LOOKS: Record<string, FilmLook> = {
     grain: 0,
     thumb: { text: "#ffd27a", stroke: "#0a0a2a", accent: "#ff9a3a" },
   },
+  "lantern-plum": {
+    about: "plum-blue moon night with saffron lantern pools, peach mornings, soft grain: night / town / secret stories",
+    saturate: 1.06,
+    contrast: 1.06,
+    brightness: 1.02,
+    hi: "#ffb46a",
+    hiK: 0.12,
+    lo: "#3a1850",
+    loK: 0.16,
+    vig: "#1a0620",
+    vigK: 0.42,
+    grain: 0.04,
+    thumb: { text: "#ffe7a8", stroke: "#2a0a2e", accent: "#d9468a" },
+  },
 };
 
 export const lookOf = (name?: string): FilmLook | null => (name && FILM_LOOKS[name]) || null;

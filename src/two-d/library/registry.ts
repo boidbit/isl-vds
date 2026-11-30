@@ -245,4 +245,16 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-meadow": { description: "Meadow with insects, field recording", tags: ["sound", "real"], builtFor: "library" },
   "sfx-pebbles": { description: "Small gravel and dirt debris falling", tags: ["sound", "real"], builtFor: "library" },
   "sfx-quake": { description: "Earthquake rumble", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-crowd-murmur": { description: "Crowd murmur, unintelligible walla (bed)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-whisper": { description: "Crowd whispering, gossip", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-night-dogs": { description: "Night village bed: crickets + distant dog barks", tags: ["sound", "real"], builtFor: "library" },
+  // "Teen ghalat haath"
+  "cobble-street": { description: "Town.tsx CobbleStreet: stone-paved lane in perspective (3 tones per stone, top highlights, worn middle path, gutter); tone sandstone/basalt, wet sheen", tags: ["town", "environment", "floor"], builtFor: "teen-ghalat-haath" },
+  "lamp-pool": { description: "Town.tsx LampGlow: warm lamp glow + light pool on the ground, flickers; draw after a night grade (screen) so nights are moon-blue with warm pools", tags: ["town", "light", "night", "fx"], builtFor: "teen-ghalat-haath" },
+  "haveli-gate": { description: "Town.tsx HaveliGate: rich man's house front: cut-stone wall, parapet, carved arch with tiles, studded double door (open 0..1), two swinging wall lamps (lit), steps", tags: ["town", "environment"], builtFor: "teen-ghalat-haath" },
+  "lane-arch": { description: "Town.tsx LaneArch: stone arch over a lane for foreground framing", tags: ["town", "environment"], builtFor: "teen-ghalat-haath" },
+  sakhi: { description: "Giver (~40): grey-green kurta, brown shawl, cap, full dark beard, square face (LOOKS)", tags: ["character"], builtFor: "teen-ghalat-haath" },
+  chor: { description: "Thief: charcoal robe, dark turban, goatee, long face, hook nose, big shifty eyes, thin (LOOKS)", tags: ["character"], builtFor: "teen-ghalat-haath" },
+  "gunahgaar-aurat": { description: "Woman, fully covered: plum libaas, dark headscarf, round face (LOOKS)", tags: ["character", "woman"], builtFor: "teen-ghalat-haath" },
+  ameer: { description: "Rich man: emerald robe, maroon vest, gold sash, white-gold turban, round face, very broad (LOOKS)", tags: ["character"], builtFor: "teen-ghalat-haath" },
 };
