@@ -49,3 +49,8 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `step-sand.mp3` | [Steps_Fine_Snow_Or_Sand_Strong_26](https://freesound.org/people/BlondPanda/sounds/778565/) | BlondPanda | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `sand-thud.mp3` | [Heavy sand impacts.wav](https://freesound.org/people/200221-WeanBekker/sounds/543699/) | 200221-WeanBekker | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `cloth.mp3` | [Jacket/Cloth Rustle 3](https://freesound.org/people/brandondelehoy/sounds/494789/) | brandondelehoy | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `army-march.mp3` | [R16-15-Army Marching.wav](https://freesound.org/people/craigsmith/sounds/480656/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `hooves.mp3` | [S01-03_Foley horse gallops in with bridle jingle; dirt.wav](https://freesound.org/people/craigsmith/sounds/675421/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `meadow.mp3` | [Meadow with many insects chirps atmo field recording](https://freesound.org/people/Garuda1982/sounds/529573/) | Garuda1982 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `pebbles.mp3` | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/people/Sheyvan/sounds/569746/) | Sheyvan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `quake.mp3` | [FX - Earthquake](https://freesound.org/people/bolkmar/sounds/529244/) | bolkmar | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
