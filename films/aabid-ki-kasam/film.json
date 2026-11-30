@@ -1,0 +1,282 @@
+{
+  "id": "aabid-ki-kasam",
+  "title": "Aabid ki Kasam",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "look": "lamp-indigo",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "source": {
+    "references": [
+      "Sahih Muslim 2621",
+      "Sunan Abi Dawud 4901 (Sahih)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "natural, conversational Hindi storyteller like a gripping YouTube Short; low mysterious suspense in the first line, clear and calm while telling of the two men, tense at 'ek din usne use phir', heavy and still at 'rooh qabz kar li gayi', reverent and slow for the words of Allah, grave at 'saare amal mita diye gaye', soft and slow in the last question; never robotic",
+        "styleEn": "natural, conversational English storyteller like a gripping YouTube Short; low mysterious suspense in the first line, calm while telling of the two men, tense at 'one day', heavy and still at 'the souls of both were taken', reverent and slow for the words of Allah, grave at 'all his deeds were wiped out', soft and slow in the last question"
+      },
+      "aabid": {
+        "voice": "Charon",
+        "style": "a stern pious man in his forties; first 'ruk jao' calm and tired, the second sharp and impatient, the oath loud, angry and proud, every word heavy; never theatrical",
+        "styleEn": "a stern pious man in his forties; first 'stop it' calm and tired, the second sharp and impatient, the oath loud, angry and proud; never theatrical"
+      },
+      "bhai": {
+        "voice": "Puck",
+        "style": "a younger man caught out, defensive and hurt, a little bitter; 'mujhe aur mere Rab ko chhod do' low and firm, the question sharp; never shouting",
+        "styleEn": "a younger man caught out, defensive and hurt, a little bitter; 'leave me alone with my Lord' low and firm, the question sharp; never shouting"
+      }
+    }
+  },
+  "assets": [
+    "three-night-town",
+    "three-diya",
+    "three-grave",
+    "three-dead-tree",
+    "musafir-front",
+    "aabid",
+    "bhai",
+    "bachcha",
+    "buzurg",
+    "cat",
+    "dust-motes",
+    "sfx-crickets",
+    "sfx-wind",
+    "sfx-door",
+    "sfx-latch",
+    "sfx-thunder",
+    "sfx-rumble",
+    "sfx-cloth",
+    "sfx-heartbeat-slow",
+    "sfx-gasp",
+    "sfx-step",
+    "sfx-whoosh",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-riser",
+    "sfx-breeze"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Saari umr ki ibadat… ek jumle se khatam? 😨 Usne aisa kya keh diya?",
+      "alts": [
+        "Raat bhar ibadat karne wala… aur ek kasam jo use bhari padi",
+        "Do bhai, ek gunahgar, ek aabid… faisla kiske haq mein hua?"
+      ],
+      "description": "Bani Israel ke ek shehar mein do aadmi, bhaiyon jaise. Ek raat bhar ibadat karta, doosra gunahon mein doobta.\nEk raat aabid ne gusse mein ek kasam kha li… aur wahi ek jumla sab kuch badal gaya.\n\n💬 Aur aap… kya kabhi kisi ko maafi ke laayak nahi samjha?\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nHadith ka matlab: kisi ke baare mein kasam kha kar yeh kehna ki Allah use maaf nahi karega, bahut bada gunah hai; maafi aur faisla sirf Allah ke haath mein hai.\nKahani mein jagah aur manzar (shehar, chirag, qabrein) tasawwur par mabni hain; alfaz aur waqiya Hadith se hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#Maafi",
+        "#Rehmat",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#BaniIsrael",
+        "#Hasad"
+      ]
+    },
+    "en": {
+      "title": "A lifetime of worship… erased by one sentence? 😨 What did he say?",
+      "alts": [
+        "He prayed all night… then swore one oath he would regret",
+        "Two brothers, a sinner and a worshipper… who was forgiven?"
+      ],
+      "description": "In a town of the Children of Israel lived two men, close like brothers. One prayed all night, the other kept falling into sin.\nOne night the worshipper swore an angry oath… and that single sentence changed everything.\n\n💬 And you… ever judged someone beyond forgiveness?\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nMeaning: swearing that Allah will not forgive someone is a grave sin; forgiveness and judgement belong to Allah alone.\nThe places and scenery (town, lamp, graves) are imagined; the words and events are from the Hadith.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#Forgiveness",
+        "#Mercy",
+        "#Envy",
+        "#IslamicKidsStories",
+        "#Judgement"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Ek jumla… sab khatam?",
+      "en": "One sentence… all gone?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek aadmi ki saari umr ki ibadat… sirf ek jumle ne mita di.",
+          "voiceText": "एक आदमी की सारी उम्र की इबादत… सिर्फ़ एक जुमले ने मिटा दी।",
+          "en": {
+            "text": "A whole lifetime of worship… wiped out by a single sentence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-do-bhai",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bani Israel mein do aadmi the, bhaiyon jaise. Ek raat bhar ibadat karta… aur doosra gunahon mein pada rehta.",
+          "voiceText": "बनी इसराईल में दो आदमी थे, भाइयों जैसे। एक रात भर इबादत करता… और दूसरा गुनाहों में पड़ा रहता।",
+          "en": {
+            "text": "Among the Children of Israel were two men, close like brothers. One worshipped all night… the other kept falling into sin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-ruk-jao",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aabid jab bhi use gunah karte dekhta, ek hi baat kehta…",
+          "voiceText": "आबिद जब भी उसे गुनाह करते देखता, एक ही बात कहता…",
+          "en": {
+            "text": "Whenever the worshipper saw him sinning, he said just one thing…"
+          }
+        },
+        {
+          "speaker": "aabid",
+          "text": "Ruk jao.",
+          "voiceText": "रुक जाओ।",
+          "en": {
+            "text": "Stop it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-jawab",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek din usne use phir gunah karte paaya.",
+          "voiceText": "एक दिन उसने उसे फिर गुनाह करते पाया।",
+          "en": {
+            "text": "One day he found him sinning again."
+          }
+        },
+        {
+          "speaker": "aabid",
+          "text": "Ruk jao!",
+          "voiceText": "रुक जाओ!",
+          "en": {
+            "text": "Stop it!"
+          }
+        },
+        {
+          "speaker": "bhai",
+          "text": "Mujhe aur mere Rab ko chhod do. Kya tumhe mujh par nigraan bana kar bheja gaya hai?",
+          "voiceText": "मुझे और मेरे रब को छोड़ दो। क्या तुम्हें मुझ पर निगरान बना कर भेजा गया है?",
+          "en": {
+            "text": "Leave me alone with my Lord. Were you sent as a watchman over me?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-kasam",
+      "lines": [
+        {
+          "speaker": "aabid",
+          "text": "Allah ki kasam… Allah tumhe kabhi maaf nahi karega, na jannat mein daakhil karega!",
+          "voiceText": "अल्लाह की क़सम… अल्लाह तुम्हें कभी माफ़ नहीं करेगा, न जन्नत में दाख़िल करेगा!",
+          "en": {
+            "text": "By Allah… Allah will never forgive you, nor let you into Paradise!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-rooh",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir dono ki rooh qabz kar li gayi… aur dono Rabb-ul-Aalameen ke saamne pahunche.",
+          "voiceText": "फिर दोनों की रूह क़ब्ज़ कर ली गई… और दोनों रब्बुल आलमीन के सामने पहुँचे।",
+          "en": {
+            "text": "Then the souls of both were taken… and both stood before the Lord of the Worlds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-faisla",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne bataya: Allah ne aabid se poocha, 'Kya tum mujhe jaante the? Ya jo mere haath mein hai, us par tumhara ikhtiyar tha?'",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: अल्लाह ने आबिद से पूछा, 'क्या तुम मुझे जानते थे? या जो मेरे हाथ में है, उस पर तुम्हारा इख़्तियार था?'",
+          "en": {
+            "text": "The Prophet ﷺ told us: Allah asked the worshipper, 'Did you know Me? Or did you have power over what is in My hand?'"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur gunahgar se farmaya: 'Jao… meri rehmat se jannat mein daakhil ho jao.'",
+          "voiceText": "और गुनाहगार से फ़रमाया: 'जाओ… मेरी रहमत से जन्नत में दाख़िल हो जाओ।'",
+          "en": {
+            "text": "And to the sinner He said, 'Go… enter Paradise by My mercy.'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-reveal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aabid ke saare amal mita diye gaye.",
+          "voiceText": "और आबिद के सारे अमल मिटा दिए गए।",
+          "en": {
+            "text": "And all the worshipper's deeds were wiped out."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Abu Hurairah (RA) ne kaha: usne ek aisa jumla bola, jisne uski duniya aur aakhirat dono barbaad kar di.",
+          "voiceText": "अबू हुरैरा रज़ियल्लाहु अन्हु ने कहा: उसने एक ऐसा जुमला बोला, जिसने उसकी दुनिया और आख़िरत दोनों बर्बाद कर दीं।",
+          "en": {
+            "text": "Abu Hurairah (RA) said: he spoke one sentence that ruined both his world and his hereafter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kya kabhi kisi ko maafi ke laayak nahi samjha?",
+          "voiceText": "और आप… क्या कभी किसी को माफ़ी के लायक़ नहीं समझा?",
+          "en": {
+            "text": "And you… ever judged someone beyond forgiveness?"
+          }
+        }
+      ]
+    }
+  ]
+}

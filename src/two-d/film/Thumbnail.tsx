@@ -8,6 +8,7 @@ import { BlurDefs } from "./BlurDefs";
 import type { Lang } from "./schema";
 import type { SceneCtx } from "./types";
 import { LookGrade, lookOf } from "./looks";
+import { World3D } from "../../three-d/library/World3D";
 
 export type ThumbnailProps = { filmId: string; lang?: Lang };
 
@@ -43,7 +44,12 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur" }) => 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <LookGrade look={look} frame={0} w={width} h={height}>
-        <svg width={width} height={height} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="xMidYMid slice">
+        {scene.world && (
+          <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${(tx * width) / sw}px, ${(ty * height) / sh}px) scale(${z})` }}>
+            <World3D w={width} h={height}>{scene.world(t.at, ctx)}</World3D>
+          </AbsoluteFill>
+        )}
+        <svg style={{ position: "absolute", inset: 0 }} width={width} height={height} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="xMidYMid slice">
           <BlurDefs />
           <g transform={`translate(${tx} ${ty}) scale(${z})`}>{scene.render(t.at, ctx)}</g>
         </svg>

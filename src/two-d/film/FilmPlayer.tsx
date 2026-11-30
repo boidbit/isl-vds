@@ -1,4 +1,5 @@
 import { CameraMotionBlur } from "@remotion/motion-blur";
+import { World3D } from "../../three-d/library/World3D";
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FILMS } from "../films";
@@ -56,11 +57,14 @@ const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }>
   const scene = sceneAt(plan.scenes, frame);
   const local = frame - scene.start;
   const nominal = localToNominal(scene, local);
+  const sv = visuals.scenes[scene.id];
+  const ctx = makeCtx(scene, local);
   return (
     <AbsoluteFill>
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
+      {sv.world && <World3D w={w} h={h}>{sv.world(nominal, ctx)}</World3D>}
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0 }}>
         <BlurDefs />
-        {visuals.scenes[scene.id].render(nominal, makeCtx(scene, local))}
+        {sv.render(nominal, ctx)}
       </svg>
     </AbsoluteFill>
   );
