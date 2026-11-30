@@ -172,15 +172,29 @@ export const AntFace: React.FC<{
   };
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {/* thorax (round, going out of frame) with neck, front legs reaching forward */}
-      <ellipse cx={0} cy={640} rx={250} ry={300} fill={c.body} stroke={OUT} strokeWidth={8} />
-      <ellipse cx={-80} cy={500} rx={90} ry={60} fill={c.hi} opacity={0.45} transform="rotate(-20 -80 500)" />
-      <path d="M-200 470 Q -330 520 -330 700 L -300 900" fill="none" stroke={OUT} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M200 470 Q 330 520 330 700 L 300 900" fill="none" stroke={OUT} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M-200 470 Q -330 520 -330 700 L -300 900" fill="none" stroke={c.dark} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M200 470 Q 330 520 330 700 L 300 900" fill="none" stroke={c.dark} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx={0} cy={300} rx={70} ry={70} fill={c.dark} stroke={OUT} strokeWidth={7} />
-      {/* mandible tips peeking under the chin */}
+      {/* seen head-on at ground level: body hidden behind the head, six legs arched out to both sides */}
+      <ellipse cx={0} cy={470} rx={470} ry={46} fill="#000" opacity={0.22} />
+      <ellipse cx={0} cy={300} rx={170} ry={95} fill={c.dark} stroke={OUT} strokeWidth={7} />
+      {[2, 1, 0].map((i) =>
+        [-1, 1].map((sg) => {
+          const w = Math.sin(t * 3 + i + sg) * 6;
+          const hx = sg * (110 + i * 20);
+          const hy = 250 + i * 18;
+          const kx = sg * (255 + i * 70);
+          const ky = 150 - i * 30 + w;
+          const fx = sg * (320 + i * 105);
+          const fy = 468 - i * 14;
+          const d = `M${hx} ${hy} Q ${sg * (200 + i * 60)} ${ky - 30} ${kx} ${ky} Q ${kx + sg * 40} ${ky + 40} ${fx} ${fy}`;
+          return (
+            <g key={`${i}${sg}`} opacity={i === 2 ? 0.85 : 1}>
+              <path d={d} fill="none" stroke={OUT} strokeWidth={38 - i * 5} strokeLinecap="round" strokeLinejoin="round" />
+              <path d={d} fill="none" stroke={i === 0 ? c.body : c.dark} strokeWidth={22 - i * 4} strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx={kx} cy={ky} r={13 - i * 2} fill={c.hi} opacity={0.5} />
+            </g>
+          );
+        }),
+      )}
+      {/* mandible tips under the chin */}
       <path d="M-60 240 Q -90 320 -20 330 Q -40 300 -30 260 Z" fill={c.dark} stroke={OUT} strokeWidth={6} />
       <path d="M60 240 Q 90 320 20 330 Q 40 300 30 260 Z" fill={c.dark} stroke={OUT} strokeWidth={6} />
       {/* antennae */}

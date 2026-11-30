@@ -66,7 +66,7 @@ const thud = (f: number) => {
   const q = quakeK(f);
   if (q < 0.05) return { x: 0, y: 0 };
   const at = f - (f % THUD);
-  const s = shake(f, at, 4 + q * 12, 10);
+  const s = shake(f, at, 3 + q * 7, 12);
   return { x: s.x, y: s.y };
 };
 const jumpOf = (f: number, i: number) => quakeK(f) * Math.max(0, Math.sin(((f % THUD) / THUD) * Math.PI * 2 + i)) * (8 + (i % 3) * 6);
@@ -238,6 +238,9 @@ const Close: React.FC<{ f: number; cam: Cam; expr: AntExpr; look?: number; lookY
         <SoilGround w={VW + 600} y={G + 200} t={t} tremble={quakeK(f)} tone={tone(f)} />
       </L>
       <L cam={cam} depth={1}>
+        <g transform="translate(-200 0)">
+          <SoilGround w={VW + 400} y={y + 450 * s} t={t} tremble={quakeK(f)} tone={tone(f)} />
+        </g>
         <AntFace x={540} y={y} s={s} t={t} expr={expr} eye={blink(f, 7)} look={look} lookY={lookY} turn={turn} dust={d * 0.6} light={light ?? (d > 0.5 ? "#ffc070" : "#ffe7a8")} />
       </L>
       <Motes w={VW} h={VH} t={t} n={36} color={d > 0.5 ? "#e8c08a" : "#fff4c8"} o={0.7} />
@@ -661,41 +664,49 @@ const HookOut: React.FC<{ f: number }> = ({ f }) => {
   return k > 0 ? <RewindFx k={k} t={f / 30} w={VW} h={VH} /> : null;
 };
 
+/** The whole film as one function of the nominal frame (so a transition can draw the shot before a cut). */
+const Any: React.FC<{ f: number }> = ({ f }) => (
+  <>
+    {f < S2 ? <Scene1 f={f} /> : f < S3 ? <Scene2 f={f} /> : f < S4 ? <Scene3 f={f} /> : f < S5 ? <Scene4 f={f} /> : f < S6 ? <Scene5 f={f} /> : f < S7 ? <Scene6 f={f} /> : f < S8 ? <Scene7 f={f} /> : <Scene8 f={f} />}
+    {f < S3 && <HookOut f={f} />}
+    {f >= S7B - 8 && f < S7B + 8 && <FlashFx k={Math.max(0, 1 - Math.abs(f - S7B) / 8) * 0.6} w={VW} h={VH} color="#fff3dc" />}
+  </>
+);
+
+/** Every cut (shot changes inside scenes + scene changes). */
+const CUTS = [S1 + 66, S2, S2 + 95, S3, S3 + 30, S3 + 70, S3 + 140, S4, S4 + 50, S4 + 90, S5, S5 + 70, S5 + 130, S5 + 190, S6, S6B, S7B, S8];
+const BLEND = 12;
+
+/** Smooth cut: the outgoing shot keeps pushing in (zoom + drift) while it dissolves into the new one. */
+const Smooth: React.FC<{ f: number }> = ({ f }) => {
+  const c = CUTS.find((x) => f >= x && f < x + BLEND);
+  if (c === undefined) return <Any f={f} />;
+  const k = (f - c) / BLEND;
+  const e = k * k * (3 - 2 * k);
+  const z = 1 + e * 0.08;
+  const zi = 1.05 - e * 0.05;
+  return (
+    <>
+      <g transform={`translate(${VW / 2} ${VH / 2}) scale(${zi}) translate(${-VW / 2} ${-VH / 2})`}>
+        <Any f={f} />
+      </g>
+      <g opacity={1 - e} transform={`translate(${VW / 2} ${VH / 2}) scale(${z}) translate(${-VW / 2} ${-VH / 2})`}>
+        <Any f={c - 1} />
+      </g>
+    </>
+  );
+};
+
 export const chintiAurLashkarVisuals: FilmVisuals = {
   scenes: {
-    "s1-hook": {
-      nominal: [S1, S2],
-      render: (f) => (
-        <>
-          <Scene1 f={f} />
-          <HookOut f={f} />
-        </>
-      ),
-    },
-    "s2-waadi": {
-      nominal: [S2, S3],
-      render: (f) => (
-        <>
-          <Scene2 f={f} />
-          <HookOut f={f} />
-        </>
-      ),
-    },
-    "s3-khatra": { nominal: [S3, S4], render: (f) => <Scene3 f={f} /> },
-    "s4-faisla": { nominal: [S4, S5], render: (f) => <Scene4 f={f} /> },
-    "s5-pukar": { nominal: [S5, S6], render: (f) => <Scene5 f={f} /> },
-    "s6-uzr": { nominal: [S6, S7], beats: [null, S6B], render: (f) => <Scene6 f={f} /> },
-    "s7-muskurahat": {
-      nominal: [S7, S8],
-      beats: [null, S7B],
-      render: (f) => (
-        <>
-          <Scene7 f={f} />
-          {f >= S7B - 8 && f < S7B + 8 && <FlashFx k={Math.max(0, 1 - Math.abs(f - S7B) / 8) * 0.6} w={VW} h={VH} color="#fff3dc" />}
-        </>
-      ),
-    },
-    "s8-sawal": { nominal: [S8, END], render: (f) => <Scene8 f={f} /> },
+    "s1-hook": { nominal: [S1, S2], render: (f) => <Smooth f={f} /> },
+    "s2-waadi": { nominal: [S2, S3], render: (f) => <Smooth f={f} /> },
+    "s3-khatra": { nominal: [S3, S4], render: (f) => <Smooth f={f} /> },
+    "s4-faisla": { nominal: [S4, S5], render: (f) => <Smooth f={f} /> },
+    "s5-pukar": { nominal: [S5, S6], render: (f) => <Smooth f={f} /> },
+    "s6-uzr": { nominal: [S6, S7], beats: [null, S6B], render: (f) => <Smooth f={f} /> },
+    "s7-muskurahat": { nominal: [S7, S8], beats: [null, S7B], render: (f) => <Smooth f={f} /> },
+    "s8-sawal": { nominal: [S8, END], render: (f) => <Smooth f={f} /> },
   },
   ambience: { file: "sfx/meadow.wav", volume: 0.14 },
   sfx: SFX,
