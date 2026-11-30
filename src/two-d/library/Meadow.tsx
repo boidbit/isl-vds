@@ -560,7 +560,6 @@ export const BirdShadows: React.FC<{ w: number; y: number; p: number; n?: number
           d="M-420 0 Q -200 -70 0 -10 Q 200 -70 420 0 Q 200 30 0 40 Q -200 30 -420 0 Z"
           transform={`translate(${x} ${yy}) scale(${sc} ${sc * 0.6})`}
           fill="#1a120a"
-          filter="url(#blur6)"
         />
       );
     })}

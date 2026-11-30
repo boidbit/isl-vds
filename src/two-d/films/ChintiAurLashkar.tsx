@@ -79,8 +79,10 @@ const skyFor = (f: number) => {
 const tone = (f: number) => (f >= S7B + 40 ? "gold" : dustK(f) > 0.6 ? "dusty" : "fresh") as "gold" | "dusty" | "fresh";
 
 // ------------------------------------------------------------------ helpers
+// Depth without SVG blur filters: a full-screen feGaussianBlur on every layer (x5 motion-blur samples) made this
+// film ~5x slower to render than the others. Far/near layers get softer opacity and paler tones instead.
 const L: React.FC<{ cam: Cam; depth: number; blur?: number; children: React.ReactNode }> = ({ cam, depth, blur = 0, children }) => (
-  <g transform={layerTransform(cam, depth, VW, VH)} filter={blur >= 0.5 ? `url(#blur${Math.min(10, Math.round(blur))})` : undefined}>
+  <g transform={layerTransform(cam, depth, VW, VH)} data-depth={blur}>
     {children}
   </g>
 );
