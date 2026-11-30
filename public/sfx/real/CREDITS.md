@@ -54,3 +54,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `meadow.mp3` | [Meadow with many insects chirps atmo field recording](https://freesound.org/people/Garuda1982/sounds/529573/) | Garuda1982 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `pebbles.mp3` | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/people/Sheyvan/sounds/569746/) | Sheyvan | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `quake.mp3` | [FX - Earthquake](https://freesound.org/people/bolkmar/sounds/529244/) | bolkmar | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crowd-angry.mp3` | [angry mob loop.aiff](https://freesound.org/people/bevibeldesign/sounds/316640/) | bevibeldesign | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `axe-chop.mp3` | [Wood Chop 8.wav](https://freesound.org/people/wavecal22/sounds/537435/) | wavecal22 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `baby-coo.mp3` | [Baby Girl 1 year old - Coos, Gurgles, Drops Toys](https://freesound.org/people/Sauron974/sounds/244237/) | Sauron974 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crowd-murmur.mp3` | [R25-05-Crowd Murmurs and Gasps in Courtroom.wav](https://freesound.org/people/craigsmith/sounds/480773/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

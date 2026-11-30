@@ -245,4 +245,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-meadow": { description: "Meadow with insects, field recording", tags: ["sound", "real"], builtFor: "library" },
   "sfx-pebbles": { description: "Small gravel and dirt debris falling", tags: ["sound", "real"], builtFor: "library" },
   "sfx-quake": { description: "Earthquake rumble", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-crowd-angry": { description: "angry mob loop.aiff (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-axe-chop": { description: "Wood Chop 8.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-baby-coo": { description: "Baby Girl 1 year old - Coos, Gurgles, Drops Toys (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-crowd-murmur": { description: "R25-05-Crowd Murmurs and Gasps in Courtroom.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
