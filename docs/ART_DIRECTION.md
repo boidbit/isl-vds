@@ -128,6 +128,7 @@ grade, split toning, vignette, grain and thumbnail text/stroke/frame colours). A
 | aabid-ki-kasam | `lamp-indigo` (hybrid 3D) | night stone town of Bani Israel + graveyard | indigo night, lamp amber; dawn at the end | gold text, amber frame |
 | teen-ghalat-haath | `lantern-plum` | old town lane: cobbles, mud houses, date stall, haveli gate | moon-blue night with warm lantern pools vs peach morning | cream-gold text, rose frame |
 | ek-khajoor-do-betiyan | `palm-dusk` (Blender plates) | Madinah lane at golden dusk, her door + stone step, date palms | warm low sun, blue Nishita sky | white text, orange frame |
+| ladka-jaadugar-badshah | `royal-teal` (Blender plates) | old kingdom: teal throne hall, gold road + monk hut, storm peak, sea, red-sunset plain with a huge crowd | fire-lit hall, noon road, storm grey, red sunset | gold text, teal stroke, crimson frame |
 
 Older films get their preset on their next render (check one still first: their scene grades were tuned without it).
 Ideas still free: misty blue-green hills, night market with lamps, snowy north, golden harvest, rainy city.

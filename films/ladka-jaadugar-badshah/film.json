@@ -1,0 +1,369 @@
+{
+  "id": "ladka-jaadugar-badshah",
+  "title": "Ladka, Jaadugar aur Badshah",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "look": "royal-teal",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "source": {
+    "references": [
+      "Sahih Muslim 3005"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, gripping Hindi storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; mysterious at the start, awe at the stone and the healing, tense and dark in the court, big and powerful when the mountain shakes, a held breath before 'Badshah ne wahi kiya', heavy at the end; soft and slow only in the last question; never robotic",
+        "styleEn": "deep, gripping English storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; mysterious at the start, awe at the stone and the healing, tense in the court, powerful when the mountain shakes, a held breath before 'The king did exactly that', heavy at the end; soft and slow only in the last question"
+      },
+      "ladka": {
+        "voice": "Puck",
+        "style": "a brave, calm boy of about thirteen; clear young voice; the prayers said with full trust, the words to the king fearless and steady, never shouting",
+        "styleEn": "a brave, calm boy of about thirteen; clear young voice; the prayers said with full trust, the words to the king fearless and steady, never shouting"
+      },
+      "badshah": {
+        "voice": "Algenib",
+        "style": "a proud, cruel old king, deep and gravelly, slow and threatening, offended",
+        "styleEn": "a proud, cruel old king, deep and gravelly, slow and threatening, offended"
+      },
+      "wazir": {
+        "voice": "Iapetus",
+        "style": "a court minister who just got his sight back, calm, firm, unafraid, a little smile",
+        "styleEn": "a court minister who just got his sight back, calm, firm, unafraid, a little smile"
+      },
+      "bheed": {
+        "voice": "Orus",
+        "style": "a man leading a huge crowd that shouts together, loud, overwhelmed, rising with emotion, like many voices at once",
+        "styleEn": "a man leading a huge crowd that shouts together, loud, overwhelmed, rising with emotion, like many voices at once"
+      }
+    },
+    "tempo": {
+      "ur": 1.12,
+      "en": 1.06
+    }
+  },
+  "assets": [
+    "plate-kingdom",
+    "plate-image",
+    "musafir-front",
+    "badshah",
+    "jaadugar",
+    "raahib",
+    "wazir",
+    "ladka",
+    "sipahi",
+    "saltanat-props",
+    "fx-whip",
+    "fx-flash",
+    "fx-rewind",
+    "fx-heal-glow",
+    "fx-light-leak",
+    "fx-lens-flare",
+    "boat",
+    "dust-motes",
+    "dry-leaf",
+    "birds",
+    "rain",
+    "lightning",
+    "sfx-lion-roar",
+    "sfx-bow-release",
+    "sfx-crowd-cheer",
+    "sfx-boom",
+    "sfx-crowd-murmur",
+    "sfx-crowd-gasps",
+    "sfx-fire-crackle",
+    "sfx-quake",
+    "sfx-thunder",
+    "sfx-rain",
+    "sfx-sea-waves",
+    "sfx-boat-creak",
+    "sfx-splash",
+    "sfx-rock-impact",
+    "sfx-sand-thud",
+    "sfx-pebbles",
+    "sfx-coins",
+    "sfx-cloth",
+    "sfx-breeze",
+    "sfx-birds",
+    "sfx-step",
+    "sfx-whoosh",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-riser",
+    "sfx-rewind",
+    "sfx-slowmo",
+    "sfx-heartbeat",
+    "sfx-heartbeat-slow",
+    "sfx-strain"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Badshah ek bachche ko maar nahi paa raha tha… phir bachche ne khud tareeqa bataya 😨",
+      "alts": [
+        "Pahaad kaanpa, kashti ulti… phir bhi ladka laut aaya. Aakhir kaise?",
+        "Ek ladke ke saamne poori saltanat haar gayi… aakhir tak dekhna"
+      ],
+      "description": "Ek zaalim badshah, ek boodha jaadugar… aur ek ladka jo raaste mein ek raahib ki baatein sun kar badal gaya.\nBadshah ne use khatam karne ki har koshish ki… phir ladke ne khud use ek tareeqa bataya. Kyun?\n\n💬 Aur aap… sach ke liye kitna tik paate?\n\n📖 Reference: Sahih Muslim 3005 https://sunnah.com/muslim:3005\nRasoolullah ﷺ ne pichhli qaum ke ek ladke ki kahani sunayi jo apne Rab par datt gaya, aur uski wajah se poori qaum imaan le aayi. Hadith mein aage aag ki khaaiyon aur ek maa ki sabr ki baat bhi hai.\nKahani ki tasweerein tasawwur par mabni hain; Hadith ka matlab wahi hai.\n\n🔔 Aisi aur Islamic kahaniyon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#AshabulUkhdood",
+        "#Imaan",
+        "#Sabr",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#Haq"
+      ]
+    },
+    "en": {
+      "title": "The king couldn't kill this boy… so the boy told him how 😨",
+      "alts": [
+        "The mountain shook, the boat flipped… and the boy walked back. How?",
+        "One boy against a whole kingdom… watch till the end"
+      ],
+      "description": "A cruel king, an old magician… and a boy who changed after listening to a monk on the way.\nThe king tried everything to get rid of him… then the boy himself told the king a way. Why?\n\n💬 And you… how long would you stand for the truth?\n\n📖 Reference: Sahih Muslim 3005 https://sunnah.com/muslim:3005\nThe Prophet ﷺ told the story of a boy from an earlier nation who held firm to his Lord, and because of him a whole nation believed. The Hadith goes on to mention trenches of fire and a mother's patience.\nThe pictures are imagined; the meaning is from the Hadith.\n\n🔔 Subscribe for more Islamic stories.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#PeopleOfTheDitch",
+        "#Faith",
+        "#Courage",
+        "#Truth",
+        "#Patience"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Khud bataya… kyun?",
+      "en": "He told him how… why?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek badshah ne poori qaum ek maidan mein jama ki, sirf ek ladke ko maarne ke liye… aur tareeqa khud ladke ne bataya tha.",
+          "voiceText": "एक बादशाह ने पूरी क़ौम एक मैदान में जमा की, सिर्फ़ एक लड़के को मारने के लिए… और तरीक़ा ख़ुद लड़के ने बताया था।",
+          "en": {
+            "text": "A king gathered a whole nation on one plain, just to kill one boy… and the boy himself had told him how."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-raahib",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Badshah ne use apne boodhe jaadugar ke paas jaadu seekhne bheja. Par raaste mein ek raahib baithta tha.",
+          "voiceText": "बादशाह ने उसे अपने बूढ़े जादूगर के पास जादू सीखने भेजा। पर रास्ते में एक राहिब बैठता था।",
+          "en": {
+            "text": "The king sent him to his old magician, to learn magic. But on the way, a monk used to sit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-jaanwar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek din ek bada jaanwar raasta roke khada tha.",
+          "voiceText": "एक दिन एक बड़ा जानवर रास्ता रोके खड़ा था।",
+          "en": {
+            "text": "One day, a huge beast was blocking the road."
+          }
+        },
+        {
+          "speaker": "ladka",
+          "text": "Ae Allah, agar raahib ka raasta tujhe zyada pyara hai, to is jaanwar ko khatam kar de.",
+          "voiceText": "ऐ अल्लाह, अगर राहिब का रास्ता तुझे ज़्यादा प्यारा है, तो इस जानवर को ख़त्म कर दे।",
+          "en": {
+            "text": "O Allah, if the monk's way is dearer to You, then kill this beast."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ek patthar… aur jaanwar gir gaya.",
+          "voiceText": "एक पत्थर… और जानवर गिर गया।",
+          "en": {
+            "text": "One stone… and the beast fell."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-shifa",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir badshah ka andha wazir dher saare tohfe le kar aaya.",
+          "voiceText": "फिर बादशाह का अंधा वज़ीर ढेर सारे तोहफ़े ले कर आया।",
+          "en": {
+            "text": "Then the king's blind minister came with a pile of gifts."
+          }
+        },
+        {
+          "speaker": "ladka",
+          "text": "Main shifa nahi deta, shifa Allah deta hai.",
+          "voiceText": "मैं शिफ़ा नहीं देता, शिफ़ा अल्लाह देता है।",
+          "en": {
+            "text": "I do not heal anyone. It is Allah who heals."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Wazir imaan laaya, aur uski aankhen laut aayin.",
+          "voiceText": "वज़ीर ईमान लाया, और उसकी आँखें लौट आईं।",
+          "en": {
+            "text": "The minister believed, and his sight came back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-darbar",
+      "lines": [
+        {
+          "speaker": "badshah",
+          "text": "Kya mere siwa bhi tera koi Rab hai?",
+          "voiceText": "क्या मेरे सिवा भी तेरा कोई रब है?",
+          "en": {
+            "text": "Do you have a Lord other than me?"
+          }
+        },
+        {
+          "speaker": "wazir",
+          "text": "Mera aur tera Rab, Allah.",
+          "voiceText": "मेरा और तेरा रब, अल्लाह।",
+          "en": {
+            "text": "My Lord and your Lord is Allah."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Raahib aur wazir ne jaan de di, par deen nahi chhoda.",
+          "voiceText": "राहिब और वज़ीर ने जान दे दी, पर दीन नहीं छोड़ा।",
+          "en": {
+            "text": "The monk and the minister gave their lives, but not their faith."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-pahaad",
+      "lines": [
+        {
+          "speaker": "ladka",
+          "text": "Ae Allah, jaise tu chahe, mujhe in se bacha le.",
+          "voiceText": "ऐ अल्लाह, जैसे तू चाहे, मुझे इन से बचा ले।",
+          "en": {
+            "text": "O Allah, save me from them, however You will."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Pahaad kaanp utha! Samundar mein le gaye… kashti ulat gayi.",
+          "voiceText": "पहाड़ काँप उठा! समुंदर में ले गए… कश्ती उलट गई।",
+          "en": {
+            "text": "The mountain shook! They took him to sea… the boat turned over."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur ladka har baar paidal laut aaya.",
+          "voiceText": "और लड़का हर बार पैदल लौट आया।",
+          "en": {
+            "text": "And every time, the boy walked back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-tareeqa",
+      "lines": [
+        {
+          "speaker": "ladka",
+          "text": "Tum mujhe nahi maar sakte, jab tak woh na karo jo main kahun.",
+          "voiceText": "तुम मुझे नहीं मार सकते, जब तक वो न करो जो मैं कहूँ।",
+          "en": {
+            "text": "You cannot kill me, until you do what I tell you."
+          }
+        },
+        {
+          "speaker": "ladka",
+          "text": "Logon ko jama karo, mere tarkash se teer lo, aur kaho: Bismillahi Rabbil ghulam.",
+          "voiceText": "लोगों को जमा करो, मेरे तरकश से तीर लो, और कहो: बिस्मिल्लाहि रब्बिल ग़ुलाम।",
+          "en": {
+            "text": "Gather the people, take an arrow from my quiver, and say: In the name of Allah, the Lord of the boy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-teer",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Badshah ne wahi kiya…",
+          "voiceText": "बादशाह ने वही किया…",
+          "en": {
+            "text": "The king did exactly that…"
+          }
+        },
+        {
+          "speaker": "bheed",
+          "text": "Aamanna bi Rabbil ghulam! Hum is ladke ke Rab par imaan laaye!",
+          "voiceText": "आमन्ना बि-रब्बिल ग़ुलाम! हम इस लड़के के रब पर ईमान लाए!",
+          "en": {
+            "text": "We believe in the Lord of the boy! We believe in the Lord of the boy!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jis cheez se badshah darta tha… wahi ho gayi.",
+          "voiceText": "जिस चीज़ से बादशाह डरता था… वही हो गई।",
+          "en": {
+            "text": "The very thing the king feared… had happened."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… sach ke liye kitna tik paate?",
+          "voiceText": "और आप… सच के लिए कितना टिक पाते?",
+          "en": {
+            "text": "And you… how long would you stand for the truth?"
+          }
+        }
+      ]
+    }
+  ]
+}

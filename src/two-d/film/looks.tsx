@@ -194,6 +194,20 @@ export const FILM_LOOKS: Record<string, FilmLook> = {
     grain: 0,
     thumb: { text: "#fff1d0", stroke: "#3a1408", accent: "#d2502a" },
   },
+  "royal-teal": {
+    about: "Blender plates: teal-tiled throne hall with gold and fire, gold road, storm peak and sea, the red-sunset plain; gold text, deep-teal stroke, crimson frame",
+    saturate: 1.08,
+    contrast: 1.06,
+    brightness: 1,
+    hi: "#ffd08a",
+    hiK: 0.06,
+    lo: "#0e3a44",
+    loK: 0.07,
+    vig: "#0a0a14",
+    vigK: 0.34,
+    grain: 0,
+    thumb: { text: "#ffd34a", stroke: "#06262c", accent: "#c0242e" },
+  },
 };
 
 export const lookOf = (name?: string): FilmLook | null => (name && FILM_LOOKS[name]) || null;
