@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { FilmSchema, LANGS, TimingSchema, lineKey, localLine, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
-import { SR, splitAligned, trim, type Pcm } from "./audio-split";
+import { SR, splitAligned, splitByWeight, trim, type Pcm } from "./audio-split";
 
 const root = join(import.meta.dirname, "..");
 const filmId = process.argv[2];
@@ -223,9 +223,16 @@ for (const group of groups) {
   const take = await synth(lines.map((l, i) => ({ speaker: l.speaker, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
   calls++;
   writeFileSync(join(rawDir, `${group.join("+")}.wav`), writeWav(take));
-  let parts = splitAligned(take, lines.map((l) => l.text));
+  const texts = lines.map((l) => l.text);
+  // shorter / softer pauses before giving up (a fast take has short gaps between lines)
+  let parts = splitAligned(take, texts) ?? splitAligned(take, texts, 0.14, -36) ?? splitAligned(take, texts, 0.09, -32);
+  if (!parts && process.env.VOICE_LINE_BY_LINE !== "1") {
+    // never spend one call per line (free tier: 10 calls a day): cut the same take by text weight
+    console.warn(`  could not cut the take into ${lines.length} lines at pauses; cutting by text length (no extra calls)`);
+    parts = splitByWeight(take, texts);
+  }
   if (!parts) {
-    console.warn(`  could not cut the take into ${lines.length} lines; generating line by line instead`);
+    console.warn(`  could not cut the take into ${lines.length} lines; generating line by line instead (VOICE_LINE_BY_LINE=1)`);
     parts = [];
     for (const l of lines) {
       parts.push(trim(await synth([{ speaker: l.speaker, text: l.text }])));
