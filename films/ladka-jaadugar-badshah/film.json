@@ -165,10 +165,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Ek badshah ne poori qaum ek maidan mein jama ki, sirf ek ladke ko maarne ke liye… aur tareeqa khud ladke ne bataya tha.",
-          "voiceText": "एक बादशाह ने पूरी क़ौम एक मैदान में जमा की, सिर्फ़ एक लड़के को मारने के लिए… और तरीक़ा ख़ुद लड़के ने बताया था।",
+          "text": "Ek badshah ne poori qaum ek maidan mein jama ki, sirf ek ladke ko maarne ke liye, aur tareeqa khud ladke ne bataya tha.",
+          "voiceText": "एक बादशाह ने पूरी क़ौम एक मैदान में जमा की, सिर्फ़ एक लड़के को मारने के लिए, और तरीक़ा ख़ुद लड़के ने बताया था।",
           "en": {
-            "text": "A king gathered a whole nation on one plain, just to kill one boy… and the boy himself had told him how."
+            "text": "A king gathered a whole nation on one plain, just to kill one boy, and the boy himself had told him how."
           }
         }
       ]
@@ -178,10 +178,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Badshah ne use apne boodhe jaadugar ke paas jaadu seekhne bheja. Par raaste mein ek raahib baithta tha.",
-          "voiceText": "बादशाह ने उसे अपने बूढ़े जादूगर के पास जादू सीखने भेजा। पर रास्ते में एक राहिब बैठता था।",
+          "text": "Badshah ne use apne boodhe jaadugar ke paas jaadu seekhne bheja, par raaste mein ek raahib baithta tha.",
+          "voiceText": "बादशाह ने उसे अपने बूढ़े जादूगर के पास जादू सीखने भेजा, पर रास्ते में एक राहिब बैठता था।",
           "en": {
-            "text": "The king sent him to his old magician, to learn magic. But on the way, a monk used to sit."
+            "text": "The king sent him to his old magician, to learn magic, but on the way, a monk used to sit."
           }
         }
       ]
@@ -207,10 +207,10 @@
         },
         {
           "speaker": "narrator",
-          "text": "Ek patthar… aur jaanwar gir gaya.",
-          "voiceText": "एक पत्थर… और जानवर गिर गया।",
+          "text": "Ek patthar, aur jaanwar gir gaya.",
+          "voiceText": "एक पत्थर, और जानवर गिर गया।",
           "en": {
-            "text": "One stone… and the beast fell."
+            "text": "One stone, and the beast fell."
           }
         }
       ]
@@ -286,10 +286,10 @@
         },
         {
           "speaker": "narrator",
-          "text": "Pahaad kaanp utha! Samundar mein le gaye… kashti ulat gayi.",
-          "voiceText": "पहाड़ काँप उठा! समुंदर में ले गए… कश्ती उलट गई।",
+          "text": "Pahaad kaanp utha, samundar mein le gaye, kashti ulat gayi.",
+          "voiceText": "पहाड़ काँप उठा, समुंदर में ले गए, कश्ती उलट गई।",
           "en": {
-            "text": "The mountain shook! They took him to sea… the boat turned over."
+            "text": "The mountain shook, they took him to sea, the boat turned over."
           }
         },
         {
@@ -349,10 +349,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Jis cheez se badshah darta tha… wahi ho gayi.",
-          "voiceText": "जिस चीज़ से बादशाह डरता था… वही हो गई।",
+          "text": "Jis cheez se badshah darta tha, wahi ho gayi.",
+          "voiceText": "जिस चीज़ से बादशाह डरता था, वही हो गई।",
           "en": {
-            "text": "The very thing the king feared… had happened."
+            "text": "The very thing the king feared had happened."
           }
         },
         {
