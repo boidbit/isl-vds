@@ -4,4 +4,4 @@ build/
 *.log
 .DS_Store
 public/voice/
-public/sample-hook/frames/
+public/sample-hook/frames
