@@ -22,6 +22,10 @@ def arg(name, default):
 
 
 OUT = arg("--out", "out/hook-sample")
+# --chars2d 1: no 3D people near the camera and no 3D hands; our 2D puppets are drawn over the frames in Remotion
+# (composition "sample-hook-2d"). --anchors <file>: write per-frame screen positions of the puppets' spots, no render.
+CHARS2D = arg("--chars2d", 0)
+ANCH = arg("--anchors", "")
 W = arg("--w", 540)
 SAMPLES = arg("--samples", 24)
 FR = arg("--frames", "1-360")
@@ -153,7 +157,7 @@ for p in me.polygons:
     p.use_smooth = True
 
 # near people: body, head, two arms on shoulder pivots that swing up in a wave (shot 4)
-for idx, (x, y, h, c) in enumerate(near):
+for idx, (x, y, h, c) in enumerate([] if CHARS2D else near):
     body = prim("cone", (x, y, h * 0.4), CLOTHS[c], radius1=0.28, radius2=0.2, depth=h * 0.8, vertices=16)
     prim("uv_sphere", (x, y, h * 0.9), SKIN, radius=0.15, segments=16, ring_count=8)
     if idx % 2:
@@ -268,7 +272,10 @@ sleeve_b.parent = nock
 for fr, loc in [(180, (0, -0.02, 0)), (181, (0.02, -0.08, 0.02)), (186, (0.1, -0.25, 0.08))]:
     fist_b.location = loc
     fist_b.keyframe_insert("location", frame=fr)
-for o in (fist_b, sleeve_b):
+if CHARS2D:
+    for o in (fist_f, sleeve_f, fist_b, sleeve_b):
+        o.hide_render = True
+for o in ((fist_b, sleeve_b) if not CHARS2D else ()):
     o.keyframe_insert("hide_render", frame=180)
     o.hide_render = True
     o.keyframe_insert("hide_render", frame=192)
@@ -360,8 +367,8 @@ c2 = camera("c2", 50)
 c2.data.dof.use_dof = True
 c2.data.dof.aperture_fstop = 2.0
 keycam(c2, 91, BOW + Vector((2.3, -0.1, 0.35)), BOW + Vector((0, -0.2, 0.05)), 35, 2.3)
-keycam(c2, 140, BOW + Vector((1.9, -0.35, 0.25)), BOW + Vector((0, -0.3, 0.05)), 38, 1.9)
-keycam(c2, 180, BOW + Vector((1.7, -0.55, 0.18)), BOW + Vector((0, -0.35, 0.1)), 40, 1.7)
+keycam(c2, 140, BOW + Vector((1.9, -0.45, 0.22)), BOW + Vector((0, -0.42, 0.05)), 22, 1.9)
+keycam(c2, 180, BOW + Vector((1.6, -0.5, 0.16)), BOW + Vector((0, -0.45, 0.06)), 22, 1.6)
 # shot 3: ride with the arrow (behind and slightly below it), into the red sky
 c3 = camera("c3", 28)
 c3.data.dof.use_dof = True
@@ -383,7 +390,14 @@ for o in (c1, c2, c3, c4):
         for kp in fc.keyframe_points:
             kp.interpolation = "BEZIER"
             kp.easing = "AUTO"
-for fr, c in [(1, c1), (91, c2), (181, c3), (241, c4)]:
+# shot 2a (2D version): low on the dais looking up at where the king's face will be, red sky behind (soft)
+c2a = camera("c2a", 32)
+c2a.data.dof.use_dof = True
+c2a.data.dof.aperture_fstop = 1.8
+keycam(c2a, 91, (0.35, 7.9, 1.7), (0.0, 5.2, 2.6), None, 2.2)
+keycam(c2a, 135, (0.25, 7.6, 1.75), (0.0, 5.2, 2.65), None, 2.0)
+CUTS = [(1, c1), (91, c2a), (136, c2), (181, c3), (241, c4)] if CHARS2D else [(1, c1), (91, c2), (181, c3), (241, c4)]
+for fr, c in CUTS:
     mk = scene.timeline_markers.new("cut%d" % fr, frame=fr)
     mk.camera = c
 scene.camera = c1
@@ -412,5 +426,37 @@ scene.view_settings.exposure = 0.1
 r.image_settings.file_format = "PNG"
 os.makedirs(OUT, exist_ok=True)
 r.filepath = os.path.join(os.path.abspath(OUT), "f")
+if ANCH:
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+
+    def cam_at(fr):
+        cur = CUTS[0][1]
+        for f0, c in CUTS:
+            if fr >= f0:
+                cur = c
+        return cur
+
+    out = {"w": 1080, "h": 1920, "frames": {}}
+    for fr in range(F0, F1 + 1):
+        scene.frame_set(fr)
+        cam = cam_at(fr)
+        scene.camera = cam
+        pts = {"king": Vector((0, 6.3, 1.0)), "sol_l": Vector((-2.9, 6.2, 0)), "sol_r": Vector((2.9, 6.0, 0)), "grip": rig.matrix_world.translation.copy(), "nock": nock.matrix_world.translation.copy(), "kingface": Vector((0, 5.2, 2.6))}
+        for i, (x, y, h, c) in enumerate(near):
+            pts["p%d" % i] = Vector((x, y, 0))
+        row = {"cam": cam.name, "pts": {}}
+        for k, pw in pts.items():
+            v = world_to_camera_view(scene, cam, pw)
+            v2 = world_to_camera_view(scene, cam, pw + Vector((0, 0, 1.0)))
+            if v.z <= 0.05:
+                continue
+            row["pts"][k] = [round(v.x * 1080, 1), round((1 - v.y) * 1920, 1), round(abs(v2.y - v.y) * 1920, 1), round(v.z, 2)]
+        out["frames"][fr] = row
+    out["people"] = [{"x": x, "y": y, "h": round(h, 2), "c": c} for (x, y, h, c) in near]
+    with open(ANCH, "w") as fh:
+        json.dump(out, fh)
+    print("ANCHORS", ANCH, len(near))
+    sys.exit(0)
 bpy.ops.render.render(animation=True)
 print("DONE", F0, F1)
