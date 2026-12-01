@@ -1,0 +1,40 @@
+{
+ "shot": "throne_cu",
+ "set": "palace",
+ "mood": "hall",
+ "state": "",
+ "w": 1350,
+ "h": 2400,
+ "anchors": {
+  "carpet_mid": {
+   "x": 786.6,
+   "y": 2812.4,
+   "pxPerM": 718.8
+  },
+  "carpet_near": {
+   "x": 640.1,
+   "y": 1896.7,
+   "pxPerM": 346.4
+  },
+  "carpet_l": {
+   "x": 1782.6,
+   "y": 2583.2,
+   "pxPerM": 626.2
+  },
+  "carpet_r": {
+   "x": -218.3,
+   "y": 2532.6,
+   "pxPerM": 605.7
+  },
+  "side_l": {
+   "x": 5569.4,
+   "y": 4758.5,
+   "pxPerM": 1488.2
+  },
+  "side_r": {
+   "x": -2780.4,
+   "y": 4220.7,
+   "pxPerM": 1278.6
+  }
+ }
+}
