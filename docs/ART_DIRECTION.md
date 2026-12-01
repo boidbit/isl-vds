@@ -126,6 +126,8 @@ grade, split toning, vignette, grain and thumbnail text/stroke/frame colours). A
 | laal-patti-aur-cheel | `crimson-sand` | Arab desert camp (black tents) + early Madinah masjid | golden afternoon vs cool morning | cream text, crimson frame |
 | chinti-aur-lashkar | `meadow-dew` | ant's-eye macro meadow, ant hill + burrow | dawn gold -> dust storm dark -> golden calm | pale yellow text, leaf-green frame |
 | aabid-ki-kasam | `lamp-indigo` (hybrid 3D) | night stone town of Bani Israel + graveyard | indigo night, lamp amber; dawn at the end | gold text, amber frame |
+| teen-ghalat-haath | `lantern-plum` | old town lane: cobbles, mud houses, date stall, haveli gate | moon-blue night with warm lantern pools vs peach morning | cream-gold text, rose frame |
+| ek-khajoor-do-betiyan | `palm-dusk` (Blender plates) | Madinah lane at golden dusk, her door + stone step, date palms | warm low sun, blue Nishita sky | white text, orange frame |
 
 Older films get their preset on their next render (check one still first: their scene grades were tuned without it).
 Ideas still free: misty blue-green hills, night market with lamps, snowy north, golden harvest, rainy city.

@@ -81,6 +81,8 @@ export const FilmSchema = z.object({
       style: z.string().default(""),
       styleEn: z.string().optional(),
       speakers: z.record(SpeakerSchema).default({}),
+      /** Speed-up of every spoken line per language (ffmpeg atempo, pitch kept), e.g. {ur: 1.12, en: 1.06}. Skill fast-and-alive. */
+      tempo: z.object({ ur: z.number().min(0.8).max(1.4).optional(), en: z.number().min(0.8).max(1.4).optional() }).optional(),
     })
     .default({}),
   assets: z.array(z.string()).default([]),

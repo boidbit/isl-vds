@@ -1,0 +1,310 @@
+{
+  "id": "jurayj-ki-gawahi",
+  "title": "Jurayj ki Gawahi",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "look": "hill-ochre",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 3436",
+      "Sahih Muslim 2550"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, heavy, gripping Hindi storyteller with a FAST pace like a thriller YouTube Short; no slow gaps; tense when the mother calls, hurt and heavy at the curse, quick and sharp at the false blame and the mob, a held breath before the baby speaks, awe at 'bol utha', soft and slow only in the last question; never robotic",
+        "styleEn": "deep, heavy, gripping English storyteller with a FAST pace like a thriller YouTube Short; no slow gaps; tense when the mother calls, hurt at the curse, quick and sharp at the false blame and the mob, a held breath before the baby speaks, awe at 'spoke', soft and slow only in the last question"
+      },
+      "maa": {
+        "voice": "Sulafat",
+        "style": "an old loving mother in her sixties calling up to her son, warm then pleading; the prayer said with tears, hurt, trembling, not shouting",
+        "styleEn": "an old loving mother in her sixties calling up to her son, warm then pleading; the prayer said with tears, hurt and trembling, not shouting"
+      },
+      "jurayj": {
+        "voice": "Charon",
+        "style": "a calm pious man of thirty-five; gentle, steady, a small smile in the question to the baby; the last answer humble and firm",
+        "styleEn": "a calm pious man of thirty-five; gentle, steady, a small smile in the question to the baby; the last answer humble and firm"
+      },
+      "aurat": {
+        "voice": "Kore",
+        "style": "a sly woman shouting a lie to the whole village, loud, sharp and accusing",
+        "styleEn": "a sly woman shouting a lie to the whole village, loud, sharp and accusing"
+      },
+      "log": {
+        "voice": "Orus",
+        "style": "a village man speaking for the crowd, ashamed and eager to make up, quick",
+        "styleEn": "a village man speaking for the crowd, ashamed and eager to make up, quick"
+      },
+      "bachcha": {
+        "voice": "Leda",
+        "style": "a tiny, very soft, clear, high child's voice, one miraculous word, calm and innocent",
+        "styleEn": "a tiny, very soft, clear, high child's voice, one miraculous word, calm and innocent"
+      }
+    },
+    "tempo": {
+      "ur": 1.12,
+      "en": 1.06
+    }
+  },
+  "assets": [
+    "plate-hill-village",
+    "plate-image",
+    "musafir-front",
+    "jurayj",
+    "jurayj-maa",
+    "aurat",
+    "charwaha",
+    "bheed-props",
+    "baby-bundle",
+    "baby-face",
+    "goat",
+    "dust-motes",
+    "sfx-crowd-angry",
+    "sfx-axe-chop",
+    "sfx-baby-coo",
+    "sfx-crowd-gasps",
+    "sfx-crowd-murmur",
+    "sfx-wind",
+    "sfx-breeze",
+    "sfx-birds",
+    "sfx-step",
+    "sfx-whoosh",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-riser",
+    "sfx-rumble",
+    "sfx-heartbeat-slow",
+    "sfx-impact",
+    "sfx-goat"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Namaz mein the… maa ne pukaara… phir jo hua, koi soch bhi nahi sakta 😨",
+      "alts": [
+        "Poori basti ek nek aadmi ke khilaaf… aur gawahi di ek doodh-peete bachche ne?",
+        "Maa ki ek dua… aur bete ki zindagi badal gayi"
+      ],
+      "description": "Jurayj din-raat ibadat karta tha. Ek din namaz ke beech maa ne pukaara… aur usne namaz chuni.\nPhir maa ke munh se ek dua nikli, aur ek jhoota ilzam poori basti ko uske khilaaf le aaya…\n\n💬 Aur aap… maa ki pehli aawaz par uthte ho?\n\n📖 Reference: Sahih al-Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550 https://sunnah.com/muslim:2550\nHadith ka matlab: Nabi ﷺ ne bataya ki jhoole mein sirf teen bachchon ne baat ki; unmein ek ne nek aadmi Jurayj ki begunahi ki gawahi di, jab ek aurat ne un par jhoota ilzam lagaya tha.\nKahani mein jagah, kapde aur manzar tasawwur par mabni hain; alfaz aur waqiya Hadith se hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihBukhari",
+        "#IslamicShorts",
+        "#Maa",
+        "#Jurayj",
+        "#BaniIsrael",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#Sabr"
+      ]
+    },
+    "en": {
+      "title": "He was praying… his mother called… what happened next is unbelievable 😨",
+      "alts": [
+        "A whole village against one pious man… and a newborn was the witness?",
+        "One prayer of a mother… and her son's life changed"
+      ],
+      "description": "Jurayj worshipped day and night. One day his mother called him in the middle of his prayer… and he chose the prayer.\nThen a prayer left his mother's lips, and a false accusation turned the whole village against him…\n\n💬 And you… do you rise at your mother's first call?\n\n📖 Reference: Sahih al-Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550 https://sunnah.com/muslim:2550\nMeaning: the Prophet ﷺ said only three spoke in the cradle; one of them bore witness to the innocence of the pious man Jurayj when a woman falsely accused him.\nThe places, clothes and scenery are imagined; the words and events are from the Hadith.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihBukhari",
+        "#IslamicShorts",
+        "#Mother",
+        "#Parents",
+        "#Patience",
+        "#IslamicKidsStories",
+        "#Miracle"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 1480,
+    "text": {
+      "ur": "Bachcha bolega?",
+      "en": "Will the baby speak?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-pukaar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bahut pehle, Jurayj naam ka ek nek aadmi tha… jo din-raat apne chhote se ibadat-khane mein namaz padhta tha. Ek din woh namaz mein tha, ki neeche se maa ne aawaz di…",
+          "voiceText": "बहुत पहले, जुरैज नाम का एक नेक आदमी था… जो दिन-रात अपने छोटे से इबादत-ख़ाने में नमाज़ पढ़ता था। एक दिन वो नमाज़ में था, कि नीचे से माँ ने आवाज़ दी…",
+          "en": {
+            "text": "Long ago, there lived a pious man named Jurayj… who prayed day and night in his small hermitage. One day, as he prayed, his mother called from below…"
+          }
+        },
+        {
+          "speaker": "maa",
+          "text": "Jurayj! Main teri maa hoon, baat kar!",
+          "voiceText": "जुरैज! मैं तेरी माँ हूँ, बात कर!",
+          "en": {
+            "text": "Jurayj! It's your mother, talk to me!"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Jurayj uljhan mein pad gaya… maa ko jawab doon, ya namaz? Usne namaz chuni.",
+          "voiceText": "जुरैज उलझन में पड़ गया… माँ को जवाब दूँ, या नमाज़? उसने नमाज़ चुनी।",
+          "en": {
+            "text": "Jurayj was torn… answer his mother, or his prayer? He chose the prayer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-baddua",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Maa ne baar-baar pukaara… jawab nahi mila. Dukhi dil se nikla…",
+          "voiceText": "माँ ने बार-बार पुकारा… जवाब नहीं मिला। दुखी दिल से निकला…",
+          "en": {
+            "text": "She called again and again… no answer. And from a hurt heart came…"
+          }
+        },
+        {
+          "speaker": "maa",
+          "text": "Aye Allah! Ise buri aurton ka chehra dikhaye bina maut na dena.",
+          "voiceText": "ऐ अल्लाह! इसे बुरी औरतों का चेहरा दिखाए बिना मौत न देना।",
+          "en": {
+            "text": "O Allah! Do not let him die until he sees the faces of evil women."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-inkaar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur phir wahi hua. Ek buri aurat Jurayj ko behkaane aayi… unhone saaf mana kar diya. Woh ek charwahe ke paas chali gayi, aur uska bachcha hua.",
+          "voiceText": "और फिर वही हुआ। एक बुरी औरत जुरैज को बहकाने आई… उन्होंने साफ़ मना कर दिया। वो एक चरवाहे के पास चली गई, और उसका बच्चा हुआ।",
+          "en": {
+            "text": "And then it happened. An evil woman came to tempt Jurayj… he flatly refused. So she went to a shepherd, and had his child."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-ilzam",
+      "lines": [
+        {
+          "speaker": "aurat",
+          "text": "Ye Jurayj ka bachcha hai!",
+          "voiceText": "ये जुरैज का बच्चा है!",
+          "en": {
+            "text": "This child is Jurayj's!"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bas phir kya tha… logon ne ibadat-khana tod diya, aur Jurayj ko bura-bhala kehte hue neeche utaar laaye.",
+          "voiceText": "बस फिर क्या था… लोगों ने इबादत-ख़ाना तोड़ दिया, और जुरैज को बुरा-भला कहते हुए नीचे उतार लाए।",
+          "en": {
+            "text": "That was it… they smashed his hermitage, and dragged Jurayj down, cursing him."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-gawahi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jurayj ne namaz padhi… phir muskurakar us nanhe bachche se poochha…",
+          "voiceText": "जुरैज ने नमाज़ पढ़ी… फिर मुस्कुराकर उस नन्हे बच्चे से पूछा…",
+          "en": {
+            "text": "Jurayj prayed… then, smiling, he asked the tiny baby…"
+          }
+        },
+        {
+          "speaker": "jurayj",
+          "text": "Bachche, tera baap kaun hai?",
+          "voiceText": "बच्चे, तेरा बाप कौन है?",
+          "en": {
+            "text": "Little one, who is your father?"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur Allah ke hukm se… doodh-peeta bachcha bol utha!",
+          "voiceText": "और अल्लाह के हुक्म से… दूध-पीता बच्चा बोल उठा!",
+          "en": {
+            "text": "And by Allah's command… the newborn spoke!"
+          }
+        },
+        {
+          "speaker": "bachcha",
+          "text": "Charwaha!",
+          "voiceText": "चरवाहा!",
+          "en": {
+            "text": "The shepherd!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-mitti",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Poori bheed sann reh gayi.",
+          "voiceText": "पूरी भीड़ सन्न रह गई।",
+          "en": {
+            "text": "The whole crowd froze."
+          }
+        },
+        {
+          "speaker": "log",
+          "text": "Hum aapka ibadat-khana sone ka bana denge!",
+          "voiceText": "हम आपका इबादत-ख़ाना सोने का बना देंगे!",
+          "en": {
+            "text": "We will rebuild your hermitage in gold!"
+          }
+        },
+        {
+          "speaker": "jurayj",
+          "text": "Nahi… mitti ka, jaisa pehle tha.",
+          "voiceText": "नहीं… मिट्टी का, जैसा पहले था।",
+          "en": {
+            "text": "No… of mud, just as it was."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… maa ki pehli aawaz par uthte ho?",
+          "voiceText": "और आप… माँ की पहली आवाज़ पर उठते हो?",
+          "en": {
+            "text": "And you… do you rise at your mother's first call?"
+          }
+        }
+      ]
+    }
+  ]
+}

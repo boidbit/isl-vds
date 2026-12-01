@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { FILMS } from "../src/two-d/films";
-import { nominalToActual, planFilm } from "../src/two-d/film/timeline";
+import { captionChunks, nominalToActual, planFilm } from "../src/two-d/film/timeline";
 import { LIBRARY } from "../src/two-d/library/registry";
 import { compositionId, localLine, voiceDir } from "../src/two-d/film/schema";
 
@@ -40,5 +40,17 @@ describe("2D film timing", () => {
     assert.equal(voiceDir("x"), "voice/x");
     assert.equal(voiceDir("x", "en"), "voice/x-en");
     assert.equal(compositionId("x", "en"), "film-x-en");
+  });
+});
+
+describe("captions follow the voice", () => {
+  it("silence adds no caption time; a chunk after a comma starts when the voice returns", () => {
+    // 1 s speech, 0.5 s pause, 1 s speech, then silence (envelope per frame at 30 fps)
+    const env = [...Array(30).fill(0.8), ...Array(15).fill(0), ...Array(30).fill(0.8), ...Array(10).fill(0)];
+    const c = captionChunks({ speaker: "narrator", text: "One day long ago, he walked home", from: 100, frames: env.length, env });
+    assert.equal(c[0].text, "One day long ago,");
+    assert.equal(c[0].from, 100);
+    assert.equal(c[1].from, 145);
+    assert.ok(c[c.length - 1].to <= 175);
   });
 });

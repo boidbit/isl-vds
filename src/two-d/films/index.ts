@@ -7,7 +7,11 @@ import teenAadmiJson from "../../../films/teen-aadmi-ek-imtihaan/film.json";
 import pyasaKuttaJson from "../../../films/pyasa-kutta/film.json";
 import soneKaMatkaJson from "../../../films/sone-ka-matka/film.json";
 import chintiAurLashkarJson from "../../../films/chinti-aur-lashkar/film.json";
+import teenGhalatHaathJson from "../../../films/teen-ghalat-haath/film.json";
+import ekKhajoorJson from "../../../films/ek-khajoor-do-betiyan/film.json";
 import aabidKiKasamJson from "../../../films/aabid-ki-kasam/film.json";
+import jurayjJson from "../../../films/jurayj-ki-gawahi/film.json";
+import { jurayjKiGawahiVisuals } from "./JurayjKiGawahi";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { billiAurAuratVisuals } from "./BilliAurAurat";
@@ -19,6 +23,8 @@ import { pyasaKuttaVisuals } from "./PyasaKuttaFilm";
 import { soneKaMatkaVisuals } from "./SoneKaMatka";
 import { aabidKiKasamVisuals } from "./AabidKiKasam";
 import { chintiAurLashkarVisuals } from "./ChintiAurLashkar";
+import { teenGhalatHaathVisuals } from "./TeenGhalatHaath";
+import { ekKhajoorDoBetiyanVisuals } from "./EkKhajoorDoBetiyan";
 
 export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "billi-aur-aurat": { film: FilmSchema.parse(billiAurAuratJson), visuals: billiAurAuratVisuals },
@@ -29,5 +35,8 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "pyasa-kutta": { film: FilmSchema.parse(pyasaKuttaJson), visuals: pyasaKuttaVisuals },
   "sone-ka-matka": { film: FilmSchema.parse(soneKaMatkaJson), visuals: soneKaMatkaVisuals },
   "aabid-ki-kasam": { film: FilmSchema.parse(aabidKiKasamJson), visuals: aabidKiKasamVisuals },
+  "ek-khajoor-do-betiyan": { film: FilmSchema.parse(ekKhajoorJson), visuals: ekKhajoorDoBetiyanVisuals },
+  "teen-ghalat-haath": { film: FilmSchema.parse(teenGhalatHaathJson), visuals: teenGhalatHaathVisuals },
   "chinti-aur-lashkar": { film: FilmSchema.parse(chintiAurLashkarJson), visuals: chintiAurLashkarVisuals },
+  "jurayj-ki-gawahi": { film: FilmSchema.parse(jurayjJson), visuals: jurayjKiGawahiVisuals },
 };

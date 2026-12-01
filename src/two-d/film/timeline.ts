@@ -95,26 +95,94 @@ export const nominalToActual = (scenes: PlannedScene[], nominal: number) => {
   return null;
 };
 
-/** Split a line into short caption chunks (2-4 words), timed by character count. */
+/** Voiced stretches [from, to) of a line, from its loudness envelope (one value per video frame). Dips shorter than
+ * `bridge` frames (between syllables) are joined; quieter than `th` counts as silence. */
+export const speechRuns = (env: number[], th = 0.12, bridge = 4): [number, number][] => {
+  const runs: [number, number][] = [];
+  env.forEach((v, i) => {
+    if (v < th) return;
+    const last = runs[runs.length - 1];
+    if (last && i - last[1] <= bridge) last[1] = i + 1;
+    else runs.push([i, i + 1]);
+  });
+  return runs.filter(([a, b]) => b - a >= 2);
+};
+
+/**
+ * Split a line into short caption chunks (2-4 words), timed to the VOICE, not spread evenly over the line:
+ * - text advances only over voiced frames (silence before, after and inside a line adds no time to a chunk);
+ * - every chunk edge then snaps to a real pause in the audio within ~0.5 s, so a chunk changes when the speaker
+ *   breathes, not mid-word. (Gemini does not pause at every comma or "…", so pauses are not taken from the text.)
+ * Without an envelope (no voice yet) it falls back to character count over the whole line.
+ */
 export const captionChunks = (line: PlannedLine) => {
   const words = line.text.split(/\s+/).filter(Boolean);
   const chunks: string[] = [];
   let cur: string[] = [];
   words.forEach((w) => {
     cur.push(w);
-    const len = cur.join(" ").length;
-    if (cur.length >= 4 || len > 18 || /[.,!?…—]$/.test(w)) {
+    if (cur.length >= 4 || cur.join(" ").length > 18 || /[.,!?…—]$/.test(w)) {
       chunks.push(cur.join(" "));
       cur = [];
     }
   });
   if (cur.length) chunks.push(cur.join(" "));
-  const total = chunks.reduce((n, c) => n + c.length + 2, 0);
-  let at = line.from;
-  return chunks.map((text) => {
-    const frames = Math.max(6, Math.round(((text.length + 2) / total) * line.frames));
-    const c = { text, from: at, to: at + frames };
-    at += frames;
-    return c;
-  });
+  const weight = (t: string) => t.replace(/[^\p{L}\p{N}]/gu, "").length + 1;
+
+  let runs = speechRuns(line.env).filter(([a]) => a < line.frames);
+  if (!runs.length) runs = [[0, line.frames]];
+  const voiced = runs.reduce((n, [a, b]) => n + b - a, 0);
+  /** position along the voiced frames -> frame in the line */
+  const at = (v: number) => {
+    let left = v;
+    for (const [a, b] of runs) {
+      if (left <= b - a) return a + left;
+      left -= b - a;
+    }
+    return runs[runs.length - 1][1];
+  };
+  // silences between runs (any length >= 2 frames) are the places a chunk may change
+  const pauses = runs.slice(1).map((r, i) => ({ end: runs[i][1], start: r[0], len: r[0] - runs[i][1] })).filter((g) => g.len >= 2);
+  const total = chunks.reduce((n, c) => n + weight(c), 0);
+  const cum: number[] = [0];
+  chunks.forEach((c) => cum.push(cum[cum.length - 1] + weight(c)));
+  const raw = cum.map((w) => at((w / total) * voiced)); // edge i = start of chunk i (raw, by letters)
+  // pass 1: edges after a comma / full stop / "…" are anchors: the closest LONG pause within 1 s
+  const edges: (number | null)[] = cum.map(() => null);
+  edges[0] = runs[0][0];
+  edges[chunks.length] = runs[runs.length - 1][1];
+  let last = edges[0];
+  for (let i = 1; i < chunks.length; i++) {
+    if (!/[.,!?…—]$/.test(chunks[i - 1])) continue;
+    const near = pauses
+      .filter((g) => g.start > last + 6)
+      .map((g) => ({ g, score: Math.abs(raw[i] - (g.end + g.start) / 2) - 2 * g.len }))
+      .filter((x) => Math.abs(raw[i] - x.g.start) <= 30 || Math.abs(raw[i] - x.g.end) <= 30)
+      .sort((x, y) => x.score - y.score)[0];
+    if (near) last = edges[i] = near.g.start;
+  }
+  // pass 2: the other edges are spread by letters over the voiced frames between their anchors
+  const vAt = (f: number) => {
+    let v = 0;
+    for (const [a, b] of runs) {
+      if (f <= a) break;
+      v += Math.min(f, b) - a;
+    }
+    return v;
+  };
+  for (let i = 1; i < chunks.length; i++) {
+    if (edges[i] !== null) continue;
+    let a = i - 1;
+    while (edges[a] === null) a--;
+    let b = i + 1;
+    while (edges[b] === null) b++;
+    const va = vAt(edges[a]!);
+    const vb = vAt(edges[b]!);
+    const e = at(va + ((cum[i] - cum[a]) / (cum[b] - cum[a])) * (vb - va));
+    const near = pauses.find((g) => Math.abs(e - g.start) <= 6 || Math.abs(e - g.end) <= 6);
+    edges[i] = near && near.start > edges[i - 1]! + 6 && near.start < edges[b]! - 6 ? near.start : Math.round(e);
+  }
+  const E = edges as number[];
+  const out = chunks.map((text, i) => ({ text, from: line.from + E[i], to: line.from + Math.max(E[i + 1], E[i] + 6) }));
+  return out;
 };

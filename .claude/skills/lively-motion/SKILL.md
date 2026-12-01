@@ -66,6 +66,28 @@ At least 4 different transitions/effects per Short, each chosen for its beat (ne
   in water. `slowmo(l, a, b, 0.35)` remaps a shot's time for a slow-motion beat (+ `slowmo.wav`).
 - Match cuts on shape/action, and an L-cut (next sound 0.3 s early) still count.
 
+## Connected cuts: the rulebook (owner, 2026-11-30; Claude decides every cut with this)
+Scenes should flow into each other through things on screen, but not every cut: a smooth transition on a twist
+kills the shock. Plan the cuts while writing film.json and list them in a comment at the top of the film file
+(`// Cuts: s1 inserts = pouch fixed, s2 close -> street = pouch match, s4 -> s5 = sky tilt, ...`).
+1. **Transition object** (chosen in `story-craft`): one thing that travels through the story (potli, patti, log,
+   lantern, coin). It carries most match cuts.
+2. **Pick the cut by the moment:**
+   | Moment | Cut |
+   |---|---|
+   | twist / reveal / shock word | hard cut on the word (a flash at most), never a smooth match |
+   | the same or a similar object in both shots (pouch, coin, flame, round pot/sun) | object match: zoom into it (`matchOut`), the next shot starts zoomed on its twin at the same screen spot (`matchIn`) |
+   | time jump night <-> day | sky match: push up into the sky, next shot starts on the moon/sun and cranes down; or moon -> sun shape match |
+   | place jump at the same time | whip pan, or cut on action (the walk continues across the cut) |
+   | into a memory / imagination | push on the face/eyes -> `MemoryFx`; chain memories through the transition object |
+   | hook inserts | keep the object fixed at one screen spot and swap what is around it (hands, place, time) |
+   | end -> loop | last shot echoes frame 0 (shape, colour, place) |
+3. **Budget per Short:** 4-6 object/shape match cuts, at least 1 whip, hard cuts on every reveal; never two smooth
+   transitions in a row; a match cut lasts 8-14 frames each side (fast, motion blur does the rest).
+4. **Tools:** `zoomAt`, `matchOut`, `matchIn`, `toScreen` (world -> screen at any depth) and `pouchAt` (object in a
+   puppet's fist via `handPos`) in `src/two-d/films/TeenGhalatHaath.tsx` (first film built with this rulebook):
+   copy them. Check every match cut in the contact sheet with the last frame of shot A next to the first of B.
+
 ## Shot variety (not only front close-ups)
 - Max ~5 front close-ups per Short; between them use over-the-shoulder (`OTS` pattern: the other man's back,
   big and blurred, in the foreground), top-down hand inserts (`TableTop` + `HandReach` + props), POV, low angle.

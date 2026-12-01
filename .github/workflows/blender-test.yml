@@ -1,0 +1,88 @@
+# Blender test (owner, 2026-11-30): 10 s of the "Teen Ghalat Haath" hook in real 3D (blender/teen_ghalat_haath_lane.py).
+# 10 machines render 30 frames each (Cycles CPU + OpenImageDenoise, official Blender 4.2 LTS), one job joins them
+# into a 1080x1920 MP4 with the night sound bed, uploads it as an artifact and to the release "blender-test".
+# Separate from render-film.yml: it never touches film releases or the videos page.
+name: Blender test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["blender/**", ".github/workflows/blender-test.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blender-test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER: blender-4.2.23-linux-x64
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/${{ env.BLENDER }}
+          key: ${{ env.BLENDER }}
+      - name: Download Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - name: Render frames
+        run: |
+          sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null || true
+          START=$(( ${{ matrix.chunk }} * 30 + 1 )); END=$(( START + 29 ))
+          ~/${BLENDER}/blender -b -P blender/teen_ghalat_haath_lane.py -- --out "$PWD/frames/f_" --start $START --end $END --res 720 --samples 40 --denoise 1 2>&1 | grep -E "Saved|Time:|Error|Traceback" || true
+          ls frames | wc -l
+          test "$(ls frames | wc -l)" -eq 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 3
+
+  video:
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blender-frames-*
+          path: frames
+          merge-multiple: true
+      - name: Join frames + night sounds
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          ls frames | wc -l
+          # bed: crickets + distant dogs; steps while he walks; cloth + coins on the handover (frame 250-262)
+          ffmpeg -y -loglevel error -framerate 30 -i frames/f_%04d.png \
+            -i public/sfx/real/night-dogs.mp3 -i public/sfx/real/coins.mp3 -i public/sfx/real/cloth.mp3 -i public/sfx/real/step-sand.mp3 \
+            -filter_complex "[1:a]atrim=0:10,volume=0.7[bed];[2:a]adelay=8600|8600,volume=0.9[c];[3:a]adelay=8200|8200,volume=0.6[cl];[4:a]asplit=4[s1][s2][s3][s4];[s1]adelay=1200|1200,volume=0.35[a1];[s2]adelay=2700|2700,volume=0.35[a2];[s3]adelay=4200|4200,volume=0.4[a3];[s4]adelay=5700|5700,volume=0.45[a4];[bed][c][cl][a1][a2][a3][a4]amix=inputs=7:normalize=0,atrim=0:10,loudnorm=I=-16:TP=-1.5[a];[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v]" \
+            -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -t 10 -movflags +faststart blender-test.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 blender-test.mp4
+          ffmpeg -y -loglevel error -i blender-test.mp4 -vf "select='not(mod(n\,50))',scale=270:-1,tile=6x1" -frames:v 1 blender-test-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-test-video
+          path: |
+            blender-test.mp4
+            blender-test-sheet.jpg
+      - name: Publish to release blender-test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view blender-test >/dev/null 2>&1 || gh release create blender-test --prerelease --title "Blender test: Teen Ghalat Haath (10 s)" --notes "Real 3D test made with Blender (headless) on GitHub. Not a film release."
+          gh release upload blender-test blender-test.mp4 blender-test-sheet.jpg --clobber
+          echo "Video: https://github.com/${{ github.repository }}/releases/download/blender-test/blender-test.mp4" >> "$GITHUB_STEP_SUMMARY"
