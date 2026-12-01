@@ -76,9 +76,12 @@ export const splitAligned = (pcm: Pcm, texts: string[], minSil = 0.22, thrDb = -
   const expLen = w.map((x) => ((s1 - s0) * x) / total);
   const seg = (k: number, from: number, to: number) => {
     const e = expLen[k];
-    return (2 * Math.abs(to - from - e)) / e;
+    const r = (to - from) / e;
+    // a line cut to a stub (half its expected length or less) is almost always a wrong cut: extra cost
+    return 2 * Math.abs(r - 1) + (r < 0.5 ? 4 * (0.5 - r) : 0);
   };
-  const bonus = (c: number) => 0.8 * Math.min(len[c], 1.2);
+  // long silences are likely line ends, but Gemini also pauses long inside a line: keep the pull moderate
+  const bonus = (c: number) => 0.55 * Math.min(len[c], 1.0);
   const M = cands.length;
   const dp: number[][] = Array.from({ length: n - 1 }, () => Array(M).fill(Infinity));
   const prev: number[][] = Array.from({ length: n - 1 }, () => Array(M).fill(-1));

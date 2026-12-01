@@ -220,12 +220,29 @@ for (const group of groups) {
   }
 
   console.log(`→ [${group.join(" + ")}] ${lines.length} lines in one call`);
-  const take = await synth(lines.map((l, i) => ({ speaker: l.speaker, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
-  calls++;
+  // VOICE_RAW=1: re-cut the take already saved in raw/ (no Gemini call), e.g. after fixing the splitter
+  const rawFile = join(rawDir, `${group.join("+")}.wav`);
+  const reuse = process.env.VOICE_RAW === "1" && existsSync(rawFile);
+  const take = reuse ? readWav(readFileSync(rawFile)) : await synth(lines.map((l, i) => ({ speaker: l.speaker, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
+  if (reuse) console.log(`  (re-cut the saved take ${rawFile})`);
+  else calls++;
   writeFileSync(join(rawDir, `${group.join("+")}.wav`), writeWav(take));
   const texts = lines.map((l) => l.text);
   // shorter / softer pauses before giving up (a fast take has short gaps between lines)
-  let parts = splitAligned(take, texts) ?? splitAligned(take, texts, 0.14, -36) ?? splitAligned(take, texts, 0.09, -32);
+  // VOICE_CUTS=<json from scripts/align-cuts.py>: exact cut times (seconds in the raw take) found with Whisper
+  const cutsFile = process.env.VOICE_CUTS;
+  const given: number[] | undefined = cutsFile && existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, "utf8"))[group.join("+")] : undefined;
+  let parts: Pcm[] | null = null;
+  if (given && given.length === lines.length - 1) {
+    console.log(`  cutting at the given times (${cutsFile})`);
+    parts = [];
+    let p0 = 0;
+    for (const c of [...given.map((x) => Math.round(x * SR)), take.length]) {
+      parts.push(trim(take.slice(p0, c)));
+      p0 = c;
+    }
+  }
+  parts ??= splitAligned(take, texts) ?? splitAligned(take, texts, 0.14, -36) ?? splitAligned(take, texts, 0.09, -32);
   if (!parts && process.env.VOICE_LINE_BY_LINE !== "1") {
     // never spend one call per line (free tier: 10 calls a day): cut the same take by text weight
     console.warn(`  could not cut the take into ${lines.length} lines at pauses; cutting by text length (no extra calls)`);
