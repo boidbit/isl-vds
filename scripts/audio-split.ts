@@ -51,10 +51,10 @@ const weight = (text: string) => {
  * Choose n-1 cut points among the inner silences with dynamic programming:
  * cost = distance from the expected boundary - bonus for long silences.
  */
-export const splitAligned = (pcm: Pcm, texts: string[]): Pcm[] | null => {
+export const splitAligned = (pcm: Pcm, texts: string[], minSil = 0.22, thrDb = -40): Pcm[] | null => {
   const n = texts.length;
   if (n === 1) return [trim(pcm)];
-  const cands = silences(pcm).filter(([a, b]) => a > SR * 0.2 && b < pcm.length - SR * 0.2);
+  const cands = silences(pcm, minSil, thrDb).filter(([a, b]) => a > SR * 0.2 && b < pcm.length - SR * 0.2);
   if (cands.length < n - 1) return null;
   // speech span (ignore leading/trailing silence) for expected positions
   const all = silences(pcm, 0.05);
@@ -116,4 +116,45 @@ export const splitAligned = (pcm: Pcm, texts: string[]): Pcm[] | null => {
     return part.length > SR * 0.25 && part.length < exp * 2.6 + SR * 0.8 && part.length > exp * 0.3;
   });
   return ok ? parts : null;
+};
+
+/** Last resort without another TTS call: cut at the quietest 20 ms near where each line should end (by text weight). */
+export const splitByWeight = (pcm: Pcm, texts: string[]): Pcm[] => {
+  const n = texts.length;
+  if (n === 1) return [trim(pcm)];
+  const all = silences(pcm, 0.05);
+  const s0 = all.length && all[0][0] === 0 ? all[0][1] : 0;
+  const lastS = all[all.length - 1];
+  const s1 = lastS && lastS[1] >= pcm.length - 1 ? lastS[0] : pcm.length;
+  const w = texts.map(weight);
+  const total = w.reduce((x, y) => x + y, 0);
+  const win = Math.round(SR * 0.02);
+  const energy = (i: number) => {
+    let sum = 0;
+    for (let j = i; j < Math.min(pcm.length, i + win); j++) sum += pcm[j] * pcm[j];
+    return sum;
+  };
+  const cuts: number[] = [];
+  let acc = 0;
+  for (let k = 0; k < n - 1; k++) {
+    acc += w[k];
+    const e = s0 + ((s1 - s0) * acc) / total;
+    let best = Math.round(e);
+    let bestE = Infinity;
+    for (let i = Math.max(0, Math.round(e - SR * 0.5)); i < Math.min(pcm.length - win, e + SR * 0.5); i += win) {
+      const v = energy(i);
+      if (v < bestE) {
+        bestE = v;
+        best = i + Math.round(win / 2);
+      }
+    }
+    cuts.push(best);
+  }
+  const parts: Pcm[] = [];
+  let p0 = 0;
+  [...cuts, pcm.length].forEach((c) => {
+    parts.push(trim(pcm.slice(p0, c)));
+    p0 = c;
+  });
+  return parts;
 };

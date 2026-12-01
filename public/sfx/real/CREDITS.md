@@ -61,3 +61,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `axe-chop.mp3` | [Wood Chop 8.wav](https://freesound.org/people/wavecal22/sounds/537435/) | wavecal22 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `baby-coo.mp3` | [Baby Girl 1 year old - Coos, Gurgles, Drops Toys](https://freesound.org/people/Sauron974/sounds/244237/) | Sauron974 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `crowd-gasps.mp3` | [R25-05-Crowd Murmurs and Gasps in Courtroom.wav](https://freesound.org/people/craigsmith/sounds/480773/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `lion-roar.mp3` | [S01-09_Short lion roars.wav](https://freesound.org/people/craigsmith/sounds/675443/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `bow-release.mp3` | [Arrow Loose and Flyby](https://freesound.org/people/saturdaysoundguy/sounds/394180/) | saturdaysoundguy | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crowd-cheer.mp3` | [AF Crowd Cheer  Natural Ending.wav](https://freesound.org/people/mglennsound/sounds/678541/) | mglennsound | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `boom.mp3` | [Sound Design Elements Impact SFX PS 001](https://freesound.org/people/AudioPapkin/sounds/749465/) | AudioPapkin | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

@@ -248,6 +248,17 @@ export const MusafirFront: React.FC<{
           <ellipse cx={-26} cy={-96} rx={34} ry={14} fill="#ffffff" opacity={0.5} transform="rotate(-14 -26 -96)" />
         ))}
       {C.headwear === "scarf" && <path d="M -118 60 Q -130 -150 0 -150 Q 130 -150 118 60 Q 110 -60 0 -84 Q -110 -60 -118 60 Z" fill={C.turban} {...st} />}
+      {C.crown && (
+        <g transform={`translate(0 ${C.headwear === "turban" ? -160 : -140})`}>
+          <path d="M -96 14 L -100 -56 L -66 -24 L -40 -84 L -14 -30 L 0 -96 L 14 -30 L 40 -84 L 66 -24 L 100 -56 L 96 14 Z" fill={C.crown} {...st} />
+          <path d="M -96 14 L 96 14 L 96 -4 L -96 -4 Z" fill="#a8761c" {...st} />
+          <circle cx={0} cy={-30} r={11} fill="#c0242e" stroke="#5a1010" strokeWidth={3} />
+          <circle cx={-50} cy={-16} r={8} fill="#1f8a8e" />
+          <circle cx={50} cy={-16} r={8} fill="#1f8a8e" />
+          <circle cx={0} cy={-96} r={8} fill="#ffe08a" {...st} />
+          <path d="M -80 -40 L -70 -20 M 24 -60 L 30 -40" stroke="#fff6c8" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+        </g>
+      )}
     </g>
   );
   return (

@@ -67,6 +67,7 @@ export type Look = typeof C & {
   patches?: number; // 0..1 pale skin patches (leprosy, shown gently)
   blind?: number; // 0..1 clouded eyes, no pupils
   hair?: number; // 0..1 hair on a bare head (headwear "none"): 0 = bald with a shine, 1 = full hair
+  crown?: string; // gold crown colour worn on top of the turban/cap (a king)
 };
 
 const C = {
@@ -134,6 +135,15 @@ export const LOOKS: Record<string, Partial<Look>> = {
   chor: { robe: "#3e3a40", robeShade: "#2e2b30", sash: "#6a2a2a", headwear: "turban", turban: "#2a2628", turbanShade: "#1a1718", beard: "#1e1610", beardLength: 0.45, beardStyle: "goatee", skin: "#c58654", skinShade: "#a66c3c", face: "long", nose: "hook", eyes: 1.12, brows: 1.3, build: 0.86, height: 1.04 },
   "gunahgaar-aurat": { robe: "#5a2f5e", robeShade: "#45234a", sash: "#3a1e3e", headwear: "scarf", turban: "#2e2232", turbanShade: "#1e1622", beard: "#3a2a1e", beardLength: 0, sandal: "#4a3020", skin: "#e2a97c", skinShade: "#c68e62", face: "round", eyes: 1.1, brows: 0.85, build: 0.92, height: 0.97 },
   ameer: { robe: "#1f6a5a", robeShade: "#185246", sash: "#e2b04a", vest: "#8a2a3a", headwear: "turban", turban: "#fff6e0", turbanShade: "#e2b04a", beard: "#3a2a1e", beardLength: 0.8, skin: "#e4ad80", skinShade: "#c99268", face: "round", nose: "big", eyes: 0.92, brows: 1.0, build: 1.22, height: 0.98, age: 0.4 },
+  // ladka-jaadugar-badshah (Sahih Muslim 3005)
+  badshah: { robe: "#7a1a2a", robeShade: "#5e1220", sash: "#e2b04a", vest: "#1f5a62", headwear: "turban", turban: "#f6ecd2", turbanShade: "#d8c69a", crown: "#e8b830", beard: "#2a1e16", beardGrey: true, beardLength: 1.0, beardStyle: "goatee", skin: "#d99a66", skinShade: "#bd8150", face: "square", nose: "hook", eyes: 0.88, brows: 1.45, build: 1.2, height: 1.04, age: 0.6 },
+  jaadugar: { robe: "#3a2450", robeShade: "#2a1a3c", sash: "#5ae08a", shawl: "#1e1430", headwear: "cap", turban: "#2a1a3c", turbanShade: "#1a1028", beard: "#e8e4dc", beardGrey: true, beardLength: 1.8, skin: "#c98a58", skinShade: "#a8703f", face: "long", nose: "hook", eyes: 0.85, brows: 1.5, build: 0.86, height: 1.0, age: 1.0, stoop: 10 },
+  raahib: { robe: "#8a7a62", robeShade: "#6e604c", sash: "#4a3a2a", shawl: "#5a4a38", headwear: "cap", turban: "#d8cdb6", turbanShade: "#bfb39a", beard: "#d8d2c8", beardGrey: true, beardLength: 1.5, skin: "#d29a6a", skinShade: "#b58052", face: "long", nose: "small", eyes: 0.9, brows: 1.1, build: 0.9, height: 1.0, age: 0.8, stoop: 5 },
+  wazir: { robe: "#1f5a62", robeShade: "#17464c", sash: "#c9a86a", vest: "#6a3a2a", headwear: "turban", turban: "#efe6d2", turbanShade: "#1f8a8e", beard: "#4a3426", beardLength: 1.1, skin: "#c98a58", skinShade: "#a8703f", face: "square", nose: "hook", eyes: 1.1, build: 1.0, height: 1.02, age: 0.4 },
+  ladka: { robe: "#e8dcc0", robeShade: "#cdbf9e", sash: "#2f6aa8", headwear: "cap", turban: "#2f6aa8", turbanShade: "#24548a", beard: "#2e231b", beardLength: 0, skin: "#e2a674", skinShade: "#c68a5a", face: "round", eyes: 1.2, brows: 0.9, build: 0.9, height: 0.92 },
+  sipahi1: { robe: "#5a4a3a", robeShade: "#463a2c", sash: "#8a2a2a", vest: "#7a7a80", headwear: "turban", turban: "#3a3632", turbanShade: "#8a2a2a", beard: "#1e1610", beardLength: 0.7, skin: "#c58654", skinShade: "#a66c3c", face: "square", nose: "big", brows: 1.3, build: 1.2, height: 1.05 },
+  sipahi2: { robe: "#4a4a52", robeShade: "#38383e", sash: "#8a2a2a", vest: "#6a5a4a", headwear: "turban", turban: "#2a2628", turbanShade: "#8a2a2a", beard: "#2a1e16", beardLength: 0.4, beardStyle: "goatee", skin: "#b87a48", skinShade: "#9a6236", face: "long", nose: "hook", brows: 1.2, build: 1.08, height: 1.08 },
+  sipahi3: { robe: "#6a4a32", robeShade: "#523a26", sash: "#8a2a2a", vest: "#7a7a80", headwear: "turban", turban: "#4a3a2a", turbanShade: "#8a2a2a", beard: "#1e1610", beardLength: 1.0, skin: "#d99a66", skinShade: "#bd8150", face: "round", nose: "big", eyes: 0.9, build: 1.15, height: 0.98 },
   "qabeele-jawan": { robe: "#c9b08a", robeShade: "#ad9470", sash: "#4a3a2a", vest: "#5a4632", headwear: "turban", turban: "#3a3632", turbanShade: "#24211e", beard: "#1e1610", beardLength: 0.6, beardStyle: "goatee", skin: "#c58654", skinShade: "#a66c3c", face: "square", nose: "big", brows: 1.2, build: 1.18, height: 1.02 },
 };
 
@@ -349,6 +359,17 @@ const Head: React.FC<{ p: MusafirPose; c: Look }> = ({ p, c: C }) => {
       <path d="M -30 -100 Q 10 -114 54 -100" fill="none" stroke={C.turbanShade} strokeWidth={5} strokeLinecap="round" />
       <path d="M -24 -116 Q 14 -126 46 -114" fill="none" stroke={C.turbanShade} strokeWidth={5} strokeLinecap="round" />
       </>
+      )}
+      {C.crown && (
+        // king's crown on top of the turban: a band with five points and red/teal stones
+        <g transform={`translate(10 ${C.headwear === "turban" ? -126 : -116})`}>
+          <path d="M -36 6 L -38 -22 L -26 -10 L -16 -32 L -6 -12 L 4 -36 L 14 -12 L 24 -32 L 32 -10 L 44 -22 L 44 6 Z" fill={C.crown} {...stroke} />
+          <path d="M -36 6 L 44 6 L 44 -2 L -36 -2 Z" fill="#a8761c" {...stroke} strokeWidth={2} />
+          <circle cx={4} cy={-14} r={4} fill="#c0242e" />
+          <circle cx={-18} cy={-8} r={3} fill="#1f8a8e" />
+          <circle cx={26} cy={-8} r={3} fill="#1f8a8e" />
+          <circle cx={4} cy={-36} r={3} fill="#ffe08a" {...stroke} strokeWidth={1.5} />
+        </g>
       )}
       {p.khuff === "mouth" && (
         // held with the teeth while climbing (as in the hadith)

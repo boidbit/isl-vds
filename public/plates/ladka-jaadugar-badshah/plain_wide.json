@@ -1,0 +1,50 @@
+{
+ "shot": "plain_wide",
+ "set": "plain",
+ "mood": "red",
+ "state": "",
+ "w": 1350,
+ "h": 2400,
+ "anchors": {
+  "dais": {
+   "x": 401.6,
+   "y": 1551.6,
+   "pxPerM": 65.4
+  },
+  "dais_front": {
+   "x": 343.4,
+   "y": 1702.0,
+   "pxPerM": 67.6
+  },
+  "aisle": {
+   "x": 249.7,
+   "y": 1844.0,
+   "pxPerM": 73.0
+  },
+  "trunk": {
+   "x": 776.4,
+   "y": 1046.5,
+   "pxPerM": 37.0
+  },
+  "crowd_front": {
+   "x": 922.2,
+   "y": 1371.9,
+   "pxPerM": 53.4
+  },
+  "crowd_l": {
+   "x": 195.1,
+   "y": 1322.7,
+   "pxPerM": 51.0
+  },
+  "crowd_r": {
+   "x": 1073.7,
+   "y": 1361.8,
+   "pxPerM": 52.9
+  },
+  "crowd_near": {
+   "x": 475.4,
+   "y": 1502.2,
+   "pxPerM": 59.3
+  }
+ }
+}

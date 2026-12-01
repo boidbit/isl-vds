@@ -20,7 +20,7 @@ Voice: `ur` uses secret `GEMINI_API_KEY`; `en` uses `GEMINI_API_KEY_EN` if set (
 Do not poll in a tight loop: check the run status every few minutes (a render takes ~10-30 min).
 
 ## 2. If it fails
-Read only the failing step log (`get_job_logs` with failed-only / tail). Common: "Missing assets" (build it, skill
+Read only the failing step log (`get_job_logs` with failed-only / tail). Gemini free tier = 10 TTS calls a day per key: one call for the whole narration + one per 2 characters, so ~3 per language; a take that cannot be cut at pauses is cut by text length (no extra calls; `VOICE_LINE_BY_LINE=1` brings back one call per line). Common: "Missing assets" (build it, skill
 `film-assets`), Gemini 429 (quota: wait or use the other key), schema error in film.json.
 
 ## 2b. Automatic master + QA (in the workflow, per language)
