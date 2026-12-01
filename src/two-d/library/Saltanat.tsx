@@ -12,14 +12,14 @@ const st = { stroke: OUT, strokeWidth: LINE, strokeLinejoin: "round" as const, s
 
 // ------------------------------------------------------------------ the beast
 /** A huge maned beast (lion-like), side view, facing left, feet at (0,0), ~620 px long at s=1.
- *  `roar` 0..1 opens the jaw, `fall` 0..1 rolls it onto its side (eyes shut), `t` seconds (breath, tail). */
+ *  `roar` 0..1 opens the jaw, `fall` 0..1 collapses it to the ground (legs fold, head drops, eyes shut), `t` seconds (breath, tail). */
 export const Darinda: React.FC<{ x: number; y: number; s?: number; t: number; roar?: number; fall?: number; flip?: boolean }> = ({ x, y, s = 1, t, roar = 0, fall = 0, flip }) => {
   const breath = Math.sin(t * 3) * 4 * (1 - fall);
   const tail = Math.sin(t * 2.2) * 14 * (1 - fall);
   const jaw = roar * 26;
   const eyeShut = fall > 0.5;
   const leg = (lx: number, ph: number, back = false) => (
-    <g transform={`translate(${lx} -110) rotate(${Math.sin(t * 2 + ph) * 3 * (1 - fall)})`}>
+    <g transform={`translate(${lx} ${-110 + fall * 92}) rotate(${Math.sin(t * 2 + ph) * 3 * (1 - fall) + fall * (back ? -70 : 75)}) scale(1 ${1 - fall * 0.35})`}>
       <path d="M -20 0 Q -26 60 -22 104 L 14 108 Q 18 60 18 0 Z" fill={back ? "#a8722e" : "#c98a3a"} {...st} />
       <path d="M -26 100 Q -32 116 -10 116 L 22 116 Q 28 106 14 100 Z" fill={back ? "#8e5e24" : "#a8722e"} {...st} />
     </g>
@@ -27,10 +27,11 @@ export const Darinda: React.FC<{ x: number; y: number; s?: number; t: number; ro
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
       <ellipse cx={0} cy={4} rx={300 * (1 + fall * 0.15)} ry={26} fill="#2a1408" opacity={0.3} />
-      <g transform={`translate(0 ${fall * -10}) rotate(${fall * 84} 0 -10) translate(0 ${fall * 40})`}>
+      <g>
         {/* far legs */}
         {leg(150, 1.5, true)}
         {leg(-150, 0.5, true)}
+        <g transform={`translate(0 ${fall * 92})`}>
         {/* tail */}
         <path d={`M 230 -190 Q 320 ${-200 + tail} 340 ${-120 + tail}`} fill="none" stroke="#a8722e" strokeWidth={18} strokeLinecap="round" />
         <path d={`M 230 -190 Q 320 ${-200 + tail} 340 ${-120 + tail}`} fill="none" stroke={OUT} strokeWidth={22} strokeLinecap="round" opacity={0.25} />
@@ -38,11 +39,12 @@ export const Darinda: React.FC<{ x: number; y: number; s?: number; t: number; ro
         {/* body */}
         <path d={`M -170 ${-250 - breath} Q 40 ${-290 - breath} 230 -230 Q 280 -170 240 -110 Q 60 -96 -150 -110 Q -220 -150 -170 ${-250 - breath} Z`} fill="#c98a3a" {...st} />
         <path d="M -120 -130 Q 40 -112 220 -126" fill="none" stroke="#e8b060" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+        </g>
         {/* near legs */}
         {leg(170, 0)}
         {leg(-130, 2.2)}
         {/* mane */}
-        <g transform="translate(-200 -260)">
+        <g transform={`translate(${-200 - fall * 20} ${-260 + fall * 150}) rotate(${fall * -24})`}>
           {Array.from({ length: 16 }, (_, i) => {
             const a = (i / 16) * Math.PI * 2;
             const r = 118 + (i % 2) * 22 + Math.sin(t * 4 + i) * 4 * (1 - fall);
