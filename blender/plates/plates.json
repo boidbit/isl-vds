@@ -30,6 +30,29 @@
    "square_gold",
    "cu_gold",
    "rebuild_gold"
+  ],
+  "done": true
+ },
+ {
+  "script": "kingdom.py",
+  "film": "ladka-jaadugar-badshah",
+  "shots": [
+   "throne",
+   "throne_cu",
+   "hall_cu",
+   "hall_side",
+   "road",
+   "hut",
+   "hut_dusk",
+   "beast_road",
+   "road_cu",
+   "peak",
+   "sea",
+   "plain_wide",
+   "plain_king",
+   "plain_crowd",
+   "plain_cu",
+   "plain_sky"
   ]
  }
 ]
