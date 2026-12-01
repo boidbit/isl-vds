@@ -263,9 +263,11 @@ const BowShot: React.FC<{ f: number; a: number; b: number; draw: number; release
 // ------------------------------------------------------------------ the picture, shot by shot
 const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   const t = f / 30;
-  const tBoy = ctx.talk("ladka");
-  const tKing = ctx.talk("badshah");
-  const tWaz = ctx.talk("wazir");
+  // narration only (one voice): the character on screen moves his lips while the narrator quotes him
+  const tN = ctx.talk("narrator");
+  const tBoy = tN;
+  const tKing = tN;
+  const tWaz = tN;
 
   // ===== s1: the hook (flash-forward): the plain, the crowd, the king, the bow… CUT, rewind
   if (f < 32) {

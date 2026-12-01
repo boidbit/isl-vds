@@ -27,6 +27,9 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Two videos per film: `film-<id>` (Urdu/Hindi channel) and `film-<id>-en` (English channel).
 - **No subtitles on the Urdu/Hindi video** (owner, 2026-11-29: they did not match the speech). `film.json`
   `captions` defaults to `{ur: false, en: true}`; the English video keeps captions. Hook text and end card stay.
+- **Narration only (owner, 2026-12-01):** every line is spoken by `narrator`; what a character says is quoted by
+  the narrator ("Ladke ne kaha: …"), so each language costs ONE Gemini request (free tier: 10 a day).
+  `voice.speakers` has only `narrator` (its style says how he changes tone when he quotes someone).
 - `scripts/voice.ts` Gemini TTS (`--lang ur|en`; en uses secret `GEMINI_API_KEY_EN` if set). No Urdu TTS in
   Gemini, so the Urdu track speaks Devanagari text with Urdu words.
 - `.github/workflows/render-film.yml`: inputs film id + lang (ur/en/both); publishes to release `film-<id>`.

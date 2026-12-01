@@ -21,28 +21,8 @@
     "speakers": {
       "narrator": {
         "voice": "Fenrir",
-        "style": "deep, gripping Hindi storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; mysterious at the start, awe at the stone and the healing, tense and dark in the court, big and powerful when the mountain shakes, a held breath before 'Badshah ne wahi kiya', heavy at the end; soft and slow only in the last question; never robotic",
-        "styleEn": "deep, gripping English storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; mysterious at the start, awe at the stone and the healing, tense in the court, powerful when the mountain shakes, a held breath before 'The king did exactly that', heavy at the end; soft and slow only in the last question"
-      },
-      "ladka": {
-        "voice": "Puck",
-        "style": "a brave, calm boy of about thirteen; clear young voice; the prayers said with full trust, the words to the king fearless and steady, never shouting",
-        "styleEn": "a brave, calm boy of about thirteen; clear young voice; the prayers said with full trust, the words to the king fearless and steady, never shouting"
-      },
-      "badshah": {
-        "voice": "Algenib",
-        "style": "a proud, cruel old king, deep and gravelly, slow and threatening, offended",
-        "styleEn": "a proud, cruel old king, deep and gravelly, slow and threatening, offended"
-      },
-      "wazir": {
-        "voice": "Iapetus",
-        "style": "a court minister who just got his sight back, calm, firm, unafraid, a little smile",
-        "styleEn": "a court minister who just got his sight back, calm, firm, unafraid, a little smile"
-      },
-      "bheed": {
-        "voice": "Orus",
-        "style": "a man leading a huge crowd that shouts together, loud, overwhelmed, rising with emotion, like many voices at once",
-        "styleEn": "a man leading a huge crowd that shouts together, loud, overwhelmed, rising with emotion, like many voices at once"
+        "style": "deep, gripping Hindi storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; he tells the whole story alone and when he quotes someone he changes his tone a little: the boy's prayers calm and full of trust, the king's question harsh and proud, the minister's answer calm and firm, the crowd's cry loud and overwhelmed; mysterious at the start, powerful when the mountain shakes, heavy at the end; soft and slow only in the last question; never robotic",
+        "styleEn": "deep, gripping English storyteller of an epic, FAST like a thriller YouTube Short, no slow gaps; he tells the whole story alone and when he quotes someone he changes his tone a little: the boy's prayers calm and full of trust, the king's question harsh and proud, the minister's answer calm and firm, the crowd's cry loud and overwhelmed; soft and slow only in the last question"
       }
     },
     "tempo": {
@@ -198,11 +178,11 @@
           }
         },
         {
-          "speaker": "ladka",
-          "text": "Ae Allah, agar raahib ka raasta tujhe zyada pyara hai, to is jaanwar ko khatam kar de.",
-          "voiceText": "ऐ अल्लाह, अगर राहिब का रास्ता तुझे ज़्यादा प्यारा है, तो इस जानवर को ख़त्म कर दे।",
+          "speaker": "narrator",
+          "text": "Ladke ne dua ki: Ae Allah, agar raahib ka raasta tujhe zyada pyara hai, to is jaanwar ko khatam kar de.",
+          "voiceText": "लड़के ने दुआ की: ऐ अल्लाह, अगर राहिब का रास्ता तुझे ज़्यादा प्यारा है, तो इस जानवर को ख़त्म कर दे।",
           "en": {
-            "text": "O Allah, if the monk's way is dearer to You, then kill this beast."
+            "text": "The boy prayed: O Allah, if the monk's way is dearer to You, then kill this beast."
           }
         },
         {
@@ -227,11 +207,11 @@
           }
         },
         {
-          "speaker": "ladka",
-          "text": "Main shifa nahi deta, shifa Allah deta hai.",
-          "voiceText": "मैं शिफ़ा नहीं देता, शिफ़ा अल्लाह देता है।",
+          "speaker": "narrator",
+          "text": "Ladke ne kaha: Main shifa nahi deta, shifa Allah deta hai.",
+          "voiceText": "लड़के ने कहा: मैं शिफ़ा नहीं देता, शिफ़ा अल्लाह देता है।",
           "en": {
-            "text": "I do not heal anyone. It is Allah who heals."
+            "text": "The boy said: I do not heal anyone. It is Allah who heals."
           }
         },
         {
@@ -248,19 +228,19 @@
       "id": "s5-darbar",
       "lines": [
         {
-          "speaker": "badshah",
-          "text": "Kya mere siwa bhi tera koi Rab hai?",
-          "voiceText": "क्या मेरे सिवा भी तेरा कोई रब है?",
+          "speaker": "narrator",
+          "text": "Badshah ne poocha: Kya mere siwa bhi tera koi Rab hai?",
+          "voiceText": "बादशाह ने पूछा: क्या मेरे सिवा भी तेरा कोई रब है?",
           "en": {
-            "text": "Do you have a Lord other than me?"
+            "text": "The king asked: Do you have a Lord other than me?"
           }
         },
         {
-          "speaker": "wazir",
-          "text": "Mera aur tera Rab, Allah.",
-          "voiceText": "मेरा और तेरा रब, अल्लाह।",
+          "speaker": "narrator",
+          "text": "Wazir ne kaha: Mera aur tera Rab, Allah.",
+          "voiceText": "वज़ीर ने कहा: मेरा और तेरा रब, अल्लाह।",
           "en": {
-            "text": "My Lord and your Lord is Allah."
+            "text": "The minister said: My Lord and your Lord is Allah."
           }
         },
         {
@@ -277,11 +257,11 @@
       "id": "s6-pahaad",
       "lines": [
         {
-          "speaker": "ladka",
-          "text": "Ae Allah, jaise tu chahe, mujhe in se bacha le.",
-          "voiceText": "ऐ अल्लाह, जैसे तू चाहे, मुझे इन से बचा ले।",
+          "speaker": "narrator",
+          "text": "Pahaad ki choti par ladke ne dua ki: Ae Allah, jaise tu chahe, mujhe in se bacha le.",
+          "voiceText": "पहाड़ की चोटी पर लड़के ने दुआ की: ऐ अल्लाह, जैसे तू चाहे, मुझे इन से बचा ले।",
           "en": {
-            "text": "O Allah, save me from them, however You will."
+            "text": "On the mountain top, the boy prayed: O Allah, save me from them, however You will."
           }
         },
         {
@@ -306,15 +286,15 @@
       "id": "s7-tareeqa",
       "lines": [
         {
-          "speaker": "ladka",
-          "text": "Tum mujhe nahi maar sakte, jab tak woh na karo jo main kahun.",
-          "voiceText": "तुम मुझे नहीं मार सकते, जब तक वो न करो जो मैं कहूँ।",
+          "speaker": "narrator",
+          "text": "Phir ladke ne badshah se kaha: Tum mujhe nahi maar sakte, jab tak woh na karo jo main kahun.",
+          "voiceText": "फिर लड़के ने बादशाह से कहा: तुम मुझे नहीं मार सकते, जब तक वो न करो जो मैं कहूँ।",
           "en": {
-            "text": "You cannot kill me, until you do what I tell you."
+            "text": "Then the boy told the king: You cannot kill me, until you do what I tell you."
           }
         },
         {
-          "speaker": "ladka",
+          "speaker": "narrator",
           "text": "Logon ko jama karo, mere tarkash se teer lo, aur kaho: Bismillahi Rabbil ghulam.",
           "voiceText": "लोगों को जमा करो, मेरे तरकश से तीर लो, और कहो: बिस्मिल्लाहि रब्बिल ग़ुलाम।",
           "en": {
@@ -335,11 +315,11 @@
           }
         },
         {
-          "speaker": "bheed",
-          "text": "Aamanna bi Rabbil ghulam! Hum is ladke ke Rab par imaan laaye!",
-          "voiceText": "आमन्ना बि-रब्बिल ग़ुलाम! हम इस लड़के के रब पर ईमान लाए!",
+          "speaker": "narrator",
+          "text": "Aur poori qaum pukaar uthi: Aamanna bi Rabbil ghulam! Hum is ladke ke Rab par imaan laaye!",
+          "voiceText": "और पूरी क़ौम पुकार उठी: आमन्ना बि-रब्बिल ग़ुलाम! हम इस लड़के के रब पर ईमान लाए!",
           "en": {
-            "text": "We believe in the Lord of the boy! We believe in the Lord of the boy!"
+            "text": "And the whole nation cried out: We believe in the Lord of the boy! We believe in the Lord of the boy!"
           }
         }
       ]

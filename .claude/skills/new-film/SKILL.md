@@ -42,7 +42,10 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
     Use Urdu words: "ज़िंदगी, मुश्किल, इंसान, शुक्रिया, अल्लाह", nuqta letters (ज़ फ़ ख़ ग़ क़).
   - `en.text` = natural, simple spoken English of the same line (it is both caption and voice text). Faithful to the
     Hadith meaning; keep names (Allah, Bukhari); no slang. Add `en.voiceText` only if pronunciation needs help.
-  - Speaker = `narrator` or a character id defined in `voice.speakers` (voice + style). Max 2 characters per Gemini call.
+  - Speaker = always `narrator` (owner, 2026-12-01: narration only, ONE Gemini request per language). A character's
+    words from the source are quoted by the narrator: "Ladke ne kaha: …" / "The boy said: …". `voice.speakers` has
+    only `narrator`; its style says how he shifts tone when quoting (boy calm, king harsh, crowd loud). On screen the
+    quoted character moves his lips with `ctx.talk("narrator")`.
 - Hook line first (question / shock within 2 s). Total 45-60 s for a Short.
 - **Narration that sounds told, not read** (rewrite the script's lines if they are choppy):
   - ~110-130 spoken words for 45-60 s (Urdu and English alike); 1-2 lines per scene, mix one long and one short.
