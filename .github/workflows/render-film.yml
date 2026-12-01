@@ -76,7 +76,9 @@ jobs:
           fi
           # automatic QA: loudness, black/white/frozen frames, contact sheet (out/$N-qa.md, out/$N-sheet.jpg)
           npx tsx scripts/qa-video.ts "out/$N.mp4" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::QA failed"
+      # always: a failed render still keeps the paid-for narration (commit it to public/voice/ to reuse it)
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ inputs.film }}-video-${{ matrix.lang }}
           path: |
