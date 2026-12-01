@@ -867,7 +867,7 @@ const SFX: FilmVisuals["sfx"] = [
   s("boom.wav", S5 + 6, 0.35),
   s("heartbeat-slow.wav", 1075, 0.35, 1130),
   ...steps(1136, 3, 10, 0.35),
-  s("desert-wind.wav", 1170, 0.35, 1210),
+  s("desert-wind.mp3", 1170, 0.35, 1210),
   s("heartbeat-slow.wav", 1210, 0.3, S6),
   // s6 mountain + sea
   s("thunder.wav", S6, 0.5),
