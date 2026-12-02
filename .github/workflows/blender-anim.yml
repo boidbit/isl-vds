@@ -79,6 +79,7 @@ jobs:
           (cd dl && tar cf ../frames.tar *.jpg)
           gh release view "anim-$FILM" >/dev/null 2>&1 || gh release create "anim-$FILM" --title "Blender world: $FILM" --notes "Animated Blender frames for film $FILM (blender/anim/$FILM.py). Used by render-film.yml." --target "$GITHUB_SHA"
           gh release upload "anim-$FILM" frames.tar --clobber
+          mkdir -p "public/anim/$FILM"
           ~/${BLENDER}/blender -b -P "blender/anim/$FILM.py" -- --anchors "public/anim/$FILM/anchors.json" --frames "1-$N" 2>&1 | grep -E "ANCHORS|Error|Traceback"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
