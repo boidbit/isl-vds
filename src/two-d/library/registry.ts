@@ -289,4 +289,5 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-bow-release": { description: "Arrow Loose and Flyby (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-crowd-cheer": { description: "AF Crowd Cheer  Natural Ending.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-boom": { description: "Sound Design Elements Impact SFX PS 001 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "anim-world": { description: "AnimWorld.tsx: animated Blender world frames (blender/anim/<film>.py + kit.py, workflow blender-anim.yml) + per-frame puppet anchors: WorldFrame, worldPts, WorldPerson, byDepth (skill blender-world)", tags: ["blender", "3d", "environment", "camera"], builtFor: "library" },
 };

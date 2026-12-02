@@ -1,0 +1,89 @@
+# Animated Blender world for a film (skill blender-world): blender/anim/<film>.py (uses blender/anim/kit.py) with a
+# top-level line `FRAMES = <n>` (nominal frames at 30 fps). The frames are split over up to 20 machines, rendered as
+# PNG, turned into JPG, packed into frames.tar on the release "anim-<film>" (render-film.yml downloads it), and the
+# per-frame puppet anchors are committed to public/anim/<film>/anchors.json on the same branch.
+name: Blender animation
+
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: "Film id (blender/anim/<film>.py)", required: true }
+      chunks: { description: "Machines (max 20)", default: "20" }
+      w: { description: "Width in px (height = 16:9 portrait)", default: "720" }
+      samples: { description: "Cycles samples", default: "20" }
+
+permissions:
+  contents: write
+
+env:
+  BLENDER: blender-4.2.23-linux-x64
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          N=$(grep -oP '^FRAMES\s*=\s*\K[0-9]+' "blender/anim/${{ inputs.film }}.py")
+          C=${{ inputs.chunks }}; [ "$C" -gt 20 ] && C=20
+          echo "matrix=$(python3 -c "import json;n=$N;c=$C;s=-(-n//c);print(json.dumps([f'{a}-{min(n,a+s-1)}' for a in range(1,n+1,s)]))")" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with: { path: "~/${{ env.BLENDER }}", key: "${{ env.BLENDER }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - name: Render frames ${{ matrix.range }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 ffmpeg >/dev/null || true
+          ~/${BLENDER}/blender -b -P blender/anim/${{ inputs.film }}.py -- --out "$PWD/frames" --w ${{ inputs.w }} --samples ${{ inputs.samples }} --frames ${{ matrix.range }} 2>&1 | grep -E "DONE|Error|Traceback|Fra:.*Finished" | tail -5
+          mkdir -p jpg
+          for p in frames/*.png; do ffmpeg -loglevel error -y -i "$p" -q:v 3 "jpg/$(basename "$p" .png).jpg"; done
+          ls jpg | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "anim-${{ inputs.film }}-${{ matrix.range }}", path: jpg/, retention-days: 3 }
+
+  pack:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with: { path: "~/${{ env.BLENDER }}", key: "${{ env.BLENDER }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - uses: actions/download-artifact@v4
+        with: { pattern: "anim-${{ inputs.film }}-*", path: dl, merge-multiple: true }
+      - name: Pack frames, upload to the release anim-<film>, commit anchors
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILM: ${{ inputs.film }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null || true
+          N=$(grep -oP '^FRAMES\s*=\s*\K[0-9]+' "blender/anim/$FILM.py")
+          echo "frames: $(ls dl | wc -l) / $N"
+          (cd dl && tar cf ../frames.tar *.jpg)
+          gh release view "anim-$FILM" >/dev/null 2>&1 || gh release create "anim-$FILM" --title "Blender world: $FILM" --notes "Animated Blender frames for film $FILM (blender/anim/$FILM.py). Used by render-film.yml." --target "$GITHUB_SHA"
+          gh release upload "anim-$FILM" frames.tar --clobber
+          ~/${BLENDER}/blender -b -P "blender/anim/$FILM.py" -- --anchors "public/anim/$FILM/anchors.json" --frames "1-$N" 2>&1 | grep -E "ANCHORS|Error|Traceback"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "public/anim/$FILM/anchors.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "anim: anchors for $FILM (run ${{ github.run_id }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

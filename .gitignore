@@ -5,3 +5,5 @@ build/
 .DS_Store
 public/voice/
 public/sample-hook/frames
+public/anim/*/f*.jpg
+__pycache__/

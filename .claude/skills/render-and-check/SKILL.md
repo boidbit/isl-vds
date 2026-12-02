@@ -13,6 +13,11 @@ description: Use after a film is pushed, or when the owner asks to render, check
   `film-*` releases. The owner can also render from the page: it opens an issue `render: <id> <lang>` which
   `issue-command.yml` runs (owner only), comments the result and closes the issue.
 
+## 0b. Blender-world films (skill blender-world)
+Run `blender-anim.yml` (input `film`) before the render; render-film downloads the frames from the release
+`anim-<id>` itself. The voice is committed by voice.yml, so the render makes 0 Gemini calls. QA also prints the
+motion-bar rows (dead frames, hard cuts, narration words/s): report them.
+
 ## 1. Trigger
 GitHub MCP `actions_run_trigger` on `boidbit/isl-vds`, workflow `render-film.yml`, ref = the pushed branch,
 inputs `{ film: "<id>", lang: "both", voice: "true" }` (lang: `ur`, `en` or `both`).

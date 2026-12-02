@@ -21,6 +21,7 @@ def arg(name, default):
     return type(default)(argv[argv.index(name) + 1]) if name in argv else default
 
 
+FRAMES = 360  # nominal frames (blender-anim.yml reads this line)
 OUT = arg("--out", "out/hook-sample")
 # --chars2d 1: no 3D people near the camera and no 3D hands; our 2D puppets are drawn over the frames in Remotion
 # (composition "sample-hook-2d"). --anchors <file>: write per-frame screen positions of the puppets' spots, no render.

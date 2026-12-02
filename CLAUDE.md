@@ -16,7 +16,9 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
   `fast-and-alive` (pace in real seconds: a new picture every 1.5-2.5 s, faster voice, quick puppets, living front
   faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
-  (owner-approved 3D world + 2D cut-outs style: colour, full frames, camera, transitions).
+  (three.js 3D world + 2D cut-outs, older test), **`blender-world` (DEFAULT style for new films: animated Blender
+  world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
+  every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**.
 - Anything else: answer directly, read only the files you need.
 
 ## Project map
@@ -38,9 +40,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
-## Blender
-Backgrounds are made in code by default. Use Blender plates (skill `film-assets`) **only when the owner says so**
-for that film. Never choose Blender on your own.
+## Blender (owner, 2026-12-02)
+New films: the whole world is animated 3D Blender, only the characters are 2D (skill `blender-world`, quality bar
+`motion-bar`). Workflows: `voice.yml` (voice first, committed) → `blender-anim.yml` (frames on 20 machines, release
+`anim-<id>`) → `render-film.yml`. The older plate/SVG style only when the owner asks for it.
 
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
