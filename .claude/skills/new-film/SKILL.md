@@ -8,6 +8,12 @@ description: Use whenever the owner pastes a story script, gives only a topic or
 The owner usually pastes only the script. Do not ask "kya karna hai": start this pipeline. Reply in short Hinglish.
 Ask only if something truly blocks you (e.g. the reference is missing). Budget is tight: read only what you need.
 
+**Style (owner, 2026-12-02): animated 3D Blender world + 2D characters, skill `blender-world`, quality bar skill
+`motion-bar`.** Order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
+first, one Gemini call per language) → word clock → Blender world + puppets (blender-world steps 3-6) → one contact
+sheet → after OK blender-anim.yml then render-film. The older plate/SVG path below (steps 4-6) only when the owner
+asks for it.
+
 ## 0. Film id and setup
 - Script in an issue: read it with GitHub MCP `issue_read` (boidbit/isl-vds, #N); title `film: <id>` gives the id.
 - Film id: the one the owner gave, else kebab-case of the title (e.g. `sone-ka-matka`). Say which id you used.
@@ -88,8 +94,7 @@ in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("K
 ## 4. Assets: reuse first, build the rest → skill `film-assets`
 ## 5. Sounds: real recordings → skill `film-sounds`
 
-## 5b. Pace and life → skill `fast-and-alive` (new picture every 1.5-2.5 s in real voice time, quick gestures,
-living faces). Blender backgrounds only if the owner asked for them in this request.
+## 5b. Pace and life → skills `motion-bar` (the owner's numbers) and `fast-and-alive` (quick gestures, living faces).
 
 ## 6. Visuals: `src/two-d/films/<PascalName>.tsx`, register in `src/two-d/films/index.ts`
 - Follow skill `lively-motion` (no flat or dead frames). It is the quality bar.
@@ -124,7 +129,8 @@ ffmpeg -y -i <scratchpad>/s%d.png -filter_complex tile=4x2 <scratchpad>/sheet.pn
 Put stills in the scratchpad dir, not the repo. One English still (`film-<id>-en`) of the end card is enough.
 
 ## 9. After the owner says OK
-Commit + push the branch. Then skill `render-and-check` (lang `both`).
+Commit + push the branch. Blender-world films: run blender-anim.yml first (skill blender-world step 7). Then skill
+`render-and-check` (lang `both`; the voice is already committed, so 0 Gemini calls).
 
 ## Reply to the owner (short)
 Film id, story score (+ what you changed in the telling), Hadith drift points (if any), new assets built, new

@@ -10,10 +10,10 @@ puppets sometimes move slowly, front faces do not feel alive. Measured (ffmpeg s
 shot every **4.7-5.1 s** on average, 10-11 shots longer than 3 s, some 12-13 s. Target: **one new picture every
 1.5-2.5 s**, never more than 3 s. Apply this skill together with `lively-motion` (this one wins on pace).
 
-## 0. Blender: only when the owner says so
-Default = backgrounds in code (SVG library). Use Blender plates (skill `film-assets`, "Blender background plates")
-**only when the owner asks for Blender in that request** ("is film mein Blender use karo"). Never pick it on your
-own, never propose it in every film. If unsure, build in code.
+## 0. Style and cuts (owner, 2026-12-02)
+New films use the animated Blender world + 2D characters (skill `blender-world`) with the numbers of skill
+`motion-bar`: the picture still changes every ~2 s, but by camera moves / reveals in the 3D world, NOT by hard
+cuts (0-2 planned cuts per film). Read "cut" below as "new picture". The plate/SVG style only when the owner asks.
 
 ## 1. Pace in real seconds (the voice decides, not the nominal plan)
 Why it was slow: shots are planned on the nominal timeline (~55 s) but the Urdu voice runs 70-80 s, so the player

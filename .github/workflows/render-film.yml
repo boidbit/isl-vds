@@ -52,6 +52,14 @@ jobs:
       - run: npm ci
       - name: Make sure ffmpeg is available (voice treatment)
         run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Blender world frames (films made with skill blender-world)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "blender/anim/$FILM.py" ]; then
+            gh release download "anim-$FILM" -p frames.tar -D /tmp --clobber
+            mkdir -p "public/anim/$FILM" && tar xf /tmp/frames.tar -C "public/anim/$FILM" && ls "public/anim/$FILM" | wc -l
+          fi
       - name: Check film (missing assets / scenes)
         run: npm run validate:films -- "$FILM"
       - name: Narration (Gemini TTS)

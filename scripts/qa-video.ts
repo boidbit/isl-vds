@@ -4,7 +4,7 @@
 // sheet with a frame every 2 s (time burned in) so the owner and Claude can review the whole video at a glance.
 //   npx tsx scripts/qa-video.ts out/<name>.mp4
 import { execFileSync, spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const vid = process.argv[2];
 if (!vid) {
@@ -45,6 +45,29 @@ spawnSync("ffmpeg", [
   "-frames:v", "1", "-q:v", "4", `${base}-sheet.jpg`,
 ]);
 
+// motion bar (skill motion-bar): dead frames (nothing moves), hard cuts, words per second of the narration
+const total = Math.round(dur * 30);
+const dec = stderr(["-i", vid, "-vf", "scale=270:-2,mpdecimate=hi=256:lo=128:frac=0.1", "-an", "-f", "null", "-"]);
+const kept = Number([...dec.matchAll(/frame=\s*(\d+)/g)].pop()?.[1] ?? total);
+const deadPct = Math.max(0, 100 * (1 - kept / Math.max(1, total)));
+const sc = stderr(["-i", vid, "-vf", "scale=270:-2,select='gt(scene,0.35)',showinfo", "-an", "-f", "null", "-"]);
+const cuts = [...sc.matchAll(/pts_time:/g)].length;
+const name = base.split("/").pop() ?? "";
+const filmId = name.replace(/-en$/, "");
+const vlang = name.endsWith("-en") ? "en" : "ur";
+let wps = NaN;
+try {
+  const filmJ = JSON.parse(readFileSync(`films/${filmId}/film.json`, "utf8"));
+  const tim = `public/voice/${name}/timing.json`;
+  if (existsSync(tim)) {
+    const lines = Object.values(JSON.parse(readFileSync(tim, "utf8")).lines) as { seconds: number }[];
+    const secs = lines.reduce((x, l) => x + l.seconds, 0);
+    const words = (filmJ.scenes as { lines: { text: string; en: { text: string } }[] }[]).flatMap((sc2) => sc2.lines).reduce((x, l) => x + (vlang === "en" ? l.en.text : l.text).split(/\s+/).length, 0);
+    wps = words / secs;
+  }
+} catch {
+  /* no film / timing: skip */
+}
 const t = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 const list = (xs: [number, number][]) => (xs.length ? xs.map(([a, b]) => `${t(a)}-${t(b)}`).join(", ") : "none");
 const ok = (c: boolean) => (c ? "OK" : "CHECK");
@@ -59,6 +82,9 @@ const md = `# QA: ${vid.split("/").pop()}
 | Black frames | ${list(black)} | ${ok(!black.length)} (planned dark beats are fine) |
 | White flashes | ${list(white)} | ${ok(!white.length)} (planned flashes are fine) |
 | Frozen >= 1.5 s | ${list(frozen)} | ${ok(!frozen.length)} (a dead frame breaks the lively-motion rule) |
+| Dead frames | ${deadPct.toFixed(1)}% | ${ok(deadPct <= 5)} (motion-bar target <= 3.4%) |
+| Hard cuts | ${cuts} (one every ${(dur / Math.max(1, cuts)).toFixed(1)} s) | ${ok(cuts <= Math.max(2, dur / 30))} (motion-bar: camera moves instead of cuts; 0-2 planned cuts) |
+| Narration speed | ${isNaN(wps) ? "n/a" : wps.toFixed(2) + " words/s (speech only)"} | ${isNaN(wps) ? "" : ok(wps >= 3.2)} (motion-bar target ~3.67) |
 
 Contact sheet (a frame every 2 s): ${base.split("/").pop()}-sheet.jpg
 `;
