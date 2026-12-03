@@ -1,0 +1,77 @@
+{
+  "id": "charwaha-aur-iman",
+  "title": "Charwaha Se Sky Scraper?",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "look": "warm-dawn",
+  "loopEnding": true,
+  "captions": { "ur": true, "en": true },
+  "source": {
+    "references": ["Sahih Muslim 1a"],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "tempo": { "ur": 1.2, "en": 1.12 },
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, fast, gripping Hindustani documentary storyteller; suspense in the opening, reflective and calm at the end",
+        "styleEn": "deep, fast, gripping English documentary storyteller; suspense in the opening, reflective and calm at the end"
+      }
+    }
+  },
+  "assets": ["charwaha-custom", "goat", "village-sky", "hills", "bush", "birds", "modern-skyline-custom", "sfx-whoosh", "sfx-riser", "sfx-chime"],
+  "publish": {
+    "ur": {
+      "title": "Charwahay ki nishani… aur aaj ki sky scraper race?",
+      "alts": ["Ek Hadith… imaaraton ki bulandi se kya kehna chahti hai?", "Aaj ki skyline aur 1400 saal purani nishani"],
+      "description": "Ek Hadith charwahon aur unchi imaaraton ki ek hairatangez tasveer batati hai.\nMagar kya is nishani ka matlab aaj ki skyscraper race hai?\n\n💬 Aur aap… imaan aur duniya ki bulandi mein kis par zyada gaur karenge?\n\n📖 Reference: Sahih Muslim 1a — https://sunnah.com/muslim:1a\nYe video is riwayat ko modern skyline ke ek ehtiyaati aur tafseeli nazariye se jodta hai; exact waqt sirf Allah jaanta hai.\n\n🔔 Mazeed Islamic stories ke liye subscribe karein.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#Muslim", "#Qayamat", "#IslamicShorts", "#UrduShorts", "#Skyscrapers", "#SignsOfTheHour", "#Skyline"]
+    },
+    "en": {
+      "title": "Shepherds' sign… and today's skyscraper race?",
+      "alts": ["One Hadith—and the world's tallest buildings", "An ancient sign seen in today's skyline?"],
+      "description": "A Hadith describes a striking sign of the approaching Hour.\nCould it be reflected in today's race for taller buildings, or is there a deeper lesson?\n\n💬 And you… what should rise higher: status or faith?\n\n📖 Reference: Sahih Muslim 1a — https://sunnah.com/muslim:1a\nThis is a reflective visual interpretation, not a claim that a specific building fulfills the sign; only Allah knows the time of the Hour.\n\n🔔 Subscribe for more Islamic stories.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#Muslim", "#EndTimes", "#IslamicShorts", "#Skyscrapers", "#SignsOfTheHour", "#Skyline", "#Faith"]
+    }
+  },
+  "thumbnail": {
+    "at": 210,
+    "text": { "ur": "Skyline ki nishani?", "en": "Skyline sign?" },
+    "zoom": 1.45,
+    "focus": [0.5, 0.48],
+    "circle": { "at": [0.64, 0.28], "r": 0.16 },
+    "textAt": "top"
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "beats": [null],
+      "lines": [{ "speaker": "narrator", "text": "Qayamat ki kuch nishaniyon mein ek hai: nange-paaon, mohtaaj charwahay unchi imaaraton mein ek doosre se aage niklenge.", "voiceText": "क़यामत की कुछ निशानियों में एक है: नंगे-पांव, मोहताज चरवाहे ऊंची इमारतों में एक दूसरे से आगे निकलेंगे।", "en": { "text": "Among the signs of the Hour, the Hadith tells us that barefoot, destitute shepherds would compete in constructing tall buildings." } }]
+    },
+    {
+      "id": "s2-desert",
+      "beats": [null],
+      "lines": [{ "speaker": "narrator", "text": "Sadiyan guzrin; phir dekho—aaj shehron ki imaaratein baadalon ko chhoo rahi hain.", "voiceText": "सदियां गुज़रीं; फिर देखो—आज शहरों की इमारतें बादलों को छू रही हैं।", "en": { "text": "Centuries later, look: modern cities reach toward the clouds." } }]
+    },
+    {
+      "id": "s3-reflection",
+      "beats": [null],
+      "lines": [{ "speaker": "narrator", "text": "Lekin kya hum sirf bulandi ki race dekh rahe hain, ya imaan ki bulandi ko bhi yaad kar rahe hain?", "voiceText": "लेकिन क्या हम सिर्फ़ बुलंदी की रेस देख रहे हैं, या ईमान की बुलंदी को भी याद कर रहे हैं?", "en": { "text": "Are we only watching the race for height, or remembering the higher value of faith?" } }]
+    },
+    {
+      "id": "s4-conclusion",
+      "subtitleMax": 0.8,
+      "lines": [{ "speaker": "narrator", "text": "Yeh ek nishani hai—iska exact matlab aur waqt sirf Allah jaanta hai.", "voiceText": "यह एक निशानी है—इसका exact मतलब और वक्त सिर्फ़ अल्लाह जानता है।", "en": { "text": "It is a sign, and only Allah knows its full meaning and the time of the Hour." } }]
+    },
+    {
+      "id": "s5-end",
+      "subtitleMax": 0.75,
+      "lines": [{ "speaker": "narrator", "text": "Aur aap—bulandi imaarat ki rakhenge, ya imaan ki?", "voiceText": "और आप—बुलंदी इमारत की रखेंगे, या ईमान की?", "en": { "text": "And you—what should rise higher, buildings or faith?" } }]
+    }
+  ],
+  "languages": ["ur", "en"]
+}

@@ -11,9 +11,11 @@ import teenGhalatHaathJson from "../../../films/teen-ghalat-haath/film.json";
 import ekKhajoorJson from "../../../films/ek-khajoor-do-betiyan/film.json";
 import aabidKiKasamJson from "../../../films/aabid-ki-kasam/film.json";
 import jurayjJson from "../../../films/jurayj-ki-gawahi/film.json";
-import { jurayjKiGawahiVisuals } from "./JurayjKiGawahi";
 import ladkaJson from "../../../films/ladka-jaadugar-badshah/film.json";
+import charwahaJson from "../../../films/charwaha-aur-iman/film.json";
+import { jurayjKiGawahiVisuals } from "./JurayjKiGawahi";
 import { ladkaJaadugarBadshahVisuals } from "./LadkaJaadugarBadshah";
+import { charwahaAurImanVisuals } from "./CharwahaAurIman";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { billiAurAuratVisuals } from "./BilliAurAurat";
@@ -42,4 +44,5 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "chinti-aur-lashkar": { film: FilmSchema.parse(chintiAurLashkarJson), visuals: chintiAurLashkarVisuals },
   "jurayj-ki-gawahi": { film: FilmSchema.parse(jurayjJson), visuals: jurayjKiGawahiVisuals },
   "ladka-jaadugar-badshah": { film: FilmSchema.parse(ladkaJson), visuals: ladkaJaadugarBadshahVisuals },
+  "charwaha-aur-iman": { film: FilmSchema.parse(charwahaJson), visuals: charwahaAurImanVisuals }
 };
