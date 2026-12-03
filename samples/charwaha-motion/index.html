@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charwaha aur Imaan</title>
+<style>html,body{margin:0;height:100%;background:#241e1a}body{display:grid;place-items:center}canvas{max-height:100vh;max-width:100%;aspect-ratio:9/16}</style>
+<canvas width="720" height="1280"></canvas><script type="module">
+import {drawFrame} from './animation.js';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+window.drawSampleFrame=f=>drawFrame(ctx,f);
+if(location.search==='?render') drawFrame(ctx,0);
+else {const start=performance.now();function play(now){drawFrame(ctx,Math.floor((now-start)*.03)%288);requestAnimationFrame(play)}requestAnimationFrame(play)}
+</script></html>
