@@ -1,6 +1,8 @@
 // Every asset in the 2D library, by the name a film.json uses.
 // A new asset is added here when it is built for a script; later films reuse it.
 export const LIBRARY: Record<string, { description: string; tags: string[]; builtFor: string }> = {
+  "charwaha-custom": { description: "Code-drawn shepherd with animated gaze, wrist and staff, herd and desert ground", tags: ["character", "desert"], builtFor: "charwaha-aur-iman" },
+  "modern-skyline-custom": { description: "Procedural glass towers with animated height and perspective camera", tags: ["environment", "city"], builtFor: "charwaha-aur-iman" },
   musafir: { description: "Traveller puppet: walk, kneel, climb, pour, expressions, khuff in hand/mouth", tags: ["character", "man"], builtFor: "pyasa-kutta" },
   dog: { description: "Dog puppet: lie, stand, lick, drink, wag, sit", tags: ["character", "animal"], builtFor: "pyasa-kutta" },
   "desert-world": { description: "Sky, sun, clouds, hills/mesas, dunes, palms, rocks, grass", tags: ["environment", "desert"], builtFor: "pyasa-kutta" },

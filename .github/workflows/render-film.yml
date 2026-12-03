@@ -18,6 +18,10 @@ on:
         description: "Generate narration with Gemini"
         type: boolean
         default: true
+      review_only:
+        description: "Keep rendered videos in Actions artifacts for review"
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       film: { type: string, required: true }
@@ -98,7 +102,7 @@ jobs:
   # After all languages: write meta.json, upload to the release film-<id>, rebuild the videos page.
   publish:
     needs: render
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.review_only }}
     runs-on: ubuntu-latest
     env:
       FILM: ${{ inputs.film }}

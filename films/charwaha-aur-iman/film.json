@@ -3,10 +3,10 @@
   "title": "Charwaha Se Sky Scraper?",
   "fps": 30,
   "format": "short",
-  "motionBlur": 5,
+  "motionBlur": 1,
   "look": "warm-dawn",
   "loopEnding": true,
-  "captions": { "ur": true, "en": true },
+  "captions": { "ur": false, "en": true },
   "source": {
     "references": ["Sahih Muslim 1a"],
     "verified": false
@@ -23,7 +23,7 @@
       }
     }
   },
-  "assets": ["charwaha-custom", "goat", "village-sky", "hills", "bush", "birds", "modern-skyline-custom", "sfx-whoosh", "sfx-riser", "sfx-chime"],
+  "assets": ["charwaha-custom", "modern-skyline-custom", "sfx-whoosh", "sfx-riser", "sfx-chime"],
   "publish": {
     "ur": {
       "title": "Charwahay ki nishani… aur aaj ki sky scraper race?",
