@@ -48,7 +48,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
   return <PlateImage key={src} src={src} w={1080} h={1920} />;
 };
 
-const on = (p?: WorldPt) => !!p && p[0] > -500 && p[0] < 1580 && p[1] > -300 && p[1] < 2800;
+const on = (p?: WorldPt) => !!p && p[0] > -500 && p[0] < 1580 && p[1] > -300 && p[1] < 4200;
 
 type Kind = { k: "full"; mood?: FullMood; l?: ArmPose; r?: ArmPose; holdR?: HoldProp; walk?: number } | { k: "side"; walk?: number; fall?: number; reach?: number; hold?: HoldProp } | { k: "back"; walk?: number };
 

@@ -408,7 +408,7 @@ def sea_mat():
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Roughness"].default_value = 0.35
+    b.inputs["Roughness"].default_value = 0.85
     # two-tone ink water: dark troughs, lighter crests, white caps
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -516,7 +516,7 @@ rpw.color_ramp.elements[1].position = 0.75
 SKIES = {
     "day": ("#4a6fd8", "#3d66d6", 1.0),
     "storm": ("#4b5fc0", "#2c3c94", 0.8),
-    "gold": ("#fde39a", "#f4a35a", 1.1),
+    "gold": ("#fde39a", "#f4a35a", 0.7),
 }
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 20))
 SUN = bpy.context.active_object
@@ -528,7 +528,7 @@ FILL.rotation_euler = (Vector((0, 0, 0)) - Vector((10, -16, 12))).to_track_quat(
 SUNS = {
     "day": ((-0.5, 0.35, -0.8), 3.2, (1.0, 0.93, 0.8), 900, (0.6, 0.7, 1.0)),
     "storm": ((-0.2, 0.5, -0.6), 1.6, (0.75, 0.8, 1.0), 700, (0.6, 0.65, 1.0)),
-    "gold": ((-0.9, -0.2, -0.25), 3.0, (1.0, 0.7, 0.42), 700, (1.0, 0.75, 0.6)),
+    "gold": ((-0.9, -0.2, -0.35), 3.0, (1.0, 0.82, 0.6), 800, (0.7, 0.78, 1.0)),
 }
 
 
@@ -575,14 +575,14 @@ def path(cam, keys):
 HX, HY = 6.0, -0.45  # hero spot
 path(CA, [
     # s1 hook: on the floor beside the hole, the axe bites the plank; then slide back along the floor to show the hold
-    (S["s1"], (6.15, 1.25, -1.08), (6.45, -1.0, -0.95), 22),
-    (88, (6.0, 1.0, -1.12), (6.35, -1.0, -0.9), 22),
-    (150, (2.6, 1.2, -0.75), (6.0, -0.7, -0.55), 20),
-    (175, (1.2, 1.35, -0.55), (5.8, -0.8, -0.5), 20),
+    (S["s1"], (6.2, 1.75, -0.95), (6.35, -0.8, -0.8), 22),
+    (88, (6.05, 1.6, -1.0), (6.3, -0.8, -0.75), 22),
+    (150, (1.4, 0.6, -0.5), (6.0, -0.6, -0.5), 22),
+    (175, (-1.2, 0.1, -0.3), (5.8, -0.5, -0.5), 24),
     # s3 water: up the ladder inside the hatch with the man and his bucket, then out on deck facing the upper men
-    (S["s3"], (3.75, -0.45, -0.9), (4.9, 0.15, -0.5), 20),
-    (372, (3.75, -0.45, -0.75), (4.85, 0.15, -0.4), 20),
-    (425, (3.8, -0.4, 1.75), (4.6, 0.2, 2.0), 20),
+    (S["s3"], (3.4, -0.66, -0.8), (5.0, 0.1, -0.35), 18),
+    (372, (3.4, -0.66, -0.65), (4.95, 0.1, -0.2), 18),
+    (425, (3.45, -0.62, 1.8), (4.7, 0.1, 1.9), 18),
     (450, (5.9, -1.2, 2.65), (2.0, 0.4, 2.0), 20),
     (479, (5.6, -1.6, 2.55), (1.2, 0.6, 1.9), 22),
     # s4 the idea: wide low hold, push to the lower men, tilt down to the plank, then up at the hatch light
@@ -592,8 +592,8 @@ path(CA, [
     (585, (6.3, -0.95, 0.25), (6.55, -1.05, -1.4), 24),
     (640, (5.7, -0.5, -1.15), (4.1, 0.0, 1.7), 20),
     # s5 the axe: very low angle, the man raises the axe against the hatch light; tilt to the hatch as the upper men come down
-    (S["s5"], (7.1, -1.6, -1.28), (6.0, -0.35, 0.5), 18),
-    (682, (7.0, -1.55, -1.22), (5.6, -0.3, 0.7), 18),
+    (S["s5"], (7.45, -1.75, -1.25), (6.0, -0.35, 0.45), 18),
+    (682, (7.35, -1.7, -1.2), (5.6, -0.3, 0.65), 18),
     (712, (6.8, -1.4, -1.05), (4.2, 0.0, 1.5), 18),
     (753, (6.4, -1.5, -0.7), (4.7, 0.0, 0.1), 20),
     # s6 the answer: over the upper man's shoulder onto the hero; then down to the crack
@@ -603,9 +603,9 @@ path(CA, [
     (903, (6.75, -0.35, -1.05), (6.6, -1.15, -1.4), 30),
     # s8 stopped: close on the arm, low angle as the axe drops, then back to show everyone in the hold
     (S["s8"], (5.15, -1.75, 0.5), (6.0, -0.4, 0.45), 32),
-    (1110, (6.95, -1.65, -1.15), (6.0, -0.35, 0.55), 20),
+    (1110, (7.3, -1.7, -1.0), (6.0, -0.35, 0.3), 20),
     (1150, (7.0, -1.2, -0.9), (6.3, -0.4, -1.0), 22),
-    (1198, (2.2, 1.6, 0.55), (5.6, -0.4, -0.55), 20),
+    (1198, (0.6, 0.9, 0.35), (5.6, -0.3, -0.5), 22),
     # s9 ending: up through the hatch, up the mast, out to the ship small on a gold sea
     (S["s9"], (3.9, -0.3, -0.7), (3.95, 0.05, 2.6), 18),
     (1270, (3.9, -0.3, 1.9), (2.5, 0.0, 3.6), 18),
@@ -624,8 +624,8 @@ path(CB, [
     # s7 the replay: in the hold on the upper men, then out through the (vanishing) port wall; the ship floods and sinks
     (S["s7"], (2.3, 1.4, 0.3), (5.4, -0.4, 0.15), 30),
     (962, (2.6, 1.0, 0.25), (5.4, -0.5, 0.05), 30),
-    (1000, (4.0, -12.0, 5.5), (2.5, 0.0, -0.6), 24),
-    (1079, (5.0, -24.0, 9.0), (1.0, 0.0, -2.6), 24),
+    (1000, (3.5, -8.5, 0.9), (2.5, 0.0, -0.4), 22),
+    (1079, (4.0, -21.0, 5.0), (1.0, 0.0, -2.6), 24),
 ])
 CUTS = [(1, CA), (S["s2"], CB), (S["s3"], CA), (S["s7"], CB), (S["s8"], CA)]
 
