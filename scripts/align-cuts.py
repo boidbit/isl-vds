@@ -52,22 +52,42 @@ def snap(t):
     return (a + b) / 2
 
 
+# Global alignment (v2): align the WHOLE script word list to the WHOLE Whisper word list, so two lines that begin with
+# the same words ("The king asked, ...") cannot be mixed up (the old 3-word head match did exactly that).
+script_words = []  # (normalised word, line index)
+for li, tx in enumerate(texts):
+    for w in tx.split():
+        nw = norm(w)
+        if nw:
+            script_words.append((nw, li))
+asr = [w[2] for w in words]
+sm = difflib.SequenceMatcher(None, [w[0] for w in script_words], asr, autojunk=False)
+m_asr = {}
+for a, b, n in sm.get_matching_blocks():
+    for k in range(n):
+        m_asr[a + k] = b + k
+first_idx = {}
+for i, (_, li) in enumerate(script_words):
+    first_idx.setdefault(li, i)
 cuts = []
-pos = 0
-for i in range(1, len(texts)):
-    head = norm("".join(texts[i].split()[:3]))
-    best, best_j = 0.0, None
-    for j in range(pos + 1, len(words)):
-        cand = "".join(w[2] for w in words[j : j + 4])[: len(head) + 4]
-        r = difflib.SequenceMatcher(None, head, cand[: len(head)]).ratio()
-        if r > best + 0.02:
-            best, best_j = r, j
-        if words[j][0] - (words[pos][0] if pos < len(words) else 0) > 25:
+last_t = -1.0
+for li in range(1, len(texts)):
+    i = first_idx[li]
+    j = None
+    for k in range(i, min(i + 6, len(script_words))):  # first matched word of the line (within its first 6)
+        if k in m_asr and script_words[k][1] == li:
+            j = m_asr[k]
             break
-    if best_j is None or best < 0.45:
-        print(f"line {i}: no match for '{texts[i][:30]}' (best {best:.2f})")
+    if j is None:
+        print(f"line {li}: no matching words for '{texts[li][:30]}'")
         sys.exit(1)
-    cuts.append(round(snap(words[best_j][0]), 3))
-    pos = best_j
-    print(f"line {i} at {words[best_j][0]:.2f}s ({best:.2f}) {texts[i][:28]}")
+    t = words[j][0]
+    if t <= last_t:
+        print(f"line {li}: cut {t:.2f}s is not after the previous cut {last_t:.2f}s")
+        sys.exit(1)
+    last_t = t
+    cuts.append(round(snap(t), 3))
+    print(f"line {li} at {t:.2f}s {texts[li][:28]}")
+cov = sum(1 for i in range(len(script_words)) if i in m_asr) / max(1, len(script_words))
+print(f"matched {cov:.0%} of the script words")
 json.dump({"narrator": cuts}, open(out, "w"))
