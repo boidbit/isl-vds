@@ -273,8 +273,29 @@ def _cam_at(cuts, fr):
     return cur
 
 
-def finish(cuts, points, expo=0.1, look="AgX - Punchy", motion_blur=True):
-    """Bind cameras to cut markers, then either write anchors (--anchors) or render the frames (PNG)."""
+def ink_lines(px=2.0, color="#1b1530", crease=140):
+    """Freestyle outlines (ink style): silhouettes, borders, creases; px at 1080 wide, scaled to the render width."""
+    sc = bpy.context.scene
+    sc.render.use_freestyle = True
+    sc.render.line_thickness_mode = "ABSOLUTE"
+    vl = sc.view_layers[0]
+    vl.use_freestyle = True
+    fs = vl.freestyle_settings
+    fs.crease_angle = math.radians(crease)
+    ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("ink")
+    ls.select_by_visibility = True
+    ls.select_by_edge_types = True
+    ls.select_silhouette = ls.select_border = ls.select_crease = True
+    if ls.linestyle is None:
+        ls.linestyle = bpy.data.linestyles.new("ink")
+    ls.linestyle.color = hexc(color)[:3]
+    ls.linestyle.thickness = max(0.6, px * K.w / 1080)
+    ls.linestyle.chaining = "PLAIN"
+
+
+def finish(cuts, points, expo=0.1, look="AgX - Punchy", motion_blur=True, view="AgX"):
+    """Bind cameras to cut markers, then either write anchors (--anchors) or render the frames (PNG).
+    view="Standard" keeps flat palette colours true (ink style)."""
     sc = bpy.context.scene
     for f0, c in cuts:
         sc.timeline_markers.new("cut%d" % f0, frame=f0).camera = c
@@ -315,8 +336,8 @@ def finish(cuts, points, expo=0.1, look="AgX - Punchy", motion_blur=True):
     r.use_motion_blur = motion_blur
     r.motion_blur_shutter = 0.5
     try:
-        sc.view_settings.view_transform = "AgX"
-        sc.view_settings.look = look
+        sc.view_settings.view_transform = view
+        sc.view_settings.look = look if view == "AgX" else "None"
     except Exception:
         sc.view_settings.view_transform = "Filmic"
     sc.view_settings.exposure = expo

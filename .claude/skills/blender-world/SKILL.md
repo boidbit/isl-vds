@@ -42,6 +42,20 @@ Proven on the style sample (`blender/anim/hook_sample.py` + `src/two-d/samples/S
    **render-film.yml** `lang: both` (voice is cached: 0 Gemini calls; it downloads the frames automatically).
    Then skill render-and-check (QA has the motion-bar rows).
 
+## Ink + Blender (owner, 2026-12-04; first film `jahaz-ka-suraakh` v3)
+The Blender world in the ink palette, people as ink SVG puppets (`library/Ink.tsx`).
+- World: `flat()` matte palette materials (hard plank stripes with a wave texture), `ink_lines()` (kit.py: Freestyle
+  outlines) and `finish(..., view="Standard")` so the palette colours stay true. Sky = flat gradient world keyed per
+  mood; sea = ocean modifier with a hard 4-step ramp, masked out of the hull footprint (no water inside the ship).
+- Things that read badly in 3D: transparent "god-ray" boxes (grey slabs + outlines) - draw light beams in Remotion
+  from projected corner anchors instead (`HatchRays`); too much white foam (keep the white step above 0.97).
+- One camera per scene that flies through the place (ladder, hatch, round the hull, up the mast); a camera parented
+  to the moving ship for inside shots, a free one for outside shots; scene edges = soft dips.
+- Puppets: `Man` in the film file scales the 1000-unit ink frame by `pxPerM * metres / 960`, a contact shadow,
+  `faceTo()` for side views, `byDepth` for order. Frames as `PlateImage` keyed per frame (the render waits).
+- Preview: render ~12 key frames at `--w 540 --samples 12`, copy as jpg into `public/anim/<id>/`, Remotion stills
+  of those frames -> ONE contact sheet for the owner before `blender-anim.yml`.
+
 ## Costs / limits
 - Cycles CPU ≈ 13 s per 540 px frame on 4 cores: always split over machines (blender-anim.yml), never one job.
 - GitHub free plan runs ~20 jobs at once; artifacts last 3 days, the release keeps the frames.
