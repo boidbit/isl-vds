@@ -70,6 +70,7 @@ const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }>
   );
 };
 
+const easeOutBack = (x: number) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
 const TR = 9; // transition length in frames (0.3 s)
 const ease = Easing.inOut(Easing.cubic);
 
@@ -139,7 +140,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
   const dip = short ? 0 : plan.scenes.slice(1).reduce((m, s) => Math.max(m, 1 - Math.min(1, Math.abs(frame - s.start) / 4)), 0) * 0.55;
   const captionsOn = film.captions[lang] ?? true;
   const line = captionsOn ? scene.lines.find((l) => local >= l.from && local < l.from + l.frames + 6) : undefined;
-  const chunk = line && short ? captionChunks(line).find((c) => local >= c.from && local < c.to + 4) : null;
+  const chunk = line && short ? captionChunks(line).find((c) => local >= c.from && local < c.to + 2) : null;
   const pop = chunk ? Math.min(1, (local - chunk.from) / 4) : 0;
 
   return (
@@ -189,33 +190,46 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       </div>
       {visuals.overlay?.(nominal, lang)}
       {short && chunk && (
-        <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+        <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, (local - chunk.from + 2) / 4), transform: `translateY(${(1 - Math.min(1, (local - chunk.from + 2) / 5)) * 22}px)` }}>
           <div
             style={{
-              maxWidth: "88%",
+              maxWidth: "90%",
               textAlign: "center",
               fontFamily: "'DejaVu Sans', Inter, sans-serif",
               fontWeight: 900,
               fontSize: 78,
-              lineHeight: 1.15,
+              lineHeight: 1.2,
               color: line?.speaker === "narrator" ? "#ffffff" : "#ffe066",
               WebkitTextStroke: "10px #1d120a",
               paintOrder: "stroke fill",
               textShadow: "0 8px 18px rgba(0,0,0,0.45)",
-              transform: `scale(${0.82 + pop * 0.18})`,
             }}
           >
-            {film.wordHighlight && lang === "en" && line
-              ? chunk.text.split(/\s+/).filter(Boolean).map((wd, i, arr) => {
-                  const k = Math.min(0.999, (local - chunk.from) / Math.max(1, chunk.to - chunk.from));
-                  const on = i === spokenWord(chunk.text, k);
+            {film.wordHighlight && chunk.words && chunk.words.length
+              ? chunk.words.map((wd, i, arr) => {
+                  const on = local >= wd.from && (i + 1 >= arr.length || local < arr[i + 1].from);
+                  const past = local >= wd.from && !on;
+                  const nextF = i + 1 < arr.length ? arr[i + 1].from : chunk.to;
+                  const prog = on ? Math.max(0, Math.min(1, (local - wd.from) / Math.max(4, nextF - wd.from))) : past ? 1 : 0;
+                  const pop = on ? easeOutBack(Math.min(1, (local - wd.from) / 5)) : 1;
                   return (
-                    <span key={i} style={{ color: on ? "#ffd23f" : undefined, display: "inline-block", transform: on ? "scale(1.08)" : undefined }}>
-                      {wd}{i < arr.length - 1 ? "\u00a0" : ""}
+                    <span key={i} style={{ position: "relative", display: "inline-block", marginRight: i < arr.length - 1 ? 30 : 0, color: on ? "#ffd23f" : "#ffffff", opacity: past || on ? 1 : 0.5, transform: `scale(${on ? 1 + 0.16 * pop : 1}) translateY(${on ? -6 * pop : 0}px)`, textShadow: on ? "0 0 26px rgba(255,200,60,0.9), 0 8px 18px rgba(0,0,0,0.45)" : undefined }}>
+                      {wd.w}
+                      <span style={{ position: "absolute", left: 0, bottom: -4, height: 10, width: `${prog * 100}%`, background: "linear-gradient(90deg,#ff7a1a,#ffd23f)", borderRadius: 6, opacity: on ? 1 : 0, WebkitTextStroke: 0 }} />
                     </span>
                   );
                 })
-              : chunk.text}
+              : film.wordHighlight && lang === "en" && line
+                ? chunk.text.split(/\s+/).filter(Boolean).map((wd, i, arr) => {
+                    const k = Math.min(0.999, (local - chunk.from) / Math.max(1, chunk.to - chunk.from));
+                    const on = i === spokenWord(chunk.text, k);
+                    return (
+                      <span key={i} style={{ color: on ? "#ffd23f" : undefined, display: "inline-block", transform: on ? "scale(1.08)" : undefined }}>
+                        {wd}{i < arr.length - 1 ? "\u00a0" : ""}
+                      </span>
+                    );
+                  })
+                : chunk.text}
           </div>
         </div>
       )}

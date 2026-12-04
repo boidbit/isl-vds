@@ -7,7 +7,7 @@ export const LEAD_SECONDS = 0.3; // pause before the first line
 export const GAP_SECONDS = 0.2; // between lines
 export const TAIL_SECONDS = 0.45; // breath after the last line
 
-export type PlannedLine = { speaker: string; text: string; from: number; frames: number; file?: string; env: number[] };
+export type PlannedLine = { speaker: string; text: string; from: number; frames: number; file?: string; env: number[]; /** caption words [word, start frame inside the line] from real word times */ words?: [string, number][] };
 
 export type PlannedScene = {
   id: string;
@@ -73,7 +73,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
       const l = localLine(raw, lang);
       const v = film.voice.enabled ? timing?.lines[lineKey(sc.id, i)] : undefined;
       const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
-      const planned: PlannedLine = { speaker: l.speaker, text: l.text, from: t, frames, file: v?.file, env: v?.env ?? [] };
+      const planned: PlannedLine = { speaker: l.speaker, text: l.text, from: t, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) };
       t += frames + Math.round(GAP_SECONDS * fps);
       return planned;
     });
@@ -116,7 +116,31 @@ export const speechRuns = (env: number[], th = 0.12, bridge = 4): [number, numbe
  *   breathes, not mid-word. (Gemini does not pause at every comma or "…", so pauses are not taken from the text.)
  * Without an envelope (no voice yet) it falls back to character count over the whole line.
  */
-export const captionChunks = (line: PlannedLine) => {
+export type CaptionChunk = { text: string; from: number; to: number; words?: { w: string; from: number }[] };
+
+/** Caption chunks from REAL word times (2-3 words; a chunk also ends at a punctuation mark or a pause > 0.3 s). */
+const chunksFromWords = (line: PlannedLine): CaptionChunk[] => {
+  const ws = line.words!;
+  const out: CaptionChunk[] = [];
+  let cur: { w: string; from: number }[] = [];
+  const flush = (endF: number) => {
+    if (!cur.length) return;
+    out.push({ text: cur.map((c) => c.w).join(" "), from: line.from + cur[0].from, to: line.from + endF, words: cur.map((c) => ({ w: c.w, from: line.from + c.from })) });
+    cur = [];
+  };
+  ws.forEach(([w, f], i) => {
+    cur.push({ w, from: f });
+    const nextF = i + 1 < ws.length ? ws[i + 1][1] : line.frames;
+    const len = cur.reduce((n, c) => n + c.w.length, 0);
+    const brk = cur.length >= 3 || len > 20 || /[.,!?…:—]$/.test(w) || nextF - f > 9;
+    if (brk) flush(nextF - f <= 9 ? nextF : f + 18); // continuous speech: hold until the next word; a pause: clear shortly after the word
+  });
+  flush(line.frames);
+  return out;
+};
+
+export const captionChunks = (line: PlannedLine): CaptionChunk[] => {
+  if (line.words && line.words.length) return chunksFromWords(line);
   const words = line.text.split(/\s+/).filter(Boolean);
   const chunks: string[] = [];
   let cur: string[] = [];

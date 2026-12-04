@@ -65,3 +65,12 @@ Before approval, inspect the contact sheet for composition and depth, then inspe
   Put the glow BEHIND the puppet and the rim light as a thin edge only; do not tint faces (motion-bar rule 5).
 - **Eyes:** vary `look`, `brow`, `eyeOpen`, `eyes` per character and per beat (listeners look at the speaker).
 - Not yet done: automatic parallax layers with foreground blur; real word timestamps in captions.
+- **Real caption timing (2026-12-04):** after the voice is final run `word-times.py` then `caption-times.py` for BOTH languages
+  (writes `words` into timing.json; no words = old letter-based estimate, which drifts). The player highlights the word
+  whose start frame has passed; chunks end at a pause. Urdu captions are on for new films (`captions.ur: true`).
+- **Close-ups never rest (Jack D style):** `Close` in LadkaJaadugarBadshah.tsx = swing in from the side + push + 2-4 deg roll +
+  hand-held sway + parallax background + dust + blink/eye-dart/brow flicker + `ots` (blurred shoulder of the other speaker).
+  Copy it for a new film; dialogue = alternate two close-ups with `ots` of each other, swing direction alternating.
+- **Faces differ:** Look fields `eyeShape` (round/almond/heavy/wide/narrow), `iris`, `pupilSize`, `lid`, `eyeTilt`, `browStyle`
+  (FrontFace.tsx). Give every new character its own combination; the old round eyes only for background people.
+

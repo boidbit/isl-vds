@@ -71,6 +71,10 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .idea .row{margin-top:6px}.idea .row button,.idea .row .btn{padding:6px 10px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;transition:.25s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
+#fs{position:fixed;inset:0;z-index:100;background:#000;display:none;align-items:center;justify-content:center}
+#fs.open{display:flex}
+#fs video{width:auto;height:100%;max-width:100%;aspect-ratio:9/16;border-radius:0;object-fit:contain;background:#000}
+#fs .x{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px;font:700 15px system-ui}
 @media (max-width:520px){.grid{grid-template-columns:1fr} video{width:120px} h1{font-size:24px}}
 </style>
 </head>
@@ -211,7 +215,8 @@ function card(f) {
       <video controls playsinline preload="metadata" ${v.thumb || v.poster ? `poster="${esc(v.thumb || v.poster)}"` : ""} src="${esc(v.preview)}"></video>
       <div class="meta">${head}
         <div class="row" style="margin-top:auto">
-          <a class="btn primary" href="${esc(v.full)}">⬇ MP4</a>
+          <button class="btn primary" data-fs="${esc(v.preview)}" data-fsposter="${esc(v.thumb || v.poster || "")}">⛶ Full screen</button>
+          <a class="btn" href="${esc(v.full)}">⬇ MP4</a>
           ${v.thumb ? `<a class="btn" href="${esc(v.thumb)}" download>🖼 Thumbnail</a>` : ""}
           <a class="btn" target="_blank" rel="noopener" href="https://studio.youtube.com/">YouTube</a>
         </div>
@@ -309,6 +314,33 @@ fetch("data.json", { cache: "no-store" })
   .then((r) => (r.ok ? r.json() : { films: [] }))
   .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; render(); loadIdeas(); })
   .catch(() => { render(); loadIdeas(); });
+</script>
+
+<div id="fs" role="dialog" aria-label="Full screen video"><button class="x" id="fsx">✕ Band</button><video id="fsv" controls playsinline autoplay loop></video></div>
+<script>
+(function(){
+  const box=document.getElementById("fs"), vid=document.getElementById("fsv");
+  async function openFs(src, poster){
+    document.querySelectorAll("video").forEach((v)=>{ if(v!==vid) v.pause(); });
+    vid.src=src; if(poster) vid.poster=poster;
+    box.classList.add("open");
+    try{ await (box.requestFullscreen ? box.requestFullscreen() : box.webkitRequestFullscreen && box.webkitRequestFullscreen()); }catch(e){}
+    // iPhone Safari cannot fullscreen a div: the overlay already fills the screen; the video's own fullscreen button still works
+    try{ vid.play(); }catch(e){}
+  }
+  function closeFs(){
+    vid.pause(); box.classList.remove("open");
+    if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
+  }
+  document.addEventListener("click",(e)=>{
+    const b=e.target.closest("[data-fs]"); if(b){ openFs(b.dataset.fs, b.dataset.fsposter); }
+  });
+  document.getElementById("fsx").addEventListener("click",closeFs);
+  document.addEventListener("keydown",(e)=>{ if(e.key==="Escape" && box.classList.contains("open")) closeFs(); });
+  document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && box.classList.contains("open")) closeFs(); });
+  // tap a card's small video = also full screen option via double click
+  document.addEventListener("dblclick",(e)=>{ const v=e.target.closest(".media video"); if(v){ openFs(v.currentSrc||v.src, v.poster); } });
+})();
 </script>
 </body>
 </html>

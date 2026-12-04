@@ -413,5 +413,9 @@
         }
       ]
     }
-  ]
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  }
 }

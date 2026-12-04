@@ -149,6 +149,8 @@ export const TimingSchema = z.object({
       hash: z.string(),
       /** Loudness per video frame 0..1, drives lip-flap. */
       env: z.array(z.number()).default([]),
+      /** Caption words with their start second inside the clip (scripts/caption-times.py). Optional: without it captions fall back to a letter-based estimate. */
+      words: z.array(z.tuple([z.string(), z.number()])).optional(),
     }),
   ),
 });

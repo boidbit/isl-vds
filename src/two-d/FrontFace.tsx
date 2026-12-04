@@ -45,22 +45,30 @@ export type FrontPose = {
 
 export const FRONT_BASE: FrontPose = { eyeOpen: 1, lookX: 0, lookY: 0, brow: 0, wide: 0, mouth: "neutral", talk: 0, tilt: 0, turn: 0, t: 0, hands: "none", handsUp: 1, holdW: 120 };
 
-const Eye: React.FC<{ x: number; y: number; p: FrontPose; s: number; blind?: number }> = ({ x, y, p, s, blind = 0 }) => {
-  const rx = (21 + p.wide * 4) * s;
-  const ry = (16 + p.wide * 8) * s * Math.max(0.08, p.eyeOpen) * (1 - blind * 0.3);
-  const pr = (10 - p.wide * 2) * s;
+const SHAPES = { round: [1, 1], almond: [1.12, 0.78], heavy: [1.05, 0.72], wide: [0.95, 1.2], narrow: [1.15, 0.6] } as const;
+
+type EyeLook = { shape?: keyof typeof SHAPES; iris?: string; pupil?: number; lid?: number; tilt?: number; skin: string };
+
+const Eye: React.FC<{ x: number; y: number; p: FrontPose; s: number; blind?: number; look: EyeLook; side: 1 | -1 }> = ({ x, y, p, s, blind = 0, look, side }) => {
+  const [kx, ky] = SHAPES[look.shape ?? "round"];
+  const rx = (21 + p.wide * 4) * s * kx;
+  const ry = (16 + p.wide * 8) * s * ky * Math.max(0.08, p.eyeOpen) * (1 - blind * 0.3);
+  const pr = (10 - p.wide * 2) * s * (look.pupil ?? 1);
+  const lid = Math.max(0, Math.min(0.6, look.lid ?? 0));
+  const lidMid = y - ry * (1 - 2 * lid);
   return (
-    <g>
+    <g transform={`rotate(${-(look.tilt ?? 0) * side} ${x} ${y})`}>
       <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#fffaf0" {...st} strokeWidth={4} />
       {blind > 0.02 && <ellipse cx={x} cy={y} rx={rx - 3} ry={Math.max(1, ry - 2)} fill="#d6dee6" opacity={blind * 0.92} />}
       {p.eyeOpen > 0.3 && blind < 0.98 && (
         <g opacity={1 - blind}>
-          <circle cx={x + p.lookX * 9} cy={y + p.lookY * 6} r={pr + 2} fill="#4a2e1c" />
+          <circle cx={x + p.lookX * 9} cy={y + p.lookY * 6} r={pr + 2} fill={look.iris ?? "#4a2e1c"} />
           <circle cx={x + p.lookX * 9} cy={y + p.lookY * 6} r={Math.max(2, pr - 3)} fill="#120c08" />
           <circle cx={x + p.lookX * 9 - 4} cy={y + p.lookY * 6 - 4} r={3.4} fill="#ffffff" />
         </g>
       )}
-      <path d={`M ${x - rx - 2} ${y - 1} Q ${x} ${y - ry - 7} ${x + rx + 2} ${y - 1}`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      {lid > 0.02 && ry > 4 && <path d={`M ${x - rx} ${y} A ${rx} ${ry} 0 0 1 ${x + rx} ${y} Q ${x} ${2 * lidMid - y} ${x - rx} ${y} Z`} fill={look.skin} />}
+      <path d={`M ${x - rx - 2} ${y - 1} Q ${x} ${y - ry - 7 + (lid > 0.02 ? ry * 2 * lid * 0.5 : 0)} ${x + rx + 2} ${y - 1}`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
     </g>
   );
 };
@@ -111,11 +119,14 @@ export const MusafirFront: React.FC<{
   const breathe = 1 + Math.sin(p.t * 1.6) * 0.012;
   const fx = p.turn * 22;
   const hy = -330;
+  const bst = C.browStyle ?? "arched";
   const browY = -42 - p.wide * 10 - Math.max(0, p.brow) * 8;
-  const browIn = p.brow < 0 ? -p.brow * 10 : 0;
+  const browIn = (p.brow < 0 ? -p.brow * 10 : 0) + (bst === "angry" ? 10 : 0);
   const mouthY = 52;
   const talkO = p.talk > 0.06 ? 4 + p.talk * 16 : 0;
   const es = C.eyes ?? 1;
+  const eyeLook: EyeLook = { shape: C.eyeShape, iris: C.iris, pupil: C.pupilSize, lid: C.lid, tilt: C.eyeTilt, skin: C.skin };
+  const arch = bst === "straight" ? -1 : bst === "soft" ? -14 : -8;
   const bw = C.brows ?? 1;
   const width = C.build ?? 1;
   const mouthEl = () => {
@@ -190,8 +201,8 @@ export const MusafirFront: React.FC<{
       ) : (
         <path d={`M ${fx - 4} -18 Q ${fx - 16} 18 ${fx - 10} 24 Q ${fx + 2} 30 ${fx + 14} 22`} fill="none" stroke={OUT} strokeWidth={4} strokeLinecap="round" />
       )}
-      <Eye x={-44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} />
-      <Eye x={44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} />
+      <Eye x={-44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={1} />
+      <Eye x={44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={-1} />
       {(C.patches ?? 0) > 0.01 && (
         <g opacity={C.patches} fill="#f3cdb8" stroke="#d9a58a" strokeWidth={3}>
           <path d={`M ${fx - 80} 20 q 20 -18 40 -4 q 10 20 -10 26 q -26 6 -30 -22 Z`} />
@@ -217,8 +228,8 @@ export const MusafirFront: React.FC<{
           <circle cx={-56 + fx} cy={14 + (p.tear ?? 0) * 86} r={2.5} fill="#ffffff" opacity={(p.tear ?? 0) < 0.95 ? 1 : 0} />
         </g>
       )}
-      <path d={`M ${-72 + fx} ${browY + 6} Q ${-48 + fx} ${browY - 8} ${-22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
-      <path d={`M ${72 + fx} ${browY + 6} Q ${48 + fx} ${browY - 8} ${22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
+      <path d={`M ${-72 + fx} ${browY + 6} Q ${-48 + fx} ${browY + arch} ${-22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
+      <path d={`M ${72 + fx} ${browY + 6} Q ${48 + fx} ${browY + arch} ${22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
       {(C.age ?? 0) > 0 && (
         <g opacity={Math.min(1, C.age ?? 0)} fill="none" stroke={C.skinShade} strokeWidth={5} strokeLinecap="round">
           <path d={`M ${fx - 50} -82 Q ${fx} -92 ${fx + 50} -82 M ${fx - 38} -70 Q ${fx} -77 ${fx + 38} -70`} />

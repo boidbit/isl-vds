@@ -184,7 +184,7 @@ const stone = (p: MusafirPose, look: Partial<Look>) => <g transform={`${level(p,
 const quiver = <Tarkash x={0} y={0} s={0.85} rot={-18} />;
 
 /** Front close-up over a soft plate: the body runs out of frame. */
-const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mood; look: Partial<Look>; p: Partial<FrontPose>; push?: [number, number]; bg?: C3; x?: number; fg?: React.ReactNode; shake?: number }> = ({
+const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mood; look: Partial<Look>; p: Partial<FrontPose>; push?: [number, number]; bg?: C3; x?: number; fg?: React.ReactNode; shake?: number; ots?: Partial<Look>; swing?: 1 | -1 }> = ({
   f,
   a,
   b,
@@ -197,24 +197,49 @@ const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mo
   x = VW / 2,
   fg,
   shake = 0,
+  ots,
+  swing: swingIn,
 }) => {
+  const swing = swingIn ?? (Math.floor(a / 5) % 2 ? 1 : -1);
+  // Jack-D style close-up (owner 2026-12-04): the camera never rests. It swings in from the side while pushing in, rolls a few
+  // degrees, sways like a hand-held camera, the background slides the other way (parallax) and a blurred fast foreground passes.
+  // The face keeps living: blink, eye darts, brow flicker on top of the given pose.
   const k = kf(f, [[a, 0], [b, 1]], lin);
-  const punch = 1 + (1 - easeBack(k01(f, a, a + 6))) * -0.07;
-  const s = mix(push[0], push[1], k) * punch;
+  const e = k * k * (3 - 2 * k);
+  const punch = 1 + (1 - easeBack(k01(f, a, a + 6))) * -0.09;
+  const s = mix(push[0] * 0.93, push[1] * 1.1, e) * punch;
   const breath = 1 + Math.sin(f / 8) * 0.009;
   const sh = shake * Math.sin(f * 2.3) * 8;
+  const seed = (a * 7) % 13;
+  const sway = Math.sin(f / 17 + seed) * 7;
+  const rollDeg = swing * (-2.2 + 4.4 * e) + Math.sin(f / 23 + seed) * 0.5;
+  const slideX = swing * (1 - e) * 150; // arrives from the side
+  const blinkPhase = (f + seed * 11) % 66;
+  const blink = blinkPhase < 4 ? 1 - Math.sin((blinkPhase / 4) * Math.PI) * 0.92 : 1;
+  const dart = Math.sin(f / 9 + seed * 2) * Math.sin(f / 31 + seed) * 0.35;
+  const flick = Math.sin(f / 13 + seed) * 0.12;
+  const pose: Partial<FrontPose> = { ...p, eyeOpen: Math.min(p.eyeOpen ?? 1, blink), lookX: (p.lookX ?? 0) + dart, brow: (p.brow ?? 0) + flick, t: f / 30, turn: (p.turn ?? 0) + Math.sin(f / 29 + seed) * 0.18 };
   return (
     <>
-      <Shot plate={plate} mood={mood} cam={pcam(bg[0] + k * 50, bg[1], bg[2])} blur={plate.includes("cu") ? 0 : 5} />
-      <g transform={`translate(${x + Math.sin(f / 40) * 8 + sh} ${1560 + sh * 0.5}) scale(${breath})`}>
-        <MusafirFront x={0} y={0} s={s} look={look} pose={p} light="l" />
+      <g transform={`rotate(${rollDeg * 0.6} ${VW / 2} ${VH / 2})`}>
+        <Shot plate={plate} mood={mood} cam={pcam(bg[0] - swing * e * 130, bg[1], bg[2] * (1 + e * 0.1))} blur={plate.includes("cu") ? 0 : 5} />
+        <g transform={`translate(${x + slideX + Math.sin(f / 40) * 8 + sh + sway} ${1560 + sh * 0.5}) scale(${breath})`}>
+          <MusafirFront x={0} y={0} s={s} look={look} pose={pose} light="l" />
+        </g>
       </g>
+      {ots && (
+        <g style={{ filter: "blur(9px)" }} opacity={0.9} transform={`translate(${swing > 0 ? -110 : VW + 110} 2050) scale(${swing > 0 ? 1 : -1} 1)`}>
+          <MusafirFront x={0} y={0} s={3.1} look={ots} pose={{ t: f / 30, turn: swing * 0.6 }} light="l" />
+        </g>
+      )}
       <Grade mood={mood} k={0.6} />
+      <g style={{ filter: "blur(3px)", mixBlendMode: "screen" }}>
+        <DustMotes t={f / 30 * 2.2} x={0} y={0} w={VW} h={VH} n={14} o={0.5} />
+      </g>
       {fg}
     </>
   );
 };
-
 const Fg: React.FC<{ f: number; leaves?: boolean; dust?: boolean; birds?: boolean; embers?: boolean; rain?: boolean }> = ({ f, leaves, dust = true, birds, embers, rain }) => {
   const t = f / 30;
   return (
@@ -273,9 +298,9 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   if (f >= 2300) {
     if (f < 2345) {
       // s3b: the monk, close: "Son, today you are better than me. You will be tested; do not give my clue."
-      return <Close f={f} a={2300} b={2345} plate="road_cu" mood="noon" look={MONK} p={fp(f, { brow: 0.2, talk: tN, mouth: tN > 0.05 ? "open" : "neutral", lookX: 0.2, tilt: 3 }, 7)} push={[1.9, 2.1]} />;
+      return <Close f={f} a={2300} b={2345} plate="road_cu" mood="noon" look={MONK} ots={BOY} p={fp(f, { brow: 0.2, talk: tN, mouth: tN > 0.05 ? "open" : "neutral", lookX: 0.2, tilt: 3 }, 7)} push={[1.9, 2.1]} />;
     }
-    if (f < 2380) return <Close f={f} a={2345} b={2380} plate="hall_cu" mood="dusk" look={BOY} p={fp(f, { brow: -0.5, mouth: "neutral", lookX: -0.2, lookY: 0.1 }, 1)} push={[1.9, 2.08]} />;
+    if (f < 2380) return <Close f={f} a={2345} b={2380} plate="hall_cu" mood="dusk" look={BOY} ots={MONK} p={fp(f, { brow: -0.5, mouth: "neutral", lookX: -0.2, lookY: 0.1 }, 1)} push={[1.9, 2.08]} />;
     if (f < 2425) {
       // s4b: the healed minister sits by the king
       const cam = camOn(f, 2380, 2425, anc(THR, "carpet_mid", FB), [0.3, -0.9, 1.45], [0, -1.0, 1.75]);
@@ -286,7 +311,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
         </Shot>
       );
     }
-    if (f < 2470) return <Close f={f} a={2425} b={2470} plate="hall_cu" mood="hall" look={WAZ} p={fp(f, { brow: 0.5, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.1]} />;
+    if (f < 2470) return <Close f={f} a={2425} b={2470} plate="hall_cu" mood="hall" look={WAZ} ots={KING} p={fp(f, { brow: 0.5, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.1]} />;
     if (f < 2505) {
       // s5b: the king's guards take the minister (nothing more is shown)
       const cam = camOn(f, 2470, 2505, anc(HALL, "carpet_mid", FB), [0.6, -0.9, 1.3], [0.8, -1.0, 1.5]);
@@ -589,10 +614,10 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     );
   }
   if (f < 1075) {
-    return <Close f={f} a={1040} b={1075} plate="throne_cu" mood="hall" look={KING} p={fp(f, { brow: -1, talk: tKing, mouth: "open", eyeOpen: 0.7, lookX: 0.2, tilt: -5 }, 3)} push={[1.95, 2.15]} />;
+    return <Close f={f} a={1040} b={1075} plate="throne_cu" mood="hall" look={KING} ots={WAZ} p={fp(f, { brow: -1, talk: tKing, mouth: "open", eyeOpen: 0.7, lookX: 0.2, tilt: -5 }, 3)} push={[1.95, 2.15]} />;
   }
   if (f < 1130) {
-    return <Close f={f} a={1075} b={1130} plate="hall_cu" mood="hall" look={WAZ} p={fp(f, { brow: 0.3, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.05]} />;
+    return <Close f={f} a={1075} b={1130} plate="hall_cu" mood="hall" look={WAZ} ots={KING} p={fp(f, { brow: 0.3, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.05]} />;
   }
   if (f < 1170) {
     // the king points: guards close in (nothing more is shown)
