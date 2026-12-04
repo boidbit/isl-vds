@@ -43,6 +43,13 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
+## Main branch (owner, 2026-12-04: "jo commit hoga, main mein daal")
+The default branch `claude/jolly-ramanujan-rxofi6` is **main**. Every commit a session pushes goes into main too, in
+the same turn: push the session branch, then fast-forward main (`git push origin HEAD:claude/jolly-ramanujan-rxofi6`;
+if main moved, merge it first). At the start of a session: `git fetch`, check for branches ahead of main
+(`git rev-list --count HEAD..origin/<branch>`) and merge recent owner work before building (2026-12-04 the Urdu-captions
+work sat unmerged on another branch and a film was built without it).
+
 ## Transitions (owner, 2026-12-04)
 **Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
 alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
