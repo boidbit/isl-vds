@@ -1,6 +1,10 @@
 // Every asset in the 2D library, by the name a film.json uses.
 // A new asset is added here when it is built for a script; later films reuse it.
 export const LIBRARY: Record<string, { description: string; tags: string[]; builtFor: string }> = {
+  "night-sky": { description: "Night mood of the mountain world (stars, moon, cool grade): MountainSky/Peaks/RockyGround with mood=\"night\"", tags: ["environment", "night", "mountain"], builtFor: "haddi-aur-jinnat" },
+  "bone-prop": { description: "Bone that glows, grows flesh; dung pellets that sprout green fodder; footprints; swirling embers (HaddiAurJinnat.tsx, copy when needed)", tags: ["prop", "close-up"], builtFor: "haddi-aur-jinnat" },
+  "fx-contact-shadow": { description: "Soft ground shadow under a character (Fx.tsx ContactShadow)", tags: ["fx"], builtFor: "library" },
+  "fx-warm-glow": { description: "Flickering warm radial glow for lamp / fire / moon (Fx.tsx WarmGlow)", tags: ["fx", "light"], builtFor: "library" },
   musafir: { description: "Traveller puppet: walk, kneel, climb, pour, expressions, khuff in hand/mouth", tags: ["character", "man"], builtFor: "pyasa-kutta" },
   dog: { description: "Dog puppet: lie, stand, lick, drink, wag, sit", tags: ["character", "animal"], builtFor: "pyasa-kutta" },
   "desert-world": { description: "Sky, sun, clouds, hills/mesas, dunes, palms, rocks, grass", tags: ["environment", "desert"], builtFor: "pyasa-kutta" },

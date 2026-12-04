@@ -38,16 +38,28 @@
   },
   "assets": [
     "musafir-front",
-    "mountain-library",
+    "musafir1",
+    "musafir2",
+    "musafir3",
+    "mountain-sky",
+    "peaks",
+    "rocky-ground",
     "night-sky",
-    "fx-dust-motes",
+    "bone-prop",
+    "bush",
     "fx-warm-glow",
+    "fx-contact-shadow",
+    "dust-motes",
+    "light-rays",
     "sfx-crickets",
     "sfx-fire-crackle",
     "sfx-breeze",
-    "sfx-step",
     "sfx-whoosh",
-    "sfx-chime"
+    "sfx-chime",
+    "sfx-riser",
+    "sfx-shimmer",
+    "sfx-impact",
+    "sfx-step"
   ],
   "publish": {
     "ur": {
