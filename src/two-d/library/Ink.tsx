@@ -485,37 +485,99 @@ export const ManBack: React.FC<{ t: number; look?: ManLook; walk?: number }> = (
   );
 };
 
-/** Side view facing right. fall: 0 standing .. 1 lying face down towards the right; reach: arm forward 0..1. */
-export const ManSide: React.FC<{ t: number; look?: ManLook; walk?: number; fall?: number; reach?: number }> = ({ t, look = QAATIL, walk = 1, fall = 0, reach = 0 }) => {
-  const st = Math.sin(t / 3.6) * walk * (1 - fall);
+/** Side view facing right, detailed. fall 0..1: 0-0.4 knees buckle (kneel), 0.4-1 the body tips forward until he lies
+ * face down towards the right. reach: arm forward 0..1. hold: "knife" in the hand. */
+export const ManSide: React.FC<{ t: number; look?: ManLook; walk?: number; fall?: number; reach?: number; hold?: "knife" }> = ({
+  t,
+  look = QAATIL,
+  walk = 1,
+  fall = 0,
+  reach = 0,
+  hold,
+}) => {
+  const a = clamp01(fall / 0.4);
+  const b = clamp01((fall - 0.4) / 0.6);
+  const st = Math.sin(t / 3.6) * walk * (1 - a);
   const w = Math.sin(t / 5) * 20;
-  const armA = -10 + st * 25 + reach * 105 + fall * 40;
+  // legs: thigh angle (forward +), knee bend (back +); hip height above the ground
+  const thF = 22 * st + 20 * a - 105 * b;
+  const thB = -22 * st + 20 * a - 105 * b;
+  const knF = Math.max(0, -st) * 25 + 110 * a * (1 - b);
+  const knB = Math.max(0, st) * 25 + 110 * a * (1 - b);
+  const hipH = 280 - 149 * a - 86 * b;
+  const torso = 15 * a * (1 - b) + 86 * b;
+  const dx = 60 * b;
+  const dy = 280 - hipH - Math.abs(st) * 10;
+  const armA = -10 + st * 25 + reach * 105 + a * 30;
+  const leg = (th: number, kn: number, back: boolean) => (
+    <g transform={`rotate(${-th} 505 720)`}>
+      <rect x={478} y={712} width={56} height={152} rx={20} fill={back ? "#d9caa6" : C.cream} stroke={C.ink} strokeWidth={6} />
+      <path d="M488 760 L494 840" stroke={C.ink} strokeWidth={2.5} opacity={0.5} />
+      <g transform={`rotate(${kn} 506 860)`}>
+        <rect x={480} y={852} width={52} height={140} rx={18} fill={back ? "#d9caa6" : C.cream} stroke={C.ink} strokeWidth={6} />
+        <path d="M478 968 L534 968" stroke={C.ink} strokeWidth={4} />
+        <path d="M470 970 C462 990 470 1004 490 1004 L585 1006 C604 1004 606 990 590 982 L530 972 Z" fill={look.skin} stroke={C.ink} strokeWidth={6} />
+        <path d="M466 1004 L606 1008 L604 1018 L466 1016 Z" fill="#4a2f2a" stroke={C.ink} strokeWidth={5} />
+        <path d="M512 976 L530 1006 M552 980 L560 1006" stroke="#4a2f2a" strokeWidth={8} />
+      </g>
+    </g>
+  );
   return (
-    <g transform={`rotate(${fall * 84} 600 1000) translate(0 ${-Math.abs(st) * 12})`}>
-      {look.cloak && <path d={`M450 250 C380 400 ${330 - w} 700 ${280 - w * 1.5} 930 L520 900 L540 250 Z`} fill={look.cloak} stroke={C.ink} strokeWidth={7} />}
-      <g transform={`rotate(${-st * 22} 500 720)`}>
-        <rect x={470} y={720} width={60} height={250} fill="#d9caa6" stroke={C.ink} strokeWidth={6} />
-        <path d="M462 960 L560 960 L574 1000 L456 1000 Z" fill="#4a2f2a" stroke={C.ink} strokeWidth={6} />
+    <g transform={`translate(${dx} ${dy})`}>
+      {leg(thB, knB, true)}
+      <g transform={`rotate(${torso} 505 720)`}>
+        {look.cloak && (
+          <g>
+            <path d={`M450 250 C380 400 ${330 - w} 700 ${280 - w * 1.5} 930 L520 900 L540 250 Z`} fill={look.cloak} stroke={C.ink} strokeWidth={7} />
+            <path d={`M420 420 C390 560 ${360 - w} 720 ${330 - w * 1.2} 900 M470 400 C450 600 ${440 - w * 0.5} 760 ${430 - w} 905`} stroke={C.ink} strokeWidth={3} fill="none" opacity={0.6} />
+          </g>
+        )}
       </g>
-      <g transform={`rotate(${st * 22} 500 720)`}>
-        <rect x={470} y={720} width={60} height={250} fill={C.cream} stroke={C.ink} strokeWidth={6} />
-        <path d="M462 960 L560 960 L574 1000 L456 1000 Z" fill="#4a2f2a" stroke={C.ink} strokeWidth={6} />
+      {leg(thF, knF, false)}
+      <g transform={`rotate(${torso} 505 720)`}>
+        <path d="M420 260 L590 260 L622 790 L392 790 Z" fill={look.tunic} stroke={C.ink} strokeWidth={7} />
+        <path d="M455 300 L440 780 M560 300 L585 780 M505 580 L508 785" stroke={look.tunicD} strokeWidth={5} fill="none" />
+        <path d="M398 760 C440 775 560 775 618 760" stroke={C.ink} strokeWidth={3} fill="none" opacity={0.6} />
+        {look.sash && (
+          <g>
+            <path d="M402 520 L612 520 L616 568 L398 568 Z" fill={look.sash} stroke={C.ink} strokeWidth={6} />
+            <path d={`M420 565 C${400 - w * 0.6} 620 ${390 - w} 660 ${380 - w * 1.2} 700 L${410 - w} 705 C430 650 440 610 445 568 Z`} fill={look.sash} stroke={C.ink} strokeWidth={5} />
+          </g>
+        )}
+        {/* neck + head in profile */}
+        <rect x={490} y={200} width={70} height={75} fill={look.skin} stroke={C.ink} strokeWidth={6} />
+        <ellipse cx={525} cy={160} rx={78} ry={95} fill={look.skin} stroke={C.ink} strokeWidth={7} />
+        <path d="M596 130 C618 150 628 172 604 196 C612 204 608 214 596 214" fill={look.skin} stroke={C.ink} strokeWidth={6} />
+        <ellipse cx={500} cy={170} rx={20} ry={30} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+        <path d="M494 160 C504 166 504 178 496 184" stroke={C.ink} strokeWidth={3} fill="none" />
+        <path d={`M520 196 C${530} ${look.beard === C.white ? 300 : 255} 580 ${look.beard === C.white ? 300 : 265} 602 226 C606 214 596 214 580 216 C560 214 540 205 520 196 Z`} fill={look.beard} stroke={C.ink} strokeWidth={4} />
+        {Array.from({ length: 8 }, (_, k) => (
+          <line key={k} x1={530 + k * 8} y1={215 + (k % 3) * 10} x2={532 + k * 8} y2={226 + (k % 3) * 10} stroke={C.ink} strokeWidth={2.5} opacity={0.7} />
+        ))}
+        <path d="M582 222 C590 226 598 226 604 222" stroke={C.ink} strokeWidth={4} fill="none" />
+        <path d="M556 134 L590 128" stroke={C.ink} strokeWidth={9} strokeLinecap="round" />
+        <path d="M562 152 C570 146 582 146 588 152 C582 160 570 160 562 152 Z" fill={C.cream} stroke={C.ink} strokeWidth={3} />
+        <circle cx={578} cy={153} r={5} fill={C.ink} />
+        <path d="M560 168 C570 174 582 174 590 168" stroke={C.ink} strokeWidth={2.5} fill="none" />
+        <path d="M445 150 C440 40 610 40 602 140 C560 118 480 120 445 150 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+        <path d="M460 112 C500 92 560 92 596 114 M452 136 C500 118 560 116 600 132" stroke={look.headL} strokeWidth={7} fill="none" />
+        <path d={`M450 120 C410 130 ${380 - w} 170 ${370 - w * 1.4} 220 C400 190 420 160 452 150 Z`} fill={look.head} stroke={C.ink} strokeWidth={5} />
+        {/* arm */}
+        <g transform={`rotate(${-armA} 515 290)`}>
+          <path d="M482 280 L548 280 L542 590 L488 590 Z" fill={look.tunic} stroke={C.ink} strokeWidth={7} />
+          <path d="M486 560 L544 560" stroke={look.tunicD} strokeWidth={8} />
+          <path d="M490 590 C480 620 486 650 512 660 C540 664 552 640 546 610 L540 590 Z" fill={look.skin} stroke={C.ink} strokeWidth={6} />
+          <path d="M500 640 L498 668 M514 646 L514 676 M528 642 L530 670" stroke={C.ink} strokeWidth={4} strokeLinecap="round" />
+          {hold === "knife" && (
+            <g transform="translate(515 640)">
+              <rect x={-12} y={-10} width={24} height={60} fill="#4a2f2a" stroke={C.ink} strokeWidth={4} />
+              <rect x={-26} y={46} width={52} height={12} fill={C.yel} stroke={C.ink} strokeWidth={3} />
+              <path d="M-12 58 L0 220 L12 58 Z" fill={C.moon} stroke={C.ink} strokeWidth={4} />
+            </g>
+          )}
+        </g>
+        <path d="M592 270 C610 420 620 600 622 780" stroke={C.yel} strokeWidth={6} fill="none" />
       </g>
-      <path d="M420 260 L590 260 L620 790 L395 790 Z" fill={look.tunic} stroke={C.ink} strokeWidth={7} />
-      {look.sash && <path d="M402 520 L612 520 L616 568 L398 568 Z" fill={look.sash} stroke={C.ink} strokeWidth={6} />}
-      <rect x={490} y={200} width={70} height={70} fill={look.skin} stroke={C.ink} strokeWidth={6} />
-      <ellipse cx={525} cy={160} rx={78} ry={95} fill={look.skin} stroke={C.ink} strokeWidth={7} />
-      <path d="M598 150 C625 170 622 192 600 196" fill={look.skin} stroke={C.ink} strokeWidth={6} />
-      <path d="M520 205 C540 250 580 262 600 230 C605 210 590 205 560 205 Z" fill={look.beard} stroke={C.ink} strokeWidth={4} />
-      <path d="M560 140 L585 136" stroke={C.ink} strokeWidth={8} strokeLinecap="round" />
-      <circle cx={572} cy={156} r={6} fill={C.ink} />
-      <path d="M445 150 C440 40 610 40 602 140 C560 118 480 120 445 150 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
-      <path d={`M450 120 C410 130 ${380 - w} 170 ${370 - w * 1.4} 220 C400 190 420 160 452 150 Z`} fill={look.head} stroke={C.ink} strokeWidth={5} />
-      <g transform={`rotate(${-armA} 515 290)`}>
-        <path d="M485 280 L545 280 L540 600 L490 600 Z" fill={look.tunic} stroke={C.ink} strokeWidth={7} />
-        <circle cx={515} cy={625} r={33} fill={look.skin} stroke={C.ink} strokeWidth={6} />
-      </g>
-      <path d="M592 270 C610 420 620 600 622 780" stroke={C.yel} strokeWidth={6} fill="none" />
     </g>
   );
 };
@@ -537,43 +599,138 @@ export const Folk: React.FC<{ x: number; y: number; s: number; look: ManLook; bo
 );
 
 // ---------------------------------------------------------------- places and props
-/** Town silhouette on a horizon. good = cream houses with warm windows and domes; bad = dark jagged towers. */
-export const Town: React.FC<{ x: number; y: number; s: number; good: boolean; t: number }> = ({ x, y, s, good, t }) => {
-  const n = 9;
+/** One house with depth: front, shaded side, roof, parapet, beam ends, arched door, windows, brick marks. */
+const House: React.FC<{ x: number; w: number; h: number; c: string; seed: number; t: number; dome?: boolean; awning?: boolean; stairs?: boolean }> = ({ x, w, h, c, seed, t, dome, awning, stairs }) => {
+  const d = w * 0.28;
+  const glow = 0.75 + 0.25 * Math.sin(t / 6 + seed);
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {good ? <Glow id={`tg${x | 0}${y | 0}`} cx={0} cy={-120} r={520} color={C.yel} o={0.55} /> : <Glow id={`tb${x | 0}${y | 0}`} cx={0} cy={-120} r={460} color={C.red} o={0.25} />}
-      {Array.from({ length: n }, (_, k) => {
-        const bx = -400 + k * 90 + (rnd(k + (good ? 1 : 50)) - 0.5) * 30;
-        const bh = good ? 90 + rnd(k + 3) * 110 : 140 + rnd(k + 9) * 220;
-        const bw = 80 + rnd(k + 5) * 40;
-        return (
+    <g>
+      <path d={`M${x + w} 0 L${x + w + d} ${-d * 0.6} L${x + w + d} ${-h - d * 0.6} L${x + w} ${-h} Z`} fill={C.pinkD} stroke={C.ink} strokeWidth={4} />
+      <path d={`M${x} ${-h} L${x + w} ${-h} L${x + w + d} ${-h - d * 0.6} L${x + d} ${-h - d * 0.6} Z`} fill={C.yelL} stroke={C.ink} strokeWidth={4} />
+      <rect x={x} y={-h} width={w} height={h} fill={c} stroke={C.ink} strokeWidth={5} />
+      {Array.from({ length: Math.floor(w / 22) }, (_, k) => (k % 2 ? <rect key={k} x={x + k * 22} y={-h - 12} width={22} height={12} fill={c} stroke={C.ink} strokeWidth={3} /> : null))}
+      {[0.2, 0.5, 0.8].map((u, k) => (
+        <rect key={k} x={x + w * u - 5} y={-h + 18} width={10} height={14} fill={C.brown} stroke={C.ink} strokeWidth={2} />
+      ))}
+      {Array.from({ length: 6 }, (_, k) => (
+        <path key={k} d={`M${x + 10 + rnd(seed + k) * (w - 30)} ${-h + 40 + rnd(seed + k + 9) * (h - 80)} l14 0 m-20 10 l14 0`} stroke={C.ink} strokeWidth={2} opacity={0.45} />
+      ))}
+      <path d={`M${x + w / 2 - 16} 0 L${x + w / 2 - 16} -44 C${x + w / 2 - 16} -64 ${x + w / 2 + 16} -64 ${x + w / 2 + 16} -44 L${x + w / 2 + 16} 0 Z`} fill={C.brown} stroke={C.ink} strokeWidth={4} />
+      <path d={`M${x + w / 2 - 22} 0 L${x + w / 2 - 22} -46 C${x + w / 2 - 22} -72 ${x + w / 2 + 22} -72 ${x + w / 2 + 22} -46 L${x + w / 2 + 22} 0`} stroke={C.cream} strokeWidth={4} fill="none" />
+      {h > 110 &&
+        [0.25, 0.75].map((u, k) => (
           <g key={k}>
-            {good ? (
-              <>
-                <rect x={bx} y={-bh} width={bw} height={bh} fill={k % 2 ? C.cream : C.pinkL} stroke={C.ink} strokeWidth={5} />
-                {k % 3 === 1 && <path d={`M${bx + 5} ${-bh} C${bx + 5} ${-bh - 60} ${bx + bw - 5} ${-bh - 60} ${bx + bw - 5} ${-bh} Z`} fill={C.yel} stroke={C.ink} strokeWidth={5} />}
-                <rect x={bx + bw / 2 - 12} y={-bh + 30} width={24} height={30} rx={10} fill={C.yel} opacity={0.75 + 0.25 * Math.sin(t / 6 + k)} />
-              </>
-            ) : (
-              <>
-                <path d={`M${bx} 0 L${bx} ${-bh} L${bx + bw / 2} ${-bh - 50} L${bx + bw} ${-bh} L${bx + bw} 0 Z`} fill={k % 2 ? C.purple : "#2a1f50"} stroke={C.ink} strokeWidth={5} />
-                <rect x={bx + bw / 2 - 8} y={-bh + 40} width={16} height={22} fill={C.red} opacity={0.5 + 0.3 * Math.sin(t / 3 + k)} />
-                <path d={`M${bx + bw / 2} ${-bh - 50} c-20 -40 30 -60 0 -110`} stroke="#3a3060" strokeWidth={14} fill="none" opacity={0.6} transform={`translate(${Math.sin(t / 8 + k) * 10} 0)`} />
-              </>
-            )}
+            <path d={`M${x + w * u - 10} ${-h + 70} L${x + w * u - 10} ${-h + 52} C${x + w * u - 10} ${-h + 40} ${x + w * u + 10} ${-h + 40} ${x + w * u + 10} ${-h + 52} L${x + w * u + 10} ${-h + 70} Z`} fill={C.yel} opacity={glow} stroke={C.ink} strokeWidth={3} />
+            <rect x={x + w * u - 18} y={-h + 70} width={36} height={6} fill={C.brown} stroke={C.ink} strokeWidth={2} />
           </g>
-        );
-      })}
-      {good &&
-        [-300, 330].map((px, k) => (
-          <g key={k} transform={`translate(${px} 0) rotate(${Math.sin(t / 9 + k) * 2})`}>
-            <path d="M-8 0 C-4 -80 4 -160 0 -220 L12 -220 C14 -160 10 -80 10 0 Z" fill={C.brown} stroke={C.ink} strokeWidth={4} />
-            {[0, 1, 2, 3, 4].map((j) => (
-              <path key={j} d={`M6 -220 q${-60 + j * 30} -40 ${-90 + j * 45} ${10 + Math.abs(j - 2) * 15}`} stroke={C.teal} strokeWidth={14} fill="none" strokeLinecap="round" />
+        ))}
+      {dome && (
+        <g>
+          <path d={`M${x + 8} ${-h} C${x + 8} ${-h - w * 0.7} ${x + w - 8} ${-h - w * 0.7} ${x + w - 8} ${-h} Z`} fill={C.yel} stroke={C.ink} strokeWidth={5} />
+          <path d={`M${x + w * 0.3} ${-h - w * 0.35} C${x + w * 0.4} ${-h - w * 0.5} ${x + w * 0.6} ${-h - w * 0.52} ${x + w * 0.7} ${-h - w * 0.4}`} stroke={C.yelL} strokeWidth={6} fill="none" />
+          <line x1={x + w / 2} y1={-h - w * 0.52} x2={x + w / 2} y2={-h - w * 0.52 - 30} stroke={C.ink} strokeWidth={4} />
+          <circle cx={x + w / 2} cy={-h - w * 0.52 - 34} r={7} fill={C.yel} stroke={C.ink} strokeWidth={3} />
+        </g>
+      )}
+      {awning && (
+        <g transform={`translate(0 ${Math.sin(t / 7 + seed) * 2})`}>
+          <path d={`M${x + w / 2 - 46} -80 L${x + w / 2 + 46} -80 L${x + w / 2 + 56} -56 L${x + w / 2 - 56} -56 Z`} fill={C.teal} stroke={C.ink} strokeWidth={4} />
+          {[-36, -12, 12, 36].map((ox, k) => (
+            <path key={k} d={`M${x + w / 2 + ox} -80 l4 24`} stroke={C.cream} strokeWidth={8} />
+          ))}
+        </g>
+      )}
+      {stairs && <path d={`M${x + w} 0 L${x + w + 60} 0 L${x + w + 60} -20 L${x + w + 40} -20 L${x + w + 40} -40 L${x + w + 20} -40 L${x + w + 20} -60 L${x + w} -60`} fill={C.cream} stroke={C.ink} strokeWidth={4} />}
+    </g>
+  );
+};
+
+/** A town on a horizon (ground at y=0, ~1000 wide at s=1). good = layered houses, domes, palms, lanterns, washing line,
+ * people walking; bad = leaning broken towers, red slit windows, dead trees, crows, smoke, a spiked fence. */
+export const Town: React.FC<{ x: number; y: number; s: number; good: boolean; t: number }> = ({ x, y, s, good, t }) => {
+  const id = `${good ? "tg" : "tb"}${x | 0}${y | 0}`;
+  if (good) {
+    const mid = [
+      { x: -470, w: 120, h: 150, c: C.cream },
+      { x: -330, w: 100, h: 210, c: C.pinkL, dome: true },
+      { x: -205, w: 140, h: 130, c: C.wallPink, awning: true },
+      { x: -40, w: 110, h: 240, c: C.cream, dome: true },
+      { x: 95, w: 130, h: 160, c: C.pinkL, stairs: true },
+      { x: 270, w: 105, h: 200, c: C.cream },
+      { x: 395, w: 120, h: 140, c: C.wallPink, awning: true },
+    ];
+    return (
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <Glow id={id} cx={0} cy={-160} r={620} color={C.yel} o={0.55} />
+        {Array.from({ length: 13 }, (_, k) => (
+          <rect key={k} x={-520 + k * 82} y={-(150 + rnd(k + 3) * 120) - 40} width={70} height={150 + rnd(k + 3) * 120} fill="#e7b9b4" stroke={C.ink} strokeWidth={2} opacity={0.7} />
+        ))}
+        {mid.map((m, k) => (
+          <House key={k} {...m} seed={k * 7} t={t} />
+        ))}
+        <path d={`M-85 -150 Q-20 ${-120 + Math.sin(t / 8) * 6} 50 -170`} stroke={C.ink} strokeWidth={2} fill="none" />
+        {[-60, -30, 0, 25].map((cx, k) => (
+          <rect key={k} x={cx} y={-142 + Math.abs(cx + 20) * 0.1} width={18} height={26} fill={[C.teal, C.yel, C.cream, C.wallPink][k]} stroke={C.ink} strokeWidth={2} transform={`rotate(${Math.sin(t / 6 + k) * 6} ${cx + 9} -142)`} />
+        ))}
+        {[-140, 180].map((lx, k) => (
+          <g key={k} transform={`rotate(${Math.sin(t / 9 + k) * 6} ${lx} -90)`}>
+            <line x1={lx} y1={-90} x2={lx} y2={-70} stroke={C.ink} strokeWidth={3} />
+            <rect x={lx - 9} y={-70} width={18} height={24} rx={4} fill={C.yel} stroke={C.ink} strokeWidth={3} />
+          </g>
+        ))}
+        {[-430, 300, 520].map((px, k) => (
+          <g key={k} transform={`translate(${px} 0) rotate(${Math.sin(t / 9 + k) * 2}) scale(${k === 2 ? 0.8 : 1})`}>
+            <path d="M-8 0 C-4 -80 4 -160 0 -240 L12 -240 C14 -160 10 -80 10 0 Z" fill={C.brown} stroke={C.ink} strokeWidth={4} />
+            {[0, 1, 2, 3, 4, 5].map((j) => (
+              <path key={j} d={`M6 -240 q${-70 + j * 28} -44 ${-100 + j * 40} ${12 + Math.abs(j - 2.5) * 14}`} stroke={j % 2 ? C.teal : C.tealD} strokeWidth={14} fill="none" strokeLinecap="round" />
             ))}
           </g>
         ))}
+        {Array.from({ length: 5 }, (_, k) => {
+          const px = ((t * (1.5 + k * 0.4) + k * 230) % 1000) - 500;
+          return <Folk key={k} x={px} y={6} s={0.32} look={FOLK[k % 4]} />;
+        })}
+        <path d="M-560 0 L560 0" stroke={C.ink} strokeWidth={5} />
+      </g>
+    );
+  }
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <Glow id={id} cx={0} cy={-160} r={560} color={C.red} o={0.28} />
+      {Array.from({ length: 12 }, (_, k) => (
+        <path key={k} d={`M${-520 + k * 90} -40 L${-520 + k * 90} ${-160 - rnd(k) * 140} L${-490 + k * 90} ${-200 - rnd(k) * 140} L${-450 + k * 90} -40 Z`} fill="#2a2058" opacity={0.8} />
+      ))}
+      {Array.from({ length: 7 }, (_, k) => {
+        const bx = -440 + k * 130 + (rnd(k + 50) - 0.5) * 30;
+        const bh = 180 + rnd(k + 9) * 230;
+        const bw = 80 + rnd(k + 5) * 40;
+        const lean = (rnd(k + 2) - 0.5) * 10;
+        return (
+          <g key={k} transform={`skewX(${lean})`}>
+            <path d={`M${bx + bw} 0 L${bx + bw + 24} -14 L${bx + bw + 24} ${-bh - 14} L${bx + bw} ${-bh} Z`} fill="#1d1640" stroke={C.ink} strokeWidth={4} />
+            <path d={`M${bx} 0 L${bx} ${-bh} L${bx + bw * 0.2} ${-bh - 30} L${bx + bw * 0.4} ${-bh + 6} L${bx + bw * 0.6} ${-bh - 46} L${bx + bw * 0.8} ${-bh - 4} L${bx + bw} ${-bh - 20} L${bx + bw} 0 Z`} fill={k % 2 ? C.purple : "#2a1f50"} stroke={C.ink} strokeWidth={5} />
+            {[0.3, 0.55, 0.8].map((u, j) => (
+              <rect key={j} x={bx + bw / 2 - 5} y={-bh * u} width={10} height={26} fill={C.red} opacity={0.45 + 0.35 * Math.sin(t / 3 + k + j)} />
+            ))}
+            <path d={`M${bx + 12} ${-bh * 0.4} l18 20 l-10 18 l16 22`} stroke={C.ink} strokeWidth={3} fill="none" />
+            <path d={`M${bx + bw / 2} ${-bh - 30} c-24 -40 34 -64 0 -120 c-20 -34 20 -50 0 -90`} stroke="#3a3060" strokeWidth={16} fill="none" opacity={0.55} transform={`translate(${Math.sin(t / 8 + k) * 12} ${-((t * 0.6) % 20)})`} />
+          </g>
+        );
+      })}
+      {[-480, 470].map((tx2, k) => (
+        <g key={k} transform={`translate(${tx2} 0)`} stroke={C.ink} fill="none" strokeLinecap="round">
+          <path d="M0 0 L4 -160 M3 -80 L-40 -130 M4 -120 L40 -170 M-20 -110 L-30 -150 M24 -150 L50 -150" strokeWidth={9} />
+        </g>
+      ))}
+      {Array.from({ length: 4 }, (_, k) => {
+        const a = t / 20 + k * 1.6;
+        return <path key={k} d={`M${Math.cos(a) * 260} ${-420 + Math.sin(a) * 50} l-14 -10 l-14 10`} stroke={C.ink} strokeWidth={5} fill="none" />;
+      })}
+      {Array.from({ length: 24 }, (_, k) => (
+        <path key={k} d={`M${-520 + k * 45} 0 L${-520 + k * 45} -60 L${-526 + k * 45} -72 M${-520 + k * 45} -60 L${-514 + k * 45} -72`} stroke={C.ink} strokeWidth={5} fill="none" />
+      ))}
+      <path d="M-540 -40 L540 -40" stroke={C.ink} strokeWidth={5} />
+      <path d="M-560 0 L560 0" stroke={C.ink} strokeWidth={5} />
     </g>
   );
 };
@@ -657,5 +814,204 @@ export const Ground: React.FC<{ y: number; seed?: number; color?: string; shade?
     {Array.from({ length: 40 }, (_, k) => (
       <line key={k} x1={rnd(k + seed) * 1700 - 300} y1={y + 30 + rnd(k + 33 + seed) * 1100} x2={rnd(k + seed) * 1700 - 262} y2={y + 22 + rnd(k + 33 + seed) * 1100} stroke={C.ink} strokeWidth={3} opacity={0.55} />
     ))}
+  </g>
+);
+
+// ---------------------------------------------------------------- full-body front figure with poses + shadow
+/** Arm pose for ManFull: sh = shoulder angle (deg, 0 hangs down, + swings outward), el = elbow bend (deg, - folds the
+ * forearm inward/up), open = open palm (1) or fist (0). */
+export type ArmPose = { sh: number; el: number; open?: number };
+export const ARMS = {
+  down: { sh: 8, el: 0, open: 0.6 },
+  ask: { sh: 18, el: -95, open: 1 },
+  raise: { sh: 35, el: -150, open: 1 },
+  point: { sh: 88, el: -4, open: 0 },
+  fist: { sh: 12, el: -20, open: 0 },
+  chest: { sh: 6, el: -128, open: 1 },
+  pray: { sh: 10, el: -112, open: 1 },
+  up: { sh: 120, el: -30, open: 1 },
+} satisfies Record<string, ArmPose>;
+export type FullMood = { eye: number; brow: number; mouth: number; turn?: number; lookX?: number; lookY?: number; smile?: number };
+const CALM: FullMood = { eye: 0.8, brow: 0, mouth: 0 };
+
+const FullArm: React.FC<{ side: -1 | 1; p: ArmPose; look: ManLook; hold?: "knife" | "sword" }> = ({ side, p, look, hold }) => {
+  const sx = side < 0 ? 352 : 648;
+  const sh = side < 0 ? p.sh : -p.sh;
+  const el = side < 0 ? p.el : -p.el;
+  const open = p.open ?? 0.6;
+  return (
+    <g transform={`rotate(${sh} ${sx} 270)`}>
+      <path d={`M${sx - 40} 262 L${sx + 40} 262 L${sx + 36} 470 L${sx - 36} 470 Z`} fill={look.tunic} stroke={C.ink} strokeWidth={7} />
+      <path d={`M${sx - 10} 300 L${sx - 14} 460`} stroke={look.tunicD} strokeWidth={5} />
+      <g transform={`rotate(${el} ${sx} 462)`}>
+        <path d={`M${sx - 36} 458 L${sx + 36} 458 L${sx + 30} 640 L${sx - 30} 640 Z`} fill={look.tunic} stroke={C.ink} strokeWidth={7} />
+        <path d={`M${sx - 32} 615 L${sx + 32} 615`} stroke={look.tunicD} strokeWidth={9} />
+        {open > 0.5 ? (
+          <g>
+            <path d={`M${sx - 30} 640 C${sx - 40} 690 ${sx - 30} 720 ${sx} 724 C${sx + 30} 720 ${sx + 40} 690 ${sx + 30} 640 Z`} fill={look.skin} stroke={C.ink} strokeWidth={6} />
+            {[-18, -6, 6, 18].map((fx, k) => (
+              <rect key={k} x={sx + fx - 7} y={700} width={14} height={[38, 46, 44, 34][k]} rx={7} fill={look.skin} stroke={C.ink} strokeWidth={4} />
+            ))}
+            <rect x={sx - side * 34 - 8} y={650} width={16} height={44} rx={8} fill={look.skin} stroke={C.ink} strokeWidth={4} transform={`rotate(${side * 30} ${sx - side * 30} 660)`} />
+          </g>
+        ) : (
+          <g>
+            <circle cx={sx} cy={668} r={36} fill={look.skin} stroke={C.ink} strokeWidth={6} />
+            <path d={`M${sx - 22} 660 L${sx + 22} 660 M${sx - 24} 676 L${sx + 24} 676`} stroke={C.ink} strokeWidth={3} />
+          </g>
+        )}
+        {hold === "knife" && (
+          <g transform={`translate(${sx} 668)`}>
+            <path d="M-6 20 L0 190 L6 20 Z" fill={C.moon} stroke={C.ink} strokeWidth={4} />
+            <rect x={-22} y={14} width={44} height={10} fill={C.yel} stroke={C.ink} strokeWidth={3} />
+          </g>
+        )}
+        {hold === "sword" && (
+          <g transform={`translate(${sx} 668)`}>
+            <path d="M-12 20 L-4 340 L12 340 L12 20 Z" fill={C.moon} stroke={C.ink} strokeWidth={5} />
+            <rect x={-46} y={12} width={92} height={14} rx={6} fill={C.yel} stroke={C.ink} strokeWidth={4} />
+          </g>
+        )}
+      </g>
+    </g>
+  );
+};
+
+/** Full-body front figure with a readable face (kind sets head/beard), poseable arms and walk. Feet at y=1000. */
+export const ManFull: React.FC<{
+  t: number;
+  kind?: FaceKind | "folk";
+  look?: ManLook;
+  mood?: FullMood;
+  l?: ArmPose;
+  r?: ArmPose;
+  holdR?: "knife" | "sword";
+  walk?: number;
+  sway?: number;
+}> = ({ t, kind = "qaatil", look = QAATIL, mood = CALM, l = ARMS.down, r = ARMS.down, holdR, walk = 0, sway = 0 }) => {
+  const w = Math.sin(t / 5) * 26;
+  const w2 = Math.sin(t / 4 + 1) * 16;
+  const st = Math.sin(t / 4) * walk;
+  const tx = (mood.turn ?? 0) * 22;
+  const lx = (mood.lookX ?? 0) * 5 + tx * 0.3;
+  const ly = (mood.lookY ?? 0) * 3;
+  const o = mood.eye;
+  const sm = mood.smile ?? 0;
+  const breath = Math.sin(t / 9) * 3;
+  const eye = (cx: number, side: number) => (
+    <g>
+      <path d={`M${cx - 15} 150 C${cx - 7} ${150 - 10 * o} ${cx + 7} ${150 - 10 * o} ${cx + 15} 150 C${cx + 7} ${150 + 6 * o} ${cx - 7} ${150 + 6 * o} ${cx - 15} 150 Z`} fill={o > 0.1 ? C.cream : "none"} stroke={C.ink} strokeWidth={3} />
+      {o > 0.1 && <circle cx={cx + lx} cy={149 + ly} r={4.5} fill={C.ink} />}
+      <path d={`M${cx - 16} 150 C${cx - 7} ${149 - 11 * o} ${cx + 7} ${149 - 11 * o} ${cx + 16} 150`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path
+        d={`M${cx + side * 20} ${128 + mood.brow * -3} L${cx - side * 16} ${130 - mood.brow * 6 + (mood.brow < 0 ? -mood.brow * 10 : 0)}`}
+        stroke={kind === "raahib" ? C.white : C.ink}
+        strokeWidth={kind === "raahib" ? 10 : 8}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+  const longBeard = kind === "raahib";
+  return (
+    <g transform={`rotate(${sway} 500 1000)`}>
+      {kind === "raahib" && <path d="M380 120 C360 300 330 600 300 900 L700 900 C670 600 640 300 620 120 Z" fill={look.cloak ?? look.tunic} stroke={C.ink} strokeWidth={7} />}
+      {look.cloak && kind !== "raahib" && (
+        <>
+          <path d={`M330 250 C250 400 ${210 - w} 700 ${180 - w} 960 L${330 - w2} ${930 + w2 * 0.3} L670 250 Z`} fill={look.cloak} stroke={C.ink} strokeWidth={7} />
+          <path d={`M670 250 C750 400 ${800 - w * 0.5} 700 ${830 - w} 950 L640 920 Z`} fill={look.cloak} stroke={C.ink} strokeWidth={7} />
+          <path d={`M300 420 C270 600 ${240 - w} 760 ${220 - w} 930 M720 420 C750 600 ${770 - w * 0.5} 760 ${790 - w} 930`} stroke={C.ink} strokeWidth={3} opacity={0.6} fill="none" />
+        </>
+      )}
+      {/* legs + sandals */}
+      {[
+        [410, Math.max(0, st)],
+        [530, Math.max(0, -st)],
+      ].map(([x, up], k) => (
+        <g key={k} transform={`translate(0 ${-up * 34})`}>
+          <path d={`M${x} 760 L${x + 60} 760 L${x + 58} 965 L${x + 2} 965 Z`} fill={C.cream} stroke={C.ink} strokeWidth={6} />
+          <path d={`M${x + 18} 800 L${x + 20} 950`} stroke={C.ink} strokeWidth={2.5} opacity={0.45} />
+          <path d={`M${x - 12} 975 C${x - 14} 955 ${x + 74} 955 ${x + 72} 975 L${x + 76} 998 L${x - 16} 998 Z`} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+          <path d={`M${x - 18} 996 L${x + 78} 996 L${x + 80} 1006 L${x - 20} 1006 Z`} fill="#4a2f2a" stroke={C.ink} strokeWidth={4} />
+          <path d={`M${x + 4} 962 L${x + 30} 996 M${x + 56} 962 L${x + 30} 996`} stroke="#4a2f2a" strokeWidth={7} />
+        </g>
+      ))}
+      {/* tunic */}
+      <g transform={`translate(0 ${breath * 0.3})`}>
+        <path d="M340 250 L660 250 L712 800 L288 800 Z" fill={look.tunic} stroke={C.ink} strokeWidth={7} />
+        <path d="M420 300 L400 790 M580 300 L600 790 M500 600 L500 795 M350 640 C380 700 360 760 330 795 M650 640 C620 700 640 760 670 795" stroke={look.tunicD} strokeWidth={5} fill="none" />
+        <path d="M292 780 C400 800 600 800 708 780" stroke={C.ink} strokeWidth={3} fill="none" opacity={0.5} />
+        <path d="M430 250 L500 330 L570 250" fill={kind === "aalim" ? C.cream : look.tunicD} stroke={C.ink} strokeWidth={5} />
+        {look.sash && (
+          <>
+            <path d="M318 520 L682 520 L688 570 L312 570 Z" fill={look.sash} stroke={C.ink} strokeWidth={6} />
+            <path d={`M520 570 L${540 + w2 * 0.5} 720 L${505 + w2 * 0.5} 715 L495 570 Z`} fill={look.sash} stroke={C.ink} strokeWidth={5} />
+            <path d={`M${520 + w2 * 0.5} 715 l-6 22 M${532 + w2 * 0.5} 717 l0 22`} stroke={C.ink} strokeWidth={3} />
+          </>
+        )}
+      </g>
+      <FullArm side={-1} p={l} look={look} />
+      <FullArm side={1} p={r} look={look} hold={holdR} />
+      {/* head */}
+      <g transform={`translate(0 ${breath * 0.5})`}>
+        <rect x={462} y={200} width={76} height={66} fill={look.skin} stroke={C.ink} strokeWidth={6} />
+        <ellipse cx={418 - tx * 0.3} cy={160} rx={14} ry={24} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+        <ellipse cx={582 - tx * 0.3} cy={160} rx={14} ry={24} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+        <ellipse cx={500} cy={158} rx={80} ry={96} fill={look.skin} stroke={C.ink} strokeWidth={7} />
+        <path d={`M424 120 C430 200 440 230 460 246`} stroke={C.pinkD} strokeWidth={14} fill="none" opacity={0.35} />
+        <g transform={`translate(${tx} 0)`}>
+          {kind === "qaatil" && <path d="M444 170 L462 200" stroke={C.pinkL} strokeWidth={5} strokeLinecap="round" />}
+          {longBeard ? (
+            <path d="M424 176 C426 260 456 320 500 326 C544 320 574 260 576 176 C560 200 530 204 500 204 C470 204 440 200 424 176 Z" fill={C.white} stroke={C.ink} strokeWidth={4} />
+          ) : (
+            <path d={`M422 172 C428 236 462 262 500 262 C538 262 572 236 578 172 C560 200 530 204 500 204 C470 204 440 200 422 172 Z`} fill={look.beard} stroke={C.ink} strokeWidth={4} opacity={kind === "qaatil" ? 0.85 : 1} />
+          )}
+          {kind === "qaatil" &&
+            Array.from({ length: 22 }, (_, k) => (
+              <line key={k} x1={432 + rnd(k) * 136} y1={190 + rnd(k + 9) * 60} x2={433 + rnd(k) * 136} y2={196 + rnd(k + 9) * 60} stroke={C.ink} strokeWidth={2.2} />
+            ))}
+          {longBeard && Array.from({ length: 8 }, (_, k) => <path key={k} d={`M${448 + k * 14} 230 q5 30 -1 60`} stroke="#8c94c4" strokeWidth={2.5} fill="none" />)}
+          {eye(468, -1)}
+          {eye(532, 1)}
+          <path d="M496 156 C492 176 484 186 490 192 C496 198 506 198 512 192" fill={look.skin} stroke={C.ink} strokeWidth={4} />
+          {kind === "raahib" && <path d="M440 108 C470 100 530 100 560 108 M446 122 C470 116 530 116 554 122" stroke={C.ink} strokeWidth={2.5} fill="none" />}
+          <path d="M470 205 C484 196 516 196 530 205 C520 212 480 212 470 205 Z" fill={longBeard ? C.white : C.ink} stroke={C.ink} strokeWidth={2} />
+          {mood.mouth > 0.05 ? (
+            <ellipse cx={500} cy={220} rx={12 + sm * 4} ry={3 + mood.mouth * 9} fill="#3a1a2e" stroke={C.ink} strokeWidth={3} />
+          ) : (
+            <path d={`M484 ${220 - sm * 2} C494 ${224 + sm * 6} 506 ${224 + sm * 6} 516 ${220 - sm * 2}`} stroke={C.ink} strokeWidth={4} fill="none" />
+          )}
+        </g>
+        {kind === "qaatil" && (
+          <g>
+            <path d="M416 150 C405 40 595 40 584 150 C550 125 450 125 416 150 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+            <path d="M430 104 C470 84 530 84 570 104 M422 130 C470 112 530 112 580 130" stroke={look.headL} strokeWidth={7} fill="none" />
+            <path d={`M580 110 C620 120 ${640 + w} 160 ${630 + w * 1.3} 210 C610 180 600 150 578 140 Z`} fill={look.head} stroke={C.ink} strokeWidth={5} />
+          </g>
+        )}
+        {kind === "raahib" && (
+          <path d="M404 190 C386 40 614 40 596 190 C590 120 560 82 500 82 C440 82 410 120 404 190 Z" fill={look.cloak ?? look.tunic} stroke={C.ink} strokeWidth={6} />
+        )}
+        {(kind === "aalim" || kind === "folk") && (
+          <g>
+            <path d="M412 140 C396 50 450 20 500 20 C550 20 604 50 588 140 C560 118 440 118 412 140 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+            <path d="M420 112 C470 70 540 64 584 100 M418 132 C470 96 540 90 586 124" stroke={C.ink} strokeWidth={3} fill="none" opacity={0.7} />
+          </g>
+        )}
+        <path d="M584 120 C596 170 590 220 560 250" stroke={C.yel} strokeWidth={6} fill="none" />
+      </g>
+      <path d="M662 270 C705 380 714 500 712 790" stroke={C.yel} strokeWidth={6} fill="none" opacity={0.8} />
+    </g>
+  );
+};
+
+/** Turns anything drawn inside into a soft dark shadow (for violence shown only as shadow, and cast shadows). */
+export const InkShadow: React.FC<{ id: string; children: React.ReactNode; color?: string; o?: number; transform?: string }> = ({ id, children, color = "#24163a", o = 0.85, transform }) => (
+  <g transform={transform}>
+    <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+      <feFlood floodColor={color} floodOpacity={o} />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feGaussianBlur stdDeviation={4} />
+    </filter>
+    <g filter={`url(#${id})`}>{children}</g>
   </g>
 );

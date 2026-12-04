@@ -103,7 +103,9 @@ Below 8: rewrite before film.json. Tell the owner the score in one line.
 
 ## 8. Islamic limits stay first
 Never show Allah, Prophets, angels or named Companions (not even voice). Angels in a story (e.g. the leper, bald
-and blind man) are told by narration and the men's reactions only. Violence and private details are never shown.
+and blind man) are told by narration and the men's reactions only. Private details are never shown. Violence (owner, 2026-12-04): show the
+moment, but only as shadow/silhouette on a wall or ground (raised blade, a figure falling), never blood, wounds or a
+body in detail, and never a Prophet, angel or Companion in any form.
 Say clearly which parts are tasawwur.
 
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms; done films not listed)

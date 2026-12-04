@@ -8,8 +8,9 @@ description: Use whenever the owner pastes a story script, gives only a topic or
 The owner usually pastes only the script. Do not ask "kya karna hai": start this pipeline. Reply in short Hinglish.
 Ask only if something truly blocks you (e.g. the reference is missing). Budget is tight: read only what you need.
 
-**Style (owner, 2026-12-02): animated 3D Blender world + 2D characters, skill `blender-world`, quality bar skill
-`motion-bar`.** Order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
+**Style (owner, 2026-12-04): ask "Ink ya Blender?" once per new film** (CLAUDE.md "Styles"). Ink = skill `ink-style`
+(voice.yml → scenes with the ink kit → its checklist → one contact sheet → render-film). Blender = skill
+`blender-world` + `motion-bar`. Blender order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
 first, one Gemini call per language) → word clock → Blender world + puppets (blender-world steps 3-6) → one contact
 sheet → after OK blender-anim.yml then render-film. The older plate/SVG path below (steps 4-6) only when the owner
 asks for it.
