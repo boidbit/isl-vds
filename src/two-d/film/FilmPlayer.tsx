@@ -213,7 +213,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
                   const prog = on ? Math.max(0, Math.min(1, (local - wd.from) / Math.max(4, nextF - wd.from))) : past ? 1 : 0;
                   const pop = on ? easeOutBack(Math.min(1, (local - wd.from) / 5)) : 1;
                   return (
-                    <span key={i} style={{ position: "relative", display: "inline-block", marginRight: i < arr.length - 1 ? 30 : 0, color: on ? "#ffd23f" : "#ffffff", opacity: past || on ? 1 : 0.5, transform: `scale(${on ? 1 + 0.16 * pop : 1}) translateY(${on ? -6 * pop : 0}px)`, textShadow: on ? "0 0 26px rgba(255,200,60,0.9), 0 8px 18px rgba(0,0,0,0.45)" : undefined }}>
+                    <span key={i} style={{ position: "relative", display: "inline-block", marginRight: i < arr.length - 1 ? 46 : 0, color: on ? "#ffd23f" : "#ffffff", opacity: past || on ? 1 : 0.5, transform: `scale(${on ? 1 + 0.16 * pop : 1}) translateY(${on ? -6 * pop : 0}px)`, textShadow: on ? "0 0 26px rgba(255,200,60,0.9), 0 8px 18px rgba(0,0,0,0.45)" : undefined }}>
                       {wd.w}
                       <span style={{ position: "absolute", left: 0, bottom: -4, height: 10, width: `${prog * 100}%`, background: "linear-gradient(90deg,#ff7a1a,#ffd23f)", borderRadius: 6, opacity: on ? 1 : 0, WebkitTextStroke: 0 }} />
                     </span>

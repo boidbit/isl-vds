@@ -286,7 +286,7 @@ const BowShot: React.FC<{ f: number; a: number; b: number; draw: number; release
 };
 
 // ------------------------------------------------------------------ the picture, shot by shot
-const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
+const ShotAt: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   const t = f / 30;
   // narration only (one voice): the character on screen moves his lips while the narrator quotes him
   const tN = ctx.talk("narrator");
@@ -843,10 +843,32 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   );
 };
 
+/** Fly-through cut (no whip): the camera dives into an object of the old shot (focus x,y as screen fractions)
+ *  while the new shot opens out of the same spot, so one object turns into the next. */
+const THROUGH: [number, number, number][] = [[32, 0.5, 0.62], [62, 0.5, 0.5], [128, 0.5, 0.45], [270, 0.5, 0.55], [315, 0.5, 0.55]];
+const TW = 11;
+const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
+  const w = THROUGH.find(([c]) => f >= c && f < c + TW);
+  if (!w) return <ShotAt f={f} ctx={ctx} />;
+  const [c, fx, fy] = w;
+  const k = (f - c + 1) / TW;
+  const px = fx * VW;
+  const py = fy * VH;
+  const zo = 1 + Easing.in(Easing.cubic)(k) * 2.2;
+  const zi = 0.55 + Easing.out(Easing.cubic)(k) * 0.45;
+  const about = (s: number) => `translate(${px} ${py}) scale(${s}) translate(${-px} ${-py})`;
+  return (
+    <>
+      <g transform={about(zo)} style={{ filter: `blur(${(k * 14).toFixed(1)}px)` }}><ShotAt f={c - 1} ctx={ctx} /></g>
+      <g transform={about(zi)} opacity={Math.min(1, k * 1.7)} style={{ filter: `blur(${((1 - k) * 10).toFixed(1)}px)` }}><ShotAt f={f} ctx={ctx} /></g>
+    </>
+  );
+};
+
 // ------------------------------------------------------------------ overlay (screen space)
 const fade = (f: number, a: number, b: number, c: number, d: number) => interpolate(f, [a, b, c, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const up = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-const WHIPS = [2300, 2380, 2425, 2470, 2505, 2540, 32, 62, 128, S2, 270, 315, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
+const WHIPS = [2300, 2380, 2425, 2470, 2505, 2540, S2, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
 const FLASHES = [96, 162, 630, 684, 905, 1337, 1872, 1890, 2080];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const t = f / 30;
