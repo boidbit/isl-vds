@@ -602,8 +602,9 @@ path(CA, [
     (870, (6.2, 0.2, -0.65), (6.55, -1.0, -1.35), 26),
     (903, (6.75, -0.35, -1.05), (6.6, -1.15, -1.4), 30),
     # s8 stopped: close on the arm, low angle as the axe drops, then back to show everyone in the hold
-    (S["s8"], (5.15, -1.75, 0.5), (6.0, -0.4, 0.45), 32),
-    (1110, (7.3, -1.7, -1.0), (6.0, -0.35, 0.3), 20),
+    (S["s8"], (7.9, -1.95, 0.2), (5.65, -0.25, 0.0), 26),
+    (1112, (7.7, -1.9, -0.6), (5.7, -0.3, 0.2), 22),
+    (1130, (7.4, -1.75, -1.0), (6.0, -0.35, 0.3), 20),
     (1150, (7.0, -1.2, -0.9), (6.3, -0.4, -1.0), 22),
     (1198, (0.6, 0.9, 0.35), (5.6, -0.3, -0.5), 22),
     # s9 ending: up through the hatch, up the mast, out to the ship small on a gold sea
@@ -667,7 +668,7 @@ def descender(fr, delay):
     """Upper men coming down the ladder in s5 (from the hatch rim to the floor), then standing by the ladder;
     in s8 the first one has stepped up beside the hero to hold his arm."""
     if fr >= 1080 and delay == 0:
-        return (5.3, -0.1, FLOOR)
+        return (6.05, 0.55, FLOOR)
     a, b = 700 + delay, 735 + delay
     if fr < a:
         return (4.2 - delay * 0.01, -0.95 + delay * 0.04, DECK)

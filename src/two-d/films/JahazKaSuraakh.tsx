@@ -141,17 +141,6 @@ const Seep: React.FC<{ p?: WorldPt; f: number; k: number }> = ({ p, f, k }) => {
 /** Lantern glow in the hold. */
 const Lamp: React.FC<{ p?: WorldPt; f: number; id: string }> = ({ p, f, id }) => (on(p) ? <Glow id={id} cx={p![0]} cy={p![1]} r={p![2] * 1.6} color="#ffd27a" o={0.4 + 0.06 * Math.sin(f / 4)} /> : null);
 
-/** A hand closing on the hero's arm (s8 macro), drawn over the arm area. */
-const Grip: React.FC<{ x: number; y: number; s: number; k: number }> = ({ x, y, s, k }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={k}>
-    <path d={`M-420 ${60 + 40 * (1 - k)} L-40 20 L-40 90 L-420 ${150 + 40 * (1 - k)} Z`} fill={UP3.tunic} stroke={C.ink} strokeWidth={8} />
-    <path d="M-60 0 C-40 -50 40 -60 70 -20 C95 15 80 90 30 110 C-20 125 -70 100 -70 60 Z" fill={UP3.skin} stroke={C.ink} strokeWidth={8} />
-    {[0, 1, 2, 3].map((i) => (
-      <path key={i} d={`M${-10 + i * 22} -30 C${0 + i * 22} -60 ${30 + i * 22} -50 ${26 + i * 18} -10`} fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
-    ))}
-  </g>
-);
-
 // ---------------------------------------------------------------- scenes: who stands where, frame by frame
 const R = {
   s1: [0, 175],
@@ -309,7 +298,7 @@ const layer = (id: keyof typeof R, f: number): React.ReactNode => {
           <HatchRays P={P} id="r8" f={f} o={0.6 + 0.4 * k01(f, 1140, 1180)} />
           {byDepth([
             { d: hero?.[3] ?? 0, el: <Man p={hero} t={f} look={HERO} kind={{ k: "full", mood: mood({ eye: 0.85 * blink(f, 1150), brow: 0.6 * (1 - fall), mouth: 0, lookX: -0.6, smile: 0.3 * k01(f, 1165, 1185) }), r: drop ? lerpArm(ARMS.raise, ARMS.down, fall) : ARMS.raise, holdR: drop ? undefined : "axe" }} /> },
-            { d: P.desc1?.[3] ?? 0, el: <Man p={P.desc1} t={f} look={UP3} kind={{ k: "full", mood: mood({ eye: 0.9, brow: 0.3, lookX: 1, smile: 0.3 * k01(f, 1165, 1185) }), r: lerpArm(ARMS.down, ARMS.raise, grip * (1 - fall)) }} /> },
+            { d: P.desc1?.[3] ?? 0, el: <Man p={P.desc1} t={f} look={UP3} face={faceTo(P.desc1, hero)} kind={{ k: "full", mood: mood({ eye: 0.9, brow: 0.3 + 0.5 * grip, lookX: 1, mouth: 0, smile: 0.3 * k01(f, 1165, 1185) }), r: lerpArm(ARMS.down, ARMS.point, grip * (1 - fall)) }} /> },
             ...(all
               ? (
                   [
@@ -321,7 +310,6 @@ const layer = (id: keyof typeof R, f: number): React.ReactNode => {
                 ).map(([k, look, sd]) => ({ d: P[k]?.[3] ?? 0, el: <Man p={P[k]} t={f + sd} look={look} kind={{ k: "full", mood: mood({ eye: 0.85 * blink(f, 1180 + sd), smile: 0.4, lookX: 0.5 }) }} /> }))
               : []),
           ])}
-          {f >= 1098 && f < 1140 && hero && on(hero) && <Grip x={hero[0] + hero[2] * 0.18} y={hero[1] - hero[2] * 1.72} s={hero[2] / 900} k={grip} />}
           <Seep p={P.hole} f={f} k={0.3 * (1 - k01(f, 1100, 1140))} />
         </>
       );
