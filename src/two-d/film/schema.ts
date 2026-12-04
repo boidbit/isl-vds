@@ -95,6 +95,8 @@ export const FilmSchema = z.object({
   /** Burned-in subtitles per language. Urdu/Hindi videos have none (owner's decision: the Roman captions did not
    * match the Hindustani speech); the English video keeps them. */
   captions: z.object({ ur: z.boolean().default(false), en: z.boolean().default(true) }).default({}),
+  /** Caption text colour for narrator lines (default white). The ink style uses its yellow. */
+  captionColor: z.string().optional(),
   /** Shorts: the last frames blend into the first frame so the video loops seamlessly (more replays). */
   loopEnding: z.boolean().default(true),
   scenes: z.array(FilmSceneSchema).min(1),

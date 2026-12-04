@@ -103,14 +103,15 @@ Below 8: rewrite before film.json. Tell the owner the score in one line.
 
 ## 8. Islamic limits stay first
 Never show Allah, Prophets, angels or named Companions (not even voice). Angels in a story (e.g. the leper, bald
-and blind man) are told by narration and the men's reactions only. Violence and private details are never shown.
+and blind man) are told by narration and the men's reactions only. Private details are never shown. Violence (owner, 2026-12-04): show the
+moment, but only as shadow/silhouette on a wall or ground (raised blade, a figure falling), never blood, wounds or a
+body in detail, and never a Prophet, angel or Companion in any form.
 Say clearly which parts are tasawwur.
 
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms; done films not listed)
 | Idea | Reference | Hook / twist | Care |
 |---|---|---|---|
 | "Allah use maaf nahi karega" | Muslim 2621 | a pious man swears a sinner will never be forgiven… and his own deeds are wiped out | Allah's words only as narration ("Rasoolullah ﷺ ne bataya…"); no voice, light or figure for Allah |
-| Sau qatl, phir tauba | Bukhari 3470, Muslim 2766 | the murderer who was forgiven, land measured | angels only by narration |
 | Kodhi, ganja aur andha | Bukhari 3464, Muslim 2964 | the same test, three answers | the angel never shown, as "a stranger" only by narration |
 | Juraij aur bolne wala bachcha | Bukhari 3436, Muslim 2550 | a baby in the cradle speaks the truth | Juraij is not a Prophet; the Hadith also names Isa (AS): narration only, never shown; keep the accusation discreet |
 | Raakh bana do mujhe | Bukhari 3481 | a man who feared Allah so much he asked to be burnt | Allah not depicted; gathering told by narration |

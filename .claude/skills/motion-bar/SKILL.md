@@ -3,6 +3,12 @@ name: motion-bar
 description: Use for every new film (with blender-world) and whenever a video feels flat, slow, or "dead". The measurable quality bar the owner set on 2026-12-02 from top narrated 3D-explainer Shorts - motion in every frame, camera always moving, no hard cuts, a new picture every ~2 s, something new every ~1 s, narration ~3.67 words/s, every clause acted on its word, living faces, neutral face colours, 3+ characters, living 3D backgrounds, a visual for every noun. Also how to measure it.
 ---
 
+> **Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
+> alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
+> or one continuous camera move (pan/push) inside the same world; scene edges dip softly. No whip-pans, flashes or
+> mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
+> life inside the shot instead (slow camera drift, characters acting, wind, light).
+
 # Motion bar (owner, 2026-12-02)
 
 The owner's numbers (median of top narrated 3D-explainer Shorts). They are targets for EVERY film; check them

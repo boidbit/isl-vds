@@ -3,6 +3,12 @@ name: lively-motion
 description: Use when writing or fixing film scene visuals (src/two-d/films/*.tsx). The quality bar so a Short never looks flat or dead - every moment has camera, character, environment and sound motion. Also has the useful Remotion animation tips.
 ---
 
+> **Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
+> alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
+> or one continuous camera move (pan/push) inside the same world; scene edges dip softly. No whip-pans, flashes or
+> mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
+> life inside the shot instead (slow camera drift, characters acting, wind, light).
+
 # Never a dead frame
 
 The viewer must always see something change. Check every scene against the 4 layers below; a scene that misses

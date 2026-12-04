@@ -14,10 +14,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
   structure, heart, reveal, ending from the source; story ideas list), `film-assets`
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
-  `fast-and-alive` (pace in real seconds: a new picture every 1.5-2.5 s, faster voice, quick puppets, living front
+  `fast-and-alive` (pace in real seconds: a new picture every 3-5 s with smooth dissolves (owner, 2026-12-04), faster voice, quick puppets, living front
   faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
-  (three.js 3D world + 2D cut-outs, older test), **`blender-world` (DEFAULT style for new films: animated Blender
-  world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
+  (three.js 3D world + 2D cut-outs, older test), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
+  checklist)**, **`blender-world` (animated Blender world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
   every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**.
 - Anything else: answer directly, read only the files you need.
 
@@ -40,10 +40,22 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
-## Blender (owner, 2026-12-02)
-New films: the whole world is animated 3D Blender, only the characters are 2D (skill `blender-world`, quality bar
-`motion-bar`). Workflows: `voice.yml` (voice first, committed) → `blender-anim.yml` (frames on 20 machines, release
-`anim-<id>`) → `render-film.yml`. The older plate/SVG style only when the owner asks for it.
+## Transitions (owner, 2026-12-04)
+**Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
+alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
+or one continuous camera move (pan/push) inside the same world; scene edges dip softly. No whip-pans, flashes or
+mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
+life inside the shot instead (slow camera drift, characters acting, wind, light).
+
+## Styles (owner, 2026-12-04): two styles, ask every new film
+Before building a new film ask ONE question: "Kaunsa style: Ink (3 rang, haath ki drawing jaisa) ya Blender (3D
+duniya + 2D log)?" (skip it only if the owner already named the style). Both keep the quality bar `motion-bar`.
+- **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
+  first (`voice.yml`) → scenes → `render-film.yml`. Follow its checklist: body shots > face shots, camera pans (not
+  cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence only as shadow.
+- **Blender** (skill `blender-world`): `voice.yml` → `blender-anim.yml` (frames on 20 machines, release `anim-<id>`)
+  → `render-film.yml`.
+The older plate/SVG puppet style only when the owner asks for it.
 
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
