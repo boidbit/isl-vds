@@ -6,10 +6,11 @@ import { LINE, OUT } from "../kit";
 
 const stroke = { stroke: OUT, strokeWidth: LINE, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
-export type SkyMood = "storm" | "dawn" | "clear";
+export type SkyMood = "storm" | "dawn" | "clear" | "night";
 const SKIES: Record<SkyMood, { top: string; mid: string; low: string; cloud: string; cloudShade: string; peak: string; peakShade: string; far: string; rock: string; rockShade: string; rockLight: string; ground: string; groundShade: string }> = {
   storm: { top: "#1d2433", mid: "#2f3a4f", low: "#4a556b", cloud: "#3a4458", cloudShade: "#262e3e", peak: "#3e4a5a", peakShade: "#2d3746", far: "#56627a", rock: "#5d6470", rockShade: "#434956", rockLight: "#78808c", ground: "#4a4a44", groundShade: "#36362f" },
   dawn: { top: "#6f8fc0", mid: "#f3b27a", low: "#ffd9a0", cloud: "#f7c99a", cloudShade: "#d9997a", peak: "#8a7a8a", peakShade: "#6e5f72", far: "#b49aa4", rock: "#9a8676", rockShade: "#7a6858", rockLight: "#c2aa92", ground: "#8f7a5c", groundShade: "#6e5c44" },
+  night: { top: "#070a1c", mid: "#141a3a", low: "#2a2f55", cloud: "#2a3052", cloudShade: "#1b2040", peak: "#1f2644", peakShade: "#151a33", far: "#2b3358", rock: "#3a3d58", rockShade: "#272a40", rockLight: "#555a7a", ground: "#2c2b3a", groundShade: "#1c1b28" },
   clear: { top: "#6fb8ea", mid: "#bfe2fa", low: "#fff0cf", cloud: "#ffffff", cloudShade: "#dfeaf3", peak: "#8fa6a0", peakShade: "#718a84", far: "#b4c8cc", rock: "#a8927a", rockShade: "#86725c", rockLight: "#c9b398", ground: "#93a35a", groundShade: "#76864a" },
 };
 export const skyColors = (m: SkyMood) => SKIES[m];
@@ -47,7 +48,17 @@ export const MountainSky: React.FC<{ mood: SkyMood; t: number; flash?: number; s
         </radialGradient>
       </defs>
       <rect x={-1500} y={-600} width={w + 3000} height={h + 1200} fill={`url(#${id})`} />
-      {mood !== "storm" && (
+      {mood === "night" && (
+        <>
+          {Array.from({ length: 70 }, (_, i) => (
+            <circle key={i} cx={-300 + ((i * 331) % 2600)} cy={40 + ((i * 197) % 1100)} r={1.6 + (i % 3)} fill="#dfe6ff" opacity={0.35 + 0.4 * Math.abs(Math.sin(t * 1.4 + i))} />
+          ))}
+          <circle cx={sunX} cy={420} r={420} fill="#9fb4ff" opacity={0.18} />
+          <circle cx={sunX} cy={420} r={85} fill="#eef2ff" />
+          <circle cx={sunX + 28} cy={406} r={80} fill="#141a3a" opacity={0.0} />
+        </>
+      )}
+      {mood !== "storm" && mood !== "night" && (
         <>
           <circle cx={sunX} cy={mood === "dawn" ? 980 : 420} r={600} fill={`url(#${id}-sun)`} />
           <circle cx={sunX} cy={mood === "dawn" ? 980 : 420} r={95} fill="#fff4c8" />
