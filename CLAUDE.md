@@ -63,6 +63,10 @@ duniya + 2D log)?" (skip it only if the owner already named the style). Both kee
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
   first (`voice.yml`) → scenes → `render-film.yml`. Follow its checklist: body shots > face shots, camera pans (not
   cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence only as shadow.
+- **Every style (owner, 2026-12-04): a camera in a 3D world, never a presentation.** Not one angle for the whole video:
+  places in perspective with depth, foreground/background layers, 6+ kinds of angle per film (wide, in-depth medium,
+  face close-up, over-the-shoulder, macro insert, low angle, top-down, reaction pan), never the same angle twice in a
+  row, light beams/shadows/blur for depth. Details: skill `ink-style` "Camera in a 3D world".
 - **Blender** (skill `blender-world`): `voice.yml` → `blender-anim.yml` (frames on 20 machines, release `anim-<id>`)
   → `render-film.yml`.
 The older plate/SVG puppet style only when the owner asks for it.
