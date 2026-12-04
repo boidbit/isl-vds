@@ -52,3 +52,25 @@ Use this guide with the existing skills, not instead of them. The repo's default
 
 ## 7. Final visual and subtitle QA
 Before approval, inspect the contact sheet for composition and depth, then inspect a moving preview for timing (a still cannot prove subtitle synchronization). For every language that has captions, check captions against its actual voice and action. Re-render after any correction and confirm the corrected section in the final output.
+
+## 8. Rules fixed after review (owner, 2026-12-04)
+- **Captions:** Urdu/Hindi video has NO captions (CLAUDE.md); the 2-3 word bold captions with the spoken word
+  highlighted (`wordHighlight`, in `FilmPlayer.tsx`) run on the English video only. They sit at 64% height (above the
+  Shorts like/share icons and the description). The highlight is estimated by letters inside a chunk until
+  `words-<lang>.json` is wired in (see §5.4): do not call it word-perfect.
+- **Location tag:** `scene.place` in film.json (top-centre box, first 2 s of each new place).
+- **Scene changes:** `film.transitions` + `film.handheld` (see skill `motion-bar`). The whoosh is a generated abstract
+  effect (allowed by `film-sounds`); real sounds stay real.
+- **Helpers (Fx.tsx):** `ContactShadow` (feet), `WarmGlow` (moon / lamp / fire, flickers), `DustMotes`, `LightRays`.
+  Put the glow BEHIND the puppet and the rim light as a thin edge only; do not tint faces (motion-bar rule 5).
+- **Eyes:** vary `look`, `brow`, `eyeOpen`, `eyes` per character and per beat (listeners look at the speaker).
+- Not yet done: automatic parallax layers with foreground blur; real word timestamps in captions.
+- **Real caption timing (2026-12-04):** after the voice is final run `word-times.py` then `caption-times.py` for BOTH languages
+  (writes `words` into timing.json; no words = old letter-based estimate, which drifts). The player highlights the word
+  whose start frame has passed; chunks end at a pause. Urdu captions are on for new films (`captions.ur: true`).
+- **Close-ups never rest (Jack D style):** `Close` in LadkaJaadugarBadshah.tsx = swing in from the side + push + 2-4 deg roll +
+  hand-held sway + parallax background + dust + blink/eye-dart/brow flicker + `ots` (blurred shoulder of the other speaker).
+  Copy it for a new film; dialogue = alternate two close-ups with `ots` of each other, swing direction alternating.
+- **Faces differ:** Look fields `eyeShape` (round/almond/heavy/wide/narrow), `iris`, `pupilSize`, `lid`, `eyeTilt`, `browStyle`
+  (FrontFace.tsx). Give every new character its own combination; the old round eyes only for background people.
+

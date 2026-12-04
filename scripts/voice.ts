@@ -212,7 +212,7 @@ for (const group of groups) {
     .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), lines.map((l) => [l.speaker, l.text]), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
     .slice(0, 16);
-  const cached = lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));
+  const cached = process.env.VOICE_RAW !== "1" && lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));
   if (cached) {
     lines.forEach((l) => (timing.lines[l.key] = previous!.lines[l.key]));
     console.log(`= [${group.join(" + ")}] ${lines.length} lines unchanged`);

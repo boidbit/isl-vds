@@ -1,0 +1,296 @@
+{
+  "id": "haddi-aur-jinnat",
+  "title": "Ek Haddi Ka Waqia: Jab Jinn Ne Khana Manga",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "look": "lantern-plum",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "transitions": "whip",
+  "handheld": 0.25,
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "source": {
+    "references": [
+      "Sahih Muslim 450"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, calm, mysterious night-time storyteller of a hidden Hadith, fast and gripping like a thriller YouTube Short with no slow gaps; he tells it alone and when he quotes the Companions he sounds worried and breathless, when he quotes the Prophet he becomes gentle, warm and respectful; wonder at the dawn, hushed and curious about the Jinn, soft and slow only in the last question; never robotic",
+        "styleEn": "deep, calm, mysterious night-time storyteller of a hidden Hadith, fast and gripping like a thriller YouTube Short with no slow gaps; he tells it alone and when he quotes the Companions he sounds worried and breathless, when he quotes the Prophet he becomes gentle, warm and respectful; wonder at the dawn, hushed and curious about the Jinn, soft and slow only in the last question; never robotic"
+      }
+    },
+    "tempo": {
+      "ur": 1.2,
+      "en": 1.12
+    }
+  },
+  "assets": [
+    "musafir-front",
+    "musafir1",
+    "musafir2",
+    "musafir3",
+    "mountain-sky",
+    "peaks",
+    "rocky-ground",
+    "night-sky",
+    "bone-prop",
+    "bush",
+    "fx-warm-glow",
+    "fx-contact-shadow",
+    "dust-motes",
+    "light-rays",
+    "sfx-crickets",
+    "sfx-fire-crackle",
+    "sfx-breeze",
+    "sfx-whoosh",
+    "sfx-chime",
+    "sfx-riser",
+    "sfx-shimmer",
+    "sfx-impact",
+    "sfx-step"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Raat bhar Sahaba ne Nabi ﷺ ko dhoonda… subah unhone kahan se aate dekha? 😳",
+      "alts": [
+        "Jinnat ne Nabi ﷺ se apne khane ka sawal kiya… jawab kya mila?",
+        "Haddi aur gobar ke baare mein ek bahut kam suni hui Hadith"
+      ],
+      "description": "Ek raat Sahaba ne Nabi ﷺ ko apni jagah par na paaya… waadiyon aur ghaatiyon mein dhoondha, aur phir aayi unki zindagi ki sabse buri raat.\nSubah ko Nabi ﷺ ne bataya ke raat ko kahan the… aur jinnat ne kya poochha tha.\n\n💬 Aur aap… ye Hadith kitno ko batayenge?\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nNabi ﷺ ne bataya ke jinnat ke ek bulane wale ke saath gaye aur unhe Quran sunaya; jinnat ne apne khane ke baare mein poocha to farmaya: har wo haddi jis par Allah ka naam liya gaya ho, unke haath mein gosht se dhaki hogi, aur gobar unke jaanwaron ka chara hai. Phir in cheezon se istinja karne se mana farmaya.\nKahani ki tasweerein tasawwur par mabni hain; Hadith ka matlab wahi hai.\n\n🔔 Aisi aur kam suni hui Hadithon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#Sunnah",
+        "#IslamicShorts",
+        "#Jinn",
+        "#UrduIslamic",
+        "#Deen",
+        "#KamSuniHadith"
+      ]
+    },
+    "en": {
+      "title": "The Companions searched all night for the Prophet ﷺ… where had he been? 😳",
+      "alts": [
+        "The Jinn asked the Prophet ﷺ about their food… what was his answer?",
+        "A little-known Hadith about bones and dung"
+      ],
+      "description": "One night the Companions could not find the Prophet ﷺ. They searched the valleys and the hills, and it became the worst night of their lives.\nAt dawn he told them where he had been… and what the Jinn had asked him.\n\n💬 And you… how many people will you tell this Hadith to?\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nThe Prophet ﷺ went with an inviter of the Jinn and recited the Quran to them. When they asked about their provision he said: every bone on which the name of Allah was mentioned will be covered with flesh in their hands, and every dropping is fodder for their animals. He then forbade cleaning oneself with them.\nThe pictures are imagined; the meaning is the Hadith's.\n\n🔔 Subscribe for more little-known Hadiths.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#Sunnah",
+        "#IslamicShorts",
+        "#Jinn",
+        "#Islam",
+        "#LittleKnownHadith"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Jinnat ka khana?",
+      "en": "Food of the Jinn?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne jinnat ko kaun sa khana bataya? Aur haddi se istinja mana kyun hai?",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने जिन्नात को कौन सा खाना बताया? और हड्डी से इस्तिंजा मना क्यों है?",
+          "en": {
+            "text": "What food did the Prophet ﷺ tell the Jinn about? And why must you never clean yourself with a bone?",
+            "voiceText": "What food did the Prophet, peace be upon him, tell the Jinn about? And why must you never clean yourself with a bone?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-raat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek raat Sahaba ne dekha, Nabi ﷺ apni jagah par nahi hain.",
+          "voiceText": "एक रात सहाबा ने देखा, नबी सल्लल्लाहु अलैहि वसल्लम अपनी जगह पर नहीं हैं।",
+          "en": {
+            "text": "One night the Companions saw the Prophet ﷺ was not in his place.",
+            "voiceText": "One night the Companions saw the Prophet, peace be upon him, was not in his place."
+          }
+        }
+      ],
+      "place": {
+        "ur": "Ek raat",
+        "en": "One night"
+      }
+    },
+    {
+      "id": "s3-dhoondha",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Unhone waadiyon aur ghaatiyon mein dhoondha, aur kaha: Shayad jinnat utha le gaye, ya kisi ne maar diya.",
+          "voiceText": "उन्होंने वादियों और घाटियों में ढूँढा, और कहा: शायद जिन्नात उठा ले गए, या किसी ने मार दिया।",
+          "en": {
+            "text": "They searched the valleys and the hills, and said: Maybe the Jinn took him, or someone killed him."
+          }
+        }
+      ],
+      "place": {
+        "ur": "Waadiyan aur ghaatiyan",
+        "en": "The valleys and the hills"
+      }
+    },
+    {
+      "id": "s4-buri-raat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wo unki zindagi ki sabse buri raat thi.",
+          "voiceText": "वो उनकी ज़िंदगी की सबसे बुरी रात थी।",
+          "en": {
+            "text": "It was the worst night of their lives."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-subah",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Subah hui, to Nabi ﷺ Hira ki taraf se aate nazar aaye.",
+          "voiceText": "सुबह हुई, तो नबी सल्लल्लाहु अलैहि वसल्लम हिरा की तरफ़ से आते नज़र आए।",
+          "en": {
+            "text": "Dawn came, and the Prophet ﷺ was seen coming from the side of Hira.",
+            "voiceText": "Dawn came, and the Prophet, peace be upon him, was seen coming from the side of Hira."
+          }
+        }
+      ],
+      "place": {
+        "ur": "Hira ki taraf",
+        "en": "Toward Hira"
+      }
+    },
+    {
+      "id": "s6-poochha",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sahaba ne kaha: Ae Allah ke Rasool, hum ne aapko dhoondha, magar aap na mile.",
+          "voiceText": "सहाबा ने कहा: ऐ अल्लाह के रसूल, हमने आपको ढूँढा, मगर आप न मिले।",
+          "en": {
+            "text": "The Companions said: O Messenger of Allah, we searched for you, but could not find you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-bulane",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne farmaya: Jinnat ka ek bulane wala aaya tha. Main uske saath gaya, aur unhe Quran sunaya.",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जिन्नात का एक बुलाने वाला आया था। मैं उसके साथ गया, और उन्हें क़ुरआन सुनाया।",
+          "en": {
+            "text": "The Prophet ﷺ said: An inviter from the Jinn came to me. I went with him, and recited the Quran to them.",
+            "voiceText": "The Prophet, peace be upon him, said: An inviter from the Jinn came to me. I went with him, and recited the Quran to them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-nishaan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir aap hamein wahan le gaye, aur unke aur unke angaaron ke nishaan dikhaye.",
+          "voiceText": "फिर आप हमें वहाँ ले गए, और उनके और उनके अंगारों के निशान दिखाए।",
+          "en": {
+            "text": "Then he took us there, and showed us their traces, and the traces of their fires."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-khana",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jinnat ne apne khane ke baare mein poocha.",
+          "voiceText": "जिन्नात ने अपने खाने के बारे में पूछा।",
+          "en": {
+            "text": "The Jinn asked him about their food."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10-haddi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne farmaya: Har wo haddi jis par Allah ka naam liya gaya ho, tumhare haath mein aate hi gosht se dhaki hogi. Aur gobar tumhare jaanwaron ka chara hai.",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: हर वो हड्डी जिस पर अल्लाह का नाम लिया गया हो, तुम्हारे हाथ में आते ही गोश्त से ढकी होगी। और गोबर तुम्हारे जानवरों का चारा है।",
+          "en": {
+            "text": "The Prophet ﷺ said: Every bone on which the name of Allah was mentioned will be covered with flesh when it falls into your hands. And every dropping is fodder for your animals.",
+            "voiceText": "The Prophet, peace be upon him, said: Every bone on which the name of Allah was mentioned will be covered with flesh when it falls into your hands. And every dropping is fodder for your animals."
+          }
+        }
+      ],
+      "place": {
+        "ur": "Jinnat ka rizq",
+        "en": "Provision of the Jinn"
+      }
+    },
+    {
+      "id": "s11-istinja",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir farmaya: In cheezon se istinja mat karo, ye tumhare jinn bhaiyon ka khana hai.",
+          "voiceText": "फिर फ़रमाया: इन चीज़ों से इस्तिंजा मत करो, ये तुम्हारे जिन्न भाइयों का खाना है।",
+          "en": {
+            "text": "Then he said: Do not clean yourselves with these two things, for they are the food of your brothers, the Jinn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s12-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… ye Hadith kitno ko batayenge?",
+          "voiceText": "और आप… ये हदीस कितनों को बताएँगे?",
+          "en": {
+            "text": "And you… how many people will you tell this Hadith to?"
+          }
+        }
+      ]
+    }
+  ]
+}

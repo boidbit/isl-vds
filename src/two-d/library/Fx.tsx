@@ -177,3 +177,41 @@ export const MemoryFx: React.FC<{ k: number; t: number; w: number; h: number }> 
     </g>
   );
 };
+
+/** Soft ground shadow under a standing character (skill cinematic-short-workflow §3). (x, y) = feet on the ground, `s` = body width in px.
+ * `lx` = light direction (-1 light from the left .. 1 from the right) leans the shadow away from the light. */
+export const ContactShadow: React.FC<{ x: number; y: number; s?: number; lx?: number; opacity?: number }> = ({ x, y, s = 150, lx = 0, opacity = 0.38 }) => (
+  <ellipse cx={x - lx * s * 0.18} cy={y + 4} rx={s * (0.62 + Math.abs(lx) * 0.2)} ry={s * 0.13} fill="#120a06" opacity={opacity} style={{ filter: "blur(6px)" }} />
+);
+
+/** Warm radial glow around a lamp / moon / fire at (x, y); flickers a little with `t` seconds. */
+export const WarmGlow: React.FC<{ x: number; y: number; r?: number; t: number; color?: string; flicker?: number }> = ({ x, y, r = 340, t, color = "#ffb455", flicker = 0.12 }) => {
+  const k = 1 + flicker * (Math.sin(t * 11) * 0.5 + Math.sin(t * 17.3 + 1) * 0.5);
+  return (
+    <g style={{ mixBlendMode: "screen" }} pointerEvents="none">
+      <circle cx={x} cy={y} r={r * k} fill={color} opacity={0.22} style={{ filter: `blur(${r * 0.22}px)` }} />
+      <circle cx={x} cy={y} r={r * 0.3 * k} fill="#fff1c9" opacity={0.5} style={{ filter: `blur(${r * 0.08}px)` }} />
+    </g>
+  );
+};
+
+/** Drifting dust motes / sparks over a shot (deterministic from `t` seconds). `n` ~ 30. */
+export const DustMotes: React.FC<{ t: number; w: number; h: number; n?: number; color?: string; wind?: number }> = ({ t, w, h, n = 30, color = "#fff4d6", wind = 40 }) => (
+  <g pointerEvents="none">
+    {Array.from({ length: n }).map((_, i) => {
+      const sp = 14 + (i % 7) * 6;
+      const x = (((i * 211.7 + t * (wind + sp)) % (w + 40)) + (w + 40)) % (w + 40) - 20;
+      const y = (((i * 137.3 - t * sp * 0.6) % h) + h) % h + Math.sin(t * 0.8 + i) * 12;
+      return <circle key={i} cx={x} cy={y} r={1.6 + (i % 4)} fill={color} opacity={0.12 + (i % 5) * 0.07} />;
+    })}
+  </g>
+);
+
+/** Diagonal light rays from the top-left (window / sun gap). */
+export const LightRays: React.FC<{ w: number; h: number; t: number; opacity?: number; color?: string }> = ({ w, h, t, opacity = 0.14, color = "#fff1c0" }) => (
+  <g style={{ mixBlendMode: "screen" }} pointerEvents="none">
+    {[0, 1, 2, 3].map((i) => (
+      <polygon key={i} points={`${w * (0.05 + i * 0.16)},0 ${w * (0.14 + i * 0.16)},0 ${w * (0.5 + i * 0.16)},${h} ${w * (0.28 + i * 0.16)},${h}`} fill={color} opacity={opacity * (0.7 + 0.3 * Math.sin(t * 0.6 + i * 1.7))} style={{ filter: "blur(18px)" }} />
+    ))}
+  </g>
+);

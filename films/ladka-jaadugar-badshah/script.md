@@ -32,3 +32,7 @@ End line on screen (not spoken): **Sach ko teer nahi rok sakta.** + small "Sahih
 - The Hadith continues: the king digs trenches of fire, and a mother with a baby is told "Sabr karo, tum haq par ho". Left out of the Short (too violent for this format); mentioned in the description.
 - The boy, monk, magician, king and courtier are not Prophets or Companions: they may be shown. Allah is only named, never shown.
 - About 190 spoken words: with the voice tempo ~70-80 s (longer than our usual 60 s, because the story has many turns).
+
+
+## v2 (2026-12-04): gap check
+Bridges from Muslim 3005: the boy listened to the monk and loved his words (he, not the monk, was the one impressed); the monk's 'today you are better than me, you will be tested, do not give my clue'; the blind minister's exchange with the king (Who restored your sight? My Lord. - Do you have a Lord other than me?); the chain of torture that led the king to the boy and the monk (told in one line, nothing shown). Correction for the owner: the monk never 'accepted Islam' in the Hadith - he already believed and was the boy's teacher.

@@ -27,8 +27,11 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - `src/two-d/films/<Name>.tsx` scene visuals (registered in `index.ts`); `src/two-d/library/` reusable assets +
   `registry.ts`; `src/two-d/Musafir.tsx` human puppet, `Dog2D.tsx`; `src/two-d/film/` player, schema, timeline.
 - Two videos per film: `film-<id>` (Urdu/Hindi channel) and `film-<id>-en` (English channel).
-- **No subtitles on the Urdu/Hindi video** (owner, 2026-11-29: they did not match the speech). `film.json`
-  `captions` defaults to `{ur: false, en: true}`; the English video keeps captions. Hook text and end card stay.
+- **Captions (owner, 2026-12-04, replaces the 2026-11-29 "no Urdu subtitles" rule):** both videos may carry the bold
+  2-3 word captions with the spoken word highlighted (colour pop + underline sweep), as long as the timing is REAL:
+  `python3 scripts/word-times.py <id> <lang>` then `python3 scripts/caption-times.py <id> <lang>` write
+  `words` into `public/voice/<id>[-en]/timing.json`; `captionChunks()` uses them. `film.json` `captions: {ur: true, en: true}`
+  turns them on (schema default is still ur off, en on, so old films do not change). Hook text and end card stay.
 - **Narration only (owner, 2026-12-01):** every line is spoken by `narrator`; what a character says is quoted by
   the narrator ("Ladke ne kaha: …"), so each language costs ONE Gemini request (free tier: 10 a day).
   `voice.speakers` has only `narrator` (its style says how he changes tone when he quotes someone).

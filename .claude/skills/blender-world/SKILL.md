@@ -16,8 +16,9 @@ Proven on the style sample (`blender/anim/hook_sample.py` + `src/two-d/samples/S
    commits `public/voice/<id>[-en]/` (lines, raw take, timing.json). Pull. Check words/s per line
    (2.5-4.5 is fine). A wrong split → re-cut without Gemini:
    `python3 scripts/align-cuts.py public/voice/<id>/raw/narrator.wav films/<id>/film.json ur /tmp/c.json medium`
-   then `VOICE_RAW=1 VOICE_CUTS=/tmp/c.json GEMINI_API_KEY=x npx tsx scripts/voice.ts <id> --lang ur`, commit
+   then (VOICE_RAW=1 now ignores the cache; align-cuts v2 aligns the whole script to the whole take) `VOICE_RAW=1 VOICE_CUTS=/tmp/c.json GEMINI_API_KEY=x npx tsx scripts/voice.ts <id> --lang ur`, commit
    (`git add -f public/voice/<id>`). faster-whisper: `python3 -m venv <scratch>/v && <scratch>/v/bin/pip install faster-whisper`.
+2b. **Voice check BEFORE Blender/visuals (owner, 2026-12-04):** after voice.yml, always run align-cuts + word-times and read the words of every line: each line must start and end with its own first/last words (no words of the next line, no repeats); words/s 2.5-4.5. The pause-based cut mixes up lines that begin alike ("The king asked…"). Fix with VOICE_CUTS, never regenerate.
 3. **Word clock:** `python3 scripts/word-times.py <id> ur` (→ `films/<id>/words-ur.json`) and
    `npx tsx scripts/film-clock.ts <id> ur` → frame of every scene, line and word. Set each scene's
    `nominal` to these frames (nominal = actual, so the Blender frames and the voice agree; the English video
