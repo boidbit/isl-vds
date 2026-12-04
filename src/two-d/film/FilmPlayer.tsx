@@ -70,6 +70,51 @@ const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }>
   );
 };
 
+const TR = 9; // transition length in frames (0.3 s)
+const ease = Easing.inOut(Easing.cubic);
+
+/** Camera feel over the picture: handheld shake + scene-change zoom/whip with directional blur. */
+const cameraStyle = (frame: number, scenes: PlannedScene[], mode: "none" | "zoom" | "whip", handheld: number, w: number): React.CSSProperties => {
+  let sc = 1;
+  let tx = 0;
+  let blur = 0;
+  if (mode !== "none") {
+    const nxt = scenes.find((s) => s.start > frame && s.start - frame <= TR / 2 + 1);
+    const cur = scenes.find((s) => s.start <= frame && frame - s.start < TR / 2 + 1 && s.start > 0);
+    if (nxt) {
+      const k = ease(1 - (nxt.start - frame) / (TR / 2 + 1));
+      if (mode === "zoom") { sc = 1 + 0.35 * k; blur = 14 * k; } else { tx = -w * 0.5 * k; blur = 18 * k; }
+    } else if (cur) {
+      const k = ease(1 - (frame - cur.start) / (TR / 2 + 1));
+      if (mode === "zoom") { sc = 1 + 0.25 * k; blur = 14 * k; } else { tx = w * 0.5 * k; blur = 18 * k; }
+    }
+  }
+  const sh = handheld;
+  const dx = sh * (Math.sin(frame * 0.37) * 5 + Math.sin(frame * 0.91 + 1) * 2.5);
+  const dy = sh * (Math.sin(frame * 0.29 + 2) * 5 + Math.sin(frame * 0.83) * 2.5);
+  const rot = sh * Math.sin(frame * 0.21) * 0.35;
+  const hs = 1 + sh * 0.02; // hide the edges when shaking
+  return {
+    position: "absolute",
+    inset: 0,
+    transform: `translate(${tx + dx}px, ${dy}px) rotate(${rot}deg) scale(${sc * hs})`,
+    filter: blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : undefined,
+  };
+};
+
+/** Where in a caption chunk the spoken word is (weights by letters), 0-based word index. */
+const spokenWord = (text: string, k: number) => {
+  const words = text.split(/\s+/).filter(Boolean);
+  const wt = words.map((x) => x.replace(/[^\p{L}\p{N}]/gu, "").length + 1);
+  const total = wt.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  for (let i = 0; i < words.length; i++) {
+    acc += wt[i];
+    if (k * total <= acc) return i;
+  }
+  return words.length - 1;
+};
+
 export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "ur" }) => {
   const frame = useCurrentFrame();
   const { film, visuals, plan } = usePlan(filmId, timing, lang);
@@ -117,6 +162,11 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
           </Sequence>
         );
       })}
+      {short && film.transitions !== "none" && plan.scenes.slice(1).map((s) => (
+        <Sequence key={`wh-${s.id}`} from={Math.max(0, s.start - 5)} durationInFrames={20}>
+          <Audio src={staticFile(sfxPath("sfx/whoosh.wav"))} volume={(f) => 0.5 * duckAt(speech, s.start - 5 + f)} />
+        </Sequence>
+      ))}
       {plan.scenes.flatMap((s) =>
         s.lines.map((l, i) =>
           l.file ? (
@@ -126,6 +176,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
           ) : null,
         ),
       )}
+      <div style={short ? cameraStyle(frame, plan.scenes, film.transitions, film.handheld, w) : { position: "absolute", inset: 0 }}>
       <LookGrade look={look} frame={frame} w={w} h={h}>
         {film.motionBlur > 1 ? (
           <CameraMotionBlur samples={film.motionBlur} shutterAngle={180}>
@@ -135,9 +186,10 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
           <Picture filmId={filmId} timing={timing} lang={lang} w={w} h={h} />
         )}
       </LookGrade>
+      </div>
       {visuals.overlay?.(nominal, lang)}
       {short && chunk && (
-        <div style={{ position: "absolute", top: "75%", left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+        <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <div
             style={{
               maxWidth: "88%",
@@ -153,7 +205,24 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
               transform: `scale(${0.82 + pop * 0.18})`,
             }}
           >
-            {chunk.text}
+            {film.wordHighlight && lang === "en" && line
+              ? chunk.text.split(/\s+/).filter(Boolean).map((wd, i, arr) => {
+                  const k = Math.min(0.999, (local - chunk.from) / Math.max(1, chunk.to - chunk.from));
+                  const on = i === spokenWord(chunk.text, k);
+                  return (
+                    <span key={i} style={{ color: on ? "#ffd23f" : undefined, display: "inline-block", transform: on ? "scale(1.08)" : undefined }}>
+                      {wd}{i < arr.length - 1 ? "\u00a0" : ""}
+                    </span>
+                  );
+                })
+              : chunk.text}
+          </div>
+        </div>
+      )}
+      {short && scene.place && local < 60 && (
+        <div style={{ position: "absolute", top: "11%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, local / 8, (60 - local) / 8) }}>
+          <div style={{ background: "rgba(20,14,8,0.72)", border: "3px solid rgba(255,214,120,0.85)", borderRadius: 18, padding: "10px 30px", fontFamily: "'DejaVu Sans', Inter, sans-serif", fontWeight: 800, fontSize: 44, color: "#fff4d6" }}>
+            📍 {lang === "en" ? scene.place.en ?? scene.place.ur : scene.place.ur}
           </div>
         </div>
       )}

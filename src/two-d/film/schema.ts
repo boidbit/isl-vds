@@ -29,6 +29,8 @@ export const FilmSceneSchema = z.object({
   lines: z.array(LineSchema).optional(),
   /** Max fraction of the scene the spoken lines may cover (leave room for an end card). */
   subtitleMax: z.number().min(0.1).max(1).optional(),
+  /** Location tag shown top-centre for the first 2 s of the scene (e.g. {ur: "Samundar ke us paar", en: "Across the sea"}). */
+  place: z.object({ ur: z.string(), en: z.string().optional() }).optional(),
 });
 
 /** YouTube upload text for one channel (shown on the site with copy buttons). */
@@ -97,6 +99,13 @@ export const FilmSchema = z.object({
   captions: z.object({ ur: z.boolean().default(false), en: z.boolean().default(true) }).default({}),
   /** Shorts: the last frames blend into the first frame so the video loops seamlessly (more replays). */
   loopEnding: z.boolean().default(true),
+  /** Scene changes (skill motion-bar): "zoom" = fast push-in on the old shot + zoom-out on the new one, "whip" = sideways
+   * whip-pan; both with directional blur and a whoosh, 0.3 s. "none" = plain cut (old films). Shorts only. */
+  transitions: z.enum(["none", "zoom", "whip"]).default("none"),
+  /** Subtle handheld camera shake over the whole picture, 0 = off .. 1 = strong (0.3 is plenty). Shorts only. */
+  handheld: z.number().min(0).max(1).default(0),
+  /** English/other captions: highlight the word being spoken (colour pop). */
+  wordHighlight: z.boolean().default(true),
   scenes: z.array(FilmSceneSchema).min(1),
 });
 

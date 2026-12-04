@@ -91,6 +91,17 @@ in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("K
 "Gold found… then?"). `zoom` 1.2-1.6 on the face (`focus` 0..1), red `circle` or `arrow` on the mystery
 (output coordinates 0..1). Text sits on the top (default) away from faces. Check it in the contact sheet.
 
+## 3d. Shot list + camera settings (owner, 2026-12-04: "har second kuch ho raha ho")
+- After the voice exists, write the shot list **per clause**, not per scene: ~1.5 shots per line, a new picture every
+  ~2-2.5 s. Give each shot a type: establishing (wide) / action (medium) / reaction (close-up of the LISTENER) /
+  insert (the noun: coin, lamp, door) / OTS. Never two shots of the same type in a row; every strong event is
+  followed by a reaction face. Mark where time passes with a montage (same set, light changes) instead of a line.
+- film.json for new Shorts: `"transitions": "zoom"` (or `"whip"` on place jumps), `"handheld": 0.3`, and a
+  `place: {ur, en}` on every scene that changes location (top-centre tag, first 2 s). These are the player's
+  switches (`FilmPlayer.tsx`); old films keep `none`/0 and look as before.
+- Run skill `story-craft` §5b (gap check) on the final line list BEFORE the voice is generated: a changed line
+  later means a new voice and stale Blender frames.
+
 ## 4. Assets: reuse first, build the rest → skill `film-assets`
 ## 5. Sounds: real recordings → skill `film-sounds`
 

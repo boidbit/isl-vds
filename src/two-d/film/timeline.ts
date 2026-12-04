@@ -17,6 +17,7 @@ export type PlannedScene = {
   lines: PlannedLine[];
   /** Piecewise-linear map (nominal frame, local frame), increasing in both; from the scene's `beats`. */
   knots: [number, number][];
+  place?: { ur: string; en?: string };
 };
 
 const makeKnots = (nominal: [number, number], duration: number, lines: PlannedLine[], beats?: (number | null)[]): [number, number][] => {
@@ -78,7 +79,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
     });
     const need = lines.length ? t + Math.round((TAIL_SECONDS - GAP_SECONDS) * fps) : 0;
     const duration = Math.max(nominalLen, Math.ceil(need / (sc.subtitleMax ?? 1)));
-    const planned: PlannedScene = { id: sc.id, start: cursor, duration, nominal: vis.nominal, lines, knots: makeKnots(vis.nominal, duration, lines, vis.beats) };
+    const planned: PlannedScene = { id: sc.id, start: cursor, duration, nominal: vis.nominal, lines, knots: makeKnots(vis.nominal, duration, lines, vis.beats), place: sc.place };
     cursor += duration;
     return planned;
   });

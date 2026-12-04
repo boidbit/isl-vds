@@ -80,6 +80,20 @@ not spoken), then the signature question.
 - Same look every film: end-card chime, last shot held on the main face or the clue in warm light, the question
   in the normal captions. The same question is the 💬 line in the description.
 
+## 5b. Gap check: no missing information (owner, 2026-12-04, from ladka-jaadugar-badshah)
+A line-per-scene script loses facts. Before scoring, walk the lines one by one and answer for each:
+1. **Cause → effect:** is this line the result of the previous one? If the viewer asks "how did we get here?", a bridge
+   line is missing (boy kills the beast → *the news spread* → the king's minister comes).
+2. **Every character is introduced once, with the reason he matters:** who he is, what he wants, what changes him.
+   A person who "gives his life for his faith" must have been shown choosing that faith (the monk's imaan, the
+   minister's new Lord) BEFORE the king asks about it.
+3. **Every question a character asks has its trigger in the story** ("Do you have another Lord?" only after the
+   king has heard the minister name one).
+4. **Delete test:** remove the line in your head: does the next line stop making sense? Then it stays. If nothing
+   breaks, it is filler.
+A story with a gap fails the score (max 7) until the bridge line is written. Add at most 1-2 short bridge lines per
+gap, from the source's meaning; do not invent dialogue that is not in the source (Islamic rules).
+
 ## 6. Score before building (0-2 each, total 10)
 | | 0 | 1 | 2 |
 |---|---|---|---|

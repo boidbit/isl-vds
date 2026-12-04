@@ -47,3 +47,18 @@ before the contact sheet and in the render QA (`scripts/qa-video.ts` prints dead
 For each scene: list clauses → action + camera move + word frame; any shot > 2.5 s without a new picture? any
 frame with no motion? a hard cut that is not on purpose? faces graded? fewer than 3 people for long stretches?
 After the render read the QA rows "Dead frames", "Hard cuts", "Narration speed" and fix the worst one first.
+
+## Additions (owner, 2026-12-04, after studying a viral 90 s Short: ~30 shots, a new shot every ~3 s)
+- **Shot variety:** establishing → portrait → reaction close-up → insert → group wide; the LISTENER's face after each
+  event; a time-passing montage on one set (light white → orange → deep blue) instead of a spoken "time passed".
+- **Transitions (0.3 s, ease-in-out, directional blur, whoosh):** film.json `transitions: "zoom"|"whip"` does it for
+  every scene change (`FilmPlayer.tsx`: push-in on the old shot, zoom-out on the new one, whoosh 5 frames early,
+  ducked under the voice). Better still, a hidden cut on the main object (coin, lamp, door) that fills the frame
+  (match move); whip pans land on the next person / place. Extra 2D transitions: `WhipFx`, `IrisFx`, `LightLeak`,
+  `FlashFx`, `WaterWipe` (`src/two-d/library/Fx.tsx`).
+- **Always moving:** slow push-in + parallax + `handheld: 0.3` (small shake, edges hidden by a 2% scale).
+- **Micro-beat every 2 s:** a highlight, a glow, a blink/eye dart, a hand move. If a 2 s stretch has none, add one.
+- **Eyes and faces differ per character:** `look` (pupil direction, default 0.3 makes everybody look up-right: set it
+  per character and per beat; speakers look at the listener), `brow`, `eyeOpen`, `eyes` size; no two characters
+  with the same eyes.
+- **Faces stay sharp:** the transition blur is only the scene-change frames; never blur a face in a held shot.
