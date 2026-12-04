@@ -274,3 +274,190 @@ export const ShipCutaway: React.FC<{
     </g>
   );
 };
+
+// ---------------------------------------------------------------- inside the hold, one-point perspective
+/** Vanishing point and the depth mapping of HoldView (screen units of a 1080x1920 frame). */
+export const HOLD_VP = { x: 540, y: 900 };
+const HW = 940; // half width at z=1
+const HT = 1300; // ceiling height above VP at z=1
+const HB = 1400; // floor below VP at z=1
+/** Transform for a figure (feet at local y=1000, centre x=500) standing on the hold floor at side offset X, depth z. */
+export const holdAt = (X: number, z: number, s = 1.25) => {
+  const k = s / z;
+  return `translate(${HOLD_VP.x + X / z - 500 * k} ${HOLD_VP.y + HB / z - 1000 * k}) scale(${k})`;
+};
+const box = (z: number) => ({ l: HOLD_VP.x - HW / z, r: HOLD_VP.x + HW / z, t: HOLD_VP.y - HT / z, b: HOLD_VP.y + HB / z });
+
+/**
+ * The hold seen from inside: planks converging to the far wall, curved ribs at several depths, the open hatch in the
+ * ceiling with a beam of daylight (and dust) falling to the floor, a hanging lantern, water rising (flood 0..1) and a
+ * crack in the floor at (crackXZ) that spurts water. Children are drawn after the room and before the beam.
+ */
+export const HoldView: React.FC<{
+  t: number;
+  id: string;
+  tone?: "warm" | "night";
+  beam?: number;
+  hatchZ?: number;
+  lantern?: [number, number];
+  flood?: number;
+  crack?: number;
+  crackXZ?: [number, number];
+  children?: React.ReactNode;
+  front?: React.ReactNode;
+}> = ({ t, id, tone = "warm", beam = 1, hatchZ = 2.6, lantern = [-420, 2.2], flood = 0, crack = 0, crackXZ = [120, 1.6], children, front }) => {
+  const far = box(7);
+  const near = box(0.9);
+  const night = tone === "night";
+  const wall = night ? "#3a2440" : "#7a3f3a";
+  const wallD = night ? "#24163a" : "#5a2a30";
+  const floor = night ? "#5a3a3a" : "#a8643e";
+  const sw = Math.sin(t / 16) * 8;
+  // hatch: an opening in the ceiling between depth hatchZ and hatchZ+0.9
+  const h1 = box(hatchZ);
+  const h2 = box(hatchZ + 0.9);
+  const hx = (b: ReturnType<typeof box>, u: number) => b.l + (b.r - b.l) * u;
+  const hatch = `${hx(h1, 0.4)},${h1.t} ${hx(h1, 0.62)},${h1.t} ${hx(h2, 0.62)},${h2.t} ${hx(h2, 0.4)},${h2.t}`;
+  const f1 = box(hatchZ - 0.2);
+  const f2 = box(hatchZ + 1.1);
+  const spot = `${hx(f1, 0.36)},${f1.b} ${hx(f1, 0.66)},${f1.b} ${hx(f2, 0.66)},${f2.b} ${hx(f2, 0.36)},${f2.b}`;
+  const [lx, lz] = lantern;
+  const lb = box(lz);
+  const lX = HOLD_VP.x + lx / lz;
+  const lS = 1 / lz;
+  const fy = near.b - flood * (near.b - far.t) * 0.55;
+  const [cX, cZ] = crackXZ;
+  const cx = HOLD_VP.x + cX / cZ;
+  const cy = HOLD_VP.y + HB / cZ;
+  const cs = 1 / cZ;
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}-beam`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff6d0" stopOpacity={0.75 * beam} />
+          <stop offset="1" stopColor={C.yel} stopOpacity={0.12 * beam} />
+        </linearGradient>
+        <radialGradient id={`${id}-lamp`}>
+          <stop offset="0" stopColor={C.yelL} stopOpacity={0.7} />
+          <stop offset="1" stopColor={C.yel} stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id={`${id}-side`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#000" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#000" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      {/* walls, ceiling, floor */}
+      <rect x={-800} y={-800} width={2680} height={3520} fill={wallD} />
+      <polygon points={`${near.l},${near.t} ${far.l},${far.t} ${far.l},${far.b} ${near.l},${near.b}`} fill={wall} stroke={C.ink} strokeWidth={6} />
+      <polygon points={`${near.r},${near.t} ${far.r},${far.t} ${far.r},${far.b} ${near.r},${near.b}`} fill={wall} stroke={C.ink} strokeWidth={6} />
+      <polygon points={`${near.l},${near.t} ${near.r},${near.t} ${far.r},${far.t} ${far.l},${far.t}`} fill={wallD} stroke={C.ink} strokeWidth={6} />
+      <polygon points={`${near.l},${near.b} ${near.r},${near.b} ${far.r},${far.b} ${far.l},${far.b}`} fill={floor} stroke={C.ink} strokeWidth={6} />
+      <rect x={far.l} y={far.t} width={far.r - far.l} height={far.b - far.t} fill={night ? "#1a1030" : "#4a2228"} stroke={C.ink} strokeWidth={6} />
+      {/* plank lines converging */}
+      {Array.from({ length: 15 }, (_, i) => {
+        const u = (i + 0.5) / 15;
+        return (
+          <g key={i} stroke={C.ink} strokeWidth={3} opacity={0.5}>
+            <line x1={near.l + (near.r - near.l) * u} y1={near.b} x2={far.l + (far.r - far.l) * u} y2={far.b} />
+            <line x1={near.l} y1={near.t + (near.b - near.t) * u} x2={far.l} y2={far.t + (far.b - far.t) * u} />
+            <line x1={near.r} y1={near.t + (near.b - near.t) * u} x2={far.r} y2={far.t + (far.b - far.t) * u} />
+          </g>
+        );
+      })}
+      {/* floor cross joints */}
+      {[1.2, 1.6, 2.1, 2.8, 3.8, 5.2].map((z, i) => {
+        const b = box(z);
+        return <line key={i} x1={b.l} y1={b.b} x2={b.r} y2={b.b} stroke={C.ink} strokeWidth={4 / Math.sqrt(z)} opacity={0.45} />;
+      })}
+      {/* ribs: brown arches at several depths */}
+      {[1.15, 1.7, 2.5, 3.6, 5.2].map((z, i) => {
+        const b = box(z);
+        const w = 70 / z;
+        return (
+          <path
+            key={i}
+            d={`M${b.l + w / 2} ${b.b} L${b.l + w / 2} ${b.t + 120 / z} Q${b.l + w / 2} ${b.t + w / 2} ${b.l + 140 / z} ${b.t + w / 2} L${b.r - 140 / z} ${b.t + w / 2} Q${b.r - w / 2} ${b.t + w / 2} ${b.r - w / 2} ${b.t + 120 / z} L${b.r - w / 2} ${b.b}`}
+            stroke={C.ink}
+            strokeWidth={w + 10 / z}
+            fill="none"
+          />
+        );
+      })}
+      {[1.15, 1.7, 2.5, 3.6, 5.2].map((z, i) => {
+        const b = box(z);
+        const w = 70 / z;
+        return (
+          <path
+            key={i}
+            d={`M${b.l + w / 2} ${b.b} L${b.l + w / 2} ${b.t + 120 / z} Q${b.l + w / 2} ${b.t + w / 2} ${b.l + 140 / z} ${b.t + w / 2} L${b.r - 140 / z} ${b.t + w / 2} Q${b.r - w / 2} ${b.t + w / 2} ${b.r - w / 2} ${b.t + 120 / z} L${b.r - w / 2} ${b.b}`}
+            stroke={night ? "#4a2f2a" : C.brown}
+            strokeWidth={w}
+            fill="none"
+          />
+        );
+      })}
+      {/* side shading */}
+      <polygon points={`${near.l},${near.t} ${far.l},${far.t} ${far.l},${far.b} ${near.l},${near.b}`} fill={`url(#${id}-side)`} />
+      {/* barrels and sacks along the walls */}
+      {[
+        [-640, 2.2],
+        [-560, 3.4],
+        [650, 3.0],
+      ].map(([X, z], i) => (
+        <g key={i} transform={holdAt(X, z, 1.25)}>
+          <Barrel x={500} y={1000} s={1.6} />
+        </g>
+      ))}
+      <g transform={holdAt(620, 1.9, 1.25)}>
+        <path d="M330 1000 C320 880 400 840 480 860 C560 840 620 900 610 1000 Z" fill={C.cream} stroke={C.ink} strokeWidth={8} />
+        <path d="M400 880 C430 920 440 960 430 1000" stroke={C.ink} strokeWidth={4} fill="none" />
+      </g>
+      {/* hatch in the ceiling */}
+      <polygon points={hatch} fill={night ? C.blueD : "#fff3c4"} stroke={C.ink} strokeWidth={6} />
+      {/* crack + water */}
+      {crack > 0 && (
+        <g transform={`translate(${cx} ${cy}) scale(${cs})`}>
+          <path d={`M${-260 * crack} 0 l70 -14 l50 18 l60 -20 l${40 + 120 * crack} 14 l${60 * crack} -10 l${70 * crack} 16`} stroke={C.ink} strokeWidth={12} fill="none" />
+          {crack > 0.45 &&
+            Array.from({ length: 14 }, (_, k) => {
+              const ph = ((t * 0.9 + k * 5) % 24) / 24;
+              const a = (k / 13 - 0.5) * 1.3;
+              const hgt = 700 * (crack - 0.35);
+              return <circle key={k} cx={Math.sin(a) * 420 * ph} cy={-Math.sin(Math.PI * ph) * hgt} r={26 - ph * 12} fill={C.blueL} stroke={C.ink} strokeWidth={5} />;
+            })}
+          {crack > 0.45 && <ellipse cx={0} cy={6} rx={260 * crack} ry={40 * crack} fill={C.blue} opacity={0.75} stroke={C.ink} strokeWidth={5} />}
+        </g>
+      )}
+      {children}
+      {/* water rising */}
+      {flood > 0 && (
+        <g>
+          <path d={wave(-800, 2680, fy, 14, 260, t / 6, 2800)} fill={C.blue} opacity={0.8} stroke={C.ink} strokeWidth={6} />
+          <path d={wave(-800, 2680, fy + 18, 8, 180, -t / 5, fy + 22)} fill="none" stroke={C.cream} strokeWidth={5} opacity={0.8} />
+        </g>
+      )}
+      {/* lantern */}
+      <g transform={`rotate(${sw} ${lX} ${lb.t})`}>
+        <circle cx={lX} cy={lb.t + 300 * lS} r={900 * lS} fill={`url(#${id}-lamp)`} opacity={0.6 + 0.1 * Math.sin(t * 0.9)} />
+        <line x1={lX} y1={lb.t} x2={lX} y2={lb.t + 220 * lS} stroke={C.ink} strokeWidth={8 * lS} />
+        <path d={`M${lX - 70 * lS} ${lb.t + 230 * lS} L${lX + 70 * lS} ${lb.t + 230 * lS} L${lX + 55 * lS} ${lb.t + 400 * lS} L${lX - 55 * lS} ${lb.t + 400 * lS} Z`} fill={C.yelL} stroke={C.ink} strokeWidth={12 * lS} />
+        <path d={`M${lX - 90 * lS} ${lb.t + 222 * lS} L${lX + 90 * lS} ${lb.t + 222 * lS} M${lX - 70 * lS} ${lb.t + 410 * lS} L${lX + 70 * lS} ${lb.t + 410 * lS}`} stroke={C.ink} strokeWidth={22 * lS} />
+      </g>
+      {/* beam of daylight from the hatch, with dust */}
+      {beam > 0 && (
+        <g style={{ mixBlendMode: "screen" }}>
+          <polygon points={`${hx(h1, 0.4)},${h1.t} ${hx(h1, 0.62)},${h1.t} ${hx(f1, 0.66)},${f1.b} ${hx(f2, 0.66)},${f2.b} ${hx(f2, 0.36)},${f2.b} ${hx(h2, 0.4)},${h2.t}`} fill={`url(#${id}-beam)`} />
+          <polygon points={spot} fill="#fff3c4" opacity={0.28 * beam} />
+          {Array.from({ length: 26 }, (_, i) => {
+            const u = ((i * 0.137 + t * (0.004 + (i % 5) * 0.001)) % 1 + 1) % 1;
+            const b = box(hatchZ + 0.45);
+            const x = hx(b, 0.42 + rnd(i) * 0.2) + Math.sin(t / 20 + i) * 20;
+            const y = b.t + (b.b - b.t) * u;
+            return <circle key={i} cx={x} cy={y} r={2 + (i % 4) * 1.5} fill="#fff6d0" opacity={0.5 * beam} />;
+          })}
+        </g>
+      )}
+      {front}
+    </g>
+  );
+};

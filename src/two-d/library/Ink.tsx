@@ -206,7 +206,7 @@ export const Dust: React.FC<{ t: number; y0: number; h: number; n?: number; colo
 );
 
 // ---------------------------------------------------------------- the head (front, extreme close-up)
-export type FaceKind = "qaatil" | "raahib" | "aalim";
+export type FaceKind = "qaatil" | "raahib" | "aalim" | "folk";
 export type Mood = { eye: number; brow: number; lookX: number; lookY: number; mouth: number; turn?: number; smile?: number };
 
 const KIND = {
@@ -264,9 +264,13 @@ const STUBBLE = "M288 585 C296 705 380 840 500 846 C620 840 704 705 712 585 C694
 const LONG = "M286 560 C288 720 330 940 420 1070 C460 1110 540 1110 580 1070 C670 940 712 720 714 560 C694 640 646 690 604 700 C562 690 438 690 396 700 C354 690 306 640 286 560 Z";
 const NEAT = "M288 580 C292 720 370 900 500 912 C630 900 708 720 712 580 C694 640 646 690 604 700 C562 690 438 690 396 700 C354 690 306 640 288 580 Z";
 
-/** Front head for extreme close-ups. Local box ~1000x1300, face centre (500,540). */
-export const InkFace: React.FC<{ kind: FaceKind; m: Mood; id: string; breath?: number; rim?: string }> = ({ kind, m, id, breath = 0, rim = C.yel }) => {
-  const k = KIND[kind];
+/** Front head for extreme close-ups. Local box ~1000x1300, face centre (500,540). kind "folk" takes its colours from
+ * `look` (turban = look.head, beard = look.beard, clothes = look.tunic). */
+export const InkFace: React.FC<{ kind: FaceKind; m: Mood; id: string; breath?: number; rim?: string; look?: ManLook }> = ({ kind, m, id, breath = 0, rim = C.yel, look }) => {
+  const k =
+    kind === "folk"
+      ? { skin: look?.skin ?? C.pink, skinD: C.pinkD, cloth: look?.tunic ?? C.teal, clothD: look?.tunicD ?? C.tealD, collar: look?.sash ?? C.cream, brow: C.ink }
+      : KIND[kind];
   const tx = (m.turn ?? 0) * 34;
   const sm = m.smile ?? 0;
   const mouthY = 690;
@@ -317,6 +321,14 @@ export const InkFace: React.FC<{ kind: FaceKind; m: Mood; id: string; breath?: n
             <path d="M350 505 L425 610" stroke={C.pinkL} strokeWidth={9} strokeLinecap="round" />
             {[0, 1, 2, 3].map((j) => (
               <line key={j} x1={360 + j * 18} y1={530 + j * 24} x2={378 + j * 18} y2={518 + j * 24} stroke={C.ink} strokeWidth={2.5} />
+            ))}
+          </g>
+        )}
+        {kind === "folk" && (
+          <g>
+            <path d={NEAT} fill={look?.beard ?? C.brown} stroke={C.ink} strokeWidth={4} />
+            {Array.from({ length: 10 }, (_, j) => (
+              <path key={j} d={`M${340 + j * 34} ${720 + Math.abs(j - 4.5) * -8} q5 46 -3 ${70 + (j % 3) * 12}`} stroke={C.ink} strokeWidth={3} fill="none" opacity={0.55} />
             ))}
           </g>
         )}
@@ -384,6 +396,18 @@ export const InkFace: React.FC<{ kind: FaceKind; m: Mood; id: string; breath?: n
         <g>
           <path d="M262 520 C240 230 380 140 500 140 C620 140 760 230 738 520 C720 420 640 350 500 352 C360 350 280 420 262 520 Z" fill={k.cloth} stroke={C.ink} strokeWidth={7} />
           <path d="M300 420 C360 300 440 260 520 262 M640 300 C690 350 710 410 716 470" stroke={k.clothD} strokeWidth={8} fill="none" />
+        </g>
+      )}
+      {kind === "folk" && (
+        <g>
+          <path d="M276 430 C246 240 380 130 500 130 C620 130 754 240 724 430 C650 386 560 368 500 372 C440 368 350 386 276 430 Z" fill={look?.head ?? C.cream} stroke={C.ink} strokeWidth={7} />
+          {[0, 1, 2, 3].map((j) => (
+            <path key={j} d={`M${300 + j * 10} ${400 - j * 60} C${420} ${330 - j * 70} ${560} ${300 - j * 60} ${700 - j * 20} ${360 - j * 55}`} stroke={look?.headL ?? "#fff"} strokeWidth={10} fill="none" opacity={0.8} />
+          ))}
+          {[0, 1, 2, 3].map((j) => (
+            <path key={j} d={`M${300 + j * 10} ${400 - j * 60} C${420} ${330 - j * 70} ${560} ${300 - j * 60} ${700 - j * 20} ${360 - j * 55}`} stroke={C.ink} strokeWidth={3} fill="none" opacity={0.7} />
+          ))}
+          <path d="M290 420 C250 380 230 470 262 520 C276 470 290 450 300 440 Z" fill={look?.head ?? C.cream} stroke={C.ink} strokeWidth={5} />
         </g>
       )}
       {kind === "aalim" && (

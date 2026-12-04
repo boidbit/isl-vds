@@ -242,10 +242,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Yeh misaal khud Rasoolullah ﷺ ne di thi… un logon ki, jo Allah ki hadon par qaayam hain, aur jo unhe todte hain.",
+          "text": "Yeh misaal khud Rasoolullah sallallahu alaihi wasallam ne di thi… un logon ki, jo Allah ki hadon par qaayam hain, aur jo unhe todte hain.",
           "voiceText": "यह मिसाल ख़ुद रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने दी थी… उन लोगों की, जो अल्लाह की हदों पर क़ायम हैं, और जो उन्हें तोड़ते हैं।",
           "en": {
-            "text": "The Prophet ﷺ himself gave this example… of those who keep to Allah's limits, and those who break them.",
+            "text": "The Prophet, peace be upon him, himself gave this example… of those who keep to Allah's limits, and those who break them.",
             "voiceText": "The Prophet, peace be upon him, himself gave this example… of those who keep to Allah's limits, and those who break them."
           }
         },
@@ -264,5 +264,9 @@
   "languages": [
     "ur",
     "en"
-  ]
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  }
 }
