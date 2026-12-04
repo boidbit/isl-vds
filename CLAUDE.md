@@ -58,8 +58,12 @@ mixed effects as the normal transition (at most ONE whip per film, for a shock),
 life inside the shot instead (slow camera drift, characters acting, wind, light).
 
 ## Styles (owner, 2026-12-04): two styles, ask every new film
-Before building a new film ask ONE question: "Kaunsa style: Ink (3 rang, haath ki drawing jaisa) ya Blender (3D
-duniya + 2D log)?" (skip it only if the owner already named the style). Both keep the quality bar `motion-bar`.
+Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason
+(owner, 2026-12-04: "jo bhi style hai, puchna hai konsa le aur konsa best rahega"). Options: Ink (3 rang, haath ki
+drawing jaisa), Blender (3D duniya + 2D log), Ink + Blender (Blender world in ink colours + outlines, ink SVG people;
+first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-khajoor-do-betiyan`). Skip the question
+only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
+the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
   first (`voice.yml`) → scenes → `render-film.yml`. Follow its checklist: body shots > face shots, camera pans (not
   cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence only as shadow.
