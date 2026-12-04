@@ -168,6 +168,22 @@ export const MusafirFront: React.FC<{
         <ellipse cx={0} cy={0} rx={108} ry={124} fill={C.skin} {...st} />
       )}
       <path d={`M ${p.turn > 0 ? -96 : 96} -30 Q ${p.turn > 0 ? -104 : 104} 30 ${p.turn > 0 ? -70 : 70} 90`} fill="none" stroke={C.skinShade} strokeWidth={16} strokeLinecap="round" opacity={0.35 + Math.abs(p.turn) * 0.4} />
+      {/* painted skin: lit side, shadow side, forehead under the headwear, nose, cheekbones, jaw (clipped to the face) */}
+      <clipPath id="faceClipF"><ellipse cx={0} cy={2} rx={106} ry={122} /></clipPath>
+      <g clipPath="url(#faceClipF)">
+        <ellipse cx={-36} cy={-30} rx={62} ry={52} fill="#fff4dc" opacity={0.2} />
+        <ellipse cx={-52 + fx} cy={34} rx={26} ry={20} fill="#fff4dc" opacity={0.14} />
+        <ellipse cx={fx + 52} cy={34} rx={26} ry={20} fill="#fff4dc" opacity={0.08} />
+        <ellipse cx={84} cy={10} rx={46} ry={120} fill={C.skinShade} opacity={0.34} />
+        <ellipse cx={0} cy={-112} rx={110} ry={40} fill={C.skinShade} opacity={0.6} />
+        <ellipse cx={0} cy={124} rx={100} ry={34} fill={C.skinShade} opacity={0.5} />
+        <path d={`M ${fx + 10} -30 Q ${fx + 34} 6 ${fx + 22} 30`} fill="none" stroke={C.skinShade} strokeWidth={14} strokeLinecap="round" opacity={0.5} />
+        <path d={`M ${fx - 76} -20 Q ${fx - 96} 20 ${fx - 70} 70`} fill="none" stroke={C.skinShade} strokeWidth={10} strokeLinecap="round" opacity={0.28} />
+        <ellipse cx={fx - 1} cy={14} rx={9} ry={6} fill="#fff4dc" opacity={0.26} />
+      </g>
+      <g fill="none" stroke={OUT} strokeWidth={3} strokeLinecap="round" opacity={0.7}>
+        <path d="M -112 -12 q 8 -8 10 6 M 112 -12 q -8 -8 -10 6" />
+      </g>
       {beard > 0 && C.beardStyle !== "goatee" && (
         <g transform={`translate(${fx * 0.6} 0) scale(1 ${0.7 + beard * 0.3})`}>
           <path d="M -104 0 Q -110 90 -60 128 Q 0 160 60 128 Q 110 90 104 0 Q 92 56 60 70 Q 30 40 0 44 Q -30 40 -60 70 Q -92 56 -104 0 Z" fill={C.beard} {...st} strokeWidth={4} />
@@ -256,6 +272,9 @@ export const MusafirFront: React.FC<{
           <path d="M -118 -40 Q -130 -168 0 -176 Q 130 -168 118 -40 Q 60 -70 0 -70 Q -60 -70 -118 -40 Z" fill={C.turban} {...st} />
           <path d="M -110 -76 Q 0 -126 110 -76" fill="none" stroke={C.turbanShade} strokeWidth={9} strokeLinecap="round" />
           <path d="M -100 -116 Q 0 -150 100 -116" fill="none" stroke={C.turbanShade} strokeWidth={9} strokeLinecap="round" />
+          <path d="M -112 -52 Q 0 -100 112 -52" fill="none" stroke={C.turbanShade} strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+          <path d="M -70 -150 Q -10 -130 30 -164 M -30 -120 Q 30 -110 80 -140" fill="none" stroke={C.turbanShade} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+          <path d="M -118 -40 Q -60 -66 0 -68 Q 60 -66 118 -40 Q 60 -58 0 -58 Q -60 -58 -118 -40 Z" fill="#00000030" />
           <path d="M -30 -168 Q 10 -110 60 -72" fill="none" stroke={C.turbanShade} strokeWidth={8} strokeLinecap="round" />
         </>
       )}
@@ -290,12 +309,18 @@ export const MusafirFront: React.FC<{
     <g filter={light ? `url(#cel${light === "l" ? "R" : "L"}Big)` : undefined}>
       <g transform={`translate(${x} ${y}) scale(${s})`}>
         {/* body: shoulders + chest, continuing far below the frame */}
-        <g transform={`scale(${width} ${breathe})`}>
+        <g transform={`scale(${width} ${breathe})`} filter="url(#paintInk)">
           <path d="M -260 900 L -262 40 Q -258 -170 -150 -205 Q -80 -228 0 -230 Q 80 -228 150 -205 Q 258 -170 262 40 L 260 900 Z" fill={C.robe} {...st} />
           <path d="M -200 600 Q -210 -80 -150 -190" fill="none" stroke={C.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.8} />
           <path d="M 200 600 Q 210 -80 150 -190" fill="none" stroke={C.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.6} />
           <path d="M -40 -226 Q 0 -150 40 -226" fill={C.robeShade} {...st} strokeWidth={4} />
           <path d="M 0 -170 L 0 160" stroke={C.robeShade} strokeWidth={6} />
+          <g fill="none" strokeLinecap="round">
+            <path d="M -120 -150 Q -150 0 -130 240 M -80 -120 Q -100 40 -86 230 M 120 -150 Q 150 0 130 240 M 80 -120 Q 100 40 86 230" stroke={C.robeShade} strokeWidth={7} opacity={0.5} />
+            <path d="M -150 -205 Q 0 -250 150 -205" stroke={C.sash} strokeWidth={8} strokeDasharray="14 10" opacity={0.9} />
+            <path d="M -236 -60 Q -246 80 -236 200 M 236 -60 Q 246 80 236 200" stroke="#ffffff" strokeWidth={10} opacity={0.12} />
+          </g>
+          <ellipse cx={-120} cy={-150} rx={70} ry={26} fill="#ffffff" opacity={0.1} transform="rotate(-18 -120 -150)" />
           {[-140, -100, -60, -20, 20].map((by) => (
             <circle key={by} cx={0} cy={by} r={5} fill={C.sash} stroke={OUT} strokeWidth={2} />
           ))}
