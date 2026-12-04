@@ -269,6 +269,42 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   const tKing = tN;
   const tWaz = tN;
 
+  // ===== bridge scenes (v2, nominal frames 2300+; the missing information of the story)
+  if (f >= 2300) {
+    if (f < 2345) {
+      // s3b: the monk, close: "Son, today you are better than me. You will be tested; do not give my clue."
+      return <Close f={f} a={2300} b={2345} plate="road_cu" mood="noon" look={MONK} p={fp(f, { brow: 0.2, talk: tN, mouth: tN > 0.05 ? "open" : "neutral", lookX: 0.2, tilt: 3 }, 7)} push={[1.9, 2.1]} />;
+    }
+    if (f < 2380) return <Close f={f} a={2345} b={2380} plate="hall_cu" mood="dusk" look={BOY} p={fp(f, { brow: -0.5, mouth: "neutral", lookX: -0.2, lookY: 0.1 }, 1)} push={[1.9, 2.08]} />;
+    if (f < 2425) {
+      // s4b: the healed minister sits by the king
+      const cam = camOn(f, 2380, 2425, anc(THR, "carpet_mid", FB), [0.3, -0.9, 1.45], [0, -1.0, 1.75]);
+      return (
+        <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
+          <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} flip p={pose(f, { armF: [10, 20], brow: -0.3 }, 3)} />
+          <Person a={anc(THR, "carpet_r", FB)} metres={1.75} look={WAZ} p={pose(f, { kneel: snap(f, 2386, 10), armF: [10, 10], mouth: tWaz > 0.1 ? "open" : "smile" }, 21)} flip />
+        </Shot>
+      );
+    }
+    if (f < 2470) return <Close f={f} a={2425} b={2470} plate="hall_cu" mood="hall" look={WAZ} p={fp(f, { brow: 0.5, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.1]} />;
+    if (f < 2505) {
+      // s5b: the king's guards take the minister (nothing more is shown)
+      const cam = camOn(f, 2470, 2505, anc(HALL, "carpet_mid", FB), [0.6, -0.9, 1.3], [0.8, -1.0, 1.5]);
+      const step = k01(f, 2472, 2500);
+      const c = anc(HALL, "carpet_mid", FB);
+      return (
+        <Shot plate="hall_side" mood="red" cam={cam} fg={<Fg f={f} embers />}>
+          <Person a={anc(HALL, "dais_front", FB)} metres={1.75} look={KING} flip p={pose(f, { armF: [90, 0], brow: -1, mouth: "open" }, 3)} />
+          <Person a={c} metres={1.75} look={WAZ} p={pose(f, { armF: [10, 10], headTilt: 10 }, 21)} />
+          <Person a={at(c, -1.8 + step * 0.9, 0.2)} metres={1.8} look={SOL[0]} p={pose(f, { walk: step < 1 ? 1 : 0, step: f / 3, armF: [60, 40] }, 30)} />
+          <Person a={at(c, 1.8 - step * 0.9, 0.3)} metres={1.8} look={SOL[1]} flip p={pose(f, { walk: step < 1 ? 1 : 0, step: f / 3 + 1, armF: [60, 40] }, 31)} />
+        </Shot>
+      );
+    }
+    if (f < 2540) return <Close f={f} a={2505} b={2540} plate="hall_cu" mood="red" look={WAZ} p={fp(f, { brow: -1, tear: k01(f, 2508, 2535) * 0.5, mouth: "neutral", lookY: 0.2, tilt: 6 }, 21)} push={[1.95, 2.15]} />;
+    return <Close f={f} a={2540} b={2570} plate="hall_cu" mood="red" look={BOY} p={fp(f, { brow: -1, tear: k01(f, 2542, 2568) * 0.6, mouth: "neutral", lookY: 0.2 }, 1)} push={[1.95, 2.15]} />;
+  }
+
   // ===== s1: the hook (flash-forward): the plain, the crowd, the king, the bow… CUT, rewind
   if (f < 32) {
     const cam = camAt(f, 0, 32, [700, 900, 1.05], [640, 1180, 1.35]);
@@ -785,7 +821,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
 // ------------------------------------------------------------------ overlay (screen space)
 const fade = (f: number, a: number, b: number, c: number, d: number) => interpolate(f, [a, b, c, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const up = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-const WHIPS = [32, 62, 128, S2, 270, 315, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
+const WHIPS = [2300, 2380, 2425, 2470, 2505, 2540, 32, 62, 128, S2, 270, 315, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
 const FLASHES = [96, 162, 630, 684, 905, 1337, 1872, 1890, 2080];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const t = f / 30;
@@ -796,8 +832,9 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const aam = fade(f, 1893, 1897, S9 - 4, S9);
   const aamPop = interpolate(f, [1893, 1902], [0.5, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: easeBack });
   const flash = Math.max(0, ...FLASHES.map((a) => (f >= a && f < a + 8 ? 0.75 - (f - a) / 11 : 0)));
-  const end1 = up(f, 2088, 2100);
-  const end2 = up(f, 2104, 2114);
+  const bridge = f >= 2300 ? 0 : 1; // bridge scenes (2300+) are not the end card
+  const end1 = up(f, 2088, 2100) * bridge;
+  const end2 = up(f, 2104, 2114) * bridge;
   return (
     <>
       {WHIPS.map((w, i) => {
@@ -913,10 +950,14 @@ const scene = (a: number, b: number, beats?: (number | null)[]) => ({
 export const ladkaJaadugarBadshahVisuals: FilmVisuals = {
   scenes: {
     "s1-hook": scene(S1, S2),
-    "s2-raahib": scene(S2, S3),
+    "s2-raahib": scene(S2, S3, [S2, 315]),
     "s3-jaanwar": scene(S3, S4, [S3, 495, 630]),
+    "s3b-raahib": scene(2300, 2380, [2300]),
     "s4-shifa": scene(S4, S5, [S4, 825, 900]),
-    "s5-darbar": scene(S5, S6, [S5, 1075, 1130]),
+    "s4b-nazar": scene(2380, 2470, [2380]),
+    "s5-darbar": scene(S5, 1130, [S5, 1075]),
+    "s5b-pata": scene(2470, 2570, [2470]),
+    "s5c-jaan": scene(1130, S6, [1130]),
     "s6-pahaad": scene(S6, S7, [S6, 1335, 1470]),
     "s7-tareeqa": scene(S7, S8, [S7, 1650]),
     "s8-teer": scene(S8, S9, [S8, 1890]),

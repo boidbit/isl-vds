@@ -26,8 +26,8 @@
       }
     },
     "tempo": {
-      "ur": 1.12,
-      "en": 1.06
+      "ur": 1.2,
+      "en": 1.12
     }
   },
   "assets": [
@@ -163,8 +163,20 @@
           "en": {
             "text": "The king sent him to his old magician, to learn magic, but on the way, a monk used to sit."
           }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ladka uski baatein sunta, aur roz uske paas baith jaata.",
+          "voiceText": "लड़का उसकी बातें सुनता, और रोज़ उसके पास बैठ जाता।",
+          "en": {
+            "text": "The boy loved his words, and sat with him every day."
+          }
         }
-      ]
+      ],
+      "place": {
+        "ur": "Badshah ka darbar",
+        "en": "The king's court"
+      }
     },
     {
       "id": "s3-jaanwar",
@@ -193,6 +205,23 @@
             "text": "One stone, and the beast fell."
           }
         }
+      ],
+      "place": {
+        "ur": "Shehar ka raasta",
+        "en": "The city road"
+      }
+    },
+    {
+      "id": "s3b-raahib",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Raahib ne kaha: Beta, aaj tu mujh se behtar hai. Tu aazmaya jayega, mera pata na batana.",
+          "voiceText": "राहिब ने कहा: बेटा, आज तू मुझसे बेहतर है। तू आज़माया जाएगा, मेरा पता न बताना।",
+          "en": {
+            "text": "The monk said: Son, today you are better than me. You will be tested; do not give my clue."
+          }
+        }
       ]
     },
     {
@@ -200,10 +229,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Phir badshah ka andha wazir dher saare tohfe le kar aaya.",
-          "voiceText": "फिर बादशाह का अंधा वज़ीर ढेर सारे तोहफ़े ले कर आया।",
+          "text": "Ladka andhon aur koodhiyon ko shifa dene laga, to badshah ka andha wazir dher saare tohfe le kar aaya.",
+          "voiceText": "लड़का अंधों और कोढ़ियों को शिफ़ा देने लगा, तो बादशाह का अंधा वज़ीर ढेर सारे तोहफ़े ले कर आया।",
           "en": {
-            "text": "Then the king's blind minister came with a pile of gifts."
+            "text": "The boy began healing the blind and the sick, so the king's blind minister came with a pile of gifts."
           }
         },
         {
@@ -220,6 +249,19 @@
           "voiceText": "वज़ीर ईमान लाया, और उसकी आँखें लौट आईं।",
           "en": {
             "text": "The minister believed, and his sight came back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4b-nazar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wazir badshah ke paas ja baitha. Badshah ne poocha: Teri nazar kisne lautai? Wazir bola: Mere Rab ne.",
+          "voiceText": "वज़ीर बादशाह के पास जा बैठा। बादशाह ने पूछा: तेरी नज़र किसने लौटाई? वज़ीर बोला: मेरे रब ने।",
+          "en": {
+            "text": "The minister went and sat by the king. The king asked: Who gave you back your sight? He said: My Lord."
           }
         }
       ]
@@ -242,7 +284,25 @@
           "en": {
             "text": "The minister said: My Lord and your Lord is Allah."
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "s5b-pata",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Badshah ne wazir ko sataya, wazir ne ladke ka pata bataya, aur ladke ne raahib ka.",
+          "voiceText": "बादशाह ने वज़ीर को सताया, वज़ीर ने लड़के का पता बताया, और लड़के ने राहिब का।",
+          "en": {
+            "text": "The king tormented the minister; the minister gave the boy's clue, and the boy gave the monk's."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5c-jaan",
+      "lines": [
         {
           "speaker": "narrator",
           "text": "Raahib aur wazir ne jaan de di, par deen nahi chhoda.",
@@ -280,7 +340,11 @@
             "text": "And every time, the boy walked back."
           }
         }
-      ]
+      ],
+      "place": {
+        "ur": "Pahaad ki choti",
+        "en": "The mountain top"
+      }
     },
     {
       "id": "s7-tareeqa",
@@ -322,7 +386,11 @@
             "text": "And the whole nation cried out: We believe in the Lord of the boy! We believe in the Lord of the boy!"
           }
         }
-      ]
+      ],
+      "place": {
+        "ur": "Khula maidan",
+        "en": "The open plain"
+      }
     },
     {
       "id": "s9-end",
