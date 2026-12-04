@@ -1,8 +1,8 @@
 // Ink kit (owner approved the style on 2026-12-04, test: src/two-d/samples/InkStyleTest.tsx): the "ink + 3 colours"
 // look of the owner's reference Short. Cobalt blue / salmon pink / mustard, thick ink lines, extreme close-ups,
-// a push-in on every shot, whip-pans instead of cuts, "line boil" (lines wobble every 3 frames like hand drawing),
+// a slow push-in on every shot, smooth dissolves (no flashy whips), "line boil" (lines wobble every 3 frames like hand drawing),
 // paper grain. Everything is SVG in a 1080x1920 frame.
-//   InkShots    - a scene's shots with whip-pans between them (and half whips at the scene edges)
+//   InkShots    - a scene's shots with smooth dissolves between them (soft dip at scene edges; whip only by request)
 //   InkFace     - front extreme close-up head: kind qaatil | raahib | aalim, with a mood (eyes, brows, mouth, turn)
 //   InkMan      - full body front / back / side (walk, fall), any look
 //   Town, Hut, Lamp, Bricks, Moon, Stars, SpanHand, InkGrain, ...
@@ -54,53 +54,53 @@ export const cam = (fx: number, fy: number, s: number, t: number, sh = 3, rot = 
 };
 
 // ---------------------------------------------------------------- shots with whip-pans
-export type InkShot = { at: number; draw: (t: number, len: number) => React.ReactNode; dir?: "h" | "v" };
-const H = 5;
+/**
+ * A shot. Transitions (owner, 2026-12-04: "har second screen change, alag alag effect = sir dard"): the DEFAULT is a
+ * smooth dissolve (the next shot fades in over ~0.5 s while both cameras keep drifting) and scene edges dip softly
+ * through dark. `cut: "whip"` (direction `dir`) is allowed at most once per film, for a shock; never a chain of them.
+ */
+export type InkShot = { at: number; draw: (t: number, len: number) => React.ReactNode; cut?: "dissolve" | "whip"; dir?: "h" | "v" };
+const H = 5; // half a whip
+const D = 14; // dissolve length (frames)
+const E = 8; // soft dip at scene edges (frames)
 
 export const InkShots: React.FC<{ f: number; id: string; range: [number, number]; shots: InkShot[] }> = ({ f, id, range, shots }) => {
   const last = shots.length - 1;
+  const half = (i: number) => (i <= 0 || i > last ? 0 : shots[i].cut === "whip" ? H : D / 2);
+  const dip = Math.max(range[0] > 0 ? 1 - clamp01((f - range[0]) / E) : 0, clamp01((f - (range[1] - E)) / E));
   return (
     <g>
       {shots.map((sh, i) => {
         const s0 = sh.at;
         const s1 = i < last ? shots[i + 1].at : range[1];
-        if (f < s0 - (i > 0 ? H : 0) || f >= s1 + (i < last ? H : 0)) return null;
+        if (f < s0 - half(i) || f >= s1 + half(i + 1)) return null;
         let x = 0;
         let y = 0;
         let blur = 0;
+        let opacity = 1;
         let bdir = "h";
-        let edge = false;
         const move = (dir: "h" | "v", off: number) => {
           bdir = dir;
           if (dir === "h") x = off * 1080;
           else y = off * 1920;
         };
-        if (i > 0 && f < s0 + H) {
-          const s = io((f - (s0 - H)) / (2 * H));
-          move(sh.dir ?? "h", 1 - s);
-          blur = Math.sin(Math.PI * s) * 70;
-        } else if (i < last && f >= s1 - H) {
+        if (i > 0 && f < s0 + half(i)) {
+          if (sh.cut === "whip") {
+            const s = io((f - (s0 - H)) / (2 * H));
+            move(sh.dir ?? "h", 1 - s);
+            blur = Math.sin(Math.PI * s) * 70;
+          } else opacity = io((f - (s0 - D / 2)) / D);
+        } else if (i < last && shots[i + 1].cut === "whip" && f >= s1 - H) {
           const s = io((f - (s1 - H)) / (2 * H));
           move(shots[i + 1].dir ?? "h", -s);
           blur = Math.sin(Math.PI * s) * 70;
-        } else if (i === 0 && range[0] > 0 && f < range[0] + H) {
-          edge = true;
-          const u = clamp01((f - range[0]) / H);
-          x = (1 - u) * 260;
-          blur = (1 - u) * 60;
-        } else if (i === last && f >= range[1] - H) {
-          edge = true;
-          const u = clamp01((f - (range[1] - H)) / H);
-          x = -u * 260;
-          blur = u * 60;
         }
         const fid = `${id}-${i}`;
         return (
-          <g key={i} transform={`translate(${x} ${y})`}>
+          <g key={i} transform={`translate(${x} ${y})`} opacity={opacity}>
             <defs>
               <clipPath id={`${fid}-c`}>
-                {/* half whips at scene edges move only 260 px: let the oversized backdrop fill the gap */}
-                <rect x={edge ? -600 : 0} y={0} width={edge ? 2280 : 1080} height={1920} />
+                <rect x={0} y={0} width={1080} height={1920} />
               </clipPath>
               <filter id={`${fid}-f`} x="-5%" y="-5%" width="110%" height="110%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={2} seed={Math.floor(f / 3)} result="n" />
@@ -114,6 +114,7 @@ export const InkShots: React.FC<{ f: number; id: string; range: [number, number]
           </g>
         );
       })}
+      {dip > 0 && <rect x={0} y={0} width={1080} height={1920} fill="#0a0820" opacity={dip * 0.55} />}
     </g>
   );
 };

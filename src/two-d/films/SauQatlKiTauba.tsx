@@ -1,5 +1,5 @@
 // Sau Qatl Ki Tauba (Sahih Muslim 2766, Sahih al-Bukhari 3470): ink + 3 colour style (library/Ink.tsx, owner
-// approved 2026-12-04). Every scene is a row of 1-2.5 s shots joined by whip-pans; the camera always moves.
+// approved 2026-12-04). Every scene is a row of shots joined by smooth dissolves; the camera always moves.
 // Nominal frames = the Urdu voice (lines start at +9 in each scene; `beats` anchor line 2), so cuts land on words.
 // Islamic rules: angels only in the narration (no figure, light or shadow stands for them); Allah's command only
 // narrated (the towns move by themselves); the killings are never shown (lamp falls and dies; the 100th scratch).
@@ -1082,12 +1082,10 @@ const Overlay: React.FC<{ f: number; lang: "ur" | "en" }> = ({ f, lang }) => (
 
 // ---------------------------------------------------------------- sounds (nominal frames)
 const s = (file: string, at: number, volume: number, until?: number) => ({ file: `sfx/${file}`, at: N(at), volume, until: until === undefined ? undefined : N(until - 1) + 1 });
-const WHOOSH = [30, 56, 88, 118, 150, 196, 262, 292, 312, 344, 376, 430, 496, 560, 610, 670, 705, 737, 780, 822, 865, 925, 965, 1025, 1076, 1140, 1208, 1285, 1355, 1420, 1478, 1566, 1615, 1650, 1712, 1768];
 
 export const sauQatlKiTaubaVisuals: FilmVisuals = {
   scenes: visualsScenes,
   sfx: [
-    ...WHOOSH.map((at) => ({ file: "sfx/whoosh.wav", at: N(at) - 4, volume: 0.35 })),
     s("heartbeat-slow.mp3", 0, 0.5, 150),
     s("whoosh.wav", 9, 0.6),
     s("impact.wav", 12, 0.55),

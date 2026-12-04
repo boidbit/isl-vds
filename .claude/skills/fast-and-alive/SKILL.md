@@ -3,6 +3,12 @@ name: fast-and-alive
 description: Use for every new film and whenever the owner says a video feels slow ("slow hai", "screen jaldi change nahi hoti"), puppets move too slowly, or front faces look dead ("zinda nahi lagte"). Pacing in real (voice) time, fast puppet motion, lively front close-ups, and when Blender may be used (only when the owner asks).
 ---
 
+> **Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
+> alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
+> or one continuous camera move (pan/push) inside the same world; scene edges dip softly. No whip-pans, flashes or
+> mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
+> life inside the shot instead (slow camera drift, characters acting, wind, light).
+
 # Fast and alive (owner, 2026-11-30)
 
 The owner's verdict on teen-ghalat-haath and ek-khajoor-do-betiyan: too slow, screens do not change fast enough,

@@ -14,7 +14,7 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
   structure, heart, reveal, ending from the source; story ideas list), `film-assets`
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
-  `fast-and-alive` (pace in real seconds: a new picture every 1.5-2.5 s, faster voice, quick puppets, living front
+  `fast-and-alive` (pace in real seconds: a new picture every 3-5 s with smooth dissolves (owner, 2026-12-04), faster voice, quick puppets, living front
   faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
   (three.js 3D world + 2D cut-outs, older test), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
   checklist)**, **`blender-world` (animated Blender world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
@@ -39,6 +39,13 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). Issues titled
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
+
+## Transitions (owner, 2026-12-04)
+**Transitions (owner, 2026-12-04, overrides every older pace rule):** "har second screen change ho rahi hai, alag
+alag effect: sir dard". A new picture every **3-5 s**, not every 1-2 s. Between shots a **smooth dissolve (~0.5 s)**
+or one continuous camera move (pan/push) inside the same world; scene edges dip softly. No whip-pans, flashes or
+mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
+life inside the shot instead (slow camera drift, characters acting, wind, light).
 
 ## Styles (owner, 2026-12-04): two styles, ask every new film
 Before building a new film ask ONE question: "Kaunsa style: Ink (3 rang, haath ki drawing jaisa) ya Blender (3D
