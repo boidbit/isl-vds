@@ -2,6 +2,7 @@
 // A new asset is added here when it is built for a script; later films reuse it.
 export const LIBRARY: Record<string, { description: string; tags: string[]; builtFor: string }> = {
   "ink-kit": { description: "Ink + 3 colour style kit (library/Ink.tsx): InkShots whip-pans, InkFace qaatil/raahib/aalim, ManFront/Back/Side, Town good/bad, Hut, Lamp, HandTop, grain", tags: ["style", "character", "place", "prop"], builtFor: "sau-qatl-ki-tauba" },
+  "ink-sea": { description: "Ink sea kit (library/InkSea.tsx): Sea waves day/night/gold, ShipSide (planks, portholes, sail, people), ShipCutaway (upper deck + hold + ladder slots, flood, crack, sink/tilt, lantern), Barrel, Pot; Ink.tsx holds axe/bucket", tags: ["style", "place", "prop", "water"], builtFor: "jahaz-ka-suraakh" },
   musafir: { description: "Traveller puppet: walk, kneel, climb, pour, expressions, khuff in hand/mouth", tags: ["character", "man"], builtFor: "pyasa-kutta" },
   dog: { description: "Dog puppet: lie, stand, lick, drink, wag, sit", tags: ["character", "animal"], builtFor: "pyasa-kutta" },
   "desert-world": { description: "Sky, sun, clouds, hills/mesas, dunes, palms, rocks, grass", tags: ["environment", "desert"], builtFor: "pyasa-kutta" },

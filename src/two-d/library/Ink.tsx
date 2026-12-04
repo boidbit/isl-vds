@@ -399,6 +399,35 @@ export const InkFace: React.FC<{ kind: FaceKind; m: Mood; id: string; breath?: n
   );
 };
 
+// ---------------------------------------------------------------- props held in a hand (origin = the fist)
+export type HoldProp = "knife" | "sword" | "axe" | "bucket" | "bucket-empty";
+/** Axe: handle runs down from the fist (+y), the head at the end; `side` = which way the blade faces (x). */
+export const Axe: React.FC<{ side?: number; len?: number }> = ({ side = 1, len = 300 }) => (
+  <g>
+    <rect x={-10} y={-40} width={20} height={len + 40} rx={8} fill="#8a5a3a" stroke={C.ink} strokeWidth={5} />
+    <path d={`M-6 ${-20} L-4 ${len - 20} M4 0 L5 ${len - 40}`} stroke="#5a3a2c" strokeWidth={2.5} />
+    <g transform={`translate(0 ${len - 30}) scale(${side} 1)`}>
+      <path d="M-14 -34 L40 -40 C78 -48 104 -20 108 10 C110 40 84 66 44 58 L-14 34 Z" fill={C.moon} stroke={C.ink} strokeWidth={6} />
+      <path d="M92 -16 C104 4 104 30 90 48" stroke={C.white} strokeWidth={5} fill="none" />
+      <rect x={-22} y={-38} width={30} height={76} rx={6} fill="#4a4a6a" stroke={C.ink} strokeWidth={5} />
+    </g>
+  </g>
+);
+/** Wooden bucket hanging from the fist by its rope handle; fill 0..1 shows water. */
+export const Bucket: React.FC<{ fill?: number; t?: number }> = ({ fill = 0, t = 0 }) => {
+  const top = 80;
+  const wy = 210 - fill * 120;
+  return (
+    <g>
+      <path d="M-62 92 C-60 0 60 0 62 92" stroke="#8a5a3a" strokeWidth={8} fill="none" />
+      <path d={`M-74 ${top} L74 ${top} L58 220 L-58 220 Z`} fill="#c9963a" stroke={C.ink} strokeWidth={6} />
+      {fill > 0.02 && <path d={`M${-74 + (wy - top) * 0.11} ${wy} Q0 ${wy - 6 + Math.sin(t / 4) * 4} ${74 - (wy - top) * 0.11} ${wy} L58 220 L-58 220 Z`} fill={C.blueL} stroke={C.ink} strokeWidth={4} />}
+      <path d="M-72 112 L72 112 M-64 190 L64 190" stroke="#4a4a6a" strokeWidth={9} />
+      <path d="M-30 86 L-24 216 M18 86 L16 216" stroke="#9c6e22" strokeWidth={3} />
+    </g>
+  );
+};
+
 // ---------------------------------------------------------------- full body (local box: feet at y=1000)
 export type ManLook = { tunic: string; tunicD: string; cloak?: string; head: string; headL: string; skin: string; beard: string; sash?: string };
 export const QAATIL: ManLook = { tunic: C.teal, tunicD: C.tealD, cloak: C.blueD, head: C.wrap, headL: C.wrapL, skin: C.pink, beard: C.stub, sash: C.cream };
@@ -488,7 +517,7 @@ export const ManBack: React.FC<{ t: number; look?: ManLook; walk?: number }> = (
 
 /** Side view facing right, detailed. fall 0..1: 0-0.4 knees buckle (kneel), 0.4-1 the body tips forward until he lies
  * face down towards the right. reach: arm forward 0..1. hold: "knife" in the hand. */
-export const ManSide: React.FC<{ t: number; look?: ManLook; walk?: number; fall?: number; reach?: number; hold?: "knife" }> = ({
+export const ManSide: React.FC<{ t: number; look?: ManLook; walk?: number; fall?: number; reach?: number; hold?: HoldProp }> = ({
   t,
   look = QAATIL,
   walk = 1,
@@ -569,6 +598,16 @@ export const ManSide: React.FC<{ t: number; look?: ManLook; walk?: number; fall?
           <path d="M486 560 L544 560" stroke={look.tunicD} strokeWidth={8} />
           <path d="M490 590 C480 620 486 650 512 660 C540 664 552 640 546 610 L540 590 Z" fill={look.skin} stroke={C.ink} strokeWidth={6} />
           <path d="M500 640 L498 668 M514 646 L514 676 M528 642 L530 670" stroke={C.ink} strokeWidth={4} strokeLinecap="round" />
+          {hold === "axe" && (
+            <g transform="translate(515 650)">
+              <Axe side={-1} />
+            </g>
+          )}
+          {(hold === "bucket" || hold === "bucket-empty") && (
+            <g transform={`translate(515 650) rotate(${armA})`}>
+              <Bucket fill={hold === "bucket" ? 0.7 : 0} />
+            </g>
+          )}
           {hold === "knife" && (
             <g transform="translate(515 640)">
               <rect x={-12} y={-10} width={24} height={60} fill="#4a2f2a" stroke={C.ink} strokeWidth={4} />
@@ -835,7 +874,7 @@ export const ARMS = {
 export type FullMood = { eye: number; brow: number; mouth: number; turn?: number; lookX?: number; lookY?: number; smile?: number };
 const CALM: FullMood = { eye: 0.8, brow: 0, mouth: 0 };
 
-const FullArm: React.FC<{ side: -1 | 1; p: ArmPose; look: ManLook; hold?: "knife" | "sword" }> = ({ side, p, look, hold }) => {
+const FullArm: React.FC<{ side: -1 | 1; p: ArmPose; look: ManLook; hold?: HoldProp }> = ({ side, p, look, hold }) => {
   const sx = side < 0 ? 352 : 648;
   const sh = side < 0 ? p.sh : -p.sh;
   const el = side < 0 ? p.el : -p.el;
@@ -867,6 +906,21 @@ const FullArm: React.FC<{ side: -1 | 1; p: ArmPose; look: ManLook; hold?: "knife
             <rect x={-22} y={14} width={44} height={10} fill={C.yel} stroke={C.ink} strokeWidth={3} />
           </g>
         )}
+        {hold === "axe" && (
+          <g transform={`translate(${sx} 668)`}>
+            <Axe side={side} />
+          </g>
+        )}
+        {hold === "bucket" && (
+          <g transform={`translate(${sx} 668)`}>
+            <Bucket fill={0.7} />
+          </g>
+        )}
+        {hold === "bucket-empty" && (
+          <g transform={`translate(${sx} 668)`}>
+            <Bucket fill={0} />
+          </g>
+        )}
         {hold === "sword" && (
           <g transform={`translate(${sx} 668)`}>
             <path d="M-12 20 L-4 340 L12 340 L12 20 Z" fill={C.moon} stroke={C.ink} strokeWidth={5} />
@@ -886,7 +940,7 @@ export const ManFull: React.FC<{
   mood?: FullMood;
   l?: ArmPose;
   r?: ArmPose;
-  holdR?: "knife" | "sword";
+  holdR?: HoldProp;
   walk?: number;
   sway?: number;
 }> = ({ t, kind = "qaatil", look = QAATIL, mood = CALM, l = ARMS.down, r = ARMS.down, holdR, walk = 0, sway = 0 }) => {
