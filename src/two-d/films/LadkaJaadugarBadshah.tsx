@@ -306,7 +306,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       const cam = camOn(f, 2380, 2425, anc(THR, "carpet_mid", FB), [0.3, -0.9, 1.45], [0, -1.0, 1.75]);
       return (
         <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
-          <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} flip p={pose(f, { armF: [10, 20], brow: -0.3 }, 3)} />
+          <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { armF: [10, 20], brow: -0.3 }, 3)} />
           <Person a={anc(THR, "carpet_r", FB)} metres={1.75} look={WAZ} p={pose(f, { kneel: snap(f, 2386, 10), armF: [10, 10], mouth: tWaz > 0.1 ? "open" : "smile" }, 21)} flip />
         </Shot>
       );
@@ -386,7 +386,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     const pt = snap(f, 232, 8);
     return (
       <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
-        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { armF: [40 + pt * 60, 10], armB: [10, 20], brow: -0.4, mouth: tKing > 0.1 ? "open" : "neutral" }, 3)} flip />
+        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { armF: [40 + pt * 60, 10], armB: [10, 20], brow: -0.4, mouth: tKing > 0.1 ? "open" : "neutral" }, 3)} />
         <Person a={anc(THR, "dais_r", FB)} metres={1.68} look={MAGI} p={pose(f, { armF: [50 + Math.sin(t * 3) * 10, 70], armB: [30, 60], lean: 8 }, 6)} flip />
         <g transform={`translate(${anc(THR, "dais_r", FB).x + 40} ${anc(THR, "dais_r", FB).y - 120})`}>
           <JaaduSmoke x={0} y={0} s={0.35} t={t} o={0.7} />
@@ -605,7 +605,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     const rise = snap(f, 1012, 10);
     return (
       <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
-        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} flip p={pose(f, { lean: -6 + rise * 14, armF: [10 + rise * 40, 20], brow: -0.8 }, 3)} />
+        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { lean: -6 + rise * 14, armF: [10 + rise * 40, 20], brow: -0.8 }, 3)} />
         <Person a={anc(THR, "carpet_r", FB)} metres={1.75} look={WAZ} back p={pose(f, { armF: [10, 10] }, 21)} />
         {[-1, 1].map((sd, i) => (
           <Person key={sd} a={at(anc(THR, sd < 0 ? "side_l" : "side_r", FB), 0, 0)} metres={1.8} look={SOL[i]} flip={sd > 0} p={pose(f, { armF: [20, 80], grip: true }, 30 + i)} holdF={spear(pose(f, { armF: [20, 80] }, 30 + i), SOL[i])} />
@@ -728,7 +728,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     const up2 = snap(f, 1496, 8);
     return (
       <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
-        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} flip p={pose(f, { lean: -12 * up2, armF: [20 + up2 * 70, 30], armB: [10 + up2 * 60, 30], mouth: up2 > 0.5 ? "open" : "neutral", brow: up2 > 0.5 ? 1 : -0.5 }, 3)} />
+        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { lean: -12 * up2, armF: [20 + up2 * 70, 30], armB: [10 + up2 * 60, 30], mouth: up2 > 0.5 ? "open" : "neutral", brow: up2 > 0.5 ? 1 : -0.5 }, 3)} />
         <Person a={lerpA(at(anc(THR, "carpet_near", FB), 0.8, 0), anc(THR, "carpet_r", FB), w)} metres={1.45} look={BOY} back behind={quiver} p={pose(f, { walk: w < 1 ? 1 : 0, step: f / 3, armF: [25, 15] }, 1)} />
       </Shot>
     );
@@ -747,7 +747,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     const pt = snap(f, 1658, 8);
     return (
       <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
-        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} flip p={pose(f, { lean: 14, armF: [10, 20], brow: -0.4 }, 3)} />
+        <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { lean: 14, armF: [10, 20], brow: -0.4 }, 3)} />
         <Person a={anc(THR, "carpet_r", FB)} metres={1.45} look={BOY} behind={quiver} p={pose(f, { armF: [20 + pt * 70, 0], mouth: tBoy > 0.1 ? "open" : "neutral" }, 1)} />
       </Shot>
     );
