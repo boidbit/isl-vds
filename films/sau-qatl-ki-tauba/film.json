@@ -29,6 +29,7 @@
   "assets": [
     "ink-kit",
     "sfx-heartbeat-slow",
+    "sfx-heartbeat",
     "sfx-whoosh",
     "sfx-boom",
     "sfx-scrape",
@@ -42,7 +43,10 @@
     "sfx-shimmer",
     "sfx-sand-thud",
     "sfx-thunder",
-    "sfx-rumble"
+    "sfx-rumble",
+    "sfx-impact",
+    "sfx-village-ambience",
+    "sfx-birds"
   ],
   "captionColor": "#f5c64f",
   "publish": {
@@ -89,7 +93,7 @@
     }
   },
   "thumbnail": {
-    "at": 40,
+    "at": 15,
     "text": {
       "ur": "99 qatl… maafi?",
       "en": "99 killed… forgiven?"
