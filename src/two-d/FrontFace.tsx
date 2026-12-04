@@ -178,6 +178,12 @@ export const MusafirFront: React.FC<{
               <path d="M 62 92 Q 54 112 44 124" fill="none" stroke="#f1ece4" strokeWidth={5} strokeLinecap="round" />
             </>
           )}
+          {/* hair strands in the beard (ink lines, like the reference) */}
+          <g fill="none" strokeLinecap="round" stroke={C.beardGrey ? "#aeb8c2" : "#00000055"} strokeWidth={3.4} opacity={0.9}>
+            <path d="M -86 40 Q -84 84 -58 112 M -66 30 Q -64 80 -40 118 M -44 56 Q -40 96 -20 130 M -22 62 Q -18 100 -4 140" />
+            <path d="M 86 40 Q 84 84 58 112 M 66 30 Q 64 80 40 118 M 44 56 Q 40 96 20 130 M 22 62 Q 18 100 4 140" />
+            <path d="M -30 74 Q -26 110 -10 146 M 30 74 Q 26 110 10 146 M 0 70 Q 2 110 0 150" />
+          </g>
         </g>
       )}
       {beard > 0 && C.beardStyle === "goatee" && (
@@ -230,11 +236,19 @@ export const MusafirFront: React.FC<{
       )}
       <path d={`M ${-72 + fx} ${browY + 6} Q ${-48 + fx} ${browY + arch} ${-22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
       <path d={`M ${72 + fx} ${browY + 6} Q ${48 + fx} ${browY + arch} ${22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
+      {/* painted detail: soft cheek shading + ink wrinkles that grow with age (reference style: bold ink lines on flat colour) */}
+      <g fill="none" stroke={C.skinShade} strokeLinecap="round" opacity={0.55} strokeWidth={4}>
+        <path d={`M ${fx - 88} 10 l 22 12 M ${fx - 90} 26 l 24 10 M ${fx - 86} 42 l 20 8`} />
+        <path d={`M ${fx + 88} 10 l -22 12 M ${fx + 90} 26 l -24 10 M ${fx + 86} 42 l -20 8`} />
+      </g>
       {(C.age ?? 0) > 0 && (
-        <g opacity={Math.min(1, C.age ?? 0)} fill="none" stroke={C.skinShade} strokeWidth={5} strokeLinecap="round">
-          <path d={`M ${fx - 50} -82 Q ${fx} -92 ${fx + 50} -82 M ${fx - 38} -70 Q ${fx} -77 ${fx + 38} -70`} />
-          <path d={`M ${fx - 82} -18 l -14 -6 M ${fx - 82} -8 l -14 4 M ${fx + 82} -18 l 14 -6 M ${fx + 82} -8 l 14 4`} />
-          <path d={`M ${fx - 34} 34 Q ${fx - 44} 52 ${fx - 36} 66 M ${fx + 34} 34 Q ${fx + 44} 52 ${fx + 36} 66`} />
+        <g opacity={Math.min(0.85, 0.3 + (C.age ?? 0) * 0.5)} fill="none" stroke="#3b1d12" strokeWidth={2.4 + (C.age ?? 0) * 1.1} strokeLinecap="round">
+          <path d={`M ${fx - 54} -84 Q ${fx} -96 ${fx + 54} -84 M ${fx - 44} -72 Q ${fx} -80 ${fx + 44} -72 M ${fx - 34} -60 Q ${fx} -66 ${fx + 34} -60`} />
+          <path d={`M ${fx - 8} -58 q -4 14 2 24 M ${fx + 8} -58 q 4 14 -2 24`} />
+          <path d={`M ${fx - 84} -20 l -16 -8 M ${fx - 84} -8 l -17 2 M ${fx - 82} 4 l -14 10 M ${fx + 84} -20 l 16 -8 M ${fx + 84} -8 l 17 2 M ${fx + 82} 4 l 14 10`} />
+          <path d={`M ${fx - 66} 30 Q ${fx - 46} 44 ${fx - 24} 32 M ${fx + 24} 32 Q ${fx + 46} 44 ${fx + 66} 30`} />
+          <path d={`M ${fx - 40} 36 Q ${fx - 52} 56 ${fx - 40} 72 M ${fx + 40} 36 Q ${fx + 52} 56 ${fx + 40} 72`} />
+          <path d={`M ${fx - 70} 56 q 8 18 4 34 M ${fx + 70} 56 q -8 18 -4 34`} opacity={0.6} />
         </g>
       )}
       {C.headwear === "turban" && (
@@ -306,7 +320,17 @@ export const MusafirFront: React.FC<{
         </g>
         {/* neck + head */}
         <path d="M -46 -270 L -48 -214 Q 0 -192 48 -214 L 46 -270 Z" fill={C.skinShade} {...st} strokeWidth={4} />
-        {head}
+        <defs>
+          <filter id="paintInk" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed={1 + (Math.floor(p.t * 6) % 3)} result="w" />
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="g" />
+            <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 1.7 -0.78" result="ga" />
+            <feComposite in="ga" in2="d" operator="in" result="gin" />
+            <feMerge><feMergeNode in="d" /><feMergeNode in="gin" /></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#paintInk)">{head}</g>
         {/* arms */}
         {p.hands === "dua" && (
           <g>

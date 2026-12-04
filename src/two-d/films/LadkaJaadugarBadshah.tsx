@@ -34,11 +34,11 @@ import plainWideJ from "../../../public/plates/ladka-jaadugar-badshah/plain_wide
 import plainKingJ from "../../../public/plates/ladka-jaadugar-badshah/plain_king.json";
 
 // ------------------------------------------------------------------ cast
-const KING = LOOKS.badshah;
-const MAGI = LOOKS.jaadugar;
-const MONK = LOOKS.raahib;
-const WAZ = LOOKS.wazir;
-const WAZ_BLIND = { ...LOOKS.wazir, blind: 1 };
+const KING = { ...LOOKS.badshah, age: 0.55 };
+const MAGI = { ...LOOKS.jaadugar, age: 1 };
+const MONK = { ...LOOKS.raahib, age: 1.1 };
+const WAZ = { ...LOOKS.wazir, age: 0.6 };
+const WAZ_BLIND = { ...WAZ, blind: 1 };
 const BOY = LOOKS.ladka;
 const SOL = [LOOKS.sipahi1, LOOKS.sipahi2, LOOKS.sipahi3];
 const FOLK = [LOOKS.kisan, LOOKS.raahgir, LOOKS.mazdoor, LOOKS.hammal, LOOKS.aurat, LOOKS.mallah];
@@ -106,7 +106,9 @@ type C3 = [number, number, number];
 const camAt = (f: number, a: number, b: number, c0: C3, c1: C3, shakeAt?: number, shakeAmp = 3): Cam => {
   const k = Easing.inOut(Easing.quad)(k01(f, a, b));
   const sh = shakeAt !== undefined && f >= shakeAt && f < shakeAt + 14 ? Math.sin((f - shakeAt) * 2.6) * (14 - (f - shakeAt)) * shakeAmp : 0;
-  return pcam(mix(c0[0], c1[0], k) + sh, mix(c0[1], c1[1], k) + sh * 0.6, mix(c0[2], c1[2], k));
+  // owner 2026-12-04: no zoom in / zoom out; the camera travels sideways (a slow truck, direction by shot) with only a hint of zoom
+  const dir = Math.floor(a / 7) % 2 ? 1 : -1;
+  return pcam(mix(c0[0], c1[0], k) + sh + dir * (k - 0.5) * 150, mix(c0[1], c1[1], k) + sh * 0.6, c0[2] + (c1[2] - c0[2]) * k * 0.3);
 };
 /** Camera move framed on a plate anchor: [dx m, dy m (up = negative), zoom] at the start and end. */
 const camOn = (f: number, a: number, b: number, an: PlateAnchor, c0: C3, c1: C3, shakeAt?: number, shakeAmp = 3): Cam =>
@@ -206,14 +208,14 @@ const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mo
   // The face keeps living: blink, eye darts, brow flicker on top of the given pose.
   const k = kf(f, [[a, 0], [b, 1]], lin);
   const e = k * k * (3 - 2 * k);
-  const punch = 1 + (1 - easeBack(k01(f, a, a + 6))) * -0.09;
-  const s = mix(push[0] * 0.93, push[1] * 1.1, e) * punch;
+  const punch = 1;
+  const s = mix(push[0], push[0] * 1.04, e) * punch;
   const breath = 1 + Math.sin(f / 8) * 0.009;
   const sh = shake * Math.sin(f * 2.3) * 8;
   const seed = (a * 7) % 13;
   const sway = Math.sin(f / 17 + seed) * 7;
-  const rollDeg = swing * (-2.2 + 4.4 * e) + Math.sin(f / 23 + seed) * 0.5;
-  const slideX = swing * (1 - e) * 150; // arrives from the side
+  const rollDeg = swing * (-1 + 2 * e) + Math.sin(f / 23 + seed) * 0.5;
+  const slideX = swing * (1 - e) * 120 - swing * e * 40; // arrives from the side
   const blinkPhase = (f + seed * 11) % 66;
   const blink = blinkPhase < 4 ? 1 - Math.sin((blinkPhase / 4) * Math.PI) * 0.92 : 1;
   const dart = Math.sin(f / 9 + seed * 2) * Math.sin(f / 31 + seed) * 0.35;
@@ -222,7 +224,7 @@ const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mo
   return (
     <>
       <g transform={`rotate(${rollDeg * 0.6} ${VW / 2} ${VH / 2})`}>
-        <Shot plate={plate} mood={mood} cam={pcam(bg[0] - swing * e * 130, bg[1], bg[2] * (1 + e * 0.1))} blur={plate.includes("cu") ? 0 : 5} />
+        <Shot plate={plate} mood={mood} cam={pcam(bg[0] - swing * (e - 0.5) * 380, bg[1], bg[2])} blur={plate.includes("cu") ? 0 : 5} />
         <g transform={`translate(${x + slideX + Math.sin(f / 40) * 8 + sh + sway} ${1560 + sh * 0.5}) scale(${breath})`}>
           <MusafirFront x={0} y={0} s={s} look={look} pose={pose} light="l" />
         </g>
@@ -238,6 +240,17 @@ const Close: React.FC<{ f: number; a: number; b: number; plate: string; mood: Mo
       </g>
       {fg}
     </>
+  );
+};
+/** Medium two-shot in the throne room (replaces a talking-head close-up): the camera slides along the carpet from one person to
+ *  the other, parallax from the plate, nobody is cropped to a face. pan = camera x in metres (from, to) around carpet_mid. */
+const Duo: React.FC<{ f: number; a: number; b: number; other: Partial<Look>; pan: [number, number]; kTalk?: number; oTalk?: number; brow?: number }> = ({ f, a, b, other, pan, kTalk = 0, oTalk = 0, brow = 0 }) => {
+  const cam = camOn(f, a, b, anc(THR, "carpet_mid", FB), [pan[0], -0.8, 1.7], [pan[1], -0.8, 1.7], undefined, 3);
+  return (
+    <Shot plate="throne" mood="hall" cam={cam} fg={<Fg f={f} embers />}>
+      <Person a={anc(THR, "dais_l", FB)} metres={1.75} look={KING} p={pose(f, { armF: [10 + kTalk * 30, 20], brow: -0.4 + brow * 0.2, mouth: kTalk > 0.1 ? "open" : "neutral", lean: kTalk * 3 }, 3)} />
+      <Person a={anc(THR, "carpet_r", FB)} metres={1.75} look={other} flip p={pose(f, { armF: [10 + oTalk * 40, 10], brow, mouth: oTalk > 0.1 ? "open" : "neutral", lean: oTalk * 4 }, 21)} />
+    </Shot>
   );
 };
 const Fg: React.FC<{ f: number; leaves?: boolean; dust?: boolean; birds?: boolean; embers?: boolean; rain?: boolean }> = ({ f, leaves, dust = true, birds, embers, rain }) => {
@@ -311,7 +324,7 @@ const ShotAt: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
         </Shot>
       );
     }
-    if (f < 2470) return <Close f={f} a={2425} b={2470} plate="hall_cu" mood="hall" look={WAZ} ots={KING} p={fp(f, { brow: 0.5, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.1]} />;
+    if (f < 2470) return <Duo f={f} a={2425} b={2470} other={WAZ} oTalk={tWaz} pan={[-0.3, 1.1]} brow={0.4} />;
     if (f < 2505) {
       // s5b: the king's guards take the minister (nothing more is shown)
       const cam = camOn(f, 2470, 2505, anc(HALL, "carpet_mid", FB), [0.6, -0.9, 1.3], [0.8, -1.0, 1.5]);
@@ -614,10 +627,10 @@ const ShotAt: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     );
   }
   if (f < 1075) {
-    return <Close f={f} a={1040} b={1075} plate="throne_cu" mood="hall" look={KING} ots={WAZ} p={fp(f, { brow: -1, talk: tKing, mouth: "open", eyeOpen: 0.7, lookX: 0.2, tilt: -5 }, 3)} push={[1.95, 2.15]} />;
+    return <Duo f={f} a={1040} b={1075} other={WAZ} kTalk={tKing} pan={[0.9, -0.3]} brow={-0.9} />;
   }
   if (f < 1130) {
-    return <Close f={f} a={1075} b={1130} plate="hall_cu" mood="hall" look={WAZ} ots={KING} p={fp(f, { brow: 0.3, talk: tWaz, mouth: tWaz > 0.05 ? "open" : "smile", lookX: -0.2, lookY: -0.1 }, 21)} push={[1.9, 2.05]} />;
+    return <Duo f={f} a={1075} b={1130} other={WAZ} oTalk={tWaz} pan={[-0.2, 1.1]} brow={0.3} />;
   }
   if (f < 1170) {
     // the king points: guards close in (nothing more is shown)
@@ -739,7 +752,7 @@ const ShotAt: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     return <Close f={f} a={S7} b={1575} plate="throne_cu" mood="hall" look={KING} p={fp(f, { brow: 1, wide: 0.9, mouth: "open", lookX: 0.1, eyeOpen: 1 }, 3)} push={[1.95, 2.2]} />;
   }
   if (f < 1650) {
-    return <Close f={f} a={1575} b={1650} plate="hall_cu" mood="hall" look={BOY} p={fp(f, { brow: 0.1, talk: tBoy, mouth: "open", lookX: 0.35, lookY: -0.15 }, 1)} push={f < 1612 ? [1.85, 1.95] : [2.1, 2.2]} />;
+    return <Duo f={f} a={1575} b={1650} other={BOY} oTalk={tBoy} pan={[-0.2, 1.1]} brow={0.1} />;
   }
   if (f < 1700) {
     // wide: the boy points out to the plain; the king listens, leaning in
@@ -843,24 +856,52 @@ const ShotAt: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   );
 };
 
-/** Fly-through cut (no whip): the camera dives into an object of the old shot (focus x,y as screen fractions)
- *  while the new shot opens out of the same spot, so one object turns into the next. */
-const THROUGH: [number, number, number][] = [[32, 0.5, 0.62], [62, 0.5, 0.5], [128, 0.5, 0.45], [270, 0.5, 0.55], [315, 0.5, 0.55]];
-const TW = 11;
+/** Random camera cuts (owner 2026-12-04): every cut is a camera move between the two shots, never a flash. The type, direction and
+ *  length are picked per cut from a fixed seed: pan left / right / up / down (both shots slide as one belt, directional motion
+ *  blur) or a dive into an object (zoom through). Only the cut frames are listed; the shots themselves are in ShotAt. */
+const CUT_FRAMES = [32, 62, 128, 270, 315, 2300, 2380, 2425, 2470, 2505, 2540, S2, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
+const rnd = (c: number, n: number) => (((Math.imul(c + 17 * n, 2654435761) >>> 0) % 1000) / 1000);
+const cutOf = (f: number) => {
+  for (const c of CUT_FRAMES) {
+    const len = 8 + Math.floor(rnd(c, 2) * 7);
+    if (f >= c && f < c + len) {
+      const h = rnd(c, 1);
+      const type = h < 0.22 ? "push" : h < 0.5 ? "L" : h < 0.78 ? "R" : h < 0.9 ? "U" : "D";
+      return { c, len, type, fx: 0.35 + rnd(c, 3) * 0.3, fy: 0.4 + rnd(c, 4) * 0.2 };
+    }
+  }
+  return null;
+};
 const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
-  const w = THROUGH.find(([c]) => f >= c && f < c + TW);
+  const w = cutOf(f);
   if (!w) return <ShotAt f={f} ctx={ctx} />;
-  const [c, fx, fy] = w;
-  const k = (f - c + 1) / TW;
-  const px = fx * VW;
-  const py = fy * VH;
-  const zo = 1 + Easing.in(Easing.cubic)(k) * 2.2;
-  const zi = 0.55 + Easing.out(Easing.cubic)(k) * 0.45;
-  const about = (s: number) => `translate(${px} ${py}) scale(${s}) translate(${-px} ${-py})`;
+  const { c, len, type } = w;
+  const k = (f - c + 1) / len;
+  const e = Easing.inOut(Easing.cubic)(k);
+  const sp = Math.sin(Math.PI * k); // speed bump: blur is strongest mid-move
+  if (type === "push") {
+    const px = w.fx * VW;
+    const py = w.fy * VH;
+    const about = (s: number) => `translate(${px} ${py}) scale(${s}) translate(${-px} ${-py})`;
+    return (
+      <>
+        <g transform={about(1 + Easing.in(Easing.cubic)(k) * 1.8)} style={{ filter: `blur(${(k * 12).toFixed(1)}px)` }}><ShotAt f={c - 1} ctx={ctx} /></g>
+        <g transform={about(0.6 + Easing.out(Easing.cubic)(k) * 0.4)} opacity={Math.min(1, k * 1.7)} style={{ filter: `blur(${((1 - k) * 8).toFixed(1)}px)` }}><ShotAt f={f} ctx={ctx} /></g>
+      </>
+    );
+  }
+  const dx = type === "L" ? -1 : type === "R" ? 1 : 0; // camera moves this way, the picture slides the other way
+  const dy = type === "U" ? -1 : type === "D" ? 1 : 0;
+  const mb = `${Math.abs(dx) * sp * 22} ${Math.abs(dy) * sp * 22}`;
   return (
     <>
-      <g transform={about(zo)} style={{ filter: `blur(${(k * 14).toFixed(1)}px)` }}><ShotAt f={c - 1} ctx={ctx} /></g>
-      <g transform={about(zi)} opacity={Math.min(1, k * 1.7)} style={{ filter: `blur(${((1 - k) * 10).toFixed(1)}px)` }}><ShotAt f={f} ctx={ctx} /></g>
+      <defs>
+        <filter id="camblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={mb} /></filter>
+      </defs>
+      <g filter="url(#camblur)">
+        <g transform={`translate(${-dx * e * VW} ${-dy * e * VH})`}><ShotAt f={c - 1} ctx={ctx} /></g>
+        <g transform={`translate(${dx * (1 - e) * VW} ${dy * (1 - e) * VH})`}><ShotAt f={f} ctx={ctx} /></g>
+      </g>
     </>
   );
 };
@@ -868,7 +909,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
 // ------------------------------------------------------------------ overlay (screen space)
 const fade = (f: number, a: number, b: number, c: number, d: number) => interpolate(f, [a, b, c, d], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const up = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-const WHIPS = [2300, 2380, 2425, 2470, 2505, 2540, S2, S3, 495, S4, 825, 900, S5, 1130, 1210, S6, 1380, 1470, 1575, 1700, S8, 1935, 2030];
+const WHIPS: number[] = []; // (old whip flashes are replaced by the random camera cuts above)
 const FLASHES = [96, 162, 630, 684, 905, 1337, 1872, 1890, 2080];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const t = f / 30;
