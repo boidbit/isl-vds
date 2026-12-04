@@ -1,0 +1,267 @@
+{
+  "id": "jahaz-ka-suraakh",
+  "title": "Jahaz Ka Suraakh",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 2493",
+      "Sahih al-Bukhari 2686"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, gripping Hindi storyteller, FAST like a thriller YouTube Short with no slow gaps; mysterious and tense at the start, plain and warm in the setup, tired when he tells of the climbing for water, calm and reasonable when he quotes the lower people's idea, alarmed and loud when he quotes 'tumhe kya ho gaya hai?', pleading when he quotes the man's answer, dark and urgent at the drowning, relieved and warm at 'sab bhi', reverent at the Prophet; the last question soft and slow; never robotic",
+        "styleEn": "deep, gripping English storyteller, FAST like a thriller YouTube Short with no slow gaps; mysterious and tense at the start, plain and warm in the setup, tired when he tells of the climbing for water, calm and reasonable when he quotes the lower people's idea, alarmed and loud when he quotes 'What is wrong with you?', pleading when he quotes the man's answer, dark and urgent at the drowning, relieved and warm at 'so is everyone', reverent at the Prophet; the last question soft and slow; never robotic"
+      }
+    },
+    "tempo": {
+      "ur": 1.2,
+      "en": 1.12
+    }
+  },
+  "assets": [
+    "ink-kit",
+    "sfx-sea-waves",
+    "sfx-sea-bed",
+    "sfx-boat-creak",
+    "sfx-seagulls",
+    "sfx-axe-chop",
+    "sfx-step",
+    "sfx-strain",
+    "sfx-splash",
+    "sfx-drip",
+    "sfx-crowd-gasps",
+    "sfx-heartbeat",
+    "sfx-rumble",
+    "sfx-wind",
+    "sfx-chime",
+    "sfx-shimmer"
+  ],
+  "captionColor": "#f5c64f",
+  "publish": {
+    "ur": {
+      "title": "Beech samundar… usne apni hi kashti mein suraakh kyun kiya? 😨",
+      "alts": [
+        "Ek kulhadi, ek kashti… aur sab ki jaan khatre mein",
+        "Upar wale chup rehte to kya hota? Aakhir tak dekhna…"
+      ],
+      "description": "Samundar ke beech ek bhari kashti… aur neeche ek aadmi ne kulhadi utha li. Uske paas ek wajah thi, aur upar walon ke paas sirf ek pal.\nAage kya hua… aakhir tak dekhiye.\n\n💬 Aur aap… kya kabhi galat dekh kar chup rahe?\n\n📖 Reference: Sahih al-Bukhari 2493 https://sunnah.com/bukhari:2493 · Sahih al-Bukhari 2686 https://sunnah.com/bukhari:2686\nRasoolullah ﷺ ne Allah ki hadon par qaayam rehne walon aur unhe todne walon ki misaal ek kashti se di: galat karne wale ko roka jaaye to sab bachte hain, chhod diya jaaye to sab doobte hain.\n(Kahani ki tasveeren tasawwur par mabni hain; Hadith ka hissa bilkul wahi hai.)\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#IslamicShorts",
+        "#Kashti",
+        "#AmrBilMaroof",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#IslamicKahani",
+        "#Muslim"
+      ]
+    },
+    "en": {
+      "title": "In the middle of the sea… why did he cut a hole in his own boat? 😨",
+      "alts": [
+        "One axe, one ship… and every life at stake",
+        "What if those above stayed silent? Watch till the end…"
+      ],
+      "description": "A crowded ship in the middle of the sea… and down below, a man picked up an axe. He had a reason, and the people above had only a moment.\nWhat happened next… watch till the end.\n\n💬 And you… ever stayed silent when you saw wrong?\n\n📖 Reference: Sahih al-Bukhari 2493 https://sunnah.com/bukhari:2493 · Sahih al-Bukhari 2686 https://sunnah.com/bukhari:2686\nThe Prophet ﷺ compared those who keep to Allah's limits and those who break them to people on one ship: stop the wrongdoer and all are saved, leave him and all drown.\n(The pictures are imagined; the Hadith part is exact.)\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#IslamicShorts",
+        "#Parable",
+        "#EnjoinGood",
+        "#IslamicCartoon",
+        "#IslamicKidsStories",
+        "#Muslim",
+        "#Ship"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 20,
+    "text": {
+      "ur": "Kashti mein suraakh?!",
+      "en": "A hole… on purpose?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Beech samundar… ek aadmi apni hi kashti mein kulhadi se suraakh kar raha tha.",
+          "voiceText": "बीच समंदर… एक आदमी अपनी ही कश्ती में कुल्हाड़ी से सुराख़ कर रहा था।",
+          "en": {
+            "text": "In the middle of the sea… a man was cutting a hole in his own boat with an axe."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur woh pagal nahi tha.",
+          "voiceText": "और वह पागल नहीं था।",
+          "en": {
+            "text": "And he was not mad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-kashti",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek badi kashti thi, musafiron se bhari.",
+          "voiceText": "एक बड़ी कश्ती थी, मुसाफ़िरों से भरी।",
+          "en": {
+            "text": "It was a big ship, full of travellers."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Jagah ke liye qur'a daala gaya: kuch upar baithe… kuch neeche.",
+          "voiceText": "जगह के लिए क़ुरआ डाला गया: कुछ ऊपर बैठे… कुछ नीचे।",
+          "en": {
+            "text": "They drew lots for their places: some sat on the upper deck… some below."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-paani",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Neeche walon ko paani ke liye baar baar upar jaana padta… aur upar wale pareshaan hote.",
+          "voiceText": "नीचे वालों को पानी के लिए बार बार ऊपर जाना पड़ता… और ऊपर वाले परेशान होते।",
+          "en": {
+            "text": "Those below had to climb up again and again for water… and it troubled the people above."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-khayal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "To neeche walon ne kaha: hum apne hi hisse mein suraakh kar lete hain… upar walon ko takleef nahi denge.",
+          "voiceText": "तो नीचे वालों ने कहा: हम अपने ही हिस्से में सुराख़ कर लेते हैं… ऊपर वालों को तकलीफ़ नहीं देंगे।",
+          "en": {
+            "text": "So those below said: let's make a hole in our own part… and spare the people above any trouble."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-kulhadi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek ne kulhadi uthayi.",
+          "voiceText": "एक ने कुल्हाड़ी उठाई।",
+          "en": {
+            "text": "One of them picked up an axe."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Upar wale daude aaye: Tumhe kya ho gaya hai?",
+          "voiceText": "ऊपर वाले दौड़े आए: तुम्हें क्या हो गया है?",
+          "en": {
+            "text": "The people above came running: What is wrong with you?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-jawab",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne kaha: Meri wajah se tumhe bahut takleef hoti thi… aur mujhe paani chahiye.",
+          "voiceText": "उसने कहा: मेरी वजह से तुम्हें बहुत तकलीफ़ होती थी… और मुझे पानी चाहिए।",
+          "en": {
+            "text": "He said: You've been troubled so much because of me… and I need water."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-chhod-do",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ab faisla upar walon ke haath mein tha.",
+          "voiceText": "अब फ़ैसला ऊपर वालों के हाथ में था।",
+          "en": {
+            "text": "Now the choice was in the hands of those above."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Agar use chhod diya… to woh bhi doobega, aur saari kashti bhi.",
+          "voiceText": "अगर उसे छोड़ दिया… तो वह भी डूबेगा, और सारी कश्ती भी।",
+          "en": {
+            "text": "If they leave him… he drowns, and the whole ship with him."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-rok-lo",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur agar uska haath rok liya… to woh bhi bachega, aur sab bhi.",
+          "voiceText": "और अगर उसका हाथ रोक लिया… तो वह भी बचेगा, और सब भी।",
+          "en": {
+            "text": "But if they hold back his hand… he is saved, and so is everyone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-ending",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Yeh misaal khud Rasoolullah ﷺ ne di thi… un logon ki, jo Allah ki hadon par qaayam hain, aur jo unhe todte hain.",
+          "voiceText": "यह मिसाल ख़ुद रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने दी थी… उन लोगों की, जो अल्लाह की हदों पर क़ायम हैं, और जो उन्हें तोड़ते हैं।",
+          "en": {
+            "text": "The Prophet ﷺ himself gave this example… of those who keep to Allah's limits, and those who break them.",
+            "voiceText": "The Prophet, peace be upon him, himself gave this example… of those who keep to Allah's limits, and those who break them."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kya kabhi galat dekh kar chup rahe?",
+          "voiceText": "और आप… क्या कभी ग़लत देख कर चुप रहे?",
+          "en": {
+            "text": "And you… ever stayed silent when you saw wrong?"
+          }
+        }
+      ],
+      "subtitleMax": 0.75
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ]
+}
