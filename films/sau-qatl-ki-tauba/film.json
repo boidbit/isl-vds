@@ -1,0 +1,279 @@
+{
+  "id": "sau-qatl-ki-tauba",
+  "title": "Sau Qatl Ki Tauba",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 2766",
+      "Sahih al-Bukhari 3470"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "deep, gripping Hindi storyteller, FAST like a thriller YouTube Short with no slow gaps; dark and tense at the start, cold when he quotes the monk's 'nahi', hopeful when he quotes the scholar's 'haan', heavy and quiet at the death, awed at the measuring, warm and moved at 'maaf kar diya gaya'; the last question soft and slow; never robotic",
+        "styleEn": "deep, gripping English storyteller, FAST like a thriller YouTube Short with no slow gaps; dark and tense at the start, cold when he quotes the monk's 'No', hopeful when he quotes the scholar's 'Yes', heavy and quiet at the death, awed at the measuring, warm and moved at 'he was forgiven'; the last question soft and slow; never robotic"
+      }
+    },
+    "tempo": {
+      "ur": 1.2,
+      "en": 1.12
+    }
+  },
+  "assets": [
+    "ink-kit",
+    "sfx-heartbeat-slow",
+    "sfx-whoosh",
+    "sfx-boom",
+    "sfx-scrape",
+    "sfx-breeze",
+    "sfx-step-sand",
+    "sfx-crickets",
+    "sfx-door",
+    "sfx-fire-crackle",
+    "sfx-wind",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-sand-thud",
+    "sfx-thunder",
+    "sfx-rumble"
+  ],
+  "captionColor": "#f5c64f",
+  "publish": {
+    "ur": {
+      "title": "99 qatl kiye… phir poocha: kya meri tauba ho sakti hai? 😨",
+      "alts": [
+        "Sau qatl ke baad bhi maafi? Aakhir tak dekhna…",
+        "Ek qaatil, ek sawaal… aur zameen ka faisla"
+      ],
+      "description": "Usne 99 insaanon ki jaan li thi. Phir ek din uske dil mein ek sawaal jaaga… kya mere liye bhi koi raasta hai?\nWoh jawab dhoondhne nikla… aur aage jo hua, woh aapko hairaan kar dega.\n\n💬 Aur aap… kya abhi bhi sochte hain ki bahut der ho gayi?\n\n📖 Reference: Sahih Muslim 2766 https://sunnah.com/muslim:2766 · Sahih al-Bukhari 3470 https://sunnah.com/bukhari:3470\nRasoolullah ﷺ ne bataya ki sau qatl karne wala tauba ke raaste par nikla, raaste mein maut aa gayi, aur Allah ne use maaf kar diya.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Tauba",
+        "#Repentance",
+        "#IslamicShorts",
+        "#AllahKiRehmat",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#IslamicKahani",
+        "#Muslim"
+      ]
+    },
+    "en": {
+      "title": "He killed 99 people… then asked: can I still repent? 😨",
+      "alts": [
+        "Forgiven after 100 murders? Watch till the end…",
+        "One killer, one question… and the land decided"
+      ],
+      "description": "He had taken 99 lives. Then one day a question woke in his heart… is there any way back for me?\nHe set out to find the answer… and what happened next will stun you.\n\n💬 And you… do you still think it's too late?\n\n📖 Reference: Sahih Muslim 2766 https://sunnah.com/muslim:2766 · Sahih al-Bukhari 3470 https://sunnah.com/bukhari:3470\nThe Prophet ﷺ told of a man who killed a hundred people, set out to repent, died on the way, and Allah forgave him.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Repentance",
+        "#Tawbah",
+        "#IslamicShorts",
+        "#AllahsMercy",
+        "#IslamicCartoon",
+        "#IslamicKidsStories",
+        "#Forgiveness"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 40,
+    "text": {
+      "ur": "99 qatl… maafi?",
+      "en": "99 killed… forgiven?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne ninnyanve insaanon ka qatl kiya tha…",
+          "voiceText": "उसने निन्यानवे इंसानों का क़त्ल किया था…",
+          "en": {
+            "text": "He had killed ninety-nine people…"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir bhi ek din usne poocha: kya meri tauba ho sakti hai?",
+          "voiceText": "फिर भी एक दिन उसने पूछा: क्या मेरी तौबा हो सकती है?",
+          "en": {
+            "text": "And yet one day, he asked: can I still repent?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-raahib",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh ek raahib ke paas pahuncha. Raahib ne kaha: nahi.",
+          "voiceText": "वह एक राहिब के पास पहुँचा। राहिब ने कहा: नहीं।",
+          "en": {
+            "text": "He went to a monk. The monk said: No."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur usne raahib ko bhi maar diya… poore sau.",
+          "voiceText": "और उसने राहिब को भी मार दिया… पूरे सौ।",
+          "en": {
+            "text": "So he killed the monk too… a full hundred."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-aalim",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lekin uske dil ka sawaal zinda tha. Woh poochta raha… aur ek aalim ne kaha: haan!",
+          "voiceText": "लेकिन उसके दिल का सवाल ज़िंदा था। वह पूछता रहा… और एक आलिम ने कहा: हाँ!",
+          "en": {
+            "text": "But the question in his heart stayed alive. He kept asking… until a scholar said: Yes!"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Tumhare aur tauba ke beech kaun aa sakta hai? Us basti mein jao jahan log Allah ki ibaadat karte hain, aur apni zameen par wapas mat aana.",
+          "voiceText": "तुम्हारे और तौबा के बीच कौन आ सकता है? उस बस्ती में जाओ जहाँ लोग अल्लाह की इबादत करते हैं, और अपनी ज़मीन पर वापस मत आना।",
+          "en": {
+            "text": "Who can stand between you and repentance? Go to the town where people worship Allah, and never go back to your own land."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-safar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh chal pada. Lekin aadhe raaste mein hi maut ne use aa pakda.",
+          "voiceText": "वह चल पड़ा। लेकिन आधे रास्ते में ही मौत ने उसे आ पकड़ा।",
+          "en": {
+            "text": "He set out. But halfway there, death caught up with him."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Girte girte bhi usne apna seena us basti ki taraf mod diya.",
+          "voiceText": "गिरते गिरते भी उसने अपना सीना उस बस्ती की तरफ़ मोड़ दिया।",
+          "en": {
+            "text": "Even as he fell, he turned his chest toward that town."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-jhagda",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ab rehmat ke farishte aur azaab ke farishte uske baare mein jhagadne lage.",
+          "voiceText": "अब रहमत के फ़रिश्ते और अज़ाब के फ़रिश्ते उसके बारे में झगड़ने लगे।",
+          "en": {
+            "text": "Then the angels of mercy and the angels of punishment argued over him."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ek ne kaha: yeh tauba karke aaya tha. Doosre ne kaha: isne kabhi koi neki nahi ki.",
+          "voiceText": "एक ने कहा: यह तौबा करके आया था। दूसरे ने कहा: इसने कभी कोई नेकी नहीं की।",
+          "en": {
+            "text": "One side said: he came repenting. The other said: he never did a single good deed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-naap",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tab Allah ne nek basti ko hukm diya: qareeb aa jaa… aur doosri ko: door ho jaa.",
+          "voiceText": "तब अल्लाह ने नेक बस्ती को हुक्म दिया: क़रीब आ जा… और दूसरी को: दूर हो जा।",
+          "en": {
+            "text": "Then Allah commanded the good town: come closer… and the other: move away."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir hukm hua: dono taraf zameen naapo.",
+          "voiceText": "फिर हुक्म हुआ: दोनों तरफ़ ज़मीन नापो।",
+          "en": {
+            "text": "Then came the command: measure the land on both sides."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-baalisht",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh nek basti se sirf ek baalisht zyada qareeb nikla…",
+          "voiceText": "वह नेक बस्ती से सिर्फ़ एक बालिश्त ज़्यादा क़रीब निकला…",
+          "en": {
+            "text": "He was closer to the good town by just one hand-span…"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur use maaf kar diya gaya.",
+          "voiceText": "और उसे माफ़ कर दिया गया।",
+          "en": {
+            "text": "And he was forgiven."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-ending",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Yeh kissa khud Rasoolullah ﷺ ne sunaya tha.",
+          "voiceText": "यह क़िस्सा ख़ुद रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने सुनाया था।",
+          "en": {
+            "text": "The Prophet ﷺ himself told this story.",
+            "voiceText": "The Prophet, peace be upon him, himself told this story."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kya abhi bhi sochte hain ki bahut der ho gayi?",
+          "voiceText": "और आप… क्या अभी भी सोचते हैं कि बहुत देर हो गई?",
+          "en": {
+            "text": "And you… do you still think it's too late?"
+          }
+        }
+      ],
+      "subtitleMax": 0.75
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ]
+}

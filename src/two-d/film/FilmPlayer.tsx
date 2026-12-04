@@ -146,7 +146,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
               fontWeight: 900,
               fontSize: 78,
               lineHeight: 1.15,
-              color: line?.speaker === "narrator" ? "#ffffff" : "#ffe066",
+              color: line?.speaker === "narrator" ? (film.captionColor ?? "#ffffff") : "#ffe066",
               WebkitTextStroke: "10px #1d120a",
               paintOrder: "stroke fill",
               textShadow: "0 8px 18px rgba(0,0,0,0.45)",
