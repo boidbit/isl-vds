@@ -3,7 +3,7 @@
 // post stack (depth of field, bloom, ACES, colour) and small helpers (contact shadow, canvas textures).
 // Everything is driven by the frame number: no clock, no unseeded random, R3F's own loop does not run in Remotion.
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { AbsoluteFill } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -98,6 +98,9 @@ export const PostFX: React.FC<{ focus: V3; range: number; bloom?: number; satura
     composer.addPass(new PP.EffectPass(camera, bl, tone, hue, bc, smaa));
     return { composer, dof };
   }, [gl, scene, camera, bloom, saturation, contrast, brightness]);
+  // free the old composer's GPU buffers when a prop change builds a new one (a per-frame change used to leak until
+  // the WebGL context was lost: "Cannot read properties of null (reading 'alpha')")
+  useEffect(() => () => fx.composer.dispose(), [fx]);
   const size = gl.getSize(new THREE.Vector2());
   fx.composer.setSize(size.x, size.y, false);
   fx.dof.target!.set(...focus);

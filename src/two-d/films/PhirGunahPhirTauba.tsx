@@ -253,7 +253,7 @@ const World: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       {actorsAt(f, ctx).map((a) => (
         <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.24} />
       ))}
-      <PostFX focus={focus} range={range} bloom={0.55} saturation={0.08} contrast={0.06} brightness={0.03 + dawn * 0.04} />
+      <PostFX focus={focus} range={range} bloom={0.55} saturation={0.08} contrast={0.06} brightness={0.04} />
     </>
   );
 };
