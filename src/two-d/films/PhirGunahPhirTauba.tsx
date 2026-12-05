@@ -95,13 +95,13 @@ const flameAt = (f: number) => {
 // ------------------------------------------------------------------ cameras (one per shot, 3D and cut-outs share it)
 type Seg = [number, number, Shot, Shot];
 const HOOK_A: Shot = { pos: [1.4, 0.35, -6.5], at: [-0.4, 0.05, -2.5], fov: 44 };
-const HOOK_B: Shot = { pos: [0.1, 0.45, -1.4], at: [-2.0, 0.25, 0.6], fov: 42 };
+const HOOK_B: Shot = { pos: [0.7, 0.7, -2.6], at: [-2.0, 0.55, 0.4], fov: 46 };
 const SKY_LOW: Shot = { pos: [-0.6, 1.2, 2.6], at: [-2.4, 0.9, 0.3], fov: 40 };
 const SKY_UP: Shot = { pos: [-0.9, 1.6, 2.3], at: [-1.2, 30, -40], fov: 50 };
 const SHOTS: Seg[] = [
   // s1 hook: low along the six lines of prints, then up to the bowed man and the lamp
   [S1, S1 + 160, HOOK_A, HOOK_B],
-  [S1 + 160, S2, { pos: [0.1, 0.45, -1.4], at: [-2.0, 0.25, 0.6], fov: 42 }, { pos: [0.4, 1.3, -0.6], at: [-2.4, 0.8, 0.4], fov: 40 }],
+  [S1 + 160, S2, HOOK_B, { pos: [0.9, 1.3, -1.6], at: [-2.4, 0.8, 0.4], fov: 44 }],
   // s2: high wide of the sleeping lane, then behind him as he walks away
   [S2, S2 + 110, { pos: [1.0, 9, 9], at: [-1.6, 0.4, -2], fov: 46 }, { pos: [0.8, 2.6, 5.4], at: [-2.0, 0.9, 0.4], fov: 42 }],
   [S2 + 110, S3, { pos: [-1.0, 1.7, 2.6], at: [-0.6, 1.0, -3.0], fov: 42 }, { pos: [-0.4, 1.6, 0.4], at: [0.4, 1.0, -8.0], fov: 42 }],
@@ -125,12 +125,12 @@ const SHOTS: Seg[] = [
   [S7, S7 + 120, { pos: [1.6, 1.0, 3.6], at: [-2.6, 1.0, -0.6], fov: 40 }, { pos: [1.2, 1.1, 3.0], at: [-1.0, 0.6, -3.0], fov: 40 }],
   [S7 + 120, S7 + 260, { pos: [0.2, 0.85, 2.4], at: [-2.4, 0.8, 0.3], fov: 36 }, { pos: [0.1, 0.85, 2.2], at: [-2.4, 0.8, 0.3], fov: 34 }],
   [S7 + 260, S7 + 340, HOOK_A, HOOK_B],
-  [S7 + 340, S8, { pos: [-0.9, 0.42, 1.8], at: [-2.4, 0.4, 0.2], fov: 38 }, { pos: [-1.1, 0.38, 1.4], at: [-2.4, 0.4, 0.2], fov: 36 }],
+  [S7 + 340, S8, { pos: [-0.1, 0.6, 3.2], at: [-2.4, 0.6, 0.2], fov: 42 }, { pos: [-0.3, 0.55, 2.8], at: [-2.4, 0.6, 0.2], fov: 40 }],
   // s8: rain washes the prints (the hook shot, reversed), then his wet face looking up
   [S8, S8 + 190, HOOK_B, HOOK_A],
   [S8 + 190, S9, { pos: [0.2, 0.85, 2.4], at: [-2.4, 0.8, 0.3], fov: 36 }, { pos: [0.0, 0.85, 2.0], at: [-2.4, 0.8, 0.3], fov: 34 }],
   // s9: crane down from the clearing sky to the clean doorstep at dawn, held on him and the lamp
-  [S9, S9 + 170, { pos: [0.4, 6.5, 6.0], at: [-1.6, 3.0, -6.0], fov: 46 }, { pos: [0.6, 1.4, 3.6], at: [-2.2, 0.6, 0.4], fov: 42 }],
+  [S9, S9 + 170, { pos: [-0.2, 5.0, 5.0], at: [-2.2, 1.4, -0.4], fov: 46 }, { pos: [0.6, 1.4, 3.6], at: [-2.2, 0.6, 0.4], fov: 42 }],
   [S9 + 170, END, { pos: [0.6, 1.4, 3.6], at: [-2.2, 0.6, 0.4], fov: 42 }, { pos: [0.0, 1.0, 2.6], at: [-2.3, 0.6, 0.5], fov: 38 }],
 ];
 const segAt = (f: number) => SHOTS.find(([a, b]) => f >= a && f < b) ?? SHOTS[SHOTS.length - 1];
@@ -261,7 +261,13 @@ const World: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
 // ------------------------------------------------------------------ the 2D layer
 const NIGHT = "brightness(0.9)";
 
+/** Frames with a front close-up: the full-body cut-out is hidden under it. */
+const CU: [number, number][] = [[S3 + 320, S4], [S5 + 310, S6], [S7 + 120, S7 + 260], [S8 + 190, S9]];
+const inCU = (f: number) => CU.some(([a, b]) => f >= a && f < b);
+
 const CutOuts: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
+  const sg = segAt(f)[0];
+  if (inCU(f) || sg === S6 + 180 || ((sg === S4 || sg === S6) && f > sg + 70)) return null; // top-down / looking at the sky
   const cam = shotCamera(shotAt(f), VW, VH);
   return (
     <>
@@ -285,7 +291,7 @@ const ShadowLeaves: React.FC<{ f: number }> = ({ f }) => {
   const k = clampK(f, S7 + 6, S7 + 56);
   const o = (1 - clampK(f, S7 + 56, S7 + 66)) * 0.75;
   return (
-    <g opacity={o} transform={`translate(${380 + k * 420} 1500) skewX(-38) scale(${1 + k * 0.4} 1)`}>
+    <g opacity={o * 1.2} transform={`translate(${300 + k * 520} 1560) skewX(-38) scale(${1.4 + k * 0.6} 1.3)`}>
       <ellipse cx={0} cy={-330} rx={56} ry={64} fill="#08040e" />
       <path d="M -90 -260 Q 0 -300 90 -260 L 120 260 L 30 260 L 0 60 L -30 260 L -120 260 Z" fill="#08040e" />
     </g>
