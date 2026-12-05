@@ -24,7 +24,7 @@ Transitions: dissolve 0.5 s / ek hi jagah mein camera move / match cut / scene b
 - Narration: Ek din usne pooch hi liya: "Abba, isse nuksaan nahi hota?"
 - English: One day he asked, "Father, don't we lose?"
 - Visual: Yusuf ka chehra, sar tedha, aankhon mein sawaal, ungli palde ki taraf. Background mein grahak aurat ka khula thaila.
-- Camera: Yusuf ka CU, phir halka pan Abba ki taraf.
+- Camera: MED (Yusuf aur palda ek frame mein), phir halka pan Abba ki taraf.
 - Transition: Move (pan Abba par rukta hai)
 
 **Shot 4 (11-15 s)**
@@ -144,5 +144,5 @@ Transitions: dissolve 0.5 s / ek hi jagah mein camera move / match cut / scene b
 - Camera: CU, hold.
 
 ## Ginti
-Angles: MACRO 5, CU 4, WIDE 3, MED 2, LOW 2, OTS 2, TOP 2, PAN 1 = 8 qism. Koi do lagataar shot ek angle ke nahi.
+Angles: MACRO 5, CU 3, WIDE 3, MED 3, LOW 2, OTS 2, TOP 2, PAN 1 = 8 qism. Koi do lagataar shot ek angle ke nahi.
 Log: Haji Rahmat (Abba), Yusuf (bachcha + jawan), grahak aurat, budhi Khala, mochi, 2 bachche, budha aadmi.
