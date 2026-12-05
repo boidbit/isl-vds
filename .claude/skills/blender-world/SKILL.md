@@ -53,6 +53,9 @@ The Blender world in the ink palette, people as ink SVG puppets (`library/Ink.ts
   to the moving ship for inside shots, a free one for outside shots; scene edges = soft dips.
 - Puppets: `Man` in the film file scales the 1000-unit ink frame by `pxPerM * metres / 960`, a contact shadow,
   `faceTo()` for side views, `byDepth` for order. Frames as `PlateImage` keyed per frame (the render waits).
+- Characters (owner, 2026-12-05): follow ink-style "Characters: right sizes, rich drawing" (screen-size ratio of
+  people in one frame, child proportions, detailed acting puppets); people behind a counter/table are clipped by its
+  projected box (ek-daana-zyada `CounterClip`).
 - Preview: render ~12 key frames at `--w 540 --samples 12`, copy as jpg into `public/anim/<id>/`, Remotion stills
   of those frames -> ONE contact sheet for the owner before `blender-anim.yml`.
 

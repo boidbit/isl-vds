@@ -46,6 +46,25 @@ moving INSIDE a world with depth:
 - Check on the 40 stills before the contact sheet: if 3 stills in a row look like the same camera position, or a
   still looks like a flat diagram, redo those shots.
 
+## Characters: right sizes, rich drawing (owner, 2026-12-05, ek-daana-zyada: "dono ke size ka ratio acha nahi, characters bahut basic")
+- **Size ratio on screen, not only in metres.** Real heights: man 1.72, old man 1.65, woman 1.60, boy of 8 about 1.25,
+  small child 1.0. Two people in one frame must read true: a boy next to his father looks about 0.7 of him. A person
+  closer to the camera grows, so a boy on a stool in front of a man behind a counter can look as tall as the man (the
+  mistake in ek-daana-zyada s2): put people who talk to each other at the same depth, or move the camera so the
+  depth gap is small, then measure the head-top and feet y of both in the still and fix before the contact sheet.
+- **Child = child proportions:** bigger head for the body (`ManFull kid`), shorter legs and arms, rounder face, no
+  beard; never an adult scaled down.
+- **No basic puppets.** Each main character gets a design pass before any scene: own face shape and nose, eyebrows,
+  wrinkles/age marks for the old, hair or cap with stitching, clothes with folds, a pattern (embroidery, checks,
+  stripes), one accessory (waistcoat, shawl, spectacles, prayer cap, a pen behind the ear),
+  shading on one side matching the scene light and a rim light on the other. Extras get at least colour + one detail.
+- **Act, do not stand:** every shot has a pose that tells the line (lean over the counter, bend to the jar, hand on
+  the child's head, point, hold the prop in a real hand with fingers). Use side and 3/4 views, not only front.
+- **Hands and props at macro size:** a hand in a macro must be a drawn hand (knuckles, nails, sleeve cuff) at the
+  right scale for the camera, or leave it out; a pink blob is worse than no hand.
+- **Check:** in the contact sheet, crop each main character once at full size and look: face readable, ratio right,
+  detailed, acting. Fix before sending.
+
 ## Checklist (do all of it the first time; the owner should never have to repeat these)
 0. **3D world, many angles** (section above): perspective places, foreground/background layers, 6+ angle kinds,
    no two neighbouring shots from the same kind of angle, at most 1-2 flat side-view shots.

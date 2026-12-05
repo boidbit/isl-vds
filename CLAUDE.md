@@ -64,6 +64,8 @@ drawing jaisa), Blender (3D duniya + 2D log), Ink + Blender (Blender world in in
 first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-khajoor-do-betiyan`). Skip the question
 only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
 the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
+- **Characters (owner, 2026-12-05):** right size ratio on screen (a boy ~0.7 of his father in the same frame), child
+  proportions, detailed acting puppets, never basic: skill `ink-style` "Characters: right sizes, rich drawing".
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
   first (`voice.yml`) → scenes → `render-film.yml`. Follow its checklist: body shots > face shots, camera pans (not
   cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence only as shadow.
