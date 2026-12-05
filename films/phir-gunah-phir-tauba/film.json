@@ -1,0 +1,321 @@
+{
+  "id": "phir-gunah-phir-tauba",
+  "title": "Phir Gunah, Phir Tauba",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "look": "lantern-plum",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "source": {
+    "references": [
+      "Sahih Muslim 2758"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "soft, slow, intimate Hindi storyteller, never rushed, long breaths at every '…'; quiet suspense in the first line, gentle and sad while telling of the man's weakness, a low whisper for 'dil ne kaha' and 'shaitan ne kaan mein kaha', deeply reverent, very slow and warm for every word of his Rab, the softest voice for 'maine tumhe maaf kar diya', calm and kind in the explanation, soft and slow in the last question; never dramatic, never robotic",
+        "styleEn": "soft, slow, intimate English storyteller, never rushed, long breaths at every '…'; quiet suspense at the start, gentle and sad about the man's weakness, a low whisper for 'his heart said' and 'Shaytan whispered', deeply reverent, very slow and warm for every word of his Lord, the softest voice for 'I have forgiven you', calm and kind in the explanation, soft and slow in the last question"
+      },
+      "banda": {
+        "voice": "Enceladus",
+        "style": "a man in his thirties alone at night, praying; the first dua quiet and ashamed, the second broken with his voice catching, the third a crying whisper, almost only breath; never loud, never theatrical",
+        "styleEn": "a man in his thirties alone at night, praying; the first prayer quiet and ashamed, the second broken with his voice catching, the third a crying whisper, almost only breath; never loud, never theatrical"
+      }
+    }
+  },
+  "assets": [
+    "three-night-town",
+    "three-diya",
+    "musafir-front",
+    "banda",
+    "buzurg",
+    "cat",
+    "dust-motes",
+    "sfx-crickets",
+    "sfx-wind",
+    "sfx-door",
+    "sfx-step",
+    "sfx-heartbeat-slow",
+    "sfx-rain",
+    "sfx-thunder",
+    "sfx-chime",
+    "sfx-breeze",
+    "sfx-drip",
+    "sfx-rewind",
+    "sfx-birds"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Ek hi gunah… teesri baar? 😢 Phir bhi woh usi darwaaze par kyun gaya?",
+      "alts": [
+        "Gunah kiya, tauba ki… phir gunah kiya. Ab kya hoga?",
+        "Teen baar gira, teen baar laut aaya… Rab ne kya kaha?"
+      ],
+      "description": "Ek aadmi, ek gunah… aur raat ke andhere mein ek hi darwaaza.\nWoh gira, laut aaya. Phir gira… phir laut aaya. Teesri baar uske Rab ne kya farmaya?\n\n💬 Aur aap… kitni baar laut kar aaye ho?\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nHadith ka matlab: jo banda gunah ke baad sachche dil se Allah se maafi maangta hai aur jaanta hai ki uska Rab maaf karta hai, Allah use maaf karta hai; tauba ka darwaaza band nahi hota.\nKahani mein jagah aur manzar (gali, darwaaza, baarish) tasawwur par mabni hain; dua aur Rab ke alfaz Hadith se hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#Tauba",
+        "#Maafi",
+        "#Rehmat",
+        "#IslamicShorts",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#Istighfar"
+      ]
+    },
+    "en": {
+      "title": "The same sin… a third time? 😢 Why did he still go back to that door?",
+      "alts": [
+        "He sinned, repented… and sinned again. What now?",
+        "He fell three times and came back three times… what did his Lord say?"
+      ],
+      "description": "One man, one sin… and one door in the dark of night.\nHe fell and came back. He fell again… and came back again. What did his Lord say the third time?\n\n💬 And you… how many times have you come back?\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nMeaning: when a servant sins and sincerely asks Allah for forgiveness, knowing that his Lord forgives, Allah forgives him; the door of repentance does not close.\nThe places and scenery (lane, door, rain) are imagined; the prayer and the words of his Lord are from the Hadith.\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#Repentance",
+        "#Forgiveness",
+        "#Mercy",
+        "#IslamicShorts",
+        "#Tawbah",
+        "#Istighfar"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 1240,
+    "text": {
+      "ur": "Teesri baar bhi?",
+      "en": "A third time?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek aadmi ne ek hi gunah teen baar kiya… aur teeno baar, raat ke andhere mein, usi darwaaze par laut aaya.",
+          "voiceText": "एक आदमी ने एक ही गुनाह तीन बार किया… और तीनों बार, रात के अँधेरे में, उसी दरवाज़े पर लौट आया।",
+          "en": {
+            "text": "A man committed the same sin three times… and all three times, in the dark of night, he came back to the same door."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Socho… teesri baar uske Rab ne kya kaha hoga?",
+          "voiceText": "सोचो… तीसरी बार उसके रब ने क्या कहा होगा?",
+          "en": {
+            "text": "Think… what did his Lord say the third time?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-banda",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh koi bura aadmi nahi tha. Gunah se nafrat karta tha, darta bhi tha…",
+          "voiceText": "वो कोई बुरा आदमी नहीं था। गुनाह से नफ़रत करता था, डरता भी था…",
+          "en": {
+            "text": "He was not a bad man. He hated sin, he feared it too…"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "lekin ek raat, nafs jeet gaya, aur uske qadam ruk na sake.",
+          "voiceText": "लेकिन एक रात, नफ़्स जीत गया, और उसके क़दम रुक न सके।",
+          "en": {
+            "text": "but one night his desire won, and his feet would not stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-pehli-dua",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Gunah ke baad, jab woh laut kar aaya… to dil par aisa bojh tha ki aankhen zameen se upar na uth saki.",
+          "voiceText": "गुनाह के बाद, जब वो लौट कर आया… तो दिल पर ऐसा बोझ था कि आँखें ज़मीन से ऊपर न उठ सकीं।",
+          "en": {
+            "text": "After the sin, when he came back… his heart was so heavy that his eyes could not rise from the ground."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Na kisi ko bataya, na koi bahana banaya… bas haath utha diye.",
+          "voiceText": "न किसी को बताया, न कोई बहाना बनाया… बस हाथ उठा दिए।",
+          "en": {
+            "text": "He told no one, made no excuse… he only raised his hands."
+          }
+        },
+        {
+          "speaker": "banda",
+          "text": "Ya Allah… mera gunah maaf kar de.",
+          "voiceText": "या अल्लाह… मेरा गुनाह माफ़ कर दे।",
+          "en": {
+            "text": "O Allah… forgive me my sin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-pehla-jawab",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne humein bataya… ki us waqt, uske Rab ne farmaya:",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने हमें बताया… कि उस वक़्त, उसके रब ने फ़रमाया:",
+          "en": {
+            "text": "The Messenger of Allah ﷺ told us… that at that moment, his Lord said:"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Mere bande ne gunah kiya… phir use yaad aaya ki uska ek Rab hai. Aisa Rab, jo chahe to gunah maaf kar de… aur chahe to us par pakad le.",
+          "voiceText": "मेरे बंदे ने गुनाह किया… फिर उसे याद आया कि उसका एक रब है। ऐसा रब, जो चाहे तो गुनाह माफ़ कर दे… और चाहे तो उस पर पकड़ ले।",
+          "en": {
+            "text": "My servant sinned… then he remembered that he has a Lord. A Lord who forgives sins if He wills… and takes to account if He wills."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-doosri-baar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kuch din guzre. Usne socha tha, ab kabhi nahi… lekin insaan kamzor hai. Woh phir wahi gunah kar baitha.",
+          "voiceText": "कुछ दिन गुज़रे। उसने सोचा था, अब कभी नहीं… लेकिन इंसान कमज़ोर है। वो फिर वही गुनाह कर बैठा।",
+          "en": {
+            "text": "Some days passed. He had told himself, never again… but man is weak. He fell into the same sin again."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Is baar sharm pehle se zyada thi. Dil ne kaha: kis munh se jaoge? … Phir bhi, woh gaya.",
+          "voiceText": "इस बार शर्म पहले से ज़्यादा थी। दिल ने कहा: किस मुँह से जाओगे? … फिर भी, वो गया।",
+          "en": {
+            "text": "This time the shame was greater. His heart said: with what face will you go? … Still, he went."
+          }
+        },
+        {
+          "speaker": "banda",
+          "text": "Mere Rab… mera gunah… maaf kar de.",
+          "voiceText": "मेरे रब… मेरा गुनाह… माफ़ कर दे।",
+          "en": {
+            "text": "My Lord… forgive me… my sin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-doosra-jawab",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur uske Rab ne phir wahi farmaya: Mere bande ne gunah kiya… aur use maaloom hai ki uska ek Rab hai, jo gunah maaf karta hai… aur hisaab bhi leta hai.",
+          "voiceText": "और उसके रब ने फिर वही फ़रमाया: मेरे बंदे ने गुनाह किया… और उसे मालूम है कि उसका एक रब है, जो गुनाह माफ़ करता है… और हिसाब भी लेता है।",
+          "en": {
+            "text": "And his Lord said the same again: My servant sinned… and he knows that he has a Lord who forgives sins… and also holds to account."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-teesri-baar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur phir… teesri baar. Ab to shayad sharm bhi thak gayi thi. Shaitan ne kaan mein kaha: ab tumhari maafi nahi hogi.",
+          "voiceText": "और फिर… तीसरी बार। अब तो शायद शर्म भी थक गई थी। शैतान ने कान में कहा: अब तुम्हारी माफ़ी नहीं होगी।",
+          "en": {
+            "text": "And then… a third time. By now even his shame seemed tired. Shaytan whispered in his ear: there is no forgiveness for you now."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Lekin woh jaanta tha… ki jaane ke liye, sirf ek hi darwaaza hai.",
+          "voiceText": "लेकिन वो जानता था… कि जाने के लिए, सिर्फ़ एक ही दरवाज़ा है।",
+          "en": {
+            "text": "But he knew… there is only one door to go to."
+          }
+        },
+        {
+          "speaker": "banda",
+          "text": "Mere Rab… mera… gunah… maaf kar de.",
+          "voiceText": "मेरे रब… मेरा… गुनाह… माफ़ कर दे।",
+          "en": {
+            "text": "My Lord… forgive… my… sin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-baarish",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur uske Rab ne farmaya: Mere bande ne gunah kiya… aur jaan liya ki uska ek Rab hai, jo gunah maaf karta hai.",
+          "voiceText": "और उसके रब ने फ़रमाया: मेरे बंदे ने गुनाह किया… और जान लिया कि उसका एक रब है, जो गुनाह माफ़ करता है।",
+          "en": {
+            "text": "And his Lord said: My servant sinned… and he knew that he has a Lord who forgives sins."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ae mere bande… ab jo chahe karo. Maine tumhe maaf kar diya.",
+          "voiceText": "ऐ मेरे बंदे… अब जो चाहे करो। मैंने तुम्हें माफ़ कर दिया।",
+          "en": {
+            "text": "O My servant… do as you wish. I have forgiven you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Iska matlab yeh nahi ki gunah karte raho. Ulama kehte hain: jab tak tum har gunah ke baad sachche dil se laut-te rahoge… Allah maaf karta rahega.",
+          "voiceText": "इसका मतलब ये नहीं कि गुनाह करते रहो। उलमा कहते हैं: जब तक तुम हर गुनाह के बाद सच्चे दिल से लौटते रहोगे… अल्लाह माफ़ करता रहेगा।",
+          "en": {
+            "text": "This does not mean: keep sinning. The scholars say: as long as you return with a sincere heart after every sin… Allah keeps forgiving."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kitni baar laut kar aaye ho?",
+          "voiceText": "और आप… कितनी बार लौट कर आए हो?",
+          "en": {
+            "text": "And you… how many times have you come back?"
+          }
+        }
+      ]
+    }
+  ]
+}

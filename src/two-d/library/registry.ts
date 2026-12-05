@@ -247,6 +247,7 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "three-grave": { description: "3D Grave3D: earth mound + headstone; bloom 0..1 small flowers grow; dry = dead twig", tags: ["prop", "3d"], builtFor: "aabid-ki-kasam" },
   "three-dead-tree": { description: "3D DeadTree3D: bare old tree, branches sway", tags: ["prop", "3d", "nature"], builtFor: "aabid-ki-kasam" },
   "aabid": { description: "Worshipper: white kurta, grey-brown shawl, white cap, full dark beard, long face, stern brows (LOOKS)", tags: ["character", "man"], builtFor: "aabid-ki-kasam" },
+  "banda": { description: "Repentant man: plum kurta, brown shawl, cream cap, short dark beard, long face, heavy soft eyes (LOOKS)", tags: ["character", "man"], builtFor: "phir-gunah-phir-tauba" },
   "bhai": { description: "Younger man: dark teal kurta, maroon sash, short goatee, round face, full dark hair, no headwear (LOOKS)", tags: ["character", "man"], builtFor: "aabid-ki-kasam" },
   "sfx-army-march": { description: "Army marching (distant crowd of feet)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-hooves": { description: "Horse gallops on dirt", tags: ["sound", "real"], builtFor: "library" },
