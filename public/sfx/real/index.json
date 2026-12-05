@@ -59,5 +59,10 @@
   "lion-roar": "lion-roar.mp3",
   "bow-release": "bow-release.mp3",
   "crowd-cheer": "crowd-cheer.mp3",
-  "boom": "boom.mp3"
+  "boom": "boom.mp3",
+  "grain-pour": "grain-pour.mp3",
+  "padlock": "padlock.mp3",
+  "chain-jingle": "chain-jingle.mp3",
+  "shutter": "shutter.mp3",
+  "bicycle-bell": "bicycle-bell.mp3"
 }

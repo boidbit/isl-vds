@@ -453,7 +453,9 @@ export const Bucket: React.FC<{ fill?: number; t?: number }> = ({ fill = 0, t = 
 };
 
 // ---------------------------------------------------------------- full body (local box: feet at y=1000)
-export type ManLook = { tunic: string; tunicD: string; cloak?: string; head: string; headL: string; skin: string; beard: string; sash?: string };
+/** cap: "topi" white prayer cap, "hair" bare head with short hair, "dupatta" woman's head cover (+ drape), default turban.
+ *  beard "none" = no beard (women, boys). */
+export type ManLook = { tunic: string; tunicD: string; cloak?: string; head: string; headL: string; skin: string; beard: string; sash?: string; cap?: "topi" | "hair" | "dupatta" };
 export const QAATIL: ManLook = { tunic: C.teal, tunicD: C.tealD, cloak: C.blueD, head: C.wrap, headL: C.wrapL, skin: C.pink, beard: C.stub, sash: C.cream };
 export const RAAHIB: ManLook = { tunic: "#7a5444", tunicD: "#5a3a30", cloak: "#5a3a30", head: "#7a5444", headL: "#a37a5c", skin: "#f2a492", beard: C.white };
 export const AALIM: ManLook = { tunic: "#c9963a", tunicD: "#9c6e22", head: C.cream, headL: "#fff6dc", skin: "#e8907a", beard: C.ink, sash: C.teal };
@@ -967,7 +969,9 @@ export const ManFull: React.FC<{
   holdR?: HoldProp;
   walk?: number;
   sway?: number;
-}> = ({ t, kind = "qaatil", look = QAATIL, mood = CALM, l = ARMS.down, r = ARMS.down, holdR, walk = 0, sway = 0 }) => {
+  /** a child: shorter body, bigger head (feet stay at y=1000) */
+  kid?: boolean;
+}> = ({ t, kind = "qaatil", look = QAATIL, mood = CALM, l = ARMS.down, r = ARMS.down, holdR, walk = 0, sway = 0, kid = false }) => {
   const w = Math.sin(t / 5) * 26;
   const w2 = Math.sin(t / 4 + 1) * 16;
   const st = Math.sin(t / 4) * walk;
@@ -991,8 +995,17 @@ export const ManFull: React.FC<{
     </g>
   );
   const longBeard = kind === "raahib";
+  const cap = look.cap;
+  const noBeard = look.beard === "none";
+  // child: body squashed to 0.74 towards the feet; head moved down onto the neck and enlarged
+  const bodyT = kid ? "translate(500 1000) scale(1 0.74) translate(-500 -1000)" : undefined;
+  const headT = kid ? "translate(0 192) translate(500 262) scale(1.12) translate(-500 -262)" : undefined;
   return (
     <g transform={`rotate(${sway} 500 1000)`}>
+      <g transform={bodyT}>
+      {cap === "dupatta" && (
+        <path d={`M410 150 C380 320 330 560 ${300 - w * 0.4} 840 L${700 - w * 0.4} 840 C670 560 620 320 590 150 Z`} fill={look.head} stroke={C.ink} strokeWidth={7} />
+      )}
       {kind === "raahib" && <path d="M380 120 C360 300 330 600 300 900 L700 900 C670 600 640 300 620 120 Z" fill={look.cloak ?? look.tunic} stroke={C.ink} strokeWidth={7} />}
       {look.cloak && kind !== "raahib" && (
         <>
@@ -1030,7 +1043,9 @@ export const ManFull: React.FC<{
       </g>
       <FullArm side={-1} p={l} look={look} />
       <FullArm side={1} p={r} look={look} hold={holdR} />
+      </g>
       {/* head */}
+      <g transform={headT}>
       <g transform={`translate(0 ${breath * 0.5})`}>
         <rect x={462} y={200} width={76} height={66} fill={look.skin} stroke={C.ink} strokeWidth={6} />
         <ellipse cx={418 - tx * 0.3} cy={160} rx={14} ry={24} fill={look.skin} stroke={C.ink} strokeWidth={5} />
@@ -1039,7 +1054,7 @@ export const ManFull: React.FC<{
         <path d={`M424 120 C430 200 440 230 460 246`} stroke={C.pinkD} strokeWidth={14} fill="none" opacity={0.35} />
         <g transform={`translate(${tx} 0)`}>
           {kind === "qaatil" && <path d="M444 170 L462 200" stroke={C.pinkL} strokeWidth={5} strokeLinecap="round" />}
-          {longBeard ? (
+          {noBeard ? null : longBeard ? (
             <path d="M424 176 C426 260 456 320 500 326 C544 320 574 260 576 176 C560 200 530 204 500 204 C470 204 440 200 424 176 Z" fill={C.white} stroke={C.ink} strokeWidth={4} />
           ) : (
             <path d={`M422 172 C428 236 462 262 500 262 C538 262 572 236 578 172 C560 200 530 204 500 204 C470 204 440 200 422 172 Z`} fill={look.beard} stroke={C.ink} strokeWidth={4} opacity={kind === "qaatil" ? 0.85 : 1} />
@@ -1053,7 +1068,7 @@ export const ManFull: React.FC<{
           {eye(532, 1)}
           <path d="M496 156 C492 176 484 186 490 192 C496 198 506 198 512 192" fill={look.skin} stroke={C.ink} strokeWidth={4} />
           {kind === "raahib" && <path d="M440 108 C470 100 530 100 560 108 M446 122 C470 116 530 116 554 122" stroke={C.ink} strokeWidth={2.5} fill="none" />}
-          <path d="M470 205 C484 196 516 196 530 205 C520 212 480 212 470 205 Z" fill={longBeard ? C.white : C.ink} stroke={C.ink} strokeWidth={2} />
+          {!noBeard && <path d="M470 205 C484 196 516 196 530 205 C520 212 480 212 470 205 Z" fill={longBeard ? C.white : C.ink} stroke={C.ink} strokeWidth={2} />}
           {mood.mouth > 0.05 ? (
             <ellipse cx={500} cy={220} rx={12 + sm * 4} ry={3 + mood.mouth * 9} fill="#3a1a2e" stroke={C.ink} strokeWidth={3} />
           ) : (
@@ -1070,13 +1085,31 @@ export const ManFull: React.FC<{
         {kind === "raahib" && (
           <path d="M404 190 C386 40 614 40 596 190 C590 120 560 82 500 82 C440 82 410 120 404 190 Z" fill={look.cloak ?? look.tunic} stroke={C.ink} strokeWidth={6} />
         )}
-        {(kind === "aalim" || kind === "folk") && (
+        {cap === "topi" && (
+          <g>
+            <path d="M424 112 C426 58 574 58 576 112 C540 100 460 100 424 112 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+            <path d="M434 96 C470 86 530 86 566 96 M446 78 C480 70 520 70 554 78" stroke={look.headL} strokeWidth={4} fill="none" opacity={0.8} />
+            <path d="M432 100 L568 100" stroke={C.ink} strokeWidth={2.5} strokeDasharray="6 7" opacity={0.6} />
+          </g>
+        )}
+        {cap === "hair" && (
+          <path d="M418 150 C404 70 440 54 500 54 C560 54 596 70 582 150 C572 116 556 100 540 108 C510 96 470 96 444 112 C432 120 424 132 418 150 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+        )}
+        {cap === "dupatta" && (
+          <g>
+            <path d="M402 200 C380 30 620 30 598 200 C592 120 560 76 500 76 C440 76 408 120 402 200 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
+            <path d="M412 170 C420 110 460 86 500 86" stroke={look.headL} strokeWidth={5} fill="none" opacity={0.8} />
+            <path d="M402 200 C400 240 420 262 450 270 L550 270 C580 262 600 240 598 200" fill="none" stroke={look.head} strokeWidth={22} />
+          </g>
+        )}
+        {!cap && (kind === "aalim" || kind === "folk") && (
           <g>
             <path d="M412 140 C396 50 450 20 500 20 C550 20 604 50 588 140 C560 118 440 118 412 140 Z" fill={look.head} stroke={C.ink} strokeWidth={6} />
             <path d="M420 112 C470 70 540 64 584 100 M418 132 C470 96 540 90 586 124" stroke={C.ink} strokeWidth={3} fill="none" opacity={0.7} />
           </g>
         )}
         <path d="M584 120 C596 170 590 220 560 250" stroke={C.yel} strokeWidth={6} fill="none" />
+      </g>
       </g>
       <path d="M662 270 C705 380 714 500 712 790" stroke={C.yel} strokeWidth={6} fill="none" opacity={0.8} />
     </g>

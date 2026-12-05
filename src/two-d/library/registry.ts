@@ -2,6 +2,7 @@
 // A new asset is added here when it is built for a script; later films reuse it.
 export const LIBRARY: Record<string, { description: string; tags: string[]; builtFor: string }> = {
   "ink-kit": { description: "Ink + 3 colour style kit (library/Ink.tsx): InkShots whip-pans, InkFace qaatil/raahib/aalim, ManFront/Back/Side, Town good/bad, Hut, Lamp, HandTop, grain", tags: ["style", "character", "place", "prop"], builtFor: "sau-qatl-ki-tauba" },
+  "blender-shop": { description: "Ink + Blender grain shop + lane world (blender/anim/ek-daana-zyada.py): old shop with counter (puppets behind it clipped by its projected box), hanging brass scale with tilting pans, brass jar with cloth/fill/new jar, grain sacks, shelves, stool, cap on a peg, side window (2D light beam from corner anchors), rolling shutter with rust + padlock, dead-end lane of houses with balconies, washing line, bicycle, cart, neem tree, pigeons; flat ink sky moods day/eve/grey/morn. Kit additions: ManFull kid + caps topi/hair/dupatta, beard none (women, boys)", tags: ["style", "place", "prop", "blender"], builtFor: "ek-daana-zyada" },
   "blender-ship": { description: "Ink + Blender ship world (blender/anim/jahaz-ka-suraakh.py): 3D wooden ship in the ink palette with Freestyle outlines: hull halves (port side hides for a cutaway), hold with ribs, barrels, sacks, lantern, ladder up through a hatch, deck, mast + billowing sail, ocean waves masked out of the hull, flood water, sinking, 3D axe drop; puppet spots + hatch-light corners as anchors", tags: ["style", "place", "water", "blender"], builtFor: "jahaz-ka-suraakh" },
   "ink-sea": { description: "Ink sea kit (library/InkSea.tsx): Sea waves day/night/gold, ShipSide (planks, portholes, sail, people), ShipCutaway (upper deck + hold + ladder slots, flood, crack, sink/tilt, lantern), Barrel, Pot; Ink.tsx holds axe/bucket", tags: ["style", "place", "prop", "water"], builtFor: "jahaz-ka-suraakh" },
   "night-sky": { description: "Night mood of the mountain world (stars, moon, cool grade): MountainSky/Peaks/RockyGround with mood=\"night\"", tags: ["environment", "night", "mountain"], builtFor: "haddi-aur-jinnat" },
@@ -297,4 +298,9 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-crowd-cheer": { description: "AF Crowd Cheer  Natural Ending.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-boom": { description: "Sound Design Elements Impact SFX PS 001 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "anim-world": { description: "AnimWorld.tsx: animated Blender world frames (blender/anim/<film>.py + kit.py, workflow blender-anim.yml) + per-frame puppet anchors: WorldFrame, worldPts, WorldPerson, byDepth (skill blender-world)", tags: ["blender", "3d", "environment", "camera"], builtFor: "library" },
+  "sfx-grain-pour": { description: "Grains poured onto a counter (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-padlock": { description: "Old padlock clicking open (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-chain-jingle": { description: "Small metal chain jingle (scale chain)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-shutter": { description: "Metal shop shutter rolling (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-bicycle-bell": { description: "Bicycle bell in a lane (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };

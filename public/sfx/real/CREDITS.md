@@ -65,3 +65,8 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `bow-release.mp3` | [Arrow Loose and Flyby](https://freesound.org/people/saturdaysoundguy/sounds/394180/) | saturdaysoundguy | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `crowd-cheer.mp3` | [AF Crowd Cheer  Natural Ending.wav](https://freesound.org/people/mglennsound/sounds/678541/) | mglennsound | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `boom.mp3` | [Sound Design Elements Impact SFX PS 001](https://freesound.org/people/AudioPapkin/sounds/749465/) | AudioPapkin | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `grain-pour.mp3` | [RiceGrains1.wav](https://freesound.org/people/juanforeromusic/sounds/464007/) | juanforeromusic | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `padlock.mp3` | [Padlock Closing](https://freesound.org/people/Rudmer_Rotteveel/sounds/536413/) | Rudmer_Rotteveel | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `chain-jingle.mp3` | [Small metal chain jingle](https://freesound.org/people/cbrews/sounds/790544/) | cbrews | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `shutter.mp3` | [metal shutter.wav](https://freesound.org/people/bruno.auzet/sounds/524695/) | bruno.auzet | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `bicycle-bell.mp3` | [bicycle-bell_18.wav](https://freesound.org/people/newagesoup/sounds/383627/) | newagesoup | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

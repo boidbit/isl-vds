@@ -17,6 +17,8 @@ import { haddiAurJinnatVisuals } from "./HaddiAurJinnat";
 import ladkaJson from "../../../films/ladka-jaadugar-badshah/film.json";
 import { ladkaJaadugarBadshahVisuals } from "./LadkaJaadugarBadshah";
 import jahazJson from "../../../films/jahaz-ka-suraakh/film.json";
+import ekDaanaJson from "../../../films/ek-daana-zyada/film.json";
+import { ekDaanaZyadaVisuals } from "./EkDaanaZyada";
 import { jahazKaSuraakhVisuals } from "./JahazKaSuraakh";
 import sauQatlJson from "../../../films/sau-qatl-ki-tauba/film.json";
 import { sauQatlKiTaubaVisuals } from "./SauQatlKiTauba";
@@ -36,6 +38,7 @@ import { ekKhajoorDoBetiyanVisuals } from "./EkKhajoorDoBetiyan";
 
 export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "jahaz-ka-suraakh": { film: FilmSchema.parse(jahazJson), visuals: jahazKaSuraakhVisuals },
+  "ek-daana-zyada": { film: FilmSchema.parse(ekDaanaJson), visuals: ekDaanaZyadaVisuals },
   "sau-qatl-ki-tauba": { film: FilmSchema.parse(sauQatlJson), visuals: sauQatlKiTaubaVisuals },
   "billi-aur-aurat": { film: FilmSchema.parse(billiAurAuratJson), visuals: billiAurAuratVisuals },
   "gufa-ke-teen": { film: FilmSchema.parse(gufaKeTeenJson), visuals: gufaKeTeenVisuals },

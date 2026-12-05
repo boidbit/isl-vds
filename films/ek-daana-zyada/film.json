@@ -21,25 +21,32 @@
    }
   },
   "tempo": {
-   "ur": 1.2,
-   "en": 1.12
+   "ur": 1.3,
+   "en": 1.2
   }
  },
  "assets": [
+  "blender-shop",
   "ink-kit",
-  "sfx-tak",
-  "sfx-latch",
-  "sfx-cloth",
-  "sfx-paper",
-  "sfx-pigeon",
-  "sfx-pebbles",
-  "sfx-crowd-murmur",
-  "sfx-children-play",
+  "sfx-bicycle-bell",
   "sfx-birds",
   "sfx-breeze",
+  "sfx-chain-jingle",
+  "sfx-children-play",
   "sfx-chime",
+  "sfx-cloth",
+  "sfx-crowd-murmur",
+  "sfx-door",
+  "sfx-grain-pour",
+  "sfx-latch",
+  "sfx-padlock",
+  "sfx-paper",
+  "sfx-pebbles",
+  "sfx-pigeon",
   "sfx-shimmer",
-  "sfx-door"
+  "sfx-shutter",
+  "sfx-tak",
+  "sfx-village-ambience"
  ],
  "captionColor": "#f5c64f",
  "publish": {
