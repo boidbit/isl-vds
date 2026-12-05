@@ -45,7 +45,7 @@ const mood = (m: Partial<FullMood>): FullMood => ({ eye: 0.85, brow: 0, mouth: 0
 
 // ---------------------------------------------------------------- 3D world + puppets on its anchors
 const pts = (f: number) => ANCH.frames[String(worldFrame(f, TOTAL))]?.pts ?? {};
-const on = (p?: WorldPt) => !!p && p[0] > -500 && p[0] < 1580 && p[1] > -300 && p[1] < 4200;
+const on = (p?: WorldPt) => !!p && p[0] > -500 && p[0] < 1580 && p[1] > -300 && p[1] < 9000;
 
 const World: React.FC<{ f: number }> = ({ f }) => {
   const src = `anim/${FILM}/f${String(worldFrame(f, TOTAL)).padStart(4, "0")}.jpg`;
@@ -104,7 +104,8 @@ const faceTo = (a?: WorldPt, b?: WorldPt): 1 | -1 => (a && b && b[0] < a[0] ? -1
 const byDepth = (xs: { p?: WorldPt; el: React.ReactNode }[]) =>
   [...xs].sort((a, b) => (b.p?.[3] ?? 0) - (a.p?.[3] ?? 0)).map((x, i) => <React.Fragment key={i}>{x.el}</React.Fragment>);
 /** clip id when the spot is further from the camera than the counter */
-const behind = (P: Record<string, WorldPt>, k: string, id: string) => (P[k] && P.cnt && P[k][3] > P.cnt[3] ? id : undefined);
+const behind = (P: Record<string, WorldPt>, k: string, id: string) =>
+  P[k] && P.cnt && P[k][3] > P.cnt[3] && [0, 1, 2, 3, 4, 5, 6, 7].every((i) => P[`c${i}`]) ? id : undefined;
 
 /** Sunlight through the side window: soft beam from the window to its patch on the floor, with dust. */
 const WindowRays: React.FC<{ P: Record<string, WorldPt>; id: string; f: number; o?: number; color?: string }> = ({ P, id, f, o = 1, color = C.yelL }) => {
@@ -144,35 +145,6 @@ const Grain: React.FC<{ x: number; y: number; s: number; rot?: number }> = ({ x,
     <path d="M0 -0.6 L0 0.6" stroke="#c4903c" strokeWidth={0.1} />
   </g>
 );
-
-/** A hand coming down from the top of the frame, pinching a grain; opens at `rel` (frame). Anchored at the fingertips. */
-const PinchHand: React.FC<{ p?: WorldPt; f: number; rel: number; sleeve: string; skin: string; old?: boolean }> = ({ p, f, rel, sleeve, skin, old }) => {
-  if (!on(p)) return null;
-  const s = p![2] / 100; // 1 unit = 1 cm
-  const inn = io(k01(f, rel - 40, rel - 22)); // comes in
-  const out = io(k01(f, rel + 14, rel + 34)); // goes away
-  const dy = (1 - inn + out) * -40;
-  const open = io(k01(f, rel - 2, rel + 4));
-  const fall = f >= rel ? Math.min(1, ((f - rel) / 10) ** 2) : 0;
-  const g = (
-    <g transform={`translate(${p![0]} ${p![1]}) scale(${s})`}>
-      <g transform={`translate(0 ${dy})`}>
-        <path d="M-7 -60 L9 -60 L8 -16 L-6 -16 Z" fill={sleeve} stroke={C.ink} strokeWidth={0.7} />
-        <path d="M-6.5 -17 C-9 -10 -8 -4 -3 -1 L5 -1 C9 -5 9 -12 7.5 -17 Z" fill={skin} stroke={C.ink} strokeWidth={0.6} />
-        {old && <path d="M-4 -12 q2 -1 4 0 M-3 -9 q2 -1 4 0 M1 -14 q2 -1 4 0" stroke={C.ink} strokeWidth={0.25} fill="none" opacity={0.7} />}
-        {/* thumb and index pinch, opening */}
-        <g transform={`rotate(${-18 * open} -2 -2)`}>
-          <rect x={-4.4} y={-3} width={2.6} height={6} rx={1.3} fill={skin} stroke={C.ink} strokeWidth={0.45} />
-        </g>
-        <g transform={`rotate(${18 * open} 2 -2)`}>
-          <rect x={1.6} y={-3} width={2.6} height={6.4} rx={1.3} fill={skin} stroke={C.ink} strokeWidth={0.45} />
-        </g>
-      </g>
-      {f < rel + 12 && <Grain x={0} y={3.5 + fall * 26 + (f < rel ? dy : 0)} s={1.1} rot={fall * 140} />}
-    </g>
-  );
-  return g;
-};
 
 /** Grains pouring from a screen point a to b (stream) while k > 0. */
 const Pour: React.FC<{ a?: WorldPt; b?: WorldPt; f: number; k: number; n?: number }> = ({ a, b, f, k, n = 26 }) => {
@@ -295,7 +267,7 @@ const layer = (id: keyof typeof R, f: number): React.ReactNode => {
       return (
         <>
           <WindowRays P={P} id="w1" f={f} o={0.6} />
-          <PinchHand p={P.panHand} f={f} rel={DROP1 - 9} sleeve={C.cream} skin={C.pinkL} old />
+          <DropInto p={P.pan} f={f} land={DROP1} />
         </>
       );
     case "s2": {
@@ -401,7 +373,7 @@ const layer = (id: keyof typeof R, f: number): React.ReactNode => {
     }
     case "s10": {
       if (f < S10B) return <Man p={P.yusuf} t={f} look={YUSUF} face={faceTo(P.yusuf, P.newjar)} kind={{ k: "side", reach: io(k01(f, R.s10[0] + 20, R.s10[0] + 50)) * 0.8 }} />;
-      if (f < S10C) return <PinchHand p={P.panHand} f={f} rel={DROP2 - 9} sleeve={C.blue} skin={C.pink} />;
+      if (f < S10C) return <DropInto p={P.pan} f={f} land={DROP2} />;
       return (
         <>
           <DropInto p={P.newjarIn} f={f} land={NEWDROP} />
@@ -457,16 +429,16 @@ const scene = (id: keyof typeof R, beat: number | null): SceneVisual => {
 };
 
 const visualsScenes: Record<string, SceneVisual> = {
-  "s1-hook": scene("s1", DROP1),
+  "s1-hook": scene("s1", null),
   "s2-bachpan": scene("s2", null),
   "s3-jawab": scene("s3", null),
-  "s4-jar": scene("s4", JARDROP),
+  "s4-jar": scene("s4", null),
   "s5-band": scene("s5", null),
-  "s6-lauta": scene("s6", OPEN),
-  "s7-jar-mila": scene("s7", POUR),
+  "s6-lauta": scene("s6", null),
+  "s7-jar-mila": scene("s7", null),
   "s8-parchi": scene("s8", null),
   "s9-mohalla": scene("s9", null),
-  "s10-naya-jar": scene("s10", DROP2),
+  "s10-naya-jar": scene("s10", null),
   "s11-ending": scene("s11", null),
 };
 

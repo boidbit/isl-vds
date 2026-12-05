@@ -542,7 +542,7 @@ SHOTS = [
     # s8: close on the jar (the note is drawn in Remotion)
     (S["s8"], [(0, (0.86, 0.62, 1.28), (0.78, 1.3, 1.14), 18), (1, (0.84, 0.7, 1.26), (0.78, 1.3, 1.14), 20)]),
     # s8 line 2: Yusuf's face from across the counter, slow push
-    (W["s8#1"][0] - 3, [(0, (0.6, 1.02, 1.6), (0.75, 2.05, 1.62), 28), (1, (0.62, 1.12, 1.6), (0.75, 2.05, 1.62), 34)]),
+    (W["s8#1"][0] - 3, [(0, (0.6, 0.6, 1.62), (0.75, 2.05, 1.6), 30), (1, (0.62, 0.74, 1.62), (0.75, 2.05, 1.6), 36)]),
     # s9: from inside, behind Yusuf, out to the gathered neighbours; crane back
     (S["s9"], [(0, (1.9, 1.2, 1.65), (0.0, -2.0, 1.3), 18), (1, (1.95, 2.4, 2.05), (0.0, -2.0, 1.2), 16)]),
     # s9 line 2: outside, pan from the old Khala to Yusuf
@@ -556,7 +556,7 @@ SHOTS = [
     # s11: the level scale drifting in warm light
     (S["s11"], [(0, (-0.1, 0.2, 1.75), (-0.35, 1.3, 1.45), 18), (1, (-0.6, 0.3, 1.65), (-0.35, 1.3, 1.42), 20)]),
     # s11 line 2 + end card: Yusuf's face held in warm light
-    (W["s11#1"][0] - 3, [(0, (0.62, 1.0, 1.62), (0.75, 2.05, 1.62), 30), (1, (0.64, 1.12, 1.62), (0.75, 2.05, 1.63), 36)]),
+    (W["s11#1"][0] - 3, [(0, (0.62, 0.6, 1.62), (0.75, 2.05, 1.6), 30), (1, (0.64, 0.76, 1.62), (0.75, 2.05, 1.61), 38)]),
 ]
 # the two shots keyed on exact words (absolute frames)
 S6 = [
@@ -608,15 +608,15 @@ def lerp3(a, b, p):
 
 def yusuf(fr):
     if fr < S["s6"]:
-        return (-0.3, -0.55, 0.0)
+        return (-1.3, -0.3, 0.0)
     if fr < S["s7"]:  # walks in during the second line, to the left of the camera
-        return lerp3((-0.3, -0.55, 0.0), (-0.75, 0.75, 0.0), (fr - s6b) / 70.0)
+        return lerp3((-1.3, -0.3, 0.0), (-0.75, 0.75, 0.0), (fr - s6b) / 70.0)
     if fr < S["s9"]:
         return Y_CNT
     if fr < S["s10"]:
         return Y_FRONT
     if fr < W["s10#1"][0] - 4:
-        return (-0.35, 2.05, 0.0)
+        return (1.4, 1.75, 0.0)
     return Y_CNT
 
 
