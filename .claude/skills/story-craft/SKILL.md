@@ -122,13 +122,10 @@ moment, but only as shadow/silhouette on a wall or ground (raised blade, a figur
 body in detail, and never a Prophet, angel or Companion in any form.
 Say clearly which parts are tasawwur.
 
-## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms; done films not listed)
+## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms)
+Before offering any idea, list `films/` on ALL branches (`git ls-tree -d --name-only <branch> films/`) and grep their
+references: on 2026-12-06 three "new" picks had already been made on other branches. Remove a row once its film exists.
 | Idea | Reference | Hook / twist | Care |
 |---|---|---|---|
-| "Allah use maaf nahi karega" | Muslim 2621 | a pious man swears a sinner will never be forgiven… and his own deeds are wiped out | Allah's words only as narration ("Rasoolullah ﷺ ne bataya…"); no voice, light or figure for Allah |
-| Kodhi, ganja aur andha | Bukhari 3464, Muslim 2964 | the same test, three answers | the angel never shown, as "a stranger" only by narration |
-| Juraij aur bolne wala bachcha | Bukhari 3436, Muslim 2550 | a baby in the cradle speaks the truth | Juraij is not a Prophet; the Hadith also names Isa (AS): narration only, never shown; keep the accusation discreet |
-| Raakh bana do mujhe | Bukhari 3481 | a man who feared Allah so much he asked to be burnt | Allah not depicted; gathering told by narration |
-| Qarz maaf karne wala tajir | Bukhari 2078 | "forgive him" - and he was forgiven | simple, warm |
-| Raaste ki kaantedar daali | Bukhari 652 | a small act that forgave a man | short |
-| Ladka, jaadugar aur badshah | Muslim 3005 | the boy tells the king how to defeat him | violence not shown, for older audience |
+| Raaste ka musafir | Muslim 2567 | a man walks to another town only to visit his brother for Allah's sake; a stranger on the road asks one question, and the answer is: Allah loves you as you love him | the one asking was an angel: never shown, only his words quoted by the narrator over the traveller's face (issue "idea: Raaste Ka Musafir") |
+| Kaanton wali daali | Bukhari 652 | everyone steps around a thorny branch; one man moves it and is forgiven | short (30-40 s) (issue "idea: Kaanton Wali Daali") |
