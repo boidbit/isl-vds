@@ -76,3 +76,6 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `wood-knock.mp3` | [Wood_Knocks_4.aif](https://freesound.org/people/RutgerMuller/sounds/104001/) | RutgerMuller | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `tree-fall.mp3` | [A Tree Falling Down.wav](https://freesound.org/people/ecfike/sounds/139952/) | ecfike | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `river.mp3` | [Flowing river.](https://freesound.org/people/Tom_Kaszuba/sounds/660252/) | Tom_Kaszuba | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `footsteps-stone.mp3` | [Abrupt stopping on gravel road 2.wav](https://freesound.org/people/Vendarro/sounds/584323/) | Vendarro | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `footsteps-roof.mp3` | [Slowwalk.m4a](https://freesound.org/people/Mike_Leister/sounds/516173/) | Mike_Leister | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crown-clink.mp3` | [glassbowl.wav](https://freesound.org/people/j1987/sounds/123008/) | j1987 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

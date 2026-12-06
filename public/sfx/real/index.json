@@ -70,5 +70,8 @@
   "splash": "splash.mp3",
   "wood-knock": "wood-knock.mp3",
   "tree-fall": "tree-fall.mp3",
-  "river": "river.mp3"
+  "river": "river.mp3",
+  "footsteps-stone": "footsteps-stone.mp3",
+  "footsteps-roof": "footsteps-roof.mp3",
+  "crown-clink": "crown-clink.mp3"
 }
