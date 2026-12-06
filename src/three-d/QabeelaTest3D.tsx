@@ -25,8 +25,8 @@ import { Palm } from "../two-d/Scenery";
 
 export const TEST3D_FRAMES = 300;
 const FOV = 42;
-const SUN = new THREE.Vector3(-0.6, 0.32, 0.74).normalize();
-const FOG = "#f6d6ad";
+export const SUN = new THREE.Vector3(-0.6, 0.32, 0.74).normalize();
+export const FOG = "#f6d6ad";
 
 // ------------------------------------------------------------------ camera per shot
 type CamKey = { pos: [number, number, number]; at: [number, number, number] };
@@ -161,14 +161,14 @@ const hash = (x: number, z: number) => {
   const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
   return s - Math.floor(s);
 };
-const groundH = (x: number, z: number) => {
+export const groundH = (x: number, z: number) => {
   const r = Math.hypot(x, z + 6);
   const dunes = Math.sin(x * 0.045 + 1.3) * Math.cos(z * 0.038) * 6 + Math.sin((x + z) * 0.07) * 3 + Math.sin(x * 0.11 - z * 0.05) * 1.6;
   const rise = THREE.MathUtils.smoothstep(r, 26, 90);
   return (dunes + 5) * rise * 1.6 + Math.sin(x * 2.1 + z * 0.7) * 0.03;
 };
 
-const Ground: React.FC = () => {
+export const Ground: React.FC = () => {
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(900, 900, 260, 260);
     g.rotateX(-Math.PI / 2);
@@ -196,7 +196,7 @@ const Ground: React.FC = () => {
   );
 };
 
-const Sky: React.FC = () => {
+export const Sky: React.FC = () => {
   const mat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -217,7 +217,7 @@ const Sky: React.FC = () => {
   );
 };
 
-const Clouds: React.FC<{ t: number }> = ({ t }) => (
+export const Clouds: React.FC<{ t: number }> = ({ t }) => (
   <group>
     {[
       [-200, 160, -700, 1.4],
@@ -238,7 +238,7 @@ const Clouds: React.FC<{ t: number }> = ({ t }) => (
 );
 
 /** Bedouin goat-hair tent: ridge with poles, sagging roof sloping to front/back, closed back + sides, open front. */
-const Tent3D: React.FC<{ x: number; z: number; w: number; d: number; h: number; rot?: number; tone?: "black" | "brown"; t: number }> = ({ x, z, w, d, h, rot = 0, tone = "black", t }) => {
+export const Tent3D: React.FC<{ x: number; z: number; w: number; d: number; h: number; rot?: number; tone?: "black" | "brown"; t: number }> = ({ x, z, w, d, h, rot = 0, tone = "black", t }) => {
   const base = tone === "black" ? "#2c231c" : "#6a4a32";
   const tex = useMemo(() => tentTex(base, tone === "black" ? ["#c8302a", "#f0a030", "#1f8a8a"] : ["#1f6aa8", "#e0b040", "#c8302a"]), [base, tone]);
   const poles = [-w / 3, 0, w / 3];
@@ -337,7 +337,7 @@ const Rope: React.FC<{ a: [number, number, number]; b: [number, number, number] 
   );
 };
 
-const Palm3D: React.FC<{ x: number; z: number; s?: number; lean?: number; t: number }> = ({ x, z, s = 1, lean = 0.5, t }) => {
+export const Palm3D: React.FC<{ x: number; z: number; s?: number; lean?: number; t: number }> = ({ x, z, s = 1, lean = 0.5, t }) => {
   const trunk = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.25 * lean, 2.2, 0), new THREE.Vector3(0.6 * lean, 4.4, 0.1), new THREE.Vector3(1.0 * lean, 6.2, 0.15)]);
     return { geo: new THREE.TubeGeometry(curve, 24, 0.17, 8, false), top: curve.getPoint(1) };
@@ -377,7 +377,7 @@ const Palm3D: React.FC<{ x: number; z: number; s?: number; lean?: number; t: num
   );
 };
 
-const Rocks: React.FC = () => {
+export const Rocks: React.FC = () => {
   const geo = useMemo(() => {
     const g = new THREE.IcosahedronGeometry(1, 1);
     const p = g.attributes.position as THREE.BufferAttribute;
@@ -411,7 +411,7 @@ const Rocks: React.FC = () => {
   );
 };
 
-const Fire: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
+export const Fire: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
   <group position={[x, 0, z]}>
     {Array.from({ length: 9 }, (_, i) => (
       <mesh key={i} position={[Math.cos((i / 9) * 6.283) * 0.42, 0.08, Math.sin((i / 9) * 6.283) * 0.42]} scale={0.12}>
@@ -429,7 +429,7 @@ const Fire: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
   </group>
 );
 
-const Pot3D: React.FC<{ x: number; z: number; s?: number }> = ({ x, z, s = 1 }) => {
+export const Pot3D: React.FC<{ x: number; z: number; s?: number }> = ({ x, z, s = 1 }) => {
   const geo = useMemo(() => new THREE.LatheGeometry([new THREE.Vector2(0.01, 0), new THREE.Vector2(0.16, 0.02), new THREE.Vector2(0.24, 0.16), new THREE.Vector2(0.2, 0.34), new THREE.Vector2(0.1, 0.42), new THREE.Vector2(0.12, 0.48)], 20), []);
   return (
     <mesh geometry={geo} position={[x, 0, z]} scale={s} castShadow>
@@ -438,7 +438,7 @@ const Pot3D: React.FC<{ x: number; z: number; s?: number }> = ({ x, z, s = 1 }) 
   );
 };
 
-const ClothLine3D: React.FC<{ a: [number, number]; b: [number, number]; t: number }> = ({ a, b, t }) => {
+export const ClothLine3D: React.FC<{ a: [number, number]; b: [number, number]; t: number }> = ({ a, b, t }) => {
   const cols = ["#e0382e", "#f2b632", "#2a8fd0", "#7a3aa8", "#2aa06a", "#ff7a2a"];
   const n = 5;
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -467,7 +467,7 @@ const ClothLine3D: React.FC<{ a: [number, number]; b: [number, number]; t: numbe
   );
 };
 
-const Banner: React.FC<{ x: number; z: number; h: number; color: string; t: number }> = ({ x, z, h, color, t }) => (
+export const Banner: React.FC<{ x: number; z: number; h: number; color: string; t: number }> = ({ x, z, h, color, t }) => (
   <group position={[x, 0, z]}>
     <mesh position={[0, h / 2 + 0.4, 0]} castShadow>
       <cylinderGeometry args={[0.025, 0.03, h + 0.8, 6]} />
@@ -480,7 +480,7 @@ const Banner: React.FC<{ x: number; z: number; h: number; color: string; t: numb
   </group>
 );
 
-const Smoke: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
+export const Smoke: React.FC<{ x: number; z: number; t: number }> = ({ x, z, t }) => (
   <group position={[x, 0, z]}>
     {Array.from({ length: 6 }, (_, i) => {
       const k = ((t * 0.35 + i / 6) % 1 + 1) % 1;
