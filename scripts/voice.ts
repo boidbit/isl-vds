@@ -161,12 +161,15 @@ const FX: Record<string, string> = {
 
 /** Speed-up for this language (film.json voice.tempo), pitch kept. */
 const TEMPO = film.voice.tempo?.[lang] ?? 1;
+/** film.json voice.maxPause: every silence inside a line is cut down to this many seconds (a slow, pause-heavy take). */
+const MAX_PAUSE = film.voice.maxPause;
+const SHORTEN = MAX_PAUSE ? `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE}:stop_threshold=-40dB:stop_silence=${MAX_PAUSE}:detection=rms,` : "";
 
 const treat = (pcm: Pcm, speaker: string): Pcm => {
   const tmpIn = join(rawDir, "_in.wav");
   const tmpOut = join(rawDir, "_out.wav");
   writeFileSync(tmpIn, writeWav(pcm));
-  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", tmpIn, "-af", (TEMPO !== 1 ? `atempo=${TEMPO},` : "") + (speaker === "narrator" ? FX.narrator : FX.character), "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", tmpIn, "-af", SHORTEN + (TEMPO !== 1 ? `atempo=${TEMPO},` : "") + (speaker === "narrator" ? FX.narrator : FX.character), "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
   if (r.status !== 0) {
     console.warn(`  ffmpeg treatment failed, using dry voice: ${r.stderr?.toString().slice(0, 200)}`);
     return pcm;
@@ -213,7 +216,7 @@ let calls = 0;
 for (const group of groups) {
   const lines = entries.filter((e) => group.includes(e.speaker));
   const hash = createHash("sha256")
-    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
+    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), ...(MAX_PAUSE ? [MAX_PAUSE] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
     .slice(0, 16);
   const cached = process.env.VOICE_RAW !== "1" && lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));

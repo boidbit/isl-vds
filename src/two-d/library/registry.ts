@@ -111,6 +111,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "crop-rows": { description: "Crop rows that grow from sprouts to golden ears", tags: ["farm"], builtFor: "gufa-ke-teen" },
   "fence": { description: "Wooden rail fence", tags: ["farm"], builtFor: "gufa-ke-teen" },
   "cow": { description: "Cow: patches, hump, horns, dewlap, tail swish, graze, walk", tags: ["farm"], builtFor: "gufa-ke-teen" },
+  "horse": { description: "Horse side view (Horse.tsx): stand / trot / gallop gait, rear, 4 coats, saddle cloth, rider slot (kneeling Musafir looks seated), dust at gallop", tags: ["animal", "horse", "rider"], builtFor: "daakuon-ke-saamne-bachcha" },
+  "village-3d": { description: "3D village pieces (three-d/library/Village3D.tsx): mud house with lit window, charpai, torch on a pole (flicker + light), caravan cargo bundles, brass-bound chest on a rug", tags: ["3d", "village", "camp", "torch", "props"], builtFor: "daakuon-ke-saamne-bachcha" },
   "camel": { description: "Camel with saddle cloth, walk, blink", tags: ["farm"], builtFor: "gufa-ke-teen" },
   "wage-pouch": { description: "Cloth pouch of wages, coins peek out", tags: ["prop"], builtFor: "gufa-ke-teen" },
   "sfx-rain": { description: "Heavy rain", tags: ["sound"], builtFor: "gufa-ke-teen" },

@@ -87,6 +87,8 @@ export const FilmSchema = z.object({
       speakers: z.record(SpeakerSchema).default({}),
       /** Narrator + one character voice in ONE Gemini call (max 2 speakers per call), instead of one call each. */
       oneCall: z.boolean().default(false),
+      /** Cut every silence inside a line down to this many seconds (slow takes with long "…" pauses), e.g. 0.3. */
+      maxPause: z.number().min(0.1).max(1).optional(),
       /** Speed-up of every spoken line per language (ffmpeg atempo, pitch kept), e.g. {ur: 1.12, en: 1.06}. Skill fast-and-alive. */
       tempo: z.object({ ur: z.number().min(0.8).max(1.4).optional(), en: z.number().min(0.8).max(1.4).optional() }).optional(),
     })

@@ -35,6 +35,9 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - **Narration only (owner, 2026-12-01):** every line is spoken by `narrator`; what a character says is quoted by
   the narrator ("Ladke ne kaha: …"), so each language costs ONE Gemini request (free tier: 10 a day).
   `voice.speakers` has only `narrator` (its style says how he changes tone when he quotes someone).
+  **Dialogue (owner, 2026-12-06):** when the owner asks for dialogue, add ONE character voice and set `voice.oneCall`:
+  narrator + that character share one call (Gemini max 2 speakers); other people are acted by the narrator with a
+  per-line `style`. Slow takes: `voice.maxPause` + `scripts/align-cuts.py` re-cut with `VOICE_RAW=1` (0 calls).
 - `scripts/voice.ts` Gemini TTS (`--lang ur|en`; en uses secret `GEMINI_API_KEY_EN` if set). No Urdu TTS in
   Gemini, so the Urdu track speaks Devanagari text with Urdu words.
 - `.github/workflows/render-film.yml`: inputs film id + lang (ur/en/both); publishes to release `film-<id>`.

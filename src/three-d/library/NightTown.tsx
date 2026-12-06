@@ -143,16 +143,17 @@ export const NightClouds: React.FC<{ t: number }> = ({ t }) => (
 
 // ------------------------------------------------------------------ lights
 /** Moonlight (soft blue, shadows) + sky fill + warm bounce. Put once per world. */
-export const NightLights: React.FC<{ at: V3; dawn?: number }> = ({ at, dawn = 0 }) => {
+/** `level` scales every light (1 = the town default; lower for a darker open-desert night). */
+export const NightLights: React.FC<{ at: V3; dawn?: number; level?: number }> = ({ at, dawn = 0, level = 1 }) => {
   const sun = new THREE.Color("#d4dcf4").lerp(new THREE.Color("#ffc890"), dawn);
   return (
     <>
-      <hemisphereLight args={[new THREE.Color("#8e9ab8").lerp(new THREE.Color("#ffd0a0"), dawn), "#3a3230", 0.95 + dawn * 0.6]} />
+      <hemisphereLight args={[new THREE.Color("#8e9ab8").lerp(new THREE.Color("#ffd0a0"), dawn), "#3a3230", (0.95 + dawn * 0.6) * level]} />
       <directionalLight
         position={[at[0] + 14, 22, at[2] + 18]}
         target-position={[at[0], 0, at[2]]}
         color={sun}
-        intensity={1.6 + dawn * 1.4}
+        intensity={(1.6 + dawn * 1.4) * level}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-22}
@@ -164,7 +165,7 @@ export const NightLights: React.FC<{ at: V3; dawn?: number }> = ({ at, dawn = 0 
         shadow-bias={-0.0004}
         shadow-radius={5}
       />
-      <ambientLight intensity={0.28} color="#b0b0b8" />
+      <ambientLight intensity={0.28 * level} color="#b0b0b8" />
     </>
   );
 };

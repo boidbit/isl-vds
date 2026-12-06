@@ -28,14 +28,18 @@
    }
   },
   "tempo": {
-   "ur": 1.05,
-   "en": 1.03
-  }
+   "ur": 1.12,
+   "en": 1.1
+  },
+  "maxPause": 0.32
  },
  "assets": [
-  "hybrid-3d",
+  "horse",
+  "village-3d",
+  "camel",
   "sfx-hooves",
-  "sfx-horse"
+  "sfx-horse",
+  "sfx-camel"
  ],
  "captionColor": "#f5c64f",
  "publish": {
@@ -81,7 +85,7 @@
   }
  },
  "thumbnail": {
-  "at": 60,
+  "at": 1215,
   "text": {
    "ur": "Sach ya jhooth?",
    "en": "Truth or lie?"

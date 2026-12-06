@@ -22,6 +22,7 @@ import { Matka } from "../library/Village";
 import { BASE_POSE, LOOKS, Musafir, type Look, type MusafirPose } from "../Musafir";
 import { MusafirFront, type FrontPose } from "../FrontFace";
 import { Blob, CameraRig, moveShot, PostFX, project, shotCamera, type Shot, type V3 } from "../../three-d/library/World3D";
+import { Charpai3D, MudHouse3D } from "../../three-d/library/Village3D";
 import { Diya3D, HangingCloth, NightClouds, NightLights, NightSky, Porch, Street, STREET, TownRows, WallLamp } from "../../three-d/library/NightTown";
 import { Banner, ClothLine3D, Clouds, Fire, Ground, Palm3D, Pot3D, Rocks, Sky, Smoke, SUN, Tent3D } from "../../three-d/QabeelaTest3D";
 import { L, R } from "./UwaisKiDuaClock";
@@ -315,64 +316,6 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
 };
 
 // ------------------------------------------------------------------ 3D sets made here
-const MudHouse3D: React.FC<{ at: V3; t: number; lit: number }> = ({ at, t, lit }) => {
-  const fl = 1 + Math.sin(t * 9) * 0.06;
-  return (
-    <group position={at}>
-      <mesh position={[0, 1.3, 0]} castShadow receiveShadow>
-        <boxGeometry args={[4.4, 2.6, 3.4]} />
-        <meshStandardMaterial color="#c98a5a" roughness={1} />
-      </mesh>
-      <mesh position={[0, 2.68, 0]} castShadow>
-        <boxGeometry args={[4.7, 0.18, 3.7]} />
-        <meshStandardMaterial color="#8a5a3a" roughness={1} />
-      </mesh>
-      {[-2, -1, 0, 1, 2].map((x) => (
-        <mesh key={x} position={[x, 2.62, 1.86]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.07, 0.07, 0.4, 6]} />
-          <meshStandardMaterial color="#5a3a24" />
-        </mesh>
-      ))}
-      <mesh position={[0.4, 0.9, 1.71]}>
-        <planeGeometry args={[0.95, 1.8]} />
-        <meshStandardMaterial color="#2a1a12" />
-      </mesh>
-      <mesh position={[-1.3, 1.6, 1.71]}>
-        <planeGeometry args={[0.55, 0.5]} />
-        <meshStandardMaterial color="#ffc860" emissive="#ffb040" emissiveIntensity={lit * 1.6 * fl} />
-      </mesh>
-      <pointLight position={[-1.3, 1.6, 2.3]} color="#ffb060" intensity={lit * 3 * fl} distance={5} />
-      <mesh position={[2.6, 0.35, 0.8]} castShadow>
-        <boxGeometry args={[0.9, 0.7, 2.4]} />
-        <meshStandardMaterial color="#b87a4c" roughness={1} />
-      </mesh>
-    </group>
-  );
-};
-const Charpai3D: React.FC<{ at: V3 }> = ({ at }) => (
-  <group position={at}>
-    {[
-      [-0.9, -0.45],
-      [0.9, -0.45],
-      [-0.9, 0.45],
-      [0.9, 0.45],
-    ].map(([x, z], i) => (
-      <mesh key={i} position={[x, 0.2, z]} castShadow>
-        <cylinderGeometry args={[0.05, 0.06, 0.4, 8]} />
-        <meshStandardMaterial color="#6e4a2e" />
-      </mesh>
-    ))}
-    <mesh position={[0, 0.4, 0]} castShadow receiveShadow>
-      <boxGeometry args={[1.95, 0.06, 1.0]} />
-      <meshStandardMaterial color="#d8b878" roughness={1} />
-    </mesh>
-    <mesh position={[0.2, 0.45, 0]} castShadow>
-      <boxGeometry args={[1.1, 0.05, 0.9]} />
-      <meshStandardMaterial color="#5a6a9a" roughness={1} />
-    </mesh>
-  </group>
-);
-
 const LightRig: React.FC<{ light: Light; at: V3 }> = ({ light, at }) => {
   if (light === "day") {
     const s = SUN.clone().multiplyScalar(60);

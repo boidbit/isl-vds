@@ -102,8 +102,19 @@ for li in range(1, len(texts)):
             if sc > best:
                 best, j = sc, c
         if j is None or best < 0.35:
-            print(f"line {li}: no matching words for '{texts[li][:30]}' (best {best:.2f})")
-            sys.exit(1)
+            # Whisper sometimes drops a short line completely: cut in the first real pause (>= 0.5 s) after the
+            # previous line's last heard word instead, and keep going
+            prev_words = [m_asr[k] for k in range(len(script_words)) if k in m_asr and script_words[k][1] == li - 1]
+            after = words[max(prev_words)][1] if prev_words else last_t + 0.8
+            gaps = [(a, b) for a, b in sil if a >= after - 0.05 and b - a >= 0.5]
+            if not gaps:
+                print(f"line {li}: no matching words for '{texts[li][:30]}' (best {best:.2f})")
+                sys.exit(1)
+            a, b = gaps[0]
+            last_t = (a + b) / 2
+            cuts.append(round(last_t, 3))
+            print(f"line {li}: not heard by Whisper, cut in the pause at {last_t:.2f}s after the previous line")
+            continue
         print(f"line {li}: fuzzy match ({best:.2f})")
     prev_j = j
     t = words[j][0]
