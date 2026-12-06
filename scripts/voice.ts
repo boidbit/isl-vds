@@ -238,15 +238,18 @@ for (const group of groups) {
   // shorter / softer pauses before giving up (a fast take has short gaps between lines)
   // VOICE_CUTS=<json from scripts/align-cuts.py>: exact cut times (seconds in the raw take) found with Whisper
   const cutsFile = process.env.VOICE_CUTS;
-  const given: number[] | undefined = cutsFile && existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, "utf8"))[group.join("+")] : undefined;
+  // an entry may be [end, start] instead of one time: the take between them is dropped (a spoken pause tag, a false start)
+  const cutsJson = cutsFile && existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, "utf8")) : undefined;
+  const given: (number | [number, number])[] | undefined = cutsJson ? (cutsJson[group.join("+")] ?? (group.length === 1 ? undefined : cutsJson[group[0]])) : undefined;
   let parts: Pcm[] | null = null;
   if (given && given.length === lines.length - 1) {
     console.log(`  cutting at the given times (${cutsFile})`);
     parts = [];
     let p0 = 0;
-    for (const c of [...given.map((x) => Math.round(x * SR)), take.length]) {
-      parts.push(trim(take.slice(p0, c)));
-      p0 = c;
+    for (const c of [...given, take.length / SR]) {
+      const [end, next] = Array.isArray(c) ? c : [c, c];
+      parts.push(trim(take.slice(p0, Math.round(end * SR))));
+      p0 = Math.round(next * SR);
     }
   }
   parts ??= splitAligned(take, texts) ?? splitAligned(take, texts, 0.14, -36) ?? splitAligned(take, texts, 0.09, -32);

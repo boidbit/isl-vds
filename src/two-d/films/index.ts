@@ -26,6 +26,8 @@ import uwaisJson from "../../../films/uwais-ki-dua/film.json";
 import { uwaisKiDuaVisuals } from "./UwaisKiDua";
 import daakuonJson from "../../../films/daakuon-ke-saamne-bachcha/film.json";
 import { daakuonKeSaamneVisuals } from "./DaakuonKeSaamne";
+import nastikJson from "../../../films/nastik-jo-khud-haar-gaya/film.json";
+import { nastikHaarVisuals } from "./NastikHaar";
 import { sauQatlKiTaubaVisuals } from "./SauQatlKiTauba";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
@@ -48,6 +50,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "sau-qatl-ki-tauba": { film: FilmSchema.parse(sauQatlJson), visuals: sauQatlKiTaubaVisuals },
   "uwais-ki-dua": { film: FilmSchema.parse(uwaisJson), visuals: uwaisKiDuaVisuals },
   "daakuon-ke-saamne-bachcha": { film: FilmSchema.parse(daakuonJson), visuals: daakuonKeSaamneVisuals },
+  "nastik-jo-khud-haar-gaya": { film: FilmSchema.parse(nastikJson), visuals: nastikHaarVisuals },
   "billi-aur-aurat": { film: FilmSchema.parse(billiAurAuratJson), visuals: billiAurAuratVisuals },
   "gufa-ke-teen": { film: FilmSchema.parse(gufaKeTeenJson), visuals: gufaKeTeenVisuals },
   "laal-patti-aur-cheel": { film: FilmSchema.parse(laalPattiJson), visuals: laalPattiAurCheelVisuals },

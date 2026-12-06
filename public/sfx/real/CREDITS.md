@@ -70,3 +70,9 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `chain-jingle.mp3` | [Small metal chain jingle](https://freesound.org/people/cbrews/sounds/790544/) | cbrews | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `shutter.mp3` | [metal shutter.wav](https://freesound.org/people/bruno.auzet/sounds/524695/) | bruno.auzet | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `bicycle-bell.mp3` | [bicycle-bell_18.wav](https://freesound.org/people/newagesoup/sounds/383627/) | newagesoup | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crowd-laugh.mp3` | [LongStockLaughter1.wav](https://freesound.org/people/ehohnke/sounds/242238/) | ehohnke | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `magic-shimmer.mp3` | [Shimmery.wav](https://freesound.org/people/opticaillusions/sounds/521886/) | opticaillusions | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `splash.mp3` | [water splash 2](https://freesound.org/people/swordofkings128/sounds/398039/) | swordofkings128 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `wood-knock.mp3` | [Wood_Knocks_4.aif](https://freesound.org/people/RutgerMuller/sounds/104001/) | RutgerMuller | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `tree-fall.mp3` | [A Tree Falling Down.wav](https://freesound.org/people/ecfike/sounds/139952/) | ecfike | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `river.mp3` | [Flowing river.](https://freesound.org/people/Tom_Kaszuba/sounds/660252/) | Tom_Kaszuba | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

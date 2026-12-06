@@ -32,7 +32,26 @@
   },
   "maxPause": 0.32
  },
- "assets": [],
+ "assets": [
+  "three-darbar",
+  "three-river",
+  "three-night-town",
+  "sfx-crowd-murmur",
+  "sfx-crowd-laugh",
+  "sfx-crowd-gasps",
+  "sfx-whisper",
+  "sfx-door",
+  "sfx-boom",
+  "sfx-heartbeat",
+  "sfx-splash",
+  "sfx-river",
+  "sfx-magic-shimmer",
+  "sfx-tree-fall",
+  "sfx-wood-knock",
+  "sfx-boat-creak",
+  "sfx-wings",
+  "sfx-breeze"
+ ],
  "captionColor": "#f5c64f",
  "publish": {
   "ur": {
@@ -77,15 +96,15 @@
   }
  },
  "thumbnail": {
-  "at": 0,
+  "at": 300,
   "text": {
    "ur": "Imam darr gaye?",
    "en": "Imam scared?"
   },
-  "zoom": 1.3,
+  "zoom": 1.2,
   "focus": [
    0.5,
-   0.45
+   0.55
   ]
  },
  "languages": [

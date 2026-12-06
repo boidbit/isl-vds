@@ -244,6 +244,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "masjid-court": { description: "Masjid.tsx MasjidCourt + MasjidFloor: early Madinah masjid courtyard: date palms beyond a mud-brick wall, palm-leaf roof on palm-trunk pillars, shade + light shafts through the gaps, pebbled floor; warm 0 morning..1 golden. Places only, no figures", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
   "masjid-gate": { description: "Masjid.tsx MasjidGate: the masjid from outside: mud-brick wall, doorway with palm-beam lintel and an open door, light spilling out (glow), palm roof over the wall, date palms", tags: ["masjid", "environment"], builtFor: "laal-patti-aur-cheel" },
   // "Aabid ki kasam" (first hybrid-3d film): 3D set pieces in src/three-d/library/, cast in LOOKS
+  "three-darbar": { description: "3D (src/three-d/library/Darbar3D.tsx): royal hall at night: DarbarHall (marble floor, red runner, side carpets + cushions, columns with pointed arches, lattice windows, curtains, opening double doors with light (door/doorGlow 0..1), throne dais with canopy, fountain under an open skylight, swaying Chandelier, Incense smoke, moonlight spot), Spear3D", tags: ["place", "3d", "night", "palace", "court"], builtFor: "nastik-jo-khud-haar-gaya" },
+  "three-river": { description: "3D (src/three-d/library/River3D.tsx): river at dawn: RiverSet (grass bank, shore, rippling water with glints, reeds, rocks, far bank city), MagicTree (glowing ring cut 0..1, fall 0..1, split 0..1), MagicBoat (planks fly in golden arcs from a trunk and snap into a hull, build 0..1, sails along a path)", tags: ["place", "3d", "river", "boat", "magic"], builtFor: "nastik-jo-khud-haar-gaya" },
   "three-night-town": { description: "3D (src/three-d/library/NightTown.tsx): night stone town: NightSky (indigo gradient, stars, moon, dawn 0..1), NightClouds, NightLights (moon + fill, shadows), Street (cobbles), StoneHouse / TownRows (flat roofs, warm windows lit 0..1, doors open 0..1), far city wall + hills, Porch with prayer mat, LowWall, HangingCloth, WallLamp", tags: ["place", "3d", "night"], builtFor: "aabid-ki-kasam" },
   "three-diya": { description: "3D Diya3D: clay oil lamp, flickering flame (flame 0..1, 0 = out) + warm point light", tags: ["prop", "3d", "light"], builtFor: "aabid-ki-kasam" },
   "three-grave": { description: "3D Grave3D: earth mound + headstone; bloom 0..1 small flowers grow; dry = dead twig", tags: ["prop", "3d"], builtFor: "aabid-ki-kasam" },
@@ -306,4 +308,9 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-chain-jingle": { description: "Small metal chain jingle (scale chain)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-shutter": { description: "Metal shop shutter rolling (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-bicycle-bell": { description: "Bicycle bell in a lane (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-crowd-laugh": { description: "LongStockLaughter1.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-magic-shimmer": { description: "Shimmery.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-wood-knock": { description: "Wood_Knocks_4.aif (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-tree-fall": { description: "A Tree Falling Down.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-river": { description: "Flowing river. (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
