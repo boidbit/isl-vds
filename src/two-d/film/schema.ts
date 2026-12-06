@@ -17,6 +17,8 @@ export const LineSchema = z.object({
   voiceText: z.string().optional(),
   /** English track (needed when film.languages has "en"). */
   en: TranslationSchema.optional(),
+  /** Acting note for this one line (both languages), e.g. the narrator quoting a rough bandit. Overrides the speaker style. */
+  style: z.string().optional(),
 });
 
 export const FilmSceneSchema = z.object({
@@ -83,6 +85,8 @@ export const FilmSchema = z.object({
       style: z.string().default(""),
       styleEn: z.string().optional(),
       speakers: z.record(SpeakerSchema).default({}),
+      /** Narrator + one character voice in ONE Gemini call (max 2 speakers per call), instead of one call each. */
+      oneCall: z.boolean().default(false),
       /** Speed-up of every spoken line per language (ffmpeg atempo, pitch kept), e.g. {ur: 1.12, en: 1.06}. Skill fast-and-alive. */
       tempo: z.object({ ur: z.number().min(0.8).max(1.4).optional(), en: z.number().min(0.8).max(1.4).optional() }).optional(),
     })
@@ -120,8 +124,8 @@ export const sceneLines = (scene: Film["scenes"][number]): FilmLine[] =>
 
 /** A line in one language (English falls back to the main text if missing; the validator flags that). */
 export const localLine = (line: FilmLine, lang: Lang = "ur") => {
-  if (lang === "en" && line.en) return { speaker: line.speaker, text: line.en.text, voiceText: line.en.voiceText ?? line.en.text };
-  return { speaker: line.speaker, text: line.text, voiceText: line.voiceText ?? line.text };
+  if (lang === "en" && line.en) return { speaker: line.speaker, text: line.en.text, voiceText: line.en.voiceText ?? line.en.text, style: line.style };
+  return { speaker: line.speaker, text: line.text, voiceText: line.voiceText ?? line.text, style: line.style };
 };
 
 /** Where the voice of a language lives (under public/). "ur" keeps the original folder. */

@@ -101,7 +101,7 @@ const findAudio = (node: unknown): string | null => {
   return null;
 };
 
-type Turn = { speaker: string; text: string };
+type Turn = { speaker: string; text: string; style?: string };
 
 const synth = async (turns: Turn[]): Promise<Pcm> => {
   const speakers = [...new Set(turns.map((t) => t.speaker))];
@@ -113,8 +113,10 @@ const synth = async (turns: Turn[]): Promise<Pcm> => {
         type: "user_input",
         content: turns.map((t) => {
           const sv = speakerVoice(film, t.speaker, lang);
-          const meta = { type: "speech_metadata", ...(multi ? { speaker: t.speaker } : {}), ...(sv.style ? { style: sv.style } : {}) };
-          return { type: "text", text: t.text, ...(multi || sv.style ? { annotations: [meta] } : {}) };
+          // a line's own acting note is added to the speaker's style (which keeps the "read exactly" rule)
+          const style = [sv.style, t.style && `THIS LINE: ${t.style}`].filter(Boolean).join("; ");
+          const meta = { type: "speech_metadata", ...(multi ? { speaker: t.speaker } : {}), ...(style ? { style } : {}) };
+          return { type: "text", text: t.text, ...(multi || style ? { annotations: [meta] } : {}) };
         }),
       },
     ],
@@ -188,18 +190,20 @@ const envelope = (pcm: Pcm) => {
 };
 
 // ------------------------------------------------------------------ plan the calls
-type Entry = { key: string; speaker: string; text: string };
+type Entry = { key: string; speaker: string; text: string; style?: string };
 const entries: Entry[] = [];
 film.scenes.forEach((sc) =>
   sceneLines(sc).forEach((raw, i) => {
     const l = localLine(raw, lang);
-    entries.push({ key: lineKey(sc.id, i), speaker: l.speaker, text: l.voiceText.trim() });
+    entries.push({ key: lineKey(sc.id, i), speaker: l.speaker, text: l.voiceText.trim(), style: l.style });
   }),
 );
 const order = [...new Set(entries.map((e) => e.speaker))];
 const groups: string[][] = [];
-if (order.includes("narrator")) groups.push(["narrator"]);
-const others = order.filter((s) => s !== "narrator");
+// voice.oneCall: narrator + one character share a single multi-speaker call (Gemini allows 2 speakers per call)
+if (film.voice.oneCall && order.length <= 2) groups.push(order);
+else if (order.includes("narrator")) groups.push(["narrator"]);
+const others = groups.length && groups[0].length > 1 ? [] : order.filter((s) => s !== "narrator");
 for (let i = 0; i < others.length; i += 2) groups.push(others.slice(i, i + 2));
 
 const timing: Timing = { film: filmId, lines: {} };
@@ -209,7 +213,7 @@ let calls = 0;
 for (const group of groups) {
   const lines = entries.filter((e) => group.includes(e.speaker));
   const hash = createHash("sha256")
-    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), lines.map((l) => [l.speaker, l.text]), group.map((s) => speakerVoice(film, s, lang))]))
+    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
     .slice(0, 16);
   const cached = process.env.VOICE_RAW !== "1" && lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));
@@ -223,7 +227,7 @@ for (const group of groups) {
   // VOICE_RAW=1: re-cut the take already saved in raw/ (no Gemini call), e.g. after fixing the splitter
   const rawFile = join(rawDir, `${group.join("+")}.wav`);
   const reuse = process.env.VOICE_RAW === "1" && existsSync(rawFile);
-  const take = reuse ? readWav(readFileSync(rawFile)) : await synth(lines.map((l, i) => ({ speaker: l.speaker, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
+  const take = reuse ? readWav(readFileSync(rawFile)) : await synth(lines.map((l, i) => ({ speaker: l.speaker, style: l.style, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
   if (reuse) console.log(`  (re-cut the saved take ${rawFile})`);
   else calls++;
   writeFileSync(join(rawDir, `${group.join("+")}.wav`), writeWav(take));
@@ -252,7 +256,7 @@ for (const group of groups) {
     console.warn(`  could not cut the take into ${lines.length} lines; generating line by line instead (VOICE_LINE_BY_LINE=1)`);
     parts = [];
     for (const l of lines) {
-      parts.push(trim(await synth([{ speaker: l.speaker, text: l.text }])));
+      parts.push(trim(await synth([{ speaker: l.speaker, style: l.style, text: l.text }])));
       calls++;
     }
   }

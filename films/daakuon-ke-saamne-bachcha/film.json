@@ -1,0 +1,372 @@
+{
+ "id": "daakuon-ke-saamne-bachcha",
+ "title": "Daakuon Ke Saamne Bachcha",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Bahjat-ul-Asrar (waqia)",
+   "Sahih al-Bukhari 6094"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango (storyteller), deep, warm, a little gravelly, natural easy pace; tense and hushed at the attack, tender at the mother, he ACTS the people he quotes (bandits rough and mocking, the chief heavy and hard until his voice breaks into tears); reverent at the Prophet's words; the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English storyteller, deep, warm, a little gravelly, natural easy pace; tense and hushed at the attack, tender at the mother, he ACTS the people he quotes (bandits rough and mocking, the chief heavy and hard until his voice breaks into tears); reverent at the Prophet's words; the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   },
+   "ladka": {
+    "voice": "Puck",
+    "style": "Hindi-Urdu speaking an 18-year-old boy with a soft, clear young voice, honest and calm; loving with his mother; a little afraid of the bandits but steady and simple when he tells the truth. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English speaking an 18-year-old boy with a soft, clear young voice, honest and calm; loving with his mother; a little afraid of the bandits but steady and simple when he tells the truth. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   }
+  },
+  "tempo": {
+   "ur": 1.05,
+   "en": 1.03
+  }
+ },
+ "assets": [
+  "hybrid-3d",
+  "sfx-hooves",
+  "sfx-horse"
+ ],
+ "captionColor": "#f5c64f",
+ "publish": {
+  "ur": {
+   "title": "Kurte mein 40 sone ke sikke… aur qafile par daaku toot pade 😨 Ab kya karega?",
+   "alts": [
+    "Daaku ne poocha: tere paas kya hai? Ek ladke ke jawab ne sab badal diya…",
+    "Maa ka ek wada… aur saath daaku. Aakhir tak dekhna"
+   ],
+   "description": "Raat ka registan, mashalein, saath ghudsawaar daaku. Ek ladke ke kurte mein maa ke sile hue chaalees dinar… aur daaku ka sawaal: \"Tere paas kya hai?\"\nUs ne kya jawab diya?\n\n💬 Aur aap… kya mushkil mein bhi sach bolte hain?\n\n📖 Waqia: Bahjat-ul-Asrar (Shaikh Abdul Qadir Jilani ki seerat ki kitaab, Hadith nahi).\n📖 Sach ki fazeelat: Sahih al-Bukhari 6094 https://sunnah.com/bukhari:6094\nRasoolullah ﷺ ne farmaya: sach neki ki taraf le jaata hai aur neki Jannat ki taraf.\n(Kahani mein kuch manzar tasawwur par mabni hain.)\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#AbdulQadirJilani",
+    "#GhausPak",
+    "#Sach",
+    "#Hadith",
+    "#IslamicShorts",
+    "#IslamicKahani",
+    "#UrduKahani",
+    "#Maa"
+   ]
+  },
+  "en": {
+   "title": "40 gold coins sewn in his shirt… then bandits attacked the caravan 😨",
+   "alts": [
+    "The bandit asked: what have you got? One boy's answer changed everything…",
+    "A mother's promise… and sixty bandits. Watch till the end"
+   ],
+   "description": "A desert night, torches, sixty bandits on horseback. Forty gold coins sewn into a boy's shirt by his mother… and the bandit's question: \"What have you got?\"\nWhat did he answer?\n\n💬 And you… do you tell the truth, even when it's hard?\n\n📖 Story: Bahjat al-Asrar (a biography of Shaikh Abdul Qadir Jilani, not a Hadith).\n📖 On truthfulness: Sahih al-Bukhari 6094 https://sunnah.com/bukhari:6094\nThe Prophet ﷺ said: truthfulness leads to righteousness, and righteousness leads to Paradise.\n(Some scenes are imagined.)\n🔔 A new Islamic story every week: subscribe.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#AbdulQadirJilani",
+    "#Truth",
+    "#Honesty",
+    "#Hadith",
+    "#IslamicShorts",
+    "#MoralStory",
+    "#IslamicCartoon",
+    "#Mother"
+   ]
+  }
+ },
+ "thumbnail": {
+  "at": 60,
+  "text": {
+   "ur": "Sach ya jhooth?",
+   "en": "Truth or lie?"
+  },
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ek ladke ke kurte mein chaalees sone ke sikke sile hue the… aur qafile par daaku toot pade.",
+     "voiceText": "एक लड़के के कुर्ते में चालीस सोने के सिक्के सिले हुए थे… और क़ाफ़िले पर डाकू टूट पड़े।",
+     "en": {
+      "text": "Forty gold coins were sewn inside a boy's shirt… and bandits fell upon the caravan."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Ab woh sach bolega… ya jhooth?",
+     "voiceText": "अब वो सच बोलेगा… या झूठ?",
+     "en": {
+      "text": "Now… will he tell the truth, or lie?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2-jilan",
+   "place": {
+    "ur": "Jilan",
+    "en": "Jilan"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kuch din pehle, Jilan. Ek maa raat bhar suii chalati rahi. Beta ilm ke liye Baghdad ja raha tha.",
+     "voiceText": "कुछ दिन पहले, जीलान। एक माँ रात भर सुई चलाती रही। बेटा इल्म के लिए बग़दाद जा रहा था।",
+     "en": {
+      "text": "A few days earlier, in Jilan. A mother sewed all night. Her son was leaving for Baghdad to seek knowledge."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Maa ne chaalees dinar kurte mein, baghal ke neeche si diye. Phir kaha:",
+     "voiceText": "माँ ने चालीस दीनार कुर्ते में, बग़ल के नीचे सी दिए। फिर कहा:",
+     "en": {
+      "text": "She sewed forty gold coins into his shirt, under the arm. Then she said:"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Beta, wada karo… har haal mein sach bologe.",
+     "voiceText": "बेटा, वादा करो… हर हाल में सच बोलोगे।",
+     "en": {
+      "text": "My son, promise me… you will always tell the truth."
+     },
+     "style": "quoting the mother: very soft and tender, almost a whisper, full of love"
+    },
+    {
+     "speaker": "ladka",
+     "text": "Wada karta hoon, Ammi.",
+     "voiceText": "वादा करता हूँ, अम्मी।",
+     "en": {
+      "text": "I promise, Mother."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3-hamla",
+   "place": {
+    "ur": "Hamadan ke paas",
+    "en": "Near Hamadan"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Phir Hamadan ke paas… saath ghudsawaar daaku. Cheekhein, mashalein, loot.",
+     "voiceText": "फिर हमदान के पास… साठ घुड़सवार डाकू। चीख़ें, मशालें, लूट।",
+     "en": {
+      "text": "Then, near Hamadan… sixty bandits on horseback. Screams, torches, looting."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4-pehla",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ek daaku ladke ke paas ruka:",
+     "voiceText": "एक डाकू लड़के के पास रुका:",
+     "en": {
+      "text": "One bandit stopped by the boy:"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Tere paas kya hai?",
+     "voiceText": "तेरे पास क्या है?",
+     "en": {
+      "text": "What have you got?"
+     },
+     "style": "quoting a bandit: rough, harsh, mocking and threatening"
+    },
+    {
+     "speaker": "ladka",
+     "text": "Chaalees dinar.",
+     "voiceText": "चालीस दीनार।",
+     "en": {
+      "text": "Forty gold coins."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Daaku hansa… mazaak samjha, aur aage badh gaya.",
+     "voiceText": "डाकू हँसा… मज़ाक़ समझा, और आगे बढ़ गया।",
+     "en": {
+      "text": "The bandit laughed… thought it was a joke, and moved on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5-doosra",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Doosra daaku aaya. Wahi sawaal… wahi jawab. Woh use sardar ke paas le gaya.",
+     "voiceText": "दूसरा डाकू आया। वही सवाल… वही जवाब। वो उसे सरदार के पास ले गया।",
+     "en": {
+      "text": "A second bandit came. The same question… the same answer. He took him to the chief."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6-sardar",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Sach bata. Kya hai tere paas?",
+     "voiceText": "सच बता। क्या है तेरे पास?",
+     "en": {
+      "text": "Tell the truth. What have you got?"
+     },
+     "style": "quoting the bandit chief: deep, heavy, cold and hard, slow"
+    },
+    {
+     "speaker": "ladka",
+     "text": "Chaalees dinar… kurte mein, baghal ke neeche sile hue.",
+     "voiceText": "चालीस दीनार… कुर्ते में, बग़ल के नीचे सिले हुए।",
+     "en": {
+      "text": "Forty gold coins… sewn into my shirt, under the arm."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Kurta phaada gaya… aur chaalees sikke ret par chamak uthe.",
+     "voiceText": "कुर्ता फाड़ा गया… और चालीस सिक्के रेत पर चमक उठे।",
+     "en": {
+      "text": "They tore the shirt open… and forty coins shone on the sand."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7-kyun",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Chhupa sakta tha. Sach kyun bola?",
+     "voiceText": "छुपा सकता था। सच क्यों बोला?",
+     "en": {
+      "text": "You could have hidden it. Why did you tell the truth?"
+     },
+     "style": "quoting the bandit chief: deep, heavy, cold and hard, slow, puzzled"
+    },
+    {
+     "speaker": "ladka",
+     "text": "Meri maa ne mujh se sach ka wada liya tha… main maa ka wada nahi todunga.",
+     "voiceText": "मेरी माँ ने मुझसे सच का वादा लिया था… मैं माँ का वादा नहीं तोड़ूँगा।",
+     "en": {
+      "text": "My mother made me promise to tell the truth… I will not break my promise to her."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8-aansoo",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Sardar ki aankhen bhar aayin.",
+     "voiceText": "सरदार की आँखें भर आईं।",
+     "en": {
+      "text": "The chief's eyes filled with tears."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Tu apni maa ka wada nahi todta… aur main barson se apne Rab ka wada tod raha hoon.",
+     "voiceText": "तू अपनी माँ का वादा नहीं तोड़ता… और मैं बरसों से अपने रब का वादा तोड़ रहा हूँ।",
+     "en": {
+      "text": "You won't break your promise to your mother… and for years I have been breaking my promise to my Lord."
+     },
+     "style": "quoting the chief: his heavy voice breaks, he is crying, slow, ashamed"
+    }
+   ]
+  },
+  {
+   "id": "s9-tauba",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Usne ladke ke haath par tauba ki. Saathi bole:",
+     "voiceText": "उसने लड़के के हाथ पर तौबा की। साथी बोले:",
+     "en": {
+      "text": "He repented at the boy's hand. His men said:"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Daake mein aap hamare sardar the… tauba mein bhi aap hi sardar hain.",
+     "voiceText": "डाके में आप हमारे सरदार थे… तौबा में भी आप ही सरदार हैं।",
+     "en": {
+      "text": "You led us in robbery… you lead us in repentance too."
+     },
+     "style": "quoting the bandits together: loud, moved, many rough men at once"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Sab ne tauba ki, aur qafile ka maal lauta diya.",
+     "voiceText": "सब ने तौबा की, और क़ाफ़िले का माल लौटा दिया।",
+     "en": {
+      "text": "They all repented, and gave the caravan back everything."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Woh ladka aage chal kar Shaikh Abdul Qadir Jilani bana.",
+     "voiceText": "वो लड़का आगे चलकर शैख़ अब्दुल क़ादिर जीलानी बना।",
+     "en": {
+      "text": "That boy grew up to be Shaikh Abdul Qadir Jilani."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Rasoolullah ﷺ ne farmaya: sach neki tak le jaata hai, aur neki Jannat tak.",
+     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: सच नेकी तक ले जाता है, और नेकी जन्नत तक।",
+     "en": {
+      "text": "The Prophet ﷺ said: truthfulness leads to goodness, and goodness leads to Paradise.",
+      "voiceText": "The Prophet, peace be upon him, said: truthfulness leads to goodness, and goodness leads to Paradise."
+     },
+     "style": "reverent, slow and warm"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… kya mushkil mein bhi sach bolte hain?",
+     "voiceText": "और आप… क्या मुश्किल में भी सच बोलते हैं?",
+     "en": {
+      "text": "And you… do you tell the truth, even when it's hard?"
+     },
+     "style": "soft and slow, a gentle personal question"
+    }
+   ]
+  }
+ ]
+}
