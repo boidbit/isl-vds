@@ -1,0 +1,302 @@
+{
+ "id": "nastik-jo-khud-haar-gaya",
+ "title": "Woh Jo Khud Haar Gaya",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Imam Abu Hanifa (rah) se mansoob mashhoor waqia"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango, cinematic movie-trailer voice: deep, gravelly, powerful and gripping, natural brisk pace; tense suspense in the court, a dramatic hush when the door opens; he ACTS the arrogant man who denies God (loud, booming, mocking villain who laughs at everyone) and turns quiet and heavy when that man is defeated; the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English storyteller, cinematic movie-trailer voice: deep, gravelly, powerful and gripping, natural brisk pace; tense suspense in the court, a dramatic hush when the door opens; he ACTS the arrogant man who denies God (loud, booming, mocking villain who laughs at everyone) and turns quiet and heavy when that man is defeated; the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   },
+   "imam": {
+    "voice": "Gacrux",
+    "style": "Hindi-Urdu speaking a wise scholar in his prime: deep, calm, unshakeable and dignified, slow and clear, a faint knowing smile while telling the strange river story as if it is perfectly normal; at the final question his voice rises with quiet power, every word lands like a hammer. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English speaking a wise scholar in his prime: deep, calm, unshakeable and dignified, slow and clear, a faint knowing smile while telling the strange river story as if it is perfectly normal; at the final question his voice rises with quiet power, every word lands like a hammer. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   }
+  },
+  "tempo": {
+   "ur": 1.1,
+   "en": 1.08
+  },
+  "maxPause": 0.32
+ },
+ "assets": [],
+ "captionColor": "#f5c64f",
+ "publish": {
+  "ur": {
+   "title": "Imam der se aaye… aur unki ek ajeeb kahani ne poora darbar hila diya 😳",
+   "alts": [
+    "\"Tumhara Imam darr gaya!\" Ghamandi hans raha tha… phir darwaza khula",
+    "Kashti khud ban gayi? Aakhir tak dekhna, jawab hila dega"
+   ],
+   "description": "Baghdad ka bhara hua darbar. Ek ghamandi aadmi jo Khuda ko nahi maanta, sab ko lalkar raha hai: \"Saabit karo ke is duniya ko kisi ne banaya hai!\" Aur Imam Abu Hanifa… der se aate hain, ek ajeeb si kahani le kar.\nPhir kya hua?\n\n💬 Aur aap… aaj Allah ki kaun si nishani dekhi?\n\n📖 Imam Abu Hanifa (rah) se mansoob ek mashhoor waqia (Hadith nahi). Kahani mein kuch manzar tasawwur par mabni hain.\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#ImamAbuHanifa",
+    "#Munazara",
+    "#Allah",
+    "#IslamicShorts",
+    "#IslamicKahani",
+    "#UrduKahani",
+    "#Khuda",
+    "#Imaan"
+   ]
+  },
+  "en": {
+   "title": "The Imam came late… and his strange story shook the whole court 😳",
+   "alts": [
+    "\"Your Imam is scared!\" the arrogant man laughed… then the door opened",
+    "A boat that built itself? Watch till the end"
+   ],
+   "description": "The packed court of Baghdad. An arrogant man who denies God challenges everyone: \"Prove that someone made this world!\" And Imam Abu Hanifa… arrives late, with a very strange story.\nWhat happened next?\n\n💬 And you… which sign of Allah did you see today?\n\n📖 A famous story attributed to Imam Abu Hanifa (not a Hadith). Some scenes are imagined.\n🔔 A new Islamic story every week: subscribe.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#ImamAbuHanifa",
+    "#Debate",
+    "#Allah",
+    "#IslamicShorts",
+    "#Creator",
+    "#Faith",
+    "#IslamicCartoon",
+    "#MoralStory"
+   ]
+  }
+ },
+ "thumbnail": {
+  "at": 0,
+  "text": {
+   "ur": "Imam darr gaye?",
+   "en": "Imam scared?"
+  },
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "place": {
+    "ur": "Baghdad ka darbar",
+    "en": "The court of Baghdad"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Baghdad ka shahi darbar khachakhach bhara tha… aur beech mein garaj raha tha ek ghamandi, jo Khuda ko nahi maanta tha.",
+     "voiceText": "बग़दाद का शाही दरबार खचाखच भरा था… और बीच में गरज रहा था एक घमंडी, जो ख़ुदा को नहीं मानता था।",
+     "en": {
+      "text": "The royal court of Baghdad was packed… and in the middle roared an arrogant man who did not believe in God."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Kahan hai tumhara Imam? Darr gaya! Woh nahi aayega!",
+     "voiceText": "कहाँ है तुम्हारा इमाम? डर गया! वो नहीं आएगा!",
+     "en": {
+      "text": "Where is your Imam? He's scared! He won't come!"
+     },
+     "style": "quoting the arrogant man who denies God: loud, booming, mocking, theatrical villain, he enjoys the crowd"
+    }
+   ]
+  },
+  {
+   "id": "s2-lalkar",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Usne poore Baghdad ko lalkara tha:",
+     "voiceText": "उसने पूरे बग़दाद को ललकारा था:",
+     "en": {
+      "text": "He had challenged all of Baghdad:"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Saabit karo… ke is duniya ko kisi ne banaya hai!",
+     "voiceText": "साबित करो… कि इस दुनिया को किसी ने बनाया है!",
+     "en": {
+      "text": "Prove it… prove that someone made this world!"
+     },
+     "style": "quoting the arrogant man who denies God: loud, booming, mocking, theatrical villain, he enjoys the crowd, slow and heavy on 'saabit karo'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Darbar ki har nazar ab sirf ek shakhs ka intezaar kar rahi thi… Imam Abu Hanifa.",
+     "voiceText": "दरबार की हर नज़र अब सिर्फ़ एक शख़्स का इंतज़ार कर रही थी… इमाम अबू हनीफ़ा।",
+     "en": {
+      "text": "Every eye in the court was waiting for one man… Imam Abu Hanifa.",
+      "voiceText": "Every eye in the court was waiting for one man… Imam Abu Haneefa."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3-intezaar",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Lekin Imam ka koi pata nahi. Shamma pighalti rahi… log khusar phusar karne lage.",
+     "voiceText": "लेकिन इमाम का कोई पता नहीं। शमा पिघलती रही… लोग खुसर फुसर करने लगे।",
+     "en": {
+      "text": "But there was no sign of the Imam. The candles melted… people began to whisper."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Dekh liya? Jiske paas jawab nahi hota… woh aata hi nahi!",
+     "voiceText": "देख लिया? जिसके पास जवाब नहीं होता… वो आता ही नहीं!",
+     "en": {
+      "text": "See? A man with no answer… never shows up!"
+     },
+     "style": "quoting the arrogant man who denies God: loud, booming, mocking, theatrical villain, he enjoys the crowd, triumphant, laughing between words"
+    }
+   ]
+  },
+  {
+   "id": "s4-aamad",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Tabhi… darwaza khula. Imam Abu Hanifa andar aaye… bilkul shaant.",
+     "voiceText": "तभी… दरवाज़ा खुला। इमाम अबू हनीफ़ा अंदर आए… बिल्कुल शांत।",
+     "en": {
+      "text": "Just then… the door opened. Imam Abu Hanifa walked in… perfectly calm.",
+      "voiceText": "Just then… the door opened. Imam Abu Haneefa walked in… perfectly calm."
+     },
+     "style": "dramatic hush, slow, a big moment"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Itni der? Ya himmat jutaane mein waqt laga?",
+     "voiceText": "इतनी देर? या हिम्मत जुटाने में वक़्त लगा?",
+     "en": {
+      "text": "So late? Or did it take you this long to find your courage?"
+     },
+     "style": "quoting the arrogant man who denies God: loud, booming, mocking, theatrical villain, he enjoys the crowd, sneering"
+    }
+   ]
+  },
+  {
+   "id": "s5-nadi",
+   "place": {
+    "ur": "Dajla ka kinara",
+    "en": "The bank of the Tigris"
+   },
+   "lines": [
+    {
+     "speaker": "imam",
+     "text": "Main nadi ke kinare khada tha… aur wahan koi kashti nahi thi.",
+     "voiceText": "मैं नदी के किनारे खड़ा था… और वहाँ कोई कश्ती नहीं थी।",
+     "en": {
+      "text": "I stood at the river bank… and there was no boat."
+     }
+    },
+    {
+     "speaker": "imam",
+     "text": "Phir ek ped khud kat gaya. Takhte khud bane, khud jud gaye… aur kashti khud mujhe yahan le aayi.",
+     "voiceText": "फिर एक पेड़ ख़ुद कट गया। तख़्ते ख़ुद बने, ख़ुद जुड़ गए… और कश्ती ख़ुद मुझे यहाँ ले आई।",
+     "en": {
+      "text": "Then a tree cut itself down. Planks shaped themselves, joined themselves… and the boat brought me here on its own."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6-hansi",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ghamandi thahaka maar kar hansa:",
+     "voiceText": "घमंडी ठहाका मार कर हंसा:",
+     "en": {
+      "text": "The arrogant man roared with laughter:"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Paagal ho gaye ho? Kashti bina banane wale ke khud ban gayi? Yeh namumkin hai!",
+     "voiceText": "पागल हो गए हो? कश्ती बिना बनाने वाले के ख़ुद बन गई? ये नामुमकिन है!",
+     "en": {
+      "text": "Have you lost your mind? A boat made itself, with no maker? That's impossible!"
+     },
+     "style": "quoting the arrogant man who denies God: loud, booming, mocking, theatrical villain, he enjoys the crowd, laughing hard, then shouting 'namumkin'"
+    }
+   ]
+  },
+  {
+   "id": "s7-jawab",
+   "lines": [
+    {
+     "speaker": "imam",
+     "text": "Ek chhoti si kashti bina banane wale ke nahi ban sakti…",
+     "voiceText": "एक छोटी सी कश्ती बिना बनाने वाले के नहीं बन सकती…",
+     "en": {
+      "text": "A little boat cannot be made without a maker…"
+     },
+     "style": "slow, calm, every word weighed"
+    },
+    {
+     "speaker": "imam",
+     "text": "To yeh zameen, yeh aasmaan, yeh chaand sitaare… bina banane wale ke kaise ban gaye?",
+     "voiceText": "तो ये ज़मीन, ये आसमान, ये चाँद सितारे… बिना बनाने वाले के कैसे बन गए?",
+     "en": {
+      "text": "Then this earth, this sky, the moon and the stars… how were they made without a Maker?"
+     },
+     "style": "rising slowly with power, the last words firm and deep"
+    }
+   ]
+  },
+  {
+   "id": "s8-sannata",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Darbar mein sannata chha gaya. Ghamandi ki zubaan ruk gayi… woh apne hi jaal mein phans chuka tha.",
+     "voiceText": "दरबार में सन्नाटा छा गया। घमंडी की ज़ुबान रुक गई… वो अपने ही जाल में फँस चुका था।",
+     "en": {
+      "text": "Silence fell over the court. The arrogant man's tongue froze… he was caught in his own trap."
+     },
+     "style": "hushed, slow, heavy"
+    }
+   ]
+  },
+  {
+   "id": "s9-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… aaj Allah ki kaun si nishani dekhi?",
+     "voiceText": "और आप… आज अल्लाह की कौन सी निशानी देखी?",
+     "en": {
+      "text": "And you… which sign of Allah did you see today?"
+     },
+     "style": "soft and slow, a gentle personal question"
+    }
+   ]
+  }
+ ]
+}
