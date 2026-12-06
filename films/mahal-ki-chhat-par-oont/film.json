@@ -27,15 +27,24 @@
         "styleEn": "English speaking a proud young king of Balkh, woken at midnight: commanding, sharp, royal, a little scared under the anger; then a mocking laugh in his voice. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
       }
     },
-    "tempo": { "ur": 1.08, "en": 1.06 },
-    "maxPause": 0.32
+    "tempo": {
+      "ur": 1.4,
+      "en": 1.4
+    },
+    "maxPause": 0.14
   },
   "assets": [
     "three-darbar",
     "three-night-town",
-    "three-palace-roof",
-    "sfx-footsteps",
-    "sfx-wind",
+    "three-palace",
+    "sfx-footsteps-roof",
+    "sfx-owl",
+    "sfx-crown-clink",
+    "sfx-night-dogs",
+    "sfx-crickets",
+    "sfx-gasp",
+    "sfx-whisper",
+    "sfx-wings",
     "sfx-heartbeat",
     "sfx-heartbeat-slow",
     "sfx-boom",
@@ -43,19 +52,27 @@
     "sfx-fire-crackle",
     "sfx-door",
     "sfx-birds",
-    "sfx-rumble"
+    "sfx-rumble",
+    "sfx-magic-shimmer",
+    "sfx-step-sand",
+    "sfx-children-play"
   ],
   "captionColor": "#f5c64f",
   "scenes": [
     {
       "id": "s1-hook",
-      "place": { "ur": "Balkh, aadhi raat", "en": "Balkh, midnight" },
+      "place": {
+        "ur": "Balkh, aadhi raat",
+        "en": "Balkh, midnight"
+      },
       "lines": [
         {
           "speaker": "narrator",
           "text": "Aadhi raat… Balkh ke badshah ki chhat par… koi chal raha tha.",
           "voiceText": "आधी रात… बल्ख़ के बादशाह की छत पर… कोई चल रहा था।",
-          "en": { "text": "Midnight… someone was walking on the roof of the King of Balkh." },
+          "en": {
+            "text": "Midnight… someone was walking on the roof of the King of Balkh."
+          },
           "style": "a hushed thriller whisper, slow, every word heavy with suspense"
         }
       ]
@@ -67,13 +84,17 @@
           "speaker": "narrator",
           "text": "Ibrahim bin Adham, sone ke takht aur resham ke bistar ka maalik… chaunk kar uth baitha.",
           "voiceText": "इब्राहीम बिन अदहम, सोने के तख़्त और रेशम के बिस्तर का मालिक… चौंक कर उठ बैठा।",
-          "en": { "text": "Ibrahim bin Adham, master of a golden throne and silk beds… sat up with a start." }
+          "en": {
+            "text": "Ibrahim bin Adham, master of a golden throne and silk beds… sat up with a start."
+          }
         },
         {
           "speaker": "badshah",
           "text": "Kaun hai upar?!",
           "voiceText": "कौन है ऊपर?!",
-          "en": { "text": "Who is up there?!" },
+          "en": {
+            "text": "Who is up there?!"
+          },
           "style": "a sharp royal shout into the dark, angry and alarmed"
         }
       ]
@@ -83,15 +104,11 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Andhere se ek thehri hui awaaz aayi:",
-          "voiceText": "अंधेरे से एक ठहरी हुई आवाज़ आई:",
-          "en": { "text": "A calm voice answered from the dark:" }
-        },
-        {
-          "speaker": "narrator",
           "text": "Mera oont kho gaya hai… usi ko dhoondh raha hoon.",
           "voiceText": "मेरा ऊँट खो गया है… उसी को ढूँढ रहा हूँ।",
-          "en": { "text": "I have lost my camel… I am looking for it." },
+          "en": {
+            "text": "I have lost my camel… I am looking for it."
+          },
           "style": "quoting the unseen voice: calm, slow, very soft, plain words, not acted"
         }
       ]
@@ -103,7 +120,9 @@
           "speaker": "badshah",
           "text": "Nadaan! Mahal ki chhat par oont dhoondh raha hai?!",
           "voiceText": "नादान! महल की छत पर ऊँट ढूँढ रहा है?!",
-          "en": { "text": "Fool! You are looking for a camel on a palace roof?!" },
+          "en": {
+            "text": "Fool! You are looking for a camel on a palace roof?!"
+          },
           "style": "a mocking royal laugh breaking into the words, scornful, loud"
         }
       ]
@@ -113,15 +132,11 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Jawab aaya… aur seedha dil mein utar gaya:",
-          "voiceText": "जवाब आया… और सीधा दिल में उतर गया:",
-          "en": { "text": "The answer came… and went straight into his heart:" }
-        },
-        {
-          "speaker": "narrator",
           "text": "Aur tum… resham aur takht par Allah ko dhoondh rahe ho?",
           "voiceText": "और तुम… रेशम और तख़्त पर अल्लाह को ढूँढ रहे हो?",
-          "en": { "text": "And you… are looking for Allah on silk and a throne?" },
+          "en": {
+            "text": "And you… are looking for Allah on silk and a throne?"
+          },
           "style": "quoting the unseen voice: calm, slow, very soft, each word lands like a stone in still water, not acted"
         }
       ]
@@ -133,20 +148,27 @@
           "speaker": "narrator",
           "text": "Us raat badshah so na saka. Woh sawaal… baar baar goonjta raha.",
           "voiceText": "उस रात बादशाह सो न सका। वो सवाल… बार बार गूँजता रहा।",
-          "en": { "text": "That night the king could not sleep. The question… kept echoing again and again." },
+          "en": {
+            "text": "That night the king could not sleep. The question… kept echoing again and again."
+          },
           "style": "heavy, slow, troubled"
         }
       ]
     },
     {
       "id": "s7-taj",
-      "place": { "ur": "Kuch din baad", "en": "A few days later" },
+      "place": {
+        "ur": "Kuch din baad",
+        "en": "A few days later"
+      },
       "lines": [
         {
           "speaker": "narrator",
           "text": "Aur kuch hi dinon mein… Balkh ka badshah taj chhod kar, ek musafir ban kar nikal gaya.",
           "voiceText": "और कुछ ही दिनों में… बल्ख़ का बादशाह ताज छोड़ कर, एक मुसाफ़िर बन कर निकल गया।",
-          "en": { "text": "And within a few days… the King of Balkh left his crown and walked away as a traveller." },
+          "en": {
+            "text": "And within a few days… the King of Balkh left his crown and walked away as a traveller."
+          },
           "style": "grand and warm, a big reveal, rising"
         }
       ]
@@ -173,14 +195,18 @@
           "speaker": "narrator",
           "text": "Aur aap… Allah ko kahan dhoondh rahe hain?",
           "voiceText": "और आप… अल्लाह को कहाँ ढूँढ रहे हैं?",
-          "en": { "text": "And you… where are you looking for Allah?" },
+          "en": {
+            "text": "And you… where are you looking for Allah?"
+          },
           "style": "soft and slow, a gentle personal question"
         },
         {
           "speaker": "narrator",
           "text": "Aisi aur kahaniyon ke liye… follow zaroor karein.",
           "voiceText": "ऐसी और कहानियों के लिए… फ़ॉलो ज़रूर करें।",
-          "en": { "text": "For more stories like this… follow the channel." },
+          "en": {
+            "text": "For more stories like this… follow the channel."
+          },
           "style": "warm, friendly, brisk"
         }
       ]
@@ -194,7 +220,19 @@
         "Ek sawaal ne Balkh ke badshah ki neend chheen li… aakhir tak dekhna"
       ],
       "description": "Balkh ka shahi mahal, aadhi raat. Badshah Ibrahim bin Adham resham ke bistar par so raha tha… ke chhat par kisi ke qadmon ki aahat aayi. \"Kaun hai upar?!\" Aur andhere se jo jawab aaya… usne sab badal diya.\nPhir kya hua?\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain?\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi): Tazkiratul Auliya (Attar), Masnavi (Rumi). Kahani mein kuch manzar tasawwur par mabni hain.\n📖 Sahih al-Bukhari 6416: Rasoolullah ﷺ ne farmaya, \"Duniya mein aise raho jaise ek ajnabi ya raah chalta musafir.\"\n🔔 Aisi aur kahaniyon ke liye follow / subscribe karein.",
-      "hashtags": ["#Shorts", "#IslamicStories", "#IbrahimBinAdham", "#Balkh", "#Allah", "#IslamicShorts", "#IslamicKahani", "#UrduKahani", "#Badshah", "#Imaan", "#Hadith"]
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#IbrahimBinAdham",
+        "#Balkh",
+        "#Allah",
+        "#IslamicShorts",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#Badshah",
+        "#Imaan",
+        "#Hadith"
+      ]
     },
     "en": {
       "title": "At midnight, someone was walking on the king's roof… who? 😳",
@@ -203,15 +241,39 @@
         "One question stole the King of Balkh's sleep… watch till the end"
       ],
       "description": "The royal palace of Balkh, midnight. King Ibrahim bin Adham lay on silk… when footsteps crossed the roof above him. \"Who is up there?!\" And the answer that came from the dark… changed everything.\nWhat happened next?\n\n💬 And you… where are you looking for Allah?\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith): Tadhkirat al-Awliya (Attar), Masnavi (Rumi). Some scenes are imagined.\n📖 Sahih al-Bukhari 6416: the Prophet ﷺ said, \"Be in this world as if you were a stranger or a traveller.\"\n🔔 Follow for more stories like this.",
-      "hashtags": ["#Shorts", "#IslamicStories", "#IbrahimBinAdham", "#Sufi", "#Allah", "#IslamicShorts", "#King", "#Faith", "#IslamicCartoon", "#MoralStory", "#Hadith"]
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#IbrahimBinAdham",
+        "#Sufi",
+        "#Allah",
+        "#IslamicShorts",
+        "#King",
+        "#Faith",
+        "#IslamicCartoon",
+        "#MoralStory",
+        "#Hadith"
+      ]
     }
   },
   "thumbnail": {
-    "at": 60,
-    "text": { "ur": "Chhat par kaun?", "en": "Who's on the roof?" },
-    "zoom": 1.2,
-    "focus": [0.5, 0.55]
+    "at": 280,
+    "text": {
+      "ur": "Chhat par kaun?",
+      "en": "Who's on the roof?"
+    },
+    "zoom": 1.25,
+    "focus": [
+      0.5,
+      0.55
+    ]
   },
-  "languages": ["ur", "en"],
-  "captions": { "ur": true, "en": true }
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  }
 }

@@ -45,3 +45,9 @@ End line (on screen, not spoken): "Chhat par oont nahi milta."  — Ref: Tazkira
 9. N: And you… where are you looking for Allah?
    N: For more stories like this… follow the channel.
 End line: "No camel is found on a roof."
+
+## Build notes (2026-12-06)
+- Owner: "max 50 second". Lines 3a ("Andhere se ek thehri hui awaaz aayi:") and 5a ("Jawab aaya… aur seedha dil mein
+  utar gaya:") were dropped, so the answer comes straight after the king's line (filmy cut). Urdu 49.3 s.
+- Voice: one Gemini take per language; the Urdu take repeated line 7 and added two invented lines ("Kya woh phir
+  kabhi wapas aaya? Sawaal to sawaal hai."): cut out of raw/ and re-cut with Whisper (VOICE_RAW=1, 0 calls).
