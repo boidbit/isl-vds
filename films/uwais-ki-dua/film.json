@@ -1,0 +1,370 @@
+{
+ "id": "uwais-ki-dua",
+ "title": "Woh Jise Koi Nahi Jaanta Tha",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Sahih Muslim 2542"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "speakers": {
+   "narrator": {
+    "voice": "Algieba",
+    "style": "soft, slow, warm Hindi dastango telling a story to the family at night, never rushed, gentle breaths at every '…' and full stop; a little mysterious at the start, tender and loving at the mother, hushed and awed at the healing, calm and curious when he quotes Umar's questions, a quiet humble 'haan' for Uwais, reverent and slow at the Prophet's words, humble and gentle when he quotes Uwais, a rich man's ordinary voice for the Hajj traveller, moved and quiet at the end; the last question very soft and slow; never loud, never theatrical, never robotic",
+    "styleEn": "soft, slow, warm English storyteller telling a story to the family at night, never rushed, gentle breaths at every '…' and full stop; a little mysterious at the start, tender and loving at the mother, hushed and awed at the healing, calm and curious when he quotes Umar's questions, a quiet humble 'haan' for Uwais, reverent and slow at the Prophet's words, humble and gentle when he quotes Uwais, a rich man's ordinary voice for the Hajj traveller, moved and quiet at the end; the last question very soft and slow; never loud, never theatrical, never robotic"
+   }
+  },
+  "tempo": {
+   "ur": 1.0,
+   "en": 1.0
+  }
+ },
+ "assets": [
+  "ink-kit"
+ ],
+ "captionColor": "#f5c64f",
+ "publish": {
+  "ur": {
+   "title": "Log uski phati chadar par hanste the… phir ek din shehar ko uska raaz pata chala 🤯",
+   "alts": [
+    "Ameer-ul-Momineen har qafile mein ek gareeb aadmi ko kyun dhoondte the?",
+    "Kufa ka woh aadmi jise koi nahi jaanta tha… aakhir tak dekhna"
+   ],
+   "description": "Kufa mein ek gareeb aadmi, phati purani chadar, log uska mazaak udaate. Par Yemen se Madinah tak koi use dhoondh raha tha…\nAakhir uska raaz kya tha?\n\n💬 Aur aap… aaj apni maa ke paas baithe?\n\n📖 Reference: Sahih Muslim 2542 https://sunnah.com/muslim:2542c\nRasoolullah ﷺ ne Uwais Qarni ke baare mein bataya: woh apni maa ke saath bahut neki karta hai; agar woh Allah ki qasam kha le to Allah use poora kare; ho sake to us se apne liye maafi ki dua karwana.\n(Kahani mein kuch manzar tasawwur par mabni hain; Hadith ka hissa asal hai.)\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#UwaisQarni",
+    "#MaaKiKhidmat",
+    "#IslamicShorts",
+    "#IslamicKahani",
+    "#UrduKahani",
+    "#Mother",
+    "#Muslim"
+   ]
+  },
+  "en": {
+   "title": "They laughed at his torn cloak… then the whole city learned his secret 🤯",
+   "alts": [
+    "Why did the Leader of the Believers search every caravan for one poor man?",
+    "The man of Kufa nobody knew… watch till the end"
+   ],
+   "description": "A poor man in Kufa, an old torn cloak, people mocking him. But from Yemen to Madinah someone was looking for him…\nWhat was his secret?\n\n💬 And you… did you sit with your mother today?\n\n📖 Reference: Sahih Muslim 2542 https://sunnah.com/muslim:2542c\nThe Prophet ﷺ said of Uwais al-Qarani: he is very good to his mother; if he swears by Allah, Allah fulfils it; if you can, ask him to pray for your forgiveness.\n(Some scenes are imagined; the Hadith part is exact.)\n🔔 A new Islamic story every week: subscribe.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#UwaisAlQarani",
+    "#Mother",
+    "#IslamicShorts",
+    "#MoralStory",
+    "#IslamicCartoon",
+    "#Muslim",
+    "#Kindness"
+   ]
+  }
+ },
+ "thumbnail": {
+  "at": 40,
+  "text": {
+   "ur": "Kaunsa raaz?",
+   "en": "What secret?"
+  },
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kufa mein ek aadmi tha. Purani, phati hui chadar.",
+     "voiceText": "कूफ़ा में एक आदमी था। पुरानी, फटी हुई चादर।",
+     "en": {
+      "text": "In Kufa there was a man. An old, torn cloak."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Log hanste: Uwais ko yeh chadar kahan se mili?",
+     "voiceText": "लोग हँसते: उवैस को यह चादर कहाँ से मिली?",
+     "en": {
+      "text": "People laughed: Where did Uwais get this cloak?"
+     }
+    }
+   ],
+   "place": {
+    "ur": "Kufa",
+    "en": "Kufa"
+   }
+  },
+  {
+   "id": "s2-raaz",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Phir ek din… poore shehar ko uska raaz pata chal gaya. Kaunsa raaz?",
+     "voiceText": "फिर एक दिन… पूरे शहर को उसका राज़ पता चल गया। कौनसा राज़?",
+     "en": {
+      "text": "Then one day… the whole city learned his secret. What secret?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3-maa",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kahani Yemen se shuru hoti hai. Qaran qabeele ka Uwais.",
+     "voiceText": "कहानी यमन से शुरू होती है। क़रन क़बीले का उवैस।",
+     "en": {
+      "text": "The story begins in Yemen. Uwais, of the tribe of Qaran."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Ghar mein sirf ek boodhi maa… aur Uwais din raat uski khidmat mein laga rehta.",
+     "voiceText": "घर में सिर्फ़ एक बूढ़ी माँ… और उवैस दिन रात उसकी ख़िदमत में लगा रहता।",
+     "en": {
+      "text": "At home, only his old mother… and Uwais served her day and night."
+     }
+    }
+   ],
+   "place": {
+    "ur": "Yemen",
+    "en": "Yemen"
+   }
+  },
+  {
+   "id": "s4-daag",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Uske jism par safed daag the, bimaari ke. Usne Allah se dua ki… daag mit gaye.",
+     "voiceText": "उसके जिस्म पर सफ़ेद दाग़ थे, बीमारी के। उसने अल्लाह से दुआ की… दाग़ मिट गए।",
+     "en": {
+      "text": "His skin had white patches from a disease. He prayed to Allah… and they faded."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Bas ek sikke jitna nishaan reh gaya.",
+     "voiceText": "बस एक सिक्के जितना निशान रह गया।",
+     "en": {
+      "text": "Only a mark the size of a coin remained."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5-qafila",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Phir Yemen se madad ka qafila Ameer-ul-Momineen Hazrat Umar ki taraf nikla. Uwais bhi saath tha.",
+     "voiceText": "फिर यमन से मदद का क़ाफ़िला अमीरुल मोमिनीन हज़रत उमर की तरफ़ निकला। उवैस भी साथ था।",
+     "en": {
+      "text": "Then a caravan of help left Yemen for the Leader of the Believers, Umar. Uwais was with it."
+     }
+    }
+   ],
+   "place": {
+    "ur": "Yemen se Madinah",
+    "en": "Yemen to Madinah"
+   }
+  },
+  {
+   "id": "s6-sawaal",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Hazrat Umar har qafile se ek hi sawaal poochte: Kya tum mein Uwais bin Aamir hai?",
+     "voiceText": "हज़रत उमर हर क़ाफ़िले से एक ही सवाल पूछते: क्या तुम में उवैस बिन आमिर है?",
+     "en": {
+      "text": "Umar asked every caravan the same question: Is Uwais son of Aamir among you?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7-haan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aakhir Uwais mil gaya. Qaran se ho? Haan. Bimaari thi, sirf ek dirham jitna nishaan bacha? Haan.",
+     "voiceText": "आख़िर उवैस मिल गया। क़रन से हो? हाँ। बीमारी थी, सिर्फ़ एक दिरहम जितना निशान बचा? हाँ।",
+     "en": {
+      "text": "At last Uwais was found. From Qaran? Yes. A disease, with only a coin-sized mark left? Yes."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Maa zinda hai? Haan.",
+     "voiceText": "माँ ज़िंदा है? हाँ।",
+     "en": {
+      "text": "Is your mother alive? Yes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8-farmaan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Tab unhone bataya: Rasoolullah ﷺ ne farmaya tha: Yemen se Uwais aayega. Woh apni maa ke saath bahut neki karta hai.",
+     "voiceText": "तब उन्होंने बताया: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया था: यमन से उवैस आएगा। वह अपनी माँ के साथ बहुत नेकी करता है।",
+     "en": {
+      "text": "Then he told him: the Messenger of Allah ﷺ had said: Uwais will come from Yemen. He is very good to his mother."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Agar woh Allah ki qasam kha le, to Allah use poora kar de. Ho sake to us se apne liye maafi ki dua karwana.",
+     "voiceText": "अगर वह अल्लाह की क़सम खा ले, तो अल्लाह उसे पूरा कर दे। हो सके तो उससे अपने लिए माफ़ी की दुआ करवाना।",
+     "en": {
+      "text": "If he swears by Allah, Allah will fulfil it. If you can, ask him to pray for your forgiveness."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9-dua",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Socho… Ameer-ul-Momineen ne ek gareeb musafir se dua karwayi. Aur Uwais ne unke liye maafi ki dua ki.",
+     "voiceText": "सोचो… अमीरुल मोमिनीन ने एक ग़रीब मुसाफ़िर से दुआ करवाई। और उवैस ने उनके लिए माफ़ी की दुआ की।",
+     "en": {
+      "text": "Imagine… the Leader of the Believers asking a poor traveller for a prayer. And Uwais prayed for his forgiveness."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10-kufa",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kahan jaoge? Kufa. Wahan ke governor ko khat likh doon?",
+     "voiceText": "कहाँ जाओगे? कूफ़ा। वहाँ के गवर्नर को ख़त लिख दूँ?",
+     "en": {
+      "text": "Where will you go? To Kufa. Shall I write to its governor for you?"
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Uwais ne kaha: Mujhe gareebon mein rehna pasand hai.",
+     "voiceText": "उवैस ने कहा: मुझे ग़रीबों में रहना पसंद है।",
+     "en": {
+      "text": "Uwais said: I love to live among the poor."
+     }
+    }
+   ],
+   "place": {
+    "ur": "Kufa ki raah",
+    "en": "Road to Kufa"
+   }
+  },
+  {
+   "id": "s11-hajj",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Agle saal Kufa ka ek bada aadmi Hajj par gaya. Hazrat Umar ne usse Uwais ka haal poocha. Usne kaha: Bahut tangi mein chhod aaya hoon.",
+     "voiceText": "अगले साल कूफ़ा का एक बड़ा आदमी हज पर गया। हज़रत उमर ने उससे उवैस का हाल पूछा। उसने कहा: बहुत तंगी में छोड़ आया हूँ।",
+     "en": {
+      "text": "The next year a rich man of Kufa went for Hajj. Umar asked him about Uwais. He said: I left him in great hardship."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Tab use bhi woh farmaan sunaya gaya.",
+     "voiceText": "तब उसे भी वह फ़रमान सुनाया गया।",
+     "en": {
+      "text": "Then he too was told those words."
+     }
+    }
+   ],
+   "place": {
+    "ur": "Ek saal baad",
+    "en": "A year later"
+   }
+  },
+  {
+   "id": "s12-darwaza",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Lautte hi woh Uwais ke paas aaya: Mere liye maafi ki dua karo.",
+     "voiceText": "लौटते ही वह उवैस के पास आया: मेरे लिए माफ़ी की दुआ करो।",
+     "en": {
+      "text": "As soon as he returned, he came to Uwais: Pray for my forgiveness."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Uwais ne kaha: Tum abhi mubarak safar se aaye ho, tum mere liye dua karo. Kya tum Umar se mile? Haan. Tab Uwais ne uske liye dua ki.",
+     "voiceText": "उवैस ने कहा: तुम अभी मुबारक सफ़र से आए हो, तुम मेरे लिए दुआ करो। क्या तुम उमर से मिले? हाँ। तब उवैस ने उसके लिए दुआ की।",
+     "en": {
+      "text": "Uwais said: You have just come from a blessed journey, you pray for me. Did you meet Umar? Yes. Then Uwais prayed for him."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13-chala-gaya",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Baat shehar mein phail gayi. Log Uwais ka darja jaan gaye… aur Uwais? Woh chupchaap wahan se chala gaya.",
+     "voiceText": "बात शहर में फैल गई। लोग उवैस का दर्जा जान गए… और उवैस? वह चुपचाप वहाँ से चला गया।",
+     "en": {
+      "text": "Word spread through the city. People learned his rank… and Uwais? He quietly went away."
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Wahi purani chadar. Wahi sawaal. Par ab koi hans nahi raha tha.",
+     "voiceText": "वही पुरानी चादर। वही सवाल। पर अब कोई हँस नहीं रहा था।",
+     "en": {
+      "text": "The same old cloak. The same question. But now no one was laughing."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… aaj apni maa ke paas baithe?",
+     "voiceText": "और आप… आज अपनी माँ के पास बैठे?",
+     "en": {
+      "text": "And you… did you sit with your mother today?"
+     }
+    }
+   ]
+  }
+ ]
+}
