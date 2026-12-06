@@ -313,4 +313,5 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-wood-knock": { description: "Wood_Knocks_4.aif (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-tree-fall": { description: "A Tree Falling Down.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-river": { description: "Flowing river. (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-owl": { description: "Owl Hoot (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
