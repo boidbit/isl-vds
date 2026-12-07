@@ -222,7 +222,7 @@ const Crowd: React.FC<{ f: number; P: Pts; ctx: SceneCtx }> = ({ f, P, ctx }) =>
   const items: { pt?: WorldPt; node: (pt: WorldPt) => React.ReactNode }[] = [];
   CROWD.forEach((look, k) => {
     const pt = P[`c${k}`];
-    if (pt && pt[3] < 2.3) return;
+    if (pt && (pt[3] < 2.3 || (g[3] < 4.5 && pt[3] < g[3] - 0.15))) return; // never in front of the lens or hiding her
     items.push({
       pt,
       node: (q) => {

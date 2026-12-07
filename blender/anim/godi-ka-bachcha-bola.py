@@ -324,9 +324,9 @@ SHOTS = [
     # s7 line 2: the hook shot again, now it swings round behind the baby: he is looking at the girl
     (first("s7#1"), [(0, (MAA[0] - 0.1, 4.55, 1.05), BABY, 50), (0.45, (MAA[0] + 0.5, 7.0, 1.2), (KX, 7.0, 1.1), 30), (1, (MAA[0] + 0.3, 7.15, 1.3), (KX, 6.0, 1.1), 26)]),
     # s8: high angle from the street down onto mother and child, slow push
-    (S["s8"], [(0, (MAA[0] + 2.2, 4.4, 2.3), (MAA[0] + 0.3, 6.0, 0.7), 28), (1, (MAA[0] + 1.9, 4.9, 2.2), (MAA[0] + 0.3, 6.0, 0.7), 32)]),
+    (S["s8"], [(0, (MAA[0] + 2.7, 3.9, 2.4), (MAA[0] + 0.35, 6.0, 1.05), 26), (1, (MAA[0] + 2.4, 4.3, 2.3), (MAA[0] + 0.35, 6.0, 1.05), 30)]),
     # s8 line 2: slow push into her face: "Kyun?"
-    (first("s8#1"), [(0, (MAA[0] - 0.1, 4.3, 1.15), FACE, 40), (1, (MAA[0] + 0.95, 4.65, 1.15), FACE, 58)]),
+    (first("s8#1"), [(0, (MAA[0] - 0.1, 4.3, 1.15), FACE, 40), (1, (MAA[0] - 0.02, 4.7, 1.15), FACE, 58)]),
     # s9: the rider replayed from behind and low: people shrink back from him
     (S["s9"], follow(horse, (0.35, 3.6, 0.6), (0, -6.0, 1.6), 24)),
     # s9 line 2: the girl's face again (the baby's words over it)
