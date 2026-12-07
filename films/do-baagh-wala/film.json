@@ -1,0 +1,390 @@
+{
+  "id": "do-baagh-wala",
+  "title": "Do Baagh Wala",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Quran, Surah Al-Kahf 18:32-44"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, deep warm cinematic storyteller at a natural unhurried pace (never rushed): hushed suspense at the start, wonder at the green gardens, proud and mocking when he quotes the rich man, gentle and sincere when he quotes the poor friend, slow and reverent on MashaAllah la quwwata illa billah, dark and heavy at the ruin, broken regret on 'Kaash', then close and personal when he talks about today. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, deep warm cinematic storyteller at a natural unhurried pace (never rushed): hushed suspense at the start, wonder at the green gardens, proud and mocking when he quotes the rich man, gentle and sincere when he quotes the poor friend, slow and reverent on MashaAllah la quwwata illa billah, dark and heavy at the ruin, broken regret on 'Kaash', then close and personal when he talks about today. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    },
+    "tempo": {
+      "ur": 1.08,
+      "en": 1.08
+    },
+    "maxPause": 0.3,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "three-baagh",
+    "three-aaj",
+    "sfx-breeze",
+    "sfx-crows",
+    "sfx-heartbeat-slow",
+    "sfx-vineyard",
+    "sfx-birds",
+    "sfx-wings",
+    "sfx-river",
+    "sfx-cloth",
+    "sfx-step-sand",
+    "sfx-magic-shimmer",
+    "sfx-storm-wind",
+    "sfx-rain",
+    "sfx-thunder",
+    "sfx-tree-fall",
+    "sfx-city-street",
+    "sfx-motorbike-idle",
+    "sfx-phone-typing",
+    "sfx-chime"
+  ],
+  "captionColor": "#9fe870",
+  "thumbnail": {
+    "at": 60,
+    "text": {
+      "ur": "Ek jumla… sab khatm?",
+      "en": "One sentence… all gone?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kal tak yahan jannat thi… aaj ek aadmi khaali haath mal raha hai. Sirf ek jumle ki wajah se… jo usne kabhi nahi kaha.",
+          "voiceText": "कल तक यहाँ जन्नत थी… आज एक आदमी ख़ाली हाथ मल रहा है। सिर्फ़ एक जुमले की वजह से… जो उसने कभी नहीं कहा।",
+          "en": {
+            "text": "Yesterday this place was paradise… today a man stands here wringing his empty hands. All because of one sentence… that he never said."
+          },
+          "style": "hushed, heavy suspense"
+        }
+      ]
+    },
+    {
+      "id": "s2-baagh",
+      "place": {
+        "ur": "Quran ki ek misaal",
+        "en": "A parable from the Quran"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quran ek misaal deta hai… do aadmiyon ki.",
+          "voiceText": "क़ुरआन एक मिसाल देता है… दो आदमियों की।",
+          "en": {
+            "text": "The Quran gives an example… of two men."
+          },
+          "style": "calm, grand"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ek ko Allah ne angooron ke do baagh diye. Chaaron taraf khajoor ke darakht, beech mein khetiyan… aur unke beech behti ek nehar.",
+          "voiceText": "एक को अल्लाह ने अंगूरों के दो बाग़ दिए। चारों तरफ़ खजूर के दरख़्त, बीच में खेतियाँ… और उनके बीच बहती एक नहर।",
+          "en": {
+            "text": "To one of them Allah gave two gardens of grapes. Date palms all around, crops in between… and a river flowing through them."
+          },
+          "style": "warm, full of wonder"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Har baagh ne poora phal diya. Kahin koi kami nahi.",
+          "voiceText": "हर बाग़ ने पूरा फल दिया। कहीं कोई कमी नहीं।",
+          "en": {
+            "text": "Each garden gave its full fruit. Nothing was lacking."
+          },
+          "style": "warm"
+        }
+      ]
+    },
+    {
+      "id": "s3-akad",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek din usne apne gareeb dost se kaha: \"Main tujh se zyada maaldaar hoon… aur mere log bhi zyada hain.\"",
+          "voiceText": "एक दिन उसने अपने ग़रीब दोस्त से कहा: \"मैं तुझ से ज़्यादा मालदार हूँ… और मेरे लोग भी ज़्यादा हैं।\"",
+          "en": {
+            "text": "One day he said to his poor friend: \"I have more wealth than you… and more men too.\""
+          },
+          "style": "the rich man's words quoted proud and mocking"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir akad kar baagh mein gaya, aur bola: \"Mujhe nahi lagta ye kabhi khatm hoga. Aur na mujhe lagta hai qayamat aayegi.\"",
+          "voiceText": "फिर अकड़ कर बाग़ में गया, और बोला: \"मुझे नहीं लगता ये कभी ख़त्म होगा। और न मुझे लगता है क़यामत आएगी।\"",
+          "en": {
+            "text": "Then he strutted into his garden and said: \"I don't think this will ever end. And I don't think the Hour will ever come.\""
+          },
+          "style": "arrogant, careless laugh in his quoted words"
+        }
+      ]
+    },
+    {
+      "id": "s4-dost",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Dost ne aahista se kaha: \"Kya tum us Rab ka inkaar karte ho, jisne tumhein mitti se banaya?\"",
+          "voiceText": "दोस्त ने आहिस्ता से कहा: \"क्या तुम उस रब का इनकार करते हो, जिसने तुम्हें मिट्टी से बनाया?\"",
+          "en": {
+            "text": "His friend said quietly: \"Do you deny the Lord who created you from dust?\""
+          },
+          "style": "the friend's words gentle, calm, sincere"
+        },
+        {
+          "speaker": "narrator",
+          "text": "\"Jab tum apne baagh mein aaye… to tumne kyun nahi kaha: MashaAllah, la quwwata illa billah?\"",
+          "voiceText": "\"जब तुम अपने बाग़ में आए… तो तुमने क्यों नहीं कहा: माशाअल्लाह, ला क़ुव्वता इल्ला बिल्लाह?\"",
+          "en": {
+            "text": "\"When you entered your garden… why did you not say: MashaAllah, la quwwata illa billah, what Allah wills, there is no power except with Allah?\""
+          },
+          "style": "slow, reverent on the Arabic words"
+        },
+        {
+          "speaker": "narrator",
+          "text": "\"Ho sakta hai mera Rab mujhe tumhare baagh se behtar de… aur tumhare baagh par aasmaan se koi aafat bhej de.\"",
+          "voiceText": "\"हो सकता है मेरा रब मुझे तुम्हारे बाग़ से बेहतर दे… और तुम्हारे बाग़ पर आसमान से कोई आफ़त भेज दे।\"",
+          "en": {
+            "text": "\"Perhaps my Lord will give me better than your garden… and send upon yours a calamity from the sky.\""
+          },
+          "style": "quiet warning"
+        }
+      ]
+    },
+    {
+      "id": "s5-tabahi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir… uske saare phal tabaahi mein ghir gaye.",
+          "voiceText": "फिर… उसके सारे फल तबाही में घिर गए।",
+          "en": {
+            "text": "Then… all his fruit was surrounded by ruin."
+          },
+          "style": "dark, heavy, a held breath before it"
+        }
+      ]
+    },
+    {
+      "id": "s6-subah",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Angoor ki belen apni hi tattiyon par gir padi thi. Woh haath malta raha… us sab par jo usne kharch kiya tha.",
+          "voiceText": "अंगूर की बेलें अपनी ही टट्टियों पर गिर पड़ी थीं। वो हाथ मलता रहा… उस सब पर जो उसने ख़र्च किया था।",
+          "en": {
+            "text": "The vines had collapsed on their own trellises. He kept wringing his hands… over all that he had spent on it."
+          },
+          "style": "sad, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur bola: \"Kaash… maine apne Rab ke saath kisi ko shareek na kiya hota.\"",
+          "voiceText": "और बोला: \"काश… मैंने अपने रब के साथ किसी को शरीक न किया होता।\"",
+          "en": {
+            "text": "And he said: \"I wish… I had not set up anyone as a partner with my Lord.\""
+          },
+          "style": "the man's words broken with regret"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Na koi jamaat uske kaam aayi… na woh khud kuch kar saka.",
+          "voiceText": "न कोई जमात उसके काम आई… न वो ख़ुद कुछ कर सका।",
+          "en": {
+            "text": "No group came to help him… nor could he help himself."
+          },
+          "style": "soft, final"
+        }
+      ]
+    },
+    {
+      "id": "s7-aaj",
+      "place": {
+        "ur": "Aaj",
+        "en": "Today"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aaj humare paas baagh nahi… nayi bike hai, naya phone, nayi naukri.",
+          "voiceText": "आज हमारे पास बाग़ नहीं… नई बाइक है, नया फ़ोन, नई नौकरी।",
+          "en": {
+            "text": "Today we don't have gardens… we have a new bike, a new phone, a new job."
+          },
+          "style": "modern, close, talking to the viewer"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur sawaal aaj bhi wahi hai.",
+          "voiceText": "और सवाल आज भी वही है।",
+          "en": {
+            "text": "And the question is still the same."
+          },
+          "style": "meaningful, slow"
+        }
+      ]
+    },
+    {
+      "id": "s8-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… apni nemat dekh kar kya kehte hain?",
+          "voiceText": "और आप… अपनी नेमत देख कर क्या कहते हैं?",
+          "en": {
+            "text": "And you… what do you say when you look at your blessings?"
+          },
+          "style": "soft, slow, personal question to the viewer"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi hi Quran ki misaalein aati rahengi… subscribe karein.",
+      "voiceText": "ऐसी ही क़ुरआन की मिसालें आती रहेंगी… सब्सक्राइब करें।",
+      "en": {
+        "text": "More parables from the Quran are coming… subscribe."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost apni nayi cheez ki photo daalne wala hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त अपनी नई चीज़ की फ़ोटो डालने वाला है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this reel to the friend who's about to post their new thing… and follow."
+      },
+      "style": "warm, brisk, a little smile"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath share karein… aaj sab milkar MashaAllah kehna seekhein. Aur page follow karein.",
+      "voiceText": "घर वालों के साथ शेयर करें… आज सब मिलकर माशाअल्लाह कहना सीखें। और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… let's all learn to say MashaAllah today. And follow the page."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Do baagh, ek nehar… aur ek jumla jo usne nahi kaha 😳",
+      "alts": [
+        "Raaton raat poora baagh khatm… sirf ek lafz ki wajah se?",
+        "Quran ki ye misaal aaj aapke phone tak pahunchti hai… aakhir tak dekhna"
+      ],
+      "description": "Angooron ke do baagh, khajoor ke darakht, beech mein behti nehar… ek aadmi ko laga ye kabhi khatm nahi hoga.\nUske gareeb dost ne sirf ek sawaal poocha…\n\n💬 Aur aap… apni nemat dekh kar kya kehte hain?\n\n📖 Quran, Surah Al-Kahf 18:32-44 · https://quran.com/18/32-44\n18:39: \"Jab tum apne baagh mein aaye to tumne kyun na kaha: MashaAllah, la quwwata illa billah (jo Allah chahe, Allah ke siwa koi taaqat nahi).\"\nKahani mein kuch hisse (toofan, chehre, aaj ka scene) tasawwur par mabni hain; Quran ki baatein bilkul wahi hain.\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#SurahKahf",
+        "#MashaAllah",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#Shukr",
+        "#Takabbur",
+        "#QuranStories"
+      ]
+    },
+    "en": {
+      "title": "Two gardens, one river… and one sentence he never said 😳",
+      "alts": [
+        "A whole garden gone… because of one missing word?",
+        "This parable from the Quran reaches your phone today… watch till the end"
+      ],
+      "description": "Two gardens of grapes, date palms, a river running between them… one man thought it would never end.\nHis poor friend asked him just one question…\n\n💬 And you… what do you say when you look at your blessings?\n\n📖 Quran, Surah Al-Kahf 18:32-44 · https://quran.com/18/32-44\n18:39: \"Why, when you entered your garden, did you not say: MashaAllah, la quwwata illa billah (what Allah wills; there is no power except with Allah)?\"\nSome parts (the storm, faces, the modern scene) are imagined; the words of the Quran are kept exactly.\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#SurahKahf",
+        "#MashaAllah",
+        "#QuranStories",
+        "#IslamicShorts",
+        "#Gratitude",
+        "#Arrogance",
+        "#Parable"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ek jumla jo usne nahi kaha… 😳",
+        "alts": [],
+        "description": "Do baagh, ek nehar, aur ek ghamand.\n\n💬 Apni nayi cheez dekh kar aap kya kehte hain?\n📩 Us dost ko bhejiye jo abhi photo post karne wala hai.\n\n📖 Surah Al-Kahf 18:32-44",
+        "hashtags": [
+          "#IslamicReels",
+          "#MashaAllah",
+          "#SurahKahf",
+          "#UrduReels",
+          "#QuranReels"
+        ]
+      },
+      "en": {
+        "title": "One sentence he never said… 😳",
+        "alts": [],
+        "description": "Two gardens, one river, and one proud heart.\n\n💬 What do you say when you see your new things?\n📩 Send this to the friend who's about to post a photo.\n\n📖 Surah Al-Kahf 18:32-44",
+        "hashtags": [
+          "#IslamicReels",
+          "#MashaAllah",
+          "#SurahKahf",
+          "#QuranReels",
+          "#MuslimReels"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Do baagh wale ki kahani: Quran ki misaal",
+        "alts": [],
+        "description": "Ek ameer aadmi, do baagh, aur ek gareeb dost ka sawaal…\n\n💬 Ghar mein sab milkar MashaAllah kehna seekhein.\n🔁 Ghar walon ke saath share karein.\n\n📖 Surah Al-Kahf 18:32-44",
+        "hashtags": [
+          "#IslamicFamily",
+          "#QuranKiMisaal",
+          "#MashaAllah",
+          "#SurahKahf",
+          "#UrduKahani"
+        ]
+      },
+      "en": {
+        "title": "The man with two gardens: a parable from the Quran",
+        "alts": [],
+        "description": "A rich man, two gardens, and one question from a poor friend…\n\n💬 Let's teach our families to say MashaAllah.\n🔁 Share it with your family.\n\n📖 Surah Al-Kahf 18:32-44",
+        "hashtags": [
+          "#MuslimFamily",
+          "#QuranStories",
+          "#MashaAllah",
+          "#SurahKahf",
+          "#IslamicParenting"
+        ]
+      }
+    }
+  }
+}

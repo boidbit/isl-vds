@@ -34,6 +34,8 @@ import mahalJson from "../../../films/mahal-ki-chhat-par-oont/film.json";
 import { mahalChhatVisuals } from "./MahalChhat";
 import naanbaiJson from "../../../films/istighfar-wala-naanbai/film.json";
 import { istighfarNaanbaiVisuals } from "./IstighfarNaanbai";
+import doBaaghJson from "../../../films/do-baagh-wala/film.json";
+import { doBaaghWalaVisuals } from "./DoBaaghWala";
 import { sauQatlKiTaubaVisuals } from "./SauQatlKiTauba";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
@@ -60,6 +62,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "nastik-jo-khud-haar-gaya": { film: FilmSchema.parse(nastikJson), visuals: nastikHaarVisuals },
   "mahal-ki-chhat-par-oont": { film: FilmSchema.parse(mahalJson), visuals: mahalChhatVisuals },
   "istighfar-wala-naanbai": { film: FilmSchema.parse(naanbaiJson), visuals: istighfarNaanbaiVisuals },
+  "do-baagh-wala": { film: FilmSchema.parse(doBaaghJson), visuals: doBaaghWalaVisuals },
   "billi-aur-aurat": { film: FilmSchema.parse(billiAurAuratJson), visuals: billiAurAuratVisuals },
   "gufa-ke-teen": { film: FilmSchema.parse(gufaKeTeenJson), visuals: gufaKeTeenVisuals },
   "laal-patti-aur-cheel": { film: FilmSchema.parse(laalPattiJson), visuals: laalPattiAurCheelVisuals },

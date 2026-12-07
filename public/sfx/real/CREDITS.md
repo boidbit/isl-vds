@@ -80,3 +80,9 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `footsteps-stone.mp3` | [Abrupt stopping on gravel road 2.wav](https://freesound.org/people/Vendarro/sounds/584323/) | Vendarro | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `footsteps-roof.mp3` | [Slowwalk.m4a](https://freesound.org/people/Mike_Leister/sounds/516173/) | Mike_Leister | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `crown-clink.mp3` | [glassbowl.wav](https://freesound.org/people/j1987/sounds/123008/) | j1987 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `city-street.mp3` | [CityNoise_Soft_48k.wav](https://freesound.org/people/MirkaElina/sounds/444660/) | MirkaElina | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `motorbike-idle.mp3` | [ignition, engine start, idle, motorcycle, bike, CB400 vtec 3](https://freesound.org/people/AlexanderChe/sounds/362941/) | AlexanderChe | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `storm-wind.mp3` | [Ambiance_Wind_Strong_Warehouse_Loop.wav](https://freesound.org/people/Nox_Sound/sounds/591664/) | Nox_Sound | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `crows.mp3` | [crow-chatter.aif](https://freesound.org/people/alienistcog/sounds/125927/) | alienistcog | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `vineyard.mp3` | [PrairieSummer_ambience.wav](https://freesound.org/people/dsebeste/sounds/351609/) | dsebeste | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `phone-typing.mp3` | [TEXT TYPE SEND RECEIVE iPhone.wav](https://freesound.org/people/madcowzack/sounds/686640/) | madcowzack | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
