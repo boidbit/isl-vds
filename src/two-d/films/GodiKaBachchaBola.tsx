@@ -131,6 +131,22 @@ const World: React.FC<{ f: number; blur?: number }> = ({ f, blur = 0 }) => {
 
 const st = { stroke: OUT, strokeWidth: LINE, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
+/** Soft dust kicked up at the feet (2D, translucent): pt = ground point, n puffs drifting back and up. */
+const Dust: React.FC<{ pt: WorldPt; f: number; n?: number; spread?: number; o?: number }> = ({ pt, f, n = 7, spread = 1.2, o = 0.32 }) => {
+  const m = pt[2];
+  return (
+    <g>
+      {Array.from({ length: n }).map((_, k) => {
+        const age = ((f + k * 9) % 40) / 40;
+        const x = pt[0] + Math.sin(k * 2.3) * spread * 0.5 * m + age * (k % 2 ? 1 : -1) * 0.3 * m;
+        const y = pt[1] - age * 0.6 * m;
+        const r = (0.12 + age * 0.35) * m;
+        return <ellipse key={k} cx={x} cy={y} rx={r * 1.4} ry={r} fill="#e9d4aa" opacity={o * (1 - age)} />;
+      })}
+    </g>
+  );
+};
+
 /** The mother on her step with the baby in her arms (side view on the anchor). */
 const Mother: React.FC<{ f: number; P: Pts; ctx: SceneCtx; scared?: number }> = ({ f, P, ctx, scared = 0 }) => {
   const p = P.maa;
@@ -176,6 +192,7 @@ const RiderOnHorse: React.FC<{ f: number; P: Pts; back?: boolean }> = ({ f, P, b
   return (
     <g>
       <ContactShadow x={h[0]} y={h[1]} w={420 * s} o={0.4} />
+      <Dust pt={h} f={f} n={8} spread={1.6} />
       <Horse
         x={h[0]}
         y={h[1]}
@@ -234,7 +251,12 @@ const Crowd: React.FC<{ f: number; P: Pts; ctx: SceneCtx }> = ({ f, P, ctx }) =>
       );
     },
   });
-  return <g>{items.filter((x) => on(x.pt)).sort((a, b) => b.pt![3] - a.pt![3]).map((x) => x.node(x.pt!))}</g>;
+  return (
+    <g>
+      {on(g) && <Dust pt={g} f={f} n={10} spread={2.2} o={0.38} />}
+      {items.filter((x) => on(x.pt)).sort((a, b) => b.pt![3] - a.pt![3]).map((x) => x.node(x.pt!))}
+    </g>
+  );
 };
 
 /** Bystanders along the street: they bow as the rider passes; in the replay they shrink back from him. */

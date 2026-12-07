@@ -16,7 +16,7 @@ from kit import *  # noqa: E402,F403
 
 from godi_ka_bachcha_bola_clock import FRAMES as CLOCK_FRAMES, S, W  # noqa: E402  (python3 scripts/clock-py.py godi-ka-bachcha-bola)
 
-FRAMES = 4050  # nominal frames (blender-anim.yml reads this line; must equal the clock's FRAMES)
+FRAMES = 4228  # nominal frames (blender-anim.yml reads this line; must equal the clock's FRAMES)
 assert FRAMES == CLOCK_FRAMES, "update FRAMES to %d" % CLOCK_FRAMES
 K = start(fps=30, frames=(1, FRAMES), seed=23)
 sc = bpy.context.scene
@@ -172,9 +172,10 @@ for k, (x, y) in enumerate([(-6.5, 9), (6.0, 15), (-7.0, 27), (6.8, 36), (-5.5, 
 for dx in (-3.6, 3.6):
     box((dx, GATE, 3.6), (2.4, 2.4, 7.2), M["ochre"], bevel=0.05)
     box((dx, GATE, 7.45), (2.7, 2.7, 0.5), M["ochre"], bevel=0.03)
-box((0, GATE, 6.3), (4.9, 2.0, 1.8), M["ochre"], bevel=0.04)
-cyl((0, GATE, 5.2), 2.4, 2.0, M["ochre"], verts=32, rot=(math.pi / 2, 0, 0))
-box((0, GATE, 4.8), (4.8, 2.0, 0.6), M["ochre"], bevel=0.0)  # fills the arch top so the opening is round
+box((0, GATE, 6.4), (4.9, 2.0, 1.6), M["ochre"], bevel=0.04)
+for k in range(9):  # a round arch over the passage, built from stones
+    a = math.pi * k / 8
+    box((math.cos(a) * 2.25, GATE - 1.02, 4.4 + math.sin(a) * 1.0), (0.55, 0.12, 0.42), M["stone"], bevel=0.02, rot=(0, -a + math.pi / 2, 0))
 for x in (-9.0, 9.0):
     box((x, GATE, 2.5), (9.5, 1.2, 5.0), M["mud"], bevel=0.04)
 for k, (x, y, s) in enumerate([(-30, 95, 18), (10, 110, 24), (45, 90, 16), (-60, 120, 26), (70, 130, 22)]):
@@ -276,31 +277,7 @@ def girl(fr):
 CROWD_OFF = [(-0.6, 0.9), (0.55, 1.1), (-0.3, -0.9), (0.7, -0.6), (0.05, 1.7), (-0.95, 0.2)]
 BYSTANDERS = [(-1.9, 9.5), (2.0, 14.0), (-1.85, 17.5), (1.9, 20.5), (-1.8, 13.0), (1.95, 8.6)]
 
-# dust kicked up by the horse and the crowd (soft puffs that follow the feet)
-DUST = []
-for k in range(10):
-    d = prim("uv_sphere", (0, -50, -5), M["dust"], radius=0.35, segments=10, ring_count=6)
-    d.data.materials[0] = mat("dust%d" % k, "#ead6ae", 1.0, alpha=0.55)
-    DUST.append(d)
-
-
-def key_dust():
-    for fr in range(1, FRAMES + 1, 3):
-        src = horse(fr) or girl(fr)
-        for k, d in enumerate(DUST):
-            if src is None or fr >= S["s10"]:
-                d.location = (0, -50, -5)
-                d.scale = (0.01, 0.01, 0.01)
-            else:
-                age = ((fr + k * 7) % 36) / 36.0
-                d.location = (src[0] + math.sin(k * 2.1) * 0.5, src[1] + 0.3 + age * 1.2, 0.15 + age * 0.9)
-                s = 0.4 + age * 1.6
-                d.scale = (s, s, s * 0.7)
-            d.keyframe_insert("location", frame=fr)
-            d.keyframe_insert("scale", frame=fr)
-
-
-key_dust()
+# dust is drawn in 2D (Remotion) at the feet of the horse and the crowd
 
 # ---------------------------------------------------------------- shots (one camera; a new shot = a dissolve in Remotion)
 # each entry: (start frame, [(fraction of the shot, camera loc, look-at target, lens), ...]) or a callable for
@@ -347,7 +324,7 @@ SHOTS = [
     # s7 line 2: the hook shot again, now it swings round behind the baby: he is looking at the girl
     (first("s7#1"), [(0, (MAA[0] + 1.25, 5.25, 0.95), BABY, 50), (0.45, (MAA[0] + 0.6, 6.9, 1.0), (KX, 7.0, 1.0), 40), (1, (MAA[0] + 0.25, 6.8, 1.02), (KX, 6.0, 1.0), 36)]),
     # s8: straight down on mother and child, slow turn
-    (S["s8"], [(0, (MAA[0] + 0.55, 5.9, 4.2), (MAA[0] + 0.45, 6.0, 0.5), 32), (1, (MAA[0] + 0.45, 6.15, 3.7), (MAA[0] + 0.45, 6.0, 0.5), 34)]),
+    (S["s8"], [(0, (MAA[0] + 0.6, 5.85, 2.35), (MAA[0] + 0.45, 6.0, 0.5), 18), (1, (MAA[0] + 0.5, 6.15, 2.2), (MAA[0] + 0.45, 6.0, 0.5), 20)]),
     # s8 line 2: slow push into her face: "Kyun?"
     (first("s8#1"), [(0, (-0.35, 5.5, 1.08), FACE, 40), (1, (-1.05, 5.75, 1.1), FACE, 58)]),
     # s9: the rider replayed from behind and low: people shrink back from him
@@ -424,9 +401,9 @@ if K.anchors:  # camera per frame for the code frame check (scripts/frame-check.
 if os.environ.get("GK_FRAMES") and not K.anchors:  # local preview of chosen frames only
     want = [int(x) for x in os.environ["GK_FRAMES"].split(",")]
     sc.frame_start = sc.frame_end = K.f0 = K.f1 = want[0]
-    finish(CUTS, points, expo=EXPO)
+    finish(CUTS, points, expo=EXPO + 0.45)
     for fr in want[1:]:
         sc.frame_start = sc.frame_end = fr
         bpy.ops.render.render(animation=True)
     raise SystemExit
-finish(CUTS, points, expo=EXPO)
+finish(CUTS, points, expo=EXPO + 0.45)
