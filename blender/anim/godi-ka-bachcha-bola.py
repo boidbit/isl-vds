@@ -294,7 +294,7 @@ SHOTS = [
     # s1 hook: on the ground among the crowd's feet, the camera creeps forward through the dust
     (1, [(0, (KX + 0.2, 2.2, 0.28), (KX, 9.0, 0.7), 20), (1, (KX + 0.1, 3.4, 0.34), (KX, 9.0, 0.8), 22)]),
     # s1: close on the baby at his mother's breast; he lets go and turns (we do not see at whom)
-    (wp("s1#0", 4, 16), [(0, (MAA[0] + 1.0, 4.5, 1.05), BABY, 50), (1, (MAA[0] + 0.9, 4.65, 1.05), BABY, 58)]),
+    (wp("s1#0", 4, 16), [(0, (MAA[0] - 0.1, 4.55, 1.05), BABY, 50), (1, (MAA[0] - 0.05, 4.8, 1.05), BABY, 58)]),
     # s1 line 2: the crowd from behind, high, the girl in the dust between their legs
     (first("s1#1"), follow(girl, (1.8, -4.6, 2.8), (0, 0, 0.9), 30)),
     # s2: crane up over the whole town in gold light, the gate far away
@@ -302,7 +302,7 @@ SHOTS = [
     # s3: glide down the street to the mother on her step
     (S["s3"], [(0, (1.6, -4.0, 1.7), (MAA[0], 6.0, 0.9), 26), (1, (0.4, 2.0, 1.35), (MAA[0], 6.0, 0.9), 30)]),
     # s3: the baby's small hand on the indigo dupatta (close), slow push
-    (wp("s3#0", 8, 15), [(0, (MAA[0] + 1.1, 4.4, 1.05), BABY, 45), (1, (MAA[0] + 0.95, 4.6, 1.05), BABY, 55)]),
+    (wp("s3#0", 8, 15), [(0, (MAA[0] - 0.1, 4.45, 1.05), BABY, 45), (1, (MAA[0] - 0.05, 4.7, 1.05), BABY, 55)]),
     # s4: low in the street looking up to the gate; the rider grows out of the dust
     (S["s4"], [(0, (0.3, 3.0, 0.35), (RX, 24.0, 2.0), 30), (1, (0.25, 3.3, 0.55), (RX, 18.0, 1.9), 34)]),
     # s4 line 2: travelling beside the horse as the people bow on both sides
@@ -312,7 +312,7 @@ SHOTS = [
     # s5: from behind the baby to the rider (the baby's point of view)
     (S["s5"], [(0, (MAA[0] + 0.2, 6.9, 1.1), (RX, 7.0, 1.9), 22), (1, (MAA[0] + 0.25, 6.8, 1.1), (RX, 5.0, 1.9), 24)]),
     # s5 line 2: the mother's face, frozen; the rider leaves behind the camera
-    (first("s5#1"), [(0, (MAA[0] + 1.05, 4.55, 1.15), FACE, 48), (1, (MAA[0] + 0.95, 4.7, 1.15), FACE, 55)]),
+    (first("s5#1"), [(0, (MAA[0] - 0.05, 4.5, 1.15), FACE, 48), (1, (MAA[0] - 0.02, 4.7, 1.15), FACE, 55)]),
     # s6: handheld wide from the middle of the street: the crowd drags the girl towards us
     (S["s6"], [(0, (0.4, -1.0, 1.35), (KX, 16.0, 1.2), 26), (1, (0.5, 0.4, 1.4), (KX, 13.0, 1.1), 28)]),
     # s6 line 2: inside the crowd, walking backwards ahead of them
@@ -322,17 +322,17 @@ SHOTS = [
     # s7: the mother pulls her son close (medium, street side)
     (S["s7"], [(0, (0.3, 3.3, 1.25), (MAA[0], 6.0, 0.95), 30), (1, (0.1, 3.6, 1.2), (MAA[0], 6.0, 0.95), 34)]),
     # s7 line 2: the hook shot again, now it swings round behind the baby: he is looking at the girl
-    (first("s7#1"), [(0, (MAA[0] + 1.0, 4.5, 1.05), BABY, 50), (0.45, (MAA[0] + 0.5, 7.0, 1.2), (KX, 7.0, 1.1), 30), (1, (MAA[0] + 0.3, 7.15, 1.3), (KX, 6.0, 1.1), 26)]),
-    # s8: straight down on mother and child, slow turn
-    (S["s8"], [(0, (MAA[0] + 0.6, 5.85, 2.35), (MAA[0] + 0.45, 6.0, 0.5), 18), (1, (MAA[0] + 0.5, 6.15, 2.2), (MAA[0] + 0.45, 6.0, 0.5), 20)]),
+    (first("s7#1"), [(0, (MAA[0] - 0.1, 4.55, 1.05), BABY, 50), (0.45, (MAA[0] + 0.5, 7.0, 1.2), (KX, 7.0, 1.1), 30), (1, (MAA[0] + 0.3, 7.15, 1.3), (KX, 6.0, 1.1), 26)]),
+    # s8: high angle from the street down onto mother and child, slow push
+    (S["s8"], [(0, (MAA[0] + 2.2, 4.4, 2.3), (MAA[0] + 0.3, 6.0, 0.7), 28), (1, (MAA[0] + 1.9, 4.9, 2.2), (MAA[0] + 0.3, 6.0, 0.7), 32)]),
     # s8 line 2: slow push into her face: "Kyun?"
-    (first("s8#1"), [(0, (MAA[0] + 1.25, 4.3, 1.15), FACE, 40), (1, (MAA[0] + 0.95, 4.65, 1.15), FACE, 58)]),
+    (first("s8#1"), [(0, (MAA[0] - 0.1, 4.3, 1.15), FACE, 40), (1, (MAA[0] + 0.95, 4.65, 1.15), FACE, 58)]),
     # s9: the rider replayed from behind and low: people shrink back from him
     (S["s9"], follow(horse, (0.35, 3.6, 0.6), (0, -6.0, 1.6), 24)),
     # s9 line 2: the girl's face again (the baby's words over it)
     (first("s9#1") - 3, follow(girl, (-0.8, -1.45, 0.9), (0, 0, 1.15), 48)),
     # s9 line 3: the baby, close and calm
-    (first("s9#2") - 3, [(0, (MAA[0] + 1.0, 4.5, 1.05), BABY, 55), (1, (MAA[0] + 0.9, 4.65, 1.05), BABY, 62)]),
+    (first("s9#2") - 3, [(0, (MAA[0] - 0.1, 4.55, 1.05), BABY, 55), (1, (MAA[0] - 0.05, 4.8, 1.05), BABY, 62)]),
     # s10: the girl alone in the dust lifts her head into the warm light; the camera rises
     (S["s10"], [(0, (GIRL_END[0] + 0.25, GIRL_END[1] - 3.0, 0.7), (GIRL_END[0], GIRL_END[1], 0.85), 30), (1, (GIRL_END[0] + 0.2, GIRL_END[1] - 3.3, 1.2), (GIRL_END[0], GIRL_END[1], 0.85), 32)]),
     # s10 line 2 + end card: held on her face in warm light

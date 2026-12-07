@@ -222,6 +222,7 @@ const Crowd: React.FC<{ f: number; P: Pts; ctx: SceneCtx }> = ({ f, P, ctx }) =>
   const items: { pt?: WorldPt; node: (pt: WorldPt) => React.ReactNode }[] = [];
   CROWD.forEach((look, k) => {
     const pt = P[`c${k}`];
+    if (pt && pt[3] < 2.3) return;
     items.push({
       pt,
       node: (q) => {
@@ -408,30 +409,6 @@ const BabyBackHead: React.FC<{ t: number }> = ({ t }) => (
   </g>
 );
 
-/** Straight down on mother and child (s8). */
-const TopDownMother: React.FC<{ f: number; P: Pts; ctx: SceneCtx }> = ({ f, P, ctx }) => {
-  const p = P.maa;
-  if (!p) return null;
-  const s = p[2] / 140;
-  const t = f / 30;
-  const talk = says("maa", f, ctx);
-  const nod = Math.sin(t * 3) * talk * 6;
-  return (
-    <g transform={`translate(${p[0] + 40 * s} ${p[1] - 10 * s}) scale(${s}) rotate(${-90 + nod})`}>
-      <ellipse cx={0} cy={60} rx={150} ry={120} fill={MAA.robe} {...st} />
-      <ellipse cx={0} cy={-30} rx={120} ry={92} fill={MAA.turban} {...st} />
-      <path d="M -110 -20 Q 0 40 110 -20" fill="none" stroke="#fff" strokeWidth={6} opacity={0.15} />
-      <g transform={`translate(0 120)`}>
-        <ellipse cx={0} cy={20} rx={70} ry={46} fill={BABY_LOOK.wrap} {...st} />
-        <circle cx={0} cy={-28} r={34} fill={BABY_LOOK.skin} {...st} />
-        <circle cx={0} cy={-34} r={26} fill={BABY_LOOK.stubble} opacity={0.2} />
-      </g>
-      <ellipse cx={-110} cy={110} rx={32} ry={22} fill={MAA.skin} {...st} />
-      <ellipse cx={110} cy={110} rx={32} ry={22} fill={MAA.skin} {...st} />
-    </g>
-  );
-};
-
 // ---------------------------------------------------------------- one shot's picture
 const flashback = (f: number) => f >= R.s9[0] && f < R.s10[0];
 
@@ -455,8 +432,6 @@ const ShotLayer: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       return <GirlCloseUp f={f} ctx={ctx} s0={s0} beaten={false} />;
     case "girlHold":
       return <GirlCloseUp f={f} ctx={ctx} s0={s0} beaten={false} end />;
-    case "topDown":
-      return <TopDownMother f={f} P={P} ctx={ctx} />;
     case "otsMaa":
       return (
         <g>
@@ -583,7 +558,7 @@ const inspect = (f: number): FrameInfo | null => {
   const c = CAM[String(worldFrame(f, TOTAL))];
   if (!c) return null;
   const { kind } = kindAt(f);
-  const close = ["babyClose", "babyClose2", "babyHand", "maaFace", "maaPush", "girlFace", "girlFace2", "girlHold", "topDown"].includes(kind);
+  const close = ["babyClose", "babyClose2", "babyHand", "maaFace", "maaPush", "girlFace", "girlFace2", "girlHold"].includes(kind);
   return { closeUp: close, shot: { pos: [c[0], c[1], c[2]], at: [c[3], c[4], c[5]] }, actors: close ? [] : [{ key: "maa", at: WORLD.maa, h: 1.0, face: [1, 0, 0] }] };
 };
 
