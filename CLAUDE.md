@@ -84,6 +84,12 @@ the world, scene by scene) and wait for the owner's confirmation before building
   → `render-film.yml`.
 The older plate/SVG puppet style only when the owner asks for it.
 
+## Fresh look every film (owner, 2026-12-07)
+No repetitive content: each film gets new lead characters (new `LOOKS`, face + clothes) and a new or clearly
+transformed main set, light and opening shot, different from the last 3 films in `films/LOOKS-LOG.md` (library =
+parts, never a finished look to repeat). Tell the owner in the camera plan what is new; add the film's row to the log.
+Details: skill `film-assets` step 0.
+
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
   shadow, hand or voice acting. A figure who might be a Prophet is not shown at all; tell it through narration,
