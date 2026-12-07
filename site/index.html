@@ -127,7 +127,7 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
   <div class="toolbar">
     <h2>Videos</h2>
     <div class="spacer"></div>
-    <label class="filter"><input type="checkbox" id="onlyTodo"> Sirf baaki wali</label>
+    <label class="filter"><input type="checkbox" id="onlyTodo"> Sirf post karni baaki</label>
   </div>
   <div class="accounts" id="accounts" role="group" aria-label="Account"></div>
   <div class="grid" id="grid"><div class="empty">Load ho raha hai…</div></div>
@@ -211,6 +211,9 @@ const pick = (f, a) => {
   const pv = a.p !== "youtube" ? v.platforms?.[a.p] : null;
   return { full: pv?.full || v.full, preview: pv?.preview || v.preview, poster: v.thumb || v.poster, thumb: v.thumb, publish: (a.p === "youtube" ? v.publish : pv?.publish) || null, own: a.p === "youtube" || !!pv, fallback: v.publish };
 };
+/** Instagram / Facebook tabs list only films rendered with that platform's own ending (2026-12-07 onwards);
+ * every older film lives in the YouTube tabs only. */
+const inAcc = (f, a) => a.p === "youtube" || !!f.videos?.[a.l]?.platforms?.[a.p];
 const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1600); };
 const copy = async (text, msg = "Copy ho gaya ✓") => {
   try { await navigator.clipboard.writeText(text); }
@@ -231,8 +234,7 @@ function card(f) {
     <div class="badges">
       <span class="badge">${esc(refs)}</span>
       <span class="badge ${f.verified ? "ok" : "warn"}">${f.verified ? "✓ reference checked" : "⚠ reference check baaki"}</span>
-      ${v && !v.own ? `<span class="badge warn">purani film: ${esc(a.name.replace(/^\S+\s/, ""))} wala aakhri hissa nahi</span>` : ""}
-    </div>`;
+          </div>`;
   if (!v) {
     return `<article class="card"><div class="body">${head}
       <div class="hint">${a.l === "en" ? "English" : "Urdu"} video abhi nahi bani.</div>
@@ -271,8 +273,8 @@ function card(f) {
 
 function render() {
   $("#accounts").innerHTML = ACCOUNTS.map((a) => {
-    const todo = DATA.films.filter((f) => f.videos?.[a.l] && !isPosted(f.id, a.k)).length;
-    return `<button class="acc ${a.cls}" data-acc="${a.k}" aria-pressed="${a.k === acc}"><b>${esc(a.name)}</b><small>${esc(a.sub)} · ${todo} baaki</small></button>`;
+    const todo = DATA.films.filter((f) => inAcc(f, a) && f.videos?.[a.l] && !isPosted(f.id, a.k)).length;
+    return `<button class="acc ${a.cls}" data-acc="${a.k}" aria-pressed="${a.k === acc}"><b>${esc(a.name)}</b><small>${esc(a.sub)} · ${todo ? `${todo} post karni hai` : "sab post ✓"}</small></button>`;
   }).join("");
   const g = $("#grid");
   if (!DATA.films.length) {
@@ -280,9 +282,11 @@ function render() {
     return;
   }
   const a = A();
-  const list = DATA.films.filter((f) => !onlyTodo || (f.videos?.[a.l] && !isPosted(f.id, a.k)));
-  g.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Is account par sab post ho gaya ✓</div>`;
-  const n = DATA.films.filter((f) => f.videos?.[a.l]).length;
+  const mine = DATA.films.filter((f) => inAcc(f, a));
+  const list = mine.filter((f) => !onlyTodo || (f.videos?.[a.l] && !isPosted(f.id, a.k)));
+  g.innerHTML = list.length ? list.map(card).join("")
+    : `<div class="empty">${mine.length ? "Is account par sab post ho gaya ✓" : `${esc(a.name)} ke liye abhi koi video nahi. Nayi filmon se yahan apne aap aayengi.`}</div>`;
+  const n = mine.filter((f) => f.videos?.[a.l]).length;
   $("#sub").textContent = `${a.name} ${a.sub}: ${n} video`;
 }
 
