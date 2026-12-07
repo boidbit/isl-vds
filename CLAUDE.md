@@ -75,7 +75,7 @@ the world, scene by scene) and wait for the owner's confirmation before building
   proportions, detailed acting puppets, never basic: skill `ink-style` "Characters: right sizes, rich drawing".
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
   first (`voice.yml`) → scenes → `render-film.yml`. Follow its checklist: body shots > face shots, camera pans (not
-  cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence only as shadow.
+  cuts) from one face to the next, every place/prop/fall as detailed as the faces, violence on screen when the story needs it (owner, 2026-12-07: no blood/gore, killing blow as shadow).
 - **Every style (owner, 2026-12-04): a camera in a 3D world, never a presentation.** Not one angle for the whole video:
   places in perspective with depth, foreground/background layers, 6+ kinds of angle per film (wide, in-depth medium,
   face close-up, over-the-shoulder, macro insert, low angle, top-down, reaction pan), never the same angle twice in a
@@ -109,4 +109,4 @@ Sound Effects. Generated sounds only for abstract effects. Details: skill `film-
 ## Usage limits
 The owner is on a limited plan: no re-reading large files (use grep / offset), batch fixes, short replies. Frame check
 per film (owner, 2026-12-07): `scripts/frame-check.ts` (code, every 0.25 s) + `scripts/frame-sheets.ts` (eyes, every 1 s,
-end at 0.5 s) before the render: skill `new-film` step 8. Voice speed follows the mood, never max tempo just for length.
+end at 0.5 s) before the render: skill `new-film` step 8. Voice speed follows the mood, never max tempo just for length (owner, 2026-12-07: "voice fast mat karo, story ki aatma mat khona": a longer film beats a rushed one).

@@ -10,7 +10,8 @@ Ask only if something truly blocks you (e.g. the reference is missing). Budget i
 
 **Length (owner, 2026-12-07): ask "Short (~50 s) ya thodi lambi (1.5-3 min)?" together with the style question** (one
 AskUserQuestion, recommend one for this story with a reason). Short = story ~44-46 s so story + platform ending ≤ 50 s.
-Longer = more scenes and the same rules; the ending part still ~4 s.
+Longer = more scenes and the same rules; the ending part still ~4 s. Never squeeze a story into 50 s by a faster voice
+or cut heart lines (owner, 2026-12-07): recommend the longer format when the story needs it.
 
 **Style (owner, 2026-12-04): ask "Ink ya Blender?" once per new film** (CLAUDE.md "Styles"). Ink = skill `ink-style`
 (voice.yml → scenes with the ink kit → its checklist → one contact sheet → render-film). Blender = skill

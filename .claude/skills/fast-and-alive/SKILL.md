@@ -24,7 +24,9 @@ cuts (0-2 planned cuts per film). Read "cut" below as "new picture". The plate/S
 ## 1. Pace in real seconds (the voice decides, not the nominal plan)
 Why it was slow: shots are planned on the nominal timeline (~55 s) but the Urdu voice runs 70-80 s, so the player
 stretches every shot by 1.3-1.5x; one long line = one long shot; "…" makes Gemini pause.
-- **Voice speed:** Urdu (and English) narration is sped up 12-15% without changing pitch (ffmpeg `atempo`) when
+- **Owner, 2026-12-07: "chota banane ke chakkar mein voice fast mat karo, story ki aatma mat khona".** Tempo follows
+  the mood (motion-bar table), never a length target; if the story needs more time, choose the longer format.
+- **Voice speed (older rule, capped by the line above):** Urdu (and English) narration is sped up 12-15% without changing pitch (ffmpeg `atempo`) when
   the timing is made, so the plan and the voice agree. Target film length 50-60 s. (Implement in `scripts/voice.ts`
   / `audio-split.ts` as a film.json `voice.tempo`, default 1.12 for ur, 1.06 for en, then check the timing.)
 - **Script:** 95-110 spoken words for a 60 s Short; at most ONE "…" per line; no line longer than ~5 s spoken

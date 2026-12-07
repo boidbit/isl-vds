@@ -75,8 +75,10 @@ moving INSIDE a world with depth:
 3. **Detail like the faces**: places have depth (side faces, roofs), texture (bricks, cracks), life (lanterns,
    cloth, smoke, birds, people walking); actions are staged in steps (fall = stagger → knees → forward → dust → arm
    reaches), with camera shake and dust on impacts.
-4. **Violence only as shadow** on a lamp-lit wall (`shadowStrikeShot`): blade rises, falls, the other shadow drops;
-   no blood, no body detail. Never a Prophet, angel or Companion in any form (angels = narration only).
+4. **Violence when the story needs it** (owner, 2026-12-07, replaces "only as shadow"): if the source has a beating,
+   a blow, a whip, a crowd dragging someone, show it on screen (hand raised and falling, the body flinching, the
+   crowd pushing, dust, camera shake, the victim's face). Limits: no blood, no wounds or gore close-ups, no killing
+   blow in detail (that one still as shadow, `shadowStrikeShot`), never sexual. Don't add violence the source lacks. Never a Prophet, angel or Companion in any form (angels = narration only).
 5. **Calm, smooth transitions** (owner, 2026-12-04: whips every second gave a headache): a new picture every 3-5 s,
    smooth dissolves or one continuous camera pan, no whoosh on every change; life comes from inside the shot (slow
    drift, acting, wind, light). Sounds on actions only.

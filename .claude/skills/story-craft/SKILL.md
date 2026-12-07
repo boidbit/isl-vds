@@ -120,9 +120,12 @@ Below 8: rewrite before film.json. Tell the owner the score in one line.
 
 ## 8. Islamic limits stay first
 Never show Allah, Prophets, angels or named Companions (not even voice). Angels in a story (e.g. the leper, bald
-and blind man) are told by narration and the men's reactions only. Private details are never shown. Violence (owner, 2026-12-04): show the
-moment, but only as shadow/silhouette on a wall or ground (raised blade, a figure falling), never blood, wounds or a
-body in detail, and never a Prophet, angel or Companion in any form.
+and blind man) are told by narration and the men's reactions only. Private details are never shown. Violence (owner, 2026-12-07, replaces the
+2026-12-04 "only as shadow"): when the source has it and the story needs it, show it (a beating, a slap, a whip,
+a crowd dragging someone) so the viewer feels the injustice; no blood, wounds or gore close-ups, a killing blow
+still as shadow/silhouette, never sexual, never added where the source has none, never a Prophet, angel or Companion.
+**Keep the soul (owner, 2026-12-07):** never cut the heart lines or speed up the voice to make a film shorter: if the
+story needs 80 s, make it 80 s (the longer format) and keep the voice at its mood's natural pace.
 Say clearly which parts are tasawwur.
 
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms)
@@ -130,5 +133,5 @@ Before offering any idea, list `films/` on ALL branches (`git ls-tree -d --name-
 references: on 2026-12-06 three "new" picks had already been made on other branches. Remove a row once its film exists.
 | Idea | Reference | Hook / twist | Care |
 |---|---|---|---|
-| Raaste ka musafir | Muslim 2567 | a man walks to another town only to visit his brother for Allah's sake; a stranger on the road asks one question, and the answer is: Allah loves you as you love him | the one asking was an angel: never shown, only his words quoted by the narrator over the traveller's face (issue "idea: Raaste Ka Musafir") |
+| Masjid ki safai wali | Bukhari 458 | a poor woman who swept the masjid dies at night, buried without telling anyone; next morning one question: "Why did you not tell me? Show me her grave." | Prophet ﷺ never shown; his words only by the narrator |
 | Kaanton wali daali | Bukhari 652 | everyone steps around a thorny branch; one man moves it and is forgiven | short (30-40 s) (issue "idea: Kaanton Wali Daali") |
