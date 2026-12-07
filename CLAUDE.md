@@ -107,5 +107,6 @@ Sound Effects. Generated sounds only for abstract effects. Details: skill `film-
 `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
 
 ## Usage limits
-The owner is on a limited plan: one contact sheet per film, no re-reading large files (use grep / offset),
-batch fixes, short replies.
+The owner is on a limited plan: no re-reading large files (use grep / offset), batch fixes, short replies. Frame check
+per film (owner, 2026-12-07): `scripts/frame-check.ts` (code, every 0.25 s) + `scripts/frame-sheets.ts` (eyes, every 1 s,
+end at 0.5 s) before the render: skill `new-film` step 8. Voice speed follows the mood, never max tempo just for length.

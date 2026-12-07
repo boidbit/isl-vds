@@ -21,7 +21,7 @@ before the contact sheet and in the render QA (`scripts/qa-video.ts` prints dead
 | Hard cuts | 0 in the median film (allow 1-2 on purpose, e.g. a twist) |
 | Picture changes | about every 2.1 s (by camera moves / reveals, not cuts) |
 | Something new starts | about every 1 s (action, gesture, prop, effect, sound) |
-| Narration speed | ~3.67 words/s, almost no pauses (Urdu `voice.tempo.ur` 1.2, English 1.12) |
+| Narration speed | by the story's mood (owner, 2026-12-07: naanbai at tempo 1.4 was too fast): suspense/action ~1.2, emotional/reflective 1.1-1.2, never 1.4 just to hit a length; the narrator style says "unhurried" for emotional stories |
 
 ## How to hit it
 1. **Every clause = one story action + one camera move.** Write the shot list per clause, not per scene. A

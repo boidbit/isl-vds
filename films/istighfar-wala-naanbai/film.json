@@ -18,8 +18,8 @@
     "speakers": {
       "narrator": {
         "voice": "Algenib",
-        "style": "Hindi-Urdu Hindustani dastango, cinematic movie-trailer voice: deep, gravelly, gripping, natural brisk pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
-        "styleEn": "English storyteller, cinematic movie-trailer voice: deep, gravelly, gripping, natural brisk pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+        "style": "Hindi-Urdu Hindustani dastango, cinematic movie-trailer voice: deep, gravelly, gripping, natural unhurried storytelling pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, cinematic movie-trailer voice: deep, gravelly, gripping, natural unhurried storytelling pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
       },
       "imam": {
         "voice": "Gacrux",
@@ -28,8 +28,8 @@
       }
     },
     "tempo": {
-      "ur": 1.4,
-      "en": 1.4
+      "ur": 1.2,
+      "en": 1.2
     },
     "maxPause": 0.14,
     "endingsCall": "same"

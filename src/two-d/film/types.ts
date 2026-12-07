@@ -36,6 +36,16 @@ export type SceneVisual = {
  * earlier with a short fade (`fade` seconds, default 0.25) so a sound never runs over the next shot. */
 export type SfxCue = { file: string; at: number; volume: number; until?: number; dur?: number; fade?: number };
 
+/** What is in one frame, for scripts/frame-check.ts (3D films): the camera, the people (feet point, height in
+ * meters, facing vector, who they talk to) and solid boxes the camera must stay out of. */
+export type FrameInfo = {
+  closeUp?: boolean;
+  shot: { pos: [number, number, number]; at: [number, number, number]; fov?: number };
+  actors: { key: string; at: [number, number, number]; h: number; face: [number, number, number]; to?: string }[];
+  /** [x0, x1, y0, y1, z0, z1] */
+  solids?: [number, number, number, number, number, number][];
+};
+
 export type FilmVisuals = {
   scenes: Record<string, SceneVisual>;
   ambience?: { file: string; volume: number };
@@ -43,6 +53,8 @@ export type FilmVisuals = {
   sfx: SfxCue[];
   /** HTML overlays (title cards, end text) on the nominal timeline. Use `tr(lang, {ur, en})` for on-screen text. */
   overlay?: (nominalFrame: number, lang: Lang) => React.ReactNode;
+  /** Optional (3D films): describe a nominal frame for the automatic frame check (scripts/frame-check.ts). */
+  inspect?: (nominalFrame: number, ctx: SceneCtx) => FrameInfo | null;
 };
 
 /** Pick on-screen text for the language being rendered (falls back to Urdu/Roman). */

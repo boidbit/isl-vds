@@ -89,9 +89,9 @@ type Seg = { a: number; b: number; s0: Shot; s1: Shot };
 const sh = (pos: V3, at: V3, fov = 42): Shot => ({ pos, at, fov });
 
 // ------------------------------------------------------------------ positions (meters, Bazaar3D street)
-const GUARD_AT: V3 = [-2.65, 0.54, -6.25]; // in the masjid door, on the top step
+const GUARD_AT: V3 = [-2.65, 0.54, -6.45]; // in the masjid door, on the top step
 const FALLEN: V3 = [-1.25, 0, -5.55]; // where the old man lands in the street
-const DOOR_OUT: V3 = [-2.25, 0.36, -5.9];
+const DOOR_OUT: V3 = [-2.1, 0.36, -5.45];
 const BAKER_DOOR: V3 = [3.55, 0, -4.4]; // the baker at his shop front, calling across
 const BAKER_KNEEL: V3 = [PARAT_AT[0] - 0.05, 0, PARAT_AT[2] + 0.05]; // kneeling at the dough trough
 const IMAM_MAT: V3 = [GUEST_MAT[0] - 0.4, 0, GUEST_MAT[2] - 0.15];
@@ -102,7 +102,7 @@ const imamS1 = (f: number): V3 => {
   return [DOOR_OUT[0] + (FALLEN[0] - DOOR_OUT[0]) * k, DOOR_OUT[1] * (1 - k), DOOR_OUT[2] + (FALLEN[2] - DOOR_OUT[2]) * k];
 };
 /** He crosses the street to the shop (s3, after the baker calls). */
-const CROSS: [number, number] = [W.baba + 6, W.aata + 10];
+const CROSS: [number, number] = [W.baba + 6, W.aata];
 const imamCross = (f: number): V3 => {
   const k = ck(f, CROSS[0], CROSS[1]);
   return [FALLEN[0] + (2.9 - FALLEN[0]) * k, 0, FALLEN[2] + (-4.9 - FALLEN[2]) * k];
@@ -114,6 +114,8 @@ const IMAM_CU1: [number, number] = [W.niklo - 6, B("s2-masjid")];
 const BAKER_CU: [number, number] = [W.zubaan + 8, B("s3-naanbai")];
 const TEAR_CU: [number, number] = [A("s5-raaz"), W.main];
 const CUS = { IMAM_CU1, BAKER_CU, TEAR_CU };
+/** The macro insert of the dough (the baker's cut-out is left out: only the trough, the dough and the flour). */
+const MACRO: [number, number] = [W.aata + 6, BAKER_CU[0]];
 const isCU = (f: number) => Object.values(CUS).some((r) => inR(f, r));
 
 const SEGS: Seg[] = [
@@ -125,23 +127,23 @@ const SEGS: Seg[] = [
   { a: A("s2-masjid"), b: IMAM_CU1[0], s0: sh([0.9, 0.6, -3.3], [-2.6, 1.6, -6.1], 44), s1: sh([0.6, 0.55, -3.6], [-2.6, 1.65, -6.1], 40) },
   // s3: one continuous pan across the street from the old man to the burning tandoor / from deep inside the shop, the
   //     tandoor glowing in the foreground, he crosses toward the baker / macro on the kneading hands (then face CU)
-  { a: A("s3-naanbai"), b: W.baba + 4, s0: sh([-0.3, 1.5, -1.2], [-2.2, 0.8, -6.2], 42), s1: sh([0.2, 1.55, -1.0], [4.6, 1.3, -6.0], 42) },
-  { a: W.baba + 4, b: W.aata + 6, s0: sh([7.1, 1.5, -5.6], [0.4, 1.1, -4.8], 44), s1: sh([6.9, 1.45, -5.4], [1.6, 1.1, -4.9], 42) },
-  { a: W.aata + 6, b: BAKER_CU[0], s0: sh([6.7, 1.25, -4.2], [4.7, 0.6, -5.4], 40), s1: sh([6.5, 1.1, -4.4], [4.7, 0.55, -5.4], 36) },
+  { a: A("s3-naanbai"), b: W.baba + 4, s0: sh([-0.3, 1.5, -1.2], [-1.3, 0.8, -5.8], 42), s1: sh([0.2, 1.55, -1.0], [4.6, 1.3, -6.0], 42) },
+  { a: W.baba + 4, b: W.aata + 6, s0: sh([7.1, 1.5, -5.6], [0.6, 1.1, -4.5], 44), s1: sh([6.9, 1.45, -5.4], [1.6, 1.1, -4.6], 42) },
+  { a: W.aata + 6, b: BAKER_CU[0], s0: sh([5.75, 1.45, -5.05], [5.05, 0.3, -5.35], 34), s1: sh([5.6, 1.25, -5.1], [5.05, 0.3, -5.35], 30) },
   // s4: two-shot by the tandoor, slow orbit / over the old man's shoulder to the smiling baker / slow push into the
   //     baker as he says the name
-  { a: A("s4-sawaal"), b: W.muskuraya, s0: sh([2.1, 1.4, -4.7], [5.3, 0.85, -5.0], 46), s1: sh([2.2, 1.35, -5.6], [5.3, 0.85, -4.9], 44) },
-  { a: W.muskuraya, b: W.kaunsi, s0: sh([7.3, 1.45, -3.5], [4.5, 0.95, -5.45], 42), s1: sh([7.2, 1.4, -3.75], [4.5, 0.95, -5.45], 38) },
-  { a: W.kaunsi, b: B("s4-sawaal"), s0: sh([6.5, 1.2, -4.0], [4.45, 0.95, -5.45], 36), s1: sh([5.9, 1.1, -4.5], [4.45, 1.0, -5.45], 28) },
+  { a: A("s4-sawaal"), b: W.muskuraya, s0: sh([1.6, 1.45, -4.6], [5.2, 0.85, -5.0], 44), s1: sh([1.65, 1.4, -4.3], [5.2, 0.85, -5.0], 42) },
+  { a: W.muskuraya, b: W.kaunsi, s0: sh([7.1, 1.45, -4.3], [4.45, 0.95, -5.35], 40), s1: sh([7.0, 1.4, -4.45], [4.45, 0.95, -5.35], 37) },
+  { a: W.kaunsi, b: B("s4-sawaal"), s0: sh([4.8, 1.2, -3.5], [4.45, 0.95, -5.45], 36), s1: sh([4.75, 1.1, -4.15], [4.45, 1.0, -5.45], 30) },
   // s5: (tear CU) / over the baker's shoulder to the old man, who rises / the baker's shock, the camera pulls back to
   //     the whole shop as the tandoor flares
   { a: W.main, b: W.dhakke5, s0: sh([4.0, 1.15, -5.1], [6.0, 1.05, -4.45], 40), s1: sh([4.2, 1.15, -5.0], [6.0, 1.1, -4.45], 36) },
-  { a: W.dhakke5, b: B("s5-raaz"), s0: sh([2.2, 1.5, -3.2], [5.0, 0.95, -5.0], 40), s1: sh([-1.2, 2.2, -1.0], [4.8, 1.0, -5.2], 46) },
+  { a: W.dhakke5, b: B("s5-raaz"), s0: sh([1.4, 1.6, -2.8], [5.0, 0.95, -4.9], 46), s1: sh([-1.2, 2.2, -1.0], [4.9, 1.0, -5.0], 48) },
   // s6: crane up out of the bazaar into the sky: rain of mercy over the city
   { a: A("s6-quran"), b: B("s6-quran"), s0: sh([-0.8, 2.4, 0.2], [3.0, 3.0, -7.0], 46), s1: sh([0.5, 24, 16], [0, 38, -110], 56) },
 ];
 // s7 + the platform ending: from the kneading hands, the camera drifts back out into the street at first light
-const END_SEG: Seg = { a: A("s7-end"), b: B("s7-end") + 260, s0: sh([2.2, 1.6, -3.6], [5.0, 0.75, -5.4], 42), s1: sh([-1.4, 2.0, 1.6], [3.6, 1.4, -6.2], 46) };
+const END_SEG: Seg = { a: A("s7-end"), b: B("s7-end") + 260, s0: sh([2.2, 1.6, -3.6], [5.0, 0.75, -5.4], 42), s1: sh([-0.6, 2.0, 0.6], [4.4, 1.1, -5.6], 46) };
 const segAt = (f: number) => (f >= END_SEG.a ? END_SEG : SEGS.find((s) => f >= s.a && f < s.b) ?? null);
 const shotAt = (f: number): Shot => {
   let m: Shot;
@@ -171,7 +173,7 @@ const focusAt = (f: number): [V3, number] => {
 };
 
 // ------------------------------------------------------------------ actors
-type Actor = { key: string; at: V3; h: number; face: V3; draw: (s: number, flip: boolean) => React.ReactNode };
+type Actor = { key: string; at: V3; h: number; face: V3; to?: string; sit?: boolean; draw: (s: number, flip: boolean) => React.ReactNode };
 const pose = (f: number, p: Partial<MusafirPose>, seed = 0): MusafirPose => ({ ...BASE_POSE, time: f / 30, eyeOpen: blink(f, seed), ...p });
 const man = (look: Partial<Look>, p: MusafirPose, back = false) => (s: number, flip: boolean) => <Musafir x={0} y={0} scale={s / 370} flip={flip} look={look} pose={p} light="r" noShadow back={back} />;
 /** Kneading rhythm 0..1 (push down, roll back) while the baker works the dough. */
@@ -183,17 +185,17 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
   const iT = ctx.talk("imam");
   const id = sidAt(f);
   // the guard: in the door from the push until the end of his shout
-  if (f < B("s2-masjid") + 20) {
+  if (f < B("s2-masjid")) {
     const shout = id === "s2-masjid";
-    out.push({ key: "guard", at: GUARD_AT, h: 1.86, face: [1, 0, 0.3], draw: man(GUARD, pose(f, { lean: shout ? -6 + sn(f, 3) * 3 : 4, headTilt: shout ? -10 : 2, brow: -0.8, mouth: shout ? "open" : "neutral", talk: shout ? nT : 0, armF: f < PUSH[1] ? [70 + 30 * ck(f, PUSH[0], PUSH[0] + 8), 10] : shout ? [120 + sn(f, 2.6) * 10, 5] : [30, 30], armB: [10, 30], look: 0.5 }, 21)) });
+    out.push({ key: "guard", at: GUARD_AT, h: 1.86, face: [1, 0, 0.3], to: shout ? "imam" : undefined, draw: man(GUARD, pose(f, { lean: shout ? -6 + sn(f, 3) * 3 : 4, headTilt: shout ? -10 : 2, brow: -0.8, mouth: shout ? "open" : "neutral", talk: shout ? nT : 0, armF: f < PUSH[1] ? [70 + 30 * ck(f, PUSH[0], PUSH[0] + 8), 10] : shout ? [120 + sn(f, 2.6) * 10, 5] : [30, 30], armB: [10, 30], look: 0.5 }, 21)) });
   }
   // the old man
   if (f < A("s3-naanbai") + 0 || (id === "s3-naanbai" && f < CROSS[0])) {
     const at = f < PUSH[1] + 4 ? imamS1(f) : FALLEN;
     const fall = ck(f, PUSH[0] + 10, PUSH[1]);
     const rise = ck(f, A("s2-masjid") + 20, W.niklo); // pushes himself up to sit, looks up at the guard
-    out.push({ key: "imam", at, h: 1.72, face: f < PUSH[0] ? [1, 0, 0.2] : [-0.7, 0, -0.4], draw: man(IMAM, pose(f, { kneel: fall, lean: f < PUSH[1] ? 30 * fall + 10 : 18 - 14 * rise, headTilt: 20 - 30 * rise, brow: -0.4, mouth: "sad", armF: f < PUSH[1] ? [80 * fall + 20, 40] : [60 - 30 * rise, 60], armB: [40, 40], look: -0.2 }, 7)) });
-  } else if (id === "s3-naanbai") {
+    out.push({ key: "imam", at, h: 1.72, face: f < PUSH[0] ? [1, 0, 0.2] : [-0.7, 0, -0.4], to: id === "s2-masjid" ? "guard" : undefined, draw: man(IMAM, pose(f, { kneel: fall, lean: f < PUSH[1] ? 30 * fall + 10 : 18 - 14 * rise, headTilt: 20 - 30 * rise, brow: -0.4, mouth: "sad", armF: f < PUSH[1] ? [80 * fall + 20, 40] : [60 - 30 * rise, 60], armB: [40, 40], look: -0.2 }, 7)) });
+  } else if (id === "s3-naanbai" && f < W.aata + 4) {
     const at = imamCross(f);
     const walking = f < CROSS[1];
     out.push({ key: "imam", at, h: 1.72, face: [1, 0, 0.1], draw: man(IMAM, pose(f, { walk: walking ? 0.8 : 0, step: f / 5.2, lean: 6, headTilt: 4, brow: 0.2, mouth: walking ? "neutral" : "smile", armF: [20, 30], armB: [10, 20] }, 7)) });
@@ -201,13 +203,13 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     // sitting on the guest mat; asks (s4), weeps and rises to his knees, hand on his heart (s5), listens (s7)
     const reveal = id === "s5-raaz" ? ck(f, W.main, W.main + 20) : 0;
     const ask = id === "s4-sawaal";
-    out.push({ key: "imam", at: IMAM_MAT, h: 1.72, face: [-1, 0, -0.5], draw: man(IMAM, pose(f, { kneel: 1, lean: ask ? 8 + sn(f, 30) * 2 : -4 + 10 * reveal, headTilt: ask ? 6 : 2 - 10 * reveal, brow: reveal ? 0.6 : 0.1, mouth: reveal ? "open" : iT > 0.05 ? "open" : "smile", talk: iT, armF: reveal ? [100 + sn(f, 6) * 6, 100] : ask && iT > 0.05 ? [50 + sn(f, 4) * 10, 50] : [30, 70], armB: reveal ? [60, 80] : [20, 60], look: 0 }, 7)) });
+    out.push({ key: "imam", at: IMAM_MAT, h: 1.72, face: [-1, 0, -0.5], to: "baker", sit: true, draw: man(IMAM, pose(f, { kneel: 1, lean: ask ? 8 + sn(f, 30) * 2 : -4 + 10 * reveal, headTilt: ask ? 6 : 2 - 10 * reveal, brow: reveal ? 0.6 : 0.1, mouth: reveal ? "open" : iT > 0.05 ? "open" : "smile", talk: iT, armF: reveal ? [72 + sn(f, 6) * 5, 105] : ask && iT > 0.05 ? [50 + sn(f, 4) * 10, 50] : [30, 70], armB: reveal ? [60, 80] : [20, 60], look: 0 }, 7)) });
   }
   // the baker
   if (id === "s3-naanbai" && f < W.aata) {
     const wave = ck(f, W.pukara - 6, W.pukara + 6);
-    out.push({ key: "baker", at: BAKER_DOOR, h: 1.8, face: [-1, 0, -0.2], draw: man(BAKER, pose(f, { lean: -2, headTilt: -4, brow: 0.5, mouth: "smile", talk: f >= W.pukara ? nT : 0, armF: [40 + 110 * wave + sn(f, 2.4) * 18 * wave, 20], armB: [10, 30], look: 0.3 }, 11)) });
-  } else if (id !== "s6-quran" && f >= A("s3-naanbai")) {
+    out.push({ key: "baker", at: BAKER_DOOR, h: 1.8, face: [-1, 0, -0.2], to: "imam", draw: man(BAKER, pose(f, { lean: -2, headTilt: -4, brow: 0.5, mouth: "smile", talk: f >= W.pukara ? nT : 0, armF: [40 + 110 * wave + sn(f, 2.4) * 18 * wave, 20], armB: [10, 30], look: 0.3 }, 11)) });
+  } else if (id !== "s6-quran" && f >= A("s3-naanbai") && !inR(f, MACRO)) {
     const k = knead(f);
     const shock = id === "s5-raaz" ? ck(f, W.allah5, W.allah5 + 14) : 0;
     const kneading = id === "s3-naanbai" || id === "s7-end" || (id === "s4-sawaal" && f < W.muskuraya);
@@ -215,6 +217,8 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     out.push({
       key: "baker",
       at: BAKER_KNEEL,
+      to: !kneading ? "imam" : undefined,
+      sit: true,
       h: 1.8,
       face: [1, 0, 0.15],
       draw: man(
@@ -231,6 +235,15 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
       ),
     });
   }
+  // people who talk to someone face them (so the cut-out never turns its back on the person it speaks to)
+for (const a of out) {
+  const t = a.to && out.find((b) => b.key === a.to);
+  if (t) {
+    const d: V3 = [t.at[0] - a.at[0], 0, t.at[2] - a.at[2]];
+    const n = Math.hypot(d[0], d[2]) || 1;
+    a.face = [d[0] / n, 0, d[2] / n];
+  }
+}
   return out;
 };
 
@@ -428,7 +441,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   return (
     <AbsoluteFill>
       {f >= q0 && f < q1 && (
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 250, opacity: interpolate(f, [q0, q0 + 8, q1 - 8, q1], [0, 1, 1, 0]) }}>
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 140, opacity: interpolate(f, [q0, q0 + 8, q1 - 8, q1], [0, 1, 1, 0]) }}>
           <div style={textStyle(110)}>{tr(lang, { ur: "Kaun tha ye boodha?", en: "Who was this old man?" })}</div>
         </AbsoluteFill>
       )}
@@ -438,8 +451,8 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
         </AbsoluteFill>
       )}
       {f >= END && (
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 230, opacity: Math.min(1, (f - END) / 10) }}>
-          <div style={{ ...textStyle(100), maxWidth: 960, lineHeight: 1.08 }}>{tr(lang, { ur: "Ek lafz… jo har darwaza khol de.", en: "One word… that opens every door." })}</div>
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 170, opacity: Math.min(1, (f - END) / 10) }}>
+          <div style={{ ...textStyle(84), maxWidth: 1000, lineHeight: 1.06 }}>{tr(lang, { ur: "Ek lafz… har darwaza khol de.", en: "One word… opens every door." })}</div>
           <div style={{ ...textStyle(34, "#fff2d0"), WebkitTextStroke: "4px #1a1208", marginTop: 24, maxWidth: 900 }}>
             {tr(lang, { ur: "Imam Ahmad (rah) se mansoob mashhoor waqia · Surah Nuh 71:10-12", en: "A famous story told about Imam Ahmad · Surah Nuh 71:10-12" })}
           </div>
@@ -484,7 +497,17 @@ const scene = (id: Sid): SceneVisual => ({
   render: (f, ctx) => <Picture f={f} ctx={ctx} />,
 });
 
+/** Solid parts of the street the camera must stay out of: [x0, x1, y0, y1, z0, z1] (frame check). */
+const SOLIDS: [number, number, number, number, number, number][] = [
+  [-40, -3.25, 0, 6.2, -40, 20], // masjid + left houses
+  [3.25, 40, 0, 6, -3.3, 20], // right houses in front of the shop
+  [3.25, 40, 0, 6, -40, -8.7], // right houses behind the shop
+  [7.6, 40, 0, 6, -8.7, -3.3], // the shop's back wall and beyond
+  [3.25, 7.6, 3.3, 6.2, -8.7, -3.3], // shop ceiling + upper storey
+];
+
 export const istighfarNaanbaiVisuals: FilmVisuals = {
+  inspect: (f, ctx) => ({ closeUp: isCU(f), shot: shotAt(f), actors: actorsAt(f, ctx).map(({ key, at, h, face, to, sit }) => ({ key, at, h: sit ? h * 0.62 : h, face, to })), solids: SOLIDS }),
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: SFX,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,

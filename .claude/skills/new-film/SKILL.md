@@ -150,15 +150,22 @@ npm run typecheck && npm test && npm run validate:films -- <id>
 ```
 (`npm ci` first if `tsx` is missing.)
 
-## 8. Preview: ONE contact sheet
-Render ~8 stills (hook, each scene peak, end card) at `--scale=0.4`, tile them with ffmpeg, look at it yourself,
-fix obvious problems, then send the sheet to the owner. Browser for local renders:
-`REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
-```
-npx remotion still src/index.ts film-<id> <scratchpad>/s1.png --frame=N --scale=0.4 --browser-executable=$REMOTION_BROWSER
-ffmpeg -y -i <scratchpad>/s%d.png -filter_complex tile=4x2 <scratchpad>/sheet.png
-```
-Put stills in the scratchpad dir, not the repo. One English still (`film-<id>-en`) of the end card is enough.
+## 8. Frame check: code every 0.25 s + eyes every 1 s (owner, 2026-12-07, replaces "one contact sheet")
+Random stills miss what happens between them (a person talking with his back to the other, two people inside each
+other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub render:
+1. **Code check (free):** 3D films export `inspect` in their FilmVisuals (camera shot, actors with feet point,
+   visible height (sitting ~0.62), facing vector, `to` = who they talk to, set `solids`; see IstighfarNaanbai.tsx).
+   `npx tsx scripts/frame-check.ts <id>` checks every 0.25 s: ulta (faces away from the person spoken to), paas
+   (< 0.55 m or drawn inside each other), kata (cut by the frame / head cut), bada (> 2.2x screen), diwar (camera in a
+   wall). Fix every real one; a flag that is deliberate (a pan leaving a person, a foreground shoulder in an OTS) may
+   stay, say why. People who talk to someone get `to` and face them automatically.
+2. **Eyes (1 s):** `npx tsx scripts/frame-sheets.ts <id> --every 1` (sheets of 20 in `out/sheets/`, time on each
+   frame; `REMOTION_BROWSER` as above). Look at every sheet: wrong or floating objects, odd poses, empty frames,
+   text on faces, OTS where both people line up on screen. Then the end + platform badge at 0.5 s for the longest
+   ending (`--lang en --platform instagram --every 0.5 --from <story end s>`) and any spot you changed
+   (`--frames 120,480,…`).
+Send the owner the 1 s sheets only when they ask; otherwise say what the check found and fixed.
+Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop), not a bug.
 
 ## 9. After the owner says OK
 Commit + push the branch. Blender-world films: run blender-anim.yml first (skill blender-world step 7). Then skill
@@ -166,4 +173,4 @@ Commit + push the branch. Blender-world films: run blender-anim.yml first (skill
 
 ## Reply to the owner (short)
 Film id, story score (+ what you changed in the telling), Hadith drift points (if any), new assets built, new
-sounds fetched, contact sheet, "push karun?".
+sounds fetched, what the frame check found and fixed, "push karun?".
