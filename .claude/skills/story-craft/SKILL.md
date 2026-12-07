@@ -80,6 +80,9 @@ not spoken), then the signature question.
 - Same look every film: end-card chime, last shot held on the main face or the clue in warm light, the question
   in the normal captions. The same question is the 💬 line in the description.
 
+Then the platform ending (~4 s, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
+story's problem (who would this help? "jo dost … pareshan hai, use bhejiye"), one per YouTube / Instagram / Facebook.
+
 ## 5b. Gap check: no missing information (owner, 2026-12-04, from ladka-jaadugar-badshah)
 A line-per-scene script loses facts. Before scoring, walk the lines one by one and answer for each:
 1. **Cause → effect:** is this line the result of the previous one? If the viewer asks "how did we get here?", a bridge

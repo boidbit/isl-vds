@@ -8,6 +8,10 @@ description: Use whenever the owner pastes a story script, gives only a topic or
 The owner usually pastes only the script. Do not ask "kya karna hai": start this pipeline. Reply in short Hinglish.
 Ask only if something truly blocks you (e.g. the reference is missing). Budget is tight: read only what you need.
 
+**Length (owner, 2026-12-07): ask "Short (~50 s) ya thodi lambi (1.5-3 min)?" together with the style question** (one
+AskUserQuestion, recommend one for this story with a reason). Short = story ~44-46 s so story + platform ending ≤ 50 s.
+Longer = more scenes and the same rules; the ending part still ~4 s.
+
 **Style (owner, 2026-12-04): ask "Ink ya Blender?" once per new film** (CLAUDE.md "Styles"). Ink = skill `ink-style`
 (voice.yml → scenes with the ink kit → its checklist → one contact sheet → render-film). Blender = skill
 `blender-world` + `motion-bar`. Blender order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
@@ -80,11 +84,27 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
   no fake claims. `alts`: 2 more hooks (stakes / "aakhir tak dekhna" / relatable question).
 - `description`: line 1-2 = cinematic setup + cliffhanger (first ~100 chars show in the feed), then a comment
   question ("Aap hote to kya karte?"), then `📖 Reference: <refs>` + one-line Hadith meaning (the video has no
-  Hadith text card), then `🔔` subscribe line.
+  Hadith text card), then `🔔` subscribe line (IG/FB captions: follow / share line instead).
 - `hashtags`: 8-12, `#Shorts` first, broad (`#IslamicStories #Hadith`) + story-specific; English channel uses English.
 - Urdu = Roman Urdu; English = natural English, same no-spoiler rules.
 - Never call the series "sachchi kahani": some films will add fictional parts. If a film adds fiction to a Hadith
   story, say so in the description ("kahani mein kuch hisse tasawwur par mabni hain") and keep the Hadith part exact.
+
+## 3b2. Platform endings + 6 accounts (owner, 2026-12-07)
+The owner posts on 6 accounts: YouTube, Instagram, Facebook × Urdu, English. Only the LAST part differs per platform;
+the render job re-renders only that tail (`film-<id>[-en]-ig|-fb`), never the whole film.
+- `film.json` → `endings: {youtube, instagram, facebook}`: each one narrator line (`text`, `voiceText`, `en.text`,
+  `style`), ~3.5-4 s, **written for THIS story, never a fixed slogan**: YouTube = why subscribe ("aisi kahaniyan aati
+  rahengi"); Instagram = send it to a friend who has the story's problem + follow ("Jo dost dua qubool na hone se
+  pareshan hai… use ye reel bhejiye, aur follow karein"); Facebook = share with family + follow the page.
+- Voice in the SAME Gemini call (`voice.endingsCall: "same"`, default), so a language still costs one request.
+  "separate" only when adding endings to an already voiced film.
+- The last story scene ends on the story's own end line; the endings come after it (scene `outro`, player adds the
+  CTA badge). No Follow/Subscribe button inside the scenes.
+- `publish.instagram.{ur,en}` and `publish.facebook.{ur,en}`: `{ title, description, hashtags }` with **exactly 5
+  hashtags each, different per platform** (IG: reel/discovery tags, FB: family/share tags; YouTube keeps 8-12 with
+  `#Shorts`). Validate warns on a missing set or ≠ 5.
+- The videos page has one tab per account with a "post ho gaya" tick.
 
 ## 3c. Thumbnail (`film.json` → `thumbnail`, rendered as `thumb-<id>` / `thumb-<id>-en`)
 Suspense, never the ending. `at` = nominal frame with a big emotional face (fear, shock, wonder) AND the mystery
