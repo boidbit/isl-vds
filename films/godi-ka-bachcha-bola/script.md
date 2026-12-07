@@ -28,9 +28,9 @@ Maa ki aankhen chamak uthin: "Ya Allah, mere bete ko iske jaisa bana de."
 Bachche ne doodh chhoda, sawar ko dekha… aur bola: "Ya Allah, mujhe iske jaisa mat banana."
 Aur phir… chupchaap doodh peene laga. Maa jaise patthar ki ho gayi.
 
-## 6. Laundi
+## 6. Kaneez
 [Noise. A crowd drags a young slave girl, slaps and blows fall, dust, her torn chaadar. No blood.]
-Thodi der baad shor utha. Log ek laundi ko ghaseet rahe the, maar rahe the, aur chilla rahe the:
+Thodi der baad shor utha. Log ek kaneez ko ghaseet rahe the, maar rahe the, aur chilla rahe the:
 "Tune chori ki hai! Tune badkaari ki hai!"
 Aur woh har maar par bas itna kehti: "Hasbiyallahu wa ni'mal wakeel… mere liye Allah kaafi hai."
 

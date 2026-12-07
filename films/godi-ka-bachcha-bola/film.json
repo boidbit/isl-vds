@@ -1,0 +1,437 @@
+{
+ "id": "godi-ka-bachcha-bola",
+ "title": "Godi Ka Bachcha Bola",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Sahih al-Bukhari 3436",
+   "Sahih Muslim 2550b"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango, deep warm cinematic voice, natural unhurried storytelling pace, never rushed; hushed suspense at the start, warm and gentle with the mother, impressed when the rider passes, quiet wonder when the baby speaks, pain and tension when the crowd beats the girl, soft broken faith on Hasbiyallahu wa ni'mal wakeel, a held breath before the reveal, warm and moved at the end. When he quotes the baby he speaks small, calm and clear; when he quotes the mother she sounds young, loving, then frightened and bewildered; when he quotes the crowd they are harsh and loud. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English storyteller, deep warm cinematic voice, natural unhurried storytelling pace, never rushed; hushed suspense at the start, warm and gentle with the mother, impressed when the rider passes, quiet wonder when the baby speaks, pain and tension when the crowd beats the girl, soft broken faith on Hasbiyallahu wa ni'mal wakeel, a held breath before the reveal, warm and moved at the end. When he quotes the baby he speaks small, calm and clear; when he quotes the mother she sounds young, loving, then frightened and bewildered; when he quotes the crowd they are harsh and loud. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   }
+  },
+  "tempo": {
+   "ur": 1.1,
+   "en": 1.05
+  },
+  "endingsCall": "same"
+ },
+ "assets": [
+  "blender-basti",
+  "sfx-hooves",
+  "sfx-horse",
+  "sfx-camel",
+  "sfx-crowd-angry",
+  "sfx-crowd-murmur",
+  "sfx-baby-coo",
+  "sfx-cloth",
+  "sfx-breeze",
+  "sfx-birds",
+  "sfx-footsteps-stone",
+  "sfx-gasp",
+  "sfx-heartbeat-slow",
+  "sfx-whisper",
+  "sfx-magic-shimmer",
+  "sfx-sand-thud",
+  "sfx-step-sand"
+ ],
+ "captionColor": "#ffd98a",
+ "thumbnail": {
+  "at": 120,
+  "text": {
+   "ur": "Bachcha bol pada… kyun?",
+   "en": "The baby spoke… why?"
+  },
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "transitions": "zoom",
+ "handheld": 0.2,
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ek doodh peete bachche ne doodh chhoda… aur dua ki: Ya Allah, mujhe iske jaisa bana de!",
+     "voiceText": "एक दूध पीते बच्चे ने दूध छोड़ा… और दुआ की: या अल्लाह, मुझे इसके जैसा बना दे!",
+     "en": {
+      "text": "A baby at his mother's breast stopped feeding… and prayed: O Allah, make me like her!"
+     },
+     "style": "hushed, gripping"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Us ladki jaisa, jise poora mohalla maar raha tha.",
+     "voiceText": "उस लड़की जैसा, जिसे पूरा मोहल्ला मार रहा था।",
+     "en": {
+      "text": "Like that girl, the one the whole street was beating."
+     },
+     "style": "heavy, slow"
+    }
+   ]
+  },
+  {
+   "id": "s2-frame",
+   "place": {
+    "ur": "Bani Israel ki basti",
+    "en": "A town of the Children of Israel"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Yeh kahani khud Rasoolullah ﷺ ne sunayi thi. Chaliye, thoda pehle chalte hain.",
+     "voiceText": "यह कहानी ख़ुद रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने सुनाई थी। चलिए, थोड़ा पहले चलते हैं।",
+     "en": {
+      "text": "The Prophet ﷺ himself told this story. Let's go back a little.",
+      "voiceText": "The Prophet, peace be upon him, himself told this story. Let's go back a little."
+     },
+     "style": "reverent, then inviting"
+    }
+   ]
+  },
+  {
+   "id": "s3-maa",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Bani Israel ki ek basti. Ek maa raaste ke kinare apne nanhe bete ko doodh pila rahi thi.",
+     "voiceText": "बनी इसराईल की एक बस्ती। एक माँ रास्ते के किनारे अपने नन्हे बेटे को दूध पिला रही थी।",
+     "en": {
+      "text": "A town of the Children of Israel. By the road, a mother was nursing her little son."
+     },
+     "style": "warm, gentle"
+    }
+   ]
+  },
+  {
+   "id": "s4-sawar",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Tabhi taapon ki awaaz aayi. Ek sawar guzra, qeemti libaas, shaandaar sawari.",
+     "voiceText": "तभी टापों की आवाज़ आई। एक सवार गुज़रा, क़ीमती लिबास, शानदार सवारी।",
+     "en": {
+      "text": "Then came the sound of hooves. A rider passed by, in fine clothes, on a splendid mount."
+     },
+     "style": "building, impressed"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Log raasta chhod kar jhuk gaye.",
+     "voiceText": "लोग रास्ता छोड़ कर झुक गए।",
+     "en": {
+      "text": "People stepped aside and bowed."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Maa ki aankhen chamak uthin: Ya Allah, mere bete ko iske jaisa bana de.",
+     "voiceText": "माँ की आँखें चमक उठीं: या अल्लाह, मेरे बेटे को इसके जैसा बना दे।",
+     "en": {
+      "text": "The mother's eyes lit up: O Allah, make my son like him."
+     },
+     "style": "quoting a hopeful young mother"
+    }
+   ]
+  },
+  {
+   "id": "s5-pehli",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Bachche ne doodh chhoda, sawar ki taraf dekha, aur bola: Ya Allah, mujhe iske jaisa mat banana.",
+     "voiceText": "बच्चे ने दूध छोड़ा, सवार की तरफ़ देखा, और बोला: या अल्लाह, मुझे इसके जैसा मत बनाना।",
+     "en": {
+      "text": "The baby let go, looked at the rider, and said: O Allah, do not make me like him."
+     },
+     "style": "a hush, then a small calm voice"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur phir chupchaap doodh peene laga. Maa jaise patthar ki ho gayi.",
+     "voiceText": "और फिर चुपचाप दूध पीने लगा। माँ जैसे पत्थर की हो गई।",
+     "en": {
+      "text": "Then he quietly went back to feeding. His mother froze like stone."
+     },
+     "style": "quiet wonder"
+    }
+   ]
+  },
+  {
+   "id": "s6-kaneez",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Thodi der baad shor utha. Log ek kaneez ko ghaseet rahe the, maar rahe the.",
+     "voiceText": "थोड़ी देर बाद शोर उठा। लोग एक कनीज़ को घसीट रहे थे, मार रहे थे।",
+     "en": {
+      "text": "A little later, there was shouting. People were dragging a servant girl, beating her."
+     },
+     "style": "tense, pained"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur chilla rahe the: Tune chori ki hai! Tune badkaari ki hai!",
+     "voiceText": "और चिल्ला रहे थे: तूने चोरी की है! तूने बदकारी की है!",
+     "en": {
+      "text": "And they were shouting: You stole! You committed adultery!"
+     },
+     "style": "quoting an angry crowd, harsh and loud"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur woh har maar par bas itna kehti: Hasbiyallahu wa ni'mal wakeel… mere liye Allah kaafi hai.",
+     "voiceText": "और वो हर मार पर बस इतना कहती: हस्बियल्लाहु व निअ्मल वकील… मेरे लिए अल्लाह काफ़ी है।",
+     "en": {
+      "text": "And with every blow she said only: Hasbiyallahu wa ni'mal wakeel… Allah is enough for me.",
+      "voiceText": "And with every blow she said only: Hasbiyallahu wa ni'mal wakeel… Allah is enough for me."
+     },
+     "style": "soft, broken but firm, full of faith"
+    }
+   ]
+  },
+  {
+   "id": "s7-doosri",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Maa ne bete ko seene se chipka liya: Ya Allah, mere bete ko iske jaisa na banana.",
+     "voiceText": "माँ ने बेटे को सीने से चिपका लिया: या अल्लाह, मेरे बेटे को इसके जैसा न बनाना।",
+     "en": {
+      "text": "The mother pulled her son close: O Allah, do not make my son like her."
+     },
+     "style": "quoting a frightened mother"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Bachche ne phir doodh chhoda, us ladki ko dekha… Ya Allah, mujhe iske jaisa bana de.",
+     "voiceText": "बच्चे ने फिर दूध छोड़ा, उस लड़की को देखा… या अल्लाह, मुझे इसके जैसा बना दे।",
+     "en": {
+      "text": "Again the baby let go, looked at the girl… O Allah, make me like her."
+     },
+     "style": "the small calm voice again"
+    }
+   ]
+  },
+  {
+   "id": "s8-sawaal",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ab maa se raha na gaya: Ae munde sir wale! Ek khoobsurat aadmi guzra, maine uski dua ki, tune mana kar diya.",
+     "voiceText": "अब माँ से रहा न गया: ऐ मुंडे सिर वाले! एक ख़ूबसूरत आदमी गुज़रा, मैंने उसकी दुआ की, तूने मना कर दिया।",
+     "en": {
+      "text": "Now the mother could not hold back: O little shaven head! A handsome man passed, I prayed you'd be like him, and you said no."
+     },
+     "style": "quoting the mother, loving but bewildered"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Is ladki ko maar pad rahi thi, maine bachne ki dua ki… aur tune iski dua maang li. Kyun?",
+     "voiceText": "इस लड़की को मार पड़ रही थी, मैंने बचने की दुआ की… और तूने इसकी दुआ माँग ली। क्यूँ?",
+     "en": {
+      "text": "This girl was being beaten, I prayed you'd be spared… and you asked to be like her. Why?"
+     },
+     "style": "pleading"
+    }
+   ]
+  },
+  {
+   "id": "s9-raaz",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Bachche ne kaha: Woh sawar ek zaalim tha, isliye maine kaha, mujhe uske jaisa mat banana.",
+     "voiceText": "बच्चे ने कहा: वो सवार एक ज़ालिम था, इसलिए मैंने कहा, मुझे उसके जैसा मत बनाना।",
+     "en": {
+      "text": "The baby said: That rider was a tyrant, so I said, do not make me like him."
+     },
+     "style": "slow reveal, the small calm voice"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur yeh log kehte hain tune chori ki, badkaari ki… jabki usne na chori ki, na badkaari.",
+     "voiceText": "और ये लोग कहते हैं तूने चोरी की, बदकारी की… जबकि उसने न चोरी की, न बदकारी।",
+     "en": {
+      "text": "And they say to her, you stole, you committed adultery… yet she did neither."
+     },
+     "style": "quiet, firm"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Isliye maine kaha: mujhe iske jaisa bana de.",
+     "voiceText": "इसलिए मैंने कहा: मुझे इसके जैसा बना दे।",
+     "en": {
+      "text": "So I said: make me like her."
+     },
+     "style": "tender"
+    }
+   ]
+  },
+  {
+   "id": "s10-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Duniya ne us par ilzaam lagaya… magar uske lab par sirf ek baat thi: Hasbiyallahu wa ni'mal wakeel.",
+     "voiceText": "दुनिया ने उस पर इल्ज़ाम लगाया… मगर उसके लब पर सिर्फ़ एक बात थी: हस्बियल्लाहु व निअ्मल वकील।",
+     "en": {
+      "text": "The world accused her… but only one sentence was on her lips: Hasbiyallahu wa ni'mal wakeel."
+     },
+     "style": "warm, moved"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… kya kabhi chamak dekh kar dhoka khaaya?",
+     "voiceText": "और आप… क्या कभी चमक देख कर धोखा खाया?",
+     "en": {
+      "text": "And you… were you ever fooled by the shine?"
+     },
+     "style": "soft, slow, personal question to the viewer"
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Aisi kahaniyan jo dil ki aankh kholti hain… subscribe karein, agli kahani jald aayegi.",
+   "voiceText": "ऐसी कहानियाँ जो दिल की आँख खोलती हैं… सब्सक्राइब करें, अगली कहानी जल्द आएगी।",
+   "en": {
+    "text": "Stories that open the eyes of the heart… subscribe, the next one is coming soon."
+   },
+   "style": "warm"
+  },
+  "instagram": {
+   "speaker": "narrator",
+   "text": "Jis dost par jhootha ilzaam laga hai… use ye reel bhejiye, aur follow karein.",
+   "voiceText": "जिस दोस्त पर झूठा इल्ज़ाम लगा है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+   "en": {
+    "text": "Send this to a friend who was falsely accused… and follow for more."
+   },
+   "style": "warm, personal, like telling a friend"
+  },
+  "facebook": {
+   "speaker": "narrator",
+   "text": "Apne bachchon ke saath share karein, unhein chamak nahi, sach pehchanna sikhaiye. Aur page follow karein.",
+   "voiceText": "अपने बच्चों के साथ शेयर करें, उन्हें चमक नहीं, सच पहचानना सिखाइए। और पेज फ़ॉलो करें।",
+   "en": {
+    "text": "Share this with your children, teach them to see the truth, not the shine. And follow the page."
+   },
+   "style": "warm"
+  }
+ },
+ "publish": {
+  "ur": {
+   "title": "Doodh peete bachche ne maa ki dua ulat di… kyun? 😳",
+   "alts": [
+    "Bachcha bola: mujhe us maar khaati ladki jaisa bana do! 🤯",
+    "Shaandaar sawar ya beqasoor kaneez… bachche ne kise chuna?"
+   ],
+   "description": "Ek maa ne dua ki ke uska beta shaandaar sawar jaisa bane… aur godi ka bachcha bol pada: \"Nahi!\" Phir saamne se ek kaneez ko maarte hue laaya gaya… aur bachche ne jo kaha, maa hairan reh gayi.\n\n💬 Aur aap… kya kabhi chamak dekh kar dhoka khaaya?\n\n📖 Reference: Sahih Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nRasoolullah ﷺ ne un teen bachchon ka zikr kiya jinhon ne godi mein baat ki; yeh unmein se ek ki kahani hai.\n(Basti, roshni aur chehre tasawwur par mabni hain; dono duayein aur bachche ke jawab Hadith se hain.)\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#IslamicKahani",
+    "#UrduKahani",
+    "#HasbiyallahuWaNimalWakeel",
+    "#BaniIsrael",
+    "#MaaKiDua",
+    "#Sabr",
+    "#SachaiKiJeet"
+   ]
+  },
+  "en": {
+   "title": "A baby refused his mother's prayer… but why? 😳",
+   "alts": [
+    "The baby said: make me like the girl they were beating! 🤯",
+    "A splendid rider or a beaten servant girl… whom did the baby choose?"
+   ],
+   "description": "A mother prayed that her son would grow up like a splendid rider… and the baby in her arms spoke: \"No!\" Then a servant girl was dragged past, beaten by a crowd… and what the baby said next left his mother speechless.\n\n💬 And you… were you ever fooled by the shine?\n\n📖 Reference: Sahih al-Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nThe Prophet ﷺ spoke of three babies who talked in the cradle; this is the story of one of them.\n(The town, light and faces are imagined; both prayers and the baby's words are from the Hadith.)\n\n🔔 Subscribe for more stories like this.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#ProphetStories",
+    "#IslamicShorts",
+    "#HasbiyallahuWaNimalWakeel",
+    "#ChildrenOfIsrael",
+    "#MothersPrayer",
+    "#Patience",
+    "#TruthWins"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "Godi ka bachcha bol pada… aur maa ki dua ulat di 😳",
+    "description": "Ek maa, ek shaandaar sawar, ek beqasoor kaneez… aur ek bachcha jo bol pada.\n\n💬 Aur aap… kya kabhi chamak dekh kar dhoka khaaya?\n📩 Us dost ko bhejiye jis par jhootha ilzaam laga hai.\n\n📖 Reference: Sahih Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nRasoolullah ﷺ ne un teen bachchon ka zikr kiya jinhon ne godi mein baat ki; yeh unmein se ek ki kahani hai.\n(Basti, roshni aur chehre tasawwur par mabni hain; dono duayein aur bachche ke jawab Hadith se hain.)",
+    "hashtags": [
+     "#IslamicReels",
+     "#UrduReels",
+     "#HadithReels",
+     "#Hasbiyallah",
+     "#IslamicKahani"
+    ]
+   },
+   "en": {
+    "title": "The baby spoke… and turned his mother's prayer around 😳",
+    "description": "A mother, a splendid rider, an innocent servant girl… and a baby who spoke.\n\n💬 And you… were you ever fooled by the shine?\n📩 Send this to a friend who was falsely accused.\n\n📖 Reference: Sahih al-Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nThe Prophet ﷺ spoke of three babies who talked in the cradle; this is the story of one of them.\n(The town, light and faces are imagined; both prayers and the baby's words are from the Hadith.)",
+    "hashtags": [
+     "#IslamicReels",
+     "#HadithReels",
+     "#MuslimReels",
+     "#Hasbiyallah",
+     "#ReelsIslam"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "Maa ne dua ki… bachche ne kaha: nahi! Kyun?",
+    "description": "Ek maa ki dua aur godi ke bachche ka jawab… yeh kahani apne bachchon ko zaroor dikhaiye.\n\n💬 Aur aap… kya kabhi chamak dekh kar dhoka khaaya?\n👨‍👩‍👧 Ghar walon ke saath share karein aur page follow karein.\n\n📖 Reference: Sahih Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nRasoolullah ﷺ ne un teen bachchon ka zikr kiya jinhon ne godi mein baat ki; yeh unmein se ek ki kahani hai.\n(Basti, roshni aur chehre tasawwur par mabni hain; dono duayein aur bachche ke jawab Hadith se hain.)",
+    "hashtags": [
+     "#IslamicStories",
+     "#BachchonKiKahani",
+     "#FamilyIslam",
+     "#UrduStories",
+     "#HadithKiKahani"
+    ]
+   },
+   "en": {
+    "title": "A mother prayed… the baby said no! Why?",
+    "description": "A mother's prayer and a baby's answer… show this story to your children.\n\n💬 And you… were you ever fooled by the shine?\n👨‍👩‍👧 Share it with your family and follow the page.\n\n📖 Reference: Sahih al-Bukhari 3436 https://sunnah.com/bukhari:3436 · Sahih Muslim 2550b https://sunnah.com/muslim:2550b\nThe Prophet ﷺ spoke of three babies who talked in the cradle; this is the story of one of them.\n(The town, light and faces are imagined; both prayers and the baby's words are from the Hadith.)",
+    "hashtags": [
+     "#IslamicStories",
+     "#StoriesForKids",
+     "#MuslimFamily",
+     "#FaithStories",
+     "#ShareWithFamily"
+    ]
+   }
+  }
+ }
+}
