@@ -83,7 +83,7 @@ jobs:
           ~/${BLENDER}/blender -b -P "blender/anim/$FILM.py" -- --anchors "public/anim/$FILM/anchors.json" --frames "1-$N" 2>&1 | grep -E "ANCHORS|Error|Traceback"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "public/anim/$FILM/anchors.json"
+          git add "public/anim/$FILM/"*.json
           git diff --cached --quiet && exit 0
           git commit -m "anim: anchors for $FILM (run ${{ github.run_id }})"
           git pull --rebase origin "${GITHUB_REF_NAME}"
