@@ -97,7 +97,7 @@ const WORKER3: Partial<Look> = { ...LOOKS.hammal, robe: "#c8b898", robeShade: "#
 /** Today's young man: bare head with hair, light beard, navy kurta (no sash). */
 const BOY: Partial<Look> = {
   headwear: "none", hair: 1, beard: "#1a120c", beardLength: 0, robe: "#2a3a5a", robeShade: "#1e2a44", sash: "#2a3a5a", turban: "#2a3a5a", turbanShade: "#1e2a44",
-  skin: "#c98d60", skinShade: "#a87048", face: "long", nose: "small", eyes: 1.05, eyeShape: "almond", browStyle: "arched", build: 0.95, height: 1.0, age: 0.05, sandal: "#2a2a2e",
+  skin: "#c98d60", skinShade: "#a87048", face: "long", nose: "small", eyes: 1.05, eyeShape: "almond", browStyle: "arched", build: 0.95, height: 1.0, age: 0, sandal: "#2a2a2e",
 };
 
 // ------------------------------------------------------------------ places + timeline
