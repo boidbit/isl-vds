@@ -1,0 +1,325 @@
+{
+  "id": "istighfar-wala-naanbai",
+  "title": "Istighfar Wala Naanbai",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Imam Ahmad bin Hanbal (rah) se mansoob mashhoor waqia (Hadith nahi, sanad sabit nahi)",
+      "Quran, Surah Nuh 71:10-12"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic movie-trailer voice: deep, gravelly, gripping, natural brisk pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, cinematic movie-trailer voice: deep, gravelly, gripping, natural brisk pace; a hushed suspense whisper at the start (an old man thrown out at midnight), warm when the baker invites him, soft and devout on Astaghfirullah, a held breath before the name, awe and tears at the reveal, grand on the Quran. When he quotes the guard he sounds rough and loud; when he quotes the baker he sounds kind and young. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      },
+      "imam": {
+        "voice": "Gacrux",
+        "style": "Hindi-Urdu speaking a very old, gentle, wise scholar: soft, slightly hoarse, kind and humble; at the reveal his voice breaks with tears and wonder. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English speaking a very old, gentle, wise scholar: soft, slightly hoarse, kind and humble; at the reveal his voice breaks with tears and wonder. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    },
+    "tempo": {
+      "ur": 1.4,
+      "en": 1.4
+    },
+    "maxPause": 0.14,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#f5c64f",
+  "thumbnail": {
+    "at": 120,
+    "text": {
+      "ur": "Kaun tha ye boodha?",
+      "en": "Who was this old man?"
+    },
+    "zoom": 1.25,
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aadhi raat… ek boodhe musafir ko masjid se dhakke de kar nikaal diya gaya. Lekin ye dhakka… kisi ki dua ka jawab tha.",
+          "voiceText": "आधी रात… एक बूढ़े मुसाफ़िर को मस्जिद से धक्के दे कर निकाल दिया गया। लेकिन ये धक्का… किसी की दुआ का जवाब था।",
+          "en": {
+            "text": "At midnight… an old traveller was pushed out of a mosque. But that push… was the answer to someone's prayer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-masjid",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chaukidaar chillaya: Yahan raat ko sona mana hai! Niklo!",
+          "voiceText": "चौकीदार चिल्लाया: यहाँ रात को सोना मना है! निकलो!",
+          "en": {
+            "text": "The guard shouted: No sleeping here at night! Get out!"
+          },
+          "style": "the guard's words quoted harsh and loud, a rough shout"
+        }
+      ]
+    },
+    {
+      "id": "s3-naanbai",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Saamne ek naanbai ka tandoor jal raha tha. Usne pukara: Baba, aaj raat meri dukaan mein ruk jaiye.",
+          "voiceText": "सामने एक नानबाई का तंदूर जल रहा था। उसने पुकारा: बाबा, आज रात मेरी दुकान में रुक जाइए।",
+          "en": {
+            "text": "Across the street a baker's oven was burning. He called out: Old man, stay in my shop tonight."
+          },
+          "style": "warm; the baker's words kind and inviting"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aata goondhte hue uski zubaan par ek hi lafz tha… Astaghfirullah. Astaghfirullah.",
+          "voiceText": "आटा गूँधते हुए उसकी ज़बान पर एक ही लफ़्ज़ था… अस्तग़फ़िरुल्लाह। अस्तग़फ़िरुल्लाह।",
+          "en": {
+            "text": "As he kneaded the dough, only one word was on his tongue… Astaghfirullah. Astaghfirullah."
+          },
+          "style": "soft, the two Astaghfirullah whispered gently like a prayer"
+        }
+      ]
+    },
+    {
+      "id": "s4-sawaal",
+      "lines": [
+        {
+          "speaker": "imam",
+          "text": "Bete, ye istighfar kab se? Kya phal mila?",
+          "voiceText": "बेटे, ये इस्तिग़फ़ार कब से? क्या फल मिला?",
+          "en": {
+            "text": "Son, since when this istighfar? What has it given you?"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Naanbai muskuraya: Baba, Allah ne meri har dua qubool ki… sirf ek baaki hai.",
+          "voiceText": "नानबाई मुस्कुराया: बाबा, अल्लाह ने मेरी हर दुआ क़बूल की… सिर्फ़ एक बाक़ी है।",
+          "en": {
+            "text": "The baker smiled: Old man, Allah has accepted every prayer of mine… only one is left."
+          },
+          "style": "the baker's words with a gentle smile"
+        },
+        {
+          "speaker": "imam",
+          "text": "Kaunsi?",
+          "voiceText": "कौनसी?",
+          "en": {
+            "text": "Which one?"
+          },
+          "style": "curious, quiet"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Imam Ahmad bin Hanbal ko dekhne ki.",
+          "voiceText": "इमाम अहमद बिन हंबल को देखने की।",
+          "en": {
+            "text": "To see Imam Ahmad bin Hanbal."
+          },
+          "style": "the baker's longing, soft and full of hope"
+        }
+      ]
+    },
+    {
+      "id": "s5-raaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Musafir ki aankhen bhar aayin.",
+          "voiceText": "मुसाफ़िर की आँखें भर आईं।",
+          "en": {
+            "text": "The traveller's eyes filled with tears."
+          },
+          "style": "hushed, emotional"
+        },
+        {
+          "speaker": "imam",
+          "text": "Main hi Ahmad bin Hanbal hoon! Allah ne mujhe dhakke de kar tumhare darwaze tak pahunchaya hai.",
+          "voiceText": "मैं ही अहमद बिन हंबल हूँ! अल्लाह ने मुझे धक्के दे कर तुम्हारे दरवाज़े तक पहुँचाया है।",
+          "en": {
+            "text": "I am Ahmad bin Hanbal! Allah pushed me all the way to your door."
+          },
+          "style": "overwhelmed, voice breaking with tears and wonder"
+        }
+      ]
+    },
+    {
+      "id": "s6-quran",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quran kehta hai: Apne Rab se maafi maango… woh tum par rahmat barsayega.",
+          "voiceText": "क़ुरआन कहता है: अपने रब से माफ़ी माँगो… वो तुम पर रहमत बरसाएगा।",
+          "en": {
+            "text": "The Quran says: Ask your Lord for forgiveness… He will send His mercy down upon you."
+          },
+          "style": "grand, reverent"
+        }
+      ]
+    },
+    {
+      "id": "s7-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap ne… aaj kitni baar Astaghfirullah kaha?",
+          "voiceText": "और आप ने… आज कितनी बार अस्तग़फ़िरुल्लाह कहा?",
+          "en": {
+            "text": "And you… how many times did you say Astaghfirullah today?"
+          },
+          "style": "soft, slow, personal question to the viewer"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Agar aap bhi istighfar ki taaqat par yaqeen rakhte hain… to subscribe karein, aisi kahaniyan aati rahengi.",
+      "voiceText": "अगर आप भी इस्तिग़फ़ार की ताक़त पर यक़ीन रखते हैं… तो सब्सक्राइब करें, ऐसी कहानियाँ आती रहेंगी।",
+      "en": {
+        "text": "If you believe in the power of istighfar too… subscribe, more stories like this are coming."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost dua qubool na hone se pareshan hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त दुआ क़बूल न होने से परेशान है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who is worried his prayers are not answered… and follow for more."
+      },
+      "style": "warm, personal, like telling a friend, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath share karein… aaj sab milkar istighfar karein. Aur page follow karein.",
+      "voiceText": "घर वालों के साथ शेयर करें… आज सब मिलकर इस्तिग़फ़ार करें। और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… let's all say istighfar together today. And follow the page."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Aadhi raat masjid se nikaala gaya boodha… asal mein kaun tha? 😳",
+      "alts": [
+        "Chaukidaar ne dhakka diya… aur ek naanbai ki 20 saal purani dua qubool ho gayi",
+        "Ek lafz jo naanbai har roti par padhta tha… aakhir tak dekhna"
+      ],
+      "description": "Aadhi raat. Ek boodha musafir masjid mein raat guzarna chahta tha… chaukidaar ne dhakke de kar nikaal diya. Saamne ek naanbai ka tandoor jal raha tha, aur uski zubaan par ek hi lafz tha…\nPhir jo hua, kisi ne socha bhi nahi tha.\n\n💬 Aap din mein kitni baar Astaghfirullah kehte hain?\n\n📖 Imam Ahmad bin Hanbal (rah) se mansoob mashhoor waqia (Hadith nahi, sanad sabit nahi).\n📖 Quran, Surah Nuh 71:10-12: \"Apne Rab se maafi maango, woh bahut maaf karne wala hai. Woh tum par aasman se baarish barsayega…\"\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Istighfar",
+        "#Astaghfirullah",
+        "#ImamAhmad",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#Dua",
+        "#Tauba",
+        "#Quran"
+      ]
+    },
+    "en": {
+      "title": "An old man thrown out of a mosque at midnight… who was he? 😳",
+      "alts": [
+        "The guard pushed him out… and a baker's lifelong prayer came true",
+        "One word the baker said over every loaf… watch till the end"
+      ],
+      "description": "Midnight. An old traveller wanted to rest in a mosque… the guard pushed him out. Across the street a baker's oven was burning, and only one word was on his tongue…\nWhat happened next, no one expected.\n\n💬 How many times do you say Astaghfirullah in a day?\n\n📖 A famous story told about Imam Ahmad bin Hanbal (not a Hadith, no authentic chain).\n📖 Quran, Surah Nuh 71:10-12: \"Ask forgiveness of your Lord; indeed He is ever Forgiving. He will send rain from the sky upon you…\"\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Istighfar",
+        "#Astaghfirullah",
+        "#ImamAhmad",
+        "#IslamicShorts",
+        "#Dua",
+        "#Repentance",
+        "#Quran",
+        "#MuslimStories"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Masjid se nikaala gaya boodha… asal mein kaun tha? 😳",
+        "alts": [],
+        "description": "Aadhi raat, chaukidaar ka dhakka… aur saamne ek naanbai jiski zubaan par sirf Astaghfirullah tha.\n\n💬 Aaj aapne kitni baar Astaghfirullah kaha?\n📩 Us dost ko bhejiye jo dua qubool na hone se pareshan hai.\n\n📖 Imam Ahmad bin Hanbal (rah) ka mashhoor waqia (Hadith nahi) · Surah Nuh 71:10-12",
+        "hashtags": [
+          "#IslamicReels",
+          "#Istighfar",
+          "#Astaghfirullah",
+          "#UrduReels",
+          "#DuaQubool"
+        ]
+      },
+      "en": {
+        "title": "Thrown out of a mosque at midnight… who was he? 😳",
+        "alts": [],
+        "description": "A guard's push at midnight… and a baker who said only one word: Astaghfirullah.\n\n💬 How many times did you say Astaghfirullah today?\n📩 Send this to a friend who feels their prayers are unanswered.\n\n📖 A famous story of Imam Ahmad bin Hanbal (not a Hadith) · Surah Nuh 71:10-12",
+        "hashtags": [
+          "#IslamicReels",
+          "#Istighfar",
+          "#Astaghfirullah",
+          "#MuslimReels",
+          "#Dua"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek naanbai, ek lafz… aur ek dua jo 20 saal baad qubool hui",
+        "alts": [],
+        "description": "Aadhi raat ek boodhe musafir ko masjid se nikaal diya gaya. Saamne naanbai ka tandoor jal raha tha… aur uski zubaan par ek hi lafz tha. Aakhir mein jo raaz khula, woh dil chhoo lega.\n\n💬 Ghar walon ke saath share karein, aaj sab milkar istighfar karein.\n\n📖 Imam Ahmad bin Hanbal (rah) ka mashhoor waqia (Hadith nahi, sanad sabit nahi) · Quran, Surah Nuh 71:10-12",
+        "hashtags": [
+          "#IslamicStories",
+          "#Istighfar",
+          "#UrduKahani",
+          "#IslamicVideo",
+          "#Quran"
+        ]
+      },
+      "en": {
+        "title": "A baker, one word… and a prayer answered after years",
+        "alts": [],
+        "description": "At midnight an old traveller was pushed out of a mosque. Across the street a baker's oven was burning… and only one word was on his tongue. The secret at the end will touch your heart.\n\n💬 Share with your family, and let's all say istighfar together today.\n\n📖 A famous story told about Imam Ahmad bin Hanbal (not a Hadith, no authentic chain) · Quran, Surah Nuh 71:10-12",
+        "hashtags": [
+          "#IslamicStories",
+          "#Istighfar",
+          "#IslamicVideo",
+          "#MuslimFamily",
+          "#Quran"
+        ]
+      }
+    }
+  }
+}
