@@ -83,7 +83,7 @@ const FOLK: Partial<Look>[] = [
 
 type Pts = Record<string, WorldPt>;
 const pts = (f: number): Pts => (ANCH.frames[String(worldFrame(f, TOTAL))]?.pts ?? {}) as Pts;
-const on = (p?: WorldPt) => !!p && p[0] > -400 && p[0] < 1480 && p[1] > -200 && p[1] < 2600;
+const on = (p?: WorldPt) => !!p && p[0] > -400 && p[0] < 1480 && p[1] > -200 && p[1] < 3400;
 const pose = (o: Partial<MusafirPose>): MusafirPose => ({ ...BASE_POSE, ...o });
 
 // who speaks (the narrator quotes them): nominal spans
@@ -173,9 +173,9 @@ const Mother: React.FC<{ f: number; P: Pts; ctx: SceneCtx; scared?: number }> = 
         pose={pose({ kneel: 1, lean: 6 + hug * 10, headTilt: 8 - turn * 6 + hug * 8, armF: [62 + hug * 10, 92], armB: [40 + hug * 12, 80], brow: f >= R.s5[0] && f < R.s9[0] ? -0.4 : 0.3, mouth: talk > 0.05 ? "open" : f >= R.s4[0] && f < R.s5[0] ? "smile" : "neutral", talk, look, eyeOpen: (f % 97) < 3 ? 0.1 : 1, time: t })}
       />
       <g transform={`translate(${p[0]} ${p[1]}) scale(${right ? 1 : -1} 1)`}>
-        <BabyBundle x={46 * s} y={-178 * s} s={s * 0.95} t={t} turn={turn} talk={says("baby", f, ctx)} />
+        <BabyBundle x={44 * s} y={-138 * s} s={s * 0.95} t={t} turn={turn} talk={says("baby", f, ctx)} />
         {/* her front hand over the bundle (holding him close) */}
-        <ellipse cx={(30 + hug * 10) * s} cy={-160 * s} rx={16 * s} ry={12 * s} fill={MAA.skin} {...st} strokeWidth={3} />
+        <ellipse cx={(30 + hug * 10) * s} cy={-122 * s} rx={16 * s} ry={12 * s} fill={MAA.skin} {...st} strokeWidth={3} />
       </g>
     </g>
   );
@@ -203,7 +203,7 @@ const RiderOnHorse: React.FC<{ f: number; P: Pts; back?: boolean }> = ({ f, P, b
         coat="black"
         cloth="#c8962e"
         seed={3}
-        rider={<Musafir x={0} y={0} scale={1.0} look={RIDER} back={back} noShadow light="r" pose={pose({ kneel: 1, headTilt: -8, lean: -4, armF: [38, 70], armB: [20, 60], brow: -0.2, look: 0.6, time: t, grip: true })} />}
+        rider={<Musafir x={0} y={0} scale={0.8} look={RIDER} back={back} noShadow light="r" pose={pose({ kneel: 1, headTilt: -8, lean: -4, armF: [38, 70], armB: [20, 60], brow: -0.2, look: 0.6, time: t, grip: true })} />}
       />
     </g>
   );
@@ -350,8 +350,19 @@ const GirlCloseUp: React.FC<{ f: number; ctx: SceneCtx; s0: number; beaten: bool
   const up = end ? io(k01(f, R.s10[0] + 10, wf("s10#0", 9))) : 0.4;
   return (
     <g transform={`translate(${shake} ${Math.abs(shake) * 0.4})`}>
+      {end && (
+        <>
+          <defs>
+            <radialGradient id="warmEnd" cx="0.85" cy="0.1" r="0.9">
+              <stop offset="0" stopColor="#ffd28a" stopOpacity={0.45} />
+              <stop offset="1" stopColor="#ffd28a" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <rect x={0} y={0} width={1080} height={1920} fill="url(#warmEnd)" />
+        </>
+      )}
       <g transform={`translate(540 1180) scale(${zoom}) translate(-540 -1180)`}>
-        {end && <ellipse cx={560} cy={760} rx={520} ry={420} fill="#ffd9a0" opacity={0.22} />}
+        
         <MusafirFront
           x={540}
           y={1240}
@@ -401,7 +412,7 @@ const BabyBackHead: React.FC<{ t: number }> = ({ t }) => (
 const TopDownMother: React.FC<{ f: number; P: Pts; ctx: SceneCtx }> = ({ f, P, ctx }) => {
   const p = P.maa;
   if (!p) return null;
-  const s = p[2] / 300;
+  const s = p[2] / 140;
   const t = f / 30;
   const talk = says("maa", f, ctx);
   const nod = Math.sin(t * 3) * talk * 6;
