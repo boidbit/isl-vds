@@ -5,17 +5,39 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import { FILMS } from "../films";
 import { H, VH, VW, W } from "../kit";
 import { BlurDefs } from "./BlurDefs";
-import { voiceDir, type Lang, type Timing } from "./schema";
+import { OUTRO_ID, voiceDir, type Lang, type Platform, type Timing } from "./schema";
 import { sfxPath } from "./sfx";
 import { LookGrade, lookOf } from "./looks";
 import { captionChunks, localToNominal, nominalToActual, planFilm, type PlannedScene } from "./timeline";
 import type { SceneCtx } from "./types";
 
-export type FilmPlayerProps = { filmId: string; timing: Timing | null; lang?: Lang };
+export type FilmPlayerProps = { filmId: string; timing: Timing | null; lang?: Lang; platform?: Platform };
 
-const usePlan = (filmId: string, timing: Timing | null, lang: Lang = "ur") => {
+const usePlan = (filmId: string, timing: Timing | null, lang: Lang = "ur", platform: Platform = "youtube") => {
   const { film, visuals } = FILMS[filmId];
-  return useMemo(() => ({ film, visuals, plan: planFilm(film, visuals, timing, lang) }), [film, visuals, timing, lang]);
+  return useMemo(() => ({ film, visuals, plan: planFilm(film, visuals, timing, lang, platform) }), [film, visuals, timing, lang, platform]);
+};
+
+/** The platform ending's call-to-action badge (YouTube subscribe, Instagram send + follow, Facebook share + follow). */
+const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: number }> = ({ platform, lang, k, frame }) => {
+  const pop = easeOutBack(Math.min(1, k));
+  const ur = lang === "ur";
+  const pill = (bg: string, label: string, i: number) => (
+    <div key={label} style={{ transform: `scale(${(0.5 + 0.5 * Math.min(1, Math.max(0, k * 1.6 - i * 0.35))) * (1 + 0.035 * Math.sin(frame / 5 + i))})`, opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)), background: bg, color: "#fff", fontFamily: "'DejaVu Sans', Inter, sans-serif", fontWeight: 900, fontSize: 58, padding: "16px 44px", borderRadius: 60, boxShadow: "0 10px 30px rgba(0,0,0,0.45)", whiteSpace: "nowrap" }}>
+      {label}
+    </div>
+  );
+  const items =
+    platform === "youtube"
+      ? [pill("#e0261e", ur ? "🔔 Subscribe karein" : "🔔 Subscribe", 0)]
+      : platform === "instagram"
+        ? [pill("linear-gradient(90deg,#f58529,#dd2a7b,#8134af)", ur ? "📩 Dost ko bhejein" : "📩 Send to a friend", 0), pill("#2b2b2b", ur ? "➕ Follow karein" : "➕ Follow", 1)]
+        : [pill("#1877f2", ur ? "↗ Share karein" : "↗ Share", 0), pill("#2b2b2b", ur ? "➕ Follow karein" : "➕ Follow", 1)];
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 560, gap: 22, flexDirection: "column", opacity: Math.min(1, pop * 1.4) }}>
+      {items}
+    </AbsoluteFill>
+  );
 };
 
 /** Sound effects and ambience dip under the narration (ducking, -4.4 dB with short ramps) so the voice stays on top. */
@@ -50,14 +72,15 @@ const makeCtx = (scene: PlannedScene, local: number): SceneCtx => {
 };
 
 /** The picture only: rendered several times per frame when motion blur is on. */
-const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }> = ({ filmId, timing, lang, w, h, at }) => {
+const Picture: React.FC<FilmPlayerProps & { w: number; h: number; at?: number }> = ({ filmId, timing, lang, platform, w, h, at }) => {
   const current = useCurrentFrame();
   const frame = at ?? current;
-  const { visuals, plan } = usePlan(filmId, timing, lang);
+  const { film, visuals, plan } = usePlan(filmId, timing, lang, platform);
   const scene = sceneAt(plan.scenes, frame);
   const local = frame - scene.start;
   const nominal = localToNominal(scene, local);
-  const sv = visuals.scenes[scene.id];
+  // the platform ending keeps playing the last scene's picture (its nominal frames run on past the scene's end)
+  const sv = visuals.scenes[scene.id] ?? visuals.scenes[film.scenes[film.scenes.length - 1].id];
   const ctx = makeCtx(scene, local);
   return (
     <AbsoluteFill>
@@ -116,9 +139,9 @@ const spokenWord = (text: string, k: number) => {
   return words.length - 1;
 };
 
-export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "ur" }) => {
+export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "ur", platform = "youtube" }) => {
   const frame = useCurrentFrame();
-  const { film, visuals, plan } = usePlan(filmId, timing, lang);
+  const { film, visuals, plan } = usePlan(filmId, timing, lang, platform);
   const short = film.format === "short";
   const [w, h] = short ? [VW, VH] : [W, H];
   const scene = sceneAt(plan.scenes, frame);
@@ -181,14 +204,15 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       <LookGrade look={look} frame={frame} w={w} h={h}>
         {film.motionBlur > 1 ? (
           <CameraMotionBlur samples={film.motionBlur} shutterAngle={180}>
-            <Picture filmId={filmId} timing={timing} lang={lang} w={w} h={h} />
+            <Picture filmId={filmId} timing={timing} lang={lang} platform={platform} w={w} h={h} />
           </CameraMotionBlur>
         ) : (
-          <Picture filmId={filmId} timing={timing} lang={lang} w={w} h={h} />
+          <Picture filmId={filmId} timing={timing} lang={lang} platform={platform} w={w} h={h} />
         )}
       </LookGrade>
       </div>
       {visuals.overlay?.(nominal, lang)}
+      {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} />}
       {short && chunk && (
         <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, (local - chunk.from + 2) / 4), transform: `translateY(${(1 - Math.min(1, (local - chunk.from + 2) / 5)) * 22}px)` }}>
           <div
@@ -250,7 +274,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       {loopMix > 0 && (
         <AbsoluteFill style={{ opacity: loopMix }}>
           <LookGrade look={look} frame={0} w={w} h={h}>
-            <Picture filmId={filmId} timing={timing} lang={lang} w={w} h={h} at={0} />
+            <Picture filmId={filmId} timing={timing} lang={lang} platform={platform} w={w} h={h} at={0} />
           </LookGrade>
           {visuals.overlay?.(plan.scenes[0].nominal[0], lang)}
         </AbsoluteFill>
@@ -261,7 +285,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
 };
 
 /** Load voice timing (if the voice step ran) and size the composition to it. */
-export const loadFilmMetadata = async (filmId: string, lang: Lang = "ur") => {
+export const loadFilmMetadata = async (filmId: string, lang: Lang = "ur", platform: Platform = "youtube") => {
   const { film, visuals } = FILMS[filmId];
   let timing: Timing | null = null;
   if (film.voice.enabled) {
@@ -278,7 +302,7 @@ export const loadFilmMetadata = async (filmId: string, lang: Lang = "ur") => {
   const short = film.format === "short";
   return {
     timing,
-    durationInFrames: planFilm(film, visuals, timing, lang).totalFrames,
+    durationInFrames: planFilm(film, visuals, timing, lang, platform).totalFrames,
     fps: film.fps,
     width: short ? VW : W,
     height: short ? VH : H,

@@ -73,7 +73,6 @@ const W = {
   duniya: wd("s8-hadith", 0, 6),
   jaise: wd("s8-hadith", 0, 10),
   aurAap: LN("s9-end", 0),
-  follow: LN("s9-end", 1),
 };
 
 // ------------------------------------------------------------------ people
@@ -527,8 +526,6 @@ const END = A("s9-end");
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const q0 = W.chhat;
   const q1 = B("s1-hook");
-  const fo = W.follow;
-  const pop = io(ck(f, fo, fo + 12));
   return (
     <AbsoluteFill>
       {f >= q0 && f < q1 && (
@@ -547,13 +544,6 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
           <div style={{ ...textStyle(104), maxWidth: 960, lineHeight: 1.08 }}>{tr(lang, { ur: "Chhat par oont nahi milta.", en: "No camel is found on a roof." })}</div>
           <div style={{ ...textStyle(34, "#fff2d0"), WebkitTextStroke: "4px #1a1208", marginTop: 24, maxWidth: 900 }}>
             {tr(lang, { ur: "Ibrahim bin Adham (rah) ka mashhoor waqia · Bukhari 6416", en: "A famous story of Ibrahim bin Adham · Bukhari 6416" })}
-          </div>
-        </AbsoluteFill>
-      )}
-      {f >= fo && (
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 560 }}>
-          <div style={{ transform: `scale(${0.6 + 0.4 * pop + 0.04 * Math.sin(f / 5)})`, opacity: pop, background: "#e0302a", color: "#fff", fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 900, fontSize: 64, padding: "18px 54px", borderRadius: 60, boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>
-            {tr(lang, { ur: "🔔 Follow karein", en: "🔔 Follow" })}
           </div>
         </AbsoluteFill>
       )}

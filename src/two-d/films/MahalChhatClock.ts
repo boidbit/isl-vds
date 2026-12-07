@@ -34,7 +34,7 @@ export const R = {
  ],
  "s9-end": [
   1291,
-  1478
+  1401
  ]
 } as const;
 export const L: Record<string, number> = {
@@ -47,7 +47,6 @@ export const L: Record<string, number> = {
  "s6-raat#0": 738,
  "s7-taj#0": 916,
  "s8-hadith#0": 1095,
- "s9-end#0": 1300,
- "s9-end#1": 1393
+ "s9-end#0": 1300
 };
-export const TOTAL = 1478;
+export const TOTAL = 1401;

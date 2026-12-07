@@ -54,13 +54,14 @@ def align(script, asr):
 
 
 changed = 0
-for sc in film["scenes"]:
+ends = [{"id": f"outro-{p}", "lines": [film["endings"][p]]} for p in ("youtube", "instagram", "facebook")] if film.get("endings") else []
+for sc in film["scenes"] + ends:
     for idx, line in enumerate(sc["lines"]):
         key = f"{sc['id']}#{idx}"
         if key not in timing["lines"] or key not in asr_all:
             continue
         shown = (line["text"] if lang == "ur" else line["en"]["text"]).split()
-        basis = (line["voiceText"] if lang == "ur" else line["en"].get("voiceText", line["en"]["text"])).split()
+        basis = (line.get("voiceText", line["text"]) if lang == "ur" else line["en"].get("voiceText", line["en"]["text"])).split()
         asr = [(w, t, norm(w)) for w, t in asr_all[key]]
         asr = [a for a in asr if a[2]]
         sw = [norm(w) for w in basis]

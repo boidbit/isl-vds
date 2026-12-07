@@ -1,8 +1,8 @@
 // Write out/meta.json for a rendered film: what the site shows next to the videos.
 //   npx tsx scripts/film-meta.ts <film-id> "<langs>"   (langs = "ur en")
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { FilmSchema } from "../src/two-d/film/schema";
+import { FilmSchema, PLATFORM_CODE } from "../src/two-d/film/schema";
 
 const root = join(import.meta.dirname, "..");
 const [id, langs = "ur"] = process.argv.slice(2);
@@ -17,7 +17,23 @@ const meta = {
   ref: process.env.GITHUB_REF_NAME ?? "",
   renderedAt: new Date().toISOString(),
   videos: Object.fromEntries(
-    rendered.map((l) => [l, { full: `${file(l)}.mp4`, preview: `${file(l)}-preview.mp4`, poster: `${file(l)}.jpg`, thumb: film.thumbnail ? `${file(l)}-thumb.png` : null, publish: film.publish[l as "ur" | "en"] ?? null }]),
+    rendered.map((l) => [
+      l,
+      {
+        full: `${file(l)}.mp4`,
+        preview: `${file(l)}-preview.mp4`,
+        poster: `${file(l)}.jpg`,
+        thumb: film.thumbnail ? `${file(l)}-thumb.png` : null,
+        publish: film.publish[l as "ur" | "en"] ?? null,
+        // Instagram / Facebook versions (own ending), when the render made them
+        platforms: Object.fromEntries(
+          (["instagram", "facebook"] as const)
+            .map((p) => [p, `${file(l)}-${PLATFORM_CODE[p]}`] as const)
+            .filter(([, f]) => existsSync(join(root, "out", `${f}.mp4`)))
+            .map(([p, f]) => [p, { full: `${f}.mp4`, preview: `${f}-preview.mp4`, publish: film.publish[p]?.[l as "ur" | "en"] ?? null }]),
+        ),
+      },
+    ]),
   ),
 };
 mkdirSync(join(root, "out"), { recursive: true });

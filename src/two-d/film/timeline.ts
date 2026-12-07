@@ -1,6 +1,6 @@
 // Scene lengths come from the voice: a scene is as long as its nominal design or as
 // long as its spoken lines need, whichever is longer.
-import { lineKey, localLine, sceneLines, type Film, type Lang, type Timing } from "./schema";
+import { lineKey, localLine, OUTRO_ID, outroKey, sceneLines, type Film, type Lang, type Platform, type Timing } from "./schema";
 import type { FilmVisuals } from "./types";
 
 export const LEAD_SECONDS = 0.3; // pause before the first line
@@ -61,7 +61,7 @@ export const nominalToLocal = (s: PlannedScene, nominal: number) => {
 /** Rough speaking time when there is no audio yet (keeps previews realistic). */
 const estimateSeconds = (text: string) => 0.4 + text.length / 14;
 
-export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | null, lang: Lang = "ur") => {
+export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | null, lang: Lang = "ur", platform: Platform = "youtube") => {
   const fps = film.fps;
   let cursor = 0;
   const scenes: PlannedScene[] = film.scenes.map((sc) => {
@@ -83,6 +83,19 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
     cursor += duration;
     return planned;
   });
+  // platform ending: one narrator line after the last scene; the picture continues the last scene (nominal 1:1)
+  if (film.endings) {
+    const l = localLine(film.endings[platform], lang);
+    const v = film.voice.enabled ? timing?.lines[outroKey(platform)] : undefined;
+    const t0 = Math.round(LEAD_SECONDS * fps);
+    const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
+    const line: PlannedLine = { speaker: l.speaker, text: l.text, from: t0, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) };
+    const duration = t0 + frames + Math.round(TAIL_SECONDS * fps) + Math.round(0.4 * fps);
+    const n0 = scenes.length ? scenes[scenes.length - 1].nominal[1] : 0;
+    const nominal: [number, number] = [n0, n0 + duration];
+    scenes.push({ id: OUTRO_ID, start: cursor, duration, nominal, lines: [line], knots: [[n0, 0], [n0 + duration, duration]] });
+    cursor += duration;
+  }
   return { scenes, totalFrames: cursor };
 };
 

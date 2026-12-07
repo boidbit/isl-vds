@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FilmSchema, LANGS, TimingSchema, lineKey, localLine, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
+import { FilmSchema, LANGS, PLATFORMS, TimingSchema, lineKey, localLine, outroKey, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
 import { SR, splitAligned, splitByWeight, trim, type Pcm } from "./audio-split";
 
 const root = join(import.meta.dirname, "..");
@@ -193,7 +193,7 @@ const envelope = (pcm: Pcm) => {
 };
 
 // ------------------------------------------------------------------ plan the calls
-type Entry = { key: string; speaker: string; text: string; style?: string };
+type Entry = { key: string; speaker: string; text: string; style?: string; ending?: boolean };
 const entries: Entry[] = [];
 film.scenes.forEach((sc) =>
   sceneLines(sc).forEach((raw, i) => {
@@ -201,6 +201,16 @@ film.scenes.forEach((sc) =>
     entries.push({ key: lineKey(sc.id, i), speaker: l.speaker, text: l.voiceText.trim(), style: l.style });
   }),
 );
+// platform endings (film.json "endings"): spoken by the narrator at the end of the same take ("same", no extra call)
+// or in a narrator call of their own ("separate": films voiced before endings existed)
+const SEPARATE_ENDINGS = film.voice.endingsCall === "separate";
+const endingEntries: Entry[] = film.endings
+  ? PLATFORMS.map((p) => {
+      const l = localLine(film.endings![p], lang);
+      return { key: outroKey(p), speaker: "narrator", text: l.voiceText.trim(), style: l.style, ending: true };
+    })
+  : [];
+if (!SEPARATE_ENDINGS) entries.push(...endingEntries);
 const order = [...new Set(entries.map((e) => e.speaker))];
 const groups: string[][] = [];
 // voice.oneCall: narrator + one character share a single multi-speaker call (Gemini allows 2 speakers per call)
@@ -213,8 +223,10 @@ const timing: Timing = { film: filmId, lines: {} };
 console.log(`Voice track: ${lang}${lang === "en" && process.env.GEMINI_API_KEY_EN ? " (GEMINI_API_KEY_EN)" : ""}`);
 let calls = 0;
 
-for (const group of groups) {
-  const lines = entries.filter((e) => group.includes(e.speaker));
+const batches: { group: string[]; name: string; lines: Entry[] }[] = groups.map((group) => ({ group, name: group.join("+"), lines: entries.filter((e) => group.includes(e.speaker)) }));
+if (SEPARATE_ENDINGS && endingEntries.length) batches.push({ group: ["narrator"], name: "endings", lines: endingEntries });
+
+for (const { group, name, lines } of batches) {
   const hash = createHash("sha256")
     .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), ...(MAX_PAUSE ? [MAX_PAUSE] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
@@ -228,19 +240,19 @@ for (const group of groups) {
 
   console.log(`→ [${group.join(" + ")}] ${lines.length} lines in one call`);
   // VOICE_RAW=1: re-cut the take already saved in raw/ (no Gemini call), e.g. after fixing the splitter
-  const rawFile = join(rawDir, `${group.join("+")}.wav`);
+  const rawFile = join(rawDir, `${name}.wav`);
   const reuse = process.env.VOICE_RAW === "1" && existsSync(rawFile);
   const take = reuse ? readWav(readFileSync(rawFile)) : await synth(lines.map((l, i) => ({ speaker: l.speaker, style: l.style, text: i < lines.length - 1 ? `${l.text} <long pause>` : l.text })));
   if (reuse) console.log(`  (re-cut the saved take ${rawFile})`);
   else calls++;
-  writeFileSync(join(rawDir, `${group.join("+")}.wav`), writeWav(take));
+  writeFileSync(rawFile, writeWav(take));
   const texts = lines.map((l) => l.text);
   // shorter / softer pauses before giving up (a fast take has short gaps between lines)
   // VOICE_CUTS=<json from scripts/align-cuts.py>: exact cut times (seconds in the raw take) found with Whisper
   const cutsFile = process.env.VOICE_CUTS;
   // an entry may be [end, start] instead of one time: the take between them is dropped (a spoken pause tag, a false start)
   const cutsJson = cutsFile && existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, "utf8")) : undefined;
-  const given: (number | [number, number])[] | undefined = cutsJson ? (cutsJson[group.join("+")] ?? (group.length === 1 ? undefined : cutsJson[group[0]])) : undefined;
+  const given: (number | [number, number])[] | undefined = cutsJson ? (cutsJson[name] ?? (group.length === 1 ? undefined : cutsJson[group[0]])) : undefined;
   let parts: Pcm[] | null = null;
   if (given && given.length === lines.length - 1) {
     console.log(`  cutting at the given times (${cutsFile})`);

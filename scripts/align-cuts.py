@@ -4,6 +4,7 @@
 # Needs faster-whisper (pip). Output: {"narrator": [cut seconds in the raw take, one per line boundary]}.
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -15,7 +16,15 @@ from faster_whisper import WhisperModel
 wav, film_path, lang, out = sys.argv[1:5]
 model = sys.argv[5] if len(sys.argv) > 5 else "small"
 film = json.load(open(film_path))
-texts = [(l["voiceText"] if lang == "ur" else l["en"].get("voiceText", l["en"]["text"])) for sc in film["scenes"] for l in sc["lines"]]
+# platform endings (film.json "endings") are spoken at the end of the same take unless voice.endingsCall = "separate"
+# (then pass a take of the endings only with ENDINGS_ONLY=1)
+ENDS = [film["endings"][p] for p in ("youtube", "instagram", "facebook")] if film.get("endings") else []
+SEPARATE = film.get("voice", {}).get("endingsCall") == "separate"
+if os.environ.get("ENDINGS_ONLY") == "1":
+    all_lines = ENDS
+else:
+    all_lines = [l for sc in film["scenes"] for l in sc["lines"]] + ([] if SEPARATE else ENDS)
+texts = [(l.get("voiceText", l["text"]) if lang == "ur" else l["en"].get("voiceText", l["en"]["text"])) for l in all_lines]
 
 
 def norm(s):

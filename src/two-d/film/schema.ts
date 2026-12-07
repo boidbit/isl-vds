@@ -5,6 +5,16 @@ import { z } from "zod";
 export const LANGS = ["ur", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 
+/** Accounts a film is posted to (owner, 2026-12-07: own YouTube, Instagram and Facebook account per language). Each gets
+ * its own last few seconds (film.json `endings`: a story-specific call to action) and its own caption + 5 hashtags. */
+export const PLATFORMS = ["youtube", "instagram", "facebook"] as const;
+export type Platform = (typeof PLATFORMS)[number];
+export const PLATFORM_CODE: Record<Platform, string> = { youtube: "yt", instagram: "ig", facebook: "fb" };
+/** Scene id of the platform ending appended after the last scene. */
+export const OUTRO_ID = "outro";
+/** Voice line key of a platform ending (public/voice/<id>/timing.json). */
+export const outroKey = (p: Platform) => `outro-${p}#0`;
+
 /** English version of a line: caption text + optional voice text (defaults to text). */
 const TranslationSchema = z.object({ text: z.string(), voiceText: z.string().optional() });
 
@@ -89,13 +99,26 @@ export const FilmSchema = z.object({
       oneCall: z.boolean().default(false),
       /** Cut every silence inside a line down to this many seconds (slow takes with long "…" pauses), e.g. 0.3. */
       maxPause: z.number().min(0.1).max(1).optional(),
+          /** Platform endings: "same" = spoken at the end of the narration take (new films, no extra call); "separate" =
+       * their own narrator call (films voiced before endings existed). */
+      endingsCall: z.enum(["same", "separate"]).default("same"),
       /** Speed-up of every spoken line per language (ffmpeg atempo, pitch kept), e.g. {ur: 1.12, en: 1.06}. Skill fast-and-alive. */
       tempo: z.object({ ur: z.number().min(0.8).max(1.4).optional(), en: z.number().min(0.8).max(1.4).optional() }).optional(),
     })
     .default({}),
   assets: z.array(z.string()).default([]),
-  /** Title / description / hashtags per channel. */
-  publish: z.object({ ur: PublishSchema.optional(), en: PublishSchema.optional() }).default({}),
+  /** Story-specific call to action per platform, spoken by the narrator after the last scene (~2-3 s): YouTube =
+   * subscribe, Instagram = send to a friend + follow, Facebook = share + follow. Each platform video differs only here. */
+  endings: z.object({ youtube: LineSchema, instagram: LineSchema, facebook: LineSchema }).optional(),
+  /** Title / description / hashtags per channel: ur/en = YouTube; instagram/facebook = those accounts (5 hashtags each). */
+  publish: z
+    .object({
+      ur: PublishSchema.optional(),
+      en: PublishSchema.optional(),
+      instagram: z.object({ ur: PublishSchema.optional(), en: PublishSchema.optional() }).optional(),
+      facebook: z.object({ ur: PublishSchema.optional(), en: PublishSchema.optional() }).optional(),
+    })
+    .default({}),
   thumbnail: ThumbnailSchema.optional(),
   /** Film look preset (colour grade, grain, thumbnail colours) from src/two-d/film/looks.ts. Each film picks a
    * different one so the channel's videos and thumbnails do not all look the same. */
@@ -137,7 +160,12 @@ export const voiceDir = (filmId: string, lang: Lang = "ur") => (lang === "ur" ? 
 export const thumbnailId = (filmId: string, lang: Lang = "ur") => (lang === "ur" ? `thumb-${filmId}` : `thumb-${filmId}-${lang}`);
 
 /** Remotion composition id of a film in one language. */
-export const compositionId = (filmId: string, lang: Lang = "ur") => (lang === "ur" ? `film-${filmId}` : `film-${filmId}-${lang}`);
+export const compositionId = (filmId: string, lang: Lang = "ur", platform: Platform = "youtube") =>
+  (lang === "ur" ? `film-${filmId}` : `film-${filmId}-${lang}`) + (platform === "youtube" ? "" : `-${PLATFORM_CODE[platform]}`);
+
+/** Upload text of one account (YouTube = publish.ur / publish.en). */
+export const publishFor = (film: Film, lang: Lang, platform: Platform = "youtube") =>
+  platform === "youtube" ? film.publish[lang] : film.publish[platform]?.[lang];
 
 export const lineKey = (sceneId: string, i: number) => `${sceneId}#${i}`;
 

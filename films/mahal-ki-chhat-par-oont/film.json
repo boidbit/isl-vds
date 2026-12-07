@@ -31,7 +31,8 @@
       "ur": 1.4,
       "en": 1.4
     },
-    "maxPause": 0.14
+    "maxPause": 0.14,
+    "endingsCall": "separate"
   },
   "assets": [
     "three-darbar",
@@ -199,15 +200,6 @@
             "text": "And you… where are you looking for Allah?"
           },
           "style": "soft and slow, a gentle personal question"
-        },
-        {
-          "speaker": "narrator",
-          "text": "Aisi aur kahaniyon ke liye… follow zaroor karein.",
-          "voiceText": "ऐसी और कहानियों के लिए… फ़ॉलो ज़रूर करें।",
-          "en": {
-            "text": "For more stories like this… follow the channel."
-          },
-          "style": "warm, friendly, brisk"
         }
       ]
     }
@@ -219,7 +211,7 @@
         "\"Mera oont kho gaya hai\"… mahal ki chhat par? Jawab sun kar badshah hil gaya",
         "Ek sawaal ne Balkh ke badshah ki neend chheen li… aakhir tak dekhna"
       ],
-      "description": "Balkh ka shahi mahal, aadhi raat. Badshah Ibrahim bin Adham resham ke bistar par so raha tha… ke chhat par kisi ke qadmon ki aahat aayi. \"Kaun hai upar?!\" Aur andhere se jo jawab aaya… usne sab badal diya.\nPhir kya hua?\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain?\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi): Tazkiratul Auliya (Attar), Masnavi (Rumi). Kahani mein kuch manzar tasawwur par mabni hain.\n📖 Sahih al-Bukhari 6416: Rasoolullah ﷺ ne farmaya, \"Duniya mein aise raho jaise ek ajnabi ya raah chalta musafir.\"\n🔔 Aisi aur kahaniyon ke liye follow / subscribe karein.",
+      "description": "Balkh ka shahi mahal, aadhi raat. Badshah Ibrahim bin Adham resham ke bistar par so raha tha… ke chhat par kisi ke qadmon ki aahat aayi. \"Kaun hai upar?!\" Aur andhere se jo jawab aaya… usne sab badal diya.\nPhir kya hua?\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain?\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi): Tazkiratul Auliya (Attar), Masnavi (Rumi). Kahani mein kuch manzar tasawwur par mabni hain.\n📖 Sahih al-Bukhari 6416: Rasoolullah ﷺ ne farmaya, \"Duniya mein aise raho jaise ek ajnabi ya raah chalta musafir.\"\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
       "hashtags": [
         "#Shorts",
         "#IslamicStories",
@@ -240,7 +232,7 @@
         "\"I lost my camel\"… on a palace roof? The answer shook the king",
         "One question stole the King of Balkh's sleep… watch till the end"
       ],
-      "description": "The royal palace of Balkh, midnight. King Ibrahim bin Adham lay on silk… when footsteps crossed the roof above him. \"Who is up there?!\" And the answer that came from the dark… changed everything.\nWhat happened next?\n\n💬 And you… where are you looking for Allah?\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith): Tadhkirat al-Awliya (Attar), Masnavi (Rumi). Some scenes are imagined.\n📖 Sahih al-Bukhari 6416: the Prophet ﷺ said, \"Be in this world as if you were a stranger or a traveller.\"\n🔔 Follow for more stories like this.",
+      "description": "The royal palace of Balkh, midnight. King Ibrahim bin Adham lay on silk… when footsteps crossed the roof above him. \"Who is up there?!\" And the answer that came from the dark… changed everything.\nWhat happened next?\n\n💬 And you… where are you looking for Allah?\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith): Tadhkirat al-Awliya (Attar), Masnavi (Rumi). Some scenes are imagined.\n📖 Sahih al-Bukhari 6416: the Prophet ﷺ said, \"Be in this world as if you were a stranger or a traveller.\"\n🔔 Subscribe for more stories like this.",
       "hashtags": [
         "#Shorts",
         "#IslamicStories",
@@ -254,6 +246,58 @@
         "#MoralStory",
         "#Hadith"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Aadhi raat… badshah ki chhat par kaun tha? 😳",
+        "alts": [],
+        "description": "Aadhi raat ko Balkh ke badshah ki chhat par qadmon ki aahat… \"Kaun hai upar?!\" Aur jo jawab aaya, usne sab badal diya.\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain?\n📩 Us dost ko bhejiye jise ye sawaal sunna chahiye.\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi) · Bukhari 6416",
+        "hashtags": [
+          "#IslamicReels",
+          "#IbrahimBinAdham",
+          "#IslamicStory",
+          "#UrduReels",
+          "#Allah"
+        ]
+      },
+      "en": {
+        "title": "Midnight… who was on the king's roof? 😳",
+        "alts": [],
+        "description": "At midnight, footsteps crossed the roof of the King of Balkh… \"Who is up there?!\" And the answer changed everything.\n\n💬 And you… where are you looking for Allah?\n📩 Send this to a friend who needs this question.\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith) · Bukhari 6416",
+        "hashtags": [
+          "#IslamicReels",
+          "#IbrahimBinAdham",
+          "#IslamicStory",
+          "#MuslimReels",
+          "#Allah"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Badshah ki chhat par aadhi raat ko kaun chal raha tha?",
+        "alts": [],
+        "description": "Balkh ka shahi mahal, aadhi raat. Badshah Ibrahim bin Adham resham ke bistar par so raha tha… ke chhat par kisi ke qadmon ki aahat aayi. \"Kaun hai upar?!\" Aur andhere se jo jawab aaya… usne ek badshah ki zindagi badal di.\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain? Comment mein batayein.\n↗ Apne ghar walon ke saath share karein.\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi). Sahih al-Bukhari 6416: \"Duniya mein aise raho jaise ek ajnabi ya musafir.\"",
+        "hashtags": [
+          "#IslamicStories",
+          "#IbrahimBinAdham",
+          "#UrduKahani",
+          "#Allah",
+          "#Imaan"
+        ]
+      },
+      "en": {
+        "title": "Who was walking on the king's roof at midnight?",
+        "alts": [],
+        "description": "The royal palace of Balkh, midnight. King Ibrahim bin Adham lay on silk… when footsteps crossed the roof above him. \"Who is up there?!\" And the answer from the dark changed a king's life.\n\n💬 And you… where are you looking for Allah? Tell us in the comments.\n↗ Share this with your family.\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith). Sahih al-Bukhari 6416: \"Be in this world as if you were a stranger or a traveller.\"",
+        "hashtags": [
+          "#IslamicStories",
+          "#IbrahimBinAdham",
+          "#Faith",
+          "#Allah",
+          "#MoralStory"
+        ]
+      }
     }
   },
   "thumbnail": {
@@ -275,5 +319,34 @@
   "captions": {
     "ur": true,
     "en": true
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Agar is sawaal ne aapko bhi roka… to subscribe karein, aisi kahaniyan aati rahengi.",
+      "voiceText": "अगर इस सवाल ने आपको भी रोका… तो सब्सक्राइब करें, ऐसी कहानियाँ आती रहेंगी।",
+      "en": {
+        "text": "If this question stopped you too… subscribe, more stories like this are coming."
+      },
+      "style": "warm, friendly, brisk, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost duniya ki daud mein Allah ko bhool gaya hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त दुनिया की दौड़ में अल्लाह को भूल गया है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who is lost in the race of this world… and follow for more."
+      },
+      "style": "warm, personal, like telling a friend, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Apne ghar walon ke saath share karein… shayad kisi ka dil badal jaaye. Aur page follow karein.",
+      "voiceText": "अपने घर वालों के साथ शेयर करें… शायद किसी का दिल बदल जाए। और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… it may change someone's heart. And follow the page."
+      },
+      "style": "warm, sincere, brisk"
+    }
   }
 }

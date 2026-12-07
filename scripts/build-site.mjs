@@ -17,13 +17,21 @@ for (const id of readdirSync(dir)) {
   if (existsSync(filmPath)) {
     const film = JSON.parse(readFileSync(filmPath, "utf8"));
     meta.verified = film.source?.verified ?? meta.verified;
-    for (const [lang, v] of Object.entries(meta.videos ?? {})) if (film.publish?.[lang]) v.publish = film.publish[lang];
+    for (const [lang, v] of Object.entries(meta.videos ?? {})) {
+      if (film.publish?.[lang]) v.publish = film.publish[lang];
+      for (const [p, pv] of Object.entries(v.platforms ?? {})) if (film.publish?.[p]?.[lang]) pv.publish = film.publish[p][lang];
+    }
   }
   for (const [lang, v] of Object.entries(meta.videos ?? {})) {
     v.preview = existsSync(join(dir, id, v.preview)) ? `videos/${id}/${v.preview}` : null;
     v.poster = existsSync(join(dir, id, v.poster)) ? `videos/${id}/${v.poster}` : null;
     v.thumb = v.thumb && existsSync(join(dir, id, v.thumb)) ? `videos/${id}/${v.thumb}` : null;
     v.full = `https://github.com/${repo}/releases/download/film-${id}/${v.full}`;
+    for (const [p, pv] of Object.entries(v.platforms ?? {})) {
+      pv.preview = existsSync(join(dir, id, pv.preview)) ? `videos/${id}/${pv.preview}` : null;
+      pv.full = `https://github.com/${repo}/releases/download/film-${id}/${pv.full}`;
+      if (!pv.preview) delete v.platforms[p];
+    }
     if (!v.preview) delete meta.videos[lang];
   }
   films.push(meta);

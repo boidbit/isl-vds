@@ -44,6 +44,16 @@ for (const id of ids) {
       );
     film.languages.forEach((l) => !film.publish[l] && warnings.push(`publish.${l} missing: no title/description/hashtags for the ${l} channel`));
     if (film.voice.enabled) film.scenes.forEach((s) => sceneLines(s).length === 0 && warnings.push(`Scene "${s.id}" has no spoken lines`));
+    // platform endings + per-account captions (owner, 2026-12-07)
+    if (film.endings && film.languages.includes("en"))
+      Object.entries(film.endings).forEach(([p, l]) => !l.en?.text && errors.push(`Ending "${p}": English text missing`));
+    if (film.endings)
+      for (const p of ["instagram", "facebook"] as const)
+        for (const l of film.languages) {
+          const pub = film.publish[p]?.[l];
+          if (!pub) warnings.push(`publish.${p}.${l} missing (caption + 5 hashtags for that account)`);
+          else if (pub.hashtags.length !== 5) warnings.push(`publish.${p}.${l}: ${pub.hashtags.length} hashtags (use 5)`);
+        }
     if (!film.source.verified) warnings.push("Religious source not verified yet: check the reference before publishing.");
   }
   console.log(`${errors.length ? "✗" : "✓"} ${id}`);

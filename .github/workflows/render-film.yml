@@ -160,7 +160,8 @@ jobs:
           if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
           for i in 0 1 2 3 4 5 6 7 8 9; do [ -f "parts/$L-$i.mkv" ] || { echo "part $i missing"; exit 1; }; echo "file '$L-$i.mkv'" >> parts/list.txt; done
           mkdir -p out
-          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i parts/list.txt -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$N.mp4"
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i parts/list.txt -c copy parts/main.mkv
+          ffmpeg -hide_banner -loglevel error -y -i parts/main.mkv -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$N.mp4"
           # audio master: -14 LUFS, true peak <= -1.5 dBTP (never fails the render; keeps the original on error)
           bash scripts/master-audio.sh "out/$N.mp4" || echo "::warning::audio master failed, original audio kept"
           ffmpeg -hide_banner -loglevel error -y -i "out/$N.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
@@ -172,6 +173,26 @@ jobs:
           fi
           # automatic QA: loudness, black/white/frozen frames, contact sheet (out/$N-qa.md, out/$N-sheet.jpg)
           npx tsx scripts/qa-video.ts "out/$N.mp4" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::QA failed"
+      - name: Instagram + Facebook versions (only the platform ending differs; the main video is the YouTube one)
+        run: |
+          if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
+          S=$(npx tsx scripts/film-outro.ts "$FILM" "$L" 2>/dev/null | tail -1)
+          [ -n "$S" ] || { echo "no platform endings in film.json"; exit 0; }
+          COMPS=$(npx remotion compositions src/index.ts --gl=swangle 2>/dev/null)
+          for P in ig fb; do
+            TOT=$(echo "$COMPS" | awk -v id="$ID-$P" '$1 == id { print $4 }')
+            [ -n "$TOT" ] || { echo "::warning::composition $ID-$P not found"; continue; }
+            # render only the ending, then join it to the main picture cut at the same frame
+            npx remotion render src/index.ts "$ID-$P" "parts/tail-$P.mkv" --frames=$S-$((TOT - 1)) --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle
+            SEC=$(awk -v s="$S" 'BEGIN { printf "%.4f", s / 30 }')
+            ffmpeg -hide_banner -loglevel error -y -i parts/main.mkv -i "parts/tail-$P.mkv" -filter_complex \
+              "[0:v]trim=end_frame=$S,setpts=PTS-STARTPTS[v0];[0:a]atrim=end=$SEC,asetpts=PTS-STARTPTS[a0];[1:v]setpts=PTS-STARTPTS[v1];[1:a]asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" \
+              -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "out/$N-$P.mp4"
+            bash scripts/master-audio.sh "out/$N-$P.mp4" || echo "::warning::audio master failed ($P)"
+            ffmpeg -hide_banner -loglevel error -y -i "out/$N-$P.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
+              -c:a aac -b:a 96k -movflags +faststart "out/$N-$P-preview.mp4"
+            echo "$P: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$N-$P.mp4") s" >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

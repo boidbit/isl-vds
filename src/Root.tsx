@@ -6,7 +6,7 @@ import { STORIES } from "./stories";
 import { DEMO_2D_FRAMES, Demo2D } from "./two-d/Demo2D";
 import { FilmPlayer, loadFilmMetadata, type FilmPlayerProps } from "./two-d/film/FilmPlayer";
 import { FILMS } from "./two-d/films";
-import { compositionId, thumbnailId } from "./two-d/film/schema";
+import { compositionId, PLATFORMS, thumbnailId } from "./two-d/film/schema";
 import { Thumbnail, thumbnailSize } from "./two-d/film/Thumbnail";
 import { DesertGallery } from "./two-d/library/DesertGallery";
 import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
@@ -19,22 +19,22 @@ import { INK_TEST_FRAMES, InkStyleTest } from "./two-d/samples/InkStyleTest";
 export const RemotionRoot: React.FC = () => (
   <>
     {Object.entries(FILMS).flatMap(([id, { film }]) =>
-      film.languages.map((lang) => (
+      film.languages.flatMap((lang) => (film.endings ? PLATFORMS : (["youtube"] as const)).map((platform) => (
       <Composition
-        key={`${id}-${lang}`}
-        id={compositionId(id, lang)}
+        key={`${id}-${lang}-${platform}`}
+        id={compositionId(id, lang, platform)}
         component={FilmPlayer}
         width={1920}
         height={1080}
         fps={30}
         durationInFrames={300}
-        defaultProps={{ filmId: id, timing: null, lang }}
+        defaultProps={{ filmId: id, timing: null, lang, platform }}
         calculateMetadata={async ({ props }: { props: FilmPlayerProps }) => {
-          const meta = await loadFilmMetadata(props.filmId, props.lang);
+          const meta = await loadFilmMetadata(props.filmId, props.lang, props.platform);
           return { durationInFrames: meta.durationInFrames, fps: meta.fps, width: meta.width, height: meta.height, props: { ...props, timing: meta.timing } };
         }}
       />
-      )),
+      ))),
     )}
     {Object.entries(FILMS).flatMap(([id, { film }]) =>
       film.thumbnail
