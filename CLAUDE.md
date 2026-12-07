@@ -27,6 +27,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - `src/two-d/films/<Name>.tsx` scene visuals (registered in `index.ts`); `src/two-d/library/` reusable assets +
   `registry.ts`; `src/two-d/Musafir.tsx` human puppet, `Dog2D.tsx`; `src/two-d/film/` player, schema, timeline.
 - Two videos per film: `film-<id>` (Urdu/Hindi channel) and `film-<id>-en` (English channel).
+- **6 accounts (owner, 2026-12-07):** YouTube / Instagram / Facebook × ur / en. `film.json` `endings` = 3 story-specific
+  last lines (YT subscribe, IG send to a friend + follow, FB share + follow), voiced in the same call; render makes
+  `-ig` / `-fb` mp4s by re-rendering only the ending; `publish.instagram|facebook.{ur,en}` with 5 hashtags each. Ask
+  "short ya lamba?" with the style question. Details: skill `new-film` 3b2.
 - **Captions (owner, 2026-12-04, replaces the 2026-11-29 "no Urdu subtitles" rule):** both videos may carry the bold
   2-3 word captions with the spoken word highlighted (colour pop + underline sweep), as long as the timing is REAL:
   `python3 scripts/word-times.py <id> <lang>` then `python3 scripts/caption-times.py <id> <lang>` write
