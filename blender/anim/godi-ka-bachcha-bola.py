@@ -421,4 +421,12 @@ if K.anchors:  # camera per frame for the code frame check (scripts/frame-check.
         cams[str(fr)] = [round(v, 3) for v in list(mw.translation) + list(mw.translation + fwd * 3)] + [round(CAM.data.lens, 1)]
     with open(os.path.join(os.path.dirname(os.path.abspath(K.anchors)), "cam.json"), "w") as fh:
         json.dump(cams, fh)
+if os.environ.get("GK_FRAMES") and not K.anchors:  # local preview of chosen frames only
+    want = [int(x) for x in os.environ["GK_FRAMES"].split(",")]
+    sc.frame_start = sc.frame_end = K.f0 = K.f1 = want[0]
+    finish(CUTS, points, expo=EXPO)
+    for fr in want[1:]:
+        sc.frame_start = sc.frame_end = fr
+        bpy.ops.render.render(animation=True)
+    raise SystemExit
 finish(CUTS, points, expo=EXPO)
