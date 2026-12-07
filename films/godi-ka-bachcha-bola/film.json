@@ -25,7 +25,8 @@
    "ur": 1.1,
    "en": 1.05
   },
-  "endingsCall": "same"
+  "endingsCall": "same",
+  "maxPause": 0.4
  },
  "assets": [
   "blender-basti",
