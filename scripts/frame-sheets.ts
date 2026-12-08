@@ -23,11 +23,12 @@ const { values, positionals } = parseArgs({
     frames: { type: "string" },
     out: { type: "string" },
     scale: { type: "string", default: "0.25" },
+    comp: { type: "string" }, // any composition id (test compositions), instead of a film id
     concurrency: { type: "string", default: "4" },
   },
 });
 const root = join(import.meta.dirname, "..");
-const comp = compositionId(positionals[0], values.lang as Lang, values.platform as Platform);
+const comp = values.comp ?? compositionId(positionals[0], values.lang as Lang, values.platform as Platform);
 const out = values.out ?? join(root, "out", "sheets", comp);
 const tmp = join(out, "frames");
 rmSync(out, { recursive: true, force: true });

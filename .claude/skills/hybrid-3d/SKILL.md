@@ -49,6 +49,16 @@ description: Use when a film or scene is made in the owner-approved hybrid 3D st
 - R3F's own frame loop does not run in Remotion: drive the camera in render and run the post stack in `useFrame`
   (see `PostFX` in the test).
 
+## 5b. People from every side (owner, 2026-12-08: "puppet tirche kyon chalte hain… aasman se sab ek jaise")
+Draw cut-out people with `Puppets3D` / `placePuppets` (`src/two-d/library/Puppet3D.tsx`), not a hand-made side-only
+loop: give each actor `at` (feet), `face` (the way he faces/walks), `h`, `look`, `pose`. Every frame it picks the view
+from the camera (`MusafirViews.tsx`): **front** walking at the lens (3/4 by `turn`), **side** when he crosses,
+**back** walking away (turban tail, vest from behind), **top** when the camera is high (turban, shoulders in his
+colours). Arms swing with the stride by themselves. Mark the lead `hero: true` (never smaller than 230 px). So: let
+people walk TOWARDS and AWAY from the camera, and circle the camera round them; the old side-only puppet is not the
+default any more. Test: composition `test-walk-views`
+(`npx tsx scripts/frame-sheets.ts x --comp test-walk-views`).
+
 ## 6. Voice, sound, captions, ending
 Same pipeline as the 2D films (Gemini voice, CC0 sfx cues with `until`, ducking + audio master + QA in the render,
 English captions only). The film ends with the signature

@@ -113,7 +113,9 @@ export const MusafirFront: React.FC<{
   letter?: React.ReactNode;
   /** Cel shading: light from the left ("l") or right ("r") of the screen. */
   light?: "l" | "r";
-}> = ({ x, y, s = 1, look, pose, held, letter, light }) => {
+  /** Only the neck + head (for the full-body front/walking puppet in MusafirViews). */
+  headOnly?: boolean;
+}> = ({ x, y, s = 1, look, pose, held, letter, light, headOnly }) => {
   const C = { ...DEF, ...look } as typeof DEF & Partial<Look>;
   const p: FrontPose = { ...FRONT_BASE, ...pose };
   const breathe = 1 + Math.sin(p.t * 1.6) * 0.012;
@@ -309,7 +311,7 @@ export const MusafirFront: React.FC<{
     <g filter={light ? `url(#cel${light === "l" ? "R" : "L"}Big)` : undefined}>
       <g transform={`translate(${x} ${y}) scale(${s})`}>
         {/* body: shoulders + chest, continuing far below the frame */}
-        <g transform={`scale(${width} ${breathe})`} filter="url(#paintInk)">
+        {!headOnly && <g transform={`scale(${width} ${breathe})`} filter="url(#paintInk)">
           <path d="M -260 900 L -262 40 Q -258 -170 -150 -205 Q -80 -228 0 -230 Q 80 -228 150 -205 Q 258 -170 262 40 L 260 900 Z" fill={C.robe} {...st} />
           <path d="M -200 600 Q -210 -80 -150 -190" fill="none" stroke={C.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.8} />
           <path d="M 200 600 Q 210 -80 150 -190" fill="none" stroke={C.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.6} />
@@ -342,7 +344,7 @@ export const MusafirFront: React.FC<{
               <path d="M -230 300 L -230 900 M 230 300 L 230 900" stroke="#00000022" strokeWidth={10} />
             </>
           )}
-        </g>
+        </g>}
         {/* neck + head */}
         <path d="M -46 -270 L -48 -214 Q 0 -192 48 -214 L 46 -270 Z" fill={C.skinShade} {...st} strokeWidth={4} />
         <defs>
@@ -357,6 +359,7 @@ export const MusafirFront: React.FC<{
         </defs>
         <g filter="url(#paintInk)">{head}</g>
         {/* arms */}
+        {!headOnly && <>
         {p.hands === "dua" && (
           <g>
             <Sleeve sx={-200 * width} sy={-150} ex={-190 * width} ey={handY(150)} hx={-80} hy={handY(-30)} robe={C.robe} shade={C.robeShade} />
@@ -389,6 +392,7 @@ export const MusafirFront: React.FC<{
             <path d={`M ${176 * width} -100 Q ${210 * width} 200 ${206 * width} 900`} stroke={C.robeShade} strokeWidth={16} opacity={0.6} />
           </g>
         )}
+        </>}
       </g>
     </g>
   );
