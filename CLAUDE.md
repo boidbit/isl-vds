@@ -38,12 +38,15 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `python3 scripts/word-times.py <id> <lang>` then `python3 scripts/caption-times.py <id> <lang>` write
   `words` into `public/voice/<id>[-en]/timing.json`; `captionChunks()` uses them. `film.json` `captions: {ur: true, en: true}`
   turns them on (schema default is still ur off, en on, so old films do not change). Hook text and end card stay.
-- **Narration only (owner, 2026-12-01):** every line is spoken by `narrator`; what a character says is quoted by
-  the narrator ("Ladke ne kaha: …"), so each language costs ONE Gemini request (free tier: 10 a day).
-  `voice.speakers` has only `narrator` (its style says how he changes tone when he quotes someone).
-  **Dialogue (owner, 2026-12-06):** when the owner asks for dialogue, add ONE character voice and set `voice.oneCall`:
-  narrator + that character share one call (Gemini max 2 speakers); other people are acted by the narrator with a
-  per-line `style`. Slow takes: `voice.maxPause` + `scripts/align-cuts.py` re-cut with `VOICE_RAW=1` (0 calls).
+- **ONE voice call per language, always (owner, 2026-12-01 + 2026-12-08):** the `narrator` tells the story; what
+  a character says is quoted by him ("Ladke ne kaha: …", tone set by his style + per-line `style`). Free tier ~10 calls a day.
+  **Dialogue when the story needs it (owner, 2026-12-08: "jarurat hai aur script ki demand hai to dialog bhi dalo,
+  lekin voice 1 hi generate karo"):** decide yourself, no question needed. When the source quotes a person whose own
+  words are the heart (plea, argument, reply), give that ONE character his own voice and set `voice.oneCall: true`:
+  narrator + him in one multi-speaker call (Gemini max 2 speakers, endings in the same call). Everyone else stays
+  quoted by the narrator. Words only from the source; Allah, Prophets, angels, Companions never get a voice; animals
+  never speak. No need → narrator only. Details: skill `new-film` step 3. Cost if billing is on (gemini-3.8-flash-tts,
+  $9 per 1M audio tokens, 25 tokens/s): ~₹3.5 per 2.5-min language, double from 2027-01-01. Slow takes: `voice.maxPause` + `scripts/align-cuts.py` re-cut with `VOICE_RAW=1` (0 calls).
 - `scripts/voice.ts` Gemini TTS (`--lang ur|en`; en uses secret `GEMINI_API_KEY_EN` if set). No Urdu TTS in
   Gemini, so the Urdu track speaks Devanagari text with Urdu words.
 - `.github/workflows/render-film.yml`: inputs film id + lang (ur/en/both); publishes to release `film-<id>`.

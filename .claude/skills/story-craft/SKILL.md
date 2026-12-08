@@ -66,6 +66,9 @@ carries the match cuts between scenes (rulebook in skill `lively-motion`, "Conne
 - Feelings through actions and faces, not adjectives ("uski aankhen bhar aayin" > "woh bahut dukhi thi").
 - Keep every spoken sentence from the source as the source says it (dialogue only from the source; the
   narrator may quote a person who is not shown).
+- Dialogue (owner, 2026-12-08): when the heart is a sentence a person says in the source, let that ONE person say it
+  in his own voice (narrator + him in one voice call, `voice.oneCall`; rules in skill `new-film` step 3). Never a
+  Prophet, angel or Companion; never invented lines.
 
 ## 5. Ending: the source's own words
 The strongest last line is usually inside the Hadith (a quoted sentence, the Prophet's ﷺ conclusion as narration,

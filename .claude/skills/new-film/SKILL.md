@@ -54,10 +54,19 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
     Use Urdu words: "ज़िंदगी, मुश्किल, इंसान, शुक्रिया, अल्लाह", nuqta letters (ज़ फ़ ख़ ग़ क़).
   - `en.text` = natural, simple spoken English of the same line (it is both caption and voice text). Faithful to the
     Hadith meaning; keep names (Allah, Bukhari); no slang. Add `en.voiceText` only if pronunciation needs help.
-  - Speaker = always `narrator` (owner, 2026-12-01: narration only, ONE Gemini request per language). A character's
-    words from the source are quoted by the narrator: "Ladke ne kaha: …" / "The boy said: …". `voice.speakers` has
-    only `narrator`; its style says how he shifts tone when quoting (boy calm, king harsh, crowd loud). On screen the
-    quoted character moves his lips with `ctx.talk("narrator")`.
+  - Voice = ONE Gemini request per language, always (owner, 2026-12-01 + 2026-12-08). The `narrator` tells the story;
+    a character's words from the source are quoted by him: "Ladke ne kaha: …" / "The boy said: …"; his style says how
+    he shifts tone when quoting (boy calm, king harsh, crowd loud), a per-line `style` fine-tunes one line.
+  - **Dialogue when the story needs it (owner, 2026-12-08: "jarurat hai aur script ki demand hai to dialog bhi dalo,
+    lekin voice 1 hi generate karo").** Decide yourself, do not ask. Use it when the source quotes a person whose own
+    words are the heart (a plea, an argument, a reply, the repeated line) and hearing him say it lands harder than
+    "Usne kaha: …". Then ONE character gets his own voice: lines with `speaker: "<id>"`, `voice.speakers.<id>` with a
+    voice + style unlike the narrator's (age, mood), and `voice.oneCall: true` (narrator + him share one multi-speaker
+    call, Gemini max 2 speakers; endings stay in the same call, so still 1 request). Everyone else is quoted by the
+    narrator. Pattern: `films/istighfar-wala-naanbai/film.json`. Rules: his words only from the source (translated
+    faithfully); Allah, Prophets, angels and Companions never get a voice (the narrator reports their words); animals
+    never speak; no source dialogue → narrator only. On screen the speaker moves his lips with `ctx.talk("<id>")`,
+    a quoted person with `ctx.talk("narrator")`; cut or pan to the speaker's face on his line.
 - Hook line first (question / shock within 2 s). Total 45-60 s for a Short.
 - **Narration that sounds told, not read** (rewrite the script's lines if they are choppy):
   - ~110-130 spoken words for 45-60 s (Urdu and English alike); 1-2 lines per scene, mix one long and one short.
@@ -183,5 +192,5 @@ Commit + push the branch. Blender-world films: run blender-anim.yml first (skill
 `render-and-check` (lang `both`; the voice is already committed, so 0 Gemini calls).
 
 ## Reply to the owner (short)
-Film id, story score (+ what you changed in the telling), Hadith drift points (if any), new assets built, new
+Film id, story score (+ what you changed in the telling), dialogue yes/no (whose voice, which source line), Hadith drift points (if any), new assets built, new
 sounds fetched, what the frame check found and fixed, "push karun?".
