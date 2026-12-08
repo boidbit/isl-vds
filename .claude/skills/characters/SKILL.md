@@ -59,3 +59,11 @@ hajaro face type hai… charcter ke look, details sb skill me yaad rakh… ghode
 - [ ] Hijab/headwear closed in every view, no bald patch in profile
 - [ ] Animals of the film on the animal pages, coat chosen for this film
 - [ ] Sheet saved in docs/turnarounds/ and the looks row written in films/LOOKS-LOG.md
+
+## 6. Natural arms (owner, 2026-12-08: "hand movements are creepy")
+- In the front view a forearm pointing at the lens (shoulder+elbow angle 60-110°, or a shoulder angle > 60°) is drawn
+  as a short stump with a fist on it: never use it for a person facing the camera. Use: rest (arms down, small sway,
+  e.g. `[6 + sn*4, 10]`), hands slightly forward (`[10, 34]`), hand on chest / dua (`[16, 116-124]`, palms up, the
+  hand follows the forearm). Pointing (`[90-100, 0]`) only in side or 3/4 views.
+- Every standing or sitting person gets a slow arm sway (different seed each), never frozen arms.
+- Before any render, look at every front close-up of a person in the 1 s contact sheets for arms/hands.
