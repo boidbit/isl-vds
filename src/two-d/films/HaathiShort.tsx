@@ -81,7 +81,7 @@ const CAMP: V3 = [-24, 0, 236];
 const DAIS = { x: -24, z: 221.2, h: 0.35 };
 const AB_SEAT = on(-24.15, 218.1);
 const AM_SEAT = on(-23.9, 215.8);
-const HAM = on(0.4, 17.2);
+const HAM = (f: number): V3 => on(0.4, 36 - ((f - 4505) / FPS) * 0.8);
 const KAABA: V3 = [0, 0, 0];
 const SANAA_AB = flat(0, -61);
 
@@ -513,18 +513,21 @@ const SHOTS: Def[] = [
       P("r2", add(ABRUN(f), [1.2, 0, -5.4]), PI, "s4", { arms: "pump", walk: (f / FPS) * 11 + 4, amp: 1.7, wide: 1, brow: 0.9, mouth: "o", open: 0.6 }),
     ],
   },
-  { a: 4236, cam: follow(() => ELE, [5.5, 2.6, 8.5], [4.5, 2.4, 7.5], [-1.5, 1.6, -40], 40), cast: (f) => [{ k: "e", id: "ele", at: ELE, yaw: 0, pose: eStand(f, { kneel: 1, brow: 0.6 }) }] },
+  { a: 4236, cam: follow(() => ELE, [-5.2, 1.4, -8.6], [-4.3, 1.3, -7.4], [0, 2.0, 0], 44), cast: (f) => [{ k: "e", id: "ele", at: ELE, yaw: 0, pose: eStand(f, { kneel: 1, brow: 0, blink: blinkAt(f, 60), look: 0.2 }) }] },
   { a: 4370, cam: mv([-8, 26, 74], [0, 3, 0], [-3, 11, 50], [0, 3.5, 0], 44) },
   {
     a: 4505,
-    cam: (_f, k) => ({ pos: mixV([1.0, 4.5, 24], [1.5, 7.2, 26.5], k), at: mixV([0, 2.5, 0], [0, 1.8, 0], k), fov: 44 }),
+    cam: (_f, k) => ({ pos: mixV([2, 10.5, 47], [3, 15, 56], k), at: mixV([0, 3.5, 4], [0, 4, 0], k), fov: 44 }),
     cast: (f) => {
-      const yaw = yawTo(HAM, KAABA);
+      const h = HAM(f);
+      const yaw = yawTo(h, KAABA);
+      const w = (f / FPS) * 5;
       return [
-        P("am", add(HAM, [-1.0, 0, 0.3]), yaw, "am", { arms: "down", tilt: 1.5 * sn(f, 40) }),
-        P("m1", add(HAM, [1.0, 0, 0.6]), yaw, "m1", { arms: "down" }),
-        P("kid", add(HAM, [0, 0, 0]), yaw, "kid", { arms: "down", tilt: 3 * sn(f, 25) }),
-        P("m2", add(HAM, [1.4, 0, 1.2]), yaw, "m2", { arms: "down" }),
+        P("am", add(h, [-1.0, 0, 0.3]), yaw, "am", { arms: "down", walk: w, amp: 0.8 }),
+        P("m1", add(h, [1.0, 0, 0.6]), yaw, "m1", { arms: "down", walk: w + 1, amp: 0.8 }),
+        P("kid", add(h, [0, 0, -0.4]), yaw, "kid", { arms: "down", walk: w * 1.3, amp: 1 }),
+        P("m2", add(h, [1.4, 0, 2.0]), yaw, "m2", { arms: "down", walk: w + 2, amp: 0.8 }),
+        P("m3", add(h, [-1.6, 0, 2.6]), yaw, "m3", { arms: "down", walk: w + 3, amp: 0.8 }),
       ].map((a) => (a.k === "p" ? { ...a, at: on(a.at[0], a.at[2]) } : a));
     },
   },
