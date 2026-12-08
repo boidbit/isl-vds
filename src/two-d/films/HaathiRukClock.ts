@@ -2,85 +2,85 @@
 export const R = {
  "s1-hook": [
   0,
-  627
+  625
  ],
  "s2-sana": [
-  627,
-  1532
+  625,
+  1550
  ],
  "s3-fauj": [
-  1532,
-  2028
+  1550,
+  2053
  ],
  "s4-oont": [
-  2028,
-  2562
+  2053,
+  2667
  ],
  "s5-kheema": [
-  2562,
-  4224
+  2667,
+  4233
  ],
  "s6-makkah": [
-  4224,
-  5353
+  4233,
+  5360
  ],
  "s7-replay": [
-  5353,
-  6197
+  5360,
+  6219
  ],
  "s8-parinde": [
-  6197,
-  7477
+  6219,
+  7639
  ],
  "s9-sannata": [
-  7477,
-  8161
+  7639,
+  8418
  ],
  "s10-anjaam": [
-  8161,
-  9561
+  8418,
+  9662
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-hook#0": 9,
- "s1-hook#1": 113,
- "s1-hook#2": 376,
- "s2-sana#0": 636,
- "s2-sana#1": 979,
- "s2-sana#2": 1259,
- "s3-fauj#0": 1541,
- "s3-fauj#1": 1856,
- "s4-oont#0": 2037,
- "s4-oont#1": 2242,
- "s4-oont#2": 2386,
- "s5-kheema#0": 2571,
- "s5-kheema#1": 2857,
- "s5-kheema#2": 3061,
- "s5-kheema#3": 3291,
- "s5-kheema#4": 3586,
- "s5-kheema#5": 3980,
- "s6-makkah#0": 4233,
- "s6-makkah#1": 4414,
- "s6-makkah#2": 4610,
- "s6-makkah#3": 5048,
- "s7-replay#0": 5362,
- "s7-replay#1": 5570,
- "s7-replay#2": 5603,
- "s7-replay#3": 5944,
- "s7-replay#4": 5996,
- "s8-parinde#0": 6206,
- "s8-parinde#1": 6385,
- "s8-parinde#2": 6489,
- "s8-parinde#3": 6701,
- "s8-parinde#4": 6835,
- "s8-parinde#5": 7120,
- "s8-parinde#6": 7352,
- "s9-sannata#0": 7486,
- "s9-sannata#1": 7709,
- "s9-sannata#2": 7985,
- "s10-anjaam#0": 8170,
- "s10-anjaam#1": 8541,
- "s10-anjaam#2": 8960,
- "s10-anjaam#3": 9401
+ "s1-hook#1": 165,
+ "s1-hook#2": 374,
+ "s2-sana#0": 634,
+ "s2-sana#1": 962,
+ "s2-sana#2": 1243,
+ "s3-fauj#0": 1559,
+ "s3-fauj#1": 1873,
+ "s4-oont#0": 2062,
+ "s4-oont#1": 2326,
+ "s4-oont#2": 2492,
+ "s5-kheema#0": 2676,
+ "s5-kheema#1": 2967,
+ "s5-kheema#2": 3183,
+ "s5-kheema#3": 3427,
+ "s5-kheema#4": 3678,
+ "s5-kheema#5": 3989,
+ "s6-makkah#0": 4242,
+ "s6-makkah#1": 4423,
+ "s6-makkah#2": 4622,
+ "s6-makkah#3": 5024,
+ "s7-replay#0": 5369,
+ "s7-replay#1": 5577,
+ "s7-replay#2": 5647,
+ "s7-replay#3": 5966,
+ "s7-replay#4": 6018,
+ "s8-parinde#0": 6228,
+ "s8-parinde#1": 6408,
+ "s8-parinde#2": 6591,
+ "s8-parinde#3": 6803,
+ "s8-parinde#4": 6969,
+ "s8-parinde#5": 7254,
+ "s8-parinde#6": 7512,
+ "s9-sannata#0": 7648,
+ "s9-sannata#1": 7964,
+ "s9-sannata#2": 8240,
+ "s10-anjaam#0": 8427,
+ "s10-anjaam#1": 8763,
+ "s10-anjaam#2": 9137,
+ "s10-anjaam#3": 9476
 };
-export const TOTAL = 9561;
+export const TOTAL = 9662;
