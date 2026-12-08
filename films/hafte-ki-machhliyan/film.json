@@ -1,0 +1,443 @@
+{
+  "id": "hafte-ki-machhliyan",
+  "title": "Hafte Ki Machhliyan",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Quran, Surah Al-A'raf 7:163-166",
+      "Quran, Surah Al-Baqarah 2:65"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, deep warm cinematic storyteller at a natural unhurried pace (never rushed): a hushed mystery at the start (the fish on one day only), wonder at the shining sea, sly and low when the elder brother plans his trick, brisk at the busy market, serious when the town splits in three, tired and shrugging when he quotes the silent people, firm and sincere when he quotes the warners, sad at the closed door, eerie and hushed on the silent morning, a stunned whisper at the reveal, broken and soft at the tears, warm relief when the warners are saved. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, deep warm cinematic storyteller at a natural unhurried pace (never rushed): a hushed mystery at the start (the fish on one day only), wonder at the shining sea, sly and low when the elder brother plans his trick, brisk at the busy market, serious when the town splits in three, tired and shrugging when he quotes the silent people, firm and sincere when he quotes the warners, sad at the closed door, eerie and hushed on the silent morning, a stunned whisper at the reveal, broken and soft at the tears, warm relief when the warners are saved. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    },
+    "tempo": {
+      "ur": 1.04,
+      "en": 1.04
+    },
+    "maxPause": 0.3,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#6fe3e0",
+  "thumbnail": {
+    "at": 240,
+    "text": {
+      "ur": "Sirf Sanichar ko… kyun?",
+      "en": "Only on the Sabbath… why?"
+    },
+    "zoom": 1.25,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Is samundar mein machhliyan sirf ek din aati thin… aur usi din unhe pakadna mana tha.",
+          "voiceText": "इस समुंदर में मछलियाँ सिर्फ़ एक दिन आती थीं… और उसी दिन उन्हें पकड़ना मना था।",
+          "en": {
+            "text": "In this sea, the fish came on only one day… and on that very day, catching them was forbidden."
+          },
+          "style": "a hushed mystery whisper, slow, every word heavy"
+        }
+      ]
+    },
+    {
+      "id": "s2-basti",
+      "place": {
+        "ur": "Samundar kinare ek basti",
+        "en": "A town by the sea"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Samundar kinare ek basti thi. Allah ne unke liye Sanichar ka din, yaani Hafta, ibadat ke liye rakha tha: us din na kaam, na shikaar.",
+          "voiceText": "समुंदर किनारे एक बस्ती थी। अल्लाह ने उनके लिए सनीचर का दिन, यानी हफ़्ता, इबादत के लिए रखा था: उस दिन न काम, न शिकार।",
+          "en": {
+            "text": "There was a town by the sea. Allah had set aside Saturday, the Sabbath, for worship: no work and no fishing on that day."
+          },
+          "style": "calm, grand"
+        }
+      ]
+    },
+    {
+      "id": "s3-machhliyan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir ajeeb baat hui… Hafte ke din machhliyan sateh par tairti hui kinare tak aatin. Baaki chhe din… ek bhi nahi.",
+          "voiceText": "फिर अजीब बात हुई… हफ़्ते के दिन मछलियाँ सतह पर तैरती हुई किनारे तक आतीं। बाक़ी छह दिन… एक भी नहीं।",
+          "en": {
+            "text": "Then something strange happened… on the Sabbath, the fish swam up to the surface, right to the shore. The other six days… not a single one."
+          },
+          "style": "wonder, then a quiet sting on 'ek bhi nahi'"
+        }
+      ]
+    },
+    {
+      "id": "s4-bhai",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Basti mein do bhai the. Bada bhai roz khaali jaal lekar laut-ta… aur Hafte ko kinare par chamakti machhliyan bas dekhta reh jaata.",
+          "voiceText": "बस्ती में दो भाई थे। बड़ा भाई रोज़ ख़ाली जाल लेकर लौटता… और हफ़्ते को किनारे पर चमकती मछलियाँ बस देखता रह जाता।",
+          "en": {
+            "text": "In the town lived two brothers. Every day the elder came home with an empty net… and on the Sabbath he could only stare at the shining fish."
+          },
+          "style": "warm, a little heavy with longing"
+        }
+      ]
+    },
+    {
+      "id": "s5-chalaki",
+      "place": {
+        "ur": "Jumme ki shaam",
+        "en": "Friday evening"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir usne ek chalaki sochi. Jumme ki shaam usne kinare par gadde khode, aur jaal bichha diye.",
+          "voiceText": "फिर उसने एक चालाकी सोची। जुम्मे की शाम उसने किनारे पर गड्ढे खोदे, और जाल बिछा दिए।",
+          "en": {
+            "text": "Then he thought of a trick. On Friday evening he dug pits along the shore… and laid out his nets."
+          },
+          "style": "sly, lower, conspiratorial"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Hafte ko machhliyan khud andar aa gayin… aur Itwaar ki subah usne bas jaal utha liya. Hafte ko to usne haath bhi nahi lagaya tha… yahi uska bahana tha.",
+          "voiceText": "हफ़्ते को मछलियाँ ख़ुद अंदर आ गईं… और इतवार की सुबह उसने बस जाल उठा लिया। हफ़्ते को तो उसने हाथ भी नहीं लगाया था… यही उसका बहाना था।",
+          "en": {
+            "text": "On the Sabbath the fish swam in by themselves… and on Sunday morning he simply lifted the net. He never touched them on the Sabbath… that was his excuse."
+          },
+          "style": "sly, then dry and knowing on 'bahana'"
+        }
+      ]
+    },
+    {
+      "id": "s6-bazaar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Dekhte hi dekhte poori basti yahi karne lagi. Bazaar machhliyon se bhar gaya.",
+          "voiceText": "देखते ही देखते पूरी बस्ती यही करने लगी। बाज़ार मछलियों से भर गया।",
+          "en": {
+            "text": "Before long, the whole town was doing the same. The market overflowed with fish."
+          },
+          "style": "brisk, a busy crowd feeling"
+        }
+      ]
+    },
+    {
+      "id": "s7-teen",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ab basti teen hisson mein bant gayi.",
+          "voiceText": "अब बस्ती तीन हिस्सों में बँट गई।",
+          "en": {
+            "text": "Now the town split into three groups."
+          },
+          "style": "serious, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ek, jo chalaki karte rahe… do, jo unhe rokte rahe, chhota bhai unhi mein tha… aur teen, jo bas chup rahe.",
+          "voiceText": "एक, जो चालाकी करते रहे… दो, जो उन्हें रोकते रहे, छोटा भाई उन्हीं में था… और तीन, जो बस चुप रहे।",
+          "en": {
+            "text": "One, who kept up the trick… two, who kept warning them, the younger brother was one of them… and three, who just stayed silent."
+          },
+          "style": "counting, clear, each group its own beat"
+        }
+      ]
+    },
+    {
+      "id": "s8-sawaal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chup rehne walon ne poocha: Un logon ko kyun samjhaate ho, jinhe Allah halaak karne wala hai… ya sakht azaab dene wala hai?",
+          "voiceText": "चुप रहने वालों ने पूछा: उन लोगों को क्यों समझाते हो, जिन्हें अल्लाह हलाक करने वाला है… या सख़्त अज़ाब देने वाला है?",
+          "en": {
+            "text": "The silent ones asked: Why do you warn a people whom Allah is about to destroy… or punish with a severe punishment?"
+          },
+          "style": "quoting tired, shrugging people, a little mocking"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Rokne walon ne kaha: Tumhare Rab ke saamne uzr ke liye… aur shayad ye darr jaayein.",
+          "voiceText": "रोकने वालों ने कहा: तुम्हारे रब के सामने उज़्र के लिए… और शायद ये डर जाएँ।",
+          "en": {
+            "text": "The warners said: So that we are excused before your Lord… and perhaps they will fear Him."
+          },
+          "style": "firm, sincere, gentle hope at the end"
+        }
+      ]
+    },
+    {
+      "id": "s9-darwaza",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lekin unhone nasihat bhula di. Rokne wale unse alag ho gaye.",
+          "voiceText": "लेकिन उन्होंने नसीहत भुला दी। रोकने वाले उनसे अलग हो गए।",
+          "en": {
+            "text": "But they forgot the warning. The warners moved away from them."
+          },
+          "style": "sad, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Jaane se pehle chhote bhai ne aakhri baar bhai ka darwaza khatkhataya… darwaza nahi khula.",
+          "voiceText": "जाने से पहले छोटे भाई ने आख़िरी बार भाई का दरवाज़ा खटखटाया… दरवाज़ा नहीं खुला।",
+          "en": {
+            "text": "Before leaving, the younger brother knocked on his brother's door one last time… it did not open."
+          },
+          "style": "sad, slow, a heavy pause before the last words"
+        }
+      ]
+    },
+    {
+      "id": "s10-subah",
+      "place": {
+        "ur": "Agli subah",
+        "en": "The next morning"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Agli subah basti ke darwaze nahi khule. Na koi aawaz, na bazaar ka shor… chhota bhai deewar par chadha.",
+          "voiceText": "अगली सुबह बस्ती के दरवाज़े नहीं खुले। न कोई आवाज़, न बाज़ार का शोर… छोटा भाई दीवार पर चढ़ा।",
+          "en": {
+            "text": "The next morning, the town's gates did not open. No voices, no noise from the market… the younger brother climbed the wall."
+          },
+          "style": "eerie, hushed, building suspense"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Andar insaan nahi the… bandar the.",
+          "voiceText": "अंदर इंसान नहीं थे… बंदर थे।",
+          "en": {
+            "text": "Inside, there were no people… only apes."
+          },
+          "style": "a stunned whisper, long pause before 'bandar the'"
+        }
+      ]
+    },
+    {
+      "id": "s11-tilawat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir jab wo us cheez mein hadd se aage badh gaye jisse unhe roka gaya tha, Hamne unse kaha: zaleel bandar ban jaao.",
+          "en": {
+            "text": "So when they were insolent about that which they had been forbidden, We said to them: Be apes, despised."
+          },
+          "tilawat": {
+            "ref": "7:166",
+            "reciter": "ar.alafasy",
+            "arabic": "فَلَمَّا عَتَوْا۟ عَن مَّا نُهُوا۟ عَنْهُ قُلْنَا لَهُمْ كُونُوا۟ قِرَدَةً خَٰسِـِٔينَ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s12-aansu",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bade bhai ke darwaze par ek bandar baitha tha. Usne chhote bhai ko dekha… aur uski aankhon se aansu behne lage.",
+          "voiceText": "बड़े भाई के दरवाज़े पर एक बंदर बैठा था। उसने छोटे भाई को देखा… और उसकी आँखों से आँसू बहने लगे।",
+          "en": {
+            "text": "At the elder brother's door sat an ape. It looked at the younger brother… and tears began to flow from its eyes."
+          },
+          "style": "broken, very soft, close to tears"
+        }
+      ]
+    },
+    {
+      "id": "s13-replay",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Agle Sanichar bhi machhliyan aayin… lekin jaal uthane wala koi na tha.",
+          "voiceText": "अगले सनीचर भी मछलियाँ आईं… लेकिन जाल उठाने वाला कोई न था।",
+          "en": {
+            "text": "The next Sabbath, the fish came again… but there was no one left to lift the nets."
+          },
+          "style": "quiet, hollow, haunting"
+        }
+      ]
+    },
+    {
+      "id": "s14-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Allah ne bacha liya unhe… jinhone kaha tha: Tumhare Rab ke saamne uzr ke liye.",
+          "voiceText": "अल्लाह ने बचा लिया उन्हें… जिन्होंने कहा था: तुम्हारे रब के सामने उज़्र के लिए।",
+          "en": {
+            "text": "Allah saved those… who had said: So that we are excused before your Lord."
+          },
+          "style": "warm relief, slow and reverent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… teeno mein se kaun hote?",
+          "voiceText": "और आप… तीनों में से कौन होते?",
+          "en": {
+            "text": "And you… which of the three would you be?"
+          },
+          "style": "soft, slow, personal question to the viewer"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Quran ki aisi aur kahaniyan aati rahengi… subscribe karein.",
+      "voiceText": "क़ुरआन की ऐसी और कहानियाँ आती रहेंगी… सब्सक्राइब करें।",
+      "en": {
+        "text": "More stories from the Quran are coming… subscribe."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost har baat mein loophole dhoondhta hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त हर बात में लूपहोल ढूँढता है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this reel to the friend who always finds a loophole… and follow."
+      },
+      "style": "warm, brisk, a little smile"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath share karein… aur poochhiye, wo teeno mein se kaun hote. Page follow karein.",
+      "voiceText": "घर वालों के साथ शेयर करें… और पूछिए, वो तीनों में से कौन होते। पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… and ask them which of the three they would be. And follow the page."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Machhliyan sirf Sanichar ko aati thin… phir basti ne kya chalaki ki? 😳",
+      "alts": [
+        "Ek subah poori basti ke darwaze band mile… andar kya tha?",
+        "Allah ke hukm mein 'loophole'? Quran ki ye kahani aakhir tak dekhna"
+      ],
+      "description": "Samundar kinare ek basti… jahan machhliyan sirf usi din aati thin jis din unhe pakadna mana tha.\nPhir ek bhai ne ek chalaki sochi…\n\n💬 Aur aap… teeno mein se kaun hote?\n\n📖 Quran, Surah Al-A'raf 7:163-166 · https://quran.com/7/163-166\n7:164: Rokne walon ne kaha: \"Tumhare Rab ke saamne uzr ke liye, aur shayad ye darr jaayein.\"\nTilawat: Mishary Rashid Alafasy\nKahani mein kuch hisse (do bhai, jaal ki chalaki, band darwaze, aansu) tafsir aur tasawwur par mabni hain; Quran ki baatein bilkul wahi hain.\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#QuranKiKahani",
+        "#SurahAraf",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#Nasihat",
+        "#Chalaki",
+        "#QuranStories"
+      ]
+    },
+    "en": {
+      "title": "The fish came only on the forbidden day… so the town found a trick 😳",
+      "alts": [
+        "One morning the whole town's gates stayed shut… what was inside?",
+        "A loophole in Allah's command? Watch this Quran story till the end"
+      ],
+      "description": "A town by the sea… where the fish came only on the one day they were forbidden to catch them.\nThen one brother thought of a trick…\n\n💬 And you… which of the three would you be?\n\n📖 Quran, Surah Al-A'raf 7:163-166 · https://quran.com/7/163-166\n7:164: The warners said: \"So that we are excused before your Lord, and perhaps they will fear Him.\"\nRecitation: Mishary Rashid Alafasy\nSome parts (the two brothers, the net trick, the shut gates, the tears) come from tafsir or are imagined; the words of the Quran are kept exactly.\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Quran",
+        "#QuranStories",
+        "#SurahAlAraf",
+        "#Sabbath",
+        "#IslamicShorts",
+        "#Loophole",
+        "#Warning",
+        "#Faith"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Allah ke hukm mein loophole? 😳",
+        "alts": [],
+        "description": "Machhliyan sirf usi din aati thin jis din pakadna mana tha… aur ek bhai ne chalaki sochi.\n\n💬 Aap teeno mein se kaun hote? Comment mein 1, 2 ya 3 likhiye.\n📩 Us dost ko bhejiye jo har baat mein loophole dhoondhta hai.\n\n📖 Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#QuranReels",
+          "#UrduReels",
+          "#QuranKiKahani",
+          "#Nasihat"
+        ]
+      },
+      "en": {
+        "title": "A loophole in Allah's command? 😳",
+        "alts": [],
+        "description": "The fish came only on the day fishing was forbidden… and one brother found a trick.\n\n💬 Which of the three would you be? Comment 1, 2 or 3.\n📩 Send this to the friend who always finds a loophole.\n\n📖 Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#QuranReels",
+          "#QuranStories",
+          "#MuslimReels",
+          "#Loophole"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek basti, teen giroh… aap kaun hote? 😳",
+        "alts": [],
+        "description": "Samundar kinare ek basti, ek chalaki, aur Quran ki ek sakht chetawani. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… teeno mein se kaun hote?\n👨‍👩‍👧 Ghar walon ke saath share karein aur poochhiye wo kaun hote.\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranKiKahani",
+          "#Family",
+          "#Nasihat",
+          "#SurahAraf"
+        ]
+      },
+      "en": {
+        "title": "One town, three groups… which one are you? 😳",
+        "alts": [],
+        "description": "A town by the sea, one clever trick, and a stern warning from the Quran. Watch it with your family.\n\n💬 And you… which of the three would you be?\n👨‍👩‍👧 Share it with your family and ask them which they would be.\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranStories",
+          "#Family",
+          "#ShareWithFamily",
+          "#SurahAlAraf"
+        ]
+      }
+    }
+  }
+}
