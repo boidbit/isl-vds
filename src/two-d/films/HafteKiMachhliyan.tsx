@@ -175,7 +175,7 @@ const SEGS: Seg[] = [
   { a: M.jumma, b: M.netLay, s0: sh([12.4, 1.3, 5.8], [8.5, 0.5, 2.9], 42), s1: sh([11.8, 1.2, 5.2], [8.5, 0.5, 2.9], 42) },
   { a: M.netLay, b: M.sabbath, s0: sh([9.6, 9.5, 7.0], [9.5, 0, 2.0], 46), s1: sh([9.5, 8.8, 6.2], [9.5, 0, 2.0], 46) },
   { a: M.sabbath, b: M.itwaar, s0: sh([8.4, 2.0, 4.6], [9.3, 0.8, 1.4], 46), s1: sh([8.6, 1.95, 4.3], [9.3, 0.8, 1.4], 44) },
-  { a: M.itwaar, b: M.carry, s0: sh([7.6, 1.2, 0.2], [8.5, 1.15, 3.0], 42), s1: sh([7.9, 1.25, 0.6], [8.5, 1.2, 3.0], 40) },
+  { a: M.itwaar, b: M.carry, s0: sh([6.8, 1.3, -0.8], [8.5, 1.3, 3.0], 42), s1: sh([7.1, 1.35, -0.4], [8.5, 1.35, 3.0], 40) },
   { a: M.carry, b: M.grinCU[0], s0: ots(YOUNGER_SUN, [8.0, 0, 3.4], -1, 2.0, 38), s1: ots(YOUNGER_SUN, [5.2, 0, 5.4], -1, 1.8, 38) },
   // s6: the whole beach digging / crane through the street into the market full of fish
   { a: A("s6-bazaar"), b: M.bazaar, s0: sh([-15, 2.6, -2.0], [2, 0.6, 3.0], 44), s1: sh([-10.5, 2.8, -2.4], [6, 0.6, 3.0], 44) },
@@ -283,7 +283,15 @@ const level = (p: Partial<MusafirPose>, look: Partial<Look>) => `rotate(${-foreA
 
 // ------------------------------------------------------------------ actors
 type Actor = Puppet3DActor & { to?: string; sit?: boolean };
-const pose = (f: number, p: Partial<MusafirPose>, seed = 0): Partial<MusafirPose> => ({ ...BASE_POSE, time: f / 30, eyeOpen: blink(f, seed), ...p });
+const pose = (f: number, p: Partial<MusafirPose>, seed = 0): Partial<MusafirPose> => {
+  const sw = p.walk ? 0 : Math.sin(f / 22 + seed * 1.7) * 3;
+  const arm = (a?: [number, number]): [number, number] | undefined => (a ? [a[0] + sw, a[1] + sw * 0.6] : a);
+  return { ...BASE_POSE, time: f / 30, eyeOpen: blink(f, seed), ...p, armF: arm(p.armF as [number, number] | undefined) ?? ([6 + sw, 10] as [number, number]), armB: arm(p.armB as [number, number] | undefined) ?? ([5 - sw, 10] as [number, number]) };
+};
+/** Arms that read well from the front (never the forearm-at-the-lens stump). */
+const REST = (f: number, seed: number): [number, number] => [6 + Math.sin(f / 19 + seed) * 4, 10];
+const FWD: [number, number] = [10, 34];
+const CHEST: [number, number] = [16, 120];
 const faceTo = (from: V3, to: V3): V3 => {
   const d: V3 = [to[0] - from[0], 0, to[2] - from[2]];
   const n = Math.hypot(d[0], d[2]) || 1;
@@ -309,8 +317,8 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     const w2 = walkTo(f, [-3.6, 0, 4.0], [-1.2, 0, 9.0], A("s2-basti"), M.ibadat);
     out.push({ key: "b2", at: w2.at, face: w2.face, h: H.woman, look: EXTRA[2], light: "l", pose: pose(f, { walk: 0.7, step: f / 5.4, armF: [150, 120] }, 52) });
     const w3 = walkTo(f, [6.0, 0, 6.2], [3.0, 0, 4.0], A("s2-basti"), M.ibadat);
-    out.push({ key: "b3", at: w3.at, face: w3.face, h: H.man, look: EXTRA[1], light: "l", pose: pose(f, { walk: 0.7, step: f / 5.1, armF: [30, 60] }, 53) });
-    out.push({ key: "b4", at: [9.2, 0, 6.8], face: [-0.4, 0, -1], h: H.man, look: EXTRA[5], light: "l", pose: pose(f, { armF: [20, 40] }, 54) });
+    out.push({ key: "b3", at: w3.at, face: w3.face, h: H.man, look: EXTRA[1], light: "l", pose: pose(f, { walk: 0.7, step: f / 5.1, armF: FWD }, 53) });
+    out.push({ key: "b4", at: [9.2, 0, 6.8], face: [-0.4, 0, -1], h: H.man, look: EXTRA[5], light: "l", pose: pose(f, { armF: REST(f, 9) }, 54) });
     return out;
   }
   if (id === "s2-basti" && f >= M.ibadat) {
@@ -329,7 +337,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     ppl.forEach((lk, i) => {
       const p = SHORE[i];
       const pointing = f >= M.react && (i === 1 || i === 3);
-      out.push({ key: `sh${i}`, at: p, face: faceTo(p, [p[0] + (i - 3) * 0.3, 0, -6]), h: lk === EXTRA[5] ? H.woman : lk === ELDER ? H.elder : H.man, look: lk, hero: lk === ELDER, light: "r", pose: pose(f, { armF: pointing ? [120 + sn(f, 6, i) * 8, 10] : [12, 14], brow: 0.4, mouth: f >= M.react && i % 2 ? "open" : "neutral", look: 0 }, 70 + i) });
+      out.push({ key: `sh${i}`, at: p, face: faceTo(p, [p[0] + (i - 3) * 0.3, 0, -6]), h: lk === EXTRA[5] ? H.woman : lk === ELDER ? H.elder : H.man, look: lk, hero: lk === ELDER, light: "r", pose: pose(f, { armF: pointing ? CHEST : REST(f, i), brow: 0.4, mouth: f >= M.react && i % 2 ? "open" : "neutral", look: 0 }, 70 + i) });
     });
     return out;
   }
@@ -341,7 +349,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
   if (id === "s4-bhai" && f < M.stare) {
     const p = elderWalk4(f);
     const walking = f > A("s4-bhai") + 50 && f < M.stare - 6;
-    const ep = pose(f, { walk: walking ? 0.7 : 0, step: f / 5.6, armF: [40, 70], brow: -0.4, mouth: "sad", lean: 6 }, 82);
+    const ep = pose(f, { walk: walking ? 0.7 : 0, step: f / 5.6, armF: FWD, brow: -0.4, mouth: "sad", lean: 6 }, 82);
     out.push({ key: "elder", at: p, face: walking ? faceTo([-7.6, 0, 3.6], [-5.6, 0, 9.0]) : [0.4, 0, -1], h: H.elder, look: ELDER, hero: true, light: "l", to: walking ? undefined : "younger", pose: ep, holdF: <g transform={level(ep, ELDER)}><NetFolded /></g> });
     out.push({ key: "younger", at: [-8.8, 0, 5.4], face: faceTo([-8.8, 0, 5.4], p), h: H.younger, look: YOUNGER, light: "l", to: "elder", pose: pose(f, { brow: 0.1, armF: [16, 20], look: 0.2 }, 83) });
     return out;
@@ -354,7 +362,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     if (f < M.jumma) {
       // Friday sunset: he walks down to the waterline with his folded net, looking around
       const w = { at: elderSunset(f), face: faceTo([3.4, 0, 6.8], [PITS[1][0], 0, PITS[1][1] + 0.95]), walking: f > A("s5-chalaki") + 4 && f < M.jumma + 2 };
-      const ep = pose(f, { walk: w.walking ? 0.7 : 0, step: f / 5.6, armF: [40, 70], brow: -0.1, look: sn(f, 18) * 0.4, mouth: "smile" }, 85);
+      const ep = pose(f, { walk: w.walking ? 0.7 : 0, step: f / 5.6, armF: FWD, brow: -0.1, look: sn(f, 18) * 0.4, mouth: "smile" }, 85);
       out.push({ key: "elder", at: w.at, face: w.face, h: H.elder, look: ELDER, hero: true, light: "l", pose: ep, holdF: <g transform={level(ep, ELDER)}><NetFolded /></g> });
       return out;
     }
@@ -371,21 +379,21 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     }
     if (f < M.itwaar) {
       // Sabbath: the younger brother looks down at the nets, frowning
-      out.push({ key: "younger", at: [9.6, 0, 0.6], face: [0, 0, 1], h: H.younger, look: YOUNGER, hero: true, light: "r", pose: pose(f, { brow: -0.7, mouth: "sad", headTilt: 14, armF: [20, 60], armB: [16, 50] }, 87) });
+      out.push({ key: "younger", at: [9.6, 0, 0.6], face: [0, 0, 1], h: H.younger, look: YOUNGER, hero: true, light: "r", pose: pose(f, { brow: -0.7, mouth: "sad", headTilt: 14, armF: CHEST, armB: REST(f, 3) }, 87) });
       return out;
     }
     if (f < M.carry) {
       // Sunday: lifting the full net high
       const up = io(ck(f, M.itwaar + 6, M.itwaar + 40));
       const ep = pose(f, { armF: [40 + up * 110, 20 - up * 10], armB: [36 + up * 100, 24], lean: 8 - up * 12, brow: 0.6, mouth: up > 0.6 ? "smile" : "open", grip: true }, 88);
-      out.push({ key: "elder", at: [PITS[1][0], 0, PITS[1][1] + 0.85], face: [0, 0, -1], h: H.elder, look: ELDER, hero: true, light: "l", pose: ep, holdF: <g transform={level(ep, ELDER)}><NetBag f={f} /></g> });
+      out.push({ key: "elder", at: [PITS[1][0], 0, PITS[1][1] + 0.85], face: [0.8, 0, -0.6], h: H.elder, look: ELDER, hero: true, light: "l", pose: ep, holdF: <g transform={level(ep, ELDER)}><NetBag f={f} /></g> });
       return out;
     }
     // carrying it off over his shoulder; the younger brother watches
     const p = elderCarry(f);
     const ep = pose(f, { walk: 0.7, step: f / 5.4, armF: [150, 130], brow: 0.5, mouth: "smile", lean: 6 }, 89);
     out.push({ key: "elder", at: p, face: faceTo([8.0, 0, 3.4], [3.8, 0, 6.4]), h: H.elder, look: ELDER, hero: true, light: "l", pose: ep, holdF: <g transform={level(ep, ELDER)}><NetBag f={f} /></g> });
-    out.push({ key: "younger", at: YOUNGER_SUN, face: faceTo(YOUNGER_SUN, p), h: H.younger, look: YOUNGER, light: "l", to: "elder", pose: pose(f, { brow: -0.8, mouth: "sad", armF: [20, 70], armB: [14, 60] }, 90) });
+    out.push({ key: "younger", at: YOUNGER_SUN, face: faceTo(YOUNGER_SUN, p), h: H.younger, look: YOUNGER, light: "l", to: "elder", pose: pose(f, { brow: -0.8, mouth: "sad", armF: FWD, armB: REST(f, 4) }, 90) });
     return out;
   }
   if (id === "s6-bazaar" && f < M.bazaar) {
@@ -410,27 +418,27 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     const laugh = id === "s8-sawaal" && f >= M.jawabCU[1];
     TRICKSTERS.forEach((lk, i) => {
       const p = SQ_G1[i];
-      out.push({ key: `t${i}`, at: p, face: turned ? [0.2, 0, -1] : faceTo(p, [p[0] * 0.5, 0, 26]), h: H.man, look: lk, light: "r", pose: pose(f, { armF: laugh ? [60 + sn(f, 4, i) * 25, 60] : [40 + sn(f, 14, i) * 20, 50], brow: laugh ? 0.6 : 0.3, mouth: laugh ? "open" : i % 2 ? "smile" : "neutral", lean: laugh ? -6 : 0, headTilt: laugh ? -8 : 0 }, 120 + i) });
+      out.push({ key: `t${i}`, at: p, face: turned ? [0.2, 0, -1] : faceTo(p, [p[0] * 0.5, 0, 26]), h: H.man, look: lk, light: "r", pose: pose(f, { armF: laugh ? [14, 104 + sn(f, 4, i) * 8] : i % 2 ? FWD : REST(f, i), brow: laugh ? 0.6 : 0.3, mouth: laugh ? "open" : i % 2 ? "smile" : "neutral", lean: laugh ? -6 : 0, headTilt: laugh ? -8 : 0 }, 120 + i) });
     });
-    out.push({ key: "elder", at: SQ_ELDER, face: turned ? [0, 0, -1] : faceTo(SQ_ELDER, SQ_YOUNGER), h: H.elder, look: ELDER, light: "r", pose: pose(f, { armF: [30, 60], armB: [20, 40], brow: laugh ? 0.4 : -0.1, mouth: laugh ? "smile" : "neutral" }, 125) });
+    out.push({ key: "elder", at: SQ_ELDER, face: turned ? [0, 0, -1] : faceTo(SQ_ELDER, SQ_YOUNGER), h: H.elder, look: ELDER, light: "r", pose: pose(f, { armF: FWD, armB: REST(f, 5), brow: laugh ? 0.4 : -0.1, mouth: laugh ? "smile" : "neutral" }, 125) });
     if (id !== "s6-bazaar") {
       const yTalk = id === "s8-sawaal" && f >= M.jawabCU[0];
       const yAt = id === "s8-sawaal" ? SQ_YOUNGER8 : SQ_YOUNGER;
-      out.push({ key: "younger", at: yAt, face: id === "s8-sawaal" && f < M.jawabCU[0] ? faceTo(yAt, SQ_G3[0]) : faceTo(yAt, SQ_G1[1]), h: H.younger, look: YOUNGER, hero: f >= M.chhota - 10 && id === "s7-teen", light: "l", to: id === "s8-sawaal" && f < M.jawabCU[0] ? "s0" : "t1", pose: pose(f, { armF: yTalk || (id === "s7-teen" && f >= M.g2) ? [100 + sn(f, 8) * 20, 20] : [20, 30], brow: 0.1, mouth: yTalk && nT > 0.05 ? "open" : "neutral", talk: yTalk ? nT : 0 }, 126) });
+      out.push({ key: "younger", at: yAt, face: id === "s8-sawaal" && f < M.jawabCU[0] ? faceTo(yAt, SQ_G3[0]) : faceTo(yAt, SQ_G1[1]), h: H.younger, look: YOUNGER, hero: f >= M.chhota - 10 && id === "s7-teen", light: "l", to: id === "s8-sawaal" && f < M.jawabCU[0] ? "s0" : "t1", pose: pose(f, { armF: yTalk || (id === "s7-teen" && f >= M.g2) ? CHEST : REST(f, 6), brow: 0.1, mouth: yTalk && nT > 0.05 ? "open" : "neutral", talk: yTalk ? nT : 0 }, 126) });
       WARNERS.forEach((lk, i) => {
         const p = SQ_G2[i];
-        out.push({ key: `w${i}`, at: p, face: faceTo(p, id === "s8-sawaal" && f < M.jawabCU[0] ? SQ_G3[0] : SQ_G1[0]), h: i === 2 ? H.woman : H.man, look: lk, light: "l", pose: pose(f, { armF: i === 0 ? [90 + sn(f, 10, i) * 15, 30] : [20, 40], brow: 0.0, mouth: "neutral" }, 127 + i) });
+        out.push({ key: `w${i}`, at: p, face: faceTo(p, id === "s8-sawaal" && f < M.jawabCU[0] ? SQ_G3[0] : SQ_G1[0]), h: i === 2 ? H.woman : H.man, look: lk, light: "l", pose: pose(f, { armF: i === 0 ? FWD : REST(f, 7 + i), brow: 0.0, mouth: "neutral" }, 127 + i) });
       });
       SILENT.forEach((lk, i) => {
         const p = SQ_G3[i];
         const asks = id === "s8-sawaal" && i === 0 && f < M.jawabCU[0];
-        out.push({ key: `s${i}`, at: p, face: asks ? faceTo(p, SQ_YOUNGER8) : faceTo(p, [12, 0, 22]), h: i === 1 ? H.woman : H.man, look: lk, sit: true, light: "r", to: asks ? "younger" : undefined, pose: pose(f, { kneel: 1, lean: 12, headTilt: asks ? 0 : 18, armF: asks ? [70 + sn(f, 6) * 25, 40] : [30, 70], brow: asks ? -0.2 : -0.4, mouth: asks && nT > 0.05 ? "open" : "neutral", talk: asks ? nT : 0 }, 130 + i) });
+        out.push({ key: `s${i}`, at: p, face: asks ? faceTo(p, SQ_YOUNGER8) : faceTo(p, [12, 0, 22]), h: i === 1 ? H.woman : H.man, look: lk, sit: true, light: "r", to: asks ? "younger" : undefined, pose: pose(f, { kneel: 1, lean: 12, headTilt: asks ? 0 : 18, armF: asks ? [12 + sn(f, 6) * 4, 36] : [10, 40], brow: asks ? -0.2 : -0.4, mouth: asks && nT > 0.05 ? "open" : "neutral", talk: asks ? nT : 0 }, 130 + i) });
       });
     } else {
       // market crowd buying
       [EXTRA[2], EXTRA[5], EXTRA[1], SILENT[1]].forEach((lk, i) => {
         const p: V3 = ([[-3.6, 0, 22.9], [-1.4, 0, 23.4], [0.2, 0, 23.0], [3.4, 0, 23.3]] as V3[])[i];
-        out.push({ key: `b${i}`, at: p, face: [0, 0, -1], h: i === 2 ? H.man : H.woman, look: lk, light: "r", pose: pose(f, { armF: [60 + sn(f, 9, i) * 15, 40] }, 140 + i) });
+        out.push({ key: `b${i}`, at: p, face: [0, 0, -1], h: i === 2 ? H.man : H.woman, look: lk, light: "r", pose: pose(f, { armF: i % 2 ? FWD : REST(f, i) }, 140 + i) });
       });
     }
     return out;
@@ -447,7 +455,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     // night: the younger brother with a lamp, a bundle on his back, to the elder's door
     const p = youngerNight(f);
     const walking = f < M.knock[0] - 8;
-    const yp = pose(f, { walk: walking ? 0.65 : 0, step: f / 5.8, armF: walking ? [60, 40] : [100, 30], armB: [140, 120], brow: -0.5, mouth: "sad" }, 160);
+    const yp = pose(f, { walk: walking ? 0.65 : 0, step: f / 5.8, armF: walking ? FWD : [100, 30], armB: [12, 22], brow: -0.5, mouth: "sad" }, 160);
     out.push({ key: "younger", at: p, face: walking ? faceTo([-0.6, 0, 9.4], [-4.3, 0, 10.4]) : faceTo(p, ELDER_DOOR), h: H.younger, look: YOUNGER, hero: true, light: "l", pose: yp, holdF: <g transform={level(yp, YOUNGER)}><Lamp f={f} /></g>, holdB: <Bundle /> });
     return out;
   }
@@ -487,9 +495,9 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     // the camp at sunrise: the younger brother in front looking back at the town, the others alive around him
     const yp = pose(f, { brow: -0.2, armF: [16, 30], armB: [12, 24], headTilt: -3, mouth: "neutral" }, 180);
     out.push({ key: "younger", at: [0.1, 0, 49.6], face: [0, 0, 1], h: H.younger, look: YOUNGER, hero: true, light: "r", pose: yp });
-    out.push({ key: "c0", at: [-0.9, 0, 49.1], face: faceTo([-0.9, 0, 49.1], [0.1, 0, 49.6]), h: H.man, look: WARNERS[0], light: "r", pose: pose(f, { armF: [70, 30], brow: 0.1, headTilt: 4 }, 181) });
+    out.push({ key: "c0", at: [-0.9, 0, 49.1], face: faceTo([-0.9, 0, 49.1], [0.1, 0, 49.6]), h: H.man, look: WARNERS[0], light: "r", pose: pose(f, { armF: CHEST, brow: 0.1, headTilt: 4 }, 181) });
     out.push({ key: "c1", at: [1.3, 0, 48.7], face: [-0.3, 0, 1], h: H.woman, look: WARNERS[2], sit: true, light: "r", pose: pose(f, { kneel: 1, lean: 8, armF: [40, 80], armB: [30, 70], brow: 0.1, headTilt: 6 }, 182) });
-    out.push({ key: "c2", at: [0.9, 0, 44.6], face: [-0.2, 0, 1], h: H.man, look: WARNERS[1], sit: true, light: "r", pose: pose(f, { kneel: 1, lean: 24, armF: [60 + sn(f, 9) * 15, 20], brow: 0.0 }, 183) });
+    out.push({ key: "c2", at: [0.9, 0, 44.6], face: [-0.2, 0, 1], h: H.man, look: WARNERS[1], sit: true, light: "r", pose: pose(f, { kneel: 1, lean: 24, armF: [12, 40], brow: 0.0 }, 183) });
     out.push({ key: "c3", at: [-1.5, 0, 47.2], face: [0.1, 0, -1], h: H.man, look: EXTRA[4], light: "r", pose: pose(f, { armF: [20, 40], headTilt: -6 }, 184) });
     return out;
   }
