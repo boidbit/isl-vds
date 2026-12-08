@@ -5,7 +5,7 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import { FILMS } from "../films";
 import { H, VH, VW, W } from "../kit";
 import { BlurDefs } from "./BlurDefs";
-import { OUTRO_ID, voiceDir, type Lang, type Platform, type Timing } from "./schema";
+import { OUTRO_ID, QARI, voiceDir, type Lang, type Platform, type Timing } from "./schema";
 import { sfxPath } from "./sfx";
 import { LookGrade, lookOf } from "./looks";
 import { captionChunks, localToNominal, nominalToActual, planFilm, type PlannedScene } from "./timeline";
@@ -49,6 +49,17 @@ const duckAt = (spans: [number, number][], frame: number) => {
     if (frame < a - RAMP || frame > b + RAMP) continue;
     const k = frame < a ? (a - frame) / RAMP : frame > b ? (frame - b) / RAMP : 0;
     d = Math.min(d, DUCK + (1 - DUCK) * k);
+  }
+  return d;
+};
+
+/** Tilawat lines (speaker "qari"): sound effects and ambience fade out completely under the recitation (adab). */
+const QUIET_RAMP = 10;
+const quietAt = (spans: [number, number][], frame: number) => {
+  let d = 1;
+  for (const [a, b] of spans) {
+    if (frame < a - QUIET_RAMP || frame > b + QUIET_RAMP) continue;
+    d = Math.min(d, frame < a ? (a - frame) / QUIET_RAMP : frame > b ? (frame - b) / QUIET_RAMP : 0);
   }
   return d;
 };
@@ -149,6 +160,8 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
   const nominal = localToNominal(scene, local);
   const look = lookOf(film.look);
   const speech = useMemo(() => plan.scenes.flatMap((sc) => sc.lines.map((l): [number, number] => [sc.start + l.from, sc.start + l.from + l.frames])), [plan]);
+  const quiet = useMemo(() => plan.scenes.flatMap((sc) => sc.lines.filter((l) => l.speaker === QARI).map((l): [number, number] => [sc.start + l.from, sc.start + l.from + l.frames])), [plan]);
+  const under = (f: number) => duckAt(speech, f) * quietAt(quiet, f);
   const end = plan.totalFrames;
   // Shorts loop: no black at the start/end; the last frames blend into frame 0 so the replay is seamless.
   const loop = short && film.loopEnding;
@@ -168,7 +181,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {visuals.ambience && <Audio src={staticFile(sfxPath(visuals.ambience.file))} volume={(f) => visuals.ambience!.volume * duckAt(speech, f)} loop />}
+      {visuals.ambience && <Audio src={staticFile(sfxPath(visuals.ambience.file))} volume={(f) => visuals.ambience!.volume * under(f)} loop />}
       {visuals.sfx.map((s, i) => {
         const at = nominalToActual(plan.scenes, s.at);
         if (at === null) return null;
@@ -180,7 +193,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
               src={staticFile(sfxPath(s.file))}
               volume={(f) => {
                 const fade = Math.max(1, film.fps * (s.fade ?? 0.25));
-                return s.volume * Math.max(0, Math.min(1, (len - f) / fade)) * duckAt(speech, at + f);
+                return s.volume * Math.max(0, Math.min(1, (len - f) / fade)) * under(at + f);
               }}
             />
           </Sequence>
@@ -188,7 +201,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       })}
       {short && film.transitions !== "none" && plan.scenes.slice(1).map((s) => (
         <Sequence key={`wh-${s.id}`} from={Math.max(0, s.start - 5)} durationInFrames={20}>
-          <Audio src={staticFile(sfxPath("sfx/whoosh.wav"))} volume={(f) => 0.5 * duckAt(speech, s.start - 5 + f)} />
+          <Audio src={staticFile(sfxPath("sfx/whoosh.wav"))} volume={(f) => 0.5 * under(s.start - 5 + f)} />
         </Sequence>
       ))}
       {plan.scenes.flatMap((s) =>

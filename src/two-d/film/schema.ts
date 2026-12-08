@@ -29,6 +29,20 @@ export const LineSchema = z.object({
   en: TranslationSchema.optional(),
   /** Acting note for this one line (both languages), e.g. the narrator quoting a rough bandit. Overrides the speaker style. */
   style: z.string().optional(),
+  /**
+   * Tilawat (owner, 2026-12-08): this line is a qari reciting the ayat (real recording via scripts/tilawat.ts, not TTS,
+   * same audio in both languages). `text` / `en.text` = what the caption shows (transliteration / translation);
+   * the visuals show the Arabic. from/to = seconds inside the recitation (to use one complete phrase of a long ayah).
+   * The player silences sound effects and ambience under it; the narrator does not speak over it.
+   */
+  tilawat: z
+    .object({
+      ref: z.string().regex(/^\d{1,3}:\d{1,3}$/),
+      reciter: z.string().default("ar.alafasy"),
+      from: z.number().min(0).optional(),
+      to: z.number().positive().optional(),
+    })
+    .optional(),
 });
 
 export const FilmSceneSchema = z.object({
@@ -142,6 +156,8 @@ export const FilmSchema = z.object({
 
 export type Film = z.infer<typeof FilmSchema>;
 export type FilmLine = z.infer<typeof LineSchema>;
+/** Speaker id of a tilawat line in the plan (the player silences sound effects under it). */
+export const QARI = "qari";
 
 /** All spoken lines of a scene (legacy narration folded in). */
 export const sceneLines = (scene: Film["scenes"][number]): FilmLine[] =>
@@ -149,8 +165,9 @@ export const sceneLines = (scene: Film["scenes"][number]): FilmLine[] =>
 
 /** A line in one language (English falls back to the main text if missing; the validator flags that). */
 export const localLine = (line: FilmLine, lang: Lang = "ur") => {
-  if (lang === "en" && line.en) return { speaker: line.speaker, text: line.en.text, voiceText: line.en.voiceText ?? line.en.text, style: line.style };
-  return { speaker: line.speaker, text: line.text, voiceText: line.voiceText ?? line.text, style: line.style };
+  const speaker = line.tilawat ? QARI : line.speaker;
+  if (lang === "en" && line.en) return { speaker, text: line.en.text, voiceText: line.en.voiceText ?? line.en.text, style: line.style };
+  return { speaker, text: line.text, voiceText: line.voiceText ?? line.text, style: line.style };
 };
 
 /** Where the voice of a language lives (under public/). "ur" keeps the original folder. */

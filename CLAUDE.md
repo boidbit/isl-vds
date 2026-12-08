@@ -16,7 +16,7 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
   `fast-and-alive` (pace in real seconds: a new picture every 3-5 s with smooth dissolves (owner, 2026-12-04), faster voice, quick puppets, living front
   faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
-  (three.js 3D world + 2D cut-outs, older test), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
+  (three.js 3D world + 2D cut-outs; people from every side with `Puppets3D`: front/back/top walking views), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
   checklist)**, **`blender-world` (animated Blender world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
   every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**.
 - Anything else: answer directly, read only the files you need.
@@ -97,6 +97,9 @@ Details: skill `film-assets` step 0.
 - Dialogue only from the source; animals do not speak. Point out where a script drifts from the Hadith.
 - Show the reference on screen; `source.verified` stays false until the owner checks it (the sunnah.com link).
 - Source text from `npm run hadith -- <collection> <number>` (Bukhari/Muslim, or Sahih/Hasan graded only).
+- **Tilawat (owner, 2026-12-08):** every Quran ayat shown on screen is also recited by a real qari (line with
+  `tilawat`, `scripts/tilawat.ts`, never TTS); no sound effects or narration under it; reciter named in the description.
+  Details: skill `new-film` 3a2.
 
 ## Sounds
 Real recordings only via the `fetch-sfx.yml` workflow / `npm run fetch:sfx` (CC0 Freesound, secret FREESOUND_API_KEY; licences that allow monetised YouTube). Never BBC

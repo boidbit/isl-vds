@@ -23,7 +23,7 @@ SEPARATE = film.get("voice", {}).get("endingsCall") == "separate"
 if os.environ.get("ENDINGS_ONLY") == "1":
     all_lines = ENDS
 else:
-    all_lines = [l for sc in film["scenes"] for l in sc["lines"]] + ([] if SEPARATE else ENDS)
+    all_lines = [l for sc in film["scenes"] for l in sc["lines"] if not l.get("tilawat")] + ([] if SEPARATE else ENDS)  # tilawat = qari recording, not in the take
 texts = [(l.get("voiceText", l["text"]) if lang == "ur" else l["en"].get("voiceText", l["en"]["text"])) for l in all_lines]
 
 

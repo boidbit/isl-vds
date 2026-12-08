@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { FilmSchema, LANGS, PLATFORMS, TimingSchema, lineKey, localLine, outroKey, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
 import { SR, splitAligned, splitByWeight, trim, type Pcm } from "./audio-split";
+import { makeTilawat } from "./tilawat";
 
 const root = join(import.meta.dirname, "..");
 const filmId = process.argv[2];
@@ -195,8 +196,14 @@ const envelope = (pcm: Pcm) => {
 // ------------------------------------------------------------------ plan the calls
 type Entry = { key: string; speaker: string; text: string; style?: string; ending?: boolean };
 const entries: Entry[] = [];
+// tilawat lines (a qari reciting the ayat, real recording) are not sent to Gemini
+const tilawatLines: { key: string; t: NonNullable<Film["scenes"][number]["lines"]>[number]["tilawat"] & object }[] = [];
 film.scenes.forEach((sc) =>
   sceneLines(sc).forEach((raw, i) => {
+    if (raw.tilawat) {
+      tilawatLines.push({ key: lineKey(sc.id, i), t: raw.tilawat });
+      return;
+    }
     const l = localLine(raw, lang);
     entries.push({ key: lineKey(sc.id, i), speaker: l.speaker, text: l.voiceText.trim(), style: l.style });
   }),
@@ -285,6 +292,19 @@ for (const { group, name, lines } of batches) {
     timing.lines[l.key] = { file, seconds: pcm.length / SR, hash, env: envelope(pcm) };
     console.log(`  ✓ ${l.key} ${l.speaker} ${(pcm.length / SR).toFixed(2)}s`);
   });
+}
+
+for (const { key: k, t } of tilawatLines) {
+  const file = `${voiceDir(filmId, lang)}/${k.replace("#", "-")}.wav`;
+  const hash = createHash("sha256").update(JSON.stringify(["tilawat", t])).digest("hex").slice(0, 16);
+  if (previous?.lines[k]?.hash === hash && existsSync(join(root, "public", file))) {
+    timing.lines[k] = previous.lines[k];
+    console.log(`= ${k} tilawat ${t.ref} unchanged`);
+    continue;
+  }
+  const r = await makeTilawat(t.ref, join(root, "public", file), { reciter: t.reciter, from: t.from, to: t.to });
+  timing.lines[k] = { file, seconds: r.seconds, hash, env: [] };
+  console.log(`  ✓ ${k} tilawat ${t.ref} (${r.reciterName}) ${r.seconds.toFixed(2)}s`);
 }
 
 writeFileSync(timingPath, JSON.stringify(timing));

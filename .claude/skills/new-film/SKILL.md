@@ -77,6 +77,16 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
   is the 💬 line of both descriptions.
 - `assets`: every library name the film uses (characters, places, props, `sfx-*`).
 
+## 3a2. Tilawat: every Quran ayat on screen is also recited (owner, 2026-12-08)
+Whenever a film shows a Quran ayat (in the middle, at the end, a Quranic story, anywhere), a qari recites it while the
+Arabic text is on screen: give that moment its own line with `tilawat: { ref: "18:39", reciter: "ar.alafasy",
+from?, to? }` (caption `text` = transliteration, `en.text` = translation; the visuals show the Arabic). voice.ts fetches
+the real recitation (scripts/tilawat.ts, alquran.cloud, 0 Gemini calls, same audio in ur + en); the player silences
+sound effects + ambience under it and the narrator never speaks over it. A long ayah: use one complete phrase with
+from/to (find the times with `npx tsx scripts/tilawat.ts 18:39` + Whisper), never cut mid-word. Never TTS for Quran.
+Put the reciter in both descriptions ("Tilawat: Mishary Rashid Alafasy"). The recording is not CC0: the owner accepted
+the Content ID risk (2026-12-08). Other reciters: `npx tsx scripts/tilawat.ts --reciters`.
+
 ## 3b. Publish text (shown on the videos page with copy buttons)
 `film.json` → `publish.ur` and `publish.en`, each `{ title, alts, description, hashtags }`. **Never reveal the
 ending** (no outcome, no moral answer) in title or description: open a loop the video closes.

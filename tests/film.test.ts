@@ -54,3 +54,14 @@ describe("captions follow the voice", () => {
     assert.ok(c[c.length - 1].to <= 175);
   });
 });
+
+describe("tilawat lines", () => {
+  it("a tilawat line is planned as the qari, in both languages", async () => {
+    const { LineSchema, QARI } = await import("../src/two-d/film/schema");
+    const line = LineSchema.parse({ text: "MashaAllah, la quwwata illa billah", en: { text: "What Allah wills; there is no power except with Allah" }, tilawat: { ref: "18:39", from: 3.1, to: 9.4 } });
+    assert.equal(line.tilawat?.reciter, "ar.alafasy");
+    assert.equal(localLine(line, "ur").speaker, QARI);
+    assert.equal(localLine(line, "en").speaker, QARI);
+    assert.throws(() => LineSchema.parse({ text: "x", tilawat: { ref: "18-39" } }));
+  });
+});

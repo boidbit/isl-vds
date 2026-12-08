@@ -58,7 +58,7 @@ ends = [{"id": f"outro-{p}", "lines": [film["endings"][p]]} for p in ("youtube",
 for sc in film["scenes"] + ends:
     for idx, line in enumerate(sc["lines"]):
         key = f"{sc['id']}#{idx}"
-        if key not in timing["lines"] or key not in asr_all:
+        if key not in timing["lines"] or key not in asr_all or line.get("tilawat"):
             continue
         shown = (line["text"] if lang == "ur" else line["en"]["text"]).split()
         basis = (line.get("voiceText", line["text"]) if lang == "ur" else line["en"].get("voiceText", line["en"]["text"])).split()

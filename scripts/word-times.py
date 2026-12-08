@@ -3,6 +3,7 @@
 # Needs faster-whisper (pip, in a venv in the scratchpad). Words are Whisper's spelling (Devanagari for ur); match
 # them to the script by position/sound. Read with scripts/film-clock.ts.
 import json
+import os
 import subprocess
 import sys
 
@@ -13,9 +14,13 @@ fid, lang = sys.argv[1], sys.argv[2]
 model = sys.argv[3] if len(sys.argv) > 3 else "medium"
 vdir = f"public/voice/{fid}{'-en' if lang == 'en' else ''}"
 timing = json.load(open(f"{vdir}/timing.json"))["lines"]
+_film = json.load(open(f"films/{fid}/film.json")) if os.path.exists(f"films/{fid}/film.json") else {"scenes": []}
+TILAWAT = {f"{sc['id']}#{i}" for sc in _film["scenes"] for i, l in enumerate(sc.get("lines", [])) if l.get("tilawat")}
 m = WhisperModel(model, device="cpu", compute_type="int8")
 out = {}
 for key, v in timing.items():
+    if key in TILAWAT:
+        continue  # qari recitation: no caption word times
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "public/" + v["file"], "-ar", "16000", "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
     audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     segs, _ = m.transcribe(audio, language="hi" if lang == "ur" else "en", word_timestamps=True, condition_on_previous_text=False)
