@@ -45,6 +45,15 @@ export type FrontPose = {
 
 export const FRONT_BASE: FrontPose = { eyeOpen: 1, lookX: 0, lookY: 0, brow: 0, wide: 0, mouth: "neutral", talk: 0, tilt: 0, turn: 0, t: 0, hands: "none", handsUp: 1, holdW: 120 };
 
+/** Face outlines by jaw (front view, head centre 0,0). */
+const JAW = {
+  soft: "M -108 -30 Q -110 -124 0 -126 Q 110 -124 108 -30 Q 108 60 70 104 Q 36 128 0 128 Q -36 128 -70 104 Q -108 60 -108 -30 Z",
+  wide: "M -116 -34 Q -114 -124 0 -126 Q 114 -124 116 -34 L 112 50 Q 104 112 40 124 Q 0 130 -40 124 Q -104 112 -112 50 Z",
+  narrow: "M -96 -30 Q -98 -126 0 -128 Q 98 -126 96 -30 Q 94 60 54 108 Q 24 134 0 134 Q -24 134 -54 108 Q -94 60 -96 -30 Z",
+  pointed: "M -106 -36 Q -106 -124 0 -126 Q 106 -124 106 -36 Q 100 40 56 96 Q 24 136 0 140 Q -24 136 -56 96 Q -100 40 -106 -36 Z",
+  heavy: "M -112 -40 Q -110 -122 0 -124 Q 110 -122 112 -40 L 116 60 Q 112 118 60 128 L -60 128 Q -112 118 -116 60 Z",
+} as const;
+
 const SHAPES = { round: [1, 1], almond: [1.12, 0.78], heavy: [1.05, 0.72], wide: [0.95, 1.2], narrow: [1.15, 0.6] } as const;
 
 type EyeLook = { shape?: keyof typeof SHAPES; iris?: string; pupil?: number; lid?: number; tilt?: number; skin: string };
@@ -131,17 +140,20 @@ export const MusafirFront: React.FC<{
   const arch = bst === "straight" ? -1 : bst === "soft" ? -14 : -8;
   const bw = C.brows ?? 1;
   const width = C.build ?? 1;
+  const lw = C.lips === "wide" ? 1.3 : 1;
+  const lipsEl = () =>
+    C.lips === "full" && !talkO ? <path d={`M ${fx - 16} ${mouthY + 4} Q ${fx} ${mouthY + 18} ${fx + 16} ${mouthY + 4} Z`} fill="#a85a50" opacity={0.6} /> : null;
   const mouthEl = () => {
     if (talkO) return <ellipse cx={fx} cy={mouthY + 2} rx={15} ry={talkO} fill="#6e1f1f" {...st} strokeWidth={4} />;
     switch (p.mouth) {
       case "smile":
-        return <path d={`M ${fx - 22} ${mouthY - 3} Q ${fx} ${mouthY + 18} ${fx + 22} ${mouthY - 3}`} fill="#8b2f2f" {...st} strokeWidth={4} />;
+        return <path d={`M ${fx - 22 * lw} ${mouthY - 3} Q ${fx} ${mouthY + 18} ${fx + 22 * lw} ${mouthY - 3}`} fill="#8b2f2f" {...st} strokeWidth={C.lips === "thin" ? 3 : 4} />;
       case "open":
         return <ellipse cx={fx} cy={mouthY + 2} rx={12} ry={15} fill="#6e1f1f" {...st} strokeWidth={4} />;
       case "sad":
         return <path d={`M ${fx - 18} ${mouthY + 6} Q ${fx} ${mouthY - 6} ${fx + 18} ${mouthY + 6}`} fill="none" {...st} strokeWidth={4} />;
       default:
-        return <path d={`M ${fx - 16} ${mouthY} Q ${fx} ${mouthY + 3} ${fx + 16} ${mouthY}`} fill="none" {...st} strokeWidth={4} />;
+        return <path d={`M ${fx - 16 * lw} ${mouthY} Q ${fx} ${mouthY + 3} ${fx + 16 * lw} ${mouthY}`} fill="none" {...st} strokeWidth={C.lips === "thin" ? 3 : C.lips === "full" ? 5 : 4} />;
     }
   };
   const beard = C.beardLength ?? 1;
@@ -152,15 +164,17 @@ export const MusafirFront: React.FC<{
   // hand targets (raised) and rest (down at the sides, off-frame)
   const handY = (target: number) => target + (1 - up) * 520;
   const head = (
-    <g transform={`translate(0 ${hy}) rotate(${p.tilt})`}>
+    <g transform={`translate(0 ${hy}) rotate(${p.tilt}) scale(${C.faceWidth ?? 1} 1)`}>
       {C.headwear === "scarf" && <path d="M -150 -40 Q -160 -170 0 -178 Q 160 -170 150 -40 Q 150 80 120 130 L -120 130 Q -150 80 -150 -40 Z" fill={C.turbanShade} {...st} />}
       {C.headwear !== "scarf" && (
         <>
-          <ellipse cx={-110 + fx * 0.3} cy={-6} rx={20} ry={30} fill={C.skinShade} {...st} strokeWidth={4} />
-          <ellipse cx={110 + fx * 0.3} cy={-6} rx={20} ry={30} fill={C.skinShade} {...st} strokeWidth={4} />
+          <ellipse cx={-110 + fx * 0.3} cy={-6} rx={20 * (C.ears ?? 1)} ry={30 * (C.ears ?? 1)} fill={C.skinShade} {...st} strokeWidth={4} />
+          <ellipse cx={110 + fx * 0.3} cy={-6} rx={20 * (C.ears ?? 1)} ry={30 * (C.ears ?? 1)} fill={C.skinShade} {...st} strokeWidth={4} />
         </>
       )}
-      {C.face === "long" ? (
+      {C.jaw ? (
+        <path d={JAW[C.jaw]} fill={C.skin} {...st} />
+      ) : C.face === "long" ? (
         <ellipse cx={0} cy={6} rx={98} ry={136} fill={C.skin} {...st} />
       ) : C.face === "round" ? (
         <ellipse cx={0} cy={4} rx={116} ry={118} fill={C.skin} {...st} />
@@ -186,9 +200,9 @@ export const MusafirFront: React.FC<{
       <g fill="none" stroke={OUT} strokeWidth={3} strokeLinecap="round" opacity={0.7}>
         <path d="M -112 -12 q 8 -8 10 6 M 112 -12 q -8 -8 -10 6" />
       </g>
-      {beard > 0 && C.beardStyle !== "goatee" && (
+      {beard > 0 && (C.beardStyle === undefined || C.beardStyle === "full" || C.beardStyle === "long" || C.beardStyle === "boxed") && (
         <g transform={`translate(${fx * 0.6} 0) scale(1 ${0.7 + beard * 0.3})`}>
-          <path d="M -104 0 Q -110 90 -60 128 Q 0 160 60 128 Q 110 90 104 0 Q 92 56 60 70 Q 30 40 0 44 Q -30 40 -60 70 Q -92 56 -104 0 Z" fill={C.beard} {...st} strokeWidth={4} />
+          <path d={C.beardStyle === "long" ? "M -104 0 Q -112 100 -50 150 Q 0 210 50 150 Q 112 100 104 0 Q 92 56 60 70 Q 30 40 0 44 Q -30 40 -60 70 Q -92 56 -104 0 Z" : C.beardStyle === "boxed" ? "M -104 0 Q -108 96 -92 132 L 92 132 Q 108 96 104 0 Q 92 56 60 70 Q 30 40 0 44 Q -30 40 -60 70 Q -92 56 -104 0 Z" : "M -104 0 Q -110 90 -60 128 Q 0 160 60 128 Q 110 90 104 0 Q 92 56 60 70 Q 30 40 0 44 Q -30 40 -60 70 Q -92 56 -104 0 Z"} fill={C.beard} {...st} strokeWidth={4} />
           {C.beardGrey && (
             <>
               <path d="M -60 96 Q -50 116 -36 128" fill="none" stroke="#f1ece4" strokeWidth={6} strokeLinecap="round" />
@@ -204,6 +218,23 @@ export const MusafirFront: React.FC<{
           </g>
         </g>
       )}
+      {beard > 0 && C.beardStyle === "short" && (
+        <g transform={`translate(${fx * 0.6} 0)`}>
+          <path d="M -102 0 Q -104 70 -60 104 Q 0 128 60 104 Q 104 70 102 0 Q 92 46 60 58 Q 30 40 0 44 Q -30 40 -60 58 Q -92 46 -102 0 Z" fill={C.beard} opacity={0.55} />
+          <g fill={C.beard}>
+            {Array.from({ length: 46 }, (_, i) => {
+              const a = (i * 137.5 * Math.PI) / 180;
+              const r = 0.35 + ((i * 53) % 60) / 100;
+              const bx = Math.cos(a) * 88 * r;
+              const by = 60 + Math.abs(Math.sin(a)) * 50 * r;
+              return <circle key={i} cx={bx} cy={by} r={2.4} />;
+            })}
+          </g>
+        </g>
+      )}
+      {beard > 0 && C.beardStyle === "chinstrap" && (
+        <path transform={`translate(${fx * 0.6} 0)`} d="M -104 -6 Q -106 84 -56 118 Q 0 142 56 118 Q 106 84 104 -6 L 92 -6 Q 92 74 50 102 Q 0 122 -50 102 Q -92 74 -92 -6 Z" fill={C.beard} {...st} strokeWidth={3} />
+      )}
       {beard > 0 && C.beardStyle === "goatee" && (
         <path transform={`translate(${fx * 0.6} 0)`} d={`M -40 70 Q -36 ${110 + beard * 30} 0 ${124 + beard * 30} Q 36 ${110 + beard * 30} 40 70 Q 20 82 0 80 Q -20 82 -40 70 Z`} fill={C.beard} {...st} strokeWidth={4} />
       )}
@@ -213,10 +244,32 @@ export const MusafirFront: React.FC<{
           <ellipse cx={64 + fx} cy={34} rx={20} ry={12} fill="#e88a7a" opacity={0.35} />
         </>
       )}
+      {lipsEl()}
       {mouthEl()}
-      {beard > 0 && <path d={`M ${fx - 40} ${mouthY - 8} Q ${fx - 14} ${mouthY - 22} ${fx} ${mouthY - 14} Q ${fx + 14} ${mouthY - 22} ${fx + 40} ${mouthY - 8}`} fill="none" stroke={C.beard} strokeWidth={13} strokeLinecap="round" />}
+      {(() => {
+        const m = C.moustache ?? (beard > 0 ? "full" : "none");
+        if (m === "none") return null;
+        if (m === "thin") return <path d={`M ${fx - 32} ${mouthY - 9} Q ${fx - 12} ${mouthY - 18} ${fx} ${mouthY - 13} Q ${fx + 12} ${mouthY - 18} ${fx + 32} ${mouthY - 9}`} fill="none" stroke={C.beard} strokeWidth={6} strokeLinecap="round" />;
+        if (m === "walrus") return <path d={`M ${fx - 50} ${mouthY + 10} Q ${fx - 46} ${mouthY - 26} ${fx} ${mouthY - 20} Q ${fx + 46} ${mouthY - 26} ${fx + 50} ${mouthY + 10} Q ${fx + 24} ${mouthY - 2} ${fx} ${mouthY + 4} Q ${fx - 24} ${mouthY - 2} ${fx - 50} ${mouthY + 10} Z`} fill={C.beard} {...st} strokeWidth={3} />;
+        if (m === "handlebar") return <path d={`M ${fx - 58} ${mouthY - 30} Q ${fx - 66} ${mouthY - 6} ${fx - 40} ${mouthY - 8} Q ${fx - 14} ${mouthY - 22} ${fx} ${mouthY - 14} Q ${fx + 14} ${mouthY - 22} ${fx + 40} ${mouthY - 8} Q ${fx + 66} ${mouthY - 6} ${fx + 58} ${mouthY - 30}`} fill="none" stroke={C.beard} strokeWidth={10} strokeLinecap="round" />;
+        return <path d={`M ${fx - 40} ${mouthY - 8} Q ${fx - 14} ${mouthY - 22} ${fx} ${mouthY - 14} Q ${fx + 14} ${mouthY - 22} ${fx + 40} ${mouthY - 8}`} fill="none" stroke={C.beard} strokeWidth={13} strokeLinecap="round" />;
+      })()}
       {/* nose */}
-      {C.nose === "big" ? (
+      {C.nose === "button" ? (
+        <g fill="none" stroke={OUT} strokeLinecap="round">
+          <path d={`M ${fx - 12} 14 Q ${fx} 30 ${fx + 12} 14`} strokeWidth={4} />
+          <circle cx={fx - 7} cy={20} r={2.5} fill={OUT} />
+          <circle cx={fx + 7} cy={20} r={2.5} fill={OUT} />
+        </g>
+      ) : C.nose === "broad" ? (
+        <path d={`M ${fx - 6} -20 L ${fx - 10} 10 Q ${fx - 30} 20 ${fx - 22} 30 Q ${fx} 40 ${fx + 22} 30 Q ${fx + 30} 20 ${fx + 10} 10`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      ) : C.nose === "long" ? (
+        <path d={`M ${fx - 2} -34 Q ${fx - 14} 20 ${fx - 10} 36 Q ${fx + 2} 44 ${fx + 14} 34`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      ) : C.nose === "flat" ? (
+        <path d={`M ${fx - 22} 22 Q ${fx - 10} 30 ${fx} 26 Q ${fx + 10} 30 ${fx + 22} 22`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      ) : C.nose === "aquiline" ? (
+        <path d={`M ${fx - 4} -30 Q ${fx - 10} -6 ${fx - 18} 18 Q ${fx - 10} 32 ${fx + 4} 26 Q ${fx + 16} 30 ${fx + 18} 20`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      ) : C.nose === "big" ? (
         <path d={`M ${fx - 6} -24 Q ${fx - 26} 22 ${fx - 14} 30 Q ${fx + 2} 38 ${fx + 20} 28`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
       ) : C.nose === "hook" ? (
         <path d={`M ${fx + 2} -28 Q ${fx - 20} 4 ${fx - 16} 22 Q ${fx - 4} 34 ${fx + 16} 22 Q ${fx + 8} 16 ${fx + 2} 20`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
@@ -225,8 +278,8 @@ export const MusafirFront: React.FC<{
       ) : (
         <path d={`M ${fx - 4} -18 Q ${fx - 16} 18 ${fx - 10} 24 Q ${fx + 2} 30 ${fx + 14} 22`} fill="none" stroke={OUT} strokeWidth={4} strokeLinecap="round" />
       )}
-      <Eye x={-44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={1} />
-      <Eye x={44 + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={-1} />
+      <Eye x={-44 * (C.eyeGap ?? 1) + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={1} />
+      <Eye x={44 * (C.eyeGap ?? 1) + fx} y={-12} p={p} s={es} blind={C.blind ?? 0} look={eyeLook} side={-1} />
       {(C.patches ?? 0) > 0.01 && (
         <g opacity={C.patches} fill="#f3cdb8" stroke="#d9a58a" strokeWidth={3}>
           <path d={`M ${fx - 80} 20 q 20 -18 40 -4 q 10 20 -10 26 q -26 6 -30 -22 Z`} />
@@ -252,8 +305,8 @@ export const MusafirFront: React.FC<{
           <circle cx={-56 + fx} cy={14 + (p.tear ?? 0) * 86} r={2.5} fill="#ffffff" opacity={(p.tear ?? 0) < 0.95 ? 1 : 0} />
         </g>
       )}
-      <path d={`M ${-72 + fx} ${browY + 6} Q ${-48 + fx} ${browY + arch} ${-22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
-      <path d={`M ${72 + fx} ${browY + 6} Q ${48 + fx} ${browY + arch} ${22 + fx} ${browY - browIn}`} fill="none" stroke={C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
+      <path d={`M ${-72 + fx} ${browY + 6} Q ${-48 + fx} ${browY + arch} ${-22 + fx} ${browY - browIn}`} fill="none" stroke={C.hairColor ?? C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
+      <path d={`M ${72 + fx} ${browY + 6} Q ${48 + fx} ${browY + arch} ${22 + fx} ${browY - browIn}`} fill="none" stroke={C.hairColor ?? C.beard} strokeWidth={10 * bw} strokeLinecap="round" />
       {/* painted detail: soft cheek shading + ink wrinkles that grow with age (reference style: bold ink lines on flat colour) */}
       <g fill="none" stroke={C.skinShade} strokeLinecap="round" opacity={0.55} strokeWidth={4}>
         <path d={`M ${fx - 88} 10 l 22 12 M ${fx - 90} 26 l 24 10 M ${fx - 86} 42 l 20 8`} />
@@ -269,6 +322,15 @@ export const MusafirFront: React.FC<{
           <path d={`M ${fx - 70} 56 q 8 18 4 34 M ${fx + 70} 56 q -8 18 -4 34`} opacity={0.6} />
         </g>
       )}
+      {C.cheeks === "high" && <path d={`M ${fx - 92} -4 Q ${fx - 70} 18 ${fx - 50} 16 M ${fx + 92} -4 Q ${fx + 70} 18 ${fx + 50} 16`} fill="none" stroke={C.skinShade} strokeWidth={7} strokeLinecap="round" opacity={0.8} />}
+      {C.cheeks === "hollow" && (
+        <>
+          <ellipse cx={fx - 66} cy={46} rx={18} ry={30} fill={C.skinShade} opacity={0.45} />
+          <ellipse cx={fx + 66} cy={46} rx={18} ry={30} fill={C.skinShade} opacity={0.45} />
+        </>
+      )}
+      {C.mole && <circle cx={fx + C.mole * 56} cy={36} r={5} fill="#4a2a1a" />}
+      {C.scar && <path d={`M ${fx + 30} -66 L ${fx + 52} -26 M ${fx + 36} -56 l 8 -3 M ${fx + 42} -44 l 8 -3`} stroke="#8a4a3a" strokeWidth={4} strokeLinecap="round" opacity={0.8} />}
       {C.headwear === "turban" && (
         <>
           <path d="M -118 -40 Q -130 -168 0 -176 Q 130 -168 118 -40 Q 60 -70 0 -70 Q -60 -70 -118 -40 Z" fill={C.turban} {...st} />
@@ -286,7 +348,7 @@ export const MusafirFront: React.FC<{
           <path
             transform={`translate(0 -70) scale(1 ${0.35 + 0.65 * (C.hair ?? 0)}) translate(0 70)`}
             d="M -110 -20 Q -124 -140 0 -142 Q 124 -140 110 -20 Q 96 -84 40 -92 Q 0 -96 -40 -92 Q -96 -84 -110 -20 Z"
-            fill={C.beard}
+            fill={C.hairColor ?? C.beard}
             opacity={Math.min(1, (C.hair ?? 0) * 1.6)}
             {...st}
           />

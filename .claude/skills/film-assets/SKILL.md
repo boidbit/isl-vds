@@ -27,6 +27,8 @@ the SAME frames coming back. So:
    The narrator voice and the channel's drawing style may stay: that is the brand, not repetition.
 4. Say in the camera plan to the owner what is NEW in this film (set, faces, light, signature moment).
 
+Characters and animals: follow skill `characters` (new makeFace seed per lead, all views, turnaround sheet).
+
 ## 0b. After the film: add its row to `films/LOOKS-LOG.md` and register the new parts.
 
 # Build once, register forever (parts, not finished looks)
@@ -62,7 +64,7 @@ For small props and building blocks (a lamp, a wall, a pot) prefer adding a prop
 ## Views to build (wanted, not there yet)
 Done: `MusafirFront` (front chest-up, `turn` ±1 for 3/4). Still wanted, add as a prop instead of a new puppet:
 1. `Cat2D` / `Dog2D` `view="front"`: face to camera, big eyes, ears, sitting front body (cheap, big impact).
-2. Side-puppet head turn side -> 3/4 -> front inside one shot.
+2. Done 2026-12-08: all views via `MusafirAny` / `Puppets3D` / `AnimalAny` (skill `characters`).
 3. Real vehicles at the right scale: use `Ship` (markab, 2 masts, cabin, oars, gangplank) for any sea journey;
    `Boat` only for a small rowing/fishing boat.
 Keep the look switchable by props (colour, outline weight, texture): see docs/ART_DIRECTION.md "2D look".

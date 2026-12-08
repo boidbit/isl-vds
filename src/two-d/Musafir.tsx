@@ -55,7 +55,7 @@ export type Look = typeof C & {
   beardGrey?: boolean; // white streaks in the beard
   // Variety: so two men never look like the same puppet in other clothes.
   face?: "round" | "long" | "square"; // head shape
-  nose?: "small" | "big" | "hook"; // nose shape (default = medium)
+  nose?: "small" | "big" | "hook" | "button" | "broad" | "long" | "flat" | "aquiline"; // nose shape (default = medium)
   eyes?: number; // eye size scale (1 = default)
   eyeShape?: "round" | "almond" | "heavy" | "wide" | "narrow"; // front-view eye outline (owner 2026-12-04: not everyone with the same round eyes)
   iris?: string; // iris colour
@@ -67,7 +67,18 @@ export type Look = typeof C & {
   build?: number; // body width scale (0.85 thin .. 1.2 broad)
   height?: number; // body height scale (0.9 short .. 1.1 tall)
   age?: number; // 0..1 wrinkles (forehead, eyes)
-  beardStyle?: "full" | "goatee"; // goatee = chin beard only
+  beardStyle?: "full" | "goatee" | "short" | "long" | "chinstrap" | "boxed"; // goatee = chin only, short = trimmed close, long = sufi point, chinstrap = thin strip on the jaw, boxed = square
+  // ---- face variety (owner, 2026-12-08: "hazaron face type hain"): every new character gets his own mix (makeFace in looks/faces.ts)
+  jaw?: "soft" | "wide" | "narrow" | "pointed" | "heavy"; // face outline (overrides face when set)
+  faceWidth?: number; // 0.86..1.14 head width
+  lips?: "thin" | "full" | "wide";
+  moustache?: "none" | "thin" | "full" | "walrus" | "handlebar"; // default: full with a beard, none without
+  ears?: number; // ear size 0.8..1.3
+  eyeGap?: number; // eye spacing 0.85..1.15
+  cheeks?: "flat" | "high" | "hollow"; // cheekbones
+  mole?: -1 | 1; // a mole on the left (-1) / right (1) cheek
+  scar?: boolean; // an old scar through the brow
+  hairColor?: string; // hair + brows (default = beard colour)
   stoop?: number; // degrees of forward stoop (older men)
   // Conditions (animate them by changing the value per frame: healing = going to 0 / hair to 1):
   patches?: number; // 0..1 pale skin patches (leprosy, shown gently)

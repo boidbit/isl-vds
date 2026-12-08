@@ -1,0 +1,90 @@
+// Turnaround sheets (owner, 2026-12-08: "alag alag side save kar"): every character (and animal) from the front,
+// 3/4 front, side, 3/4 back, back and top, in one row, so a look can be checked from all sides before a film uses it.
+// Composition "turnaround": frame N = page N (3 characters per page). Saved as docs/turnarounds/*.jpg with
+//   npx tsx scripts/frame-sheets.ts x --comp turnaround --frames 0,1,2,… --scale 1   (or scripts/turnarounds.ts)
+
+import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { BlurDefs } from "./film/BlurDefs";
+import { makeFace } from "./faces";
+import { LOOKS, type Look } from "./Musafir";
+import { MusafirAny, type ViewInfo } from "./MusafirViews";
+import { ANIMAL_TURNAROUND } from "./library/Animals";
+
+export type TurnRow = { name: string; look: Partial<Look> };
+
+const RICH: Partial<Look> = {
+  robe: "#e8a030", robeShade: "#c4821c", vest: "#1f6a4a", sash: "#8a1f3a", turban: "#f6ecd2", turbanShade: "#dccaa0",
+  beard: "#1a120c", beardLength: 0.6, skin: "#d39a6a", skinShade: "#b47e50", face: "square", nose: "hook", eyes: 0.95, eyeShape: "almond", lid: 0.32,
+  browStyle: "straight", brows: 1.15, build: 1.12, height: 1.04, age: 0.22, iris: "#3a2414",
+};
+const DOST: Partial<Look> = {
+  robe: "#8a7458", robeShade: "#6e5a42", sash: "#4a3a2a", shoulderCloth: "#a89478", turban: "#c4b494", turbanShade: "#a89878",
+  beard: "#5a4632", beardLength: 1.1, beardGrey: true, skin: "#b8805a", skinShade: "#9a6644", face: "long", nose: "big", eyes: 1.06, eyeShape: "round",
+  browStyle: "soft", build: 0.86, height: 0.97, age: 0.55,
+};
+const CLOTHES: Partial<Look>[] = [
+  { robe: "#f2ede2", robeShade: "#d8d0c0", sash: "#6a5a48", headwear: "cap", turban: "#ffffff", turbanShade: "#e2ddd2" },
+  { robe: "#3f6a8c", robeShade: "#30546f", sash: "#e0b04a", vest: "#7a2a2a", headwear: "turban", turban: "#e8e0cc", turbanShade: "#cfc4aa" },
+  { robe: "#6a5a78", robeShade: "#524660", sash: "#3a3040", shawl: "#8a6a4a", headwear: "turban", turban: "#2a2628", turbanShade: "#1a1718" },
+  { robe: "#c9b08a", robeShade: "#ad9470", sash: "#7a3a2a", headwear: "none", turban: "#fff", turbanShade: "#ddd" },
+  { robe: "#5f6b5a", robeShade: "#4b5547", sash: "#8a6446", shoulderCloth: "#c8b48a", headwear: "cap", turban: "#efe6d2", turbanShade: "#d6cbb2" },
+  { robe: "#9ab8d8", robeShade: "#7a98b8", sash: "#6a88a8", headwear: "scarf", turban: "#f4f1ea", turbanShade: "#d8d2c4" },
+];
+
+export const TURN_ROWS: TurnRow[] = [
+  { name: "Do Baagh Wala: maalik", look: RICH },
+  { name: "Do Baagh Wala: dost", look: DOST },
+  { name: "LOOKS.ameer", look: LOOKS.ameer },
+  ...CLOTHES.map((cl, i): TurnRow => {
+    const woman = cl.headwear === "scarf";
+    return { name: `makeFace(${101 + i})${woman ? " (aurat)" : ""}`, look: { ...makeFace(101 + i, { woman, age: [0.3, 0.5, 0.8, 0.25, 0.6, 0.4][i] }), ...cl } };
+  }),
+];
+
+const COLS: { label: string; v: ViewInfo }[] = [
+  { label: "saamne", v: { view: "front", flip: false, turn: 0, next: "front", mixK: 0, squashY: 1, topMix: 0, topAngle: 0 } },
+  { label: "3/4 saamne", v: { view: "front", flip: false, turn: 0.75, next: "front", mixK: 0, squashY: 1, topMix: 0, topAngle: 0 } },
+  { label: "side", v: { view: "side", flip: false, turn: 0, next: "side", mixK: 0, squashY: 1, topMix: 0, topAngle: 0 } },
+  { label: "3/4 peeche", v: { view: "back", flip: false, turn: 0.75, next: "back", mixK: 0, squashY: 1, topMix: 0, topAngle: 0 } },
+  { label: "peeche", v: { view: "back", flip: false, turn: 0, next: "back", mixK: 0, squashY: 1, topMix: 0, topAngle: 0 } },
+  { label: "upar se", v: { view: "top", flip: false, turn: 0, next: "top", mixK: 0, squashY: 1, topMix: 1, topAngle: -90 } },
+];
+
+const PER_PAGE = 3;
+export const turnaroundPages = () => Math.ceil(TURN_ROWS.length / PER_PAGE) + ANIMAL_TURNAROUND.pages;
+
+export const Turnaround: React.FC = () => {
+  const f = useCurrentFrame();
+  const humanPages = Math.ceil(TURN_ROWS.length / PER_PAGE);
+  if (f >= humanPages) return <ANIMAL_TURNAROUND.Page page={f - humanPages} />;
+  const rows = TURN_ROWS.slice(f * PER_PAGE, f * PER_PAGE + PER_PAGE);
+  const W = 1920;
+  const rowH = 1080 / PER_PAGE;
+  const colW = (W - 220) / COLS.length;
+  return (
+    <AbsoluteFill style={{ background: "#efe9dc" }}>
+      <svg width={W} height={1080} viewBox={`0 0 ${W} 1080`}>
+        <BlurDefs />
+        {rows.map((r, i) => (
+          <g key={r.name} transform={`translate(0 ${i * rowH})`}>
+            <rect x={0} y={0} width={W} height={rowH} fill={i % 2 ? "#e6dfcf" : "#efe9dc"} />
+            <text x={20} y={rowH / 2} fontSize={22} fontWeight={700} fill="#3a2a1e" fontFamily="sans-serif">
+              {r.name}
+            </text>
+            {COLS.map((c, j) => (
+              <g key={c.label} transform={`translate(${220 + colW * j + colW / 2} ${rowH - 24})`}>
+                {i === 0 && (
+                  <text x={0} y={-rowH + 46} textAnchor="middle" fontSize={20} fill="#6a5a48" fontFamily="sans-serif">
+                    {c.label}
+                  </text>
+                )}
+                <MusafirAny s={rowH * 0.78} v={c.v} look={r.look} pose={{ time: 0.4, mouth: "neutral", eyeOpen: 1, armF: [8, 12], armB: [6, 12] }} light="r" topDy={-rowH * 0.36} />
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};

@@ -11,6 +11,7 @@ import React from "react";
 import { LINE, OUT } from "./kit";
 import { MusafirFront } from "./FrontFace";
 import { BASE_POSE, Musafir, type Look, type MusafirPose } from "./Musafir";
+import { SideBody } from "./MusafirSide";
 
 export type PuppetView = "side" | "front" | "back" | "top";
 export type ViewInfo = {
@@ -151,7 +152,7 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
 
 /** Back of the head (for the back view), same scale as the side puppet's head. Centre (0, 0). */
 const BackHeadBig: React.FC<{ c: Look; t: number }> = ({ c, t }) => {
-  const hairCol = c.beard;
+  const hairCol = c.hairColor ?? c.beard;
   const flutter = Math.sin(t * 3.2) * 3;
   if (c.headwear === "scarf")
     return (
@@ -175,13 +176,17 @@ const BackHeadBig: React.FC<{ c: Look; t: number }> = ({ c, t }) => {
           <path d={`M ${sd * 46} ${-2} q ${sd * 3} 8 0 15`} fill="none" stroke="#00000044" strokeWidth={2} />
         </g>
       ))}
-      <ellipse cx={0} cy={0} rx={43} ry={49} fill={c.headwear === "none" ? (bald ? c.skin : hairCol) : c.skinShade} {...st} />
+      {/* beard tips peek out past the jaw on both sides (seen from behind) */}
+      {c.beardLength > 0.3 && [-1, 1].map((sd) => <path key={sd} d={`M ${sd * 34} 18 Q ${sd * 46} 40 ${sd * 30} ${44 + c.beardLength * 10} L ${sd * 22} 34 Z`} fill={c.beard} {...st} strokeWidth={2} />)}
+      <ellipse cx={0} cy={0} rx={43} ry={49} fill={bald ? c.skin : (c.hair ?? 1) < 0.1 ? c.skinShade : hairCol} {...st} />
       {bald && <ellipse cx={-12} cy={-24} rx={12} ry={8} fill="#fff" opacity={0.35} />}
       {/* hair: under the turban edge (nape) or a full head of hair, drawn with strands */}
       {c.headwear !== "none" ? (
         <g>
-          <path d="M -40 10 Q -38 34 -22 42 Q 0 48 22 42 Q 38 34 40 10 Q 20 22 0 22 Q -20 22 -40 10 Z" fill={hairCol} opacity={0.9} />
-          <path d="M -30 22 l 2 14 M -18 26 l 1 16 M -6 27 l 0 17 M 6 27 l 0 17 M 18 26 l -1 16 M 30 22 l -2 14" stroke="#00000055" strokeWidth={2} strokeLinecap="round" />
+          {/* hair below the headwear, strands down to a clean nape line; skin of the nape under it */}
+          <path d="M -24 36 Q 0 30 24 36 Q 16 48 0 49 Q -16 48 -24 36 Z" fill={c.skinShade} />
+          <path d="M -34 -10 Q -32 14 -30 30 M -20 -14 Q -18 12 -16 34 M -6 -16 L -6 32 M 8 -16 L 8 32 M 22 -14 Q 20 12 18 34 M 34 -10 Q 32 14 30 30" fill="none" stroke="#00000044" strokeWidth={2.5} strokeLinecap="round" />
+          <path d="M -26 34 Q 0 26 26 34" fill="none" stroke="#00000055" strokeWidth={2} />
         </g>
       ) : (
         !bald && <path d="M -30 -20 Q -20 10 -26 36 M -14 -36 Q -6 4 -12 44 M 0 -42 L 0 46 M 14 -36 Q 6 4 12 44 M 30 -20 Q 20 10 26 36" fill="none" stroke="#00000040" strokeWidth={3} strokeLinecap="round" />
@@ -503,6 +508,8 @@ export const MusafirAny: React.FC<{
   const up = v.topMix < 0.999;
   const top = v.topMix > 0.001;
   const cel = light ? `url(#cel${light === "l" ? "R" : "L"})` : undefined;
+  // props only the old side puppet can draw (hoe, leather sock) keep it; everything else uses the painted profile
+  const legacy = p.hold === "hoe" || p.khuff !== "none" || p.pour;
   return (
     <g>
       {up && (
@@ -514,7 +521,13 @@ export const MusafirAny: React.FC<{
             return (
               <g key={view} opacity={o}>
                 {view === "side" ? (
-                  <Musafir x={0} y={0} scale={k} flip={v.flip} look={c} pose={p} light={light} noShadow={noShadow} holdF={holdF} holdB={holdB} />
+                  legacy ? (
+                    <Musafir x={0} y={0} scale={k} flip={v.flip} look={c} pose={p} light={light} noShadow={noShadow} holdF={holdF} holdB={holdB} />
+                  ) : (
+                    <g filter={cel} transform={`scale(${v.flip ? -k : k} ${k})`}>
+                      <SideBody p={p} c={c} shadeBack={(light ?? "r") === "r" ? !v.flip : v.flip} noShadow={noShadow} holdF={holdF} holdB={holdB} />
+                    </g>
+                  )
                 ) : (
                   <g filter={cel} transform={`scale(${k})`}>
                     <Upright p={p} c={c} towards={view === "front" ? 1 : -1} turn={v.turn} noShadow={noShadow} holdF={holdF} holdB={holdB} light={light} />

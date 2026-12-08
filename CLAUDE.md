@@ -19,6 +19,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   (three.js 3D world + 2D cut-outs; people from every side with `Puppets3D`: front/back/top walking views), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
   checklist)**, **`blender-world` (animated Blender world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
   every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**.
+  **`characters` (owner, 2026-12-08): every person + animal in all views (front/3-4/side/back/top) in one painted
+  style, a new `makeFace` seed per lead (faceKey logged), animals via `Animals.tsx`, turnaround sheet saved in `docs/turnarounds/`.**
 - Anything else: answer directly, read only the files you need.
 
 ## Project map
