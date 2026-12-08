@@ -139,4 +139,3 @@ references: on 2026-12-06 three "new" picks had already been made on other branc
 | Masjid ki safai wali | Bukhari 458 | a poor woman who swept the masjid dies at night, buried without telling anyone; next morning one question: "Why did you not tell me? Show me her grave." | Prophet ﷺ never shown; his words only by the narrator |
 | Kaanton wali daali | Bukhari 652 | everyone steps around a thorny branch; one man moves it and is forgiven | short (30-40 s) (issue "idea: Kaanton Wali Daali") |
 | Sheher ke kinare se daudta aadmi | Quran, Yaseen 36:13-27 | a man runs from the far end of the city: "Ae meri qaum!"; killed (shadow), his last words "Kaash meri qaum jaanti…" | the messengers are never shown, only the townspeople's faces |
-| Haathi jo ruk gaya | Quran, Al-Fil 105 | the great elephant refuses to march on Makkah; the sky fills with small birds carrying stones | the elephant refusing is from the seerah (say tasawwur); no Prophet in it (before his birth) |
