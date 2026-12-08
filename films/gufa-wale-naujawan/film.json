@@ -20,9 +20,35 @@
         "styleEn": "English storyteller with a soft, warm, gentle voice, unhurried natural pace, like telling a story to family at night: a hushed mystery at the start (the coin, the shaking hands), quiet strength when quoting the young men (firm, calm, never shouting), tender and soft in the cave, quiet wonder at the sun, a soft breath of awe at the reveal (309 years), warm and grand at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
       }
     },
-    "maxPause": 0.35
+    "maxPause": 0.28,
+    "tempo": {
+      "ur": 1.18,
+      "en": 1.12
+    }
   },
-  "assets": [],
+  "assets": [
+    "three-kahf-city",
+    "three-kahf-cave",
+    "sfx-city-street",
+    "sfx-coins",
+    "sfx-heartbeat-slow",
+    "sfx-magic-shimmer",
+    "sfx-fire-crackle",
+    "sfx-crowd-murmur",
+    "sfx-crowd-angry",
+    "sfx-sand-thud",
+    "sfx-crowd-gasps",
+    "sfx-breeze",
+    "sfx-crickets",
+    "sfx-step-sand",
+    "sfx-pebbles",
+    "sfx-footsteps-stone",
+    "sfx-cave-drips",
+    "sfx-rain",
+    "sfx-storm-wind",
+    "sfx-birds",
+    "sfx-cloth"
+  ],
   "captionColor": "#f5c64f",
   "scenes": [
     {
@@ -388,15 +414,15 @@
     }
   },
   "thumbnail": {
-    "at": 40,
+    "at": 205,
     "text": {
       "ur": "Ye sikka… kiska?",
       "en": "Whose coin?"
     },
-    "zoom": 1.3,
+    "zoom": 1.15,
     "focus": [
       0.5,
-      0.55
+      0.5
     ]
   },
   "languages": [

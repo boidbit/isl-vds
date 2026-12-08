@@ -7,6 +7,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { BlurDefs } from "./film/BlurDefs";
 import { makeFace } from "./faces";
+import { GUARD as GW_GUARD, HERO as GW_HERO, KEEPER as GW_KEEPER, Y2 as GW_Y2, Y3 as GW_Y3 } from "./films/GufaWaleNaujawanLooks";
 import { LOOKS, type Look } from "./Musafir";
 import { MusafirAny, type ViewInfo } from "./MusafirViews";
 import { ANIMAL_TURNAROUND } from "./library/Animals";
@@ -33,6 +34,11 @@ const CLOTHES: Partial<Look>[] = [
 ];
 
 export const TURN_ROWS: TurnRow[] = [
+  { name: "Gufa Wale: naujawan (hero)", look: GW_HERO },
+  { name: "Gufa Wale: doosra naujawan", look: GW_Y2 },
+  { name: "Gufa Wale: teesra naujawan", look: GW_Y3 },
+  { name: "Gufa Wale: dukaandaar", look: GW_KEEPER },
+  { name: "Gufa Wale: sipahi", look: GW_GUARD },
   { name: "Do Baagh Wala: maalik", look: RICH },
   { name: "Do Baagh Wala: dost", look: DOST },
   { name: "LOOKS.ameer", look: LOOKS.ameer },
