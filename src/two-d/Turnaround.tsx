@@ -11,6 +11,8 @@ import { GUARD as GW_GUARD, HERO as GW_HERO, KEEPER as GW_KEEPER, Y2 as GW_Y2, Y
 import { LOOKS, type Look } from "./Musafir";
 import { MusafirAny, type ViewInfo } from "./MusafirViews";
 import { ANIMAL_TURNAROUND } from "./library/Animals";
+import { ApeTurnaround } from "./library/Bandar";
+import { ELDER as HK_ELDER, SILENT as HK_SILENT, TRICKSTERS as HK_TRICK, WARNERS as HK_WARN, YOUNGER as HK_YOUNGER } from "./films/HafteKiMachhliyanLooks";
 
 export type TurnRow = { name: string; look: Partial<Look> };
 
@@ -34,6 +36,12 @@ const CLOTHES: Partial<Look>[] = [
 ];
 
 export const TURN_ROWS: TurnRow[] = [
+  { name: "Hafte: bada bhai (4201)", look: HK_ELDER },
+  { name: "Hafte: chhota bhai (4202)", look: HK_YOUNGER },
+  { name: "Hafte: chalak (4210)", look: HK_TRICK[0] },
+  { name: "Hafte: rokne wala (4220)", look: HK_WARN[0] },
+  { name: "Hafte: rokne wali (4222)", look: HK_WARN[2] },
+  { name: "Hafte: khamosh (4231)", look: HK_SILENT[1] },
   { name: "Gufa Wale: naujawan (hero)", look: GW_HERO },
   { name: "Gufa Wale: doosra naujawan", look: GW_Y2 },
   { name: "Gufa Wale: teesra naujawan", look: GW_Y3 },
@@ -58,11 +66,16 @@ const COLS: { label: string; v: ViewInfo }[] = [
 ];
 
 const PER_PAGE = 3;
-export const turnaroundPages = () => Math.ceil(TURN_ROWS.length / PER_PAGE) + ANIMAL_TURNAROUND.pages;
+export const turnaroundPages = () => Math.ceil(TURN_ROWS.length / PER_PAGE) + ANIMAL_TURNAROUND.pages + 1;
 
 export const Turnaround: React.FC = () => {
   const f = useCurrentFrame();
   const humanPages = Math.ceil(TURN_ROWS.length / PER_PAGE);
+  if (f >= humanPages + ANIMAL_TURNAROUND.pages) return (
+    <AbsoluteFill>
+      <ApeTurnaround />
+    </AbsoluteFill>
+  );
   if (f >= humanPages) return <ANIMAL_TURNAROUND.Page page={f - humanPages} />;
   const rows = TURN_ROWS.slice(f * PER_PAGE, f * PER_PAGE + PER_PAGE);
   const W = 1920;

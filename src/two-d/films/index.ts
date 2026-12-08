@@ -21,6 +21,8 @@ import jahazJson from "../../../films/jahaz-ka-suraakh/film.json";
 import ekDaanaJson from "../../../films/ek-daana-zyada/film.json";
 import gufaWaleJson from "../../../films/gufa-wale-naujawan/film.json";
 import { gufaWaleNaujawanVisuals } from "./GufaWaleNaujawan";
+import hafteJson from "../../../films/hafte-ki-machhliyan/film.json";
+import { hafteKiMachhliyanVisuals } from "./HafteKiMachhliyan";
 import godiJson from "../../../films/godi-ka-bachcha-bola/film.json";
 import { godiKaBachchaBolaVisuals } from "./GodiKaBachchaBola";
 import { ekDaanaZyadaVisuals } from "./EkDaanaZyada";
@@ -56,6 +58,7 @@ import { ekKhajoorDoBetiyanVisuals } from "./EkKhajoorDoBetiyan";
 
 export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "gufa-wale-naujawan": { film: FilmSchema.parse(gufaWaleJson), visuals: gufaWaleNaujawanVisuals },
+  "hafte-ki-machhliyan": { film: FilmSchema.parse(hafteJson), visuals: hafteKiMachhliyanVisuals },
   "godi-ka-bachcha-bola": { film: FilmSchema.parse(godiJson), visuals: godiKaBachchaBolaVisuals },
   "jahaz-ka-suraakh": { film: FilmSchema.parse(jahazJson), visuals: jahazKaSuraakhVisuals },
   "ek-daana-zyada": { film: FilmSchema.parse(ekDaanaJson), visuals: ekDaanaZyadaVisuals },

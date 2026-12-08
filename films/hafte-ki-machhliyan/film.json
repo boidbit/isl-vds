@@ -22,24 +22,48 @@
       }
     },
     "tempo": {
-      "ur": 1.04,
-      "en": 1.04
+      "ur": 1.16,
+      "en": 1.12
     },
     "maxPause": 0.3,
     "endingsCall": "same"
   },
-  "assets": [],
+  "assets": [
+    "three-sahil",
+    "bandar",
+    "sfx-birds",
+    "sfx-boat-creak",
+    "sfx-breeze",
+    "sfx-cloth",
+    "sfx-coins",
+    "sfx-crickets",
+    "sfx-crowd-gasps",
+    "sfx-crowd-laugh",
+    "sfx-crowd-murmur",
+    "sfx-dig-sand",
+    "sfx-fish-flop",
+    "sfx-heartbeat",
+    "sfx-heartbeat-slow",
+    "sfx-latch",
+    "sfx-monkeys",
+    "sfx-sea-waves",
+    "sfx-seagulls",
+    "sfx-splash",
+    "sfx-step-sand",
+    "sfx-underwater",
+    "sfx-wood-knock"
+  ],
   "captionColor": "#6fe3e0",
   "thumbnail": {
-    "at": 240,
+    "at": 1060,
     "text": {
       "ur": "Sirf Sanichar ko… kyun?",
       "en": "Only on the Sabbath… why?"
     },
-    "zoom": 1.25,
+    "zoom": 1.15,
     "focus": [
       0.5,
-      0.5
+      0.45
     ]
   },
   "languages": [
@@ -113,10 +137,6 @@
     },
     {
       "id": "s5-chalaki",
-      "place": {
-        "ur": "Jumme ki shaam",
-        "en": "Friday evening"
-      },
       "lines": [
         {
           "speaker": "narrator",

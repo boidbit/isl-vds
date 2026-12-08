@@ -86,3 +86,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `crows.mp3` | [crow-chatter.aif](https://freesound.org/people/alienistcog/sounds/125927/) | alienistcog | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `vineyard.mp3` | [PrairieSummer_ambience.wav](https://freesound.org/people/dsebeste/sounds/351609/) | dsebeste | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `phone-typing.mp3` | [TEXT TYPE SEND RECEIVE iPhone.wav](https://freesound.org/people/madcowzack/sounds/686640/) | madcowzack | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `underwater.mp3` | [WATRUndwtr_Underwater Bubble Flow Loop_KOLBYR_FREE SOUNDS](https://freesound.org/people/KolbyRFX/sounds/852478/) | KolbyRFX | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `dig-sand.mp3` | [Digging in wet course sand (raw file)](https://freesound.org/people/f3bbbo/sounds/651294/) | f3bbbo | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `fish-flop.mp3` | [FishFlappingTail.wav](https://freesound.org/people/ramattahatta/sounds/649003/) | ramattahatta | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `monkeys.mp3` | [S01-23_Chimpanzee Chatter.wav](https://freesound.org/people/craigsmith/sounds/675429/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
