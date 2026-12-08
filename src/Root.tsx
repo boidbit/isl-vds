@@ -10,6 +10,7 @@ import { compositionId, PLATFORMS, thumbnailId } from "./two-d/film/schema";
 import { Thumbnail, thumbnailSize } from "./two-d/film/Thumbnail";
 import { DesertGallery } from "./two-d/library/DesertGallery";
 import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
+import { FeelTest3D, FEEL_TEST_FRAMES } from "./three-d/FeelTest3D";
 import { WalkViewsTest, WALK_TEST_FRAMES } from "./three-d/WalkViewsTest";
 import { Turnaround, turnaroundPages } from "./two-d/Turnaround";
 import { MountainGallery } from "./two-d/library/MountainGallery";
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="library-mountain" component={MountainGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="library-desert" component={DesertGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="turnaround" component={Turnaround} durationInFrames={turnaroundPages()} fps={30} width={1920} height={1080} />
+    <Composition id="test-feel-3d" component={FeelTest3D} durationInFrames={FEEL_TEST_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="test-walk-views" component={WalkViewsTest} durationInFrames={WALK_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-3d-qabeela" component={QabeelaTest3D} durationInFrames={TEST3D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ink-style-test" component={InkStyleTest} durationInFrames={INK_TEST_FRAMES} fps={30} width={1080} height={1920} />
