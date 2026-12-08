@@ -13,7 +13,8 @@ AskUserQuestion, recommend one for this story with a reason). Short = story ~44-
 Longer = more scenes and the same rules; the ending part still ~4 s. Never squeeze a story into 50 s by a faster voice
 or cut heart lines (owner, 2026-12-07): recommend the longer format when the story needs it.
 
-**Style (owner, 2026-12-04): ask "Ink ya Blender?" once per new film** (CLAUDE.md "Styles"). Ink = skill `ink-style`
+**Style (owner, 2026-12-04, + Gol-Sir Toon 2026-12-08): ask "Ink, Blender ya Gol-Sir Toon?" once per new film** (CLAUDE.md
+"Styles"). Gol-Sir Toon = skill `golsir-toon` (toon 3D world + round-head 2D people). Ink = skill `ink-style`
 (voice.yml → scenes with the ink kit → its checklist → one contact sheet → render-film). Blender = skill
 `blender-world` + `motion-bar`. Blender order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
 first, one Gemini call per language) → word clock → Blender world + puppets (blender-world steps 3-6) → one contact
