@@ -46,7 +46,7 @@ export const placePuppets = (shot: Shot, actors: Puppet3DActor[], heroMinPx = 23
     const pq = project(cam, [sh[0] + fx, sh[1], sh[2] + fz], w, h);
     const topAngle = (Math.atan2(pq.y - ps.y, pq.x - ps.x) * 180) / Math.PI;
     let v = viewFor(shot.pos, a.at, a.face, q.x - p.x, topAngle);
-    if (a.view) v = { ...v, view: a.view, topMix: a.view === "top" ? 1 : 0 };
+    if (a.view) v = { ...v, view: a.view, next: a.view, mixK: 0, topMix: a.view === "top" ? 1 : 0 };
     let s = p.pxPerM * a.h;
     let sTop = ps.pxPerM * a.h;
     if (a.hero && heroMinPx > 0) {
