@@ -8,8 +8,8 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { CameraRig, mixV, PostFX, project, shotCamera, World3D, type Shot, type V3 } from "./library/World3D";
 import { Army3D, Atmosphere, ConeTents, Dust3D, Flock3D, groundH, MakkahValley, mixLight, Pebbles3D } from "./library/Feel3D";
-import { birdToWorld, BEAK_PEBBLE, CLAW_PEBBLE, HeroBird, HeroPebble, TOON_MORNING, TOON_STORM, ToonClouds } from "./library/Toon3D";
-import { GOL_HEAD_Y, GOL_UNITS, GolSir, ToonDust, type GolLook, type GolPose } from "../two-d/library/GolSir";
+import { birdToWorld, BEAK_PEBBLE, CLAW_PEBBLE, TOON_MORNING, TOON_STORM, ToonClouds } from "./library/Toon3D";
+import { GOL_HEAD_Y, GOL_UNITS, GolSir, ToonBird, ToonDust, type GolLook, type GolPose } from "../two-d/library/GolSir";
 
 const W = 1080;
 const HH = 1920;
@@ -64,10 +64,6 @@ const peb = (f: number): V3 => {
   const t = Math.max(0, Math.min(T_FALL, (f - REL) / FPS));
   return [P0[0] + 4 * t * (1 - t / (2 * T_FALL)), P0[1] - 0.5 * G_EFF * t * t, P0[2]];
 };
-const pebVel = (f: number): V3 => {
-  const t = Math.max(0, Math.min(T_FALL, (f - REL) / FPS));
-  return [4 * (1 - t / T_FALL), -G_EFF * t, 0];
-};
 const IMPACT = on(X_LAND, P0[2]);
 const PB = on(IMPACT[0] + 0.5, IMPACT[2] + 0.45);
 
@@ -87,7 +83,7 @@ const shotAt = (f: number): Shot => {
   }
   if (f < 612) {
     const b = bird(f);
-    const K1: Shot = { pos: add(b, [-0.5, 0.12, -1.1]), at: add(b, [0.15, 0.06, 0]), fov: 40 };
+    const K1: Shot = { pos: add(b, [-0.55, 0.14, -1.5]), at: add(b, [-0.02, 0.03, 0]), fov: 40 };
     const K2: Shot = { pos: add(b, [0.95, 0.12, -0.62]), at: add(birdToWorld(b, BIRD_ROT, BS, BEAK_PEBBLE), [-0.08, 0, 0]), fov: 34 };
     const K3: Shot = { pos: add(b, [0.2, -0.36, -0.55]), at: add(birdToWorld(b, BIRD_ROT, BS, CLAW_PEBBLE(SIDE)), [0, -0.02, 0]), fov: 30 };
     if (f < 541) {
@@ -101,7 +97,7 @@ const shotAt = (f: number): Shot => {
   }
   if (f < 690) {
     const k = io(ck(f, 612, 690));
-    return { pos: [PB[0] - 3.4 + 0.4 * k, PB[1] + 1.05, PB[2] + 1.2 - 0.2 * k], at: [PB[0], PB[1] + 1.15, PB[2]], fov: 40 };
+    return { pos: [PB[0] - 4.4 + 0.4 * k, PB[1] + 1.25, PB[2] + 1.6 - 0.2 * k], at: [PB[0], PB[1] + 0.8, PB[2]], fov: 40 };
   }
   const k = io(ck(f, 700, 824));
   return { pos: [PB[0] + 0.5, PB[1] + 1.3 + 2.2 * k, 199 + 1.5 * k], at: [PB[0] - 0.5, PB[1] + 1.7 - 0.5 * k, 180 - 2 * k], fov: 46 };
@@ -182,11 +178,9 @@ const World: React.FC<{ f: number; shot: Shot }> = ({ f, shot }) => {
       <MakkahValley smooth />
       <ToonClouds c={[0, 0, 170]} tint={darkK(f) * 0.75} west={band(f)} />
       <ConeTents c={[-34, 0, 228]} n={30} r={18} />
-      <Army3D c={[0, 0, 158]} rows={14} cols={26} march={3} t={t} cam={shot.pos} near={f >= 690 ? 9 : 6} toon panic={f >= 690 ? io(ck(f, 690, 800)) : f >= 640 ? 0.12 * ck(f, 640, 690) : 0} />
+      <Army3D c={[0, 0, 158]} rows={14} cols={26} march={3} t={t} cam={shot.pos} near={f >= 690 ? 9 : f >= 612 ? 8.5 : 6} toon panic={f >= 690 ? io(ck(f, 690, 800)) : f >= 640 ? 0.12 * ck(f, 640, 690) : 0} />
       <Flock3D c={inS4 ? [0, 40, 172] : f < 234 ? [-8, 34, 166] : f < 371 ? [4, 18, 166] : [0, 30, 176]} t={t} n={1800} spread={inS4 ? 36 : f < 371 && f >= 234 ? 30 : 50} arrive={flockArrive} dive={f >= 690 ? 0.25 : 0} scale={f >= 234 && f < 371 ? 2.2 : 1.6} />
       {inS4 && <pointLight position={shot.pos} intensity={2.6} distance={6} decay={1} color="#fff0dc" />}
-      {inS4 && <HeroBird p={bird(f)} t={t} rot={BIRD_ROT} s={BS} released={f >= REL} side={SIDE} />}
-      {f >= REL && f < 612 && <HeroPebble p={peb(f)} vel={pebVel(f)} r={0.034} streak={ck(f, REL + 4, REL + 20)} />}
       {f >= 541 && f < 612 && <Pebbles3D c={[IMPACT[0] - 2, IMPACT[1], 170]} t0={546 / FPS} t={t} dur={3.2} n={380} spread={22} />}
       {f >= 612 && f < 690 && <Pebbles3D c={[PB[0] - 3, PB[1], PB[2] - 7]} t0={600 / FPS} t={t} dur={3.5} n={160} spread={14} />}
       {f >= 690 && <Pebbles3D c={[PB[0] - 4, PB[1], 178]} t0={680 / FPS} t={t} dur={5} n={520} spread={30} />}
@@ -212,11 +206,14 @@ const Overlay: React.FC<{ f: number; shot: Shot }> = ({ f, shot }) => {
   // impact + aftermath (S5)
   const imp = project(cam, IMPACT, W, HH);
   const dustK = (f - HIT) / 48;
-  const helmet = f >= 646 && f < 690 ? project(cam, add(IMPACT, [-1.0 * io(ck(f, 646, 686)), 0.12, 0.55 * io(ck(f, 646, 686))]), W, HH) : null;
+  const helmet = f >= 646 && f < 690 ? project(cam, add(IMPACT, [0.4 * io(ck(f, 646, 686)), 0.12, 0.9 * io(ck(f, 646, 686))]), W, HH) : null;
   const spearA = project(cam, add(IMPACT, [-0.6, 0.03, -0.35]), W, HH), spearB = project(cam, add(IMPACT, [1.1, 0.03, 0.25]), W, HH);
-  const pebNow = f >= 612 && f <= HIT ? project(cam, peb(f), W, HH) : null;
-  const pebPrev = f >= 612 && f <= HIT ? project(cam, peb(f - 3), W, HH) : null;
+  const pebNow = f >= REL && f <= HIT ? project(cam, peb(f), W, HH) : null;
+  const pebPrev = f >= REL && f <= HIT ? project(cam, peb(Math.max(REL, f - 3)), W, HH) : null;
+  const pebR = pebNow ? Math.max(8, Math.min(160, pebNow.pxPerM * 0.04)) : 0;
   const fall = f >= 556 && f < 612 ? io(ck(f, 556, 572)) : 0;
+  const bc = f >= 371 && f < 612 ? project(cam, add(bird(f), [0, -0.02, 0]), W, HH) : null;
+  const bAhead = bc ? project(cam, add(bird(f), [0.3, -0.02, 0]), W, HH) : null;
   return (
     <svg width={W} height={HH} viewBox={`0 0 ${W} ${HH}`} style={{ position: "absolute", inset: 0 }}>
       {f >= 650 && f < 690 && (
@@ -225,6 +222,7 @@ const Overlay: React.FC<{ f: number; shot: Shot }> = ({ f, shot }) => {
           <line x1={spearA.x} y1={spearA.y} x2={spearB.x} y2={spearB.y} stroke="#8a5a30" strokeWidth={Math.max(2, spearA.pxPerM * 0.03)} strokeLinecap="round" />
         </g>
       )}
+      {bc && bAhead && bc.inFront && <ToonBird x={bc.x} y={bc.y} s={bc.pxPerM / 5.3} t={f / FPS} flip={bAhead.x < bc.x} released={f >= REL} />}
       {actors.map(({ a, head, s }) => (
         <GolSir key={a.key} x={head.x} y={head.y + GOL_HEAD_Y * s} s={s} look={a.look} pose={a.pose} opacity={a.opacity} />
       ))}
@@ -237,8 +235,15 @@ const Overlay: React.FC<{ f: number; shot: Shot }> = ({ f, shot }) => {
       )}
       {pebNow && pebPrev && pebNow.inFront && (
         <g>
-          <line x1={pebPrev.x} y1={pebPrev.y - 80} x2={pebNow.x} y2={pebNow.y} stroke="#fff3dc" strokeOpacity={0.7} strokeWidth={10} strokeLinecap="round" />
-          <circle cx={pebNow.x} cy={pebNow.y} r={9} fill="#a8502e" stroke="#1c1510" strokeWidth={3} />
+          {(() => {
+            const dx = pebPrev.x - pebNow.x, dy = pebPrev.y - pebNow.y, d = Math.hypot(dx, dy) || 1;
+            const len = Math.min(pebR * 9, d * 3 + (f < 612 ? pebR * 2 : 80)) * ck(f, REL + 2, REL + 12);
+            const ux = dx / d, uy = f < 612 ? dy / d : -1, nx = -uy, ny = ux;
+            const tx = pebNow.x + (f < 612 ? ux : 0) * len, ty = pebNow.y + uy * len;
+            return <path d={`M${pebNow.x + nx * pebR * 0.9} ${pebNow.y + ny * pebR * 0.9} L${tx} ${ty} L${pebNow.x - nx * pebR * 0.9} ${pebNow.y - ny * pebR * 0.9} Z`} fill="#fff3dc" opacity={0.65} />;
+          })()}
+          <ellipse cx={pebNow.x} cy={pebNow.y} rx={pebR} ry={pebR * 0.85} fill="#8c5636" stroke="#1c1510" strokeWidth={Math.max(2.5, pebR * 0.09)} />
+          <circle cx={pebNow.x - pebR * 0.3} cy={pebNow.y - pebR * 0.35} r={pebR * 0.25} fill="#c8946a" />
         </g>
       )}
       {f >= HIT && f < HIT + 5 && <circle cx={imp.x} cy={imp.y - 20} r={40 + (f - HIT) * 50} fill="#fff6dc" opacity={0.55 * (1 - (f - HIT) / 5)} />}

@@ -348,3 +348,57 @@ export const ToonDust: React.FC<{ x: number; y: number; r: number; k: number; se
     </g>
   );
 };
+
+/**
+ * Toon bird (side view, facing right; `flip` faces left), drawn in the GolSir style: blue-black swallow with a pale
+ * belly, forked tail, long flapping wings, a round eye, a clay pebble in the beak and one in each claw.
+ * Units: body ~2.4 long, centre (0, 0); `released` empties the near claw. `s` = px per unit.
+ */
+export const ToonBird: React.FC<{ x: number; y: number; s: number; t: number; flip?: boolean; released?: boolean; beakPebble?: boolean }> = ({ x, y, s, t, flip = false, released = false, beakPebble = true }) => {
+  const flap = Math.sin(t * 16);
+  const wing = (back: boolean) => {
+    const a = (back ? -8 : 0) + flap * (back ? 34 : 42) - 10;
+    return (
+      <g transform={`translate(0.15 -0.32) rotate(${-a}) scale(1 ${0.55 + 0.45 * Math.abs(Math.cos(t * 16))})`}>
+        <path d="M0 0 C-0.5 -0.55 -1.5 -0.85 -2.5 -0.75 C-1.6 -0.45 -0.8 -0.15 -0.15 0.25 Z" fill={back ? "#1c2430" : "#2c3a4e"} stroke={INK} strokeWidth={0.06} strokeLinejoin="round" />
+        {!back && <path d="M-0.4 -0.12 C-1.0 -0.42 -1.6 -0.58 -2.2 -0.64" stroke="#6a86a8" strokeWidth={0.06} fill="none" strokeLinecap="round" />}
+      </g>
+    );
+  };
+  const peb = (cx: number, cy: number, r: number) => (
+    <g>
+      <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.85} fill="#8c5636" stroke={INK} strokeWidth={0.05} />
+      <circle cx={cx - r * 0.3} cy={cy - r * 0.35} r={r * 0.25} fill="#c8946a" />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * (flip ? -1 : 1)} ${s})`}>
+      {wing(true)}
+      {/* tail */}
+      <path d="M-0.9 -0.05 L-1.75 -0.35 L-1.3 -0.02 L-1.8 0.25 Z" fill="#1c2430" stroke={INK} strokeWidth={0.06} strokeLinejoin="round" />
+      {/* legs + claw pebbles */}
+      {[-0.05, 0.2].map((lx, i) => {
+        const empty = i === 1 && released;
+        return (
+          <g key={i}>
+            <path d={`M${lx} 0.3 L${lx + 0.04} ${empty ? 0.5 : 0.56}`} stroke={INK} strokeWidth={0.06} strokeLinecap="round" />
+            {empty ? <path d={`M${lx - 0.04} 0.56 L${lx + 0.04} 0.5 L${lx + 0.13} 0.57`} stroke={INK} strokeWidth={0.05} fill="none" strokeLinecap="round" /> : peb(lx + 0.05, 0.66, 0.13)}
+          </g>
+        );
+      })}
+      {/* body */}
+      <path d="M-1.0 -0.05 C-0.6 -0.45 0.5 -0.5 0.9 -0.28 C1.1 0.05 0.7 0.42 0.1 0.4 C-0.4 0.38 -0.8 0.2 -1.0 -0.05 Z" fill="#2c3a4e" stroke={INK} strokeWidth={0.07} strokeLinejoin="round" />
+      <path d="M-0.6 0.12 C-0.2 0.38 0.5 0.4 0.85 0.12 C0.6 0.36 0.1 0.42 -0.3 0.33 Z" fill="#f0e6d2" />
+      {/* head */}
+      <circle cx={0.88} cy={-0.3} r={0.36} fill="#2c3a4e" stroke={INK} strokeWidth={0.07} />
+      <path d="M0.62 -0.08 C0.8 0.06 1.05 0.04 1.18 -0.14" fill="#b8442e" stroke={INK} strokeWidth={0.04} />
+      <circle cx={1.0} cy={-0.38} r={0.13} fill="#fff" stroke={INK} strokeWidth={0.04} />
+      <circle cx={1.04} cy={-0.38} r={0.065} fill={INK} />
+      <circle cx={1.02} cy={-0.41} r={0.022} fill="#fff" />
+      {/* beak */}
+      <path d="M1.18 -0.32 L1.52 -0.22 L1.17 -0.15 Z" fill="#3a3028" stroke={INK} strokeWidth={0.04} strokeLinejoin="round" />
+      {beakPebble && peb(1.55, -0.2, 0.12)}
+      {wing(false)}
+    </g>
+  );
+};
