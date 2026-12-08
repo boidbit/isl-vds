@@ -859,17 +859,22 @@ export const Elephant3D: React.FC<{ x: number; z: number; y?: number; rot?: numb
           ))}
           {/* eyes with lids */}
           {[-1, 1].map((sd) => (
-            <group key={sd} position={[sd * 0.66, 0.12, -0.55]}>
-              <mesh>
-                <sphereGeometry args={[0.075, 12, 10]} />
-                <meshStandardMaterial color="#1a120c" roughness={0.2} />
+            <group key={sd} position={[sd * 0.6, 0.08, -0.78]}>
+              {/* on the head's surface (it was buried inside the sphere): darker socket, glossy eye, catch-light, lid */}
+              <mesh position={[sd * -0.02, 0, 0.02]} scale={[1, 0.8, 1]}>
+                <sphereGeometry args={[0.15, 14, 10]} />
+                <meshStandardMaterial color="#5e5049" roughness={1} />
               </mesh>
-              <mesh position={[sd * 0.015, 0.02, -0.06]}>
-                <sphereGeometry args={[0.018, 6, 6]} />
+              <mesh>
+                <sphereGeometry args={[0.11, 16, 12]} />
+                <meshStandardMaterial color="#24160c" roughness={0.15} />
+              </mesh>
+              <mesh position={[sd * 0.05, 0.045, -0.06]}>
+                <sphereGeometry args={[0.028, 8, 8]} />
                 <meshBasicMaterial color="#fff6e0" />
               </mesh>
-              <mesh material={skin} position={[0, 0.03 - blink * 0.03, 0]} scale={[1.25, 0.45 + blink * 0.9, 1.25]}>
-                <sphereGeometry args={[0.08, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+              <mesh material={skin} position={[0, 0.04 - blink * 0.04, 0]} scale={[1.2, 0.4 + blink * 0.9, 1.2]}>
+                <sphereGeometry args={[0.12, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
               </mesh>
             </group>
           ))}
@@ -1001,8 +1006,8 @@ export const Flock3D: React.FC<{ c: V3; t: number; n?: number; spread?: number; 
 /** One hero bird (for macros): dark green-black back, pale belly, forked tail, a pebble in the beak and one in each claw. */
 export const Bird3D: React.FC<{ p: V3; t: number; rot?: number; s?: number; pebbles?: boolean }> = ({ p, t, rot = 0, s = 1, pebbles = true }) => {
   const flap = Math.sin(t * 16) * 0.9;
-  const dark = <meshStandardMaterial color="#1e2a26" roughness={0.5} metalness={0.2} />;
-  const peb = <meshStandardMaterial color="#5a2e22" roughness={0.9} />;
+  const dark = <meshStandardMaterial color="#3a4c42" roughness={0.45} metalness={0} />;
+  const peb = <meshStandardMaterial color="#9a4a32" roughness={0.8} />;
   return (
     <group position={p} rotation={[0, rot, 0]} scale={s}>
       <mesh scale={[0.6, 0.55, 1.4]} castShadow>

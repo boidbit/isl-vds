@@ -208,7 +208,7 @@ const HOOK_BELL = sh([6.5, 2.2, 141.5], [0.4, 2.6, 148], 34);
 const HOOK_BELL2 = sh([5.9, 2.1, 142.3], [0.4, 2.4, 148], 30);
 const HOOK_FOOT = sh([-2.7, 0.55, 152.4], [-0.6, 1.3, 120], 42);
 const HOOK_FOOT2 = sh([-2.45, 0.6, 151.8], [-0.6, 1.5, 120], 40);
-const HILL_BACK = sh(add(HILL, [5, 2.6, 9]), [0, 0, 210], 44);
+const HILL_BACK = sh(add(HILL, [2.5, 3.2, -7]), [0, -22, 210], 44); // behind the people on the hill (they face +z, the valley)
 
 const S3A = A("s3-fauj");
 const R7 = LN("s7-replay", 1); // the bell again ("Aur phir… wahi pal")
@@ -227,13 +227,13 @@ const SEGS: Seg[] = [
   { a: A("s2-sana") + 133, b: A("s2-sana") + 253, place: "hall", light: "hall", s0: sh([0, 15, 4], [0, 9, -24], 50), s1: sh([3.2, 2.9, -13.5], [0, 2.6, -24], 42) },
   { a: A("s2-sana") + 253, b: LN("s2-sana", 1), place: "hall", light: "hall", s0: sh([2.4, 2.6, -18], [0, 2.6, -24], 40), s1: sh([2.2, 2.6, -18.6], [0, 2.6, -24], 40), cu: "abraha" },
   { a: LN("s2-sana", 1), b: LN("s2-sana", 1, 141), place: "sanaa", light: "gold", s0: sh([-30, 2.2, 12], [0, 8, -90], 44), s1: sh([-11, 2.0, 2], [0, 8, -90], 44) },
-  { a: LN("s2-sana", 1, 141), b: LN("s2-sana", 2), place: "valley", light: "sunset", s0: sh([14, 2.1, 372], [0, 1.5, 350], 40), s1: sh([10, 2.4, 364], [0, 1.5, 338], 40) },
+  { a: LN("s2-sana", 1, 141), b: LN("s2-sana", 2), place: "valley", light: "sunset", s0: sh([4.5, 1.6, 343.5], [0, 1.4, 350], 40), s1: sh([3.8, 1.55, 341.5], [0, 1.4, 347], 38) },
   { a: LN("s2-sana", 2), b: LN("s2-sana", 2, 131), place: "sanaa", light: "night", s0: sh([7, 1.8, -50], [0, 3, -66], 40), s1: sh([4.5, 1.8, -52.5], [0, 3, -66], 40) },
   { a: LN("s2-sana", 2, 131), b: B("s2-sana"), place: "sanaa", light: "night", s0: sh([4.5, 1.8, -52.5], [0, 3, -66], 40), s1: sh([4.5, 1.8, -52.5], [0, 3, -66], 40), cu: "abraha-oath" },
   // s3 march: tracking beside Mahmood / low under his belly / hawk's-eye montage noon -> sunset -> fires -> dawn
   { a: S3A, b: S3A + 168, place: "valley", light: "noon", s0: sh([8, 2.4, ez(S3A) + 1.5], [0, 2.4, ez(S3A) - 3], 42), s1: sh([8, 2.4, ez(S3A + 168) + 1.5], [0, 2.4, ez(S3A + 168) - 3], 42) },
   { a: S3A + 168, b: LN("s3-fauj", 1), place: "valley", light: "noon", s0: sh([1.6, 0.35, ez(S3A + 168) - 3.2], [0, 3.4, ez(S3A + 168) + 1], 52), s1: sh([1.6, 0.35, ez(S3A + 168) - 3.2], [0, 3.6, ez(LN("s3-fauj", 1)) + 1], 54) },
-  { a: LN("s3-fauj", 1), b: B("s3-fauj"), place: "valley", light: lightMontage, s0: sh([24, 62, 330], [0, 0, 300], 46), s1: sh([12, 56, 300], [0, 0, 280], 46) },
+  { a: LN("s3-fauj", 1), b: B("s3-fauj"), place: "valley", light: lightMontage, s0: sh([26, 40, 352], [0, 0, 322], 46), s1: sh([18, 34, 336], [0, 0, 313], 46) },
   // s4 camels: wide over the hills / riders drive the herd past the lens / Abdul Muttalib at his door / (his CU) / fear in the town
   { a: A("s4-oont"), b: A("s4-oont") + 132, place: "valley", light: "noon", s0: sh([62, 18, 142], [16, 0, 70], 44), s1: sh([54, 15, 130], [16, 0, 70], 44) },
   { a: A("s4-oont") + 132, b: LN("s4-oont", 1), place: "valley", light: "noon", s0: sh([30, 1.2, 104], [18, 1.5, 88], 44), s1: sh([29, 1.25, 107], [18, 1.6, 96], 44) },
@@ -261,8 +261,8 @@ const SEGS: Seg[] = [
   { a: LN("s6-makkah", 1, 106), b: LN("s6-makkah", 2), place: "valley", light: "sunset", s0: sh([10, 4, 42], [0, 2, 0], 44), s1: sh([30, 40, 92], [0, 0, 0], 46) },
   { a: LN("s6-makkah", 2), b: LN("s6-makkah", 2, 90), place: "valley", light: "sunset", s0: sh([3.2, 4.0, 9.5], [2.2, 3.9, 6.1], 30), s1: sh([3.0, 4.0, 9.0], [2.2, 3.9, 6.1], 30), cu: "ring" },
   { a: LN("s6-makkah", 2, 90), b: LN("s6-makkah", 2, 290), place: "valley", light: "sunset", s0: sh([3.2, 4.0, 9.5], [2.2, 3.9, 6.1], 30), s1: sh([3.2, 4.0, 9.5], [2.2, 3.9, 6.1], 30), cu: "am-dua" },
-  { a: LN("s6-makkah", 2, 290), b: LN("s6-makkah", 3), place: "valley", light: (f) => mixLight(LIGHTS.sunset, LIGHTS.night, 0.35 + 0.3 * ck(f, LN("s6-makkah", 2, 290), LN("s6-makkah", 3))), s0: sh([-15, 6, 35], [0, 6, 0], 42), s1: sh([-10.5, 5, 28.5], [0, 6, 0], 42) },
-  { a: LN("s6-makkah", 3), b: B("s6-makkah"), place: "valley", light: "night", s0: HILL_BACK, s1: sh(add(HILL, [3.6, 2.4, 7]), [0, 0, 215], 42) },
+  { a: LN("s6-makkah", 2, 290), b: LN("s6-makkah", 3), place: "valley", light: (f) => mixLight(LIGHTS.sunset, LIGHTS.night, 0.35 + 0.3 * ck(f, LN("s6-makkah", 2, 290), LN("s6-makkah", 3))), s0: sh([-3.5, 2.0, 16], [1.8, 2.8, 6.5], 40), s1: sh([-2.6, 1.9, 14.2], [1.9, 2.8, 6.5], 38) },
+  { a: LN("s6-makkah", 3), b: B("s6-makkah"), place: "valley", light: "night", s0: HILL_BACK, s1: sh(add(HILL, [2, 3, -4.5]), [0, -22, 215], 42) },
   // s7 replay: dawn, the army forms up / soldiers beside him / (the bell again) / the foot, to the end / low orbit / top-down compass / ...he sits again / tilawat crane
   { a: A("s7-replay"), b: A("s7-replay") + 117, place: "valley", light: "dawn", s0: sh([-30, 14, 176], [0, 2, 152], 42), s1: sh([-26, 12, 170], [0, 2, 152], 42) },
   { a: A("s7-replay") + 117, b: R7, place: "valley", light: "dawn", s0: sh([5.5, 1.8, 156.5], [0, 2, 140], 42), s1: sh([5, 1.8, 155], [0, 2.2, 138], 42) },
@@ -280,10 +280,10 @@ const SEGS: Seg[] = [
   { a: LN("s8-parinde", 3), b: LN("s8-parinde", 4), place: "valley", light: "birds", s0: sh([-4.3, 18.15, 150.75], [-5, 18, 150], 34), s1: sh([-4.5, 18.1, 150.6], [-5, 18, 150], 32), cu: "bird" },
   { a: LN("s8-parinde", 4), b: LN("s8-parinde", 5), place: "valley", light: "birds", s0: sh([26, 14, 192], [0, 0, 162], 44), s1: sh([19, 10, 182], [0, 0, 162], 44) },
   { a: LN("s8-parinde", 5), b: LN("s8-parinde", 5, 110), place: "valley", light: "birds", s0: sh([3, 1.4, 172], [0, 1.5, 192], 46), s1: sh([2.4, 1.4, 176], [0, 1.6, 196], 46), whip: true },
-  { a: LN("s8-parinde", 5, 110), b: LN("s8-parinde", 5, 170), place: "valley", light: "birds", s0: HILL_BACK, s1: sh(add(HILL, [4.4, 2.5, 8]), [0, 0, 190], 44) },
+  { a: LN("s8-parinde", 5, 110), b: LN("s8-parinde", 5, 170), place: "valley", light: "birds", s0: HILL_BACK, s1: sh(add(HILL, [2, 3, -4.5]), [0, -22, 190], 44) },
   { a: LN("s8-parinde", 5, 170), b: LN("s8-parinde", 6), place: "valley", light: "birds", s0: HILL_BACK, s1: HILL_BACK, cu: "am-awe" },
   { a: LN("s8-parinde", 6), b: LN("s8-parinde", 6, 68), place: "valley", light: "birds", s0: HILL_BACK, s1: HILL_BACK, cu: "abraha-fear" },
-  { a: LN("s8-parinde", 6, 68), b: B("s8-parinde"), place: "valley", light: "birds", s0: sh([10, 3, 262], [0, 1, 322], 44), s1: sh([8, 3.2, 270], [0, 1, 330], 44) },
+  { a: LN("s8-parinde", 6, 68), b: B("s8-parinde"), place: "valley", light: "birds", s0: sh([3, 1.8, 274], [0, 1.3, 300], 44), s1: sh([2.4, 1.7, 277.5], [0, 1.3, 303], 44) },
   // s9 silence: ground-level push over the chaff / (pebble macro) / tilawat: Mahmood alone in the empty plain / the town comes down, crane to the Kaaba
   { a: A("s9-sannata"), b: A("s9-sannata") + 143, place: "valley", light: (f) => mixLight(LIGHTS.birds, LIGHTS.noon, 0.4 + 0.3 * ck(f, A("s9-sannata"), A("s9-sannata") + 143)), s0: sh([2, 0.5, 186], [0, 0.4, 170], 44), s1: sh([1.5, 0.45, 179], [0, 0.4, 166], 44) },
   { a: A("s9-sannata") + 143, b: LN("s9-sannata", 1), place: "valley", light: (f) => mixLight(LIGHTS.birds, LIGHTS.noon, 0.7), s0: sh([0.62, 0.14, 172.4], [0.4, 0.05, 172], 30), s1: sh([0.56, 0.12, 172.3], [0.4, 0.05, 172], 28) },
@@ -291,7 +291,7 @@ const SEGS: Seg[] = [
   { a: LN("s9-sannata", 2), b: B("s9-sannata"), place: "valley", light: "gold", s0: sh([12, 2, 40], [0, 4, 0], 44), s1: sh([24, 30, 72], [0, 6, 0], 46) },
   // s10 end: golden Makkah, slow orbit / the empty Hudaybiyah valley / the Kaaba at sunset (end line) / the pebble in warm light (question)
   { a: A("s10-anjaam"), b: LN("s10-anjaam", 1), place: "valley", light: "gold", s0: orbit([0, 0, 0], 62, 18, 0.3, 42, 5), s1: orbit([0, 0, 0], 58, 16, 0.85, 42, 5) },
-  { a: LN("s10-anjaam", 1), b: LN("s10-anjaam", 2), place: "valley", light: "gold", s0: sh([15, 2.4, 391], [0, 1.6, 389], 40), s1: sh([11.5, 2, 389.5], [0, 1.4, 387.5], 36) },
+  { a: LN("s10-anjaam", 1), b: LN("s10-anjaam", 2), place: "valley", light: "gold", s0: sh([7, 1.5, 391], [0, 1.2, 391], 40), s1: sh([5.8, 1.3, 390.4], [0, 1.0, 390.4], 38) },
   { a: LN("s10-anjaam", 2), b: LN("s10-anjaam", 3), place: "valley", light: "gold", s0: sh([5, 1.4, 17], [0, 6, 0], 42), s1: sh([3, 2.2, 13], [0, 7, 0], 42) },
   { a: LN("s10-anjaam", 3), b: B("s10-anjaam") + 400, place: "valley", light: "gold", s0: sh([0.66, 0.16, 172.45], [0.4, 0.05, 172], 30), s1: sh([0.58, 0.13, 172.32], [0.4, 0.05, 172], 27) },
 ];
@@ -382,7 +382,13 @@ const ValleyWorld: React.FC<{ f: number }> = ({ f }) => {
       )}
       {night && <Campfires3D c={[0, 0, 240]} t={t} n={320} spread={70} />}
       {fl && <Flock3D c={[-10, 32, 162]} t={t} spread={62} arrive={fl.arrive} dive={fl.dive} />}
-      {segAt(f).cu === "bird" && <Bird3D p={[-5 + (f - LN("s8-parinde", 3)) * 0.004, 18, 150]} t={t} rot={1.9} s={1.4} />}
+      {segAt(f).cu === "bird" && (
+        <>
+          <Bird3D p={[-5 + (f - LN("s8-parinde", 3)) * 0.004, 18, 150]} t={t} rot={1.9} s={1.4} />
+          {/* key light from the camera side so the macro is not a black silhouette */}
+          <pointLight position={[-3.6, 18.7, 151.4]} intensity={9} distance={6} decay={1} color="#ffe2b0" />
+        </>
+      )}
       {id === "s8-parinde" && f >= LN("s8-parinde", 4) && <Pebbles3D c={[0, 0, 170]} t0={LN("s8-parinde", 4, 10) / 30} t={t} dur={12} n={650} spread={46} />}
       {(id === "s9-sannata" || (id === "s10-anjaam" && f >= LN("s10-anjaam", 3))) && (
         <>

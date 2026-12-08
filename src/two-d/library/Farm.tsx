@@ -160,7 +160,7 @@ export const Camel: React.FC<{ x: number; y: number; t: number; s?: number; flip
       <Leg x={-90} top={-230 + dr} len={230 - dr} w={18} fill={shade} swing={sw(Math.PI)} hoof="#8a6a44" />
       <Leg x={90} top={-230 + df} len={230 - df} w={18} fill={shade} swing={sw(0)} hoof="#8a6a44" />
       {kneel > 0.2 && [-110, 105].map((kx) => <ellipse key={kx} cx={kx} cy={-26} rx={46 * Math.min(1, kneel * 1.5)} ry={20} fill={shade} stroke={OUT} strokeWidth={4} />)}
-      <g transform={`translate(0 ${bob}) rotate(${tilt})`}>
+      <g transform={`translate(0 ${bob}) rotate(${tilt} 0 -300)`}>
         <path d="M -150 -300 Q -170 -240 -130 -220" fill="none" stroke={OUT} strokeWidth={8} strokeLinecap="round" transform={`rotate(${Math.sin(t * 2) * 10} -150 -300)`} />
         {/* body + hump */}
         <path d="M -150 -300 Q -150 -340 -100 -350 Q -60 -460 20 -440 Q 80 -420 100 -350 Q 150 -346 160 -300 Q 160 -230 120 -220 Q 0 -206 -120 -222 Q -156 -240 -150 -300 Z" fill={base} {...stroke} />
