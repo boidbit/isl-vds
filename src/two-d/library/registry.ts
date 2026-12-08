@@ -336,4 +336,6 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-dig-sand": { description: "Digging in wet coarse sand", tags: ["sound", "real"], builtFor: "library" },
   "sfx-fish-flop": { description: "Fish flapping its tail", tags: ["sound", "real"], builtFor: "library" },
   "sfx-monkeys": { description: "Monkeys chattering", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-elephant-trumpet": { description: "Elephant Trumpets Growls.flac (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-war-drums": { description: "Tribe Drum Loop (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
