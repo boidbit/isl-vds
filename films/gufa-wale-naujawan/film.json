@@ -53,10 +53,6 @@
   "scenes": [
     {
       "id": "s1-hook",
-      "place": {
-        "ur": "Ek purana sheher",
-        "en": "An old city"
-      },
       "lines": [
         {
           "speaker": "narrator",
@@ -79,6 +75,10 @@
     },
     {
       "id": "s2-buton-ka-sheher",
+      "place": {
+        "ur": "Ek purana sheher",
+        "en": "An old city"
+      },
       "lines": [
         {
           "speaker": "narrator",
