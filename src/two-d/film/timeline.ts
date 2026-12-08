@@ -74,7 +74,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
       const v = film.voice.enabled ? timing?.lines[lineKey(sc.id, i)] : undefined;
       const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
       const planned: PlannedLine = { speaker: l.speaker, text: l.text, from: t, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) , ayat: raw.tilawat ? { arabic: raw.tilawat.arabic, ref: raw.tilawat.ref } : undefined };
-      t += frames + Math.round(GAP_SECONDS * fps);
+      t += frames + Math.round((GAP_SECONDS + (raw.pauseAfter ?? 0)) * fps); // pauseAfter: a held silent beat (owner, 2026-12-08)
       return planned;
     });
     const need = lines.length ? t + Math.round((TAIL_SECONDS - GAP_SECONDS) * fps) : 0;

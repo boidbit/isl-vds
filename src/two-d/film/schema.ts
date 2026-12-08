@@ -35,6 +35,8 @@ export const LineSchema = z.object({
    * the visuals show the Arabic. from/to = seconds inside the recitation (to use one complete phrase of a long ayah).
    * The player silences sound effects and ambience under it; the narrator does not speak over it.
    */
+  /** Seconds of held silence after this line (a beat on a face, e.g. 2 s on Abraha after "mere do sau oont"). */
+  pauseAfter: z.number().min(0).max(4).optional(),
   tilawat: z
     .object({
       ref: z.string().regex(/^\d{1,3}:\d{1,3}$/),
