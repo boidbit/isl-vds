@@ -148,7 +148,8 @@ const grainTex = () =>
     [140, 140],
   );
 
-export const MakkahValley: React.FC = () => {
+/** `smooth` drops the sand grain map (the toon look: clean painted ground at close range). */
+export const MakkahValley: React.FC<{ smooth?: boolean }> = ({ smooth = false }) => {
   const { geo, map } = useMemo(() => {
     const g = new THREE.PlaneGeometry(1700, 1700, 340, 340);
     g.rotateX(-Math.PI / 2);
@@ -173,7 +174,7 @@ export const MakkahValley: React.FC = () => {
   return (
     <>
       <mesh geometry={geo} receiveShadow>
-        <meshStandardMaterial vertexColors map={map} roughness={1} metalness={0} />
+        <meshStandardMaterial vertexColors map={smooth ? null : map} roughness={1} metalness={0} />
       </mesh>
       <ValleyRocks />
     </>
@@ -1101,10 +1102,11 @@ export const Pebbles3D: React.FC<{ c: V3; t0: number; t: number; dur: number; n?
 };
 
 // ------------------------------------------------------------------ the far army (instanced)
-const soldierGeos = () => {
+const soldierGeos = (toon = false) => {
   const body = new THREE.CylinderGeometry(0.2, 0.3, 1.25, 8).translate(0, 0.62, 0);
-  const head = new THREE.SphereGeometry(0.13, 8, 6).translate(0, 1.42, 0);
-  const helm = new THREE.SphereGeometry(0.15, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.46, 0);
+  // toon: the big round head of the GolSir puppets (ToonKankarTest), so far 3D ranks match the near 2D ones
+  const head = new THREE.SphereGeometry(toon ? 0.27 : 0.13, 10, 8).translate(0, toon ? 1.55 : 1.42, 0);
+  const helm = new THREE.SphereGeometry(toon ? 0.29 : 0.15, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, toon ? 1.6 : 1.46, 0);
   const spear = new THREE.CylinderGeometry(0.02, 0.02, 2.7, 4).translate(0.3, 1.35, 0);
   const tip = new THREE.ConeGeometry(0.05, 0.25, 4).translate(0.3, 2.8, 0);
   const shield = new THREE.CylinderGeometry(0.34, 0.34, 0.05, 12).rotateZ(Math.PI / 2).translate(-0.3, 0.95, 0);
@@ -1113,8 +1115,9 @@ const soldierGeos = () => {
 
 /** A block of far soldiers (rows x cols) walking in `face` direction. `march` = metres walked (the film stops it),
  * `panic` 0..1 scatters them back, running. Near soldiers are 2D puppets; these fill the valley behind. */
-export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: number; gap?: number; march: number; panic?: number; t: number; cam?: V3; near?: number }> = ({
+export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: number; gap?: number; march: number; panic?: number; t: number; cam?: V3; near?: number; toon?: boolean }> = ({
   c,
+  toon = false,
   cam,
   near = 12,
   face = 0,
@@ -1127,7 +1130,7 @@ export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: numb
 }) => {
   const n = rows * cols;
   const parts = useMemo(() => {
-    const g = soldierGeos();
+    const g = soldierGeos(toon);
     const mk = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
       const m = new THREE.InstancedMesh(geo, mat, n);
       m.castShadow = true;
@@ -1140,13 +1143,17 @@ export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: numb
     for (let i = 0; i < n; i++) shield.setColorAt(i, C(["#7a3a1e", "#a8783a", "#3a2a1a"][Math.floor(H(i, 132) * 3)]));
     return [
       body,
-      mk(g.head, new THREE.MeshStandardMaterial({ color: "#5a3a26", roughness: 0.8 })),
+      (() => {
+        const head = mk(g.head, new THREE.MeshStandardMaterial({ color: toon ? "#ffffff" : "#5a3a26", roughness: 0.8 }));
+        if (toon) for (let i = 0; i < n; i++) head.setColorAt(i, C(["#f1e2cc", "#d8b088", "#a8744c", "#7c5034"][Math.floor(H(i, 140) * 4)]));
+        return head;
+      })(),
       mk(g.helm, new THREE.MeshStandardMaterial({ color: "#a8783a", metalness: 0.7, roughness: 0.35 })),
       mk(g.spear, new THREE.MeshStandardMaterial({ color: "#6a4a2a", roughness: 0.8 })),
       mk(g.tip, new THREE.MeshStandardMaterial({ color: "#c8c8c8", metalness: 0.8, roughness: 0.3 })),
       shield,
     ];
-  }, [n]);
+  }, [n, toon]);
   const o = useMemo(() => new THREE.Object3D(), []);
   const fx = Math.sin(face), fz = Math.cos(face);
   for (let i = 0; i < n; i++) {
