@@ -1,0 +1,383 @@
+{
+  "id": "haathi-jo-ruk-gaya-short",
+  "title": "Haathi Jo Ruk Gaya",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Quran, Surah Al-Fil 105:1-5 https://quran.com/105",
+      "Sahih Muslim 1355a https://sunnah.com/muslim:1355a"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "maxPause": 0.35,
+    "tempo": {
+      "ur": 1.04,
+      "en": 1.02
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani storyteller with a SOFT, warm, gentle voice, close to the listener like telling a story at night; calm, never loud or harsh, unhurried but flowing (this is a 2-minute Short); a hushed wonder at the start (the elephant sits), cold when he quotes Abraha, quiet awe as the birds come, tender at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller with a SOFT, warm, gentle voice, close to the listener like telling a story at night; calm, never loud or harsh, unhurried but flowing (this is a 2-minute Short); a hushed wonder at the start (the elephant sits), cold when he quotes Abraha, quiet awe as the birds come, tender at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      },
+      "am": {
+        "voice": "Schedar",
+        "style": "Abdul Muttalib, an old, dignified Arab chief: slow, calm, deep but gentle, completely unshaken, quiet certainty in every word",
+        "styleEn": "Abdul Muttalib, an old, dignified Arab chief: slow, calm, deep but gentle, completely unshaken, quiet certainty in every word"
+      }
+    }
+  },
+  "assets": [],
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "thumbnail": {
+    "at": 30,
+    "text": {
+      "ur": "Haathi kyun baitha?",
+      "en": "Why did it kneel?"
+    },
+    "zoom": 1.1,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Quran ki har kahani ke peeche aisa ek raaz hai… aise raaz dekhne ke liye subscribe kijiye.",
+      "voiceText": "क़ुरआन की हर कहानी के पीछे ऐसा एक राज़ है… ऐसे राज़ देखने के लिए सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Every story in the Quran hides a moment like this… subscribe to see the next one."
+      },
+      "style": "warm, friendly"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost kisi badi mushkil ke saamne khud ko akela samajhta hai… use ye video bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त किसी बड़ी मुश्किल के सामने ख़ुद को अकेला समझता है… उसे ये वीडियो भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who feels alone in front of a huge problem… and follow for more."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne ghar walon ke saath share kijiye… bachchon ko Aam-ul-Feel zaroor sunaiye, aur page follow karein.",
+      "voiceText": "ये कहानी अपने घर वालों के साथ शेयर कीजिए… बच्चों को आमुल-फ़ील ज़रूर सुनाइए, और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… tell your children about the Year of the Elephant, and follow the page."
+      },
+      "style": "warm, family"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Makkah saamne tha… aur haathi wahin baith gaya.",
+          "voiceText": "मक्का सामने था… और हाथी वहीं बैठ गया।",
+          "en": {
+            "text": "Makkah was right ahead… and the elephant sat down, right there."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Use Yemen ki taraf moda, to uth khada hua. Makkah ki taraf moda… to phir baith gaya.",
+          "voiceText": "उसे यमन की तरफ़ मोड़ा, तो उठ खड़ा हुआ। मक्का की तरफ़ मोड़ा… तो फिर बैठ गया।",
+          "en": {
+            "text": "Turned towards Yemen, it stood up. Turned towards Makkah… it sat down again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-abraha",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ye Abraha ki fauj thi, Yemen ka hakim. Usne San'a mein sone ka ibadatkhana banwaya, ki Arab Kaaba chhod kar wahan aayein.",
+          "voiceText": "ये अबरहा की फ़ौज थी, यमन का हाकिम। उसने सनआ में सोने का इबादतख़ाना बनवाया, कि अरब काबा छोड़ कर वहाँ आएँ।",
+          "en": {
+            "text": "This was the army of Abraha, ruler of Yemen. He built a golden house of worship in San'a, so the Arabs would leave the Kaaba and come to him."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Arab nahi aaye. To usne qasam khaayi: main Makkah ka Ghar gira dunga.",
+          "voiceText": "अरब नहीं आए। तो उसने क़सम खाई: मैं मक्का का घर गिरा दूँगा।",
+          "en": {
+            "text": "The Arabs did not come. So he swore: I will tear down the House in Makkah."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Hazaaron sipahi… aur sabse aage, sabse bada haathi: Mahmood.",
+          "voiceText": "हज़ारों सिपाही… और सबसे आगे, सबसे बड़ा हाथी: महमूद।",
+          "en": {
+            "text": "Thousands of soldiers… and in front of them all, the biggest elephant: Mahmood."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-oont",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Makkah ke bahar uske sipahi charagahon se oont haank le gaye. Do sau oont, Abdul Muttalib ke.",
+          "voiceText": "मक्का के बाहर उसके सिपाही चरागाहों से ऊँट हाँक ले गए। दो सौ ऊँट, अब्दुल मुत्तलिब के।",
+          "en": {
+            "text": "Outside Makkah his soldiers drove off the grazing camels. Two hundred of them belonged to Abdul Muttalib."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Abdul Muttalib, Makkah ke sardar, akele Abraha ke kheme mein gaye. Abraha takht se utra, aur unke saath zameen par baith gaya.",
+          "voiceText": "अब्दुल मुत्तलिब, मक्का के सरदार, अकेले अबरहा के ख़ेमे में गए। अबरहा तख़्त से उतरा, और उनके साथ ज़मीन पर बैठ गया।",
+          "en": {
+            "text": "Abdul Muttalib, the chief of Makkah, went alone to Abraha's tent. Abraha came down from his throne and sat with him on the ground."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Poocha: kya chahte ho? Abdul Muttalib ne kaha:",
+          "voiceText": "पूछा: क्या चाहते हो? अब्दुल मुत्तलिब ने कहा:",
+          "en": {
+            "text": "He asked: what do you want? Abdul Muttalib said:"
+          }
+        },
+        {
+          "speaker": "am",
+          "text": "Mere do sau oont lauta do.",
+          "voiceText": "मेरे दो सौ ऊँट लौटा दो।",
+          "en": {
+            "text": "Give me back my two hundred camels."
+          },
+          "pauseAfter": 2
+        },
+        {
+          "speaker": "narrator",
+          "text": "Abraha hairaan reh gaya: main tumhara Ghar girane aaya hoon… aur tum oonton ki baat karte ho?",
+          "voiceText": "अबरहा हैरान रह गया: मैं तुम्हारा घर गिराने आया हूँ… और तुम ऊँटों की बात करते हो?",
+          "en": {
+            "text": "Abraha was stunned: I have come to tear down your House… and you talk about camels?"
+          }
+        },
+        {
+          "speaker": "am",
+          "text": "Oonton ka maalik main hoon. Is Ghar ka bhi ek Maalik hai… wo khud iski hifazat karega.",
+          "voiceText": "ऊँटों का मालिक मैं हूँ। इस घर का भी एक मालिक है… वो ख़ुद इसकी हिफ़ाज़त करेगा।",
+          "en": {
+            "text": "I am the owner of the camels. This House has its own Lord… He will protect it Himself."
+          },
+          "pauseAfter": 1.5
+        }
+      ]
+    },
+    {
+      "id": "s4-subah",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Makkah wale pahadon par chadh gaye. Subah Abraha ne haathi ko Makkah ki taraf badhaya…",
+          "voiceText": "मक्का वाले पहाड़ों पर चढ़ गए। सुबह अबरहा ने हाथी को मक्का की तरफ़ बढ़ाया…",
+          "en": {
+            "text": "The people of Makkah climbed into the mountains. In the morning Abraha drove the elephant towards Makkah…"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "…aur Mahmood baith gaya. Sipahiyon ne maara, khencha… wo nahi utha.",
+          "voiceText": "…और महमूद बैठ गया। सिपाहियों ने मारा, खींचा… वो नहीं उठा।",
+          "en": {
+            "text": "…and Mahmood sat down. The soldiers beat him, pulled him… he would not rise."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-parinde",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tab samundar ki taraf se aasmaan kaala hone laga. Hazaaron chhote parinde… har ek ke paas teen kankar: ek chonch mein, do panjon mein.",
+          "voiceText": "तब समुंदर की तरफ़ से आसमान काला होने लगा। हज़ारों छोटे परिंदे… हर एक के पास तीन कंकर: एक चोंच में, दो पंजों में।",
+          "en": {
+            "text": "Then, from the side of the sea, the sky began to darken. Thousands of small birds… each one carrying three pebbles: one in its beak, two in its claws."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur unpar jhund ke jhund parinde bheje.",
+          "en": {
+            "text": "And He sent against them birds in flocks."
+          },
+          "tilawat": {
+            "ref": "105:3",
+            "reciter": "ar.alafasy",
+            "arabic": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Jo unpar pakki mitti ke kankar phenk rahe the.",
+          "en": {
+            "text": "Striking them with stones of baked clay."
+          },
+          "tilawat": {
+            "ref": "105:4",
+            "reciter": "ar.alafasy",
+            "arabic": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir unhe aisa kar diya jaise khaya hua bhoosa.",
+          "en": {
+            "text": "And He made them like eaten straw."
+          },
+          "tilawat": {
+            "ref": "105:5",
+            "reciter": "ar.alafasy",
+            "arabic": "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-anjaam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jis par kankar gira, wo phir na utha. Abraha bhi bhaaga… aur San'a pahunch kar mar gaya.",
+          "voiceText": "जिस पर कंकर गिरा, वो फिर न उठा। अबरहा भी भागा… और सनआ पहुँच कर मर गया।",
+          "en": {
+            "text": "Whoever a pebble struck never rose again. Abraha fled too… and died when he reached San'a."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Sahih Muslim mein hai, Rasoolullah ﷺ ne farmaya: Allah ne Makkah se haathi ko rok diya tha.",
+          "voiceText": "सहीह मुस्लिम में है, रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: अल्लाह ने मक्का से हाथी को रोक दिया था।",
+          "en": {
+            "text": "In Sahih Muslim, the Messenger of Allah ﷺ said: Allah held back the elephant from Makkah."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… apna sabse bada darr kis ke hawale karte hain?",
+          "voiceText": "और आप… अपना सबसे बड़ा डर किस के हवाले करते हैं?",
+          "en": {
+            "text": "And you… who do you hand your biggest fear to?"
+          },
+          "style": "soft, slow"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Makkah saamne tha… aur haathi baith gaya. Uthne se inkaar kyun? 🐘",
+      "alts": [
+        "Kaaba girane nikli duniya ki sabse taaqatwar fauj… phir aasmaan kaala ho gaya",
+        "Yemen ki taraf uthta, Makkah ki taraf baith jaata… ek haathi ka raaz | Surah Al-Fil"
+      ],
+      "description": "Duniya ki sabse taaqatwar fauj Kaaba ko mitane nikli. Sabse aage pahad jaisa haathi… aur Makkah ke saamne wo baith gaya.\n\n💬 Aur aap… apna sabse bada darr kis ke hawale karte hain?\n\n📖 Reference: Quran, Surah Al-Fil 105:1-5 https://quran.com/105\nSahih Muslim 1355a https://sunnah.com/muslim:1355a\nMatlab: Allah ne Makkah se haathiyon ko rok diya.\n🎙️ Tilawat: Mishary Rashid Alafasy\nℹ️ Abraha ka ibadatkhana, haathi ka naam Mahmood, Abdul Muttalib ke oont, aur unki guftagu seerat (Ibn Ishaq) se hain; har parinde ke teen kankar tafseer (Ibn Abbas) se. Chehre, kapde aur jagahen tasawwur par mabni hain.\n\n🔔 Quran aur Hadith ki aisi kahaniyon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#SurahAlFil",
+        "#QuranKiKahani",
+        "#AamUlFeel",
+        "#Kaaba",
+        "#Makkah",
+        "#IslamicCartoon",
+        "#Abraha",
+        "#Seerat"
+      ]
+    },
+    "en": {
+      "title": "Makkah was right ahead… and the elephant knelt. Why? 🐘",
+      "alts": [
+        "The mightiest army marched to destroy the Kaaba… then the sky turned black",
+        "It rose for Yemen and knelt for Makkah… the secret of one elephant | Surah Al-Fil"
+      ],
+      "description": "The mightiest army of its time marched to wipe out the Kaaba. At its front, an elephant like a mountain… and in front of Makkah, it knelt.\n\n💬 And you… who do you hand your biggest fear to?\n\n📖 Reference: Quran, Surah Al-Fil 105:1-5 https://quran.com/105\nSahih Muslim 1355a https://sunnah.com/muslim:1355a\nMeaning: Allah held back the elephants from Makkah.\n🎙️ Recitation: Mishary Rashid Alafasy\nℹ️ Abraha's church, the elephant's name Mahmood, Abdul Muttalib's camels and his words come from the Seerah (Ibn Ishaq); three pebbles per bird from tafsir (Ibn Abbas). Faces, clothes and places are imagined.\n\n🔔 Subscribe for more stories from the Quran and Hadith.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#SurahAlFil",
+        "#QuranStories",
+        "#YearOfTheElephant",
+        "#Kaaba",
+        "#Makkah",
+        "#IslamicCartoon",
+        "#Abraha",
+        "#Seerah"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Makkah saamne tha… aur haathi baith gaya 🐘",
+        "description": "Duniya ki sabse taaqatwar fauj… aur uska sabse bada haathi Makkah ke saamne baith gaya. Kyun?\n\n💬 Aur aap… apna sabse bada darr kis ke hawale karte hain?\n📩 Us dost ko bhejiye jo kisi badi mushkil ke saamne akela hai.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#SurahAlFil",
+          "#QuranKiKahani",
+          "#UrduReels",
+          "#AamUlFeel"
+        ]
+      },
+      "en": {
+        "title": "Makkah was ahead… and the elephant knelt 🐘",
+        "description": "The mightiest army of its time… and its greatest elephant knelt in front of Makkah. Why?\n\n💬 And you… who do you hand your biggest fear to?\n📩 Send this to a friend who feels alone in front of a huge problem.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#SurahAlFil",
+          "#QuranStories",
+          "#MuslimReels",
+          "#YearOfTheElephant"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Haathi jo Makkah ke saamne ruk gaya… ye kahani bachchon ko zaroor sunaiye",
+        "description": "Kaaba ko girane aayi fauj ka sabse bada haathi Makkah ke saamne baith gaya. Phir kya hua?\n\n💬 Aur aap… apna sabse bada darr kis ke hawale karte hain?\n📢 Ghar walon ke saath share kijiye.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranKiKahani",
+          "#SurahAlFil",
+          "#Family",
+          "#BachchonKeLiye"
+        ]
+      },
+      "en": {
+        "title": "The elephant that stopped before Makkah… a story to tell your children",
+        "description": "The greatest elephant of the army sent to destroy the Kaaba knelt in front of Makkah. What happened next?\n\n💬 And you… who do you hand your biggest fear to?\n📢 Share it with your family.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranStories",
+          "#SurahAlFil",
+          "#Family",
+          "#IslamForKids"
+        ]
+      }
+    }
+  }
+}
