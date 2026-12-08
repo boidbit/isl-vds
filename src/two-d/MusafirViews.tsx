@@ -133,8 +133,10 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
         <path d="M -18 6 Q 0 11 18 6" fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} />
       </g>
       {held && <g transform={`translate(${hx} ${hy + 10})`}>{held}</g>}
-      {showHand &&
-        (grip || held ? (
+      {showHand && (
+        // the hand follows the forearm (fingers up when the forearm points up); a forearm seen end-on keeps it hanging
+        <g transform={fl > 18 && !held ? `rotate(${ang < -180 ? ang + 360 : ang} ${hx} ${hy})` : undefined}>
+        {grip || held ? (
           <g>
             <ellipse cx={hx} cy={hy + 12} rx={13 * near} ry={12 * near} fill={c.skin} {...st} />
             <path d={`M ${hx - 8 * near} ${hy + 9 * near} q ${8 * near} 4 ${16 * near} 0`} fill="none" stroke={OUT} strokeWidth={2} strokeLinecap="round" />
@@ -145,7 +147,9 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
             <ellipse cx={hx - side * 11 * near} cy={hy + 12 * near} rx={4.5 * near} ry={8 * near} fill={towards > 0 ? c.skin : c.skinShade} {...st} strokeWidth={2.5} transform={`rotate(${side * 22} ${hx - side * 11 * near} ${hy + 12 * near})`} />
             <path d={`M ${hx - 5 * near} ${hy + 19 * near} l 0 7 M ${hx} ${hy + 20 * near} l 0 7 M ${hx + 5 * near} ${hy + 19 * near} l 0 7`} stroke={OUT} strokeWidth={1.8} strokeLinecap="round" opacity={0.7} />
           </g>
-        ))}
+        )}
+        </g>
+      )}
     </g>
   );
 };

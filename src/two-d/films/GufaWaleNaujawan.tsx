@@ -204,6 +204,11 @@ const faceTo = (from: V3, to: V3): V3 => {
   const n = Math.hypot(d[0], d[2]) || 1;
   return [d[0] / n, 0, d[2] / n];
 };
+// natural arms (front view safe: never a forearm pointing at the lens, which reads as a stump)
+const REST = (f: number, seed: number): Partial<MusafirPose> => ({ armF: [6 + sn(f, 37, seed) * 4, 10 + sn(f, 29, seed) * 4], armB: [-4 + sn(f, 41, seed + 1) * 3, 8 + sn(f, 31, seed) * 3] });
+const CHEST = (f: number, seed: number, amt = 1): Partial<MusafirPose> => ({ armF: [16 + sn(f, 23, seed) * 4 * amt, 116 + sn(f, 17, seed) * 10 * amt], armB: [-4 + sn(f, 41, seed) * 3, 8] });
+const ASTONISHED = (f: number, seed: number, shake = 0): Partial<MusafirPose> => ({ armF: [18 + shake, 112 + sn(f, 19, seed) * 6], armB: [16 - shake, 108 + sn(f, 21, seed) * 6] });
+const DUA_ARMS = (f: number, seed: number): Partial<MusafirPose> => ({ armF: [14 + sn(f, 40, seed) * 2, 124 + sn(f, 33, seed) * 3], armB: [14 + sn(f, 44, seed) * 2, 124 + sn(f, 35, seed) * 3] });
 const BOW = (f: number, seed: number): Partial<MusafirPose> => ({ kneel: 1, lean: 26 + sn(f, 22, seed) * 10, headTilt: 26 + sn(f, 22, seed) * 8, armF: [70, 40], armB: [64, 44] });
 
 const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
@@ -213,8 +218,8 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
   // the shop (hook + replay): the young man at the counter, the shopkeeper behind it; new-city passers-by
   if (f < A("s2-buton-ka-sheher") || inR(f, [M.replay - 10, M.crane + 40])) {
     const shake = Math.sin(f * 2.1) * 3;
-    out.push({ key: "keeper", at: KEEP, face: faceTo(KEEP, BUY), h: 1.72, look: KEEPER, light: "l", to: "hero", pose: pose(f, { armF: [34 + shake, 46], armB: [30 - shake, 50], grip: true, brow: -0.6, mouth: "open", lean: 6, look: -0.2 }, 3) });
-    out.push({ key: "hero", at: BUY, face: faceTo(BUY, KEEP), h: 1.76, look: HERO, hero: true, light: "r", to: "keeper", pose: pose(f, { armF: [34, 40], brow: -0.2, look: 0.3 }, 7) });
+    out.push({ key: "keeper", at: KEEP, face: faceTo(KEEP, BUY), h: 1.72, look: KEEPER, light: "l", to: "hero", pose: pose(f, { armF: [10 + shake, 34 + sn(f, 13) * 6], armB: [8 - shake, 30 + sn(f, 15) * 6], brow: -0.6, mouth: "open", lean: 6, look: -0.2 }, 3) });
+    out.push({ key: "hero", at: BUY, face: faceTo(BUY, KEEP), h: 1.76, look: HERO, hero: true, light: "r", to: "keeper", pose: pose(f, { ...REST(f, 7), brow: -0.2, look: 0.3 }, 7) });
     NEW_FOLK.slice(0, 3).forEach((lk, i) => {
       const k = ((f / 30) * 0.9 + i * 4) % 14;
       out.push({ key: `nf${i}`, at: [-1.6 + i * 1.3, 0, 8 - k * (i % 2 ? 1 : -1) - (i % 2 ? 0 : 14)], face: [0, 0, i % 2 ? -1 : 1], h: 1.66 + i * 0.04, look: lk, light: "r", pose: pose(f, { walk: 0.8, step: f / 5.4 + i, look: -0.4 }, 11 + i) });
@@ -242,14 +247,14 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
       const spots = [PLAZA_STEP[1], PLAZA_STEP[0], PLAZA_STEP[2]].map((p) => mixV([p[0] * 1.6, 0, PLAZA_Z - 6.5], p, up));
       [HERO, Y2, Y3].forEach((lk, i) => {
         const speaking = f >= M.khade && nT > 0.05;
-        out.push({ key: ["hero", "y2", "y3"][i], at: spots[i], face: up > 0.5 ? [0, 0, 1] : faceTo(spots[i], IDOL_AT), h: [1.76, 1.8, 1.72][i], look: lk, hero: i === 0, light: "r", pose: pose(f, { walk: up > 0 && up < 1 ? 0.7 : 0, step: f / 5 + i, brow: 0.1, mouth: speaking && i === 0 ? "open" : "neutral", talk: i === 0 ? nT : 0, armF: i === 0 && speaking ? [90 + sn(f, 9) * 20, 20] : [10, 12], look: 0 }, 40 + i) });
+        out.push({ key: ["hero", "y2", "y3"][i], at: spots[i], face: up > 0.5 ? [0, 0, 1] : faceTo(spots[i], IDOL_AT), h: [1.76, 1.8, 1.72][i], look: lk, hero: i === 0, light: "r", pose: pose(f, { walk: up > 0 && up < 1 ? 0.7 : 0, step: f / 5 + i, brow: 0.1, mouth: speaking && i === 0 ? "open" : "neutral", talk: i === 0 ? nT : 0, ...(i === 0 && speaking ? CHEST(f, 40) : REST(f, 40 + i)), look: 0 }, 40 + i) });
       });
-      if (f >= M.khade) out.push({ key: "guard", at: [1.6, 0, TEMPLE_Z + 8.6], face: faceTo([1.6, 0, TEMPLE_Z + 8.6], PLAZA_STEP[1]), h: 1.84, look: GUARD, light: "r", to: "hero", pose: pose(f, { brow: -1, armF: [30, 50], armB: [20, 60], grip: true }, 31) });
+      if (f >= M.khade) out.push({ key: "guard", at: [1.6, 0, TEMPLE_Z + 8.6], face: faceTo([1.6, 0, TEMPLE_Z + 8.6], PLAZA_STEP[1]), h: 1.84, look: GUARD, light: "r", to: "hero", pose: pose(f, { brow: -1, ...REST(f, 31) }, 31) });
     }
     return out;
   }
   if (id === "s4-hijrat" && f < M.path) {
-    ALLEY.forEach((p, i) => out.push({ key: ["hero", "y2", "y3"][i], at: p, face: faceTo(p, ALLEY[(i + 1) % 3]), h: [1.76, 1.8, 1.72][i], look: [HERO, Y2, Y3][i], hero: i === 0, light: "l", pose: pose(f, { lean: 12, headTilt: 10, brow: -0.3, mouth: i === 0 && nT > 0.05 ? "open" : "neutral", talk: i === 0 ? nT : 0, armF: i === 1 && f > at("s4-hijrat", 0, 0.6) ? [100, 0] : [20, 40] }, 50 + i) }));
+    ALLEY.forEach((p, i) => out.push({ key: ["hero", "y2", "y3"][i], at: p, face: faceTo(p, ALLEY[(i + 1) % 3]), h: [1.76, 1.8, 1.72][i], look: [HERO, Y2, Y3][i], hero: i === 0, light: "l", pose: pose(f, { lean: 12, headTilt: 10, brow: -0.3, mouth: i === 0 && nT > 0.05 ? "open" : "neutral", talk: i === 0 ? nT : 0, ...(i === 1 && f > at("s4-hijrat", 0, 0.6) ? { armF: [100, 0] as [number, number] } : REST(f, 50 + i)) }, 50 + i) }));
     return out;
   }
   if ((id === "s4-hijrat" && f >= M.path) || (id === "s5-gufa" && f < M.duaIn)) {
@@ -265,7 +270,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     return out;
   }
   if (id === "s5-gufa" && f < M.neend) {
-    DUA.forEach((p, i) => out.push({ key: ["hero", "y2", "y3"][i], at: p, face: [0, 0, 1], h: [1.76, 1.8, 1.72][i], look: [HERO, Y2, Y3][i], hero: i === 0, light: "r", sit: true, pose: pose(f, { kneel: 1, armF: [118 + sn(f, 30, i) * 3, -40], armB: [112 + sn(f, 30, i) * 3, -40], headTilt: -8, eyeOpen: 0.15, brow: -0.2 }, 70 + i) }));
+    DUA.forEach((p, i) => out.push({ key: ["hero", "y2", "y3"][i], at: p, face: [0, 0, 1], h: [1.76, 1.8, 1.72][i], look: [HERO, Y2, Y3][i], hero: i === 0, light: "r", sit: true, pose: pose(f, { kneel: 1, ...DUA_ARMS(f, i), headTilt: -8, eyeOpen: 0.15, brow: -0.2 }, 70 + i) }));
     return out;
   }
   if (inR(f, [A("s8-jaag"), M.goOut + 60])) {
@@ -274,7 +279,7 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     SLEEPERS.forEach((s, i) => {
       const p: V3 = i === 0 && leave > 0 ? mixV([s.at[0], 0, s.at[2] + 0.6], CAVE(0, 0.5), leave) : [s.at[0], 0, s.at[2] + 0.6];
       const face: V3 = i === 0 && leave > 0 ? [0, 0, 1] : faceTo(p, SLEEPERS[(i + 1) % 3].at);
-      out.push({ key: ["hero", "y2", "y3"][i], at: p, face, h: [1.76, 1.8, 1.72][i], look: s.look, hero: i === 0, light: "r", sit: !(i === 0 && leave > 0), to: i === 0 && leave > 0 ? undefined : ["y2", "y3", "hero"][i], pose: pose(f, i === 0 && leave > 0 ? { walk: 0.8, step: f / 5.2 } : { kneel: 1, brow: 0.2, headTilt: 4, mouth: nT > 0.05 && i === 1 ? "open" : "neutral", talk: i === 1 ? nT : 0 }, 80 + i) });
+      out.push({ key: ["hero", "y2", "y3"][i], at: p, face, h: [1.76, 1.8, 1.72][i], look: s.look, hero: i === 0, light: "r", sit: !(i === 0 && leave > 0), to: i === 0 && leave > 0 ? undefined : ["y2", "y3", "hero"][i], pose: pose(f, i === 0 && leave > 0 ? { walk: 0.8, step: f / 5.2 } : { kneel: 1, brow: 0.2, headTilt: 4, mouth: nT > 0.05 && i === 1 ? "open" : "neutral", talk: i === 1 ? nT : 0, ...(i === 1 && nT > 0.05 ? CHEST(f, 81) : REST(f, 80 + i)) }, 80 + i) });
     });
     return out;
   }
@@ -284,17 +289,17 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
     out.push({ key: "hero", at: p, face: [0.15, 0, -1], h: 1.76, look: HERO, hero: true, light: "r", pose: pose(f, { walk: 0.7, step: f / 5.6, look: sn(f, 18), brow: -0.5, headTilt: -4 }, 90) });
     NEW_FOLK.forEach((lk, i) => {
       const q: V3 = [i % 2 ? -2.6 : 2.9, 0, 6.5 - i * 1.7];
-      out.push({ key: `nf${i}`, at: q, face: faceTo(q, p), h: 1.62 + (i % 3) * 0.06, look: lk, light: "r", to: "hero", pose: pose(f, { brow: 0.4, look: 0.5 }, 91 + i) });
+      out.push({ key: `nf${i}`, at: q, face: faceTo(q, p), h: 1.62 + (i % 3) * 0.06, look: lk, light: "r", to: "hero", pose: pose(f, { brow: 0.4, look: 0.5, ...REST(f, 91 + i) }, 91 + i) });
     });
     return out;
   }
   if (id === "s10-raaz" && f < M.pilgrims) {
     const c: V3 = [0, 0, PLAZA_Z + 4];
-    out.push({ key: "hero", at: c, face: [0.4, 0, 1], h: 1.76, look: HERO, hero: true, light: "r", pose: pose(f, { armF: [80, 10], brow: 0.2, mouth: "neutral" }, 95) });
+    out.push({ key: "hero", at: c, face: [0.4, 0, 1], h: 1.76, look: HERO, hero: true, light: "r", pose: pose(f, { ...CHEST(f, 95, 0.5), brow: 0.2, mouth: "neutral" }, 95) });
     [...NEW_FOLK, KEEPER].forEach((lk, i) => {
       const a = 0.4 + i * 0.85;
       const q: V3 = [Math.sin(a) * 2.2, 0, c[2] + Math.cos(a) * 2.2];
-      out.push({ key: `nf${i}`, at: q, face: faceTo(q, c), h: 1.64 + (i % 3) * 0.06, look: lk, light: "r", to: "hero", pose: pose(f, { brow: 0.6, mouth: i % 2 ? "open" : "smile", armF: i % 3 === 0 ? [90, 20] : [10, 20] }, 96 + i) });
+      out.push({ key: `nf${i}`, at: q, face: faceTo(q, c), h: 1.64 + (i % 3) * 0.06, look: lk, light: "r", to: "hero", pose: pose(f, { brow: 0.6, mouth: i % 2 ? "open" : "smile", ...(i % 3 === 0 ? ASTONISHED(f, 96 + i) : REST(f, 96 + i)) }, 96 + i) });
     });
     return out;
   }
