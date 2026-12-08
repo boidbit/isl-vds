@@ -66,7 +66,7 @@ const on = (x: number, z: number): V3 => [x, gy(x, z), z];
 
 // ------------------------------------------------------------------ people (new faces, makeFace seeds 4301+)
 /** Abraha: Abyssinian ruler of Yemen, dark skin, black beard, black robe, gold vest and turban, red shawl. */
-const ABRAHA: Partial<Look> = {
+export const ABRAHA: Partial<Look> = {
   ...makeFace(4301, { age: 0.5 }),
   skin: "#6a4430",
   skinShade: "#523222",
@@ -85,7 +85,7 @@ const ABRAHA: Partial<Look> = {
   browStyle: "angry",
 };
 /** Abdul Muttalib: tall and upright, black-grey henna beard, cream robe, crimson Yemeni shawl, white turban. */
-const AM: Partial<Look> = {
+export const AM: Partial<Look> = {
   ...makeFace(4302, { age: 0.62 }),
   robe: "#efe6d2",
   robeShade: "#d4c8b0",
@@ -99,7 +99,7 @@ const AM: Partial<Look> = {
   build: 1.05,
   height: 1.1,
 };
-const SOLDIERS: Partial<Look>[] = [0, 1, 2, 3, 4, 5].map((i) => ({
+export const SOLDIERS: Partial<Look>[] = [0, 1, 2, 3, 4, 5].map((i) => ({
   ...makeFace(4310 + i, { age: 0.3 + (i % 3) * 0.12 }),
   skin: ["#5a3a28", "#6e4a32", "#4a3020", "#7a5236", "#5e3e2a", "#684430"][i],
   skinShade: ["#46301e", "#583a26", "#3a2418", "#62422a", "#4a3020", "#523422"][i],
@@ -111,7 +111,7 @@ const SOLDIERS: Partial<Look>[] = [0, 1, 2, 3, 4, 5].map((i) => ({
   turban: ["#a8783a", "#efe6d4", "#3a2a1a", "#a8783a", "#efe6d4", "#7a2a1a"][i],
   turbanShade: ["#86602e", "#d4c8b0", "#24180f", "#86602e", "#d4c8b0", "#5a1e12"][i],
 }));
-const MAKKANS: Partial<Look>[] = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+export const MAKKANS: Partial<Look>[] = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
   const woman = i === 1 || i === 4 || i === 6;
   const child = i === 3 || i === 7;
   return {
@@ -191,7 +191,7 @@ const eleAt = (f: number): Ele => {
 };
 
 // ------------------------------------------------------------------ shots
-type Seg = { a: number; b: number; place: Place; light: LightName | ((f: number) => Light); s0: Shot; s1: Shot; cu?: string; whip?: boolean };
+type Seg = { a: number; b: number; place: Place; light: LightName | ((f: number) => Light); s0: Shot; s1: Shot; cu?: string; whip?: boolean; noAct?: boolean };
 const lightMontage = (f: number): Light => {
   const k = ck(f, LN("s3-fauj", 1), B("s3-fauj")) * 3;
   const seq = [LIGHTS.noon, LIGHTS.sunset, LIGHTS.night, LIGHTS.dawn];
@@ -204,8 +204,8 @@ const eleShot = (f: number, off: V3, look: V3, fov = 42): Shot => {
 };
 const orbit = (c: V3, r: number, y: number, a: number, fov = 42, lookY = 1.5): Shot => sh([c[0] + Math.sin(a) * r, c[1] + y, c[2] + Math.cos(a) * r], [c[0], c[1] + lookY, c[2]], fov);
 
-const HOOK_BELL = sh([2.3, 2.95, 146.0], [0.35, 2.55, 147.7], 26);
-const HOOK_BELL2 = sh([2.0, 2.85, 145.9], [0.3, 2.45, 147.7], 24);
+const HOOK_BELL = sh([6.5, 2.2, 141.5], [0.4, 2.6, 148], 34);
+const HOOK_BELL2 = sh([5.9, 2.1, 142.3], [0.4, 2.4, 148], 30);
 const HOOK_FOOT = sh([-2.7, 0.55, 152.4], [-0.6, 1.3, 120], 42);
 const HOOK_FOOT2 = sh([-2.45, 0.6, 151.8], [-0.6, 1.5, 120], 40);
 const HILL_BACK = sh(add(HILL, [5, 2.6, 9]), [0, 0, 210], 44);
@@ -216,8 +216,8 @@ const C7 = LN("s7-replay", 2, 140); // the compass: turned to Yemen he rises, ba
 const ez = (f: number) => 330 - (f - S3A) * 0.045;
 const SEGS: Seg[] = [
   // s1 hook: bell macro / the foot frozen, Makkah far / the army stops / turned to Yemen he rises / turned back (cut) / tilawat crane
-  { a: 0, b: 62, place: "valley", light: "dawn", s0: HOOK_BELL, s1: HOOK_BELL2 },
-  { a: 62, b: LN("s1-hook", 1), place: "valley", light: "dawn", s0: HOOK_FOOT, s1: HOOK_FOOT2 },
+  { a: 0, b: 62, place: "valley", light: "dawn", s0: HOOK_BELL, s1: HOOK_BELL2, noAct: true },
+  { a: 62, b: LN("s1-hook", 1), place: "valley", light: "dawn", s0: HOOK_FOOT, s1: HOOK_FOOT2, noAct: true },
   { a: LN("s1-hook", 1), b: LN("s1-hook", 1, 80), place: "valley", light: "dawn", s0: sh([34, 11, 177], [0, 2, 160], 40), s1: sh([29, 9.5, 171], [0, 2, 158], 40) },
   { a: LN("s1-hook", 1, 80), b: LN("s1-hook", 1, 190), place: "valley", light: "dawn", s0: sh([9, 27, 160], [0, 0, 151], 42), s1: sh([6.5, 24, 157.5], [0, 0, 151.5], 42) },
   { a: LN("s1-hook", 1, 190), b: LN("s1-hook", 2), place: "valley", light: "dawn", s0: sh([1.8, 4.4, 157.5], [0, 2.6, 100], 40), s1: sh([1.5, 4.2, 156.6], [0, 2.4, 100], 38) },
@@ -266,8 +266,8 @@ const SEGS: Seg[] = [
   // s7 replay: dawn, the army forms up / soldiers beside him / (the bell again) / the foot, to the end / low orbit / top-down compass / ...he sits again / tilawat crane
   { a: A("s7-replay"), b: A("s7-replay") + 117, place: "valley", light: "dawn", s0: sh([-30, 14, 176], [0, 2, 152], 42), s1: sh([-26, 12, 170], [0, 2, 152], 42) },
   { a: A("s7-replay") + 117, b: R7, place: "valley", light: "dawn", s0: sh([5.5, 1.8, 156.5], [0, 2, 140], 42), s1: sh([5, 1.8, 155], [0, 2.2, 138], 42) },
-  { a: R7, b: R7 + 62, place: "valley", light: "dawn", s0: HOOK_BELL, s1: HOOK_BELL2 },
-  { a: R7 + 62, b: R7 + 120, place: "valley", light: "dawn", s0: HOOK_FOOT, s1: HOOK_FOOT2 },
+  { a: R7, b: R7 + 62, place: "valley", light: "dawn", s0: HOOK_BELL, s1: HOOK_BELL2, noAct: true },
+  { a: R7 + 62, b: R7 + 120, place: "valley", light: "dawn", s0: HOOK_FOOT, s1: HOOK_FOOT2, noAct: true },
   { a: R7 + 120, b: C7, place: "valley", light: "dawn", s0: orbit(ELE0, 8, 1.0, -0.9, 42, 1.6), s1: orbit(ELE0, 7.5, 1.1, 0.3, 42, 1.6) },
   { a: C7, b: LN("s7-replay", 3), place: "valley", light: "dawn", s0: sh([0.5, 30, 151.6], [0, 0, 150.5], 44), s1: sh([0.4, 28, 151.4], [0, 0, 150.5], 44) },
   { a: LN("s7-replay", 3), b: LN("s7-replay", 4), place: "valley", light: "dawn", s0: sh([0.4, 0.9, 141.5], [0, 2, 150], 44), s1: sh([0.3, 0.95, 142.2], [0, 1.9, 150], 44) },
@@ -291,8 +291,8 @@ const SEGS: Seg[] = [
   { a: LN("s9-sannata", 2), b: B("s9-sannata"), place: "valley", light: "gold", s0: sh([12, 2, 40], [0, 4, 0], 44), s1: sh([24, 30, 72], [0, 6, 0], 46) },
   // s10 end: golden Makkah, slow orbit / the empty Hudaybiyah valley / the Kaaba at sunset (end line) / the pebble in warm light (question)
   { a: A("s10-anjaam"), b: LN("s10-anjaam", 1), place: "valley", light: "gold", s0: orbit([0, 0, 0], 62, 18, 0.3, 42, 5), s1: orbit([0, 0, 0], 58, 16, 0.85, 42, 5) },
-  { a: LN("s10-anjaam", 1), b: LN("s10-anjaam", 2), place: "valley", light: "gold", s0: sh([0, 2, 420], [0, 1, 360], 44), s1: sh([-6, 2.2, 410], [-2, 1, 352], 44) },
-  { a: LN("s10-anjaam", 2), b: LN("s10-anjaam", 3), place: "valley", light: "gold", s0: sh([8, 1.6, 30], [0, 5, 0], 42), s1: sh([5, 3, 22], [0, 6, 0], 42) },
+  { a: LN("s10-anjaam", 1), b: LN("s10-anjaam", 2), place: "valley", light: "gold", s0: sh([15, 2.4, 391], [0, 1.6, 389], 40), s1: sh([11.5, 2, 389.5], [0, 1.4, 387.5], 36) },
+  { a: LN("s10-anjaam", 2), b: LN("s10-anjaam", 3), place: "valley", light: "gold", s0: sh([5, 1.4, 17], [0, 6, 0], 42), s1: sh([3, 2.2, 13], [0, 7, 0], 42) },
   { a: LN("s10-anjaam", 3), b: B("s10-anjaam") + 400, place: "valley", light: "gold", s0: sh([0.66, 0.16, 172.45], [0.4, 0.05, 172], 30), s1: sh([0.58, 0.13, 172.32], [0.4, 0.05, 172], 27) },
 ];
 const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
@@ -336,6 +336,7 @@ const flockAt = (f: number) => {
 // ------------------------------------------------------------------ 3D worlds
 const ValleyWorld: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
+  const camP = shotAt(f).pos;
   const id = sidAt(f);
   const e = eleAt(f);
   const ar = armyAt(f);
@@ -359,14 +360,14 @@ const ValleyWorld: React.FC<{ f: number }> = ({ f }) => {
       )}
       {ar && (
         <>
-          <Army3D c={[0, 0, 160]} rows={12} cols={24} march={ar.march} t={ar.t} panic={ar.panic} />
-          <Army3D c={[0, 0, 184]} rows={10} cols={30} gap={1.7} march={ar.march} t={ar.t + 1} panic={ar.panic * 0.9} />
+          <Army3D cam={camP} c={[0, 0, 160]} rows={12} cols={24} march={ar.march} t={ar.t} panic={ar.panic} />
+          <Army3D cam={camP} c={[0, 0, 184]} rows={10} cols={30} gap={1.7} march={ar.march} t={ar.t + 1} panic={ar.panic * 0.9} />
         </>
       )}
       {id === "s3-fauj" && (
         <>
-          <Army3D c={[0, 0, e.z + 9]} rows={12} cols={22} march={0} t={montageNight ? 0 : t} />
-          <Army3D c={[0, 0, e.z + 32]} rows={14} cols={28} gap={1.7} march={0} t={montageNight ? 0 : t + 2} />
+          <Army3D cam={camP} c={[0, 0, e.z + 9]} rows={12} cols={22} march={0} t={montageNight ? 0 : t} />
+          <Army3D cam={camP} c={[0, 0, e.z + 32]} rows={14} cols={28} gap={1.7} march={0} t={montageNight ? 0 : t + 2} />
           <DustTrail c={[0, 0, e.z + 30]} t={t} w={30} amount={montageNight ? 0.2 : 1} />
           {montageNight && <Campfires3D c={[0, 0, e.z + 30]} t={t} n={160} spread={40} />}
           {[-1, 1].flatMap((sd) =>
@@ -552,6 +553,12 @@ const actorsAt = (f: number, ctx: SceneCtx): Puppet3DActor[] => {
         out.push(P(`h${i}`, on(x, z), [-0.4, 0, 1], mh(i), MAKKANS[i], pose(f, { armF: i % 2 ? [120, 30] : [20, 30], mouth: "open", brow: 0.8 }, i)));
       });
     }
+    if (f >= LN("s8-parinde", 6, 68)) {
+      // Abraha flees towards Yemen with what is left of his guard (seen from behind)
+      const k = (f - LN("s8-parinde", 6, 68)) * 0.07;
+      out.push(P("abraha", [0.6 + sn(f, 11) * 0.2, 0, 282 + k], [0, 0, 1], HT.abraha, ABRAHA, pose(f, { ...walkP(f, 0, 0.4), ...fear(f, 9) }, 9)));
+      [0, 1, 2].forEach((i) => out.push(P(`fl${i}`, [(i - 1) * 2.2, 0, 285 + i * 1.5 + k * (1.05 + i * 0.05)], [0, 0, 1], HT.man, SOLDIERS[i + 2], pose(f, { ...walkP(f, i * 0.3, 0.45), ...fear(f, i) }, i))));
+    }
   }
   if (id === "s9-sannata" && f >= LN("s9-sannata", 2)) {
     [0, 1, 2, 3, 4, 5].forEach((i) => out.push(P(`back${i}`, [16 + i * 1.6, 0, 30 + (i % 2) * 2.5 - (f - LN("s9-sannata", 2)) * 0.03], [-0.5, 0, -1], mh(i), MAKKANS[i], pose(f, walkP(f, i * 0.3, 0.22), i))));
@@ -566,13 +573,18 @@ const actorsAt = (f: number, ctx: SceneCtx): Puppet3DActor[] => {
 };
 
 /** Camels as 2D cut-outs (pasture, the herd driven off, the camels back in town). */
-const camelsAt = (f: number): { key: string; at: V3; face: number; walk: number }[] => {
+const camelsAt = (f: number): { key: string; at: V3; face: number; walk: number; kneel?: number; saddle?: boolean }[] => {
   const id = sidAt(f);
   if (id === "s4-oont" && f < LN("s4-oont", 1)) {
     const k = ck(f, A("s4-oont") + 132, LN("s4-oont", 1));
     return [0, 1, 2, 3, 4, 5, 6].map((i) => ({ key: `c${i}`, at: [12 + (i % 4) * 4.5, 0, 86 + Math.floor(i / 4) * 5 + k * 24 + (i % 2) * 1.5] as V3, face: k > 0 ? 1 : i % 2 ? 1 : -1, walk: k > 0 ? 1 : 0 }));
   }
   if (id === "s6-makkah" && f < LN("s6-makkah", 1)) return [0, 1, 2].map((i) => ({ key: `c${i}`, at: [19 + i * 3, 0, 26 + i] as V3, face: -1, walk: 0 }));
+  if (id === "s10-anjaam" && f >= LN("s10-anjaam", 1) && f < LN("s10-anjaam", 2)) {
+    // Hudaybiyah: the she-camel alone on the road (no rider shown), walks, then kneels like the elephant
+    const h0 = LN("s10-anjaam", 1), k = ck(f, h0 + 55, h0 + 125);
+    return [{ key: "qaswa", at: [0, 0, 393 - ck(f, h0, h0 + 60) * 4] as V3, face: 1, walk: k > 0 ? 0 : 1, kneel: k, saddle: false }];
+  }
   return [];
 };
 
@@ -586,7 +598,7 @@ const tone = (f: number) => {
 };
 
 const CutOuts: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
-  if (isCU(f)) return null;
+  if (isCU(f) || segAt(f).noAct) return null;
   const shot = shotAt(f);
   const cam = shotCamera(shot, W, H);
   const camels = camelsAt(f)
@@ -598,7 +610,7 @@ const CutOuts: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
     <g style={{ filter: tone(f) }}>
       {camels.map(({ c, p }) => (
         <g key={c.key} transform={`translate(${p.x} ${p.y})`}>
-          <Camel x={0} y={0} t={f / 30 + c.at[0]} s={(p.pxPerM * 2.2) / 480} flip={c.face < 0} walk={c.walk} />
+          <Camel x={0} y={0} t={f / 30 + c.at[0]} s={(p.pxPerM * 2.2) / 480} flip={c.face < 0} walk={c.walk} kneel={c.kneel} saddle={c.saddle ?? true} />
         </g>
       ))}
       <g style={shadowMan ? { filter: "brightness(0) blur(1.5px)", opacity: 0.85 } : undefined}>
@@ -747,7 +759,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
       )}
       {f >= END && (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 110, opacity: Math.min(1, (f - END) / 12) }}>
-          <div style={{ ...textStyle(96), maxWidth: 1500, lineHeight: 1.1 }}>{tr(lang, { ur: "Is Ghar ka bhi ek Maalik hai.", en: "This House has its own Lord." })}</div>
+          <div style={{ ...textStyle(96), maxWidth: 1500, lineHeight: 1.1, textAlign: "center" }}>{tr(lang, { ur: "Is Ghar ka bhi ek Maalik hai.", en: "This House has its own Lord." })}</div>
           <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 30, color: "rgba(255,240,210,0.92)", marginTop: 16, textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>
             Quran 105 · Sahih Muslim 1355 · Sahih al-Bukhari 2731
           </div>
@@ -761,6 +773,8 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
 const sx = (file: string, at: number, volume: number, until?: number) => ({ file: `sfx/real/${file}`, at, volume, ...(until !== undefined ? { until } : {}) });
 const SFX: FilmVisuals["sfx"] = [
   sx("chain-jingle.mp3", 0, 0.45, 60),
+  sx("war-drums.mp3", 0, 0.3, 58), // the drums stop with the frozen foot
+  sx("elephant-trumpet.mp3", 70, 0.4),
   sx("army-march.mp3", 0, 0.35, LN("s1-hook", 1, 70)),
   sx("desert-bed.mp3", 0, 0.25, LN("s1-hook", 2)),
   sx("sand-thud.mp3", 66, 0.5),
@@ -774,6 +788,7 @@ const SFX: FilmVisuals["sfx"] = [
   sx("footsteps-stone.mp3", LN("s2-sana", 2, 10), 0.3, LN("s2-sana", 2, 120)),
   sx("fire-crackle.mp3", LN("s2-sana", 2, 131), 0.3, B("s2-sana")),
   sx("army-march.mp3", A("s3-fauj"), 0.5, LN("s3-fauj", 1, 60)),
+  sx("war-drums.mp3", A("s3-fauj"), 0.28, LN("s3-fauj", 1, 60)),
   sx("chain-jingle.mp3", A("s3-fauj"), 0.25, LN("s3-fauj", 1)),
   sx("sand-thud.mp3", A("s3-fauj") + 180, 0.55),
   sx("sand-thud.mp3", A("s3-fauj") + 222, 0.55),
@@ -803,6 +818,8 @@ const SFX: FilmVisuals["sfx"] = [
   sx("fire-crackle.mp3", LN("s6-makkah", 3), 0.12, B("s6-makkah")),
   sx("army-march.mp3", A("s7-replay"), 0.35, R7),
   sx("chain-jingle.mp3", R7, 0.5, R7 + 62),
+  sx("war-drums.mp3", A("s7-replay"), 0.22, R7),
+  sx("elephant-trumpet.mp3", R7 + 130, 0.45),
   sx("sand-thud.mp3", R7 + 66, 0.55),
   sx("rumble.mp3", R7 + 78, 0.3, R7 + 120),
   sx("stick-tap.mp3", R7 + 120, 0.4, C7),
@@ -840,4 +857,4 @@ export const haathiRukVisuals: FilmVisuals = {
   sfx: SFX,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
 };
-export const HAATHI_SEG_MIDS = SEGS.map((s) => Math.round((s.a + Math.min(s.b, s.a + 300)) / 2));
+

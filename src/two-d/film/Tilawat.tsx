@@ -24,7 +24,7 @@ export const useAmiriQuran = () => {
 /** Translation phrases: split at commas / dashes / "…" so each phrase appears as the qari reaches it. */
 const phrases = (t: string) => t.split(/(?<=[,;:…—])\s+/).filter(Boolean);
 
-export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: string; local: number; frames: number; top?: string }> = ({ arabic, tarjuma, refText, local, frames, top = "50%" }) => {
+export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: string; local: number; frames: number; top?: string; maxWidth?: number }> = ({ arabic, tarjuma, refText, local, frames, top = "50%", maxWidth = 980 }) => {
   const k = Math.max(0, Math.min(1, local / Math.max(1, frames)));
   const fade = interpolate(local, [0, 12, frames, frames + 10], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ps = phrases(tarjuma);
@@ -38,7 +38,7 @@ export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: 
   });
   return (
     <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", opacity: fade }}>
-      <div style={{ maxWidth: 980, padding: "26px 34px 28px", borderRadius: 30, background: "linear-gradient(180deg, rgba(10,22,24,0.72), rgba(10,18,20,0.82))", border: "3px solid rgba(255,214,130,0.75)", boxShadow: "0 0 40px rgba(255,200,90,0.25)", textAlign: "center" }}>
+      <div style={{ maxWidth, padding: "26px 34px 28px", borderRadius: 30, background: "linear-gradient(180deg, rgba(10,22,24,0.72), rgba(10,18,20,0.82))", border: "3px solid rgba(255,214,130,0.75)", boxShadow: "0 0 40px rgba(255,200,90,0.25)", textAlign: "center" }}>
         {arabic && (
           <div style={{ fontFamily: "AmiriQuran, 'DejaVu Sans', serif", fontSize: 70, lineHeight: 1.75, color: "#ffe6a0", direction: "rtl", textShadow: "0 0 22px rgba(255,200,90,0.7), 0 5px 12px rgba(0,0,0,0.6)" }}>{arabic}</div>
         )}

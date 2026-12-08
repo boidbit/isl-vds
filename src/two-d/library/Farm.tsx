@@ -144,18 +144,23 @@ export const Cow: React.FC<{ x: number; y: number; t: number; s?: number; flip?:
 };
 
 /** Camel (oont): long legs, hump with saddle cloth, curved neck, sleepy lids, tail flick. Faces right. */
-export const Camel: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean; walk?: number; saddle?: boolean }> = ({ x, y, t, s = 1, flip, walk = 0, saddle = true }) => {
+export const Camel: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean; walk?: number; saddle?: boolean; kneel?: number }> = ({ x, y, t, s = 1, flip, walk = 0, saddle = true, kneel = 0 }) => {
   const base = "#d4a668";
   const shade = "#b8884c";
   const sw = (ph: number) => Math.sin(t * 5 + ph) * 16 * walk;
-  const bob = walk * Math.sin(t * 10) * 4;
+  // kneel 0..1: front legs fold first (camels go down chest first), then the rear
+  const cl = (v: number) => Math.max(0, Math.min(1, v));
+  const df = 170 * cl(kneel / 0.55), dr = 170 * cl((kneel - 0.35) / 0.65);
+  const tilt = (Math.atan2(df - dr, 210) * 180) / Math.PI;
+  const bob = walk * Math.sin(t * 10) * 4 + (df + dr) / 2;
   const eye = blink(Math.round(t * 30), Math.round(x) % 50);
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
       <ellipse cx={0} cy={4} rx={170} ry={18} fill="#3a2a10" opacity={0.22} />
-      <Leg x={-90} top={-230} len={230} w={18} fill={shade} swing={sw(Math.PI)} hoof="#8a6a44" />
-      <Leg x={90} top={-230} len={230} w={18} fill={shade} swing={sw(0)} hoof="#8a6a44" />
-      <g transform={`translate(0 ${bob})`}>
+      <Leg x={-90} top={-230 + dr} len={230 - dr} w={18} fill={shade} swing={sw(Math.PI)} hoof="#8a6a44" />
+      <Leg x={90} top={-230 + df} len={230 - df} w={18} fill={shade} swing={sw(0)} hoof="#8a6a44" />
+      {kneel > 0.2 && [-110, 105].map((kx) => <ellipse key={kx} cx={kx} cy={-26} rx={46 * Math.min(1, kneel * 1.5)} ry={20} fill={shade} stroke={OUT} strokeWidth={4} />)}
+      <g transform={`translate(0 ${bob}) rotate(${tilt})`}>
         <path d="M -150 -300 Q -170 -240 -130 -220" fill="none" stroke={OUT} strokeWidth={8} strokeLinecap="round" transform={`rotate(${Math.sin(t * 2) * 10} -150 -300)`} />
         {/* body + hump */}
         <path d="M -150 -300 Q -150 -340 -100 -350 Q -60 -460 20 -440 Q 80 -420 100 -350 Q 150 -346 160 -300 Q 160 -230 120 -220 Q 0 -206 -120 -222 Q -156 -240 -150 -300 Z" fill={base} {...stroke} />
@@ -181,8 +186,8 @@ export const Camel: React.FC<{ x: number; y: number; t: number; s?: number; flip
           <path d={`M 50 ${20 + Math.sin(t * 4) * 2} Q 66 ${24} 78 ${18}`} fill="none" stroke={OUT} strokeWidth={2.5} strokeLinecap="round" />
         </g>
       </g>
-      <Leg x={-120} top={-230} len={230} w={18} fill={base} swing={sw(0)} hoof="#8a6a44" />
-      <Leg x={120} top={-230} len={230} w={18} fill={base} swing={sw(Math.PI)} hoof="#8a6a44" />
+      <Leg x={-120} top={-230 + dr} len={230 - dr} w={18} fill={base} swing={sw(0)} hoof="#8a6a44" />
+      <Leg x={120} top={-230 + df} len={230 - df} w={18} fill={base} swing={sw(Math.PI)} hoof="#8a6a44" />
     </g>
   );
 };

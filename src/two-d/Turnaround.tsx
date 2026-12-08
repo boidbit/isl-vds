@@ -12,6 +12,7 @@ import { LOOKS, type Look } from "./Musafir";
 import { MusafirAny, type ViewInfo } from "./MusafirViews";
 import { ANIMAL_TURNAROUND } from "./library/Animals";
 import { ApeTurnaround } from "./library/Bandar";
+import { ABRAHA as HR_ABRAHA, AM as HR_AM, MAKKANS as HR_MAKKANS, SOLDIERS as HR_SOLDIERS } from "./films/HaathiRuk";
 import { ELDER as HK_ELDER, SILENT as HK_SILENT, TRICKSTERS as HK_TRICK, WARNERS as HK_WARN, YOUNGER as HK_YOUNGER } from "./films/HafteKiMachhliyanLooks";
 
 export type TurnRow = { name: string; look: Partial<Look> };
@@ -36,6 +37,12 @@ const CLOTHES: Partial<Look>[] = [
 ];
 
 export const TURN_ROWS: TurnRow[] = [
+  { name: "Haathi: Abraha (4301)", look: HR_ABRAHA },
+  { name: "Haathi: Abdul Muttalib (4302)", look: HR_AM },
+  { name: "Haathi: sipahi (4310)", look: HR_SOLDIERS[0] },
+  { name: "Haathi: Makkah wala (4320)", look: HR_MAKKANS[0] },
+  { name: "Haathi: Makkah wali (4321)", look: HR_MAKKANS[1] },
+  { name: "Haathi: sipahi (4312)", look: HR_SOLDIERS[2] },
   { name: "Hafte: bada bhai (4201)", look: HK_ELDER },
   { name: "Hafte: chhota bhai (4202)", look: HK_YOUNGER },
   { name: "Hafte: chalak (4210)", look: HK_TRICK[0] },

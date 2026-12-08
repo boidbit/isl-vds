@@ -180,6 +180,12 @@ export const MakkahValley: React.FC = () => {
   );
 };
 
+/** Height of the rendered valley mesh (5-unit grid, bilinear), so props sit on the drawn ground, not on the finer noise. */
+export const groundH = (x: number, z: number) => {
+  const x0 = Math.floor(x / 5) * 5, z0 = Math.floor(z / 5) * 5, u = (x - x0) / 5, v = (z - z0) / 5;
+  const a = valleyH(x0, z0), b = valleyH(x0 + 5, z0), c = valleyH(x0, z0 + 5), d = valleyH(x0 + 5, z0 + 5);
+  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+};
 const ValleyRocks: React.FC = () => {
   const mesh = useMemo(() => {
     const n = 900;
@@ -188,11 +194,11 @@ const ValleyRocks: React.FC = () => {
     let k = 0;
     for (let i = 0; i < 4000 && k < n; i++) {
       const x = (H(i, 11) - 0.5) * 520, z = -200 + H(i, 12) * 620;
-      const h = valleyH(x, z);
+      const h = groundH(x, z);
       const edge = Math.abs(x) > 40 || z < -60;
       if (!edge || Math.hypot(x, z) < 80) continue;
       const s = 0.4 + H(i, 13) * (h > 10 ? 4.5 : 1.4);
-      o.position.set(x, h + s * 0.2, z);
+      o.position.set(x, h - s * 0.25, z);
       o.rotation.set(H(i, 14) * 3, H(i, 15) * 3, H(i, 16) * 3);
       o.scale.set(s * (0.8 + H(i, 17) * 0.6), s * (0.5 + H(i, 18) * 0.5), s);
       o.updateMatrix();
@@ -1102,8 +1108,10 @@ const soldierGeos = () => {
 
 /** A block of far soldiers (rows x cols) walking in `face` direction. `march` = metres walked (the film stops it),
  * `panic` 0..1 scatters them back, running. Near soldiers are 2D puppets; these fill the valley behind. */
-export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: number; gap?: number; march: number; panic?: number; t: number }> = ({
+export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: number; gap?: number; march: number; panic?: number; t: number; cam?: V3; near?: number }> = ({
   c,
+  cam,
+  near = 12,
   face = 0,
   rows = 14,
   cols = 26,
@@ -1152,7 +1160,9 @@ export const Army3D: React.FC<{ c: V3; face?: number; rows?: number; cols?: numb
     const step = march > 0 || panic > 0 ? Math.abs(Math.sin(t * (panic > 0 ? 9 : 5) + H(i, 138) * 6)) * 0.07 : 0;
     o.position.set(x, c[1] + step, z);
     o.rotation.set(panic > 0 ? 0.25 : 0, yaw, 0);
-    o.scale.setScalar(0.95 + H(i, 139) * 0.12);
+    // the near ranks are drawn as 2D puppets: hide 3D stand-ins close to the camera
+    const hide = cam && Math.hypot(x - cam[0], z - cam[2]) < near;
+    o.scale.setScalar(hide ? 1e-4 : 0.95 + H(i, 139) * 0.12);
     o.updateMatrix();
     for (const p of parts) p.setMatrixAt(i, o.matrix);
   }

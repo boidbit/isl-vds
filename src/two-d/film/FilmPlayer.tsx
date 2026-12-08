@@ -230,7 +230,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       </div>
       {visuals.overlay?.(nominal, lang)}
       {qariLine?.ayat && (
-        <TilawatCard arabic={qariLine.ayat.arabic} tarjuma={qariLine.text} refText={`Quran ${qariLine.ayat.ref}`} local={local - qariLine.from} frames={qariLine.frames} top={short ? "52%" : "58%"} />
+        <TilawatCard arabic={qariLine.ayat.arabic} tarjuma={qariLine.text} refText={`Quran ${qariLine.ayat.ref}`} local={local - qariLine.from} frames={qariLine.frames} top={short ? "52%" : "33%"} maxWidth={short ? 980 : 1440} />
       )}
       {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} />}
       {short && chunk && (
@@ -284,7 +284,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
           </div>
         </div>
       )}
-      {!short && line && (
+      {!short && line && line.speaker !== QARI && (
         <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <div style={{ maxWidth: "80%", textAlign: "center", fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 42, color: "#fff", background: "rgba(40,24,12,0.62)", padding: "12px 28px", borderRadius: 16 }}>
             {line.text}
