@@ -58,7 +58,7 @@ const M = {
   dog: at("s4-hijrat", 1, 0.55),
   enter: A("s5-gufa"),
   duaIn: at("s5-gufa", 0, 0.32),
-  duaCU: [at("s5-gufa", 0, 0.62), LN("s5-gufa", 1) - 4] as [number, number],
+  duaCU: [at("s5-gufa", 0, 0.6), at("s5-gufa", 0, 0.8)] as [number, number],
   neend: LN("s5-gufa", 1),
   sun: A("s6-suraj"),
   dogCU: LN("s6-suraj", 1),
@@ -75,7 +75,7 @@ const M = {
   kitne: LN("s10-raaz", 1),
   end: A("s11-end"),
 };
-const isCity = (f: number) => f < M.coinSpin[1] || (f >= A("s2-buton-ka-sheher") && f < A("s4-hijrat") + 190) || (f >= M.city && f < M.pilgrims);
+const isCity = (f: number) => f < M.coinSpin[1] || (f >= A("s2-buton-ka-sheher") && f < M.path) || (f >= M.city && f < M.pilgrims);
 const eraAt = (f: number) => (f >= M.city ? 1 : f < A("s2-buton-ka-sheher") ? 1 : 0); // the hook happens in the new city
 const inCaveInside = (f: number) => (f >= M.duaIn && f < A("s7-zamana")) || (f >= A("s8-jaag") && f < M.goOut + 40) || (f >= M.kitne - 4 && f < M.end);
 

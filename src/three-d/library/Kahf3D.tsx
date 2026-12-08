@@ -558,6 +558,27 @@ export const MOUTH_H = 3.4;
 export const SLEEP_Z = -6.6;
 export const DOG_AT: V3 = [CAVE_X + 0.4, 0, -0.6];
 /** The path up to the mouth: points (x local, z) from the valley to the threshold. */
+// soft edges for the dirt path: opaque in the middle, fading out to both sides and at the ends (alphaMap reads green)
+let softEdge: THREE.Texture | null = null;
+function softEdgeTex(): THREE.Texture {
+  if (softEdge) return softEdge;
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(64, 64);
+  for (let y = 0; y < 64; y++)
+    for (let x = 0; x < 64; x++) {
+      const ex = 1 - Math.abs(x / 31.5 - 1);
+      const ey = 1 - Math.abs(y / 31.5 - 1);
+      const a = Math.min(1, ex * 2.2) * Math.min(1, ey * 6) * (0.85 + 0.15 * Math.sin(x * 1.7 + y * 2.3));
+      const v = Math.round(255 * Math.max(0, Math.min(1, a)));
+      img.data.set([v, v, v, 255], (y * 64 + x) * 4);
+    }
+  g.putImageData(img, 0, 0);
+  softEdge = new THREE.CanvasTexture(c);
+  return softEdge;
+}
 export const PATH: [number, number][] = [
   [10, 34],
   [6, 24],
@@ -593,7 +614,7 @@ export const CaveSet: React.FC<{ t: number; day?: number; vines?: number; snow?:
       inner: new THREE.MeshStandardMaterial({ map: rockTex("#8a7a68", 12, [3, 2]), roughness: 1, side: THREE.DoubleSide }),
       floor: new THREE.MeshStandardMaterial({ map: rockTex("#a08a6c", 14, [4, 4]), roughness: 1 }),
       ground: new THREE.MeshStandardMaterial({ map: rockTex("#b8a284", 17, [30, 30]), roughness: 1 }),
-      path: new THREE.MeshStandardMaterial({ color: "#c8a87c", roughness: 1 }),
+      path: new THREE.MeshStandardMaterial({ color: "#c8a87c", roughness: 1, alphaMap: softEdgeTex(), transparent: true, depthWrite: false }),
       ivy: new THREE.MeshStandardMaterial({ color: "#3e6a34", roughness: 0.9, side: THREE.DoubleSide }),
       far: new THREE.MeshStandardMaterial({ color: "#8a7a90", roughness: 1, flatShading: true }),
     }),
@@ -607,7 +628,7 @@ export const CaveSet: React.FC<{ t: number; day?: number; vines?: number; snow?:
   const sx = (0.5 - day) * 2; // +1 .. -1
   const patchX = sx * (W + 0.6);
   const patchZ = -0.8 - (1 - Math.abs(sx)) * 0.4;
-  const patchO = 0.65 * Math.min(1, Math.abs(sx) * 2.5) * (1 - snow * 0.3);
+  const patchO = 0.42 * Math.min(1, Math.abs(sx) * 2.5) * (1 - snow * 0.3);
   return (
     <group position={[CAVE_X, 0, 0]}>
       {/* valley floor */}
@@ -711,15 +732,15 @@ export const CaveSet: React.FC<{ t: number; day?: number; vines?: number; snow?:
       {/* the sun patch + its beam (18:17: it never reaches the sleepers at the back) */}
       {patchO > 0.01 && (
         <>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[patchX, 0.01, patchZ]}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[patchX, 0.01, patchZ]} scale={[1.5, 0.6, 1]}>
             <circleGeometry args={[1.0, 24]} />
-            <meshBasicMaterial color="#ffd98a" transparent opacity={patchO} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#ffd98a" alphaMap={softEdgeTex()} transparent opacity={patchO} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
           <mesh position={[(patchX + sx * 4) / 2, 1.8, patchZ + 0.6]} rotation={[0, 0, Math.atan2(3.6, sx * 4)]}>
             <planeGeometry args={[4.2, 1.1]} />
             <meshBasicMaterial color="#ffe0a0" transparent opacity={patchO * 0.22} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
-          <pointLight position={[patchX, 0.6, patchZ]} intensity={inside ? 7 * patchO : 0} distance={6} color="#ffd890" />
+          <pointLight position={[patchX, 0.6, patchZ]} intensity={inside ? 6 * patchO : 0} distance={5} color="#ffd890" />
         </>
       )}
       {/* soft cool light inside so the faces read */}
