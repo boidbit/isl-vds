@@ -81,7 +81,7 @@ const CAMP: V3 = [-24, 0, 236];
 const DAIS = { x: -24, z: 221.2, h: 0.35 };
 const AB_SEAT = on(-24.15, 218.1);
 const AM_SEAT = on(-23.9, 215.8);
-const HAM = on(1.4, 38);
+const HAM = on(0.4, 17.2);
 const KAABA: V3 = [0, 0, 0];
 const SANAA_AB = flat(0, -61);
 
@@ -339,7 +339,7 @@ const SHOTS: Def[] = [
   },
   {
     a: 1980,
-    cam: mv([-23.0, 1.5, 213.3], [-24.15, 0.75, 218.1], [-23.15, 1.45, 213.6], [-24.15, 0.75, 218.1], 42),
+    cam: mv([-21.9, 1.6, 213.0], [-24.15, 0.7, 218.1], [-22.1, 1.55, 213.3], [-24.15, 0.7, 218.1], 42),
     cast: (f, ctx) => [
       P("am", AM_SEAT, PI, "am", { arms: "down", tilt: -1 }, 1),
       P("ab", AB_SEAT, 0, "abraha", { arms: "pump", brow: -0.6, ...(ctx.talk("narrator") > 0.12 ? talkPose(ctx.talk("narrator")) : { mouth: "smile" }), lean: 10, tilt: 6 * sn(f, 11), lookX: -0.1 }, 1),
@@ -350,7 +350,7 @@ const SHOTS: Def[] = [
     cam: mv([-22.35, 0.55, 216.95], [-23.9, 1.0, 215.8], [-22.55, 0.6, 216.85], [-23.9, 1.0, 215.8], 40, 38),
     cast: (f, ctx) => [P("am", AM_SEAT, PI, "am", { arms: "down", brow: 0.2, ...talkPose(ctx.talk("am")), headUp: 0.18 * ik(f, 2150, 2175), blink: blinkAt(f, 92), tilt: 1.5 * sn(f, 34) }, 1)],
   },
-  { a: 2232, cam: mv([6, 17, 62], [0, 3, 0], [4, 11.5, 46], [0, 3, 0], 40) },
+  { a: 2232, cam: mv([6, 19, 64], [0, 3, 0], [4, 15, 50], [0, 3, 0], 40) },
   // ---------------- s4 the hills, the morning, the kneeling
   {
     a: 2391,
@@ -379,7 +379,7 @@ const SHOTS: Def[] = [
   },
   {
     a: 2608,
-    cam: follow(() => on(0, 151.4), [-12, 2.6, -2.6], [-10.6, 2.3, -2.1], [0, 1.6, 0.3]),
+    cam: follow(() => on(0, 151.4), [-12, 2.6, -2.6], [-10.6, 2.3, -2.1], [0, 1.6, -1.2]),
     cast: (f) => {
       const e = E4b(f);
       const kn = ik(f, 2632, 2668);
@@ -513,18 +513,18 @@ const SHOTS: Def[] = [
       P("r2", add(ABRUN(f), [1.2, 0, -5.4]), PI, "s4", { arms: "pump", walk: (f / FPS) * 11 + 4, amp: 1.7, wide: 1, brow: 0.9, mouth: "o", open: 0.6 }),
     ],
   },
-  { a: 4236, cam: follow(() => ELE, [0.5, 3.2, 10.5], [0.3, 2.8, 8.8], [0, 1.2, -90], 40), cast: (f) => [{ k: "e", id: "ele", at: ELE, yaw: 0, pose: eStand(f, { kneel: 1, brow: 0.6 }) }] },
+  { a: 4236, cam: follow(() => ELE, [5.5, 2.6, 8.5], [4.5, 2.4, 7.5], [-1.5, 1.6, -40], 40), cast: (f) => [{ k: "e", id: "ele", at: ELE, yaw: 0, pose: eStand(f, { kneel: 1, brow: 0.6 }) }] },
   { a: 4370, cam: mv([-8, 26, 74], [0, 3, 0], [-3, 11, 50], [0, 3.5, 0], 44) },
   {
     a: 4505,
-    cam: (_f, k) => ({ pos: add(HAM, mixV([1.6, 1.8, 5.2], [3.5, 8.5, 12], k)), at: mixV([0, 2.6, 0], [0, 1.2, 0], k), fov: lerp(40, 44, k) }),
+    cam: (_f, k) => ({ pos: mixV([1.0, 4.5, 24], [1.5, 7.2, 26.5], k), at: mixV([0, 2.5, 0], [0, 1.8, 0], k), fov: 44 }),
     cast: (f) => {
       const yaw = yawTo(HAM, KAABA);
       return [
-        P("am", HAM, yaw, "am", { arms: "down", tilt: 1.5 * sn(f, 40) }),
-        P("m1", add(HAM, [-1.6, 0, 0.6]), yaw, "m1", { arms: "down" }),
-        P("kid", add(HAM, [-0.8, 0, -0.4]), yaw, "kid", { arms: "down", tilt: 3 * sn(f, 25) }),
-        P("m2", add(HAM, [2.2, 0, 1.4]), yaw, "m2", { arms: "down" }),
+        P("am", add(HAM, [-1.0, 0, 0.3]), yaw, "am", { arms: "down", tilt: 1.5 * sn(f, 40) }),
+        P("m1", add(HAM, [1.0, 0, 0.6]), yaw, "m1", { arms: "down" }),
+        P("kid", add(HAM, [0, 0, 0]), yaw, "kid", { arms: "down", tilt: 3 * sn(f, 25) }),
+        P("m2", add(HAM, [1.4, 0, 1.2]), yaw, "m2", { arms: "down" }),
       ].map((a) => (a.k === "p" ? { ...a, at: on(a.at[0], a.at[2]) } : a));
     },
   },

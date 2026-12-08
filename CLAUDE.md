@@ -104,6 +104,8 @@ Details: skill `film-assets` step 0.
 - Source text from `npm run hadith -- <collection> <number>` (Bukhari/Muslim, or Sahih/Hasan graded only).
 - **Tilawat (owner, 2026-12-08):** every Quran ayat shown on screen is also recited by a real qari (line with
   `tilawat`, `scripts/tilawat.ts`, never TTS); no sound effects or narration under it; reciter named in the description.
+  On screen it is the illuminated gold page (`src/two-d/film/Tilawat.tsx`, owner 2026-12-08 "creative way me dikhao"): unrolls,
+  words light up with the qari, ayah rosette, light rays; never a plain box.
   Details: skill `new-film` 3a2.
 
 ## Sounds
