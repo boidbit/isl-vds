@@ -8,6 +8,7 @@ import { BlurDefs } from "./BlurDefs";
 import { OUTRO_ID, QARI, voiceDir, type Lang, type Platform, type Timing } from "./schema";
 import { sfxPath } from "./sfx";
 import { LookGrade, lookOf } from "./looks";
+import { TilawatCard, useAmiriQuran } from "./Tilawat";
 import { captionChunks, localToNominal, nominalToActual, planFilm, type PlannedScene } from "./timeline";
 import type { SceneCtx } from "./types";
 
@@ -153,6 +154,7 @@ const spokenWord = (text: string, k: number) => {
 export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "ur", platform = "youtube" }) => {
   const frame = useCurrentFrame();
   const { film, visuals, plan } = usePlan(filmId, timing, lang, platform);
+  useAmiriQuran();
   const short = film.format === "short";
   const [w, h] = short ? [VW, VH] : [W, H];
   const scene = sceneAt(plan.scenes, frame);
@@ -176,7 +178,9 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
   const dip = short ? 0 : plan.scenes.slice(1).reduce((m, s) => Math.max(m, 1 - Math.min(1, Math.abs(frame - s.start) / 4)), 0) * 0.55;
   const captionsOn = film.captions[lang] ?? true;
   const line = captionsOn ? scene.lines.find((l) => local >= l.from && local < l.from + l.frames + 6) : undefined;
-  const chunk = line && short ? captionChunks(line).find((c) => local >= c.from && local < c.to + 2) : null;
+  // a tilawat line shows the ayat card (Arabic + translation) instead of the word captions
+  const qariLine = scene.lines.find((l) => l.speaker === QARI && l.ayat && local >= l.from - 6 && local < l.from + l.frames + 10);
+  const chunk = line && short && line.speaker !== QARI ? captionChunks(line).find((c) => local >= c.from && local < c.to + 2) : null;
   const pop = chunk ? Math.min(1, (local - chunk.from) / 4) : 0;
 
   return (
@@ -225,6 +229,9 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
       </LookGrade>
       </div>
       {visuals.overlay?.(nominal, lang)}
+      {qariLine?.ayat && (
+        <TilawatCard arabic={qariLine.ayat.arabic} tarjuma={qariLine.text} refText={`Quran ${qariLine.ayat.ref}`} local={local - qariLine.from} frames={qariLine.frames} top={short ? "52%" : "58%"} />
+      )}
       {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} />}
       {short && chunk && (
         <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, (local - chunk.from + 2) / 4), transform: `translateY(${(1 - Math.min(1, (local - chunk.from + 2) / 5)) * 22}px)` }}>

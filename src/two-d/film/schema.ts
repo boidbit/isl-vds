@@ -41,6 +41,8 @@ export const LineSchema = z.object({
       reciter: z.string().default("ar.alafasy"),
       from: z.number().min(0).optional(),
       to: z.number().positive().optional(),
+      /** Arabic text of the recited phrase: the player shows it on the tilawat card with the translation (line text). */
+      arabic: z.string().optional(),
     })
     .optional(),
 });

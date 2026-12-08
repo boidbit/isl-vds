@@ -1,0 +1,410 @@
+{
+  "id": "gufa-wale-naujawan",
+  "title": "Gufa Wale Naujawan",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Quran, Surah Al-Kahf 18:9-26 https://quran.com/18/9-26"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani dastango with a soft, warm, gentle voice, unhurried natural pace, like telling a story to family at night: a hushed mystery at the start (the coin, the shaking hands), quiet strength when he quotes the young men (firm, calm, never shouting), tender and soft in the cave, quiet wonder at the sun, a soft breath of awe at the reveal (309 years), warm and grand at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller with a soft, warm, gentle voice, unhurried natural pace, like telling a story to family at night: a hushed mystery at the start (the coin, the shaking hands), quiet strength when quoting the young men (firm, calm, never shouting), tender and soft in the cave, quiet wonder at the sun, a soft breath of awe at the reveal (309 years), warm and grand at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    },
+    "maxPause": 0.35
+  },
+  "assets": [],
+  "captionColor": "#f5c64f",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "place": {
+        "ur": "Ek purana sheher",
+        "en": "An old city"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek naujawan ne dukaan par chaandi ka ek sikka rakha… aur dukaandaar ke haath kaanpne lage.",
+          "voiceText": "एक नौजवान ने दुकान पर चाँदी का एक सिक्का रखा… और दुकानदार के हाथ काँपने लगे।",
+          "en": {
+            "text": "A young man placed a silver coin on the counter… and the shopkeeper's hands began to shake."
+          },
+          "style": "a hushed mystery whisper, slow, every word heavy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Is sikke mein ek raaz chhupa tha…",
+          "voiceText": "इस सिक्के में एक राज़ छुपा था…",
+          "en": {
+            "text": "That coin hid a secret…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-buton-ka-sheher",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bahut pehle, isi sheher ke log patthar ke buton ko poojte the. Jo Allah ka naam leta… usay sazaa milti.",
+          "voiceText": "बहुत पहले, इसी शहर के लोग पत्थर के बुतों को पूजते थे। जो अल्लाह का नाम लेता… उसे सज़ा मिलती।",
+          "en": {
+            "text": "Long before, the people of this very city worshipped idols of stone. Whoever spoke the name of Allah… was punished."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-naujawan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wahan kuch naujawan the. Unhone apne Rab ko pehchaana… aur Allah ne unke dil mazboot kar diye.",
+          "voiceText": "वहाँ कुछ नौजवान थे। उन्होंने अपने रब को पहचाना… और अल्लाह ने उनके दिल मज़बूत कर दिए।",
+          "en": {
+            "text": "There were some young men there. They recognised their Lord… and Allah made their hearts firm."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Woh khade hue aur bole: Hamara Rab wahi hai jo aasmaanon aur zameen ka Rab hai. Hum uske siwa kisi ko nahi pukarenge.",
+          "voiceText": "वो खड़े हुए और बोले: हमारा रब वही है जो आसमानों और ज़मीन का रब है। हम उसके सिवा किसी को नहीं पुकारेंगे।",
+          "en": {
+            "text": "They stood up and said: Our Lord is the Lord of the heavens and the earth. We will never call on anyone besides Him."
+          },
+          "style": "quoting the young men: firm, calm and brave, a quiet strength, never shouted"
+        }
+      ]
+    },
+    {
+      "id": "s4-hijrat",
+      "place": {
+        "ur": "Pahadon ki taraf",
+        "en": "Towards the mountains"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir unhone ek doosre se kaha: In logon se alag ho jao… aur gufa mein panaah lo.",
+          "voiceText": "फिर उन्होंने एक दूसरे से कहा: इन लोगों से अलग हो जाओ… और ग़ुफ़ा में पनाह लो।",
+          "en": {
+            "text": "Then they said to one another: Leave these people… and take shelter in the cave."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Shaam dhalte hi woh pahadon ki taraf chal pade… aur ek kutta bhi unke saath tha.",
+          "voiceText": "शाम ढलते ही वो पहाड़ों की तरफ़ चल पड़े… और एक कुत्ता भी उनके साथ था।",
+          "en": {
+            "text": "As evening fell, they set off for the mountains… and a dog went with them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-gufa",
+      "place": {
+        "ur": "Gufa",
+        "en": "The cave"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jab woh naujawan gufa mein aaye aur bole: Ae hamare Rab, hamein apne paas se rehmat ata farma, aur hamare kaam mein hamare liye sahi raah aasaan kar de.",
+          "en": {
+            "text": "When the youths took refuge in the cave and said: Our Lord, grant us mercy from Yourself, and prepare for us right guidance in our affair."
+          },
+          "tilawat": {
+            "ref": "18:10",
+            "reciter": "ar.alafasy",
+            "arabic": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur Allah ne unke kaanon par neend ka parda daal diya.",
+          "voiceText": "और अल्लाह ने उनके कानों पर नींद का पर्दा डाल दिया।",
+          "en": {
+            "text": "And Allah cast a veil of sleep over their ears."
+          },
+          "style": "soft, slow, almost a lullaby"
+        }
+      ]
+    },
+    {
+      "id": "s6-suraj",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Suraj nikalta to gufa se daayen hat jaata… doobta to baayen se guzar jaata.",
+          "voiceText": "सूरज निकलता तो ग़ुफ़ा से दाएँ हट जाता… डूबता तो बाएँ से गुज़र जाता।",
+          "en": {
+            "text": "When the sun rose, it turned away from the cave to the right… when it set, it passed them by on the left."
+          },
+          "style": "quiet wonder"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur darwaze par unka kutta, apne paon phailaye baitha tha.",
+          "voiceText": "और दरवाज़े पर उनका कुत्ता, अपने पाँव फैलाए बैठा था।",
+          "en": {
+            "text": "And at the entrance, their dog lay with its forelegs stretched out."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-zamana",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bahar baarishein aayin… mausam badle… aur sheher badal gaya.",
+          "voiceText": "बाहर बारिशें आईं… मौसम बदले… और शहर बदल गया।",
+          "en": {
+            "text": "Outside, rains came… seasons turned… and the city changed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-jaag",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir ek din woh jaage. Ek ne poocha: Hum kitni der soye? Jawab aaya: Ek din… ya din ka kuch hissa.",
+          "voiceText": "फिर एक दिन वो जागे। एक ने पूछा: हम कितनी देर सोए? जवाब आया: एक दिन… या दिन का कुछ हिस्सा।",
+          "en": {
+            "text": "Then one day they woke. One asked: How long have we slept? The answer came: A day… or part of a day."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir bole: Ye chaandi ka sikka lo, sheher jao, paak khana laao… aur hoshiyaar rehna, kisi ko khabar na ho.",
+          "voiceText": "फिर बोले: ये चाँदी का सिक्का लो, शहर जाओ, पाक खाना लाओ… और होशियार रहना, किसी को ख़बर न हो।",
+          "en": {
+            "text": "Then they said: Take this silver coin, go to the city, bring the purest food… and be careful, let no one know of you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-wapsi",
+      "place": {
+        "ur": "Wahi sheher",
+        "en": "The same city"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Naujawan sheher mein daakhil hua… galiyan anjaan, chehre anjaan.",
+          "voiceText": "नौजवान शहर में दाख़िल हुआ… गलियाँ अनजान, चेहरे अनजान।",
+          "en": {
+            "text": "The young man entered the city… strange streets, strange faces."
+          },
+          "style": "uneasy, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Wahi sikka… wahi kaanpte haath. Kyunki woh teen sau nau saal so chuke the.",
+          "voiceText": "वही सिक्का… वही काँपते हाथ। क्योंकि वो तीन सौ नौ साल सो चुके थे।",
+          "en": {
+            "text": "That same coin… those same shaking hands. Because they had slept for three hundred and nine years."
+          },
+          "style": "the reveal: a soft breath, then the number slowly, full of awe"
+        }
+      ]
+    },
+    {
+      "id": "s10-raaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Allah ne unka raaz logon par khol diya… taake sab jaan len ke Allah ka waada sach hai, aur qayamat mein koi shak nahi.",
+          "voiceText": "अल्लाह ने उनका राज़ लोगों पर खोल दिया… ताकि सब जान लें कि अल्लाह का वादा सच है, और क़यामत में कोई शक नहीं।",
+          "en": {
+            "text": "Allah revealed their secret to the people… so that all would know that Allah's promise is true, and there is no doubt about the Hour."
+          },
+          "style": "warm and grand"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Woh kitne the? Allah hi behtar jaanta hai.",
+          "voiceText": "वो कितने थे? अल्लाह ही बेहतर जानता है।",
+          "en": {
+            "text": "How many were they? Allah knows best."
+          },
+          "style": "gentle, humble"
+        }
+      ]
+    },
+    {
+      "id": "s11-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… haq ke liye kya chhod sakte hain?",
+          "voiceText": "और आप… हक़ के लिए क्या छोड़ सकते हैं?",
+          "en": {
+            "text": "And you… what would you leave for the truth?"
+          },
+          "style": "soft and slow, a gentle personal question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Quran ki aisi aur kahaniyan aati rahengi… subscribe karein.",
+      "voiceText": "क़ुरआन की ऐसी और कहानियाँ आती रहेंगी… सब्सक्राइब करें।",
+      "en": {
+        "text": "More stories from the Quran are coming… subscribe."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost sach ke raaste par akela mehsoos karta hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त सच के रास्ते पर अकेला महसूस करता है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who feels alone on the path of truth… and follow for more."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne ghar walon ke saath share karein… aur page follow karein.",
+      "voiceText": "ये कहानी अपने घर वालों के साथ शेयर करें… और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this story with your family… and follow the page."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Chaandi ka ek sikka… aur dukaandaar ke haath kaanpne lage. Kyun? 😳",
+      "alts": [
+        "Kuch naujawan sab chhod kar gufa mein chale gaye… phir kya hua?",
+        "Ek din ki neend… ya kuch aur? Quran ki ajeeb kahani, aakhir tak dekhna"
+      ],
+      "description": "Ek naujawan ne dukaan par chaandi ka purana sikka rakha… aur dukaandaar ka rang ud gaya. Is sikke ke peeche ek raaz tha, jo Quran ne bataya hai.\nAakhir tak dekhiye.\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n\n📖 Reference: Quran, Surah Al-Kahf 18:9-26 https://quran.com/18/9-26\nMatlab: kuch naujawan apne Rab par imaan laaye, apni qaum ke buton se alag hokar gufa mein panaah li aur dua ki: \"Ae hamare Rab, hamein apne paas se rehmat ata farma aur hamare kaam mein sahi raah aasaan kar de.\" (18:10)\n🎙️ Tilawat: Mishary Rashid Alafasy\nℹ️ Dukaan ka manzar, raaste mein kutte ka saath chalna aur badla hua sheher tasawwur par mabni hain; Quran ki baatein bilkul wahi hain.\n🔔 Quran ki aisi kahaniyan aati rahengi… subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#SurahKahf",
+        "#AshabEKahf",
+        "#Quran",
+        "#QuranKiKahani",
+        "#IslamicShorts",
+        "#Allah",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#Kahf"
+      ]
+    },
+    "en": {
+      "title": "A silver coin… and the shopkeeper's hands began to shake. Why? 😳",
+      "alts": [
+        "Young men left everything and hid in a cave… what happened next?",
+        "Asleep for a day… or something else? A wonder from the Quran, watch till the end"
+      ],
+      "description": "A young man placed an old silver coin on the counter… and the shopkeeper went pale. That coin held a secret the Quran tells.\nWatch till the end.\n\n💬 And you… what would you leave for the truth?\n\n📖 Reference: Quran, Surah Al-Kahf 18:9-26 https://quran.com/18/9-26\nMeaning: some young men believed in their Lord, turned away from their people's idols, took refuge in a cave and prayed: \"Our Lord, grant us mercy from Yourself and prepare for us right guidance in our affair.\" (18:10)\n🎙️ Recitation: Mishary Rashid Alafasy\nℹ️ The shop scene, the dog walking with them and the changed city are imagined; the Quran's words are kept exactly.\n🔔 Subscribe for more stories from the Quran.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#SurahKahf",
+        "#PeopleOfTheCave",
+        "#Quran",
+        "#QuranStories",
+        "#IslamicShorts",
+        "#Allah",
+        "#IslamicCartoon",
+        "#Faith",
+        "#Miracle"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ek purana sikka… aur kaanpte haath 😳",
+        "alts": [],
+        "description": "Ek naujawan ne dukaan par chaandi ka sikka rakha… aur dukaandaar ke haath kaanpne lage. Kyun?\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n📩 Us dost ko bhejiye jo sach ke raaste par akela hai.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#SurahKahf",
+          "#AshabEKahf",
+          "#UrduReels",
+          "#QuranKiKahani"
+        ]
+      },
+      "en": {
+        "title": "An old coin… and shaking hands 😳",
+        "alts": [],
+        "description": "A young man placed a silver coin on the counter… and the shopkeeper's hands began to shake. Why?\n\n💬 And you… what would you leave for the truth?\n📩 Send this to a friend who feels alone on the path of truth.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicReels",
+          "#SurahKahf",
+          "#QuranStories",
+          "#Reels",
+          "#PeopleOfTheCave"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Chaandi ka ek sikka jisne poora sheher hila diya… 😳",
+        "alts": [],
+        "description": "Ek purana sikka, kaanpte haath, aur Quran ka ek ajooba. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n👨‍👩‍👧 Apne ghar walon ke saath share karein.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranKiKahani",
+          "#SurahKahf",
+          "#Family",
+          "#Jumma"
+        ]
+      },
+      "en": {
+        "title": "A silver coin that shook a whole city… 😳",
+        "alts": [],
+        "description": "An old coin, shaking hands, and a wonder from the Quran. Watch it with your family.\n\n💬 And you… what would you leave for the truth?\n👨‍👩‍👧 Share it with your family.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
+        "hashtags": [
+          "#IslamicStory",
+          "#QuranStories",
+          "#SurahAlKahf",
+          "#FamilyTime",
+          "#Faith"
+        ]
+      }
+    }
+  },
+  "thumbnail": {
+    "at": 40,
+    "text": {
+      "ur": "Ye sikka… kiska?",
+      "en": "Whose coin?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  }
+}

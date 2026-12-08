@@ -7,7 +7,7 @@ export const LEAD_SECONDS = 0.3; // pause before the first line
 export const GAP_SECONDS = 0.2; // between lines
 export const TAIL_SECONDS = 0.45; // breath after the last line
 
-export type PlannedLine = { speaker: string; text: string; from: number; frames: number; file?: string; env: number[]; /** caption words [word, start frame inside the line] from real word times */ words?: [string, number][] };
+export type PlannedLine = { speaker: string; text: string; from: number; frames: number; file?: string; env: number[]; /** caption words [word, start frame inside the line] from real word times */ words?: [string, number][]; /** tilawat: Arabic + reference for the on-screen card */ ayat?: { arabic?: string; ref: string } };
 
 export type PlannedScene = {
   id: string;
@@ -73,7 +73,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
       const l = localLine(raw, lang);
       const v = film.voice.enabled ? timing?.lines[lineKey(sc.id, i)] : undefined;
       const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
-      const planned: PlannedLine = { speaker: l.speaker, text: l.text, from: t, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) };
+      const planned: PlannedLine = { speaker: l.speaker, text: l.text, from: t, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) , ayat: raw.tilawat ? { arabic: raw.tilawat.arabic, ref: raw.tilawat.ref } : undefined };
       t += frames + Math.round(GAP_SECONDS * fps);
       return planned;
     });
