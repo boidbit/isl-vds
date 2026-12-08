@@ -1,0 +1,43 @@
+# Re-make only the YouTube thumbnails of a rendered film (after changing film.json "thumbnail"),
+# and replace them in the release film-<id>. One machine, a few minutes, no video re-render.
+name: Thumbnails only
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "Film id (folder name in /films)"
+        required: true
+      lang:
+        description: "ur, en or both"
+        type: choice
+        options: [both, ur, en]
+        default: both
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FILM: ${{ inputs.film }}
+      LANGS: ${{ inputs.lang == 'both' && 'ur en' || inputs.lang }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Render the thumbnails
+        run: |
+          mkdir -p out
+          for L in $LANGS; do
+            N="$FILM"; T="thumb-$FILM"; [ "$L" = ur ] || { N="$FILM-$L"; T="thumb-$FILM-$L"; }
+            npx remotion still src/index.ts "$T" "out/$N-thumb.png" --gl=swangle
+          done
+          ls -la out
+      - name: Replace them in the release
+        run: gh release upload "film-$FILM" out/*-thumb.png --clobber
