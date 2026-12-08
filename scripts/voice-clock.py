@@ -9,10 +9,10 @@ fps = film.get("fps", 30)
 cur, R, L = 0, {}, {}
 for sc in film["scenes"]:
     t = round(0.3 * fps)
-    for i, _ in enumerate(sc["lines"]):
+    for i, ln in enumerate(sc["lines"]):
         k = f"{sc['id']}#{i}"
         L[k] = cur + t
-        t += math.ceil(lines[k]["seconds"] * fps) + round(0.2 * fps)
+        t += math.ceil(lines[k]["seconds"] * fps) + round((0.2 + ln.get("pauseAfter", 0)) * fps)
     d = t + round((0.45 - 0.2) * fps)
     R[sc["id"]] = [cur, cur + d]
     cur += d

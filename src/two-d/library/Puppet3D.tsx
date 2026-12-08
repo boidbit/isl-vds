@@ -60,15 +60,17 @@ export const placePuppets = (shot: Shot, actors: Puppet3DActor[], heroMinPx = 23
   return out.sort((m, n) => n.dist - m.dist);
 };
 
-export const Puppets3D: React.FC<{ shot: Shot; actors: Puppet3DActor[]; heroMinPx?: number; filter?: (p: PlacedPuppet) => string | undefined; noShadow?: boolean }> = ({
+export const Puppets3D: React.FC<{ shot: Shot; actors: Puppet3DActor[]; heroMinPx?: number; filter?: (p: PlacedPuppet) => string | undefined; noShadow?: boolean; w?: number; h?: number }> = ({
   shot,
   actors,
   heroMinPx,
   filter,
   noShadow = true,
+  w,
+  h,
 }) => (
   <>
-    {placePuppets(shot, actors, heroMinPx).map((m) => (
+    {placePuppets(shot, actors, heroMinPx, w, h).map((m) => (
       <g key={m.a.key} transform={`translate(${m.x} ${m.y})`} style={filter ? { filter: filter(m) } : undefined}>
         <MusafirAny s={m.s} v={m.v} look={m.a.look} pose={m.a.pose} light={m.a.light} noShadow={noShadow} holdF={m.a.holdF} holdB={m.a.holdB} topDx={m.topDx} topDy={m.topDy} sTop={m.sTop} />
       </g>
