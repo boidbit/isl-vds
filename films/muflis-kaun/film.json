@@ -21,22 +21,30 @@
       }
     },
     "tempo": {
-      "ur": 1.3,
-      "en": 1.3
+      "ur": 1.34,
+      "en": 1.38
     },
     "maxPause": 0.16,
     "endingsCall": "same"
   },
   "assets": [
-    "three-bazaar-din",
+    "three-souk",
     "three-qiyamat",
-    "sfx-market",
+    "sfx-city-street",
+    "sfx-crowd-murmur",
+    "sfx-coins",
     "sfx-boom",
     "sfx-magic-shimmer",
     "sfx-heartbeat-slow",
     "sfx-rumble",
-    "sfx-wind",
-    "sfx-gasp"
+    "sfx-storm-wind",
+    "sfx-gasp",
+    "sfx-breeze",
+    "sfx-wings",
+    "sfx-fire-crackle",
+    "sfx-crowd-gasps",
+    "sfx-stick-tap",
+    "sfx-pigeon"
   ],
   "captionColor": "#ffd25a",
   "scenes": [
@@ -60,10 +68,6 @@
     },
     {
       "id": "s2-sawaal",
-      "place": {
-        "ur": "Madina",
-        "en": "Madinah"
-      },
       "lines": [
         {
           "speaker": "narrator",
