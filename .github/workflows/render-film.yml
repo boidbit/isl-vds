@@ -115,7 +115,7 @@ jobs:
           A=$(( TOTAL * P / 10 )); B=$(( TOTAL * (P + 1) / 10 - 1 ))
           mkdir -p parts
           # picture + uncompressed sound (pcm) so the joined parts have no gaps or clicks at the seams
-          npx remotion render src/index.ts "$ID" "parts/$L-$P.mkv" --frames=$A-$B --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle
+          npx remotion render src/index.ts "$ID" "parts/$L-$P.mkv" --frames=$A-$B --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle --timeout=300000
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.film }}-part-${{ matrix.lang }}-${{ matrix.part }}
@@ -169,7 +169,7 @@ jobs:
           ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i "out/$N.mp4" -frames:v 1 -vf "scale=480:-2" "out/$N.jpg"
           if node -e "process.exit(require('./films/$FILM/film.json').thumbnail ? 0 : 1)"; then
             T="thumb-$FILM"; [ "$L" = ur ] || T="thumb-$FILM-$L"
-            npx remotion still src/index.ts "$T" "out/$N-thumb.png" --gl=swangle
+            npx remotion still src/index.ts "$T" "out/$N-thumb.png" --gl=swangle --timeout=300000
           fi
           # automatic QA: loudness, black/white/frozen frames, contact sheet (out/$N-qa.md, out/$N-sheet.jpg)
           npx tsx scripts/qa-video.ts "out/$N.mp4" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::QA failed"
@@ -183,7 +183,7 @@ jobs:
             TOT=$(echo "$COMPS" | awk -v id="$ID-$P" '$1 == id { print $4 }')
             [ -n "$TOT" ] || { echo "::warning::composition $ID-$P not found"; continue; }
             # render only the ending, then join it to the main picture cut at the same frame
-            npx remotion render src/index.ts "$ID-$P" "parts/tail-$P.mkv" --frames=$S-$((TOT - 1)) --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle
+            npx remotion render src/index.ts "$ID-$P" "parts/tail-$P.mkv" --frames=$S-$((TOT - 1)) --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle --timeout=300000
             SEC=$(awk -v s="$S" 'BEGIN { printf "%.4f", s / 30 }')
             ffmpeg -hide_banner -loglevel error -y -i parts/main.mkv -i "parts/tail-$P.mkv" -filter_complex \
               "[0:v]trim=end_frame=$S,setpts=PTS-STARTPTS[v0];[0:a]atrim=end=$SEC,asetpts=PTS-STARTPTS[a0];[1:v]setpts=PTS-STARTPTS[v1];[1:a]asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" \
