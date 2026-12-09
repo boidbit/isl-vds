@@ -46,6 +46,8 @@ import naanbaiJson from "../../../films/istighfar-wala-naanbai/film.json";
 import { istighfarNaanbaiVisuals } from "./IstighfarNaanbai";
 import doBaaghJson from "../../../films/do-baagh-wala/film.json";
 import { doBaaghWalaVisuals } from "./DoBaaghWala";
+import sheherJson from "../../../films/sheher-ke-kinare-daudta-aadmi/film.json";
+import { sheherKinareVisuals } from "./SheherKinare";
 import { sauQatlKiTaubaVisuals } from "./SauQatlKiTauba";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
@@ -93,4 +95,5 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "jurayj-ki-gawahi": { film: FilmSchema.parse(jurayjJson), visuals: jurayjKiGawahiVisuals },
   "haddi-aur-jinnat": { film: FilmSchema.parse(haddiJson), visuals: haddiAurJinnatVisuals },
   "ladka-jaadugar-badshah": { film: FilmSchema.parse(ladkaJson), visuals: ladkaJaadugarBadshahVisuals },
+  "sheher-ke-kinare-daudta-aadmi": { film: FilmSchema.parse(sheherJson), visuals: sheherKinareVisuals },
 };
