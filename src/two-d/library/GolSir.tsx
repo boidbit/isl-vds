@@ -88,7 +88,7 @@ const Spear: React.FC<{ from: Pt; to: Pt }> = ({ from, to }) => {
 };
 
 /** Head: face for front/3q/side, back of the head for back. Drawn around (0,0) = head centre. */
-const Head: React.FC<{ look: GolLook; pose: GolPose }> = ({ look, pose }) => {
+const Head: React.FC<{ look: GolLook; pose: GolPose; faceless?: boolean }> = ({ look, pose, faceless = false }) => {
   const v = pose.view;
   const up = pose.headUp ?? 0;
   const wide = pose.wide ?? 0;
@@ -127,7 +127,7 @@ const Head: React.FC<{ look: GolLook; pose: GolPose }> = ({ look, pose }) => {
       <circle r={1} fill={look.skin} stroke={INK} strokeWidth={SW} />
       {/* soft shade on the lower side */}
       <path d="M-0.96 0.28 A 1 1 0 0 0 0.96 0.28 A 1.25 1.25 0 0 1 -0.96 0.28 Z" fill="#3a1c0c" opacity={0.1} />
-      {look.beard && v !== "back" && (
+      {!faceless && look.beard && v !== "back" && (
         <g clipPath={`url(#${clip})`}>
           <path
             d={v === "side" ? "M-0.05 0.15 C0.15 0.72 0.6 0.78 1.3 0.3 L1.3 1.3 L-0.05 1.3 Z" : `M-1.3 ${0.2 + fy * 0.4} C-0.6 ${0.42 + fy * 0.4} -0.42 ${0.74 + fy * 0.5} 0 ${0.74 + fy * 0.5} C0.42 ${0.74 + fy * 0.5} 0.6 ${0.42 + fy * 0.4} 1.3 ${0.2 + fy * 0.4} L1.3 1.3 L-1.3 1.3 Z`}
@@ -137,7 +137,7 @@ const Head: React.FC<{ look: GolLook; pose: GolPose }> = ({ look, pose }) => {
           <path d={v === "side" ? "M0.3 0.62 Q0.55 0.8 0.85 0.62" : `M${-0.35 + (v === "3q" ? 0.22 : 0)} ${0.95 + fy * 0.5} Q${v === "3q" ? 0.22 : 0} ${1.05 + fy * 0.5} ${0.35 + (v === "3q" ? 0.22 : 0)} ${0.95 + fy * 0.5}`} stroke="#fff" strokeOpacity={0.18} strokeWidth={0.06} fill="none" />
         </g>
       )}
-      {eyes.map((e, i) => {
+      {!faceless && eyes.map((e, i) => {
         const ery = Math.max(0.03, ry * (1 - blink));
         const ex = e.x, ey = -0.06 + fy;
         const by = ey - ry - 0.15 - 0.1 * wide;
@@ -155,7 +155,7 @@ const Head: React.FC<{ look: GolLook; pose: GolPose }> = ({ look, pose }) => {
           </g>
         );
       })}
-      {v !== "back" &&
+      {!faceless && v !== "back" &&
         (mouth === "o" ? (
           <ellipse cx={mx} cy={my + 0.04} rx={v === "side" ? 0.07 : 0.11 * (0.6 + 0.4 * op)} ry={0.16 * op} fill="#5a1a14" stroke={INK} strokeWidth={0.05} />
         ) : mouth === "grit" ? (
@@ -196,7 +196,8 @@ const Head: React.FC<{ look: GolLook; pose: GolPose }> = ({ look, pose }) => {
 };
 
 /** The whole puppet; (x, y) = feet on screen, s = px per unit. */
-export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; pose: GolPose; opacity?: number }> = ({ x, y, s, look, pose, opacity = 1 }) => {
+/** `faceless`: no eyes, brows, mouth or beard (for viewers / films that avoid drawn faces); the body still acts. */
+export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; pose: GolPose; opacity?: number; faceless?: boolean }> = ({ x, y, s, look, pose, opacity = 1, faceless = false }) => {
   const v = pose.view;
   const amp = pose.amp ?? 0;
   const ph = pose.walk ?? 0;
@@ -309,7 +310,7 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
           </g>
         ))}
         <g transform={`translate(${head[0]} ${head[1]})`}>
-          <Head look={look} pose={pose} />
+          <Head look={look} pose={pose} faceless={faceless} />
         </g>
         {arms === "shield-up" && look.shield && !sideish && <Shield at={[-0.3 + tx, -5.35]} r={0.95} col={look.shield} squash={0.42} rot={82} />}
         {arms === "shield-up" && look.shield && sideish && <Shield at={[0.25, -4.85]} r={0.8} col={look.shield} squash={0.35} rot={80} />}

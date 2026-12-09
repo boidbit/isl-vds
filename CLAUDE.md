@@ -18,7 +18,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   faces; Blender only on request), `film-sounds` (real CC0 sounds), `render-and-check` (GitHub render in ur/en/both + checks), `hybrid-3d`
   (three.js 3D world + 2D cut-outs; people from every side with `Puppets3D`: front/back/top walking views), **`ink-style` (ink + 3 colours, all SVG: kit, shot mix, quality
   checklist)**, **`blender-world` (animated Blender world + 2D characters, voice first, word clock, GitHub workflows)**, **`motion-bar` (owner's numbers: motion in
-  every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**.
+  every frame, camera always moving, no hard cuts, ~3.67 words/s, action on the narrator's word, neutral faces)**,
+  **`golsir-toon` (Gol-Sir Toon style, owner 2026-12-08: toon 3D world + round-head 2D people, one-word captions, follow-the-object shot)**.
   **`characters` (owner, 2026-12-08): every person + animal in all views (front/3-4/side/back/top) in one painted
   style, a new `makeFace` seed per lead (faceKey logged), animals via `Animals.tsx`, turnaround sheet saved in `docs/turnarounds/`.**
 - Anything else: answer directly, read only the files you need.
@@ -73,7 +74,9 @@ life inside the shot instead (slow camera drift, characters acting, wind, light)
 Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason
 (owner, 2026-12-04: "jo bhi style hai, puchna hai konsa le aur konsa best rahega"). Options: Ink (3 rang, haath ki
 drawing jaisa), Blender (3D duniya + 2D log), Ink + Blender (Blender world in ink colours + outlines, ink SVG people;
-first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-khajoor-do-betiyan`). Skip the question
+first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-khajoor-do-betiyan`), **Gol-Sir Toon**
+(owner, 2026-12-08: bright cartoon 3D duniya + gol-sir 2D log, ek-ek shabd caption, "cheez ke saath udta camera";
+skill `golsir-toon`, test `test-toon-kankar`). Skip the question
 only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
 the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
 - **Characters (owner, 2026-12-05):** right size ratio on screen (a boy ~0.7 of his father in the same frame), child
