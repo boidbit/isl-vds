@@ -88,7 +88,7 @@ const RZ = -60;
 const RIDE = (f: number): V3 => on(-40 + ((f - A("s2-registan")) / FPS) * 1.25, RZ);
 // s3: he got down to look out; the camel grazed behind him
 const M3 = on(22, -58);
-const C3 = on(19.2, -57.2);
+const C3 = on(20.0, -57.6);
 const HORIZON: V3 = [60, 6, -150];
 // s3b: he runs up the big dune
 const RUN0 = on(42, 6);
@@ -142,7 +142,7 @@ const grabCast = (f: number, g: number, ctx: SceneCtx, replay: boolean): Act[] =
 };
 const GRAB_CAM = (g0: number) => (f: number): Shot => {
   const k = ik(f, g0, g0 + 110);
-  return { pos: mixV([1.5, 1.25, 6.6], [1.1, 1.3, 4.6], k), at: mixV([1.5, 1.15, 0.8], [1.05, 1.2, 0.8], k), fov: lerp(40, 36, k) };
+  return { pos: mixV([1.25, 1.2, 7.4], [0.95, 1.25, 5.4], k), at: mixV([1.25, 1.15, 0.8], [0.9, 1.2, 0.8], k), fov: lerp(40, 36, k) };
 };
 
 const S1 = 0;
@@ -170,13 +170,13 @@ const SHOTS: Def[] = [
       const r = RIDE(f);
       return { pos: add(r, mixV([-24, 16, 42], [-10, 4.5, 17], k)), at: add(r, mixV([4, 3, -10], [1, 1.8, 0], k)), fov: lerp(46, 40, k) };
     },
-    cast: (f) => [Cm(RIDE(f), -PI / 2, camelWalk(f)), P(add(RIDE(f), [0.12, 2.05, 0]), -PI / 2, { arms: "down", brow: 0.5, mouth: "flat", blink: blinkAt(f, 70), lookY: 0.2 }, { sit: 1 })],
+    cast: (f) => [Cm(RIDE(f), -PI / 2, camelWalk(f)), P(add(RIDE(f), [0.12, 1.8, 0]), -PI / 2, { arms: "down", brow: 0.5, mouth: "flat", blink: blinkAt(f, 70), lookY: 0.2 }, { sit: 1 })],
   },
   // 4. follow the load: water skin + bell swinging, then up to his squinting face
   {
     a: LN("s2-registan", 1),
-    cam: follow(RIDE, [-0.9, 1.7, 4.4], [2.2, 2.8, 5.4], [-0.5, 1.6, 0], [0.2, 2.7, 0], 36, 36),
-    cast: (f) => [Cm(RIDE(f), -PI / 2, camelWalk(f)), P(add(RIDE(f), [0.12, 2.05, 0]), -PI / 2, { arms: "down", brow: 0.6, mouth: "frown", blink: 0.45 + 0.2 * blinkAt(f, 50), tilt: 2 * sn(f, 13), lookY: -0.2 }, { sit: 1 })],
+    cam: follow(RIDE, [-1.2, 1.7, 6.2], [2.4, 2.8, 6.8], [-0.4, 1.6, 0], [0.2, 2.5, 0], 36, 36),
+    cast: (f) => [Cm(RIDE(f), -PI / 2, camelWalk(f)), P(add(RIDE(f), [0.12, 1.8, 0]), -PI / 2, { arms: "down", brow: 0.6, mouth: "frown", blink: 0.45 + 0.2 * blinkAt(f, 50), tilt: 2 * sn(f, 13), lookY: -0.2 }, { sit: 1 })],
   },
   // 5. he looks out over the sand... the camera pans with his eyes... and back: the camel is gone
   {
@@ -184,8 +184,8 @@ const SHOTS: Def[] = [
     cam: (f) => {
       const a = LN("s3-gaayab", 0);
       const out = ik(f, a + 4, a + 34) * (1 - ik(f, a + 46, a + 66));
-      const mid = mixV(M3, C3, 0.4);
-      const base: V3 = add(mid, [-1.2, 1.7, 6.2]);
+      const mid = mixV(M3, C3, 0.5);
+      const base: V3 = add(mid, [-0.8, 1.7, 7.6]);
       return { pos: add(base, [0, 0, -0.8 * ik(f, a, a + 90)]), at: mixV(add(mid, [0, 1.2, 0]), HORIZON, out * 0.45), fov: 40 };
     },
     cast: (f) => {
@@ -206,7 +206,7 @@ const SHOTS: Def[] = [
   // 7. top-down crane: alone on the crest in a sea of sand
   {
     a: T("s3-gaayab", 1, 0.55),
-    cam: (_f, k) => ({ pos: add(CREST, mixV([1.2, 9, 3], [3, 42, 9], k)), at: add(CREST, [0, 0.4, 0]), fov: 44 }),
+    cam: (_f, k) => ({ pos: add(CREST, mixV([1.2, 6, 4], [4, 15, 13], k)), at: add(CREST, mixV([0, 0.4, 0], [1, -2.5, 3], k)), fov: 44 }),
     cast: (f) => [P(CREST, sn(f, 14) * 2.2, { arms: "down", brow: 1, wide: 0.4, mouth: "frown", headUp: 0.5, blink: blinkAt(f, 50) })],
   },
   // 8. the lone tree: he staggers into its shadow
@@ -218,13 +218,13 @@ const SHOTS: Def[] = [
   // 9. lying in the shade, eyes closing
   {
     a: T("s4-ped", 0, 0.62),
-    cam: mv(add(ML, [-0.2, 2.6, 1.6]), add(ML, [-0.8, 0.1, 0]), add(ML, [-0.6, 2.2, 1.2]), add(ML, [-1.0, 0.1, 0]), 40, 36),
+    cam: mv(add(ML, [-0.7, 3.6, 1.8]), add(ML, [-0.95, 0.1, 0]), add(ML, [-0.9, 3.1, 1.4]), add(ML, [-1.05, 0.1, 0]), 44, 40),
     cast: (f) => [P(ML, PI / 2, { view: "3q", arms: "down", brow: 0.8, mouth: "frown", blink: ik(f, T("s4-ped", 0, 0.75), T("s4-ped", 0, 0.95)) }, { lie: 1 })],
   },
   // 10. his eyes open
   {
     a: LN("s4-ped", 1),
-    cam: mv(add(ML, [-1.0, 1.9, 1.0]), add(ML, [-1.25, 0.1, 0]), add(ML, [-1.15, 1.6, 0.8]), add(ML, [-1.3, 0.1, 0]), 34, 30),
+    cam: mv(add(ML, [-1.2, 2.5, 1.0]), add(ML, [-1.3, 0.15, 0]), add(ML, [-1.25, 2.2, 0.85]), add(ML, [-1.35, 0.15, 0]), 38, 35),
     cast: (f) => {
       const a = LN("s4-ped", 1);
       return [P(ML, PI / 2, { view: "3q", arms: "down", brow: lerp(0.6, 1, ik(f, a + 20, a + 36)), wide: ik(f, a + 22, a + 36), mouth: f > a + 30 ? "o" : "frown", open: 0.4, blink: 1 - ik(f, a + 4, a + 16), lookX: 0.5 }, { lie: 1 })];
@@ -270,7 +270,7 @@ const SHOTS: Def[] = [
     a: T("s6-tauba", 0, 0.45),
     cam: (f, k) => {
       const m = OFF(f);
-      return { pos: add(m, mixV([5.6, 1.2, 3.4], [6.4, 1.6, 2.2], k)), at: add(m, [-0.4, 1.1, -0.6]), fov: 42 };
+      return { pos: add(m, mixV([7.4, 1.3, 4.8], [8.2, 1.7, 3.4], k)), at: add(m, [0.4, 1.1, -1.2]), fov: 42 };
     },
     cast: (f) => {
       const m = OFF(f);
@@ -390,13 +390,14 @@ const Cut: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
           // lying on his back in the sand: the standing puppet turned flat along the ground (head towards yaw)
           const headW = P2(add(a.at, scl(fwd(a.yaw), h * 0.78)));
           const ang = (Math.atan2(headW.y - p.y, headW.x - p.x) * 180) / PI + 90;
-          const mid = P2(add(a.at, scl(fwd(a.yaw), h * 0.4)));
-          const sm = (mid.pxPerM * h) / GOL_UNITS;
+          const sm = (headW.pxPerM * h) / GOL_UNITS;
+          const ux = (headW.x - p.x) / (Math.hypot(headW.x - p.x, headW.y - p.y) || 1), uy = (headW.y - p.y) / (Math.hypot(headW.x - p.x, headW.y - p.y) || 1);
+          const fx0 = headW.x - ux * GOL_HEAD_Y * sm, fy0 = headW.y - uy * GOL_HEAD_Y * sm;
           return (
             <g key={a.id}>
-              <ellipse cx={(p.x + headW.x) / 2} cy={(p.y + headW.y) / 2 + sm * 0.4} rx={Math.hypot(headW.x - p.x, headW.y - p.y) * 0.62} ry={sm * 0.35} fill={SHADOW} opacity={0.2} />
-              <g transform={`rotate(${ang} ${p.x} ${p.y})`}>
-                <GolSir x={p.x} y={p.y} s={sm} look={LK.musafir} pose={{ ...a.pose, view: a.pose.view ?? "3q", flip: false }} />
+              <ellipse cx={(fx0 + headW.x) / 2} cy={(fy0 + headW.y) / 2 + sm * 0.4} rx={GOL_HEAD_Y * sm * 0.62} ry={sm * 0.35} fill={SHADOW} opacity={0.2} />
+              <g transform={`rotate(${ang} ${fx0} ${fy0})`}>
+                <GolSir x={fx0} y={fy0} s={sm} look={LK.musafir} pose={{ ...a.pose, view: a.pose.view ?? "3q", flip: false }} />
               </g>
             </g>
           );
