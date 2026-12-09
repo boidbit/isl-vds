@@ -43,7 +43,7 @@ export type GolPose = {
   /** walk / run phase (radians) and amplitude (0 stand, 1 walk, 1.7 run) */
   walk?: number;
   amp?: number;
-  arms?: "down" | "spear" | "shield-up" | "cover" | "pump";
+  arms?: "down" | "spear" | "shield-up" | "cover" | "pump" | "up" | "reach";
   /** 0..1 knocked back (stumble) */
   recoil?: number;
 };
@@ -245,6 +245,14 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
         armL.push({ p: limb([0.05, sh], Math.PI * 0.92, 0.6, Math.PI * 1.05, 0.58), front });
         continue;
       }
+      if (arms === "up") {
+        armL.push({ p: limb([0.05, sh], Math.PI * (front ? 0.82 : 0.9), 0.6, Math.PI * (front ? 0.92 : 0.98), 0.56), front });
+        continue;
+      }
+      if (arms === "reach" && front) {
+        armL.push({ p: limb([0.05, sh], Math.PI * 0.42, 0.6, Math.PI * 0.5, 0.56), front });
+        continue;
+      }
       const a1 = -swing * Math.sin(ph + k) * (run ? 1.3 : 1);
       armL.push({ p: limb([0.05, sh], a1, 0.6, a1 + (run ? 1.5 : 0.25), 0.56), front });
     }
@@ -253,6 +261,8 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
       const sx = sd * (tw - 0.08) + tx;
       let p: [Pt, Pt, Pt];
       if (arms === "cover") p = [[sx, sh], [sd * 1.15 + tx, -3.45], [sd * 0.55 + tx, -4.45]];
+      else if (arms === "up") p = [[sx, sh], [sd * 1.15 + tx, -3.85], [sd * 1.35 + tx, -4.95]];
+      else if (arms === "reach" && sd > 0) p = [[sx, sh], [sd * 0.95 + tx, -2.85], [sd * 0.7 + tx, -2.55]];
       else if (arms === "shield-up" && sd < 0) p = [[sx, sh], [-1.2 + tx, -3.7], [-0.55 + tx, -5.0]];
       else if (arms === "spear" && sd > 0) p = [[sx, sh], [sd * 1.05 + tx, -2.25], [0.86 + tx, -2.02]];
       else {

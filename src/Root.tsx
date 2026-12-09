@@ -13,6 +13,7 @@ import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
 import { FeelTest3D, FEEL_TEST_FRAMES } from "./three-d/FeelTest3D";
 import { WalkViewsTest, WALK_TEST_FRAMES } from "./three-d/WalkViewsTest";
 import { GolSirSheet, ToonKankarTest, TOON_TEST_FRAMES } from "./three-d/ToonKankarTest";
+import { RegistanSheet } from "./two-d/films/RegistanOont";
 import { Turnaround, turnaroundPages } from "./two-d/Turnaround";
 import { MountainGallery } from "./two-d/library/MountainGallery";
 import { VillageGallery } from "./two-d/library/VillageGallery";
@@ -55,6 +56,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="test-walk-views" component={WalkViewsTest} durationInFrames={WALK_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-toon-kankar" component={ToonKankarTest} durationInFrames={TOON_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-golsir-sheet" component={GolSirSheet} durationInFrames={2} fps={30} width={1920} height={1080} />
+    <Composition id="sheet-registan-ka-oont" component={RegistanSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="test-3d-qabeela" component={QabeelaTest3D} durationInFrames={TEST3D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ink-style-test" component={InkStyleTest} durationInFrames={INK_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="sample-hook-2d" component={SampleHook2D} durationInFrames={SAMPLE_HOOK_FRAMES} fps={30} width={1080} height={1920} />

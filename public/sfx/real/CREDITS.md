@@ -92,3 +92,4 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `monkeys.mp3` | [S01-23_Chimpanzee Chatter.wav](https://freesound.org/people/craigsmith/sounds/675429/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `elephant-trumpet.mp3` | [Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/) | D.jones | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `war-drums.mp3` | [Tribe Drum Loop](https://freesound.org/people/PearceWilsonKing/sounds/342465/) | PearceWilsonKing | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `camel-bell.mp3` | [Bell0003.WAV](https://freesound.org/people/fmiramar_/sounds/397343/) | fmiramar_ | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

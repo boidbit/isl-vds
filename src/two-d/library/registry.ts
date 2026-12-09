@@ -116,6 +116,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "horse": { description: "Horse side view (Horse.tsx): stand / trot / gallop gait, rear, 4 coats, saddle cloth, rider slot (kneeling Musafir looks seated), dust at gallop", tags: ["animal", "horse", "rider"], builtFor: "daakuon-ke-saamne-bachcha" },
   "village-3d": { description: "3D village pieces (three-d/library/Village3D.tsx): mud house with lit window, charpai, torch on a pole (flicker + light), caravan cargo bundles, brass-bound chest on a rug", tags: ["3d", "village", "camp", "torch", "props"], builtFor: "daakuon-ke-saamne-bachcha" },
   "camel": { description: "Camel with saddle cloth, walk, blink", tags: ["farm"], builtFor: "gufa-ke-teen" },
+  "toon-camel": { description: "2D toon camel for the Gol-Sir Toon style (library/ToonCamel.tsx): straight legs, pace gait, blink, chew, graze; coat (auto shade), blanket, `load` (saddle bags, swinging water skin, brass neck bell), red nose-rope `rope` (+`ropeDown` hanging), camelNose() for tying a rope to a hand", tags: ["animal", "toon"], builtFor: "haathi-jo-ruk-gaya-short" },
+  "dunes-3d": { description: "Toon desert set (three-d/library/Dunes3D.tsx): orange-gold dune sea with ripples (groundH matches the mesh), flat hollow at the origin, Acacia3D umbrella tree with a shadow pool, DesertBits shrubs/rocks, SandWind3D streaks; TOON_NOON + TOON_GOLDEN lights", tags: ["place", "3d", "toon"], builtFor: "registan-ka-oont" },
   "wage-pouch": { description: "Cloth pouch of wages, coins peek out", tags: ["prop"], builtFor: "gufa-ke-teen" },
   "sfx-rain": { description: "Heavy rain", tags: ["sound"], builtFor: "gufa-ke-teen" },
   "sfx-rain-muffled": { description: "Rain heard from inside a cave", tags: ["sound"], builtFor: "gufa-ke-teen" },
@@ -339,4 +341,5 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-monkeys": { description: "Monkeys chattering", tags: ["sound", "real"], builtFor: "library" },
   "sfx-elephant-trumpet": { description: "Elephant Trumpets Growls.flac (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-war-drums": { description: "Tribe Drum Loop (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-camel-bell": { description: "animal neck bell clinking (camel bell)", tags: ["sound", "real"], builtFor: "library" },
 };

@@ -32,7 +32,23 @@
       }
     }
   },
-  "assets": [],
+  "assets": [
+    "gol-sir",
+    "toon-camel",
+    "dunes-3d",
+    "sfx-camel-bell",
+    "sfx-camel",
+    "sfx-breeze",
+    "sfx-storm-wind",
+    "sfx-step-sand",
+    "sfx-gasp",
+    "sfx-heartbeat",
+    "sfx-heartbeat-slow",
+    "sfx-desert-bed",
+    "sfx-cloth",
+    "sfx-hooves",
+    "sfx-sand-thud"
+  ],
   "languages": [
     "ur",
     "en"
@@ -99,10 +115,6 @@
     },
     {
       "id": "s2-registan",
-      "place": {
-        "ur": "Tapta registan",
-        "en": "A burning desert"
-      },
       "lines": [
         {
           "speaker": "narrator",
