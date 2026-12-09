@@ -1,0 +1,316 @@
+{
+  "id": "registan-ka-oont",
+  "title": "Registan ka Oont",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 2747 https://sunnah.com/muslim:2747"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "maxPause": 0.35,
+    "tempo": {
+      "ur": 1.04,
+      "en": 1.0
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani storyteller with a SOFT, warm, gentle voice, close to the listener; unhurried but flowing (a 50-second Short, never rushed): mystery at the start, dry heat and a cold shock when the camel is gone, heavy and sad under the tree, wonder and joy when it returns, a tender smile after the slip of the tongue, slow and full of hope at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller with a SOFT, warm, gentle voice, close to the listener; unhurried but flowing (a 50-second Short, never rushed): mystery at the start, dry heat and a cold shock when the camel is gone, heavy and sad under the tree, wonder and joy when it returns, a tender smile after the slip of the tongue, slow and full of hope at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      },
+      "musafir": {
+        "voice": "Fenrir",
+        "style": "A desert traveller in his thirties who was about to die and suddenly finds his camel: bursting, breathless JOY, half laughing half crying, arms in the air, shouting to the sky; not angry, not mocking. Hindi-Urdu Hindustani. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "A desert traveller in his thirties who was about to die and suddenly finds his camel: bursting, breathless JOY, half laughing half crying, shouting to the sky; not angry, not mocking. English. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    }
+  },
+  "assets": [],
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "thumbnail": {
+    "at": 600,
+    "text": {
+      "ur": "Oont gaya… phir?",
+      "en": "Camel gone… then?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Har hafte aisi ek kahani, jo dil ko Allah ki taraf mod de… subscribe kijiye.",
+      "voiceText": "हर हफ़्ते ऐसी एक कहानी, जो दिल को अल्लाह की तरफ़ मोड़ दे… सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "A story like this every week, to turn the heart back to Allah… subscribe."
+      },
+      "style": "warm, friendly"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost sochta hai ki uske gunah maaf nahi honge… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त सोचता है कि उसके गुनाह माफ़ नहीं होंगे… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who thinks his sins can never be forgiven… and follow for more."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne ghar walon ke saath share kijiye… taaki koi bhi Allah ki rehmat se na-umeed na ho. Page follow karein.",
+      "voiceText": "ये कहानी अपने घर वालों के साथ शेयर कीजिए… ताकि कोई भी अल्लाह की रहमत से नाउम्मीद न हो। पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… so no one ever loses hope in Allah's mercy. And follow the page."
+      },
+      "style": "warm, family"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Khushi mein ek aadmi ne Allah se aisa jumla keh diya… jo bilkul ulta tha.",
+          "voiceText": "ख़ुशी में एक आदमी ने अल्लाह से ऐसा जुमला कह दिया… जो बिल्कुल उल्टा था।",
+          "en": {
+            "text": "Out of pure joy, a man said something to Allah… that was completely upside down."
+          },
+          "style": "hushed, mysterious"
+        }
+      ]
+    },
+    {
+      "id": "s2-registan",
+      "place": {
+        "ur": "Tapta registan",
+        "en": "A burning desert"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek tapta registan… na paani, na saaya.",
+          "voiceText": "एक तपता रेगिस्तान… न पानी, न साया।",
+          "en": {
+            "text": "A burning desert… no water, no shade."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Musafir ka sab kuch us oont par tha… khaana bhi, paani bhi.",
+          "voiceText": "मुसाफ़िर का सब कुछ उस ऊँट पर था… खाना भी, पानी भी।",
+          "en": {
+            "text": "Everything the traveller had was on that camel… his food, and his water."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-gaayab",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek pal ko nazar hati… aur oont gaayab tha.",
+          "voiceText": "एक पल को नज़र हटी… और ऊँट ग़ायब था।",
+          "en": {
+            "text": "He looked away for a moment… and the camel was gone."
+          },
+          "style": "sudden, a cold shock"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Woh dhoondhta raha, har teele par chadha… ret ke siwa kuch nahi.",
+          "voiceText": "वो ढूँढता रहा, हर टीले पर चढ़ा… रेत के सिवा कुछ नहीं।",
+          "en": {
+            "text": "He searched and searched, climbed every dune… nothing but sand."
+          },
+          "style": "breathless, growing despair"
+        }
+      ]
+    },
+    {
+      "id": "s4-ped",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Thak kar woh ek ped ke saaye mein let gaya… bilkul na-umeed.",
+          "voiceText": "थक कर वो एक पेड़ के साये में लेट गया… बिल्कुल नाउम्मीद।",
+          "en": {
+            "text": "Exhausted, he lay down in the shade of a tree… with no hope left at all."
+          },
+          "style": "slow, heavy, sad"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir aankh khuli… aur oont saamne khada tha! Khaana, paani, sab kuch.",
+          "voiceText": "फिर आँख खुली… और ऊँट सामने खड़ा था! खाना, पानी, सब कुछ।",
+          "en": {
+            "text": "Then he opened his eyes… and the camel was standing right in front of him! Food, water, everything."
+          },
+          "style": "wonder rising into joy"
+        }
+      ]
+    },
+    {
+      "id": "s5-jumla",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne nakel pakdi… aur khushi mein chilla utha:",
+          "voiceText": "उसने नकेल पकड़ी… और ख़ुशी में चिल्ला उठा:",
+          "en": {
+            "text": "He grabbed its nose-rope… and cried out in joy:"
+          },
+          "style": "excited"
+        },
+        {
+          "speaker": "musafir",
+          "text": "Ae Allah! Tu mera banda hai… aur main tera Rab!",
+          "voiceText": "ऐ अल्लाह! तू मेरा बंदा है… और मैं तेरा रब!",
+          "en": {
+            "text": "O Allah! You are my servant… and I am your Lord!"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Khushi itni thi… ki zubaan hi ulat gayi.",
+          "voiceText": "ख़ुशी इतनी थी… कि ज़ुबान ही उलट गई।",
+          "en": {
+            "text": "His joy was so great… that his tongue slipped."
+          },
+          "style": "warm, a tender smile"
+        }
+      ]
+    },
+    {
+      "id": "s6-tauba",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne farmaya: banda jab tauba karta hai, to Allah us musafir se bhi zyada khush hota hai.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: बंदा जब तौबा करता है, तो अल्लाह उस मुसाफ़िर से भी ज़्यादा ख़ुश होता है।",
+          "en": {
+            "text": "The Messenger of Allah ﷺ said: when a servant turns back in repentance, Allah is even happier than that traveller."
+          },
+          "style": "slow, warm, full of hope"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kab aakhri baar sachchi tauba ki?",
+          "voiceText": "और आप… कब आख़िरी बार सच्ची तौबा की?",
+          "en": {
+            "text": "And you… when did you last truly repent?"
+          },
+          "style": "soft and slow, personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Registan mein oont kho gaya… phir usne Allah se ulta jumla kyun kaha? 🐪",
+      "alts": [
+        "Na paani, na khaana, na oont… ek musafir maut ke intezaar mein let gaya",
+        "Ek aadmi ki zubaan ulat gayi… aur Rasoolullah ﷺ ne ise misaal bana diya | aakhir tak dekhiye"
+      ],
+      "description": "Tapta registan, na paani na saaya. Musafir ka sab kuch oont par tha… aur oont gaayab ho gaya. Phir ek aisa jumla jo kisi ko nahi kehna chahiye tha…\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n\n📖 Reference: Sahih Muslim 2747 https://sunnah.com/muslim:2747\nMatlab: Allah apne bande ki tauba par us musafir se bhi zyada khush hota hai jise registan mein apna khoya hua oont mil jaaye.\nℹ️ Oont ka khona aur musafir ka dhoondhna, chehre aur jagah tasawwur par mabni hain; musafir ke alfaaz aur Hadith ka matlab bilkul wahi hai.\n\n🔔 Quran aur Hadith ki aisi kahaniyon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Tauba",
+        "#AllahKiRehmat",
+        "#IslamicCartoon",
+        "#SahihMuslim",
+        "#UrduKahani",
+        "#Registan",
+        "#Repentance"
+      ]
+    },
+    "en": {
+      "title": "His camel vanished in the desert… why did he say THAT to Allah? 🐪",
+      "alts": [
+        "No water, no food, no camel… a traveller lay down to wait for the end",
+        "One slip of the tongue… and the Prophet ﷺ made it a lesson for all of us | watch till the end"
+      ],
+      "description": "A burning desert, no water, no shade. Everything the traveller owned was on his camel… and the camel was gone. Then came a sentence no one should ever say…\n\n💬 And you… when did you last truly repent?\n\n📖 Reference: Sahih Muslim 2747 https://sunnah.com/muslim:2747\nMeaning: Allah is happier with His servant's repentance than a traveller who finds his lost camel in the desert.\nℹ️ How the camel was lost, the search, faces and places are imagined; the traveller's words and the meaning of the Hadith are exact.\n\n🔔 Subscribe for more stories from the Quran and Hadith.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Repentance",
+        "#AllahsMercy",
+        "#IslamicCartoon",
+        "#SahihMuslim",
+        "#Tawbah",
+        "#Desert",
+        "#Islam"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Oont kho gaya… phir zubaan ulat gayi 🐪",
+        "description": "Registan, na paani na saaya… aur oont gaayab. Phir ek ulta jumla. Kyun?\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n📩 Us dost ko bhejiye jo sochta hai uske gunah maaf nahi honge.\n\n📖 Sahih Muslim 2747",
+        "hashtags": [
+          "#IslamicReels",
+          "#Tauba",
+          "#HadithReels",
+          "#UrduReels",
+          "#AllahKiRehmat"
+        ]
+      },
+      "en": {
+        "title": "His camel vanished… then his tongue slipped 🐪",
+        "description": "A desert, no water, no shade… and the camel was gone. Then an upside-down sentence. Why?\n\n💬 And you… when did you last truly repent?\n📩 Send this to a friend who thinks he can't be forgiven.\n\n📖 Sahih Muslim 2747",
+        "hashtags": [
+          "#IslamicReels",
+          "#Repentance",
+          "#HadithReels",
+          "#MuslimReels",
+          "#AllahsMercy"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Registan ka Oont: ek musafir aur ek ulta jumla 🐪",
+        "description": "Musafir ka sab kuch oont par tha… aur oont kho gaya. Aakhir tak dekhiye.\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
+        "hashtags": [
+          "#IslamicKahaniyan",
+          "#BachonKiKahani",
+          "#Tauba",
+          "#HadithKiBaat",
+          "#FamilyIslam"
+        ]
+      },
+      "en": {
+        "title": "The Desert Camel: a traveller and an upside-down sentence 🐪",
+        "description": "Everything he owned was on his camel… and the camel was gone. Watch till the end.\n\n💬 And you… when did you last truly repent?\n👨‍👩‍👧 Share it with your family.\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
+        "hashtags": [
+          "#IslamicStoriesForKids",
+          "#FamilyFaith",
+          "#Repentance",
+          "#HadithStories",
+          "#MuslimFamily"
+        ]
+      }
+    }
+  }
+}
