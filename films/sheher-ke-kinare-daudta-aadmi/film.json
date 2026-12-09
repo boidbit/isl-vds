@@ -1,0 +1,222 @@
+{
+  "id": "sheher-ke-kinare-daudta-aadmi",
+  "title": "Sheher ke kinare se daudta Aadmi",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "source": {
+    "references": [
+      "Quran, Surah Yaseen 36:20-27"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani storyteller, deep and warm, grave and gripping: a hushed start on the running man, steady and clear for the city's people, a little brisker than a slow telling (lively, never rushed), quiet and heavy at the crowd's rage, a held silence on the shadow, soft and slow for the final question. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, deep and warm, grave and gripping: a hushed start on the running man, steady and clear for the city's people, a little brisker than a slow telling (lively, never rushed), quiet and heavy at the crowd's rage, a held silence on the shadow, soft and slow for the final question. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      },
+      "shakhs": {
+        "voice": "Puck",
+        "style": "Hindi-Urdu, the running man himself: young, urgent and loud on his first cry (out of breath from running), calm and certain when he speaks of his Lord, breaking into a soft broken whisper on Kaash (his last words), sincere and gentle",
+        "styleEn": "English, the running man himself: young, urgent and loud on his first cry (out of breath from running), calm and certain when he speaks of his Lord, breaking into a soft broken whisper on 'If only' (his last words), sincere and gentle"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.1
+    },
+    "maxPause": 0.3,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd166",
+  "thumbnail": {
+    "at": 45,
+    "text": {
+      "ur": "Sach ke liye… akela?",
+      "en": "Alone for the truth?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sheher ke us paar se ek aadmi daudta hua aata hai…",
+          "voiceText": "शहर के उस पार से एक आदमी दौड़ता हुआ आता है…",
+          "en": { "text": "From the far end of the city, a man comes running…" },
+          "style": "hushed, suspense"
+        },
+        {
+          "speaker": "shakhs",
+          "text": "Ae meri qaum! Rasoolon ki pairwi karo!",
+          "voiceText": "ऐ मेरी क़ौम! रसूलों की पैरवी करो!",
+          "en": { "text": "O my people! Follow the messengers!" },
+          "style": "out of breath, loud, urgent"
+        }
+      ]
+    },
+    {
+      "id": "s2-shehr",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sheher ke log rasoolon ko jhutla rahe the. Lekin ek aadmi ne sach pehchaan liya.",
+          "voiceText": "शहर के लोग रसूलों को झुठला रहे थे। लेकिन एक आदमी ने सच पहचान लिया।",
+          "en": { "text": "The city's people were rejecting the messengers. But one man had recognised the truth." }
+        }
+      ]
+    },
+    {
+      "id": "s3-sach",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne apni qaum se kaha… Main us ki ibadat kyun na karoon, jisne mujhe paida kiya?",
+          "voiceText": "उसने अपनी क़ौम से कहा… मैं उसकी इबादत क्यों न करूँ, जिसने मुझे पैदा किया?",
+          "en": { "text": "He told his people… why should I not worship the One who created me?" }
+        }
+      ]
+    },
+    {
+      "id": "s4-qaum",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Qaum ghusse mein us par toot padi. Usne phir bhi sach nahi chhoda.",
+          "voiceText": "क़ौम ग़ुस्से में उस पर टूट पड़ी। उसने फिर भी सच नहीं छोड़ा।",
+          "en": { "text": "In rage, the people turned on him. Still, he did not give up the truth." }
+        }
+      ]
+    },
+    {
+      "id": "s5-parchhai",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir ek chikh… aur deewar par sirf ek parchhai reh gayi.",
+          "voiceText": "फिर एक चीख़… और दीवार पर सिर्फ़ एक परछाईं रह गई।",
+          "en": { "text": "Then one cry… and only a shadow was left on the wall." },
+          "style": "heavy, quiet"
+        }
+      ]
+    },
+    {
+      "id": "s6-aakhri",
+      "lines": [
+        {
+          "speaker": "shakhs",
+          "text": "Kaash meri qaum jaanti… ke mere Rab ne mujhe bakhsh diya.",
+          "voiceText": "काश मेरी क़ौम जानती… कि मेरे रब ने मुझे बख़्श दिया।",
+          "en": { "text": "If only my people knew… that my Lord has forgiven me." },
+          "style": "soft, broken whisper"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ye uske aakhri alfaaz the.",
+          "voiceText": "ये उसके आख़िरी अल्फ़ाज़ थे।",
+          "en": { "text": "Those were his last words." },
+          "style": "soft, slow"
+        }
+      ]
+    },
+    {
+      "id": "s7-sawaal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… sach ke liye akele khade hote?",
+          "voiceText": "और आप… सच के लिए अकेले खड़े होते?",
+          "en": { "text": "And you… would you stand alone for the truth?" },
+          "style": "soft, slow, personal question to the viewer"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi aur Quran ki kahaniyan aati rahengi… subscribe karein.",
+      "voiceText": "ऐसी और क़ुरआन की कहानियाँ आती रहेंगी… सब्सक्राइब करें।",
+      "en": { "text": "More stories from the Quran are coming… subscribe." },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost sach ke liye akela pad jaata hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त सच के लिए अकेला पड़ जाता है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": { "text": "Send this reel to the friend who stands alone for the truth… and follow." },
+      "style": "warm, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne ghar walon ke saath share karein… aur page follow karein.",
+      "voiceText": "ये कहानी अपने घर वालों के साथ शेयर करें… और पेज फ़ॉलो करें।",
+      "en": { "text": "Share this story with your family… and follow the page." },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Sheher ke us paar se ek aadmi daudta aaya… \"Ae meri qaum!\" 😳",
+      "alts": [
+        "Sach ke liye akela khada… aur sheher ne usey kya diya?",
+        "Ek aadmi, ek chikh, aur deewar par sirf ek parchhai… aakhir tak dekhna"
+      ],
+      "description": "Sheher ke sabse door kone mein ek aadmi rehta tha. Jab rasoolon ki baat ko log jhutla rahe the, usne sach ka elaan kar diya…\n\n💬 Aur aap… sach ke liye akele khade hote?\n\n📖 Reference: Quran, Surah Yaseen 36:20-27\n\n🔔 Subscribe karein, aisi aur Quran ki kahaniyan aati rahengi.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Quran", "#SurahYaseen", "#QuranKiKahani", "#Sachchai", "#Himmat", "#Hadith", "#Islam"]
+    },
+    "en": {
+      "title": "A man came running from the edge of the city… \"O my people!\" 😳",
+      "alts": [
+        "Alone for the truth… and what did the city do to him?",
+        "One man, one cry, and only a shadow left on the wall… watch till the end"
+      ],
+      "description": "At the far corner of the city lived a man who saw the truth when the people refused the messengers…\n\n💬 And you… would you stand alone for the truth?\n\n📖 Reference: Quran, Surah Yaseen 36:20-27\n\n🔔 Subscribe for more stories from the Quran.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Quran", "#SurahYaseen", "#QuranStories", "#Truth", "#Courage", "#Islam", "#Hadith"]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Akela khada… sach ke liye 🤍",
+        "description": "Ek aadmi jo sheher ke sabse door kone mein tha, aur jiski aakhri baat ne sab ko chup kara diya.\n\n💬 Aap hote to kya karte?\n\n📖 Quran, Surah Yaseen 36:20-27",
+        "hashtags": ["#Quran", "#QuranKiKahani", "#SurahYaseen", "#IslamicReels", "#Himmat"]
+      },
+      "en": {
+        "title": "Standing alone for the truth 🤍",
+        "description": "A man from the far corner of the city, and the last words that silenced everyone.\n\n💬 Would you stand alone for the truth?\n\n📖 Quran, Surah Yaseen 36:20-27",
+        "hashtags": ["#Quran", "#QuranStories", "#SurahYaseen", "#IslamicReels", "#Courage"]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Sach ke liye akela… Quran ki ek kahani 🕌",
+        "description": "Sheher ke us paar se ek aadmi daudta hua aaya. Ye kahani Quran Surah Yaseen mein hai.\n\n💬 Aap hote to kya karte?\n\n📖 Quran, Surah Yaseen 36:20-27",
+        "hashtags": ["#Quran", "#IslamicStories", "#QuranKiKahani", "#Sachchai", "#FamilyIslam"]
+      },
+      "en": {
+        "title": "Alone for the truth… a story from the Quran 🕌",
+        "description": "A man came running from the far end of the city. This story is in Surah Yaseen of the Quran.\n\n💬 Would you have stood alone for the truth?\n\n📖 Quran, Surah Yaseen 36:20-27",
+        "hashtags": ["#Quran", "#IslamicStories", "#QuranStories", "#Truth", "#FamilyIslam"]
+      }
+    }
+  }
+}
