@@ -1,0 +1,296 @@
+{
+  "id": "muflis-kaun",
+  "title": "Muflis Kaun",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 2581"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, warm, gripping, natural unhurried pace; a hushed suspense question at the start, reverent and warm when quoting the Prophet's words, darker and heavier while listing the wrongs, awe and sorrow when the good deeds are given away, grave at the Fire, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+        "styleEn": "English storyteller, cinematic voice: deep, warm, gripping, natural unhurried pace; a hushed suspense question at the start, reverent and warm when quoting the Prophet's words, darker and heavier while listing the wrongs, awe and sorrow when the good deeds are given away, grave at the Fire, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    },
+    "tempo": {
+      "ur": 1.3,
+      "en": 1.3
+    },
+    "maxPause": 0.16,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "three-bazaar-din",
+    "three-qiyamat",
+    "sfx-market",
+    "sfx-boom",
+    "sfx-magic-shimmer",
+    "sfx-heartbeat-slow",
+    "sfx-rumble",
+    "sfx-wind",
+    "sfx-gasp"
+  ],
+  "captionColor": "#ffd25a",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "place": {
+        "ur": "Qiyamat ka din",
+        "en": "The Day of Judgement"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek aadmi namaz, roze aur zakat le kar aaya… phir bhi kangaal nikla. Kaise?",
+          "voiceText": "एक आदमी नमाज़, रोज़े और ज़कात ले कर आया… फिर भी कंगाल निकला। कैसे?",
+          "en": {
+            "text": "A man came with prayers, fasts and charity… and still ended up bankrupt. How?"
+          },
+          "style": "a gripping hushed question, suspense, slow on 'kangaal'"
+        }
+      ]
+    },
+    {
+      "id": "s2-sawaal",
+      "place": {
+        "ur": "Madina",
+        "en": "Madinah"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne poocha: jaante ho muflis kaun hai? Sahaba ne kaha: jiske paas na dirham ho, na saamaan.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने पूछा: जानते हो मुफ़लिस कौन है? सहाबा ने कहा: जिसके पास न दिरहम हो, न सामान।",
+          "en": {
+            "text": "The Prophet ﷺ asked: do you know who is bankrupt? They said: the one who has no money and no goods.",
+            "voiceText": "The Prophet, peace be upon him, asked: do you know who is bankrupt? They said: the one who has no money and no goods."
+          },
+          "style": "warm and reverent, the question asked gently"
+        }
+      ]
+    },
+    {
+      "id": "s3-farmaya",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Farmaya: meri ummat ka muflis woh hai… jo qiyamat ke din namaz, roze aur zakat le kar aayega.",
+          "voiceText": "फ़रमाया: मेरी उम्मत का मुफ़लिस वो है… जो क़यामत के दिन नमाज़, रोज़े और ज़कात ले कर आएगा।",
+          "en": {
+            "text": "He said: the bankrupt of my Ummah is the one… who comes on the Day of Judgement with prayers, fasts and charity."
+          },
+          "style": "calm, weighty, a reveal building"
+        }
+      ]
+    },
+    {
+      "id": "s4-gunah",
+      "place": {
+        "ur": "Duniya mein",
+        "en": "In this world"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lekin usne kisi ko gaali di thi, kisi par ilzaam lagaya, kisi ka maal khaya, kisi ka khoon bahaya, kisi ko maara.",
+          "voiceText": "लेकिन उसने किसी को गाली दी थी, किसी पर इल्ज़ाम लगाया, किसी का माल खाया, किसी का ख़ून बहाया, किसी को मारा।",
+          "en": {
+            "text": "But he had cursed someone, slandered someone, eaten someone's wealth, shed someone's blood, and beaten someone."
+          },
+          "style": "darker, each 'kisi' a hard beat, rising tension"
+        }
+      ]
+    },
+    {
+      "id": "s5-nekiyan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "To uski nekiyan… ek ek kar ke unhe de di jaayengi.",
+          "voiceText": "तो उसकी नेकियाँ… एक एक कर के उन्हें दे दी जाएँगी।",
+          "en": {
+            "text": "So his good deeds… will be given to them, one by one."
+          },
+          "style": "awe and sorrow, slow, wonder in the voice"
+        }
+      ]
+    },
+    {
+      "id": "s6-aag",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur nekiyan khatam huin… to unke gunah us par daal kar, use aag mein phenk diya jaayega.",
+          "voiceText": "और नेकियाँ ख़त्म हुईं… तो उनके गुनाह उस पर डाल कर, उसे आग में फेंक दिया जाएगा।",
+          "en": {
+            "text": "And when his good deeds run out… their sins will be thrown on him, and he will be thrown into the Fire."
+          },
+          "style": "heavy, grave, slow, a chill"
+        }
+      ]
+    },
+    {
+      "id": "s7-end",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj kiska dil dukha kar aaye?",
+          "voiceText": "और आप… आज किसका दिल दुखा कर आए?",
+          "en": {
+            "text": "And you… whose heart did you hurt today?"
+          },
+          "style": "soft and slow, a gentle personal question"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "thumbnail": {
+    "at": 60,
+    "text": {
+      "ur": "Nekiyan gayi… kahan?",
+      "en": "Good deeds… gone?"
+    },
+    "zoom": 1.3,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Agar is Hadith ne dil ko chhua… to subscribe karein, aisi kahaniyan aati rahengi.",
+      "voiceText": "अगर इस हदीस ने दिल को छुआ… तो सब्सक्राइब करें, ऐसी कहानियाँ आती रहेंगी।",
+      "en": {
+        "text": "If this Hadith touched your heart… subscribe, more stories like this are coming."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost gusse mein zabaan sambhal nahi paata… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त ग़ुस्से में ज़बान संभाल नहीं पाता… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who can't hold his tongue in anger… and follow for more."
+      },
+      "style": "warm, personal, like telling a friend"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye Hadith apne ghar walon ke saath share karein… aur page follow karein.",
+      "voiceText": "ये हदीस अपने घर वालों के साथ शेयर करें… और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this Hadith with your family… and follow the page."
+      },
+      "style": "warm, sincere"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Namaz, roze, zakat sab tha… phir bhi kangaal kyun? 😨",
+      "alts": [
+        "Qiyamat ke din uski nekiyan kahan chali gayin? Aakhir tak dekhna",
+        "Asli muflis kaun hai? Jawab sun kar dil kaanp jaayega"
+      ],
+      "description": "Ek aadmi qiyamat ke din namaz, roze aur zakat ki nekiyan le kar aata hai… aur phir bhi khaali haath reh jaata hai. Aakhir kyun?\nRasoolullah ﷺ ne sahaba se ek sawaal poocha tha…\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n\n📖 Reference: Sahih Muslim 2581 (sunnah.com/muslim:2581)\nMatlab: meri ummat ka muflis woh hai jo namaz, roze aur zakat le kar aayega, lekin usne kisi ko gaali di, ilzaam lagaya, maal khaya, khoon bahaya, maara: uski nekiyan unhe de di jaayengi, aur nekiyan khatam hone par unke gunah us par daal kar use aag mein daal diya jaayega.\nKahani ke manzar (bazaar, chiraag, roshni ka darwaza) tasawwur par mabni hain; alfaaz Hadith ke hain.\n\n🔔 Aisi aur Hadith kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#Qiyamat",
+        "#Muflis",
+        "#IslamicShorts",
+        "#IslamicKahani",
+        "#UrduKahani",
+        "#Nekiyan",
+        "#Imaan"
+      ]
+    },
+    "en": {
+      "title": "Prayers, fasts, charity… yet bankrupt? How? 😨",
+      "alts": [
+        "Where did his good deeds go on Judgement Day? Watch till the end",
+        "Who is truly bankrupt? The answer will shake you"
+      ],
+      "description": "A man comes on the Day of Judgement with prayers, fasts and charity… and still ends up empty-handed. Why?\nThe Prophet ﷺ once asked his companions a question…\n\n💬 And you… whose heart did you hurt today?\n\n📖 Reference: Sahih Muslim 2581 (sunnah.com/muslim:2581)\nMeaning: the bankrupt of my Ummah is the one who comes with prayers, fasts and charity, but had cursed, slandered, taken wealth, shed blood and beaten others; his good deeds are given to them, and when they run out, their sins are thrown on him and he is thrown into the Fire.\nThe scenes (market, lanterns, the gate of light) are imagined; the words are from the Hadith.\n\n🔔 Subscribe for more Hadith stories.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SahihMuslim",
+        "#JudgementDay",
+        "#Bankrupt",
+        "#IslamicShorts",
+        "#Islam",
+        "#GoodDeeds",
+        "#Akhirah",
+        "#Faith"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Nekiyan thi… phir bhi kangaal? 😨",
+        "description": "Namaz, roze, zakat… sab le kar aaya, phir bhi khaali haath. Kyun?\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n📩 Us dost ko bhejiye jise ye Hadith sunni chahiye.\n\n📖 Sahih Muslim 2581",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#UrduReels",
+          "#IslamicStory",
+          "#Qiyamat"
+        ]
+      },
+      "en": {
+        "title": "Good deeds… yet bankrupt? 😨",
+        "description": "Prayers, fasts, charity… and still empty-handed. Why?\n\n💬 And you… whose heart did you hurt today?\n📩 Send this to a friend who needs this Hadith.\n\n📖 Sahih Muslim 2581",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#MuslimReels",
+          "#IslamicStory",
+          "#JudgementDay"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Asli muflis kaun? 😨",
+        "description": "Namaz, roze, zakat sab tha… phir bhi kangaal. Rasoolullah ﷺ ka ek sawaal jo har ghar mein sunna chahiye.\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n👨‍👩‍👧 Apne ghar walon ke saath share karein.\n\n📖 Sahih Muslim 2581",
+        "hashtags": [
+          "#IslamicKahani",
+          "#Hadith",
+          "#Family",
+          "#Islam",
+          "#ShareKaro"
+        ]
+      },
+      "en": {
+        "title": "Who is truly bankrupt? 😨",
+        "description": "Prayers, fasts, charity… yet bankrupt. A question from the Prophet ﷺ every family should hear.\n\n💬 And you… whose heart did you hurt today?\n👨‍👩‍👧 Share this with your family.\n\n📖 Sahih Muslim 2581",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Family",
+          "#MuslimFamily",
+          "#ShareThis"
+        ]
+      }
+    }
+  }
+}
