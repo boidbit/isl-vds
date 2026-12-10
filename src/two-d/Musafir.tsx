@@ -50,6 +50,7 @@ export type Look = typeof C & {
   headwear: "turban" | "cap" | "scarf" | "none"; // "scarf" = woman's headscarf (hijab); "none" = bare head (see hair)
   beardLength: number; // 0 = no beard or moustache
   vest?: string; // waistcoat over the kurta
+  silhouette?: boolean; // owner 2026-12-10: revered Imams / auliya: the face is a dark featureless silhouette with a soft rim light (clothes stay)
   shoulderCloth?: string; // cloth over the front shoulder (labourer)
   shawl?: string; // shawl over both shoulders (older man)
   beardGrey?: boolean; // white streaks in the beard
@@ -349,6 +350,13 @@ const Head: React.FC<{ p: MusafirPose; c: Look }> = ({ p, c: C }) => {
           <path d="M 4 -96 Q 24 -100 44 -96 M 8 -90 Q 24 -93 40 -90" />
           <path d="M 52 -62 l 7 -3 M 52 -58 l 7 1" />
           <path d="M 18 -54 Q 24 -50 30 -54" />
+        </g>
+      )}
+      {C.silhouette && (
+        // revered person: no features, only a dark face shape with a soft rim of light
+        <g>
+          <ellipse cx={10} cy={-58} rx={50} ry={58} fill="#2b2430" stroke="#f3d9a0" strokeOpacity={0.55} strokeWidth={4} />
+          {C.beardLength > 0 && <path transform={`translate(0 -44) scale(1 ${C.beardLength}) translate(0 44)`} d="M -28 -60 Q -30 -10 8 4 Q 46 8 58 -30 Q 56 -42 50 -44 Q 38 -18 20 -22 Q 0 -26 -6 -56 Z" fill="#2b2430" />}
         </g>
       )}
       {C.headwear === "scarf" ? (

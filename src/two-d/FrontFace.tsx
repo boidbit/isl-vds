@@ -331,6 +331,13 @@ export const MusafirFront: React.FC<{
       )}
       {C.mole && <circle cx={fx + C.mole * 56} cy={36} r={5} fill="#4a2a1a" />}
       {C.scar && <path d={`M ${fx + 30} -66 L ${fx + 52} -26 M ${fx + 36} -56 l 8 -3 M ${fx + 42} -44 l 8 -3`} stroke="#8a4a3a" strokeWidth={4} strokeLinecap="round" opacity={0.8} />}
+      {C.silhouette && (
+        // revered person (owner 2026-12-10): no eyes, nose, mouth: a dark face shape with a soft rim of light
+        <g>
+          <ellipse cx={0} cy={10} rx={124} ry={142} fill="#2b2430" stroke="#f3d9a0" strokeOpacity={0.5} strokeWidth={8} />
+          {(C.beardLength ?? 1) > 0 && <path d="M -110 30 Q -100 170 0 196 Q 100 170 110 30 Z" fill="#2b2430" />}
+        </g>
+      )}
       {C.headwear === "turban" && (
         <>
           <path d="M -118 -40 Q -130 -168 0 -176 Q 130 -168 118 -40 Q 60 -70 0 -70 Q -60 -70 -118 -40 Z" fill={C.turban} {...st} />

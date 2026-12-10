@@ -33,8 +33,9 @@ hajaro face type hai… charcter ke look, details sb skill me yaad rakh… ghode
   3 films is not allowed (change the seed). Crowds: one seed per person, never copy-paste one face.
 - Women: `woman: true` → no beard, scarf (hijab covers hair, ears, neck in every view). Islamic rules still win:
   never draw Prophets, Companions, angels; see CLAUDE.md.
-- **No face for Imams, ulama, auliya (owner, 2026-12-10):** Imam Ahmad, Ibrahim bin Adham, Uwais Qarni and the like get
-  no makeFace and no front/3-4 view: back view, far silhouette, or hands + lamp only; never falling, pushed or beaten.
+- **Silhouette face for a few revered names (owner, 2026-12-10):** the four Imams, Hadith Imams, well-known auliya
+  (Uwais Qarni, Ibrahim bin Adham, ...) get `silhouette: true` (dark featureless face, rim light; body acts as usual).
+  Everyone else keeps a makeFace face. Never show the revered ones falling, pushed or beaten.
 
 ## 3. Animals: every species in every view
 - `AnimalAny` / `Animals3D` (src/two-d/library/Animals.tsx): `SPECIES` horse, donkey, camel, cow, goat, sheep, dog,
