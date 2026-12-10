@@ -102,6 +102,7 @@ Details: skill `film-assets` step 0.
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
   shadow, hand or voice acting. A figure who might be a Prophet is not shown at all; tell it through narration,
   the place, or other people's reactions.
+- **Imams, ulama, auliya (owner, 2026-12-10, after viewer comments on the Imam Ahmad film):** famous Imams, scholars and saints (Imam Ahmad, Ibrahim bin Adham, Uwais Qarni and the like) never get a face: show them only from behind, as a far silhouette, or by their hands and a lamp; never show them falling, pushed or beaten (tell that through narration, sound and other people's faces).
 - Dialogue only from the source; animals do not speak. Point out where a script drifts from the Hadith.
 - Show the reference on screen; `source.verified` stays false until the owner checks it (the sunnah.com link).
 - Source text from `npm run hadith -- <collection> <number>` (Bukhari/Muslim, or Sahih/Hasan graded only).
