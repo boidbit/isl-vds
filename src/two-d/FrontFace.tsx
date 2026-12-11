@@ -938,6 +938,37 @@ export const MusafirFront: React.FC<{
           opacity={0.8}
         />
       )}
+      {C.veil && (
+        // litham (owner 2026-12-11 test): the shawl wrapped over the whole face and beard, one tail over the shoulder
+        <g>
+          <path
+            d="M 96 -20 Q 150 60 132 236 L 96 230 Q 112 80 82 0 Z"
+            fill={C.veilColor ?? "#d6c49c"}
+            {...st}
+          />
+          <path
+            d="M -118 -52 Q 0 -80 118 -52 Q 128 40 108 134 Q 64 226 0 230 Q -64 226 -108 134 Q -128 40 -118 -52 Z"
+            fill={C.veilColor ?? "#d6c49c"}
+            {...st}
+          />
+          <path
+            d="M -96 -10 Q 0 22 96 -16 M -104 50 Q 0 92 102 46 M -84 124 Q 0 160 84 120 M -40 190 Q 0 204 40 188"
+            fill="none"
+            stroke="#000"
+            strokeOpacity={0.15}
+            strokeWidth={8}
+            strokeLinecap="round"
+          />
+          <path
+            d="M -60 -40 Q -80 40 -70 120"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity={0.14}
+            strokeWidth={10}
+            strokeLinecap="round"
+          />
+        </g>
+      )}
       {C.headwear === "turban" && (
         <>
           <path

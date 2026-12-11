@@ -50,6 +50,8 @@ export type Look = typeof C & {
   headwear: "turban" | "cap" | "scarf" | "none"; // "scarf" = woman's headscarf (hijab); "none" = bare head (see hair)
   beardLength: number; // 0 = no beard or moustache
   vest?: string; // waistcoat over the kurta
+  veilColor?: string; // litham cloth colour (default light sand)
+  veil?: boolean; // owner 2026-12-11 test: revered people: shawl/litham wrapped over the whole face (implies faceless)
   silhouette?: boolean; // owner 2026-12-10: revered Imams / auliya: faceless (skin, beard, moustache, headwear; no eyes, nose, mouth, brows)
   shoulderCloth?: string; // cloth over the front shoulder (labourer)
   shawl?: string; // shawl over both shoulders (older man)
@@ -1233,13 +1235,31 @@ const BackHead: React.FC<{ c: Look }> = ({ c: C }) =>
         fill={C.skinShade}
         {...stroke}
       />
-      <ellipse cx={6} cy={-58} rx={44} ry={50} fill={C.skinShade} {...stroke} />
-      <path
-        d="M -36 -40 Q -30 -4 6 2 Q 42 -4 48 -40 Q 30 -26 6 -26 Q -18 -26 -36 -40 Z"
-        fill={C.beard}
-        opacity={0.9}
+      <ellipse
+        cx={6}
+        cy={-58}
+        rx={44}
+        ry={50}
+        fill={C.veil ? (C.veilColor ?? "#d6c49c") : C.skinShade}
         {...stroke}
       />
+      {C.veil ? (
+        <path
+          d="M -34 -60 Q 6 -48 46 -60 M -34 -30 Q 6 -16 44 -30"
+          fill="none"
+          stroke="#000"
+          strokeOpacity={0.16}
+          strokeWidth={4}
+          strokeLinecap="round"
+        />
+      ) : (
+        <path
+          d="M -36 -40 Q -30 -4 6 2 Q 42 -4 48 -40 Q 30 -26 6 -26 Q -18 -26 -36 -40 Z"
+          fill={C.beard}
+          opacity={0.9}
+          {...stroke}
+        />
+      )}
       <path
         d="M -40 -84 Q -44 -128 4 -134 Q 50 -136 54 -84 Q 30 -100 6 -100 Q -18 -100 -40 -84 Z"
         fill={C.turban}
@@ -1504,6 +1524,29 @@ const Head: React.FC<{ p: MusafirPose; c: Look }> = ({ p, c: C }) => {
           <path d="M 4 -96 Q 24 -100 44 -96 M 8 -90 Q 24 -93 40 -90" />
           <path d="M 52 -62 l 7 -3 M 52 -58 l 7 1" />
           <path d="M 18 -54 Q 24 -50 30 -54" />
+        </g>
+      )}
+      {C.veil && (
+        // litham: the shawl wrapped over the whole face, tail hanging behind the head
+        <g>
+          <path
+            d="M -30 -40 Q -52 0 -42 34 L -26 30 Q -34 0 -18 -32 Z"
+            fill={C.veilColor ?? "#d6c49c"}
+            {...stroke}
+          />
+          <path
+            d="M -26 -94 Q 28 -104 62 -92 Q 70 -52 64 -12 Q 54 26 12 30 Q -30 26 -36 -18 Q -38 -60 -26 -94 Z"
+            fill={C.veilColor ?? "#d6c49c"}
+            {...stroke}
+          />
+          <path
+            d="M -20 -60 Q 20 -50 62 -64 M -24 -30 Q 18 -16 62 -34 M -16 2 Q 16 14 52 0"
+            fill="none"
+            stroke="#000"
+            strokeOpacity={0.16}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
         </g>
       )}
       {C.headwear === "scarf" ? (
