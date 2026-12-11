@@ -77,6 +77,7 @@ const W = {
 // ------------------------------------------------------------------ people
 /** Imam Abu Hanifa: a scholar in his prime, black beard touched with grey, white turban, olive robe, cream shawl. */
 const IMAM: Partial<Look> = {
+  silhouette: true,
   robe: "#3e5a3a", robeShade: "#2f472c", sash: "#c9a86a", shawl: "#efe6d2", headwear: "turban", turban: "#ffffff", turbanShade: "#dcd8cc",
   beard: "#2a1e16", beardGrey: true, beardLength: 1.35, skin: "#d9a074", skinShade: "#bd855c", face: "long", nose: "small", eyes: 0.95, eyeShape: "almond", lid: 0.18, browStyle: "soft", brows: 1.05, iris: "#3a2a1a", build: 1.0, height: 1.04, age: 0.45,
 };
@@ -86,7 +87,7 @@ const GHAMANDI: Partial<Look> = {
   beard: "#1a1410", beardLength: 0.6, beardStyle: "goatee", skin: "#d29a6a", skinShade: "#b58052", face: "square", nose: "hook", eyes: 1.0, brows: 1.45, browStyle: "angry", eyeShape: "narrow", lid: 0.22, iris: "#2a1a10", eyeTilt: 8, build: 1.12, height: 1.06, age: 0.4,
 };
 const RULER: Partial<Look> = { ...LOOKS.badshah };
-const SCHOLARS: Partial<Look>[] = [LOOKS.buzurg, LOOKS.aabid, LOOKS.raahib, LOOKS.sakhi, LOOKS.banda, LOOKS.jurayj, LOOKS.uwais, LOOKS.machhera, LOOKS.wazir, LOOKS.andha, LOOKS.malik, LOOKS.pita, LOOKS.qarzdar, LOOKS.raahgir];
+const SCHOLARS: Partial<Look>[] = [LOOKS.buzurg, LOOKS.aabid, LOOKS.raahib, LOOKS.sakhi, LOOKS.banda, LOOKS.jurayj, { ...LOOKS.uwais, silhouette: false }, LOOKS.machhera, LOOKS.wazir, LOOKS.andha, LOOKS.malik, LOOKS.pita, LOOKS.qarzdar, LOOKS.raahgir];
 const COURTIERS: Partial<Look>[] = [LOOKS.ameer, LOOKS.wazir, LOOKS.sardar, LOOKS.ameer, LOOKS.malik, LOOKS.wazir];
 const GUARD: Partial<Look> = { ...LOOKS.hammal, robe: "#7a2a22", robeShade: "#5e1f19", vest: "#3a3a40", turban: "#c9962e", turbanShade: "#a07a20", sash: "#1e1a1e" };
 const SERVANTS: Partial<Look>[] = [LOOKS.mazdoor, LOOKS.bachcha];

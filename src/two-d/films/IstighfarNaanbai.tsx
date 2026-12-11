@@ -76,7 +76,7 @@ const W = {
 /** Imam Ahmad as an old traveller: worn cream robe, brown travel shawl, white turban, long white beard, slight stoop. */
 const IMAM: Partial<Look> = {
   ...LOOKS.buzurg, robe: "#ddd3be", robeShade: "#c2b69c", sash: "#6a5a44", shawl: "#7a644c", turban: "#f6f2e8", turbanShade: "#dcd6c8",
-  beard: "#f0ede6", beardLength: 1.6, face: "long", nose: "small", eyes: 0.95, eyeShape: "heavy", browStyle: "soft", brows: 1.2, age: 0.95, stoop: 0.25, height: 0.98, build: 0.92, skin: "#dca880", skinShade: "#c08e68",
+  silhouette: true, beard: "#f0ede6", beardLength: 1.6, face: "long", nose: "small", eyes: 0.95, eyeShape: "heavy", browStyle: "soft", brows: 1.2, age: 0.95, stoop: 0.25, height: 0.98, build: 0.92, skin: "#dca880", skinShade: "#c08e68",
 };
 /** The baker: flour-pale kurta, white shoulder cloth, cap, short dark beard, broad and kind. */
 const BAKER: Partial<Look> = {
@@ -95,7 +95,7 @@ const DOOR_OUT: V3 = [-2.1, 0.36, -5.45];
 const BAKER_DOOR: V3 = [3.55, 0, -4.4]; // the baker at his shop front, calling across
 const BAKER_KNEEL: V3 = [PARAT_AT[0] - 0.05, 0, PARAT_AT[2] + 0.05]; // kneeling at the dough trough
 const IMAM_MAT: V3 = [GUEST_MAT[0] - 0.4, 0, GUEST_MAT[2] - 0.15];
-/** The old man is pushed out of the door, stumbles down the steps and falls (s1). */
+/** The old man is sent out of the door and walks slowly down into the street (s1). Adab rule: never shown pushed or falling. */
 const PUSH: [number, number] = [W.dhakke - 8, W.dhakke + 22];
 const imamS1 = (f: number): V3 => {
   const k = io(ck(f, PUSH[0], PUSH[1]));
@@ -120,7 +120,7 @@ const isCU = (f: number) => Object.values(CUS).some((r) => inR(f, r));
 
 const SEGS: Seg[] = [
   // s1: crane down out of the night sky over the bazaar to the glowing masjid door / low angle across the street: he
-  //     is pushed out, falls on the stones, the guard fills the door
+  //     is sent out, walks into the street, the guard fills the door
   { a: 0, b: W.dhakke - 14, s0: sh([10, 24, 22], [-4, 3, -8], 52), s1: sh([2.6, 2.3, -0.8], [-3.0, 1.6, -6], 44) },
   { a: W.dhakke - 14, b: B("s1-hook"), s0: sh([1.9, 0.42, -2.6], [-2.4, 1.3, -6.0], 44), s1: sh([1.5, 0.38, -3.3], [-2.4, 1.35, -6.0], 40) },
   // s2: from the street at the old man's height, up at the shouting guard in the glowing door (then his face CU)
@@ -192,9 +192,8 @@ const actorsAt = (f: number, ctx: SceneCtx): Actor[] => {
   // the old man
   if (f < A("s3-naanbai") + 0 || (id === "s3-naanbai" && f < CROSS[0])) {
     const at = f < PUSH[1] + 4 ? imamS1(f) : FALLEN;
-    const fall = ck(f, PUSH[0] + 10, PUSH[1]);
-    const rise = ck(f, A("s2-masjid") + 20, W.niklo); // pushes himself up to sit, looks up at the guard
-    out.push({ key: "imam", at, h: 1.72, face: f < PUSH[0] ? [1, 0, 0.2] : [-0.7, 0, -0.4], to: id === "s2-masjid" ? "guard" : undefined, draw: man(IMAM, pose(f, { kneel: fall, lean: f < PUSH[1] ? 30 * fall + 10 : 18 - 14 * rise, headTilt: 20 - 30 * rise, brow: -0.4, mouth: "sad", armF: f < PUSH[1] ? [80 * fall + 20, 40] : [60 - 30 * rise, 60], armB: [40, 40], look: -0.2 }, 7)) });
+    const rise = ck(f, A("s2-masjid") + 20, W.niklo); // stands quietly in the street, then looks up at the guard
+    out.push({ key: "imam", at, h: 1.72, face: f < PUSH[0] ? [1, 0, 0.2] : [-0.7, 0, -0.4], to: id === "s2-masjid" ? "guard" : undefined, draw: man(IMAM, pose(f, { lean: 10 - 4 * rise + sn(f, 50) * 1.5, headTilt: 14 - 18 * rise, brow: -0.4, mouth: "sad", armF: [24 + sn(f, 45) * 4, 40], armB: [30, 40], look: -0.2 }, 7)) });
   } else if (id === "s3-naanbai" && f < W.aata + 4) {
     const at = imamCross(f);
     const walking = f < CROSS[1];
@@ -471,7 +470,6 @@ const SFX: FilmVisuals["sfx"] = [
   sfx("crickets.mp3", 0, 0.12, B("s7-end")),
   sfx("door.mp3", PUSH[0] - 4, 0.35),
   sfx("footsteps-stone.mp3", PUSH[0], 0.4, PUSH[1]),
-  sfx("sand-thud.mp3", PUSH[1] - 2, 0.55),
   sfx("heartbeat-slow.mp3", W.lekin, 0.22, B("s1-hook")),
   sfx("boom.mp3", W.niklo, 0.22),
   sfx("door.mp3", B("s2-masjid") + 2, 0.3),

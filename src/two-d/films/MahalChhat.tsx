@@ -78,6 +78,7 @@ const W = {
 // ------------------------------------------------------------------ people
 /** Ibrahim bin Adham as the young King of Balkh at night: cream silk night robe, gold sash, small white cap. */
 const KING_NIGHT: Partial<Look> = {
+  silhouette: true,
   robe: "#efe2c4", robeShade: "#d4c29c", sash: "#c9962e", vest: "#7a1a2a", headwear: "cap", turban: "#fbf6ea", turbanShade: "#e2d8c0",
   beard: "#1e1610", beardLength: 0.9, skin: "#dca476", skinShade: "#bf8a5c", face: "long", nose: "small", eyes: 1.0, eyeShape: "almond", lid: 0.15, browStyle: "soft", brows: 1.15, iris: "#3a2614", build: 1.02, height: 1.04, age: 0.3,
 };
