@@ -90,7 +90,7 @@
      "text": "Uske saamne ninyanve register khulenge… har ek, jitni door nazar jaaye.",
      "voiceText": "उसके सामने निन्यानवे रजिस्टर खुलेंगे… हर एक, जितनी दूर नज़र जाए।",
      "en": {
-      "text": "Ninety-nine scrolls open… each as far as the eye can see."
+      "text": "Ninety-nine scrolls open before him… each as far as the eye can see."
      },
      "style": "awe, heavy"
     }
@@ -178,7 +178,7 @@
      "text": "Register halke pad gaye… parchi bhaari. Allah ke naam se bhaari kuch nahi.",
      "voiceText": "रजिस्टर हल्के पड़ गए… पर्ची भारी। अल्लाह के नाम से भारी कुछ नहीं।",
      "en": {
-      "text": "The scrolls went light… the card heavy. Nothing outweighs Allah's Name."
+      "text": "The scrolls went light… the card heavy. Nothing outweighs the Name of Allah."
      },
      "style": "triumphant awe, then soft and certain"
     }
@@ -192,7 +192,7 @@
      "text": "Aur aap… aakhri baar dil se kalima kab padha?",
      "voiceText": "और आप… आख़िरी बार दिल से कलिमा कब पढ़ा?",
      "en": {
-      "text": "And you… when did you last say the kalima?"
+      "text": "And you… when did you last truly say the kalima?"
      },
      "style": "soft, slow, personal"
     }
@@ -321,5 +321,6 @@
     ]
    }
   }
- }
+ },
+ "fitVoice": true
 }

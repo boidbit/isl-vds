@@ -153,6 +153,9 @@ export const FilmSchema = z.object({
   transitions: z.enum(["none", "zoom", "whip"]).default("none"),
   /** Subtle handheld camera shake over the whole picture, 0 = off .. 1 = strong (0.3 is plenty). Shorts only. */
   handheld: z.number().min(0).max(1).default(0),
+  /** owner, 2026-12-11 (hard 50 s limit): every scene lasts exactly as long as its voice in each language, even shorter
+   * than its nominal (Urdu) length: the pictures then play slightly faster. Off = a scene never gets shorter than nominal. */
+  fitVoice: z.boolean().default(false),
   /** English/other captions: highlight the word being spoken (colour pop). */
   wordHighlight: z.boolean().default(true),
   scenes: z.array(FilmSceneSchema).min(1),

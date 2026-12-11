@@ -78,7 +78,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
       return planned;
     });
     const need = lines.length ? t + Math.round((TAIL_SECONDS - GAP_SECONDS) * fps) : 0;
-    const duration = Math.max(nominalLen, Math.ceil(need / (sc.subtitleMax ?? 1)));
+    const duration = film.fitVoice && lines.length ? need : Math.max(nominalLen, Math.ceil(need / (sc.subtitleMax ?? 1)));
     const planned: PlannedScene = { id: sc.id, start: cursor, duration, nominal: vis.nominal, lines, knots: makeKnots(vis.nominal, duration, lines, vis.beats), place: sc.place };
     cursor += duration;
     return planned;
