@@ -1,0 +1,345 @@
+{
+ "id": "register-aur-parchi",
+ "title": "99 Register aur ek Parchi",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Jami` at-Tirmidhi 2639 (Sahih, Al-Albani) https://sunnah.com/tirmidhi:2639"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, warm, gripping, natural unhurried pace; a hushed suspense at the start, awe at the endless scrolls, reverent and grave when reporting Allah's words, sudden warmth at the one good deed, devout and luminous on the testimony, held breath at the scale, triumphant then soft at the end, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English storyteller, cinematic voice: deep, warm, gripping, natural unhurried pace; a hushed suspense at the start, awe at the endless scrolls, reverent and grave when reporting Allah's words, sudden warmth at the one good deed, devout and luminous on the testimony, held breath at the scale, triumphant then soft at the end, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   },
+   "aadmi": {
+    "voice": "Enceladus",
+    "style": "Hindi-Urdu speaking an ordinary middle-aged man on the Day of Judgement: frightened, ashamed, voice breaking, breathy and low; at the card a cracked disbelieving plea. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English speaking an ordinary middle-aged man on the Day of Judgement: frightened, ashamed, voice breaking, breathy and low; at the card a cracked disbelieving plea. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   }
+  },
+  "tempo": {
+   "ur": 1.15,
+   "en": 1.15
+  },
+  "maxPause": 0.16,
+  "endingsCall": "same"
+ },
+ "assets": [
+  "three-mizan",
+  "three-qiyamat",
+  "sfx-wind",
+  "sfx-crowd-murmur",
+  "sfx-heartbeat-slow",
+  "sfx-paper",
+  "sfx-magic-shimmer",
+  "sfx-riser",
+  "sfx-boom",
+  "sfx-rumble",
+  "sfx-chime",
+  "sfx-whoosh",
+  "sfx-gasp"
+ ],
+ "captionColor": "#ffd25a",
+ "thumbnail": {
+  "at": 0,
+  "text": {
+   "ur": "99 register… ek parchi?",
+   "en": "99 scrolls… one card?"
+  },
+  "zoom": 1.25,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Qayamat ka din… saari makhlooq ke saamne, ek aadmi ko alag bulaya jaayega.",
+     "voiceText": "क़यामत का दिन… सारी मख़लूक़ के सामने, एक आदमी को अलग बुलाया जाएगा।",
+     "en": {
+      "text": "The Day of Judgement… before all of creation, one man will be called out alone."
+     },
+     "style": "hushed suspense, slow"
+    }
+   ]
+  },
+  {
+   "id": "s2-register",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Uske saamne ninyanve register khulenge… har register itna lamba, jitni door nazar jaaye.",
+     "voiceText": "उसके सामने निन्यानवे रजिस्टर खुलेंगे… हर रजिस्टर इतना लंबा, जितनी दूर नज़र जाए।",
+     "en": {
+      "text": "Ninety-nine scrolls will be opened before him… each one stretching as far as the eye can see."
+     },
+     "style": "awe, heavy"
+    }
+   ]
+  },
+  {
+   "id": "s3-sawaal",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Allah farmayega: kya tum inmein se kisi baat ka inkaar karte ho? Kya likhne walon ne tum par zulm kiya?",
+     "voiceText": "अल्लाह फ़रमाएगा: क्या तुम इनमें से किसी बात का इनकार करते हो? क्या लिखने वालों ने तुम पर ज़ुल्म किया?",
+     "en": {
+      "text": "Allah will say: do you deny any of this? Have those who wrote it wronged you?"
+     },
+     "style": "reverent, grave, weighty"
+    },
+    {
+     "speaker": "aadmi",
+     "text": "Nahi, mere Rab.",
+     "voiceText": "नहीं, मेरे रब।",
+     "en": {
+      "text": "No, my Lord."
+     },
+     "style": "broken, ashamed, barely a whisper"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Koi uzr hai?",
+     "voiceText": "कोई उज़्र है?",
+     "en": {
+      "text": "Do you have any excuse?"
+     },
+     "style": "reverent, quiet"
+    },
+    {
+     "speaker": "aadmi",
+     "text": "Nahi, mere Rab.",
+     "voiceText": "नहीं, मेरे रब।",
+     "en": {
+      "text": "No, my Lord."
+     },
+     "style": "even lower, trembling, hopeless"
+    }
+   ]
+  },
+  {
+   "id": "s4-neki",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Allah farmayega: balki hamare paas tumhari ek neki hai… aaj tum par zulm nahi hoga.",
+     "voiceText": "अल्लाह फ़रमाएगा: बल्कि हमारे पास तुम्हारी एक नेकी है… आज तुम पर ज़ुल्म नहीं होगा।",
+     "en": {
+      "text": "Allah will say: rather, you have one good deed with Us… today you will not be wronged."
+     },
+     "style": "a sudden warmth, hope rising"
+    }
+   ]
+  },
+  {
+   "id": "s5-parchi",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ek chhoti si parchi nikalegi: main gawahi deta hoon ki Allah ke siwa koi ma'bood nahi, aur Muhammad ﷺ uske bande aur Rasool hain.",
+     "voiceText": "एक छोटी सी पर्ची निकलेगी: मैं गवाही देता हूँ कि अल्लाह के सिवा कोई माबूद नहीं, और मुहम्मद सल्लल्लाहु अलैहि वसल्लम उसके बंदे और रसूल हैं।",
+     "en": {
+      "text": "A small card will be brought out: I bear witness that there is no god but Allah, and that Muhammad ﷺ is His servant and Messenger."
+     },
+     "style": "soft, luminous, devout on the testimony"
+    }
+   ]
+  },
+  {
+   "id": "s6-tarazu",
+   "lines": [
+    {
+     "speaker": "aadmi",
+     "text": "Ae mere Rab! In registers ke saamne… ye parchi kya hai?",
+     "voiceText": "ऐ मेरे रब! इन रजिस्टरों के सामने… ये पर्ची क्या है?",
+     "en": {
+      "text": "O my Lord! Next to all these scrolls… what is this little card?"
+     },
+     "style": "disbelief, pleading, a cracked voice"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Ek palde mein saare register… doosre mein wo parchi.",
+     "voiceText": "एक पलड़े में सारे रजिस्टर… दूसरे में वो पर्ची।",
+     "en": {
+      "text": "On one pan of the scale, all the scrolls… on the other, that card."
+     },
+     "style": "slow, suspense, holding the breath"
+    }
+   ]
+  },
+  {
+   "id": "s7-bhaari",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Register halke pad gaye… parchi bhaari ho gayi. Kyunki Allah ke naam se bhaari kuch nahi.",
+     "voiceText": "रजिस्टर हल्के पड़ गए… पर्ची भारी हो गई। क्योंकि अल्लाह के नाम से भारी कुछ नहीं।",
+     "en": {
+      "text": "The scrolls went light… and the card was heavy. For nothing is heavier than the Name of Allah."
+     },
+     "style": "triumphant awe, then soft and certain"
+    }
+   ]
+  },
+  {
+   "id": "s8-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… aakhri baar dil se kalima kab padha?",
+     "voiceText": "और आप… आख़िरी बार दिल से कलिमा कब पढ़ा?",
+     "en": {
+      "text": "And you… when did you last say the kalima from the heart?"
+     },
+     "style": "soft, slow, personal"
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Aisi Hadith ki kahaniyon ke liye… subscribe karein.",
+   "voiceText": "ऐसी हदीस की कहानियों के लिए… सब्सक्राइब करें।",
+   "en": {
+    "text": "For more stories from the Hadith… subscribe."
+   },
+   "style": "warm, brisk"
+  },
+  "instagram": {
+   "speaker": "narrator",
+   "text": "Jo dost apne gunahon se mayoos hai… use ye reel bhejiye, aur follow karein.",
+   "voiceText": "जो दोस्त अपने गुनाहों से मायूस है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+   "en": {
+    "text": "Send this to a friend who has lost hope because of his sins… and follow for more."
+   },
+   "style": "warm, personal, like telling a friend, brisk"
+  },
+  "facebook": {
+   "speaker": "narrator",
+   "text": "Ghar walon ke saath share karein… aur page follow karein.",
+   "voiceText": "घर वालों के साथ शेयर करें… और पेज फ़ॉलो करें।",
+   "en": {
+    "text": "Share this with your family… and follow the page."
+   },
+   "style": "warm, brisk"
+  }
+ },
+ "publish": {
+  "ur": {
+   "title": "99 register ek taraf… ek chhoti si parchi doosri taraf. Bhaari kya nikla? 😳",
+   "alts": [
+    "Qayamat ke din ek aadmi ke saamne 99 register khule… phir ek parchi aayi",
+    "Gunahon ke register asmaan tak… aakhir tak dekhna"
+   ],
+   "description": "Qayamat ka din. Saari makhlooq ke saamne ek aadmi… aur uske saamne 99 register, har ek itna lamba jitni door nazar jaaye. Koi uzr nahi, koi inkaar nahi…\nPhir ek chhoti si parchi nikli.\n\n💬 Aapne aakhri baar dil se kalima kab padha?\n\n📖 Reference: Jami` at-Tirmidhi 2639 (Sahih, Al-Albani) · Hadith-e-Bitaqa: Rasoolullah ﷺ ne bataya ki qayamat ke din ek aadmi ke 99 register tarazu ke ek palde mein honge aur kalima-e-shahadat wali ek parchi doosre mein, aur parchi bhaari hogi, kyunki Allah ke naam se bhaari kuch nahi.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Kalima",
+    "#Qayamat",
+    "#UrduStories",
+    "#IslamicShorts",
+    "#LaIlahaIllallah",
+    "#Tauba",
+    "#HadithStories"
+   ]
+  },
+  "en": {
+   "title": "99 scrolls on one side… one small card on the other. Which was heavier? 😳",
+   "alts": [
+    "On the Day of Judgement, 99 scrolls were opened… then came one card",
+    "Scrolls stretching to the horizon… watch till the end"
+   ],
+   "description": "The Day of Judgement. Before all of creation, one man… and in front of him 99 scrolls, each as long as the eye can see. No excuse, no denial…\nThen a small card was brought out.\n\n💬 When did you last say the kalima from the heart?\n\n📖 Reference: Jami` at-Tirmidhi 2639 (Sahih, Al-Albani) · The Hadith of the Card: the Prophet ﷺ said that on the Day of Judgement a man's 99 scrolls will be placed on one pan of the scale and a card with the testimony of faith on the other, and the card will be heavier, for nothing is heavier than the Name of Allah.\n\n🔔 Subscribe for more stories from the Hadith.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Shahada",
+    "#DayOfJudgement",
+    "#IslamicShorts",
+    "#LaIlahaIllallah",
+    "#Repentance",
+    "#MuslimStories",
+    "#HadithStories"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "99 register vs ek parchi… bhaari kya nikla? 😳",
+    "alts": [],
+    "description": "Qayamat ke din ek aadmi ke saamne 99 register khule… aur phir ek chhoti si parchi.\n\n💬 Aapne aakhri baar dil se kalima kab padha?\n📩 Us dost ko bhejiye jo apne gunahon se mayoos hai.\n\n📖 Jami` at-Tirmidhi 2639 (Sahih)",
+    "hashtags": [
+     "#IslamicReels",
+     "#Kalima",
+     "#HadithReels",
+     "#UrduReels",
+     "#LaIlahaIllallah"
+    ]
+   },
+   "en": {
+    "title": "99 scrolls vs one card… which was heavier? 😳",
+    "alts": [],
+    "description": "On the Day of Judgement, 99 scrolls were opened before one man… and then one small card.\n\n💬 When did you last say the kalima from the heart?\n📩 Send this to a friend who has lost hope because of his sins.\n\n📖 Jami` at-Tirmidhi 2639 (Sahih)",
+    "hashtags": [
+     "#IslamicReels",
+     "#Shahada",
+     "#HadithReels",
+     "#MuslimReels",
+     "#LaIlahaIllallah"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "99 register aur ek parchi… ye Hadith ghar walon ko zaroor sunayein",
+    "alts": [],
+    "description": "Qayamat ke din ek aadmi ke 99 register tarazu par… aur ek chhoti si parchi.\n\n💬 Aapne aakhri baar dil se kalima kab padha?\n👨‍👩‍👧 Ghar walon ke saath share karein.\n\n📖 Jami` at-Tirmidhi 2639 (Sahih)",
+    "hashtags": [
+     "#IslamicVideo",
+     "#Hadith",
+     "#Kalima",
+     "#MuslimFamily",
+     "#UrduIslamic"
+    ]
+   },
+   "en": {
+    "title": "99 scrolls and one card… share this Hadith with your family",
+    "alts": [],
+    "description": "On the Day of Judgement, a man's 99 scrolls on the scale… and one small card.\n\n💬 When did you last say the kalima from the heart?\n👨‍👩‍👧 Share this with your family.\n\n📖 Jami` at-Tirmidhi 2639 (Sahih)",
+    "hashtags": [
+     "#IslamicVideo",
+     "#Hadith",
+     "#Shahada",
+     "#MuslimFamily",
+     "#IslamicReminder"
+    ]
+   }
+  }
+ }
+}
