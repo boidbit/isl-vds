@@ -249,8 +249,8 @@ const SEGS: Seg[] = [
     a: A("s4-neki"),
     b: T.zulm,
     kind: "w",
-    s0: sh([3.2, 0.6, 1.6], [-1.2, 1.0, -0.8], 44),
-    s1: sh([2.7, 0.6, 1.2], [-1.2, 1.1, -0.8], 42),
+    s0: sh([3.4, 0.7, -2.4], [-1.0, 0.95, 0.5], 44),
+    s1: sh([2.9, 0.7, -2.0], [-1.0, 1.05, 0.5], 42),
   },
   // ... his face, warm light finding it
   { a: T.zulm, b: A("s5-parchi"), kind: "cu", s0: CU_BG, s1: CU_BG },

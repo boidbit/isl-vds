@@ -56,6 +56,12 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
+## Length is a hard limit (owner, 2026-12-11: "strict instructions tha ki 50 second ho")
+When the owner gives a length (e.g. "50 sec max"), it is a hard limit for BOTH videos (ur and en), story + platform
+ending. Count it BEFORE the voice: ~2.3 Urdu words/s and ~2.4 English words/s incl. pauses, plus ~0.9 s per scene
+(lead + tail); a 50 s Short = story ≤ 46 s ≈ 90 Urdu / 85 English words. Show the owner the estimate with the script;
+after voice.yml check both timing.json totals and fix the text (never a faster voice) before building scenes.
+
 ## Main branch (owner, 2026-12-04: "jo commit hoga, main mein daal")
 The default branch `claude/jolly-ramanujan-rxofi6` is **main**. Every commit a session pushes goes into main too, in
 the same turn: push the session branch, then fast-forward main (`git push origin HEAD:claude/jolly-ramanujan-rxofi6`;
