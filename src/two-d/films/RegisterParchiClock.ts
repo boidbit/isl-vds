@@ -2,49 +2,47 @@
 export const R = {
  "s1-hook": [
   0,
-  175
+  134
  ],
  "s2-register": [
-  175,
-  406
+  134,
+  328
  ],
  "s3-sawaal": [
-  406,
-  826
+  328,
+  486
  ],
  "s4-neki": [
-  826,
-  1006
+  486,
+  635
  ],
  "s5-parchi": [
-  1006,
-  1350
+  635,
+  846
  ],
  "s6-tarazu": [
-  1350,
-  1691
+  846,
+  1055
  ],
  "s7-bhaari": [
-  1691,
-  1942
+  1055,
+  1239
  ],
  "s8-end": [
-  1942,
-  2071
+  1239,
+  1352
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-hook#0": 9,
- "s2-register#0": 184,
- "s3-sawaal#0": 415,
- "s3-sawaal#1": 629,
- "s3-sawaal#2": 686,
- "s3-sawaal#3": 746,
- "s4-neki#0": 835,
- "s5-parchi#0": 1015,
- "s6-tarazu#0": 1359,
- "s6-tarazu#1": 1508,
- "s7-bhaari#0": 1700,
- "s8-end#0": 1951
+ "s2-register#0": 143,
+ "s3-sawaal#0": 337,
+ "s3-sawaal#1": 441,
+ "s4-neki#0": 495,
+ "s5-parchi#0": 644,
+ "s6-tarazu#0": 855,
+ "s6-tarazu#1": 948,
+ "s7-bhaari#0": 1064,
+ "s8-end#0": 1248
 };
-export const TOTAL = 2071;
+export const TOTAL = 1352;

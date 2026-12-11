@@ -71,24 +71,23 @@ const sh = (pos: V3, at: V3, fov = 42): Shot => ({ pos, at, fov });
 
 // ------------------------------------------------------------------ the beats (on the narrator's words)
 const T = {
-  aadmi: P("s1-hook", 0, 0.5), // "ek aadmi"
-  khulenge: P("s2-register", 0, 0.22), // "ninyanve register khulenge"
-  har: P("s2-register", 0, 0.45), // "har register itna lamba"
-  likhne: P("s3-sawaal", 0, 0.6), // "kya likhne walon ne"
-  nahi1: LN("s3-sawaal", 1),
-  uzr: LN("s3-sawaal", 2),
-  nahi2: LN("s3-sawaal", 3),
-  neki: P("s4-neki", 0, 0.42), // "ek neki hai"
-  zulm: P("s4-neki", 0, 0.66), // "aaj tum par zulm nahi"
-  gawahi: P("s5-parchi", 0, 0.2), // "main gawahi deta hoon"
-  muhammad: P("s5-parchi", 0, 0.62), // "aur Muhammad ﷺ"
-  ots5: P("s5-parchi", 0, 0.78),
-  ae: LN("s6-tarazu", 0), // the man: "Ae mere Rab!"
-  palde: LN("s6-tarazu", 1), // "ek palde mein saare register"
-  doosre: P("s6-tarazu", 1, 0.5), // "doosre mein wo parchi"
+  aadmi: P("s1-hook", 0, 0.36), // "ek aadmi ko"
+  khulenge: P("s2-register", 0, 0.28), // "ninyanve register khulenge"
+  har: P("s2-register", 0, 0.55), // "har ek, jitni door nazar jaaye"
+  likhne: P("s3-sawaal", 0, 0.55), // "kya inkaar karte ho? koi uzr hai?"
+  nahi1: LN("s3-sawaal", 1), // the man: "Nahi, mere Rab."
+  nahi2: LN("s3-sawaal", 1),
+  neki: P("s4-neki", 0, 0.62), // "ek neki hai"
+  zulm: P("s4-neki", 0, 0.72), // close-up: hope on his face
+  gawahi: P("s5-parchi", 0, 0.3), // "Ash-hadu an la ilaha illallah"
+  muhammad: P("s5-parchi", 0, 0.62), // "wa ash-hadu anna Muhammadan"
+  ots5: P("s5-parchi", 0, 0.88),
+  ae: LN("s6-tarazu", 0), // the man: "Ae Rab!"
+  palde: LN("s6-tarazu", 1), // "ek palde mein register"
+  doosre: P("s6-tarazu", 1, 0.5), // "doosre mein parchi"
   halke: P("s7-bhaari", 0, 0.08), // "register halke pad gaye"
-  bhaari: P("s7-bhaari", 0, 0.32), // "parchi bhaari ho gayi"
-  kyunki: P("s7-bhaari", 0, 0.5), // "kyunki Allah ke naam se"
+  bhaari: P("s7-bhaari", 0, 0.36), // "parchi bhaari"
+  kyunki: P("s7-bhaari", 0, 0.5), // "Allah ke naam se"
   aurAap: LN("s8-end", 0),
 };
 
@@ -146,7 +145,7 @@ const scaleOn = (f: number) => f >= T.palde - 8;
 // card: a star far in the dusk at "ek neki", then down into his hands; later onto the right pan
 const CARD_HI: V3 = [0.4, 18, -34];
 const CARD_HAND: V3 = [0.02, 1.3, -0.48];
-const CARD_ARRIVE = P("s5-parchi", 0, 0.17);
+const CARD_ARRIVE = P("s5-parchi", 0, 0.26);
 const cardAt = (f: number): V3 | null => {
   if (f < T.neki - 4 || scaleOn(f)) return null;
   const k = ck(f, T.neki - 4, CARD_ARRIVE);
