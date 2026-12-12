@@ -36,7 +36,12 @@ const CLOTHES: Partial<Look>[] = [
   { robe: "#9ab8d8", robeShade: "#7a98b8", sash: "#6a88a8", headwear: "scarf", turban: "#f4f1ea", turbanShade: "#d8d2c4" },
 ];
 
+import { KHAIBARI as CK_KHAIBARI } from "./films/ChoriKiChadarLooks";
 export const TURN_ROWS: TurnRow[] = [
+  // chori-ki-chadar: only the people of Khaibar (faces). The Sahaba of the caravan are never drawn from the front.
+  { name: "Chadar: Khaibar kisaan (4831)", look: CK_KHAIBARI[0] },
+  { name: "Chadar: Khaibar kisaan (4832)", look: CK_KHAIBARI[1] },
+  { name: "Chadar: Khaibar ladka (4833)", look: CK_KHAIBARI[2] },
   { name: "Haathi: Abraha (4301)", look: HR_ABRAHA },
   { name: "Haathi: Abdul Muttalib (4302)", look: HR_AM },
   { name: "Haathi: sipahi (4310)", look: HR_SOLDIERS[0] },

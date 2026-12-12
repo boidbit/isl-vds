@@ -193,7 +193,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
   const line = captionsOn ? scene.lines.find((l) => local >= l.from && local < l.from + l.frames + 6) : undefined;
   // a tilawat line shows the ayat card (Arabic + translation) instead of the word captions
   const qariLine = scene.lines.find((l) => l.speaker === QARI && l.ayat && local >= l.from - 6 && local < l.from + l.frames + 10);
-  const chunk = line && short && line.speaker !== QARI ? captionChunks(line).find((c) => local >= c.from && local < c.to + 2) : null;
+  const chunk = line && short && line.speaker !== QARI ? captionChunks(line, film.captionWords).find((c) => local >= c.from && local < c.to + 2) : null;
   const pop = chunk ? Math.min(1, (local - chunk.from) / 4) : 0;
 
   return (
@@ -254,12 +254,13 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
               textAlign: "center",
               fontFamily: "'DejaVu Sans', Inter, AmiriQuran, sans-serif",
               fontWeight: 900,
-              fontSize: 78,
+              fontSize: film.captionWords === 1 ? 104 : 78,
               lineHeight: 1.2,
               color: line?.speaker === "narrator" ? (film.captionColor ?? "#ffffff") : "#ffe066",
-              WebkitTextStroke: "10px #1d120a",
+              WebkitTextStroke: film.captionWords === 1 ? "16px #1d120a" : "10px #1d120a",
               paintOrder: "stroke fill",
               textShadow: "0 8px 18px rgba(0,0,0,0.45)",
+              ...(film.captionWords === 1 ? { transform: `scale(${0.6 + 0.4 * pop})` } : {}),
             }}
           >
             {film.wordHighlight && chunk.words && chunk.words.length

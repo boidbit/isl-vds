@@ -132,7 +132,7 @@ export const speechRuns = (env: number[], th = 0.12, bridge = 4): [number, numbe
 export type CaptionChunk = { text: string; from: number; to: number; words?: { w: string; from: number }[] };
 
 /** Caption chunks from REAL word times (2-3 words; a chunk also ends at a punctuation mark or a pause > 0.3 s). */
-const chunksFromWords = (line: PlannedLine): CaptionChunk[] => {
+const chunksFromWords = (line: PlannedLine, maxWords = 3): CaptionChunk[] => {
   const ws = line.words!;
   const out: CaptionChunk[] = [];
   let cur: { w: string; from: number }[] = [];
@@ -145,21 +145,21 @@ const chunksFromWords = (line: PlannedLine): CaptionChunk[] => {
     cur.push({ w, from: f });
     const nextF = i + 1 < ws.length ? ws[i + 1][1] : line.frames;
     const len = cur.reduce((n, c) => n + c.w.length, 0);
-    const brk = cur.length >= 3 || len > 20 || /[.,!?…:—]$/.test(w) || nextF - f > 9;
+    const brk = cur.length >= maxWords || len > 20 || /[.,!?…:—]$/.test(w) || nextF - f > 9;
     if (brk) flush(nextF - f <= 9 ? nextF : f + 18); // continuous speech: hold until the next word; a pause: clear shortly after the word
   });
   flush(line.frames);
   return out;
 };
 
-export const captionChunks = (line: PlannedLine): CaptionChunk[] => {
-  if (line.words && line.words.length) return chunksFromWords(line);
+export const captionChunks = (line: PlannedLine, maxWords = 3): CaptionChunk[] => {
+  if (line.words && line.words.length) return chunksFromWords(line, maxWords);
   const words = line.text.split(/\s+/).filter(Boolean);
   const chunks: string[] = [];
   let cur: string[] = [];
   words.forEach((w) => {
     cur.push(w);
-    if (cur.length >= 4 || cur.join(" ").length > 18 || /[.,!?…—]$/.test(w)) {
+    if (cur.length >= Math.min(4, maxWords) || cur.join(" ").length > 18 || /[.,!?…—]$/.test(w)) {
       chunks.push(cur.join(" "));
       cur = [];
     }

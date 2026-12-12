@@ -14,6 +14,17 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions";
+// cdn.jsdelivr.net is blocked in some sandboxes: fall back to the same files on raw.githubusercontent.com (branch "1").
+const RAW = (u: string) => u.replace("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/", "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/");
+const curl = (u: string) => execFileSync("curl", ["-sS", "--fail", "--max-time", "90", u], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+const fetchText = (u: string) => {
+  try {
+    return curl(u);
+  } catch {
+    return curl(RAW(u));
+  }
+};
+
 const NAMES: Record<string, string> = {
   bukhari: "Sahih al-Bukhari",
   muslim: "Sahih Muslim",
@@ -66,16 +77,6 @@ if (!col || !num || !NAMES[col] || !/^\d+[a-z]?$/.test(num)) {
   process.exit(1);
 }
 
-// cdn.jsdelivr.net is blocked in some sandboxes: fall back to the same files on raw.githubusercontent.com (branch "1").
-const RAW = (u: string) => u.replace("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/", "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/");
-const curl = (u: string) => execFileSync("curl", ["-sS", "--fail", "--max-time", "90", u], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
-const fetchText = (u: string) => {
-  try {
-    return curl(u);
-  } catch {
-    return curl(RAW(u));
-  }
-};
 const get = (url: string) => JSON.parse(fetchText(url));
 
 type H = { hadithnumber: number; arabicnumber?: number | string; text: string; grades?: { name: string; grade: string }[] };

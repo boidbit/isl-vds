@@ -156,6 +156,8 @@ export const FilmSchema = z.object({
   /** owner, 2026-12-11 (hard 50 s limit): every scene lasts exactly as long as its voice in each language, even shorter
    * than its nominal (Urdu) length: the pictures then play slightly faster. Off = a scene never gets shorter than nominal. */
   fitVoice: z.boolean().default(false),
+  /** Words per caption chunk (Gol-Sir Toon, owner 2026-12-08: one word at a time, big, pop-in). Default 3 = old films. */
+  captionWords: z.number().int().min(1).max(3).default(3),
   /** English/other captions: highlight the word being spoken (colour pop). */
   wordHighlight: z.boolean().default(true),
   scenes: z.array(FilmSceneSchema).min(1),
