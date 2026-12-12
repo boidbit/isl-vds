@@ -63,7 +63,7 @@ const CH: V3 = [WADI[0], 0, -6];
 const SAD_ON_CAMEL: V3 = add(CH, [2.4, 1.95, -1.6]);
 const SAD_DOWN: V3 = add(CH, [1.5, 0, -1.0]);
 const CAMEL_AT: V3 = add(CH, [2.4, 0, -1.6]);
-const STRAP_DROP: V3 = add(CH, [-0.9, 0, 1.15]);
+const STRAP_DROP: V3 = add(CH, [0.12, 0, 1.2]);
 const HERO_W0: V3 = add(CH, [1.35, 0, 4.3]); // second row in the valley
 const HERO_W1: V3 = add(STRAP_DROP, [0.05, 0, 0.55]); // kneels by the straps
 const HERO_K: V3 = [2.7, 0, 3.4]; // Khaibar, by the pile
@@ -337,7 +337,9 @@ const khaibarPeople = (f: number, shot: Shot): Puppet3DActor[] => {
 
 const actorsAt = (f: number): Puppet3DActor[] => {
   const shot = shotAt(f);
-  return inWadi(f) ? wadiPeople(f, shot) : khaibarPeople(f, shot);
+  const all = inWadi(f) ? wadiPeople(f, shot) : khaibarPeople(f, shot);
+  // the camera passes through the crowd: a man closer than 1.4 m to the lens is behind/beside it, not drawn
+  return all.filter((a) => Math.hypot(a.at[0] - shot.pos[0], a.at[1] + a.h * 0.6 - shot.pos[1], a.at[2] - shot.pos[2]) > 1.4);
 };
 
 const animalsAt = (f: number): Animal3D[] => {

@@ -6,28 +6,28 @@ export const R = {
  ],
  "s2-khaibar": [
   163,
-  427
+  376
  ],
  "s3-teer": [
-  427,
-  737
+  376,
+  593
  ],
  "s4-farmaya": [
-  737,
-  865
+  593,
+  847
  ],
  "s5-tasme": [
-  865,
-  1257
+  847,
+  1250
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-hook#0": 9,
  "s2-khaibar#0": 172,
- "s3-teer#0": 436,
- "s4-farmaya#0": 746,
- "s5-tasme#0": 874,
- "s5-tasme#1": 1001,
- "s5-tasme#2": 1123
+ "s3-teer#0": 385,
+ "s4-farmaya#0": 602,
+ "s5-tasme#0": 856,
+ "s5-tasme#1": 994,
+ "s5-tasme#2": 1116
 };
-export const TOTAL = 1257;
+export const TOTAL = 1250;
