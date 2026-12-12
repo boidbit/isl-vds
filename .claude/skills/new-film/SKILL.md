@@ -145,6 +145,21 @@ in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("K
 - Run skill `story-craft` §5b (gap check) on the final line list BEFORE the voice is generated: a changed line
   later means a new voice and stale Blender frames.
 
+## 3e. Samajh check: a stranger must understand it with the sound OFF (owner, 2026-12-12: "agar koi aadmi dekhega to kya use samajh aa jayegi")
+`jannat-ka-aakhri-aadmi` v1 failed this: the key beats were pretty but unreadable (the gate "looks full" showed
+haze, "das guna duniya" showed only a garden, "Rasoolullah ﷺ muskuraye" showed an empty river). Before building, write a
+table in the camera plan, one row per spoken line: **line → what the viewer SEES → what he understands from the picture
+alone**. Rules:
+- Every story beat (the twist, the number, the reply, the turn) gets its own clear picture of THAT idea: a size or
+  number is shown as a comparison (the earth, then x10), "full" is shown full, "went back and came again" shows the
+  going and the coming. A pretty wide shot is not a picture of an idea.
+- Scenes connect: the viewer sees how he got from one place to the next (walk, pan, same object carried over); no
+  jump to an unrelated place without a bridge shot.
+- A line about someone who may not be shown (Allah, a Prophet ﷺ, a Companion) still needs a picture that says who
+  is meant: the Hadith book/page with the reference, the place, the listeners' reaction; never an empty landscape.
+- The subject stays readable: the hero big enough to see his face/action, no haze, bokeh or white wash over a beat.
+At step 8, check the sheet against this table, row by row, and fix every row that fails before showing the owner.
+
 ## 4. Assets: reuse first, build the rest → skill `film-assets`
 ## 5. Sounds: real recordings → skill `film-sounds`
 
@@ -192,6 +207,10 @@ Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop
 ## 9. After the owner says OK
 Commit + push the branch. Blender-world films: run blender-anim.yml first (skill blender-world step 7). Then skill
 `render-and-check` (lang `both`; the voice is already committed, so 0 Gemini calls).
+**Before the render, re-run `scripts/voice.ts` locally for both languages and confirm "(0 Gemini calls)"** (owner,
+2026-12-12): editing film.json lines, `maxPause` or `tempo` after the voice changes the hash, and the render then makes a
+NEW take with its own (unchecked) cuts. `jannat-ka-aakhri-aadmi` lost its "subscribe karein" this way. After the
+render, listen to the last 5 s of every mp4 (whisper) and confirm the full ending line is there.
 
 ## Reply to the owner (short)
 Film id, story score (+ what you changed in the telling), dialogue yes/no (whose voice, which source line), Hadith drift points (if any), new assets built, new
