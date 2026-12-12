@@ -24,7 +24,7 @@ export const GATE_H = 30;
 const mixC = (a: string, b: string, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), k).getStyle();
 
 export const JannatSky: React.FC<{ glory?: number }> = ({ glory = 0 }) => {
-  const cols = { top: mixC("#1c2a4a", "#2a6ac8", glory), mid: mixC("#8a5a4a", "#8ec8f0", glory), low: mixC("#f0b070", "#fff6d8", glory) };
+  const cols = { top: mixC("#0e0808", "#2a6ac8", glory), mid: mixC("#4a1c14", "#8ec8f0", glory), low: mixC("#c4501c", "#fff6d8", glory) };
   return (
     <>
       <GardenSky cols={cols} sun={[0, 0.12, -1]} sunPower={1.2 + 0.6 * glory} />
@@ -204,7 +204,7 @@ export const PearlGate: React.FC<{ t: number; full?: number; open?: number; wall
       {/* the light in the opening */}
       <mesh position={[0, GATE_H * 0.45, GATE_Z - 0.6]}>
         <planeGeometry args={[GATE_W, GATE_H * 0.9]} />
-        <meshBasicMaterial color="#fff2c8" transparent opacity={0.25 + 0.2 * full} depthWrite={false} />
+        <meshBasicMaterial color="#fff2c8" transparent opacity={0.1 + 0.06 * full} depthWrite={false} />
       </mesh>
       {/* it looks full: crowded glowing domes and lights behind the gate */}
       {full > 0.01 &&
@@ -214,7 +214,51 @@ export const PearlGate: React.FC<{ t: number; full?: number; open?: number; wall
             <meshBasicMaterial color={i % 3 ? "#ffe8a8" : "#fff8ec"} transparent opacity={full * (0.16 + 0.08 * Math.sin(t * 2 + c.ph))} depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
         ))}
+      {full > 0.02 && <FullCity full={full} t={t} />}
       <pointLight position={[0, 8, GATE_Z + 4]} color="#ffe6b0" intensity={40} distance={60} decay={1.5} />
+    </group>
+  );
+};
+
+/** "It seems full": behind the gate, tiers of white palaces with gold domes packed edge to edge, rising so that
+ * they fill the whole opening, warm lights in every window; no empty place to stand. Grows with `full` 0..1. */
+const FullCity: React.FC<{ full: number; t: number }> = ({ full }) => {
+  const [ib, id, il] = useMemo(() => {
+    const base = new THREE.BoxGeometry(2.6, 3, 2.6);
+    base.translate(0, 1.5, 0);
+    const dome = new THREE.SphereGeometry(1.3, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    dome.translate(0, 3, 0);
+    const win = new THREE.PlaneGeometry(0.7, 1.1);
+    win.translate(0, 1.4, 1.31);
+    const pts: [number, number, number, number][] = [];
+    for (let row = 0; row < 16; row++)
+      for (let col = 0; col < 9; col++) {
+        const z = GATE_Z - 6 - row * 3.4;
+        const x = -11 + col * 2.75 + (row % 2) * 1.35 + (hash2(row, col) - 0.5) * 0.6;
+        pts.push([x, row * 1.75, z, 0.85 + hash2(col, row) * 0.4]);
+      }
+    const mat = new THREE.MeshStandardMaterial({ color: "#fbf6ee", roughness: 0.35, emissive: "#ffe0b0", emissiveIntensity: 0.25 });
+    const gold = new THREE.MeshStandardMaterial({ color: "#f0c860", metalness: 0.6, roughness: 0.3, emissive: "#6a4a10", emissiveIntensity: 0.5 });
+    const lit = new THREE.MeshBasicMaterial({ color: "#ffd890" });
+    const a = new THREE.InstancedMesh(base, mat, pts.length);
+    const b = new THREE.InstancedMesh(dome, gold, pts.length);
+    const c = new THREE.InstancedMesh(win, lit, pts.length);
+    const o = new THREE.Object3D();
+    pts.forEach(([x, y, z, s], i) => {
+      o.position.set(x, y, z);
+      o.scale.setScalar(s);
+      o.updateMatrix();
+      a.setMatrixAt(i, o.matrix);
+      b.setMatrixAt(i, o.matrix);
+      c.setMatrixAt(i, o.matrix);
+    });
+    return [a, b, c];
+  }, []);
+  return (
+    <group scale={[1, Math.max(0.01, full), 1]}>
+      <primitive object={ib} />
+      <primitive object={id} />
+      <primitive object={il} />
     </group>
   );
 };
