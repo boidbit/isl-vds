@@ -76,12 +76,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Jahannam se nikalne wala aakhri aadmi… ghisat-ta hua bahar aayega.",
-     "voiceText": "जहन्नम से निकलने वाला आख़िरी आदमी… घिसटता हुआ बाहर आएगा।",
+     "text": "Rasoolullah ﷺ ne farmaya: Jahannam se sabse aakhir mein ek aadmi ghisat-ta hua niklega.",
+     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जहन्नम से सबसे आख़िर में एक आदमी घिसटता हुआ निकलेगा।",
      "en": {
-      "text": "The last man to leave the Fire… will come out crawling."
+      "text": "The Prophet ﷺ said: the last man to leave the Fire… will come out crawling."
      },
-     "style": "hushed, heavy suspense"
+     "style": "clear, grave, then hushed suspense"
     }
    ]
   },
@@ -104,10 +104,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Wo darwaze par pahuncha… use laga, Jannat bhari hui hai.",
-     "voiceText": "वो दरवाज़े पर पहुँचा… उसे लगा, जन्नत भरी हुई है।",
+     "text": "Wo Jannat jaayega… use lagega Jannat bhari hui hai. Laut kar kahega:",
+     "voiceText": "वो जन्नत जाएगा… उसे लगेगा जन्नत भरी हुई है। लौट कर कहेगा:",
      "en": {
-      "text": "He reaches the gate… it looks full to him."
+      "text": "He goes… it seems full. He returns and says:"
      },
      "style": "wonder turning to worry"
     },
@@ -122,10 +122,10 @@
     },
     {
      "speaker": "narrator",
-     "text": "Wo phir gaya… phir laut aaya.",
-     "voiceText": "वो फिर गया… फिर लौट आया।",
+     "text": "Allah phir farmayega: jaao. Wo phir jaakar laut aayega.",
+     "voiceText": "अल्लाह फिर फ़रमाएगा: जाओ। वो फिर जाकर लौट आएगा।",
      "en": {
-      "text": "He goes again… and comes back again."
+      "text": "Allah says again: go. He goes… and comes back again."
      },
      "style": "slow, tender"
     }
@@ -136,10 +136,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Allah farmayega: jaao… tumhare liye duniya jaisi, aur uski das guna Jannat hai.",
-     "voiceText": "अल्लाह फ़रमाएगा: जाओ… तुम्हारे लिए दुनिया जैसी, और उसकी दस गुना जन्नत है।",
+     "text": "Tab Allah farmayega: jaao, tumhare liye duniya jitni… aur uski das guna Jannat hai!",
+     "voiceText": "तब अल्लाह फ़रमाएगा: जाओ, तुम्हारे लिए दुनिया जितनी… और उसकी दस गुना जन्नत है!",
      "en": {
-      "text": "Allah will say: go… yours is the like of the world, and ten times more."
+      "text": "Then Allah says: go, yours is the like of the world… and ten times more!"
      },
      "style": "rising awe, grand"
     }
@@ -164,8 +164,8 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Ye bataate hue Rasoolullah ﷺ khul kar muskuraye.",
-     "voiceText": "ये बताते हुए रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम खुल कर मुस्कुराए।",
+     "text": "Ye sunate hue Rasoolullah ﷺ khul kar muskuraye.",
+     "voiceText": "ये सुनाते हुए रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम खुल कर मुस्कुराए।",
      "en": {
       "text": "Telling this, the Prophet ﷺ smiled broadly."
      },
@@ -173,10 +173,10 @@
     },
     {
      "speaker": "narrator",
-     "text": "Aur ye… Jannat ka sabse chhota darja hai.",
-     "voiceText": "और ये… जन्नत का सबसे छोटा दर्जा है।",
+     "text": "Ye Jannat waalon ka sabse chhota darja hoga.",
+     "voiceText": "ये जन्नत वालों का सबसे छोटा दर्जा होगा।",
      "en": {
-      "text": "And this… is the lowest rank in Paradise."
+      "text": "And this is the lowest rank in Paradise."
      },
      "style": "soft reveal"
     }

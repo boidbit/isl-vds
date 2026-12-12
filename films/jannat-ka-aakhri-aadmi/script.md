@@ -13,3 +13,7 @@
 
 Last line "Aur aap… sabse ooncha darja kyun nahi maangte?" dropped (2026-12-12): not in the Hadith, and the Urdu ran 51 s; the film ends on the Hadith.
 On screen end line: "Sabse chhota darja… duniya ka das guna." · Bukhari 6571
+
+
+## v2 narration (owner 2026-12-12: "ek bar dekhega to hadith samajh nahi aayegi")
+Starts with "Rasoolullah ﷺ ne farmaya", says where he goes and why he comes back, both returns (Arabic: twice), then the reward, his reply, the smile, the rank. Urdu 89 words, English 82.
