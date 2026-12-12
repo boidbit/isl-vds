@@ -50,28 +50,28 @@
   "endings": {
     "youtube": {
       "speaker": "narrator",
-      "text": "Aisi kahaniyan jo dil tak jaayein… subscribe kijiye.",
-      "voiceText": "ऐसी कहानियाँ जो दिल तक जाएँ… सब्सक्राइब कीजिए।",
+      "text": "Aisi kahaniyon ke liye… subscribe kijiye.",
+      "voiceText": "ऐसी कहानियों के लिए… सब्सक्राइब कीजिए।",
       "en": {
-        "text": "Stories that reach the heart… subscribe for more."
+        "text": "Subscribe for more stories like this."
       },
       "style": "warm, soft"
     },
     "instagram": {
       "speaker": "narrator",
-      "text": "Jis dost ko ye yaad dilana ho… use bhejiye, aur follow karein.",
-      "voiceText": "जिस दोस्त को ये याद दिलाना हो… उसे भेजिए, और फ़ॉलो करें।",
+      "text": "Ye reel us dost ko bhejiye… aur follow karein.",
+      "voiceText": "ये रील उस दोस्त को भेजिए… और फ़ॉलो करें।",
       "en": {
-        "text": "Send this to a friend who needs the reminder… and follow."
+        "text": "Send this to a friend… and follow."
       },
       "style": "warm, soft"
     },
     "facebook": {
       "speaker": "narrator",
-      "text": "Ghar walon ke saath share kijiye… aur page follow karein.",
-      "voiceText": "घर वालों के साथ शेयर कीजिए… और पेज फ़ॉलो करें।",
+      "text": "Ghar walon se share kijiye… aur follow karein.",
+      "voiceText": "घर वालों से शेयर कीजिए… और फ़ॉलो करें।",
       "en": {
-        "text": "Share this with your family… and follow the page."
+        "text": "Share with your family… and follow."
       },
       "style": "warm, family"
     }
@@ -82,10 +82,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Sab bole: shaheed ho gaya! Par ek chadar… kuch aur kehti thi.",
-          "voiceText": "सब बोले: शहीद हो गया! पर एक चादर… कुछ और कहती थी।",
+          "text": "Sab bole: shaheed ho gaya… par ek chadar kuch aur kehti thi.",
+          "voiceText": "सब बोले: शहीद हो गया… पर एक चादर कुछ और कहती थी।",
           "en": {
-            "text": "Everyone said: a martyr! But a sheet of cloth… said otherwise."
+            "text": "Everyone said: a martyr… but a sheet of cloth said otherwise."
           }
         }
       ]
@@ -99,10 +99,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Khaibar ka maal abhi bata nahi tha. Ek chadar gaayab hui… aur ek naujawan ne do tasme chhupa liye.",
-          "voiceText": "ख़ैबर का माल अभी बँटा नहीं था। एक चादर ग़ायब हुई… और एक नौजवान ने दो तस्मे छुपा लिए।",
+          "text": "Khaibar ka maal bata nahi tha… ek chadar gaayab hui, aur ek naujawan ne do tasme chhupa liye.",
+          "voiceText": "ख़ैबर का माल बँटा नहीं था… एक चादर ग़ायब हुई, और एक नौजवान ने दो तस्मे छुपा लिए।",
           "en": {
-            "text": "Khaibar's spoils were not yet shared. A striped sheet vanished… and a young man hid two shoe straps."
+            "text": "Khaibar's spoils were not yet shared… a striped sheet vanished, and a young man hid two shoe straps."
           }
         }
       ]
@@ -116,18 +116,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Wadi-ul-Qura mein ek anjaan teer Mid'am ko laga.",
-          "voiceText": "वादी-उल-क़ुरा में एक अनजान तीर मिद्अम को लगा।",
+          "text": "Wadi-ul-Qura mein ek anjaan teer Mid'am ko laga. Log bole: shahadat mubarak!",
+          "voiceText": "वादी-उल-क़ुरा में एक अनजान तीर मिद्अम को लगा। लोग बोले: शहादत मुबारक!",
           "en": {
-            "text": "In the valley of Al-Qura, a stray arrow struck the servant Mid'am."
-          }
-        },
-        {
-          "speaker": "narrator",
-          "text": "Log bole: 'Shahadat mubarak!'",
-          "voiceText": "लोग बोले: शहादत मुबारक!",
-          "en": {
-            "text": "People said: 'Blessed martyrdom!'"
+            "text": "In the valley of Al-Qura, a stray arrow struck Mid'am. People said: blessed martyrdom!"
           }
         }
       ]
@@ -137,12 +129,12 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Rasoolullah ﷺ ne farmaya: 'Nahi! Jo chadar usne bantne se pehle li, woh us par aag ban kar jal rahi hai.'",
-          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: नहीं! जो चादर उसने बँटने से पहले ली, वो उस पर आग बन कर जल रही है।",
+          "text": "Rasoolullah ﷺ ne farmaya: 'Nahi! Woh chadar… us par aag ban kar jal rahi hai.'",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: नहीं! वो चादर… उस पर आग बन कर जल रही है।",
           "en": {
-            "text": "The Prophet ﷺ said: 'No! The sheet he took before the sharing is blazing on him as fire.'"
+            "text": "The Prophet ﷺ said: 'No! That sheet… is blazing on him as fire.'"
           },
-          "style": "heavy, slow, grave"
+          "style": "grave, firm"
         }
       ]
     },
@@ -151,8 +143,8 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Naujawan kaanp gaya. Tasme rakh diye: 'Ye maine liye the.'",
-          "voiceText": "नौजवान काँप गया। तस्मे रख दिए: ये मैंने लिए थे।",
+          "text": "Naujawan kaanp gaya, tasme rakh diye: 'Ye maine liye the.'",
+          "voiceText": "नौजवान काँप गया, तस्मे रख दिए: ये मैंने लिए थे।",
           "en": {
             "text": "The young man trembled and laid the straps down: 'I took these.'"
           },
@@ -165,13 +157,8 @@
           "en": {
             "text": "He ﷺ said: 'One strap or two… of fire.'"
           },
-          "style": "heavy, slow"
-        }
-      ]
-    },
-    {
-      "id": "s6-sawal",
-      "lines": [
+          "style": "grave"
+        },
         {
           "speaker": "narrator",
           "text": "Aur aap… koi chhoti cheez lautani baaki hai?",
@@ -179,7 +166,7 @@
           "en": {
             "text": "And you… anything small left to return?"
           },
-          "style": "soft, slow"
+          "style": "soft"
         }
       ]
     }
