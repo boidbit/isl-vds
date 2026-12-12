@@ -1,0 +1,14 @@
+# Jannat ka Aakhri Aadmi (Bukhari 6571 + Muslim 186), owner chose 2026-12-12, max 50 s, Hybrid 3D
+
+1. NARRATOR: Jahannam se nikalne wala aakhri aadmi… ghisat-ta hua bahar aayega.
+2. NARRATOR: Allah farmayega: jaao, Jannat mein daakhil ho jaao.
+3. NARRATOR: Wo darwaze par pahuncha… use laga, Jannat bhari hui hai.
+4. AADMI: Ae mere Rab! Wo to bhari hui hai.
+5. NARRATOR: Wo phir gaya… phir laut aaya.
+6. NARRATOR: Allah farmayega: jaao… tumhare liye duniya jaisi, aur uski das guna Jannat hai.
+7. AADMI: Kya aap mujhse mazaak karte hain… halanki aap Badshah hain?
+8. NARRATOR: Ye bataate hue Rasoolullah ﷺ khul kar muskuraye.
+9. NARRATOR: Aur ye… Jannat ka sabse chhota darja hai.
+10. NARRATOR: Aur aap… sabse ooncha darja kyun nahi maangte?
+
+On screen end line: "Sabse chhota darja… duniya ka das guna." · Bukhari 6571

@@ -1,0 +1,323 @@
+{
+ "id": "jannat-ka-aakhri-aadmi",
+ "title": "Jannat ka Aakhri Aadmi",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "fitVoice": true,
+ "source": {
+  "references": [
+   "Sahih al-Bukhari 6571 https://sunnah.com/bukhari:6571",
+   "Sahih Muslim 186 https://sunnah.com/muslim:186"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, warm, gripping, natural unhurried pace; heavy hushed suspense at the start, reverent and warm when reporting Allah's words, wonder then worry at the gate, tender when he comes back, rising awe at ten times the world, loving and smiling when the Prophet smiles, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English storyteller, cinematic voice: deep, warm, gripping, natural unhurried pace; heavy hushed suspense at the start, reverent and warm when reporting Allah's words, wonder then worry at the gate, tender when he comes back, rising awe at ten times the world, loving and smiling when the Prophet smiles, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   },
+   "aadmi": {
+    "voice": "Enceladus",
+    "style": "Hindi-Urdu speaking a worn-out, humble man just saved: breathless, trembling, at the end overwhelmed, half laughing half crying. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it",
+    "styleEn": "English speaking a worn-out, humble man just saved: breathless, trembling, at the end overwhelmed, half laughing half crying. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+   }
+  },
+  "tempo": {
+   "ur": 1.15,
+   "en": 1.15
+  },
+  "maxPause": 0.14,
+  "endingsCall": "same"
+ },
+ "assets": [
+  "three-jannat",
+  "sfx-rumble",
+  "sfx-storm-wind",
+  "sfx-heartbeat-slow",
+  "sfx-step-sand",
+  "sfx-magic-shimmer",
+  "sfx-birds",
+  "sfx-river",
+  "sfx-breeze",
+  "sfx-boom",
+  "sfx-gasp",
+  "sfx-chime"
+ ],
+ "captionColor": "#ffd25a",
+ "thumbnail": {
+  "at": 0,
+  "text": {
+   "ur": "Aakhri aadmi… phir?",
+   "en": "The last man… then?"
+  },
+  "zoom": 1.2,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Jahannam se nikalne wala aakhri aadmi… ghisat-ta hua bahar aayega.",
+     "voiceText": "जहन्नम से निकलने वाला आख़िरी आदमी… घिसटता हुआ बाहर आएगा।",
+     "en": {
+      "text": "The last man to leave the Fire… will come out crawling."
+     },
+     "style": "hushed, heavy suspense"
+    }
+   ]
+  },
+  {
+   "id": "s2-hukm",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Allah farmayega: jaao, Jannat mein daakhil ho jaao.",
+     "voiceText": "अल्लाह फ़रमाएगा: जाओ, जन्नत में दाख़िल हो जाओ।",
+     "en": {
+      "text": "Allah will say: go, enter Paradise."
+     },
+     "style": "reverent, warm"
+    }
+   ]
+  },
+  {
+   "id": "s3-bhari",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Wo darwaze par pahuncha… use laga, Jannat bhari hui hai.",
+     "voiceText": "वो दरवाज़े पर पहुँचा… उसे लगा, जन्नत भरी हुई है।",
+     "en": {
+      "text": "He reaches the gate… it looks full to him."
+     },
+     "style": "wonder turning to worry"
+    },
+    {
+     "speaker": "aadmi",
+     "text": "Ae mere Rab! Wo to bhari hui hai.",
+     "voiceText": "ऐ मेरे रब! वो तो भरी हुई है।",
+     "en": {
+      "text": "My Lord! It is full."
+     },
+     "style": "worried, breathless, humble"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Wo phir gaya… phir laut aaya.",
+     "voiceText": "वो फिर गया… फिर लौट आया।",
+     "en": {
+      "text": "He goes again… and comes back again."
+     },
+     "style": "slow, tender"
+    }
+   ]
+  },
+  {
+   "id": "s5-dasguna",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Allah farmayega: jaao… tumhare liye duniya jaisi, aur uski das guna Jannat hai.",
+     "voiceText": "अल्लाह फ़रमाएगा: जाओ… तुम्हारे लिए दुनिया जैसी, और उसकी दस गुना जन्नत है।",
+     "en": {
+      "text": "Allah will say: go… yours is the like of the world, and ten times more."
+     },
+     "style": "rising awe, grand"
+    }
+   ]
+  },
+  {
+   "id": "s6-mazaak",
+   "lines": [
+    {
+     "speaker": "aadmi",
+     "text": "Kya aap mujhse mazaak karte hain… halanki aap Badshah hain?",
+     "voiceText": "क्या आप मुझसे मज़ाक़ करते हैं… हालाँकि आप बादशाह हैं?",
+     "en": {
+      "text": "Are You mocking me… though You are the King?"
+     },
+     "style": "overwhelmed, half laughing half crying, disbelief"
+    }
+   ]
+  },
+  {
+   "id": "s7-muskaan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ye bataate hue Rasoolullah ﷺ khul kar muskuraye.",
+     "voiceText": "ये बताते हुए रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम खुल कर मुस्कुराए।",
+     "en": {
+      "text": "Telling this, the Prophet ﷺ smiled broadly."
+     },
+     "style": "warm, smiling, loving"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur ye… Jannat ka sabse chhota darja hai.",
+     "voiceText": "और ये… जन्नत का सबसे छोटा दर्जा है।",
+     "en": {
+      "text": "And this… is the lowest rank in Paradise."
+     },
+     "style": "soft reveal"
+    }
+   ]
+  },
+  {
+   "id": "s8-end",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… sabse ooncha darja kyun nahi maangte?",
+     "voiceText": "और आप… सबसे ऊँचा दर्जा क्यों नहीं माँगते?",
+     "en": {
+      "text": "And you… why not ask for the highest?"
+     },
+     "style": "soft, slow, personal"
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Aisi Hadith ke liye… subscribe karein.",
+   "voiceText": "ऐसी हदीस के लिए… सब्सक्राइब करें।",
+   "en": {
+    "text": "For more Hadith… subscribe."
+   },
+   "style": "warm, brisk"
+  },
+  "instagram": {
+   "speaker": "narrator",
+   "text": "Jannat ki dua mein ye reel bhejiye… aur follow karein.",
+   "voiceText": "जन्नत की दुआ में ये रील भेजिए… और फ़ॉलो करें।",
+   "en": {
+    "text": "Send this with a prayer for Jannah… and follow."
+   },
+   "style": "warm, personal, brisk"
+  },
+  "facebook": {
+   "speaker": "narrator",
+   "text": "Ghar walon ko share karein… aur page follow karein.",
+   "voiceText": "घर वालों को शेयर करें… और पेज फ़ॉलो करें।",
+   "en": {
+    "text": "Share with your family… and follow the page."
+   },
+   "style": "warm, brisk"
+  }
+ },
+ "publish": {
+  "ur": {
+   "title": "Jahannam se nikla aakhri aadmi… Jannat mein use kya mila? 😳",
+   "alts": [
+    "Jannat bhari hui lagi… wo do baar laut aaya",
+    "Wo bola: kya aap mazaak kar rahe hain? Aakhir tak dekhna"
+   ],
+   "description": "Jahannam se sabse aakhir mein nikalne wala aadmi… ghisat-ta hua Jannat ke darwaze tak pahuncha. Use laga, wahan jagah hi nahi bachi…\nPhir jo hua, us par Rasoolullah ﷺ bhi muskura diye.\n\n💬 Aap sabse ooncha darja kyun nahi maangte?\n\n📖 Reference: Sahih al-Bukhari 6571, Sahih Muslim 186 · Rasoolullah ﷺ ne bataya ki aag se aakhir mein nikalne wale aadmi ko Jannat mein duniya jaisi aur uski das guna jagah milegi, aur ye Jannat ka sabse chhota darja hoga.\n🎨 Jannat aur maidan ki tasveer sirf tasawwur hai, Hadith ke alfaaz asli hain. Aag nahi dikhayi gayi.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Jannat",
+    "#Bukhari",
+    "#UrduStories",
+    "#IslamicShorts",
+    "#Akhirat",
+    "#Dua",
+    "#HadithStories"
+   ]
+  },
+  "en": {
+   "title": "The last man out of the Fire… what did he get in Paradise? 😳",
+   "alts": [
+    "Paradise looked full… so he came back twice",
+    "He said: are You mocking me? Watch till the end"
+   ],
+   "description": "The very last man to leave the Fire… crawling to the gate of Paradise. It looked full, no space left for him…\nWhat happened next made the Prophet ﷺ smile.\n\n💬 Why not ask for the highest rank?\n\n📖 Reference: Sahih al-Bukhari 6571, Sahih Muslim 186 · The Prophet ﷺ said the last man to leave the Fire will be given in Paradise the like of the world and ten times more, and that this is the lowest rank in Paradise.\n🎨 The pictures of Paradise are only imagination; the words of the Hadith are real. The Fire is not shown.\n\n🔔 Subscribe for more stories from the Hadith.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Jannah",
+    "#Bukhari",
+    "#IslamicShorts",
+    "#Akhirah",
+    "#Paradise",
+    "#MuslimStories",
+    "#HadithStories"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "Jahannam se nikla aakhri aadmi… Jannat mein kya mila? 😳",
+    "alts": [],
+    "description": "Aakhri aadmi, ghisat-ta hua Jannat ke darwaze tak… aur use laga Jannat bhari hui hai.\n\n💬 Aap sabse ooncha darja kyun nahi maangte?\n📩 Jannat ki dua ke saath ye reel apno ko bhejiye.\n\n📖 Sahih al-Bukhari 6571 · Sahih Muslim 186",
+    "hashtags": [
+     "#IslamicReels",
+     "#Jannat",
+     "#HadithReels",
+     "#UrduReels",
+     "#Akhirat"
+    ]
+   },
+   "en": {
+    "title": "The last man out of the Fire… what did he get? 😳",
+    "alts": [],
+    "description": "The last man, crawling to the gate of Paradise… and it looked full.\n\n💬 Why not ask for the highest rank?\n📩 Send this with a prayer for Jannah.\n\n📖 Sahih al-Bukhari 6571 · Sahih Muslim 186",
+    "hashtags": [
+     "#IslamicReels",
+     "#Jannah",
+     "#HadithReels",
+     "#MuslimReels",
+     "#Paradise"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "Jannat ka sabse chhota darja… ye Hadith ghar walon ko sunayein",
+    "alts": [],
+    "description": "Jahannam se nikalne wala aakhri aadmi aur uski Jannat: duniya ki das guna.\n\n💬 Aap sabse ooncha darja kyun nahi maangte?\n👨‍👩‍👧 Ghar walon ke saath share karein.\n\n📖 Sahih al-Bukhari 6571 · Sahih Muslim 186",
+    "hashtags": [
+     "#IslamicVideo",
+     "#Hadith",
+     "#Jannat",
+     "#MuslimFamily",
+     "#UrduIslamic"
+    ]
+   },
+   "en": {
+    "title": "The lowest rank in Paradise… share this Hadith with your family",
+    "alts": [],
+    "description": "The last man out of the Fire, and his Paradise: ten times the world.\n\n💬 Why not ask for the highest rank?\n👨‍👩‍👧 Share this with your family.\n\n📖 Sahih al-Bukhari 6571 · Sahih Muslim 186",
+    "hashtags": [
+     "#IslamicVideo",
+     "#Hadith",
+     "#Jannah",
+     "#MuslimFamily",
+     "#IslamicReminder"
+    ]
+   }
+  }
+ }
+}
