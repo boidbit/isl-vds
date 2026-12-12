@@ -159,7 +159,7 @@ export const captionChunks = (line: PlannedLine, maxWords = 3): CaptionChunk[] =
   let cur: string[] = [];
   words.forEach((w) => {
     cur.push(w);
-    if (cur.length >= Math.min(4, maxWords) || cur.join(" ").length > 18 || /[.,!?…—]$/.test(w)) {
+    if (cur.length >= (maxWords >= 3 ? 4 : maxWords) || cur.join(" ").length > 18 || /[.,!?…—]$/.test(w)) {
       chunks.push(cur.join(" "));
       cur = [];
     }

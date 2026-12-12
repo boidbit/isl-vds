@@ -190,7 +190,7 @@ export const BootyPile: React.FC<{ at?: V3 }> = ({ at = PILE }) => (
       <Ink key={"p" + i} geo={<sphereGeometry args={[0.36, 10, 8]} />} color={INKC.rockD} pos={[2.6 * Math.cos(i * 1.7 + 0.5), 0.36, 2.6 * Math.sin(i * 1.7 + 0.5)]} scale={[1, 1.2, 1]} />
     ))}
     {/* a box chest + bundle on top: the chadar lies folded on it (Chadar3D, placed by the film at CHADAR_ON_PILE) */}
-    <Ink geo={<boxGeometry args={[1.5, 0.8, 1.0]} />} color={INKC.wood} pos={[0.2, 1.45, 0.4]} line={0.03} />
+    <Ink geo={<boxGeometry args={[1.5, 0.8, 1.0]} />} color={INKC.blueD} pos={[0.2, 1.45, 0.4]} line={0.03} />
   </group>
 );
 /** Top of the chest on the pile, where the folded chadar lies in Khaibar. */
@@ -287,9 +287,10 @@ export const Straps3D: React.FC<{ at: V3; yaw?: number; glow?: number; t: number
   return (
     <group position={at} rotation={[0, yaw, 0]}>
       {[0, 1].map((i) => (
-        <group key={i} position={[i * 0.07 - 0.035, 0.006, i * 0.045]} rotation={[0, i * 0.9, 0]}>
-          <Ink geo={<boxGeometry args={[0.24, 0.006, 0.014]} />} color={col} rot={[0, 0, 0]} line={0.06} />
-          <Ink geo={<torusGeometry args={[0.028, 0.006, 5, 12]} />} color={col} pos={[0.12, 0.004, 0]} rot={[-Math.PI / 2, 0, 0]} line={0.12} />
+        <group key={i} position={[i * 0.06 - 0.03, 0.006, i * 0.05]} rotation={[0, i * 1.1, 0]}>
+          {/* a sandal strap: a flat curved leather band with a small loop at one end */}
+          <Ink geo={<torusGeometry args={[0.065, 0.008, 4, 20, Math.PI * 1.25]} />} color={col} rot={[-Math.PI / 2, 0, 0]} scale={[1, 1, 0.45]} line={0.1} />
+          <Ink geo={<torusGeometry args={[0.016, 0.005, 4, 10]} />} color={col} pos={[0.065, 0.004, 0]} rot={[-Math.PI / 2, 0, 0]} line={0.15} />
         </group>
       ))}
     </group>

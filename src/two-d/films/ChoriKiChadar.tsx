@@ -105,7 +105,7 @@ const T = {
 };
 
 // ------------------------------------------------------------------ arrow path (follow the object)
-const arrowK = (f: number) => ck(f, T.teer() - 8, T.laga() + 2);
+const arrowK = (f: number) => ck(f, T.teer() - 16, T.laga() + 2);
 const arrowPos = (f: number): V3 => {
   const k = arrowK(f);
   const p = mixV(ARROW_FROM, ARROW_TO, k);
@@ -133,15 +133,16 @@ const keys = (): Key[] => {
   k.push({ f: A("s2-khaibar"), s: sh([14, 46, 78], [4, 6, -110], 48), dip: true });
   k.push({ f: T.maal(), s: sh([5, 8.5, 15], [0, 1.2, 0], 44) });
   k.push({ f: T.bata(), s: sh([-1.8, 2.1, 9.6], [-0.5, 1.4, -6], 40) });
-  k.push({ f: T.chadar2() - 4, s: sh(add(CHADAR_ON_PILE, [0.9, 0.85, 1.9]), CHADAR_ON_PILE, 32) });
-  k.push({ f: T.gaayab() + 6, s: sh(add(CHADAR_ON_PILE, [0.6, 0.65, 1.4]), CHADAR_ON_PILE, 30) });
+  k.push({ f: T.chadar2() - 4, s: sh(add(CHADAR_ON_PILE, [0.9, 1.7, 2.2]), CHADAR_ON_PILE, 36) });
+  k.push({ f: T.gaayab() + 6, s: sh(add(CHADAR_ON_PILE, [0.7, 1.5, 1.9]), CHADAR_ON_PILE, 34) });
   k.push({ f: T.naujawan(), s: sh(add(HERO_K, [0.9, 1.85, 2.3]), add(HERO_K, [-0.6, 1.2, -2.2]), 38) });
-  k.push({ f: T.tasme2(), s: sh(add(STRAP_PILE, [0.35, 0.35, 0.75]), add(STRAP_PILE, [0.05, 0.05, 0]), 30) });
+  k.push({ f: T.tasme2() - 2, s: sh(add(STRAP_PILE, [0.22, 0.32, 0.5]), add(STRAP_PILE, [0, 0, 0]), 30) });
   k.push({ f: T.chhupa(), s: sh(add(HERO_K, [0.5, 1.55, 2.2]), add(HERO_K, [0, 1.15, 0]), 36) });
   k.push({ f: B("s2-khaibar"), s: sh(add(HERO_K, [0.4, 1.6, 2.9]), add(HERO_K, [0, 1.3, -1]), 38) });
   // s3 Wadi: high wide over the caravan into the red valley → ride beside the arrow → the saddle falls → backs run in
   k.push({ f: A("s3-teer"), s: sh(add(CH, [5, 15, 44]), add(CH, [0, 2, -24]), 46), dip: true });
-  k.push({ f: T.teer() - 8, s: sh(add(ARROW_FROM, [2.2, 0.8, 3.2]), add(ARROW_FROM, [ARROW_DIR[0] * 4, ARROW_DIR[1] * 4, ARROW_DIR[2] * 4]), 40) });
+  k.push({ f: T.teer() - 24, s: sh(add(CH, [2.5, 6, 22]), add(CH, [-1, 1.5, -8]), 44) });
+  k.push({ f: T.teer() - 16, s: sh(add(ARROW_FROM, [2.2, 0.8, 3.2]), add(ARROW_FROM, [ARROW_DIR[0] * 4, ARROW_DIR[1] * 4, ARROW_DIR[2] * 4]), 40) });
   k.push({ f: T.laga(), s: sh(add(SAD_DOWN, [3.2, 1.6, 4.2]), add(SAD_DOWN, [0.2, 0.9, 0]), 40), dip: true });
   k.push({ f: T.log(), s: sh(add(CH, [0.2, 1.35, 7.4]), add(CH, [0, 0.9, 0]), 42) });
   k.push({ f: T.shahadat(), s: sh(add(CH, [0.2, 0.95, 5.6]), add(CH, [0, 2.2, -6]), 42) });
@@ -154,12 +155,14 @@ const keys = (): Key[] => {
   k.push({ f: T.jal(), s: sh(add(CH, [0.4, 2.4, 3.6]), add(CH, [0, 0.5, -0.4]), 42) });
   k.push({ f: B("s4-farmaya"), s: sh(add(CH, [0.3, 5.4, 4.2]), add(CH, [0, 0.4, -0.6]), 46) });
   // s5: close on his back, shaking → top-down: he lays the straps → bowed back → macro straps, embers → warm hold
-  k.push({ f: A("s5-tasme"), s: sh(add(HERO_W0, [0.45, 1.75, 1.7]), add(HERO_W0, [-0.1, 1.35, -2]), 36), dip: true });
+  k.push({ f: A("s5-tasme"), s: sh(add(HERO_W0, [0.55, 1.55, 2.7]), add(HERO_W0, [-0.2, 1.15, -1.5]), 36), dip: true });
+  k.push({ f: T.kaanp() + 10, s: sh(add(HERO_W0, [0.45, 1.5, 2.3]), add(HERO_W0, [-0.2, 1.15, -1.5]), 34) });
   k.push({ f: T.rakh(), s: sh(add(STRAP_DROP, [0.3, 5.0, 1.6]), add(STRAP_DROP, [0, 0, 0.2]), 44) });
   k.push({ f: T.ye(), s: sh(add(HERO_W1, [0.6, 1.3, 1.9]), add(HERO_W1, [-0.2, 0.6, -0.8]), 38) });
   k.push({ f: T.farmaya2(), s: sh(add(STRAP_DROP, [0.5, 0.7, 1.1]), add(STRAP_DROP, [0, 0.05, 0]), 34), dip: true });
-  k.push({ f: T.aur(), s: sh(add(STRAP_DROP, [0.4, 0.55, 0.9]), add(STRAP_DROP, [0, 0.05, 0]), 32) });
-  k.push({ f: B("s5-tasme") + 120, s: sh(add(STRAP_DROP, [0.3, 0.45, 0.7]), add(STRAP_DROP, [0, 0.05, 0]), 30) });
+  k.push({ f: T.aur(), s: sh(add(STRAP_DROP, [0.35, 0.5, 0.8]), add(STRAP_DROP, [0, 0.03, 0]), 32) });
+  k.push({ f: B("s5-tasme") - 20, s: sh(add(STRAP_DROP, [0.15, 0.75, 1.6]), add(STRAP_DROP, [0, 0.12, -0.8]), 38) });
+  k.push({ f: B("s5-tasme") + 150, s: sh(add(STRAP_DROP, [0.12, 0.8, 1.85]), add(STRAP_DROP, [0, 0.14, -0.9]), 38) });
   return k.sort((a, b) => a.f - b.f);
 };
 let KEYS: Key[] | null = null;
@@ -186,11 +189,12 @@ const shotAt = (f: number): Shot => {
   // the arrow ride: behind and beside the arrow from the bow's release until "Mid'am"; then the camera holds and the
   // arrow flies on out of the frame (the hit is never shown)
   const ride = (g: number): Shot => {
+    // ride BESIDE the arrow (profile view), a little behind it, the ground streaming past below
     const p = arrowPos(g);
-    const side: V3 = [ARROW_DIR[2] * 0.7, 0.28, -ARROW_DIR[0] * 0.7];
-    return { pos: add(add(p, [-ARROW_DIR[0] * 1.3, -ARROW_DIR[1] * 1.3, -ARROW_DIR[2] * 1.3]), side), at: add(p, [ARROW_DIR[0] * 0.9, ARROW_DIR[1] * 0.9 - 0.1, ARROW_DIR[2] * 0.9]), fov: 46 };
+    const side: V3 = [ARROW_DIR[2] * 1.5, 0.35, -ARROW_DIR[0] * 1.5];
+    return { pos: add(add(p, [-ARROW_DIR[0] * 0.35, -ARROW_DIR[1] * 0.35, -ARROW_DIR[2] * 0.35]), side), at: add(p, [ARROW_DIR[0] * 0.45, ARROW_DIR[1] * 0.45, ARROW_DIR[2] * 0.45]), fov: 44 };
   };
-  const r0 = T.teer() - 8;
+  const r0 = T.teer() - 16;
   const r1 = T.midam();
   if (f >= r0 && f < T.laga()) s = ride(Math.min(f, r1));
   // never still: a breathing drift
@@ -376,7 +380,8 @@ const burnAt = (f: number) => {
   if (sid === "s5-tasme") return 1;
   return 0;
 };
-const flameAt = (f: number) => (sidAt(f) === "s4-farmaya" ? ik(f, T.jal() - 8, T.jal() + 18) : sidAt(f) === "s5-tasme" ? 0.55 : 0);
+const flameAt = (f: number) =>
+  sidAt(f) === "s4-farmaya" ? ik(f, T.jal() - 8, T.jal() + 18) : sidAt(f) === "s5-tasme" ? 0.5 * (1 - ik(f, T.farmaya2() - 8, T.farmaya2())) + 0.35 * ik(f, B("s5-tasme") - 40, B("s5-tasme") - 10) : 0;
 const strapGlow = (f: number) => (sidAt(f) === "s5-tasme" ? ik(f, T.aag2() - 4, T.aag2() + 8) * (1 - ik(f, T.aur() + 20, T.aur() + 70)) : 0);
 
 // ------------------------------------------------------------------ 3D world
@@ -398,7 +403,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       {wadi ? <WadiSet t={t} /> : <KhaibarSet t={t} />}
       {!wadi && f < T.gaayab() + 2 && <Chadar3D at={CHADAR_ON_PILE} yaw={0.4} size={[1.3, 0.8]} t={t} tilt={0.05} />}
       {!wadi && f >= T.gaayab() + 2 && f < T.gaayab() + 14 && <Dust3D c={CHADAR_ON_PILE} t={t} r={0.8} n={60} />}
-      {!wadi && f < T.tasme2() && <Straps3D at={STRAP_PILE} t={t} />}
+      {!wadi && f < T.tasme2() + 12 && <Straps3D at={add(STRAP_PILE, [0, 0.12 * ik(f, T.tasme2() + 2, T.tasme2() + 12), 0])} t={t} />}
       {wadi && (sid !== "s3-teer" || f >= T.laga()) && <Chadar3D at={CH} yaw={0.35} burn={burn} t={t} />}
       {wadi && <Rahl3D at={sad} yaw={0.3} fall={fall} />}
       {wadi && sid === "s3-teer" && f >= T.laga() && f < T.laga() + 50 && <Dust3D c={SAD_DOWN} t={t} r={1.8} n={140} />}
