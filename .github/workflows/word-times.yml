@@ -44,6 +44,7 @@ jobs:
             D=public/voice/$FILM; [ "$L" = en ] && D=$D-en
             python3 scripts/align-cuts.py "$D/raw/narrator.wav" "films/$FILM/film.json" "$L" "/tmp/cuts-$L.json" "${{ inputs.model }}"
             cat "/tmp/cuts-$L.json"
+            cp "/tmp/cuts-$L.json" "films/$FILM/cuts-$L.json"; cp "/tmp/cuts-$L.json.words.json" "films/$FILM/cuts-$L.words.json" 2>/dev/null || true
             VOICE_RAW=1 VOICE_CUTS="/tmp/cuts-$L.json" npm run voice -- "$FILM" --lang "$L"
           done
       - name: Whisper words + caption times
@@ -60,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add films/$FILM/words-*.json
+          git add films/$FILM/words-*.json films/$FILM/cuts-*.json 2>/dev/null || git add films/$FILM/words-*.json
           git add -f public/voice/$FILM/ 2>/dev/null || true
           git add -f public/voice/$FILM-en/ 2>/dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
