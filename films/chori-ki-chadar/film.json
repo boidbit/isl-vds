@@ -1,0 +1,277 @@
+{
+  "id": "chori-ki-chadar",
+  "title": "Chori ki Chadar",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 4234 https://sunnah.com/bukhari:4234"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": 0.35,
+    "tempo": {
+      "ur": 1.04,
+      "en": 1.0
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani storyteller, deep, grave and close to the listener, like a warning told in a low voice; suspense at the start, a cold hush when the arrow comes, heavy and slow on the Prophet's words about the fire, the young man's confession broken and afraid, the last question soft and slow. Natural pace, never rushed. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller, deep, grave and close to the listener, like a warning told in a low voice; suspense at the start, a cold hush when the arrow comes, heavy and slow on the Prophet's words about the fire, the young man's confession broken and afraid, the last question soft and slow. Natural pace, never rushed. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+      }
+    }
+  },
+  "assets": [],
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "thumbnail": {
+    "at": 30,
+    "text": {
+      "ur": "Shaheed… ya nahi?",
+      "en": "A martyr… or not?"
+    },
+    "zoom": 1.1,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyan jo dil tak jaayein… subscribe kijiye.",
+      "voiceText": "ऐसी कहानियाँ जो दिल तक जाएँ… सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Stories that reach the heart… subscribe for more."
+      },
+      "style": "warm, soft"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jis dost ko ye yaad dilana ho… use bhejiye, aur follow karein.",
+      "voiceText": "जिस दोस्त को ये याद दिलाना हो… उसे भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who needs the reminder… and follow."
+      },
+      "style": "warm, soft"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath share kijiye… aur page follow karein.",
+      "voiceText": "घर वालों के साथ शेयर कीजिए… और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family… and follow the page."
+      },
+      "style": "warm, family"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sab bole: shaheed ho gaya! Par ek chadar… kuch aur kehti thi.",
+          "voiceText": "सब बोले: शहीद हो गया! पर एक चादर… कुछ और कहती थी।",
+          "en": {
+            "text": "Everyone said: a martyr! But a sheet of cloth… said otherwise."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-khaibar",
+      "place": {
+        "ur": "Khaibar",
+        "en": "Khaibar"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Khaibar ka maal abhi bata nahi tha. Ek chadar gaayab hui… aur ek naujawan ne do tasme chhupa liye.",
+          "voiceText": "ख़ैबर का माल अभी बँटा नहीं था। एक चादर ग़ायब हुई… और एक नौजवान ने दो तस्मे छुपा लिए।",
+          "en": {
+            "text": "Khaibar's spoils were not yet shared. A striped sheet vanished… and a young man hid two shoe straps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-teer",
+      "place": {
+        "ur": "Wadi-ul-Qura",
+        "en": "Wadi al-Qura"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wadi-ul-Qura mein ek anjaan teer Mid'am ko laga.",
+          "voiceText": "वादी-उल-क़ुरा में एक अनजान तीर मिद्अम को लगा।",
+          "en": {
+            "text": "In the valley of Al-Qura, a stray arrow struck the servant Mid'am."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Log bole: 'Shahadat mubarak!'",
+          "voiceText": "लोग बोले: शहादत मुबारक!",
+          "en": {
+            "text": "People said: 'Blessed martyrdom!'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-farmaya",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne farmaya: 'Nahi! Jo chadar usne bantne se pehle li, woh us par aag ban kar jal rahi hai.'",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: नहीं! जो चादर उसने बँटने से पहले ली, वो उस पर आग बन कर जल रही है।",
+          "en": {
+            "text": "The Prophet ﷺ said: 'No! The sheet he took before the sharing is blazing on him as fire.'"
+          },
+          "style": "heavy, slow, grave"
+        }
+      ]
+    },
+    {
+      "id": "s5-tasme",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Naujawan kaanp gaya. Tasme rakh diye: 'Ye maine liye the.'",
+          "voiceText": "नौजवान काँप गया। तस्मे रख दिए: ये मैंने लिए थे।",
+          "en": {
+            "text": "The young man trembled and laid the straps down: 'I took these.'"
+          },
+          "style": "afraid, broken"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Farmaya: 'Ek ya do tasme… aag ke hain.'",
+          "voiceText": "फ़रमाया: एक या दो तस्मे… आग के हैं।",
+          "en": {
+            "text": "He ﷺ said: 'One strap or two… of fire.'"
+          },
+          "style": "heavy, slow"
+        }
+      ]
+    },
+    {
+      "id": "s6-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… koi chhoti cheez lautani baaki hai?",
+          "voiceText": "और आप… कोई छोटी चीज़ लौटानी बाक़ी है?",
+          "en": {
+            "text": "And you… anything small left to return?"
+          },
+          "style": "soft, slow"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Sab bole shaheed ho gaya… phir ek chadar ne sab badal diya? 😨",
+      "alts": [
+        "Ek teer, ek chadar, aur ek naujawan ke do tasme… aakhir tak dekhna",
+        "Shahadat ki mubarakbaad… lekin Rasoolullah ﷺ ne kaha: Nahi! Kyun?"
+      ],
+      "description": "Khaibar ke baad qafila laut raha tha. Ek anjaan teer aaya, aur sab ne mubarakbaad di: shaheed ho gaya! Lekin ek dhaari-daar chadar kuch aur keh rahi thi…\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n\n📖 Reference: Sahih al-Bukhari 4234 https://sunnah.com/bukhari:4234\nMatlab: baantne se pehle maal-e-ghanimat se li gayi ek chadar bhi aag ban gayi, aur ek-do tasme bhi aag ke hain. Haq ki cheez chhoti nahi hoti.\nℹ️ Naujawan ka tasme chhupana, chehre, kapde aur jagahen tasawwur par mabni hain. Rasoolullah ﷺ, Mid'am aur sahaba ka chehra nahi dikhaya gaya.\n\n🔔 Quran aur Hadith ki aisi kahaniyon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#HadithKiKahani",
+        "#Amanat",
+        "#Khaibar",
+        "#IslamicCartoon",
+        "#Seerat",
+        "#Tauba"
+      ]
+    },
+    "en": {
+      "title": "Everyone said he was a martyr… then one sheet changed it all? 😨",
+      "alts": [
+        "One arrow, one sheet, and a young man's two straps… watch till the end",
+        "They congratulated his martyrdom… but the Prophet ﷺ said: No! Why?"
+      ],
+      "description": "After Khaibar, the caravan was heading home. A stray arrow struck, and everyone said: a martyr! But a striped sheet of cloth said something else…\n\n💬 And you… anything small left to return?\n\n📖 Reference: Sahih al-Bukhari 4234 https://sunnah.com/bukhari:4234\nMeaning: a sheet taken from the spoils before they were shared turned to fire, and even one or two shoe straps are of fire. Nothing that belongs to others is small.\nℹ️ The young man hiding the straps, faces, clothes and places are imagined. The Prophet ﷺ, Mid'am and the Companions' faces are not shown.\n\n🔔 Subscribe for more stories from the Quran and Hadith.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#HadithStories",
+        "#Honesty",
+        "#Khaibar",
+        "#IslamicCartoon",
+        "#Seerah",
+        "#Repentance"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Shaheed… ya nahi? 😨",
+        "description": "Ek teer, ek chadar, aur do tasme. Aakhir tak dekhiye.\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n📩 Us dost ko bhejiye jise ye yaad dilana ho.\n📖 Sahih al-Bukhari 4234",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#Amanat",
+          "#IslamicStories",
+          "#Bukhari"
+        ]
+      },
+      "en": {
+        "title": "A martyr… or not? 😨",
+        "description": "One arrow, one sheet, two straps. Watch till the end.\n\n💬 And you… anything small left to return?\n📩 Send it to a friend who needs the reminder.\n📖 Sahih al-Bukhari 4234",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#Honesty",
+          "#IslamicStories",
+          "#Bukhari"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek chadar ka raaz… 😨",
+        "description": "Sab ne mubarakbaad di… lekin baat kuch aur thi.\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n📖 Sahih al-Bukhari 4234",
+        "hashtags": [
+          "#IslamicFamily",
+          "#HadithKiBaat",
+          "#Amanat",
+          "#MuslimFamily",
+          "#IslamicKahani"
+        ]
+      },
+      "en": {
+        "title": "The secret of one sheet… 😨",
+        "description": "Everyone congratulated him… but the truth was different.\n\n💬 And you… anything small left to return?\n👨‍👩‍👧 Share it with your family.\n📖 Sahih al-Bukhari 4234",
+        "hashtags": [
+          "#IslamicFamily",
+          "#HadithForKids",
+          "#Honesty",
+          "#MuslimFamily",
+          "#FaithStories"
+        ]
+      }
+    }
+  }
+}
