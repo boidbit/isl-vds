@@ -280,14 +280,17 @@ export const Rahl3D: React.FC<{ at: V3; yaw?: number; fall?: number }> = ({ at, 
   </group>
 );
 
-/** Two leather shoe straps (shiraak): `glow` 0..1 turns their edges to embers. */
+/** Two leather shoe straps (shiraak): thin flat dark-leather bands with a knot; `glow` 0..1 turns them to embers. */
 export const Straps3D: React.FC<{ at: V3; yaw?: number; glow?: number; t: number }> = ({ at, yaw = 0, glow = 0, t }) => {
   const g = glow * (0.75 + 0.25 * Math.sin(t * 11));
-  const col = "#" + new THREE.Color(INKC.wood).lerp(new THREE.Color("#ff7a2a"), g * 0.8).getHexString();
+  const col = "#" + new THREE.Color("#4a2a1a").lerp(new THREE.Color("#ff6a1a"), g * 0.85).getHexString();
   return (
     <group position={at} rotation={[0, yaw, 0]}>
       {[0, 1].map((i) => (
-        <Ink key={i} geo={<torusGeometry args={[0.07, 0.012, 5, 16, Math.PI * 1.6]} />} color={col} pos={[i * 0.08 - 0.04, 0.012, i * 0.05]} rot={[-Math.PI / 2, 0, i * 1.2]} line={0.08} />
+        <group key={i} position={[i * 0.07 - 0.035, 0.006, i * 0.045]} rotation={[0, i * 0.9, 0]}>
+          <Ink geo={<boxGeometry args={[0.24, 0.006, 0.014]} />} color={col} rot={[0, 0, 0]} line={0.06} />
+          <Ink geo={<torusGeometry args={[0.028, 0.006, 5, 12]} />} color={col} pos={[0.12, 0.004, 0]} rot={[-Math.PI / 2, 0, 0]} line={0.12} />
+        </group>
       ))}
     </group>
   );

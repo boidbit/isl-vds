@@ -205,7 +205,7 @@ const base = (f: number, rate = 1.6): Partial<MusafirPose> => ({ time: f / FPS, 
 const backOrTop = (shot: Shot, at: V3): Puppet3DActor["view"] => (shot.pos[1] - at[1] > 4.2 && Math.hypot(shot.pos[0] - at[0], shot.pos[2] - at[2]) < 6 ? "top" : "back");
 
 /** The ring (an arc south of the chadar, open to the sunset), 7 men facing the patch. */
-const ARC = [-62, -40, -18, 18, 40, 62, -12].map((deg, i) => {
+const ARC = [-62, -40, -18, 18, 40, 62, 72].map((deg, i) => {
   const r = i === 6 ? 3.5 : 2.3;
   const a = (deg * Math.PI) / 180;
   return { at: add(CH, [Math.sin(a) * r, 0, Math.cos(a) * r]), look: SAHABA[i] };
@@ -357,7 +357,7 @@ const animalsAt = (f: number): Animal3D[] => {
   if (sid === "s3-teer") {
     for (let i = 0; i < 5; i++) {
       const z = CH[2] + 4 + i * 3.4 - (f - A("s3-teer")) / FPS * 1.1;
-      out.push({ key: "cc" + i, species: "camel", at: [CH[0] + (i % 2 ? -2.6 : 3.1), 0, z], face: [0, 0, -1], walk: f < T.laga() ? 1 : 0, step: f / 7 + i });
+      out.push({ key: "cc" + i, species: "camel", at: [CH[0] - 2.8 - (i % 2) * 1.6, 0, z], face: [0, 0, -1], walk: f < T.laga() ? 1 : 0, step: f / 7 + i });
     }
   } else {
     out.push({ key: "cc1", species: "camel", at: add(CH, [-4.4, 0, -3]), face: [1, 0, 0.2], step: f / 8 });
@@ -440,7 +440,7 @@ const InkFire: React.FC<{ f: number; at: V3; wM: number; hM: number; k: number; 
     <g transform={`translate(${p.x} ${p.y})`}>
       <ellipse cx={0} cy={-hM * s * 0.3 * k} rx={wM * s * 1.1} ry={hM * s * 0.9 * k} fill="#ff9a40" opacity={0.18 * k} />
       {tongues.map((t, i) => (
-        <path key={"o" + i} d={path(t.x, t.h, t.bw, t.sway)} fill={INKC.pink} stroke={INKC.ink} strokeWidth={Math.max(2, s * 0.03)} strokeLinejoin="round" />
+        <path key={"o" + i} d={path(t.x, t.h, t.bw, t.sway)} fill={INKC.pink} stroke={INKC.ink} strokeWidth={Math.min(5, Math.max(2, s * 0.03))} strokeLinejoin="round" />
       ))}
       {tongues.map((t, i) => (
         <path key={"i" + i} d={path(t.x, t.h * 0.62, t.bw * 0.6, t.sway * 0.8)} fill={INKC.yel} />
@@ -498,7 +498,7 @@ const Picture: React.FC<{ f: number }> = ({ f }) => {
       <Animals3D shot={shot} animals={animals} t={f / FPS} />
       <Puppets3D shot={shot} actors={actorsAt(f)} />
       {inWadi(f) && <InkFire f={f} at={CH} wM={1.5} hM={sid === "s5-tasme" ? 0.35 : 0.9} k={fire} />}
-      {inWadi(f) && glow > 0 && <InkFire f={f} at={STRAP_DROP} wM={0.16} hM={0.07} k={glow} seed={3} />}
+      {inWadi(f) && glow > 0 && <InkFire f={f} at={add(STRAP_DROP, [0, 0.01, 0])} wM={0.2} hM={0.045} k={glow} seed={3} />}
       {sid === "s1-hook" && <Smoke f={f} at={add(CH, [-0.5, 0.03, 0.1])} k={ik(f, T.kuch(), T.kuch() + 16)} />}
       {flick > 0 && <rect width={VW} height={VH} fill="url(#cc-flick)" opacity={flick} style={{ mixBlendMode: "screen" }} />}
       <rect width={VW} height={VH} fill="url(#cc-vig)" />
