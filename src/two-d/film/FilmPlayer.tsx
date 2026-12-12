@@ -24,7 +24,7 @@ const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: 
   const pop = easeOutBack(Math.min(1, k));
   const ur = lang === "ur";
   const pill = (bg: string, label: string, i: number) => (
-    <div key={label} style={{ transform: `scale(${(0.5 + 0.5 * Math.min(1, Math.max(0, k * 1.6 - i * 0.35))) * (1 + 0.035 * Math.sin(frame / 5 + i))})`, opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)), background: bg, color: "#fff", fontFamily: "'DejaVu Sans', Inter, sans-serif", fontWeight: 900, fontSize: 58, padding: "16px 44px", borderRadius: 60, boxShadow: "0 10px 30px rgba(0,0,0,0.45)", whiteSpace: "nowrap" }}>
+    <div key={label} style={{ transform: `scale(${(0.5 + 0.5 * Math.min(1, Math.max(0, k * 1.6 - i * 0.35))) * (1 + 0.035 * Math.sin(frame / 5 + i))})`, opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)), background: bg, color: "#fff", fontFamily: "'DejaVu Sans', Inter, AmiriQuran, sans-serif", fontWeight: 900, fontSize: 58, padding: "16px 44px", borderRadius: 60, boxShadow: "0 10px 30px rgba(0,0,0,0.45)", whiteSpace: "nowrap" }}>
       {label}
     </div>
   );
@@ -151,6 +151,19 @@ const spokenWord = (text: string, k: number) => {
   return words.length - 1;
 };
 
+/** ﷺ in a caption: drawn in AmiriQuran without the thick caption stroke (the stroke turns the fine glyph into a blob). */
+const pbuh = (text: string): React.ReactNode =>
+  text.includes("\ufdfa")
+    ? text.split("\ufdfa").map((part, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && (
+            <span style={{ fontFamily: "AmiriQuran, serif", fontWeight: 400, WebkitTextStroke: 0, color: "#ffe9a8", fontSize: "1.15em", textShadow: "0 0 6px #1d120a, 0 0 6px #1d120a, 0 3px 8px #000" }}>{"\ufdfa"}</span>
+          )}
+          {part}
+        </React.Fragment>
+      ))
+    : text;
+
 export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "ur", platform = "youtube" }) => {
   const frame = useCurrentFrame();
   const { film, visuals, plan } = usePlan(filmId, timing, lang, platform);
@@ -239,7 +252,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
             style={{
               maxWidth: "90%",
               textAlign: "center",
-              fontFamily: "'DejaVu Sans', Inter, sans-serif",
+              fontFamily: "'DejaVu Sans', Inter, AmiriQuran, sans-serif",
               fontWeight: 900,
               fontSize: 78,
               lineHeight: 1.2,
@@ -258,7 +271,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
                   const pop = on ? easeOutBack(Math.min(1, (local - wd.from) / 5)) : 1;
                   return (
                     <span key={i} style={{ position: "relative", display: "inline-block", marginRight: i < arr.length - 1 ? 46 : 0, color: on ? "#ffd23f" : "#ffffff", opacity: past || on ? 1 : 0.5, transform: `scale(${on ? 1 + 0.16 * pop : 1}) translateY(${on ? -6 * pop : 0}px)`, textShadow: on ? "0 0 26px rgba(255,200,60,0.9), 0 8px 18px rgba(0,0,0,0.45)" : undefined }}>
-                      {wd.w}
+                      {pbuh(wd.w)}
                       <span style={{ position: "absolute", left: 0, bottom: -4, height: 10, width: `${prog * 100}%`, background: "linear-gradient(90deg,#ff7a1a,#ffd23f)", borderRadius: 6, opacity: on ? 1 : 0, WebkitTextStroke: 0 }} />
                     </span>
                   );
@@ -269,24 +282,24 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
                     const on = i === spokenWord(chunk.text, k);
                     return (
                       <span key={i} style={{ color: on ? "#ffd23f" : undefined, display: "inline-block", transform: on ? "scale(1.08)" : undefined }}>
-                        {wd}{i < arr.length - 1 ? "\u00a0" : ""}
+                        {pbuh(wd)}{i < arr.length - 1 ? "\u00a0" : ""}
                       </span>
                     );
                   })
-                : chunk.text}
+                : pbuh(chunk.text)}
           </div>
         </div>
       )}
       {short && scene.place && local < 60 && (
         <div style={{ position: "absolute", top: "11%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, local / 8, (60 - local) / 8) }}>
-          <div style={{ background: "rgba(20,14,8,0.72)", border: "3px solid rgba(255,214,120,0.85)", borderRadius: 18, padding: "10px 30px", fontFamily: "'DejaVu Sans', Inter, sans-serif", fontWeight: 800, fontSize: 44, color: "#fff4d6" }}>
+          <div style={{ background: "rgba(20,14,8,0.72)", border: "3px solid rgba(255,214,120,0.85)", borderRadius: 18, padding: "10px 30px", fontFamily: "'DejaVu Sans', Inter, AmiriQuran, sans-serif", fontWeight: 800, fontSize: 44, color: "#fff4d6" }}>
             📍 {lang === "en" ? scene.place.en ?? scene.place.ur : scene.place.ur}
           </div>
         </div>
       )}
       {!short && line && line.speaker !== QARI && (
         <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-          <div style={{ maxWidth: "80%", textAlign: "center", fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 42, color: "#fff", background: "rgba(40,24,12,0.62)", padding: "12px 28px", borderRadius: 16 }}>
+          <div style={{ maxWidth: "80%", textAlign: "center", fontFamily: "Inter, 'DejaVu Sans', AmiriQuran, sans-serif", fontWeight: 700, fontSize: 42, color: "#fff", background: "rgba(40,24,12,0.62)", padding: "12px 28px", borderRadius: 16 }}>
             {line.text}
           </div>
         </div>

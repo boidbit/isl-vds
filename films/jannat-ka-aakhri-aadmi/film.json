@@ -32,7 +32,7 @@
    "ur": 1.15,
    "en": 1.15
   },
-  "maxPause": 0.14,
+  "maxPause": 0.1,
   "endingsCall": "same"
  },
  "assets": [
@@ -179,20 +179,6 @@
       "text": "And this… is the lowest rank in Paradise."
      },
      "style": "soft reveal"
-    }
-   ]
-  },
-  {
-   "id": "s8-end",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Aur aap… sabse ooncha darja kyun nahi maangte?",
-     "voiceText": "और आप… सबसे ऊँचा दर्जा क्यों नहीं माँगते?",
-     "en": {
-      "text": "And you… why not ask for the highest?"
-     },
-     "style": "soft, slow, personal"
     }
    ]
   }

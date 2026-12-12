@@ -11,4 +11,5 @@
 9. NARRATOR: Aur ye… Jannat ka sabse chhota darja hai.
 10. NARRATOR: Aur aap… sabse ooncha darja kyun nahi maangte?
 
+Last line "Aur aap… sabse ooncha darja kyun nahi maangte?" dropped (2026-12-12): not in the Hadith, and the Urdu ran 51 s; the film ends on the Hadith.
 On screen end line: "Sabse chhota darja… duniya ka das guna." · Bukhari 6571
