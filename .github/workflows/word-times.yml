@@ -1,7 +1,8 @@
 # Real word times for captions + word-timed actions (owner 2026-12-04: captions must match the voice), run on GitHub
 # because the Whisper model host is blocked in the Claude sandbox: scripts/word-times.py (faster-whisper) writes
 # films/<id>/words-<lang>.json, then scripts/caption-times.py writes `words` into public/voice/<id>[-en]/timing.json.
-# 0 Gemini calls. Run after voice.yml.
+# 0 Gemini calls. Run after voice.yml. recut=true first re-cuts the saved take at Whisper's line starts
+# (scripts/align-cuts.py + VOICE_RAW=1 VOICE_CUTS, no Gemini call) when the pause-based cut put words in the wrong line.
 name: Word times
 
 on:
@@ -14,6 +15,7 @@ on:
         options: [both, ur, en]
         default: both
       model: { description: "Whisper model", required: false, default: "medium" }
+      recut: { description: "Re-cut the saved take at Whisper's line starts first", type: boolean, default: false }
 
 permissions:
   contents: write
@@ -27,6 +29,23 @@ jobs:
         with: { python-version: "3.12" }
       - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
       - run: pip install -q faster-whisper numpy
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.recut }}
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        if: ${{ inputs.recut }}
+      - name: Re-cut the saved take (no Gemini call)
+        if: ${{ inputs.recut }}
+        env:
+          FILM: ${{ inputs.film }}
+          GEMINI_API_KEY: unused-because-VOICE_RAW
+        run: |
+          for L in $( [ "${{ inputs.lang }}" = both ] && echo "ur en" || echo "${{ inputs.lang }}" ); do
+            D=public/voice/$FILM; [ "$L" = en ] && D=$D-en
+            python3 scripts/align-cuts.py "$D/raw/narrator.wav" "films/$FILM/film.json" "$L" "/tmp/cuts-$L.json" "${{ inputs.model }}"
+            cat "/tmp/cuts-$L.json"
+            VOICE_RAW=1 VOICE_CUTS="/tmp/cuts-$L.json" npm run voice -- "$FILM" --lang "$L"
+          done
       - name: Whisper words + caption times
         env:
           FILM: ${{ inputs.film }}
@@ -42,8 +61,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add films/$FILM/words-*.json
-          git add -f public/voice/$FILM/timing.json 2>/dev/null || true
-          git add -f public/voice/$FILM-en/timing.json 2>/dev/null || true
+          git add -f public/voice/$FILM/ 2>/dev/null || true
+          git add -f public/voice/$FILM-en/ 2>/dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -m "word times: $FILM (run ${{ github.run_id }})"
           git pull --rebase origin "${GITHUB_REF_NAME}"
