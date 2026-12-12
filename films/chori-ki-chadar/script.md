@@ -8,7 +8,7 @@ Score 9/10.
 1. Sab bole: shaheed ho gaya… par ek chadar kuch aur kehti thi.
 2. Khaibar ka maal bata nahi tha… ek chadar gaayab hui, aur ek naujawan ne do tasme chhupa liye.
 3. Wadi-ul-Qura mein ek anjaan teer Mid'am ko laga. Log bole: shahadat mubarak!
-4. Rasoolullah ﷺ ne farmaya: 'Nahi! Woh chadar… us par aag ban kar jal rahi hai.'
+4. Rasoolullah ﷺ ne farmaya: 'Nahi! Woh chadar us par aag ban kar jal rahi hai.'
 5. Naujawan kaanp gaya, tasme rakh diye: 'Ye maine liye the.' Farmaya: 'Ek ya do tasme… aag ke hain.'
 6. Aur aap… koi chhoti cheez lautani baaki hai?
 End line (shown): Ek tasma bhi… aag ka. / Even one strap… of fire.

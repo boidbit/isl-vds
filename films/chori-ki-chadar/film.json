@@ -13,7 +13,7 @@
   "voice": {
     "enabled": true,
     "model": "gemini-3.8-flash-tts",
-    "maxPause": 0.35,
+    "maxPause": 0.25,
     "tempo": {
       "ur": 1.04,
       "en": 1.0
@@ -21,8 +21,8 @@
     "speakers": {
       "narrator": {
         "voice": "Algieba",
-        "style": "Hindi-Urdu Hindustani storyteller, deep, grave and close to the listener, like a warning told in a low voice; suspense at the start, a cold hush when the arrow comes, heavy and slow on the Prophet's words about the fire, the young man's confession broken and afraid, the last question soft and slow. Natural pace, never rushed. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
-        "styleEn": "English storyteller, deep, grave and close to the listener, like a warning told in a low voice; suspense at the start, a cold hush when the arrow comes, heavy and slow on the Prophet's words about the fire, the young man's confession broken and afraid, the last question soft and slow. Natural pace, never rushed. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
+        "style": "Hindi-Urdu Hindustani storyteller at a natural, flowing storytelling pace (not slow, not rushed), the voice low and serious like telling a true warning; suspense at the start, a hush when the arrow comes, firm on the Prophet's words about the fire, the young man's confession afraid, the last question soft. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller at a natural, flowing storytelling pace (not slow, not rushed), the voice low and serious like telling a true warning; suspense at the start, a hush when the arrow comes, firm on the Prophet's words about the fire, the young man's confession afraid, the last question soft. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it"
       }
     }
   },
@@ -35,6 +35,10 @@
     "ur": true,
     "en": true
   },
+  "captionWords": 1,
+  "fitVoice": true,
+  "transitions": "none",
+  "handheld": 0.15,
   "thumbnail": {
     "at": 30,
     "text": {
@@ -50,30 +54,30 @@
   "endings": {
     "youtube": {
       "speaker": "narrator",
-      "text": "Aisi kahaniyon ke liye… subscribe kijiye.",
-      "voiceText": "ऐसी कहानियों के लिए… सब्सक्राइब कीजिए।",
+      "text": "Aisi kahaniyon ke liye subscribe kijiye.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब कीजिए।",
       "en": {
         "text": "Subscribe for more stories like this."
       },
-      "style": "warm, soft"
+      "style": "warm"
     },
     "instagram": {
       "speaker": "narrator",
-      "text": "Ye reel us dost ko bhejiye… aur follow karein.",
-      "voiceText": "ये रील उस दोस्त को भेजिए… और फ़ॉलो करें।",
+      "text": "Ye reel dost ko bhejiye, aur follow karein.",
+      "voiceText": "ये रील दोस्त को भेजिए, और फ़ॉलो करें।",
       "en": {
-        "text": "Send this to a friend… and follow."
+        "text": "Send this to a friend, and follow."
       },
-      "style": "warm, soft"
+      "style": "warm"
     },
     "facebook": {
       "speaker": "narrator",
-      "text": "Ghar walon se share kijiye… aur follow karein.",
-      "voiceText": "घर वालों से शेयर कीजिए… और फ़ॉलो करें।",
+      "text": "Ghar walon se share kijiye, aur follow karein.",
+      "voiceText": "घर वालों से शेयर कीजिए, और फ़ॉलो करें।",
       "en": {
-        "text": "Share with your family… and follow."
+        "text": "Share with your family, and follow."
       },
-      "style": "warm, family"
+      "style": "warm"
     }
   },
   "scenes": [
@@ -129,12 +133,12 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Rasoolullah ﷺ ne farmaya: 'Nahi! Woh chadar… us par aag ban kar jal rahi hai.'",
-          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: नहीं! वो चादर… उस पर आग बन कर जल रही है।",
+          "text": "Rasoolullah ﷺ ne farmaya: 'Nahi! Woh chadar us par aag ban kar jal rahi hai.'",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: नहीं! वो चादर उस पर आग बन कर जल रही है।",
           "en": {
-            "text": "The Prophet ﷺ said: 'No! That sheet… is blazing on him as fire.'"
+            "text": "The Prophet ﷺ said: 'No! That sheet is blazing on him as fire.'"
           },
-          "style": "grave, firm"
+          "style": "firm, serious"
         }
       ]
     },
@@ -148,7 +152,7 @@
           "en": {
             "text": "The young man trembled and laid the straps down: 'I took these.'"
           },
-          "style": "afraid, broken"
+          "style": "afraid"
         },
         {
           "speaker": "narrator",
@@ -157,7 +161,7 @@
           "en": {
             "text": "He ﷺ said: 'One strap or two… of fire.'"
           },
-          "style": "grave"
+          "style": "serious"
         },
         {
           "speaker": "narrator",
