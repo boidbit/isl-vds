@@ -1,0 +1,31 @@
+OK  s1-hook#0            100%  script: He only moved a branch… and he was forgiven?
+                         heard:  He only moved a branch, and he was forgiven?
+OK  s2-raasta#0          100%  script: A thorny branch lay across a narrow road.
+                         heard:  A thorny branch lay across a narrow road.
+OK  s2-raasta#1          100%  script: Everyone stepped around it… someone else will move it.
+                         heard:  Everyone stepped around it. Someone else will move it.
+OK  s3-musafir#0          96%  script: Then a tired traveller came.
+                         heard:  Then a tired traveler came.
+OK  s3-musafir#1         100%  script: He saw the branch… stopped… and moved it away with his own hands.
+                         heard:  He saw the branch, stopped, and moved it away with his own hands.
+BAD s4-koi-nahi#0         94%  script: No one saw him… but the Messenger of Allah ﷺ told us:
+                         heard:  No one saw him but the messenger of Allah sallallahu alaihi wasallam.
+                         !! missing at end: 'tlds'
+BAD s5-hadith#0           90%  script: Wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.
+                         heard:  told us wajada ghusna shawkin ala tariqi fa akhrahu fa shakarallahu lahu fa ghafarallahu
+                         !! extra at start: 'tlds'
+OK  s5-hadith#1          100%  script: Allah appreciated it… and forgave him.
+                         heard:  Allah appreciated it and forgave him.
+OK  s6-sawaal#0          100%  script: And you… ever moved a thorn from someone's way?
+                         heard:  And you? Ever moved a thorn from someone's way?
+OK  outro-youtube#0      100%  script: Subscribe for more stories like this.
+                         heard:  Subscribe for more stories like this.
+OK  outro-instagram#0    100%  script: Send this to a friend… and follow for more.
+                         heard:  Send this to a friend, and follow for more.
+OK  outro-facebook#0     100%  script: Show this to your children… and follow the page.
+                         heard:  Show this to your children, and follow the page.
+
+salawat: script 1x, heard 1x
+RESULT: 2 problem(s):
+  s4-koi-nahi#0: missing at end: 'tlds'
+  s5-hadith#0: extra at start: 'tlds'
