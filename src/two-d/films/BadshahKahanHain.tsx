@@ -160,10 +160,10 @@ const SEGS: Seg[] = [
   { a: 0, b: B("s1-taaj"), kind: "w", place: "epic", s0: sh([0, 0, 0], [0, 0, -1]), s1: sh([0, 0, 0], [0, 0, -1]), epicF: (f) => f },
   // s2: flashback, warm: low behind the king as he climbs the dais to his throne
   { a: A("s2-badshah"), b: T.log, kind: "w", place: "hall", life: 1, cold: 0, hero: 380, s0: sh([0.5, 0.55, -6.6], [0, 2.0, -16], 48), s1: sh([0.35, 1.5, -11.2], [0, 2.4, -16.5], 44) },
-  // ... "log uske aage sar jhukate the": over his shoulder, the court bows to him in a slow wave
-  { a: T.log, b: B("s2-badshah"), kind: "w", place: "hall", life: 1, cold: 0, hero: 980, s0: sh([1.55, 3.5, -17.5], [0, 0.8, -8], 50), s1: sh([1.35, 3.3, -17.1], [0, 0.7, -8.6], 46) },
+  // ... "log uske aage sar jhukate the": over his shoulder (between the thrones), the court bows to him in a slow wave
+  { a: T.log, b: B("s2-badshah"), kind: "w", place: "hall", life: 1, cold: 0, s0: sh([0.55, 3.7, -18.7], [-0.6, 0.8, -8], 50), s1: sh([0.45, 3.5, -18.3], [-0.5, 0.7, -8.6], 46) },
   // s3: on his balcony over the endless army
-  { a: T.balc, b: T.fist, kind: "w", place: "army", hero: 320, s0: sh([1.4, 8.0, 6.0], [-0.6, 0.5, -34], 50), s1: sh([1.7, 8.2, 5.6], [-1.4, 0.3, -36], 53) },
+  { a: T.balc, b: T.fist, kind: "w", place: "army", hero: 320, s0: sh([1.4, 8.0, 7.5], [-0.6, 0.5, -34], 50), s1: sh([1.7, 8.2, 7.1], [-1.4, 0.3, -36], 53) },
   // ... "duniya uski mutthi mein hai": his fist closes over the army (slow motion)
   { a: T.fist, b: B("s3-mutthi"), kind: "cu", place: "army", s0: sh([1.2, 7.6, 4.6], [-0.4, 0.5, -30], 42), s1: sh([1.1, 7.5, 4.0], [-0.6, 0.5, -30], 38) },
   // s4: before the throne: the fires die and he turns to dust
