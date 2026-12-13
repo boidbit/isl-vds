@@ -1,27 +1,45 @@
-OK  s1-hook#0             91%  script: कहाँ हैं… ज़मीन के बादशाह?
-                         heard:  कहां है जमीन की बाज़ शाह
-OK  s2-sawal#0            98%  script: यह सवाल एक दिन पूछा जाएगा… लेकिन कौन पूछेगा?
-                         heard:  ये सवाल एक दिन पूछा जाएगा लेकिन कौन पूछेगा?
-OK  s3-badshah#0          88%  script: बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।
-                         heard:  बड़े बड़े बाज्शाह आए सुने के तख्ट खजारों के लश्कर
-OK  s3-badshah#1          96%  script: हर एक को लगा, यह ज़मीन उसकी है… फिर सब मिट्टी में चले गए।
-                         heard:  हरेक को लगा ये जमीन उसकी है, फिर सब मिट्टी में चले गाए।
-OK  s4-qayamat#0          94%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: क़यामत के दिन अल्लाह पूरी ज़मीन को मुट्ठी में ले लेगा…
-                         heard:  रसूल लाह सलल लाहु अलेही वसल्लम ने बदाया, कयामत के दिन अल्लाह पूरी जमीन को मूट्छी में ले लेगा।
-OK  s4-qayamat#1          90%  script: …और आसमान को अपने दाहिने हाथ में लपेट देगा।
-                         heard:  और आस्मान को अपने दाहिने हाथ में लबेट देखा।
-OK  s5-malik#0            87%  script: फिर फ़रमाएगा: मैं हूँ बादशाह… कहाँ हैं ज़मीन के बादशाह?
-                         heard:  फिर फरमाएगा, मैं हु बाथशाः कहां है जमीन के बाथशाः?
-OK  s6-sawal#0            93%  script: और आप… किस चीज़ पर इतराते हैं?
-                         heard:  और आप किस चीस पर इत्राते हैं?
-OK  outro-youtube#0       98%  script: ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।
-                         heard:  ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजी।
-BAD outro-instagram#0     80%  script: यह सवाल दोस्तों तक पहुँचाइए, और फ़ॉलो करें।
-                         heard:  ये सबाल दोस्तों तक पाँचाईये और फोलो करें।
-                         !! missing at start: 'यहसव'
-OK  outro-facebook#0      94%  script: घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।
-                         heard:  घर्वालों से शेर कीजी और पेज फोलो करें।
+OK  s1-taaj#0             93%  script: यह ताज… किसका था?
+                         heard:  ये ताज किसका था?
+OK  s2-badshah#0          90%  script: एक बादशाह था। लोग उसके आगे सर झुकाते थे।
+                         heard:  एक बाज्शाह था। लोग उसके आगे सर जुकाते थे।
+OK  s3-mutthi#0           93%  script: उसे लगा, दुनिया उसकी मुट्ठी में है।
+                         heard:  उसे लगा दुनिया उसकी मुट्छी में है।
+BAD s4-zawal#0            82%  script: फिर एक दिन सब चला गया… बस यह ताज बचा।
+                         heard:  फेरे एक दिन सब चला गया बस।
+                         !! missing at end: 'यहतजबच'
+BAD s5-qayamat#0          87%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: क़यामत के दिन अल्लाह पूरी ज़मीन को मुट्ठी में ले लेगा…
+                         heard:  ये ताज बजा, रसूल उल्ला, सल्लाल्लाहु अलैहे वसल्लम ने बदाया, कयामत के दिन, अल्लाह पूरी जमीन को मूथ्छी में ले लेगा।
+                         !! extra at start: 'यतजबज'
+OK  s5-qayamat#1         100%  script: …और आसमान को अपने दाहिने हाथ में लपेट देगा।
+                         heard:  और आस्मान को अपने दाहिने हाथ में लपेट देगा।
+OK  s6-malik#0            96%  script: फिर फ़रमाएगा: मैं हूँ बादशाह… कहाँ हैं ज़मीन के बादशाह?
+                         heard:  फिर फरमाएगा, मैं हु बादशा, कहां हैं जमीन के बादशा
+OK  s7-jawab#0            96%  script: यह ताज उसी बादशाह का था। असली बादशाह सिर्फ़ अल्लाह है।
+                         heard:  ये ताज उसी बादशहा का था। असली बादशहा सिर्फ अल्ला है।
+OK  outro-youtube#0       95%  script: ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।
+                         heard:  ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिये.
+BAD outro-instagram#0     69%  script: यह सवाल दोस्तों तक पहुँचाइए, और फ़ॉलो करें।
+                         heard:  ये सवाल दोस्तो तक पहुँचाईये।
+                         !! missing at end: 'इएऔरफलकर'
+BAD outro-facebook#0      79%  script: घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।
+                         heard:  और फॉलो करें। घर्वालों से शेर कीजिये और पेज फॉलो करें।
+                         !! extra at start: 'औरफलकर'
+!! cut at 12.12s is inside speech
+!! cut at 37.27s is inside speech
+!! cut at 42.18s is inside speech
+!! cut at 48.89s is inside speech
+!! cut at 52.32s is inside speech
+!! cut at 63.44s is inside speech
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  outro-instagram#0: missing at start: 'यहसव'
+RESULT: 10 problem(s):
+  s4-zawal#0: missing at end: 'यहतजबच'
+  s5-qayamat#0: extra at start: 'यतजबज'
+  outro-instagram#0: missing at end: 'इएऔरफलकर'
+  outro-facebook#0: extra at start: 'औरफलकर'
+  cut at 12.12s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 37.27s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 42.18s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 48.89s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 52.32s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 63.44s of the raw take is inside speech (half a word goes to the wrong line)
