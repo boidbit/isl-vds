@@ -86,7 +86,7 @@ const BEND = 55;
 const MS = onPath(MZ, 0.05);
 const MS_YAW = PI;
 // where it lands: beyond the low wall, uphill (-x)
-const REST_MID = add(on(PATH_X(BZ + 0.4) - 3.7, BZ + 0.4), [0, 0.06, 0]);
+const REST_MID = add(on(PATH_X(BZ + 0.4) - 4.2, BZ + 0.4), [0, 0.06, 0]);
 const REST_A = add(REST_MID, [0.1, 0, -0.75]);
 const REST_B = add(REST_MID, [-0.1, 0, 0.75]);
 
@@ -170,7 +170,7 @@ const ToonBranch: React.FC<{ a: { x: number; y: number }; b: { x: number; y: num
 // ------------------------------------------------------------------ walkers
 /** walking along the path: z(f) passes zc at frame fc; dodge = sideways step around the branch */
 const walkZ = (f: number, fc: number, speed: number, zc = BZ) => zc + ((f - fc) / FPS) * speed;
-const dodgeS = (z: number, side: number) => side === 0.001 ? -0.65 : side * 1.0 * Math.exp(-Math.pow((z - BZ) / 1.25, 2)) + Math.abs(side) * 0.55 * Math.max(0, Math.min(1, (z - BZ - 0.6) / 1.8));
+const dodgeS = (z: number, side: number) => (side === 0.001 ? -0.65 : side * (Math.exp(-Math.pow((z - BZ) / 1.25, 2)) + 0.95 * Math.max(0, Math.min(1, (z - BZ) / 1.2))));
 const walker = (id: string, f: number, fc: number, speed: number, side: number, pose: PPose, more: Partial<Act> = {}): Act => {
   const z = walkZ(f, fc, speed);
   const s = dodgeS(z, side);
@@ -200,7 +200,7 @@ const SHOTS: () => Def[] = () => [
   // 1. hook (flash-forward): macro at ground level, side-on; his feet stop, he bends, the hand closes on the branch
   {
     a: 0,
-    cam: (_f, k) => ({ pos: add(BR_MID, mixV([5.2, 1.1, -0.1], [4.3, 0.9, -0.2], k)), at: add(BR_MID, mixV([-0.1, 0.6, -0.35], [-0.1, 0.5, -0.3], k)), fov: 40 }),
+    cam: (_f, k) => ({ pos: add(BR_MID, mixV([3.6, 2.1, -0.2], [3.1, 1.9, -0.3], k)), at: add(BR_MID, mixV([-0.1, 0.8, -0.35], [-0.1, 0.45, -0.3], k)), fov: 42 }),
     cast: (f) => {
       const h = T("s1-hook", 0, 0.42);
       const bend = ik(f, h - 16, h + 6);
@@ -253,7 +253,7 @@ const SHOTS: () => Def[] = () => [
       const m = mixV(a, b, 0.5);
       const ride = ik(f, G1(), G3() + 6);
       const base = mixV(MS, BR_MID, 0.5);
-      return { pos: add(base, [lerp(4.9, 3.9, ride), lerp(1.2, 1.8, ride), lerp(0.2, 0.7, ride)]), at: add(mixV(base, m, ride * 0.85), [0, lerp(0.7, 0.3, ride), 0]), fov: 42 };
+      return { pos: add(base, [lerp(3.4, 3.2, ride), lerp(2.0, 2.6, ride), lerp(0.1, 0.8, ride)]), at: add(mixV(base, m, ride * 0.85), [0, lerp(0.5, 0.2, ride), 0]), fov: 42 };
     },
     cast: (f) => {
       const bend = ik(f, G0(), G1()) * (1 - ik(f, G2(), G2() + 8));
@@ -294,7 +294,7 @@ const SHOTS: () => Def[] = () => [
   // 11. "Aur aap…": slow push on the branch lying beyond the wall in warm light (end line)
   {
     a: LN("s6-sawaal", 0),
-    cam: (_f, k) => ({ pos: add(REST_MID, mixV([-0.4, 2.0, 3.0], [-0.3, 1.55, 2.2], k)), at: add(REST_MID, [0, 0.05, 0]), fov: lerp(42, 36, k) }),
+    cam: (_f, k) => ({ pos: add(REST_MID, mixV([-1.5, 2.7, 2.0], [-1.1, 2.2, 1.5], k)), at: add(REST_MID, [0.9, 0.0, -0.3]), fov: lerp(46, 40, k) }),
     branch: true,
     gold: true,
   },
@@ -344,7 +344,7 @@ const goldK = (f: number) => ik(f, A("s5-hadith"), LN("s5-hadith", 1) + 20);
 const World: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS;
   const { def, shot } = shotAt(f);
-  const L0 = mixLight(TOON_ASR, TOON_MAGHRIB_GOLD, 0.65 * goldK(f));
+  const L0 = mixLight(TOON_ASR, TOON_MAGHRIB_GOLD, 0.5 * goldK(f));
   const c: V3 = [shot.at[0], 0, shot.at[2]];
   return (
     <>
