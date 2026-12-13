@@ -1,0 +1,281 @@
+{
+  "id": "kaanton-wali-daali",
+  "title": "Kaanton Wali Daali",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 652 https://sunnah.com/bukhari:652"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": 0.35,
+    "tempo": {
+      "ur": 1.0,
+      "en": 1.0
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani storyteller with a SOFT, warm, gentle voice, close to the listener; unhurried but flowing (a 50-second Short, never rushed): quiet wonder at the start, a little disappointed as people walk around the branch, warm and tender when the tired traveller stops and moves it, reverent and slow for the Arabic words of the Hadith (clear classical Arabic, not sung), full of hope at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller with a SOFT, warm, gentle voice, close to the listener; unhurried but flowing (a 50-second Short, never rushed): quiet wonder at the start, a little disappointed as people walk around the branch, warm and tender when the tired traveller stops and moves it, reverent and slow for the Arabic words of the Hadith (clear classical Arabic, not sung), full of hope at the end. The last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    }
+  },
+  "assets": [
+    "gol-sir",
+    "sfx-breeze",
+    "sfx-birds",
+    "sfx-step",
+    "sfx-cloth",
+    "sfx-scrape",
+    "sfx-donkey",
+    "sfx-chime"
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Chhoti nekiyon ki aisi badi kahaniyan har hafte… subscribe kijiye.",
+      "voiceText": "छोटी नेकियों की ऐसी बड़ी कहानियाँ हर हफ़्ते… सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Big stories of small good deeds, every week… subscribe."
+      },
+      "style": "warm, friendly"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost sochta hai chhoti neki se kya hoga… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त सोचता है छोटी नेकी से क्या होगा… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who thinks small deeds don't matter… and follow for more."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne bachchon ko zaroor dikhaiye… aur page follow karein.",
+      "voiceText": "ये कहानी अपने बच्चों को ज़रूर दिखाइए… और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Show this story to your children… and follow the page."
+      },
+      "style": "warm, family"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sirf ek daali hatayi… aur maafi mil gayi?",
+          "voiceText": "सिर्फ़ एक डाली हटाई… और माफ़ी मिल गई?",
+          "en": {
+            "text": "He only moved a branch… and he was forgiven?"
+          },
+          "style": "hushed, curious, an open question"
+        }
+      ]
+    },
+    {
+      "id": "s2-raasta",
+      "place": {
+        "ur": "Ek pahaadi raasta",
+        "en": "A hillside path"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tang raaste par kaanton wali daali padi thi.",
+          "voiceText": "तंग रास्ते पर काँटों वाली डाली पड़ी थी।",
+          "en": {
+            "text": "A thorny branch lay across a narrow road."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Log dekhte… aur bachkar nikal jaate. Har koi sochta: koi aur hata dega.",
+          "voiceText": "लोग देखते… और बचकर निकल जाते। हर कोई सोचता: कोई और हटा देगा।",
+          "en": {
+            "text": "People saw it… and stepped around. Each thought: someone else will move it."
+          },
+          "style": "a little disappointed"
+        }
+      ]
+    },
+    {
+      "id": "s3-musafir",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir ek thaka hua musafir aaya.",
+          "voiceText": "फिर एक थका हुआ मुसाफ़िर आया।",
+          "en": {
+            "text": "Then a tired traveller came."
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "Usne daali dekhi… ruka… aur apne haath se hata di.",
+          "voiceText": "उसने डाली देखी… रुका… और अपने हाथ से हटा दी।",
+          "en": {
+            "text": "He saw the branch… stopped… and moved it away with his own hands."
+          },
+          "style": "warm, tender"
+        }
+      ]
+    },
+    {
+      "id": "s4-koi-nahi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Na kisi ne dekha, na shukriya kaha. Lekin Rasoolullah ﷺ ne bataya:",
+          "voiceText": "न किसी ने देखा, न शुक्रिया कहा। लेकिन रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया:",
+          "en": {
+            "text": "No one saw, no one said thanks. But the Messenger of Allah ﷺ told us:"
+          },
+          "style": "quiet, then reverent"
+        }
+      ]
+    },
+    {
+      "id": "s5-hadith",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Baynama rajulun yamshi bi-tareeqin, wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.",
+          "voiceText": "बैनमा रजुलुन यम्शी बि-तरीक़िन, वजदा ग़ुस्ना शौकिन अलत्तरीक़ि फ़-अख़्ख़रहु, फ़-शकरल्लाहु लहु, फ़-ग़फ़रा लहु।",
+          "en": {
+            "text": "Baynama rajulun yamshi bi-tareeqin, wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu."
+          },
+          "style": "reverent, slow, clear classical Arabic, not sung"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Allah ne uski qadr ki… aur use bakhsh diya.",
+          "voiceText": "अल्लाह ने उसकी क़द्र की… और उसे बख़्श दिया।",
+          "en": {
+            "text": "Allah appreciated it… and forgave him."
+          },
+          "style": "slow, warm, full of hope"
+        }
+      ]
+    },
+    {
+      "id": "s6-sawaal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kabhi kisi ke raaste ka kaanta hataya?",
+          "voiceText": "और आप… कभी किसी के रास्ते का काँटा हटाया?",
+          "en": {
+            "text": "And you… ever moved a thorn from someone's way?"
+          },
+          "style": "soft and slow, personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Raaste mein kaanton wali daali… sab bachkar nikle, phir ek ne kya kiya? 🌿",
+      "alts": [
+        "Na kisi ne dekha, na shukriya kaha… phir bhi Rasoolullah ﷺ ne iska zikr kyun kiya?",
+        "Ek chhota sa kaam… jiska inaam aap soch bhi nahi sakte | aakhir tak dekhiye"
+      ],
+      "description": "Tang raasta, kaanton wali daali. Log aate, dekhte aur bachkar nikal jaate… phir ek thaka hua musafir ruka.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n\n📖 Reference: Sahih al-Bukhari 652 https://sunnah.com/bukhari:652\nMatlab: Ek aadmi ne raaste se kaanton wali daali hata di, Allah ne uski qadr ki aur use bakhsh diya.\nℹ️ Raaste par guzarte log, musafir aur jagah tasawwur par mabni hain; Hadith ke alfaaz aur matlab bilkul wahi hain.\n\n🔔 Quran aur Hadith ki aisi kahaniyon ke liye channel subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#ChhotiNeki",
+        "#SahihBukhari",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#Maafi",
+        "#Neki",
+        "#IslamicKids"
+      ]
+    },
+    "en": {
+      "title": "A thorny branch on the road… everyone walked around it. Then one man stopped? 🌿",
+      "alts": [
+        "No one saw, no one thanked him… so why did the Prophet ﷺ mention him?",
+        "One tiny act… with a reward you can't imagine | watch till the end"
+      ],
+      "description": "A narrow road, a thorny branch. People came, looked and stepped around it… then a tired traveller stopped.\n\n💬 And you… ever moved a thorn from someone's way?\n\n📖 Reference: Sahih al-Bukhari 652 https://sunnah.com/bukhari:652\nMeaning: A man moved a thorny branch off the road; Allah appreciated it and forgave him.\nℹ️ The passers-by, the traveller and the place are imagined; the words and meaning of the Hadith are exact.\n\n🔔 Subscribe for more stories from the Quran and Hadith.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#SmallDeeds",
+        "#SahihBukhari",
+        "#IslamicCartoon",
+        "#Kindness",
+        "#Forgiveness",
+        "#Islam",
+        "#MuslimKids"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Sab bachkar nikle… ek ruka 🌿",
+        "description": "Raaste mein kaanton wali daali… sab ne dekhi, sab aage badh gaye. Phir ek musafir ruka.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n📩 Us dost ko bhejiye jo sochta hai chhoti neki se kya hoga.\n\n📖 Sahih al-Bukhari 652",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#UrduReels",
+          "#ChhotiNeki",
+          "#NekiKaRaasta"
+        ]
+      },
+      "en": {
+        "title": "Everyone walked past… one stopped 🌿",
+        "description": "A thorny branch on the road… everyone saw it, everyone moved on. Then a traveller stopped.\n\n💬 And you… ever moved a thorn from someone's way?\n📩 Send this to a friend who thinks small deeds don't matter.\n\n📖 Sahih al-Bukhari 652",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#MuslimReels",
+          "#SmallDeeds",
+          "#KindnessMatters"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Kaanton Wali Daali: ek chhoti neki ki kahani 🌿",
+        "description": "Raaste mein kaanton wali daali padi thi… aakhir tak dekhiye.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n👨‍👩‍👧 Bachchon ke saath share kijiye.\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
+        "hashtags": [
+          "#IslamicKahaniyan",
+          "#BachonKiKahani",
+          "#HadithKiBaat",
+          "#FamilyIslam",
+          "#ChhotiNeki"
+        ]
+      },
+      "en": {
+        "title": "The Thorny Branch: a story of one small deed 🌿",
+        "description": "A thorny branch lay on the road… watch till the end.\n\n💬 And you… ever moved a thorn from someone's way?\n👨‍👩‍👧 Share it with your children.\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
+        "hashtags": [
+          "#IslamicStoriesForKids",
+          "#FamilyFaith",
+          "#HadithStories",
+          "#MuslimFamily",
+          "#GoodDeeds"
+        ]
+      }
+    }
+  }
+}
