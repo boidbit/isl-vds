@@ -6,33 +6,33 @@ export const R = {
  ],
  "s2-sawal": [
   115,
-  260
+  300
  ],
  "s3-badshah": [
-  260,
-  631
+  300,
+  689
  ],
  "s4-qayamat": [
-  631,
-  1055
+  689,
+  1059
  ],
  "s5-malik": [
-  1055,
-  1250
+  1059,
+  1254
  ],
  "s6-sawal": [
-  1250,
-  1335
+  1254,
+  1339
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-hook#0": 9,
  "s2-sawal#0": 124,
- "s3-badshah#0": 269,
- "s3-badshah#1": 443,
- "s4-qayamat#0": 640,
- "s4-qayamat#1": 923,
- "s5-malik#0": 1064,
- "s6-sawal#0": 1259
+ "s3-badshah#0": 309,
+ "s3-badshah#1": 496,
+ "s4-qayamat#0": 698,
+ "s4-qayamat#1": 927,
+ "s5-malik#0": 1068,
+ "s6-sawal#0": 1263
 };
-export const TOTAL = 1335;
+export const TOTAL = 1339;
