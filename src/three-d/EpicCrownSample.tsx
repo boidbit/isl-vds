@@ -15,7 +15,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as PP from "postprocessing";
 import * as THREE from "three";
 import { CameraRig, hash2, mixV, type Shot, type V3 } from "./library/World3D";
-import { CROWN_FLOOR, GoldCrown, KingsHall } from "./library/Badshah3D";
+import { CROWN_FLOOR, KingsHall } from "./library/Badshah3D";
 import { useAmiriQuran } from "../two-d/film/Tilawat";
 
 const FPS = 30;
@@ -78,6 +78,55 @@ const crownPose = (tau: number) => {
   const slide = 0.3 * (1 - Math.exp(-2.5 * d));
   return { pos: [SPOT[0] + slide * 0.8, y, SPOT[2] + slide * 0.2] as V3, tilt, yaw: 1.4 * HIT + 2.4 * (1 - Math.exp(-1.6 * d)), roll: 0 };
 };
+
+// ------------------------------------------------------------------ the crown (the film's GoldCrown with its two gold rims laid flat round the band)
+/** A big royal crown: gold band with 7 points, pearls, red/teal stones, a crimson velvet cap. */
+const SampleCrown: React.FC<{ glow?: number }> = ({ glow = 0.3 }) => {
+  const g = <meshStandardMaterial color="#f2c040" metalness={0.55} roughness={0.3} emissive="#ff9a10" emissiveIntensity={0.18 + glow * 0.5} />;
+  return (
+    <group>
+      <mesh position={[0, 0.3, 0]}>
+        <cylinderGeometry args={[1, 0.96, 0.6, 40, 1, true]} />
+        {React.cloneElement(g, { side: THREE.DoubleSide })}
+      </mesh>
+      {[0.04, 0.56].map((y) => (
+        <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.99, 0.06, 8, 40]} />
+          {g}
+        </mesh>
+      ))}
+      <mesh position={[0, 0.62, 0]} scale={[0.92, 0.55, 0.92]}>
+        <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#8a1022" roughness={0.85} emissive="#5a0812" emissiveIntensity={0.3} />
+      </mesh>
+      <mesh position={[0, 1.22, 0]}>
+        <sphereGeometry args={[0.12, 12, 8]} />
+        {g}
+      </mesh>
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        return (
+          <group key={i} position={[Math.cos(a) * 0.98, 0.6, Math.sin(a) * 0.98]} rotation={[0, -a + Math.PI / 2, 0]}>
+            <mesh position={[0, 0.32, 0]}>
+              <coneGeometry args={[0.24, 0.66, 4]} />
+              {g}
+            </mesh>
+            <mesh position={[0, 0.72, 0]}>
+              <sphereGeometry args={[0.1, 12, 8]} />
+              <meshStandardMaterial color="#fffaf0" roughness={0.25} emissive="#fff4e0" emissiveIntensity={0.3} />
+            </mesh>
+            <mesh position={[0, -0.3, 0.05]}>
+              <sphereGeometry args={[0.12, 12, 8]} />
+              <meshStandardMaterial color={i % 2 ? "#e0203a" : "#20b0b0"} roughness={0.1} emissive={i % 2 ? "#e0203a" : "#20b0b0"} emissiveIntensity={0.5 + glow * 0.5} />
+            </mesh>
+          </group>
+        );
+      })}
+      <pointLight position={[0, 1.6, 1.2]} color="#ffd080" intensity={1.5 + glow * 3} distance={4} decay={2} />
+    </group>
+  );
+};
+
 
 // ------------------------------------------------------------------ sparks, chips, embers, shock ring
 const SPARKS = 55;
@@ -326,7 +375,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <directionalLight position={[0, 6, -19]} intensity={2.4} color="#ffe2b8" />
       <pointLight position={[SPOT[0], 0.5, SPOT[2] - 1.2]} intensity={tau > HIT ? 9 * Math.exp(-5 * (tau - HIT)) : 0} color="#ffa040" distance={6} decay={2} />
       <group position={c.pos} rotation={new THREE.Euler(c.tilt, c.yaw, c.roll, "YXZ")} scale={S}>
-        <GoldCrown glow={0.35} />
+        <SampleCrown glow={0.35} />
       </group>
       {/* contact shadow that sharpens as the crown comes down */}
       <mesh position={[c.pos[0], 0.015, c.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.55 + lift * 0.1, 0.4 + lift * 0.08, 1]}>
