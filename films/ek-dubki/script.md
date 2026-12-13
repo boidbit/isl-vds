@@ -1,16 +1,33 @@
-# Ek Dubki (Sahih Muslim 2807) - draft v1, owner approval pending
+# Ek Dubki (Sahih Muslim 2807): social-media version, owner approved 2026-12-13 ("Ok banao"), 50 s max, Hybrid 3D
 
-1. (hook) Sirf ek dubki… aur poori zindagi yaad hi na rahe. Rasoolullah ﷺ ne do aadmiyon ka haal bataya.
-2. (ameer) Pehla: duniya ka sabse aish wala insaan. Mahal, sona, daawatein… par aakhirat mein woh jahannam walon mein se hoga.
-3. (aag ki dubki) Qayamat ke din use aag mein bas ek dubki di jayegi. Poocha jayega: "Kya tune kabhi koi aaram dekha?" Woh kahega: "Nahi, Allah ki qasam, ae Rab… kabhi nahi!"
-4. (gareeb) Doosra: duniya ka sabse dukhi insaan. Bhook, beemari, phate kapde… par woh jannat walon mein se hoga.
-5. (jannat ki dubki) Use jannat mein bas ek dubki di jayegi. Poocha jayega: "Kya tune kabhi koi takleef dekhi?" Woh kahega: "Nahi, Allah ki qasam, ae Rab… kabhi nahi!"
-6. (sawal) Aur aap… kis dubki ki taiyari kar rahe hain?
+Owner asked (2026-12-13): "social media ke according redefine karo: direct chhota hook, fir main baat, 50 seconds";
+"hook nahi hai aur dubki se kya hua hai wo bhi". Approved text below; trimmed by a few filler words so the story fits
+46 s (CLAUDE.md "Length is a hard limit"): "Qayamat ke din" → "Qayamat mein", "Woh kahega" → "Kahega",
+"kabhi koi aaram" → "kabhi aaram", "Zindagi bhar ki saari aish" → "Saari aish" (same for dukh).
 
-End line (screen): "Ek dubki… sab bhula degi."  + Sahih Muslim 2807
+Hook: Poori zindagi aish ki… aur ek second mein sab bhool gaya. Kaise?
+1. Rasoolullah ﷺ ne bataya: Qayamat mein, duniya ka sabse aish wala jahannami laaya jayega.
+2. Use aag mein bas ek dubki di jayegi.
+3. Poocha jayega: kabhi aaram dekha?
+4. Kahega: Nahi, Allah ki qasam… kabhi nahi!
+5. Saari aish… ek dubki ne bhula di.
+6. Phir duniya ka sabse dukhi jannati laaya jayega.
+7. Use jannat mein ek dubki di jayegi.
+8. Poocha jayega: kabhi takleef dekhi?
+9. Kahega: Nahi, Allah ki qasam… kabhi nahi!
+10. Saara dukh… ek dubki ne mita diya.
+End (spoken, signature): Aur aap… kis dubki ki taiyari kar rahe hain?
+End line on screen: "Ek dubki… sab bhula degi." · Sahih Muslim 2807
 
-Notes
-- Narrator only; he quotes both men (rich: toota, dara hua; poor: hairan, khush). Allah's question is passive ("poocha jayega"), no voice.
-- Tasawwur: mahal/sona/daawat and bhook/beemari are examples of "sabse aish wala" / "sabse dukhi"; Hadith gives no details.
-- Jahannam/jannat shown only as light + reaction on the man's face, nothing graphic.
-- Lesson from chori-ki-chadar (owner 2026-12-13, "kuch samajh nahi aaya"): same 2 men all film, big and clear, every line has its own obvious picture.
+Story-craft score 9/10: question hook in 2 s, open loop ("Kaise?"), two mirrored halves, the same oath twice
+(the heart), and "dubki ne kya kiya" said plainly after each dip (owner's ask).
+
+Islamic check / drift:
+- Narrator only (one Gemini call per language). Both men's words are quoted by him; Allah's question is passive
+  ("Poocha jayega"), no voice, no figure, no "speaking light".
+- Lines 5 and 10 are the narrator's explanation, not the Hadith's words; they say what the men's answers mean.
+- Rasoolullah ﷺ is never shown (the Hadith badge / book only). No angels: the men are "brought" by an unseen pull.
+- Tasawwur: the palace + feast, the poor man's leaking hut, the white plain of Qiyamat, the faces and clothes.
+- Jahannam and Jannat are never shown: only a wall of red-orange light that closes over the rich man for one
+  second (then smoke on him, his gold gone grey), and a wall of gold-white light with petals over the poor man
+  (then white clothes, a straight back). Nothing graphic, no pain on a body.
