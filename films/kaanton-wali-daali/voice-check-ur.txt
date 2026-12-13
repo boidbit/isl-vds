@@ -2,42 +2,30 @@ OK  s1-hook#0            100%  script: सिर्फ़ एक डाली �
                          heard:  सिर्फ एक डाली हटाई और माफी मिल गई।
 OK  s2-raasta#0          100%  script: तंग रास्ते पर काँटों वाली डाली पड़ी थी।
                          heard:  तंग रास्ते पर काटो वाली डाली पडी थी।
-OK  s2-raasta#1           95%  script: सब बचकर निकल जाते… कोई और हटा देगा।
-                         heard:  सब बचकर निकल जाते। कौई और हटा देगा, फिर।
-OK  s3-musafir#0          85%  script: फिर एक थका हुआ मुसाफ़िर आया।
-                         heard:  एक तका हुआ मुसाफिर आया।
-BAD s3-musafir#1         100%  script: उसने डाली देखी… रुका… और अपने हाथ से हटा दी।
+OK  s2-raasta#1          100%  script: सब बचकर निकल जाते… कोई और हटा देगा।
+                         heard:  सब बचकर निकल जाते। कुई और हटा देगा?
+OK  s3-musafir#0          93%  script: फिर एक थका हुआ मुसाफ़िर आया।
+                         heard:  बेर एक थका हुआ मुसाफर आया।
+OK  s3-musafir#1         100%  script: उसने डाली देखी… रुका… और अपने हाथ से हटा दी।
                          heard:  उसने डाली देखी, रुका और अपने हाथ से हटा दी।
-                         !! 0.45s of sound after the last word (stray half word?)
-BAD s4-koi-nahi#0         84%  script: किसी ने नहीं देखा… लेकिन रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया:
-                         heard:  नहीं देखा। लेकिन रसूल उल्ला सल्ला लाहु अलही वसल्लम ने बताया। Long Pause
-                         !! extra at end: 'lngps'
-BAD s5-hadith#0           77%  script: वजदा ग़ुस्ना शौकिन अलत्तरीक़ि फ़-अख़्ख़रहु, फ़-शकरल्लाहु लहु, फ़-ग़फ़रा लहु।
-                         heard:  वज़दा गुस्नं शुखं आल तरीगि फ़ अच्छर रहू फ़शकर लाहु लहु फ़ख़फर लहु
-                         !! 0.35s of sound after the last word (stray half word?)
-BAD s5-hadith#1           77%  script: अल्लाह ने उसकी क़द्र की… और उसे बख़्श दिया।
-                         heard:  ताने उसकी गदर की और उसे बख्ष दिया।
-                         !! missing at start: 'अललह'
+OK  s4-koi-nahi#0         96%  script: किसी ने नहीं देखा… लेकिन रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया:
+                         heard:  किसीने नहीं देखा, लेकिन रसूल उल्ला सल्लालाहु अलही वसल्लम ने बताया
+OK  s5-hadith#0           77%  script: वजदा ग़ुस्ना शौकिन अलत्तरीक़ि फ़-अख़्ख़रहु, फ़-शकरल्लाहु लहु, फ़-ग़फ़रा लहु।
+                         heard:  वज़दा गुस्नं शोगं आल तरीग फ़ अच्छर रहू फ़ शकर लाहु लहू फ़ खफर लहू
+OK  s5-hadith#1           93%  script: अल्लाह ने उसकी क़द्र की… और उसे बख़्श दिया।
+                         heard:  अल्ला ने उसकी गदर की और उसे बखश दिया।
 OK  s6-sawaal#0          100%  script: और आप… कभी किसी के रास्ते का काँटा हटाया?
                          heard:  और आप कभी किसी के रास्ते का कांटा हाटाया?
 OK  outro-youtube#0       95%  script: ऐसी कहानियों के लिए सब्सक्राइब कीजिए।
                          heard:  ऐसी कहानियों के लिए सब्सक्राइब कीजिये।
-BAD outro-instagram#0     97%  script: ये रील किसी दोस्त को भेजिए… और फ़ॉलो करें।
-                         heard:  ये रील किसी दोस्त को भेजीए और फाओलो करें.
-                         !! 0.45s of sound after the last word (stray half word?)
-OK  outro-facebook#0      80%  script: बच्चों को ज़रूर दिखाइए… और पेज फ़ॉलो करें।
-                         heard:  को ज़रूर दिखाईये और पेज फालो करें।
-!! cut at 23.76s is inside speech
-!! cut at 39.6s is inside speech
-!! cut at 57.08s is inside speech
+OK  outro-instagram#0    100%  script: ये रील किसी दोस्त को भेजिए… और फ़ॉलो करें।
+                         heard:  ये रील किसी दोस्त को भेजीए और फालो करें।
+OK  outro-facebook#0      84%  script: बच्चों को ज़रूर दिखाइए… और पेज फ़ॉलो करें।
+                         heard:  बच्छों को ज़रूर दिखाई ये और पेज फालो करें।
+!! cut at 27.95s is inside speech
+!! cut at 30.62s is inside speech
 
 salawat: script 1x, heard 1x
-RESULT: 8 problem(s):
-  s3-musafir#1: 0.45s of sound after the last word (stray half word?)
-  s4-koi-nahi#0: extra at end: 'lngps'
-  s5-hadith#0: 0.35s of sound after the last word (stray half word?)
-  s5-hadith#1: missing at start: 'अललह'
-  outro-instagram#0: 0.45s of sound after the last word (stray half word?)
-  cut at 23.76s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 39.6s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 57.08s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 2 problem(s):
+  cut at 27.95s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 30.62s of the raw take is inside speech (half a word goes to the wrong line)
