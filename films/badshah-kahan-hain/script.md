@@ -1,35 +1,17 @@
-# Badshah Kahan Hain? (Sahih al-Bukhari 7382) — script v2 (no Firaun, new hook)
+# Badshah kahan hain v3: one proud king (Sahih al-Bukhari 7382)
 
-Style: hybrid 3D world, unnamed kings of many lands as 2.5D puppets. Voice: narrator only (one Gemini call).
-Kings say no words (the hadith gives them none; repo rule: dialogue only from the source). They act: put on the
-crown, raise the sword, laugh and roar without words.
-Structure: mystery and replay. The hook shot (crown slams into the dust) plays again in full at the Arabic card.
-Transition object: the gold crown.
-Legend: [H] = the hadith's own words (faithful translation), [N] = narrator's own line (not hadith).
-v2.1 (after the first take, for the 50 s limit): shorter line 2 and 3, 1 s silence, shorter Instagram ending.
+Every line is spoken by the narrator. The king says nothing; his pride is shown, not told.
+The king is a misaal (a story we made up); only S5 is the Hadith, word for word as approved in v2.1.
+Estimate: ~79 Urdu words, ~34 s of speech + ~4 s of silent action + scene gaps = ~43 s story, ~47 s with the ending.
 
-1. HOOK (0-3 s) — a giant gold crown falls from above and slams into the dust in front of an empty throne
-   (slow motion, dust burst, low boom). Big text: "Kahan hain badshah?"
-   NARRATOR [H, quoted early, hushed with echo]: "Kahan hain… zameen ke badshah?"
-   EN: "Where… are the kings of the earth?"
-2. NARRATOR [N]: "Yeh sawal ek din poocha jayega… lekin kaun poochega?"
-   EN: "One day this will be asked… but by whom?"
-3. NARRATOR [N]: "Bade-bade badshah aaye… sone ke takht, hazaaron ke lashkar."
-   EN: "Great kings came… thrones of gold, armies in thousands."
-   (montage: desert king, Persian-style king, Roman-style emperor, an Indian maharaja; crown carried over the cuts)
-4. NARRATOR [N]: "Har ek ko laga, yeh zameen uski hai… phir sab mitti mein chale gaye."
-   EN: "Each one thought the earth was his… then all went into the dust."
-   (each king laughs and raises his sword, then his crown drops; thrones empty one by one)
-5. NARRATOR [H]: "Rasoolullah ﷺ ne bataya: Qayamat ke din Allah poori zameen ko mutthi mein le lega…"
-   EN: "The Prophet ﷺ said: on the Day of Resurrection, Allah will grasp the whole earth…"
-   (3D: the earth seen from space draws in, lit; NO hand, no shape)
-6. NARRATOR [H]: "…aur aasman ko apne daahine haath mein lapet dega."
-   EN: "…and fold the heavens in His right hand."   (the sky rolls up like a scroll, stars pulled in)
-7. NARRATOR [H]: "Phir farmayega: Main hoon Badshah… kahan hain zameen ke badshah?"
-   EN: "Then He will say: I am the King… where are the kings of the earth?"
-   REPLAY of the hook shot in full + ARABIC GOLD CARD: أَنَا الْمَلِكُ أَيْنَ مُلُوكُ الأَرْضِ — "Anal-Malik… ayna mulookul-ard?"
-8. SILENCE ~1 s (tasawwur, visual only): empty thrones in dust, the crown rolls and stops.
-   END LINE (on screen, not spoken): "Badshah sirf Allah hai." / "Only Allah is King."  — Sahih al-Bukhari 7382
-9. NARRATOR [N, signature]: "Aur aap… kis cheez par itrate hain?"
-   EN: "And you… what are you proud of?"
-ENDINGS (~4 s): YT "Aisi Hadith kahaniyon ke liye subscribe kijiye." / IG "Yeh sawal dosto tak pahunchaiye, aur follow karein." / FB "Ghar walon ke saath share kijiye, aur page follow karein."
+| Scene | Picture (shown) | Narrator, Urdu | Narrator, English |
+|---|---|---|---|
+| S1 hook | The crown alone in an empty dark hall, moon beam, falls and rolls. Text: "Yeh taaj kiska tha?" | Yeh taaj… kiska tha? | Whose crown… was this? |
+| S2 | Flashback in warm gold: the king (silhouette, face not shown) climbs to the throne; rows of people bow like a wave | Ek badshah tha. Log uske aage sar jhukate the. | There was a king. People bowed their heads before him. |
+| S3 | Balcony over the endless army; he slowly closes his fist; push in on the fist (silent beat, drums) | Use laga, duniya uski mutthi mein hai. | He thought the world was in his fist. |
+| S4 | Time passes: candles go out, dust covers the throne, his silhouette fades, the crown rolls down the steps (silent beat, wind) | Phir ek din sab chala gaya… bas yeh taaj bacha. | Then one day, it was all gone… only this crown remained. |
+| S5 Hadith | Space: the earth taken into the dark, the sky rolls up; gold Arabic card | Rasoolullah ﷺ ne bataya: Qayamat ke din Allah poori zameen ko mutthi mein le lega… aur aasman ko apne daahine haath mein lapet dega. Phir farmayega: Main hoon Badshah… kahan hain zameen ke badshah? | The Prophet ﷺ said: on the Day of Resurrection, Allah will grasp the whole earth… and fold the heavens in His right hand. Then He will say: I am the King… where are the kings of the earth? |
+| S6 answer | Back to the crown in the moon beam, slow push in | Yeh taaj usi badshah ka tha. Asli Badshah sirf Allah hai. | This crown was that king's. The true King is Allah alone. |
+
+Arabic card on S5: أَنَا الْمَلِكُ، أَيْنَ مُلُوكُ الأَرْضِ
+Endings (YT / IG / FB) stay as in v2.1.

@@ -17,7 +17,7 @@
     "speakers": {
       "narrator": {
         "voice": "Algenib",
-        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, grave, majestic, natural unhurried pace; the first question a hushed echoing whisper, then a low gripping question, proud and heavy for the kings and their armies, a sudden quiet fall at 'mitti mein', awe and reverence for the Hadith lines, slow and immense for the earth and the heavens, the words 'Main hoon Badshah' full of majesty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic epic voice: deep, grave, majestic, natural unhurried pace; the first question a hushed echoing whisper, proud and heavy for the king and his people, slow and pressed at 'mutthi mein', a sudden quiet fall at 'sab chala gaya', awe and reverence for the Hadith lines, slow and immense for the earth and the heavens, the words 'Main hoon Badshah' full of majesty, the last line soft then firm. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
         "styleEn": "English storyteller, cinematic voice: deep, grave, majestic, natural unhurried pace; the first question a hushed echoing whisper, then a low gripping question, proud and heavy for the kings and their armies, a sudden quiet fall at 'into the dust', awe and reverence for the Hadith lines, slow and immense for the earth and the heavens, the words 'I am the King' full of majesty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
       }
     },
@@ -178,62 +178,71 @@
   },
   "scenes": [
     {
-      "id": "s1-hook",
+      "id": "s1-taaj",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Kahan hain… zameen ke badshah?",
-          "voiceText": "कहाँ हैं… ज़मीन के बादशाह?",
+          "text": "Yeh taaj… kiska tha?",
+          "voiceText": "यह ताज… किसका था?",
           "en": {
-            "text": "Where… are the kings of the earth?"
+            "text": "Whose crown… was this?"
           },
-          "style": "hushed whisper, echoing"
+          "style": "hushed, echoing, a question in the dark",
+          "pauseAfter": 0.3
         }
       ]
     },
     {
-      "id": "s2-sawal",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Yeh sawal ek din poocha jayega… lekin kaun poochega?",
-          "voiceText": "यह सवाल एक दिन पूछा जाएगा… लेकिन कौन पूछेगा?",
-          "en": {
-            "text": "One day this will be asked… but by whom?"
-          },
-          "style": "low, gripping"
-        }
-      ]
-    },
-    {
-      "id": "s3-badshah",
+      "id": "s2-badshah",
       "place": {
-        "ur": "Duniya ke badshah",
-        "en": "Kings of the world"
+        "ur": "Ek badshah",
+        "en": "A king"
       },
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Bade-bade badshah aaye… sone ke takht, hazaaron ke lashkar.",
-          "voiceText": "बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।",
+          "text": "Ek badshah tha. Log uske aage sar jhukate the.",
+          "voiceText": "एक बादशाह था। लोग उसके आगे सर झुकाते थे।",
           "en": {
-            "text": "Great kings came… thrones of gold, armies in thousands."
+            "text": "There was a king. People bowed their heads before him."
           },
-          "style": "proud, heavy"
-        },
-        {
-          "speaker": "narrator",
-          "text": "Har ek ko laga, yeh zameen uski hai… phir sab mitti mein chale gaye.",
-          "voiceText": "हर एक को लगा, यह ज़मीन उसकी है… फिर सब मिट्टी में चले गए।",
-          "en": {
-            "text": "Each one thought the earth was his… then all went into the dust."
-          },
-          "style": "proud, then a quiet fall"
+          "style": "proud, heavy, slow",
+          "pauseAfter": 0.8
         }
       ]
     },
     {
-      "id": "s4-qayamat",
+      "id": "s3-mutthi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Use laga, duniya uski mutthi mein hai.",
+          "voiceText": "उसे लगा, दुनिया उसकी मुट्ठी में है।",
+          "en": {
+            "text": "He thought the world was in his fist."
+          },
+          "style": "low, proud, the last words pressed slowly",
+          "pauseAfter": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s4-zawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir ek din sab chala gaya… bas yeh taaj bacha.",
+          "voiceText": "फिर एक दिन सब चला गया… बस यह ताज बचा।",
+          "en": {
+            "text": "Then one day, it was all gone… only this crown remained."
+          },
+          "style": "a quiet fall, sad and slow",
+          "pauseAfter": 0.6
+        }
+      ]
+    },
+    {
+      "id": "s5-qayamat",
       "place": {
         "ur": "Qayamat ka din",
         "en": "The Day of Resurrection"
@@ -261,7 +270,7 @@
       ]
     },
     {
-      "id": "s5-malik",
+      "id": "s6-malik",
       "lines": [
         {
           "speaker": "narrator",
@@ -270,22 +279,21 @@
           "en": {
             "text": "Then He will say: I am the King… where are the kings of the earth?"
           },
-          "style": "majestic, then a hushed question",
-          "pauseAfter": 0.5
+          "style": "majestic, then a hushed question"
         }
       ]
     },
     {
-      "id": "s6-sawal",
+      "id": "s7-jawab",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Aur aap… kis cheez par itrate hain?",
-          "voiceText": "और आप… किस चीज़ पर इतराते हैं?",
+          "text": "Yeh taaj usi badshah ka tha. Asli Badshah sirf Allah hai.",
+          "voiceText": "यह ताज उसी बादशाह का था। असली बादशाह सिर्फ़ अल्लाह है।",
           "en": {
-            "text": "And you… what are you proud of?"
+            "text": "This crown was that king's. The true King is Allah alone."
           },
-          "style": "soft, slow"
+          "style": "soft, then firm and full of awe on the last words"
         }
       ]
     }
