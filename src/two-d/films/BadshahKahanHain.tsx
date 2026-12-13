@@ -19,8 +19,7 @@ import { BASE_POSE, Musafir, type Look, type MusafirPose } from "../Musafir";
 import { MusafirFront, type FrontPose } from "../FrontFace";
 import { makeFace } from "../faces";
 import { Blob, CameraRig, moveShot, PostFX, project, shotCamera, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
-import { Crown3D } from "../../three-d/library/Palace3D";
-import { ArmyField, BALCONY_Y, CosmosSky, CROWN_FLOOR, DAIS_H, DAIS_Z, DustBurst, Earth3D, KingsHall, SkyScroll, THRONE_X } from "../../three-d/library/Badshah3D";
+import { ArmyField, BALCONY_Y, CosmosSky, CROWN_FLOOR, DAIS_H, DustBurst, Earth3D, GoldCrown, KING_Z, KingsHall, SkyScroll, THRONE_X } from "../../three-d/library/Badshah3D";
 import { HadithCard, type CardDef } from "./EkDubki";
 import { L, R } from "./BadshahKahanHainClock";
 import TIMING from "../../../public/voice/badshah-kahan-hain/timing.json";
@@ -43,15 +42,15 @@ const T = {
   slam: 12, // the hook's crown hits the floor
   lekin: P("s2-sawal", 0, 0.6), // "…lekin kaun poochega?"
   alive: A("s3-badshah"),
-  lashkar: P("s3-badshah", 0, 0.7), // "…hazaaron ke lashkar"
+  lashkar: P("s3-badshah", 0, 0.72), // "…hazaaron ke lashkar"
   laga: LN("s3-badshah", 1), // "Har ek ko laga, yeh zameen uski hai…"
-  mitti: P("s3-badshah", 1, 0.56), // "…phir sab mitti mein chale gaye"
+  mitti: P("s3-badshah", 1, 0.6), // "…phir sab mitti mein chale gaye"
   space: A("s4-qayamat"),
-  badgeEnd: P("s4-qayamat", 0, 0.32),
-  mutthi: P("s4-qayamat", 0, 0.7), // "…mutthi mein le lega"
+  badgeEnd: P("s4-qayamat", 0, 0.43),
+  mutthi: P("s4-qayamat", 0, 0.8), // "…mutthi mein le lega"
   scroll: LN("s4-qayamat", 1), // "…aur aasman ko … lapet dega"
   replay: A("s5-malik"), // "Phir farmayega:" (the hook's shot again)
-  card: P("s5-malik", 0, 0.27), // "Main hoon Badshah…"
+  card: P("s5-malik", 0, 0.32), // "Main hoon Badshah…"
   cardEnd: LN("s5-malik", 0) + LEN("s5-malik", 0) + 4,
   sawal: LN("s6-sawal", 0),
 };
@@ -127,7 +126,6 @@ const K4: Partial<Look> = {
   height: 1.0,
 };
 const KINGS = [K1, K2, K3, K4];
-const KING_Z = DAIS_Z - 0.9;
 const kingAt = (i: number): V3 => [THRONE_X[i], DAIS_H, KING_Z];
 /** Each king turns to dust in turn on "phir sab mitti mein chale gaye". */
 const fadeK = (f: number, i: number) => ck(f, T.mitti + i * 9, T.mitti + i * 9 + 22);
@@ -148,12 +146,12 @@ const dropCrown = (f: number, f0: number, x: number, y: number, z: number, h: nu
   const wob = Math.exp(-e / 18) * Math.sin(e / 2.2) * 0.25;
   return { at: [x + side * 0.08 * tip, y + bounce, z], tilt: side * (1.1 * tip + wob), spin: 0.36 + 0.12 * Math.exp(-e / 20) * Math.sin(e / 3), dust: ck(e, 0, 34) };
 };
-const hookCrown = (f: number) => dropCrown(f, f >= T.replay ? T.replay : 0, CROWN_FLOOR[0], 0, CROWN_FLOOR[2], 3.4);
+const hookCrown = (f: number) => dropCrown(f, f >= T.replay ? T.replay : 0, CROWN_FLOOR[0], 0, CROWN_FLOOR[2], 2.4);
 const kingCrown = (f: number, i: number) => dropCrown(f, T.mitti + i * 9 + 10, THRONE_X[i] + 0.1, DAIS_H, KING_Z + 0.2, 1.9, i % 2 ? -1 : 1, 10);
-const CrownAt: React.FC<{ c: CrownState; t: number; s?: number; glow?: number }> = ({ c, t, s = 0.25, glow = 0 }) => (
+const CrownAt: React.FC<{ c: CrownState; t: number; s?: number; glow?: number }> = ({ c, s = 0.26, glow = 0.3 }) => (
   <group position={c.at} rotation={[0, c.spin, c.tilt]}>
-    <group position={[0, s * 0.35 * Math.min(1, Math.abs(c.tilt)), 0]}>
-      <Crown3D at={[0, 0, 0]} t={0} s={s} glow={glow} />
+    <group position={[0, s * 0.45 * Math.min(1, Math.abs(c.tilt)), 0]} scale={s}>
+      <GoldCrown glow={glow} />
     </group>
   </group>
 );
@@ -162,8 +160,8 @@ const CrownAt: React.FC<{ c: CrownState; t: number; s?: number; glow?: number }>
 type Place = "hall" | "army" | "space" | "sky";
 type Kind = "w" | "cu";
 type Seg = { a: number; b: number; kind: Kind; place: Place; s0: Shot; s1: Shot; hero?: number; life?: number; cold?: number };
-const HOOK0 = sh([1.15, 0.32, -6.1], [0.2, 0.95, -11.5], 40);
-const HOOK1 = sh([0.85, 0.3, -6.9], [0.2, 0.75, -11.5], 37);
+const HOOK0 = sh([1.0, 0.42, -6.3], [0.2, 0.62, -11.2], 42);
+const HOOK1 = sh([0.75, 0.36, -7.0], [0.2, 0.5, -11.0], 38);
 const CU_K4 = sh([THRONE_X[3] - 0.4, 2.8, -10.5], [THRONE_X[3], 2.6, -16], 38);
 const SEGS: Seg[] = [
   // s1: the empty cold hall, low on the floor: a crown falls out of the dark and slams into the dust
@@ -175,11 +173,11 @@ const SEGS: Seg[] = [
   // s3: the hall alive: track along the four kings standing before their thrones
   { a: T.alive, b: T.lashkar, kind: "w", place: "hall", life: 1, hero: 300, s0: sh([-6.4, 2.1, -7.6], [-4.4, 2.0, -14.5], 44), s1: sh([3.6, 2.2, -7.9], [5.6, 2.0, -14.5], 44) },
   // ... "hazaaron ke lashkar": over a king's shoulder on his balcony, the endless army below
-  { a: T.lashkar, b: T.laga, kind: "w", place: "army", hero: 520, s0: sh([1.0, 5.7, 3.6], [-0.4, 3.2, -30], 50), s1: sh([1.6, 6.0, 3.2], [-1.6, 2.4, -34], 54) },
+  { a: T.lashkar, b: T.laga, kind: "w", place: "army", hero: 520, s0: sh([1.3, 6.3, 4.6], [-0.6, 3.8, -30], 50), s1: sh([1.7, 6.5, 4.2], [-1.6, 3.2, -34], 54) },
   // ... "yeh zameen uski hai": the maharaja's proud laughing face
   { a: T.laga, b: T.mitti, kind: "cu", place: "hall", life: 1, s0: CU_K4, s1: CU_K4 },
   // ... "phir sab mitti mein chale gaye": the whole dais; one by one the kings turn to dust, the crowns drop, the fires die
-  { a: T.mitti, b: B("s3-badshah"), kind: "w", place: "hall", life: 1, hero: 210, s0: sh([0, 3.6, 0.5], [0, 2.1, -15], 52), s1: sh([0, 3.0, -2.5], [0, 1.8, -15], 50) },
+  { a: T.mitti, b: B("s3-badshah"), kind: "w", place: "hall", life: 1, hero: 210, s0: sh([0, 2.9, -5.0], [0, 1.9, -16], 64), s1: sh([0, 2.6, -6.6], [0, 1.9, -16], 62) },
   // s4: the earth in the dark; on "mutthi mein le lega" it is drawn in, smaller and smaller, into the dark
   { a: T.space, b: T.scroll, kind: "w", place: "space", s0: sh([0, 0.8, 9], [0, 0, -12], 46), s1: sh([0, 0.3, 4], [0, 0, -14], 44) },
   // ... "aasman ko … lapet dega": the sky of stars rolls up like a scroll
@@ -187,7 +185,7 @@ const SEGS: Seg[] = [
   // s5: the hook replayed: the crown slams into the dust again; the card comes on "Main hoon Badshah"
   { a: T.replay, b: T.cardEnd, kind: "w", place: "hall", life: 0, cold: 1, s0: HOOK0, s1: HOOK1 },
   // ... the silence: the whole empty hall, the crown lying in the dust
-  { a: T.cardEnd, b: B("s5-malik"), kind: "w", place: "hall", life: 0, cold: 1, s0: sh([0, 4.2, 2.0], [0, 1.4, -14], 54), s1: sh([0, 3.8, 0.6], [0, 1.4, -14], 52) },
+  { a: T.cardEnd, b: B("s5-malik"), kind: "w", place: "hall", life: 0, cold: 1, s0: sh([0, 3.4, -3.0], [0, 1.0, -13], 56), s1: sh([0, 3.0, -4.0], [0, 0.9, -13], 54) },
   // s6: "Aur aap…": slow push down to the crown on the floor, a little warmth back in the light
   { a: A("s6-sawal"), b: B("s6-sawal") + 420, kind: "w", place: "hall", life: 0, cold: 0.6, s0: sh([1.2, 1.1, -5.4], [0.2, 0.2, -9.6], 44), s1: sh([0.7, 0.42, -7.6], [0.2, 0.2, -9.6], 38) },
 ];
@@ -295,9 +293,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <CameraRig shot={shot} />
-      <fog attach="fog" args={[cold > 0.5 ? "#0a0c14" : "#1a0c08", 10, 44]} />
+      <fog attach="fog" args={[cold > 0.5 ? "#141a28" : "#22120c", 16, 70]} />
       <KingsHall t={t} life={life} cold={cold} />
-      {showHook && <CrownAt c={hc} t={t} glow={0.15} />}
+      {showHook && <CrownAt c={hc} t={t} glow={0.5} />}
       {showHook && <DustBurst at={[hc.at[0], 0, hc.at[2]]} k={hc.dust} s={1.1} />}
       {kingsVisible(f) && f >= T.mitti &&
         [0, 1, 2, 3].map((i) => {
@@ -556,10 +554,10 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
 const ThumbCrown: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     <World3D w={VW} h={VH}>
-      <CameraRig shot={sh([0.9, 0.5, -6.6], [0.15, 0.9, -12], 44)} />
-      <fog attach="fog" args={["#0a0c14", 10, 44]} />
+      <CameraRig shot={sh([0.8, 0.55, -6.9], [0.2, 0.55, -11], 44)} />
+      <fog attach="fog" args={["#141a28", 16, 70]} />
       <KingsHall t={1} life={0.15} cold={0.7} />
-      <CrownAt c={{ at: CROWN_FLOOR, tilt: 1.0, spin: 0.5, dust: 0 }} t={0} glow={0.8} />
+      <CrownAt c={{ at: CROWN_FLOOR, tilt: 0.9, spin: 0.5, dust: 0 }} t={0} s={0.3} glow={1} />
       <PostFX focus={CROWN_FLOOR} range={3} bloom={1.0} saturation={0.1} contrast={0.26} brightness={0.02} />
     </World3D>
     <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
@@ -577,8 +575,8 @@ const ThumbCrown: React.FC<{ lang: Lang }> = ({ lang }) => (
       <rect width={VW} height={VH} fill="url(#tb-top)" />
     </svg>
     <div style={{ position: "absolute", top: 130, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
-      <div style={{ ...thumbText(lang === "en" ? 150 : 170, "#ffffff", 18) }}>{lang === "en" ? "Where are" : "Kahan hain"}</div>
-      <div style={{ ...thumbText(lang === "en" ? 190 : 200, "#ffd83a", 22), marginTop: 8 }}>{lang === "en" ? "the kings?" : "badshah?"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 124 : 132, "#ffffff", 16), whiteSpace: "nowrap" }}>{lang === "en" ? "Where are" : "Kahan hain"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 132 : 150, "#ffd83a", 20), marginTop: 10, whiteSpace: "nowrap" }}>{lang === "en" ? "the kings?" : "badshah?"}</div>
     </div>
   </AbsoluteFill>
 );

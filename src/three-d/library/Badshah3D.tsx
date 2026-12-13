@@ -16,12 +16,15 @@ import { canvasTex, hash2, type V3 } from "./World3D";
 import { GardenSky } from "./Baagh3D";
 
 // ------------------------------------------------------------------ constants
-export const DAIS_Z = -14; // front edge of the throne dais
-export const DAIS_H = 0.9; // height of the top step
+export const DAIS_Z = -14; // front edge of the lowest step of the throne dais
+export const DAIS_H = 0.9; // height of the top step (its front edge is at DAIS_Z - 1)
+export const DAIS_BACK = -19.6;
 export const THRONE_X = [-5.4, -1.8, 1.8, 5.4];
-export const THRONE_Z = DAIS_Z - 1.6;
+export const THRONE_Z = -16.7;
 /** Seat point of throne i (a seated cut-out's feet go here). */
 export const seatAt = (i: number): V3 => [THRONE_X[i], DAIS_H, THRONE_Z + 0.35];
+/** Where a king stands, on the top step in front of his throne. */
+export const KING_Z = -15.4;
 /** Where a crown lies on the floor in front of the middle of the dais (the hook's crown lands here). */
 export const CROWN_FLOOR: V3 = [0.2, 0.0, -9.5];
 export const KINGDOMS = [
@@ -42,10 +45,10 @@ const useBasalt = () =>
         1024,
         1024,
         (c) => {
-          c.fillStyle = "#1a1618";
+          c.fillStyle = "#3a3236";
           c.fillRect(0, 0, 1024, 1024);
           for (let i = 0; i < 3000; i++) {
-            const g = 20 + hash2(i, 1) * 26;
+            const g = 44 + hash2(i, 1) * 34;
             c.fillStyle = `rgba(${g + 6},${g},${g + 2},0.5)`;
             c.fillRect(hash2(i, 2) * 1024, hash2(i, 3) * 1024, 2 + hash2(i, 4) * 6, 2 + hash2(i, 5) * 6);
           }
@@ -117,6 +120,66 @@ const bannerTex = (main: string, trim: string, seed: number) =>
 
 // ------------------------------------------------------------------ hall parts
 const Gold: React.FC<{ glow?: number }> = ({ glow = 0 }) => <meshStandardMaterial color="#d8a838" metalness={0.85} roughness={0.28} emissive="#ff9a20" emissiveIntensity={glow} />;
+
+/** A spot light that really aims at `to` (its target object is put in the scene). */
+export const SpotAt: React.FC<{ from: V3; to: V3; intensity: number; angle: number; color: string; distance?: number }> = ({ from, to, intensity, angle, color, distance = 40 }) => {
+  const target = useMemo(() => new THREE.Object3D(), []);
+  target.position.set(to[0], to[1], to[2]);
+  target.updateMatrixWorld();
+  return (
+    <>
+      <primitive object={target} />
+      <spotLight position={from} target={target} angle={angle} penumbra={0.7} intensity={intensity} distance={distance} decay={1.6} color={color} />
+    </>
+  );
+};
+
+/** A big royal crown that reads in any light: gold band with 7 points, pearls, red/teal stones, a crimson velvet cap. */
+export const GoldCrown: React.FC<{ glow?: number }> = ({ glow = 0.3 }) => {
+  const g = <meshStandardMaterial color="#f2c040" metalness={0.55} roughness={0.3} emissive="#ff9a10" emissiveIntensity={0.18 + glow * 0.5} />;
+  return (
+    <group>
+      <mesh position={[0, 0.3, 0]}>
+        <cylinderGeometry args={[1, 0.96, 0.6, 40, 1, true]} />
+        {React.cloneElement(g, { side: THREE.DoubleSide })}
+      </mesh>
+      {[0.04, 0.56].map((y) => (
+        <mesh key={y} position={[0, y, 0]}>
+          <torusGeometry args={[0.99, 0.06, 8, 40]} />
+          {g}
+        </mesh>
+      ))}
+      <mesh position={[0, 0.62, 0]} scale={[0.92, 0.55, 0.92]}>
+        <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#8a1022" roughness={0.85} emissive="#5a0812" emissiveIntensity={0.3} />
+      </mesh>
+      <mesh position={[0, 1.22, 0]}>
+        <sphereGeometry args={[0.12, 12, 8]} />
+        {g}
+      </mesh>
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        return (
+          <group key={i} position={[Math.cos(a) * 0.98, 0.6, Math.sin(a) * 0.98]} rotation={[0, -a + Math.PI / 2, 0]}>
+            <mesh position={[0, 0.32, 0]}>
+              <coneGeometry args={[0.24, 0.66, 4]} />
+              {g}
+            </mesh>
+            <mesh position={[0, 0.72, 0]}>
+              <sphereGeometry args={[0.1, 12, 8]} />
+              <meshStandardMaterial color="#fffaf0" roughness={0.25} emissive="#fff4e0" emissiveIntensity={0.3} />
+            </mesh>
+            <mesh position={[0, -0.3, 0.05]}>
+              <sphereGeometry args={[0.12, 12, 8]} />
+              <meshStandardMaterial color={i % 2 ? "#e0203a" : "#20b0b0"} roughness={0.1} emissive={i % 2 ? "#e0203a" : "#20b0b0"} emissiveIntensity={0.5 + glow * 0.5} />
+            </mesh>
+          </group>
+        );
+      })}
+      <pointLight position={[0, 1.6, 1.2]} color="#ffd080" intensity={1.5 + glow * 3} distance={4} decay={2} />
+    </group>
+  );
+};
 
 /** One throne: stepped base, seat, tall back with a pointed gold crest, armrests, a cushion in the kingdom colour. */
 export const Throne3D: React.FC<{ at: V3; main: string; trim: string; cushion: string; glow?: number }> = ({ at, main, cushion, glow = 0 }) => (
@@ -225,7 +288,7 @@ const Pillar: React.FC<{ at: V3; tex: THREE.Texture }> = ({ at, tex }) => (
 );
 
 /** A slanted shaft of window light (additive), with a slow shimmer. */
-const LightShaft: React.FC<{ at: V3; t: number; o: number; seed: number }> = ({ at, t, o, seed }) => {
+const LightShaft: React.FC<{ at: V3; t: number; o: number; seed: number; rot?: number; w?: number }> = ({ at, t, o, seed, rot = 0.5, w = 2.4 }) => {
   const tex = useMemo(
     () =>
       canvasTex(64, 256, (c) => {
@@ -238,8 +301,8 @@ const LightShaft: React.FC<{ at: V3; t: number; o: number; seed: number }> = ({ 
     [],
   );
   return (
-    <mesh position={at} rotation={[0, 0, 0.5]}>
-      <planeGeometry args={[2.4, 18]} />
+    <mesh position={at} rotation={[0, 0, rot]}>
+      <planeGeometry args={[w, w === 2.4 ? 18 : 13]} />
       <meshBasicMaterial map={tex} transparent opacity={o * (0.22 + 0.05 * Math.sin(t * 0.7 + seed))} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
     </mesh>
   );
@@ -248,17 +311,17 @@ const LightShaft: React.FC<{ at: V3; t: number; o: number; seed: number }> = ({ 
 /** Dust drifting in the air of the hall (instanced specks). */
 const HallDust: React.FC<{ t: number; o: number }> = ({ t, o }) => {
   const im = useMemo(() => {
-    const m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.025, 5, 4), new THREE.MeshBasicMaterial({ color: "#ffe0b0", transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }), 260);
+    const m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 5, 4), new THREE.MeshBasicMaterial({ color: "#ffe0b0", transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }), 140);
     return m;
   }, []);
   const ob = useMemo(() => new THREE.Object3D(), []);
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 140; i++) {
     ob.position.set((hash2(i, 1) - 0.5) * 18 + Math.sin(t * 0.2 + i) * 0.4, ((hash2(i, 2) * 9 + t * 0.12 * (0.5 + hash2(i, 3))) % 9) + 0.2, 2 - hash2(i, 4) * 22);
     ob.updateMatrix();
     im.setMatrixAt(i, ob.matrix);
   }
   im.instanceMatrix.needsUpdate = true;
-  (im.material as THREE.MeshBasicMaterial).opacity = 0.7 * o;
+  (im.material as THREE.MeshBasicMaterial).opacity = 0.35 * o;
   return <primitive object={im} />;
 };
 
@@ -266,21 +329,24 @@ const HallDust: React.FC<{ t: number; o: number }> = ({ t, o }) => {
  * The hall of kings. life 1 = the living court (warm, fires lit), 0 = empty and cold in dust.
  * cold 0..1 tints the light blue-grey for the Qiyamat return.
  */
-export const KingsHall: React.FC<{ t: number; life: number; cold?: number }> = ({ t, life, cold = 0 }) => {
+export const KingsHall: React.FC<{ t: number; life: number; cold?: number; spot?: V3 }> = ({ t, life, cold = 0, spot = CROWN_FLOOR }) => {
   const basalt = useBasalt();
   const banners = useMemo(() => KINGDOMS.map((k, i) => bannerTex(k.main, k.trim, i)), []);
   const warm = life * (1 - cold);
   return (
     <>
       <color attach="background" args={[mixC("#0a0608", "#06080e", cold)]} />
-      <hemisphereLight args={[mixC("#ffd8a0", "#a8b8d8", cold), "#1a1010", 0.35 + 0.25 * warm]} />
-      <ambientLight intensity={0.12 + 0.08 * warm} color={mixC("#ffe8c8", "#c8d4f0", cold)} />
-      <directionalLight position={[-12, 22, 10]} intensity={0.9 + 0.6 * warm} color={mixC("#ffd090", "#b8c8e8", cold)} castShadow />
-      <spotLight position={[0, 16, -4]} angle={0.5} penumbra={0.8} intensity={30 + 50 * warm} distance={40} color={mixC("#ffe2a8", "#d0dcf8", cold)} target-position={[0, 0, THRONE_Z]} />
+      <hemisphereLight args={[mixC("#ffd8a0", "#a8b8d8", cold), "#2a2024", 0.55 + 0.25 * warm]} />
+      <ambientLight intensity={0.28 + 0.1 * warm} color={mixC("#ffe8c8", "#c8d4f0", cold)} />
+      <directionalLight position={[-12, 22, 10]} intensity={1.0 + 0.7 * warm + 0.5 * cold} color={mixC("#ffd090", "#b8c8f0", cold)} />
+      <SpotAt from={[0, 16, -6]} to={[0, 1, THRONE_Z]} intensity={60 + 90 * warm} angle={0.55} color={mixC("#ffe2a8", "#d0dcf8", cold)} />
+      {/* the cold moon beam onto the crown on the floor (empty hall) */}
+      <SpotAt from={[-2.5, 13, -5]} to={spot} intensity={260 * (1 - warm)} angle={0.22} color="#d8e4ff" />
+      {warm < 0.5 && <LightShaft at={[spot[0] - 1.3, 6.2, spot[2] + 0.4]} t={t} o={1.4 * (1 - warm)} seed={9} rot={0.2} w={1.6} />}
       {/* floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -12]} receiveShadow>
         <planeGeometry args={[60, 80]} />
-        <meshStandardMaterial map={basalt} roughness={0.18} metalness={0.35} color="#ffffff" />
+        <meshStandardMaterial map={basalt} roughness={0.28} metalness={0.15} color="#ffffff" />
       </mesh>
       {/* red runner carpet to the dais */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -2]}>
@@ -294,24 +360,28 @@ export const KingsHall: React.FC<{ t: number; life: number; cold?: number }> = (
         </mesh>
       ))}
       {/* the long stepped dais */}
-      {[0, 1, 2].map((s) => (
-        <mesh key={s} position={[0, (s + 0.5) * (DAIS_H / 3), DAIS_Z - 1.4 - s * 0.6]} receiveShadow castShadow>
-          <boxGeometry args={[15 - s * 0.6, DAIS_H / 3, 3.2 - s * 0.4]} />
-          <meshStandardMaterial color={s === 2 ? "#3a2a2a" : "#2a2224"} roughness={0.35} metalness={0.2} />
-        </mesh>
-      ))}
-      <mesh position={[0, DAIS_H / 3 + 0.01, DAIS_Z + 0.21]}>
-        <boxGeometry args={[15, 0.06, 0.06]} />
+      {[0, 1, 2].map((s) => {
+        const front = DAIS_Z - s * 0.5;
+        const h = (s + 1) * (DAIS_H / 3);
+        return (
+          <mesh key={s} position={[0, h / 2, (front + DAIS_BACK) / 2]} receiveShadow>
+            <boxGeometry args={[15.4 - s * 0.6, h, front - DAIS_BACK]} />
+            <meshStandardMaterial color={s === 2 ? "#5a4044" : "#463a3e"} roughness={0.4} metalness={0.15} />
+          </mesh>
+        );
+      })}
+      <mesh position={[0, DAIS_H + 0.01, DAIS_Z - 1.0]}>
+        <boxGeometry args={[14.2, 0.06, 0.06]} />
         <Gold />
       </mesh>
       {/* back wall with arches and the four banners */}
-      <mesh position={[0, 9, THRONE_Z - 3.2]} receiveShadow>
+      <mesh position={[0, 9, DAIS_BACK - 0.3]} receiveShadow>
         <boxGeometry args={[34, 18, 0.6]} />
         <meshStandardMaterial color="#1e1a1c" roughness={0.7} map={basalt} />
       </mesh>
       {THRONE_X.map((x, i) => (
         <group key={x}>
-          <mesh position={[x, 4.4, THRONE_Z - 2.85]}>
+          <mesh position={[x, 4.6, DAIS_BACK + 0.05]}>
             <planeGeometry args={[2.2, 4.6]} />
             <meshStandardMaterial map={banners[i]} roughness={0.85} side={THREE.DoubleSide} color={mixC("#ffffff", "#8a8e9a", cold * 0.6 + (1 - life) * 0.3)} />
           </mesh>
@@ -320,7 +390,7 @@ export const KingsHall: React.FC<{ t: number; life: number; cold?: number }> = (
       ))}
       {/* braziers between and beside the thrones */}
       {[-7.3, -3.6, 0, 3.6, 7.3].map((x, i) => (
-        <Brazier key={x} at={[x, DAIS_H, DAIS_Z - 0.6]} t={t} lit={warm} seed={i} />
+        <Brazier key={x} at={[x, DAIS_H, DAIS_Z - 1.6]} t={t} lit={warm} seed={i} />
       ))}
       {/* pillars and the high window shafts */}
       {PILLAR_ZS.map((z) =>
@@ -378,7 +448,7 @@ export const ArmyField: React.FC<{ t: number }> = ({ t }) => {
   const flags = useMemo(() => KINGDOMS.map((k, i) => bannerTex(k.main, k.trim, i)), []);
   return (
     <>
-      <GardenSky cols={{ top: "#2a1020", mid: "#8a3020", low: "#f0a050" }} sun={[0.1, 0.04, -1]} sunPower={1.3} />
+      <GardenSky cols={{ top: "#2a1020", mid: "#8a3020", low: "#f0a050" }} sun={[0.1, 0.04, -1]} sunPower={0.55} />
       <fog attach="fog" args={["#c0703a", 18, 90]} />
       <hemisphereLight args={["#ffc890", "#3a2018", 0.6]} />
       <directionalLight position={[4, 10, -40]} intensity={1.4} color="#ffb060" />
@@ -440,8 +510,8 @@ export const CosmosSky: React.FC<{ t: number; pull?: number; dim?: number }> = (
           const y = 140 + hash2(i, 2) * 240;
           const r = 60 + hash2(i, 3) * 180;
           const g = c.createRadialGradient(x, y, 0, x, y, r);
-          const col = i % 3 === 0 ? "120,60,160" : i % 3 === 1 ? "40,60,140" : "180,120,60";
-          g.addColorStop(0, `rgba(${col},0.22)`);
+          const col = i % 3 === 0 ? "90,50,140" : i % 3 === 1 ? "30,50,120" : "60,40,110";
+          g.addColorStop(0, `rgba(${col},0.16)`);
           g.addColorStop(1, `rgba(${col},0)`);
           c.fillStyle = g;
           c.fillRect(0, 0, 1024, 512);
@@ -525,10 +595,10 @@ export const Earth3D: React.FC<{ at: V3; r: number; t: number; k?: number }> = (
     () =>
       canvasTex(1024, 512, (c) => {
         c.clearRect(0, 0, 1024, 512);
-        for (let i = 0; i < 260; i++) {
-          c.fillStyle = `rgba(255,255,255,${0.25 + hash2(i, 31) * 0.4})`;
+        for (let i = 0; i < 110; i++) {
+          c.fillStyle = `rgba(255,255,255,${0.12 + hash2(i, 31) * 0.22})`;
           c.beginPath();
-          c.ellipse(hash2(i, 32) * 1024, 40 + hash2(i, 33) * 430, 20 + hash2(i, 34) * 60, 6 + hash2(i, 35) * 12, (hash2(i, 36) - 0.5) * 0.6, 0, Math.PI * 2);
+          c.ellipse(hash2(i, 32) * 1024, 40 + hash2(i, 33) * 430, 14 + hash2(i, 34) * 36, 3 + hash2(i, 35) * 6, (hash2(i, 36) - 0.5) * 0.3, 0, Math.PI * 2);
           c.fill();
         }
       }),
@@ -623,8 +693,8 @@ export const SkyScroll: React.FC<{ at: V3; w: number; h: number; k: number; t: n
   const geo = useMemo(() => new THREE.PlaneGeometry(w, h, 160, 1), [w, h]);
   // page curl: everything right of xr wraps round a cylinder of radius R
   const e = Math.max(0, Math.min(1, k));
-  const R = 0.6 + 2.2 * (1 - e);
-  const xr = w / 2 - e * w * 1.02;
+  const R = 0.5 + 1.6 * (1 - e);
+  const xr = w / 2 - e * (w / 2 + 1.5);
   const base = useMemo(() => Float32Array.from(geo.attributes.position.array as Float32Array), [geo]);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
@@ -642,9 +712,13 @@ export const SkyScroll: React.FC<{ at: V3; w: number; h: number; k: number; t: n
   pos.needsUpdate = true;
   geo.computeVertexNormals();
   return (
-    <mesh geometry={geo} position={at} rotation={[0, 0, 0.02 * Math.sin(t * 0.4)]}>
-      <meshBasicMaterial map={tex} side={THREE.DoubleSide} toneMapped={false} />
-    </mesh>
+    <>
+      <directionalLight position={[-4, 6, 8]} intensity={1.6} color="#fff0dc" />
+      <ambientLight intensity={0.15} />
+      <mesh geometry={geo} position={at} rotation={[0, 0, 0.02 * Math.sin(t * 0.4)]}>
+        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.45} roughness={0.9} side={THREE.DoubleSide} />
+      </mesh>
+    </>
   );
 };
 
