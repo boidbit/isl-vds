@@ -158,6 +158,8 @@ alone**. Rules:
 - A line about someone who may not be shown (Allah, a Prophet ﷺ, a Companion) still needs a picture that says who
   is meant: the Hadith book/page with the reference, the place, the listeners' reaction; never an empty landscape.
 - The subject stays readable: the hero big enough to see his face/action, no haze, bokeh or white wash over a beat.
+`chori-ki-chadar` (2026-12-13) failed the same way: "kahan se chadar aayi, kyon aag lagi, kyon tasme rakhe": the theft
+was told, never SHOWN; camera rode objects (arrow, straps) instead of people. Show the cause before the effect, with a person.
 At step 8, check the sheet against this table, row by row, and fix every row that fails before showing the owner.
 
 ## 4. Assets: reuse first, build the rest → skill `film-assets`

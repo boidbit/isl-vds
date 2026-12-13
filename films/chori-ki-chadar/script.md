@@ -19,3 +19,7 @@ to embers (a picture of the Prophet's ﷺ words), all faces/clothes/places. The 
 is") is left out for length; the meaning is unchanged.
 Islamic: Rasoolullah ﷺ never shown (his words by the narrator); Mid'am never shown (no body, hand or shadow);
 every man of the caravan is a Sahabi → back / top view only; only the people of Khaibar show faces.
+
+## Owner feedback after render (2026-12-13)
+"Maja nahi aaya, camerawork acha nahi laga, kuch samajh nahi aaya: kahan se chadar aayi, kyon aag lagi, kyon tasme rakhe."
+The theft was never SHOWN (who took the chadar, from where), fire had no visible cause, objects outran people. Film dropped.
