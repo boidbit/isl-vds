@@ -280,5 +280,12 @@
         ]
       }
     }
+  },
+  "thumbnail": {
+    "at": 900,
+    "text": {
+      "ur": "Ek kaanta… phir?",
+      "en": "One thorn… then?"
+    }
   }
 }
