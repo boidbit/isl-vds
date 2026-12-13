@@ -55,6 +55,9 @@ export type FilmVisuals = {
   overlay?: (nominalFrame: number, lang: Lang) => React.ReactNode;
   /** Optional (3D films): describe a nominal frame for the automatic frame check (scripts/frame-check.ts). */
   inspect?: (nominalFrame: number, ctx: SceneCtx) => FrameInfo | null;
+  /** Optional: hand-made thumbnails (owner 2026-12-13: "thumbnail bahut basic hai… curiosity bade"). [0] replaces the
+   * frame thumbnail `thumb-<id>[-en]`; the rest are extra designs `thumb-<id>[-en]-v2`, `-v3`… Each draws the whole frame. */
+  thumbnails?: React.FC<{ lang: Lang }>[];
 };
 
 /** Pick on-screen text for the language being rendered (falls back to Urdu/Roman). */

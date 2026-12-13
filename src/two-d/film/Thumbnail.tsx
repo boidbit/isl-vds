@@ -10,15 +10,17 @@ import type { SceneCtx } from "./types";
 import { LookGrade, lookOf } from "./looks";
 import { World3D } from "../../three-d/library/World3D";
 
-export type ThumbnailProps = { filmId: string; lang?: Lang };
+export type ThumbnailProps = { filmId: string; lang?: Lang; variant?: number };
 
 /** Output size: Shorts 1080x1920, landscape films 1280x720. */
 export const thumbnailSize = (filmId: string) => (FILMS[filmId].film.format === "short" ? { width: VW, height: VH } : { width: 1280, height: 720 });
 
 const RED = "#ff2b2b";
 
-export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur" }) => {
+export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur", variant = 0 }) => {
   const { film, visuals } = FILMS[filmId];
+  const Custom = visuals.thumbnails?.[variant];
+  if (Custom) return <Custom lang={lang} />;
   const t = film.thumbnail;
   if (!t) return <AbsoluteFill style={{ background: "#222" }} />;
   const short = film.format === "short";

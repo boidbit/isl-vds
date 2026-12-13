@@ -41,11 +41,21 @@ export const RemotionRoot: React.FC = () => (
       />
       ))),
     )}
-    {Object.entries(FILMS).flatMap(([id, { film }]) =>
+    {Object.entries(FILMS).flatMap(([id, { film, visuals }]) =>
       film.thumbnail
-        ? film.languages.map((lang) => (
-            <Composition key={`thumb-${id}-${lang}`} id={thumbnailId(id, lang)} component={Thumbnail} durationInFrames={1} fps={30} {...thumbnailSize(id)} defaultProps={{ filmId: id, lang }} />
-          ))
+        ? film.languages.flatMap((lang) =>
+            [0, ...(visuals.thumbnails ?? []).map((_, i) => i).slice(1)].map((v) => (
+              <Composition
+                key={`thumb-${id}-${lang}-${v}`}
+                id={v ? `${thumbnailId(id, lang)}-v${v + 1}` : thumbnailId(id, lang)}
+                component={Thumbnail}
+                durationInFrames={1}
+                fps={30}
+                {...thumbnailSize(id)}
+                defaultProps={{ filmId: id, lang, variant: v }}
+              />
+            )),
+          )
         : [],
     )}
     <Composition id="library-village" component={VillageGallery} durationInFrames={90} fps={30} width={1920} height={1080} />

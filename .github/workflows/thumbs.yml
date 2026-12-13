@@ -37,7 +37,8 @@ jobs:
           for L in $LANGS; do
             N="$FILM"; T="thumb-$FILM"; [ "$L" = ur ] || { N="$FILM-$L"; T="thumb-$FILM-$L"; }
             npx remotion still src/index.ts "$T" "out/$N-thumb.png" --gl=swangle
+            npx remotion still src/index.ts "$T-v2" "out/$N-thumb-v2.png" --gl=swangle 2>/dev/null || true
           done
           ls -la out
       - name: Replace them in the release
-        run: gh release upload "film-$FILM" out/*-thumb.png --clobber
+        run: gh release upload "film-$FILM" $(ls out/*-thumb.png out/*-thumb-v2.png 2>/dev/null) --clobber
