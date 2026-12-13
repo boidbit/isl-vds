@@ -68,8 +68,8 @@ const KING: Partial<Look> = {
   vest: "#d0a840",
   sash: "#1a1210",
   headwear: "turban",
-  turban: "#2a1c14",
-  turbanShade: "#1a120c",
+  turban: "#9a7430",
+  turbanShade: "#6a4c1c",
   crown: "#e8b830",
   build: 1.16,
   height: 1.06,
@@ -159,13 +159,13 @@ const SEGS: Seg[] = [
   // s1: the epic sample shot: the crown falls out of the dark onto the floor of the empty hall (slow motion on the hit)
   { a: 0, b: B("s1-taaj"), kind: "w", place: "epic", s0: sh([0, 0, 0], [0, 0, -1]), s1: sh([0, 0, 0], [0, 0, -1]), epicF: (f) => f },
   // s2: flashback, warm: low behind the king as he climbs the dais to his throne
-  { a: A("s2-badshah"), b: T.log, kind: "w", place: "hall", life: 1, cold: 0, hero: 640, s0: sh([0.5, 0.55, -6.6], [0, 2.0, -16], 48), s1: sh([0.35, 1.5, -11.2], [0, 2.4, -16.5], 44) },
+  { a: A("s2-badshah"), b: T.log, kind: "w", place: "hall", life: 1, cold: 0, hero: 380, s0: sh([0.5, 0.55, -6.6], [0, 2.0, -16], 48), s1: sh([0.35, 1.5, -11.2], [0, 2.4, -16.5], 44) },
   // ... "log uske aage sar jhukate the": over his shoulder, the court bows to him in a slow wave
-  { a: T.log, b: B("s2-badshah"), kind: "w", place: "hall", life: 1, cold: 0, hero: 980, s0: sh([1.45, 3.35, -16.15], [0, 0.8, -8], 50), s1: sh([1.25, 3.15, -15.85], [0, 0.7, -8.6], 46) },
+  { a: T.log, b: B("s2-badshah"), kind: "w", place: "hall", life: 1, cold: 0, hero: 980, s0: sh([1.55, 3.5, -17.5], [0, 0.8, -8], 50), s1: sh([1.35, 3.3, -17.1], [0, 0.7, -8.6], 46) },
   // s3: on his balcony over the endless army
-  { a: T.balc, b: T.fist, kind: "w", place: "army", hero: 600, s0: sh([1.5, 5.4, 5.6], [-0.6, 3.6, -30], 50), s1: sh([1.75, 5.55, 5.3], [-1.4, 3.3, -33], 53) },
+  { a: T.balc, b: T.fist, kind: "w", place: "army", hero: 320, s0: sh([1.4, 8.0, 6.0], [-0.6, 0.5, -34], 50), s1: sh([1.7, 8.2, 5.6], [-1.4, 0.3, -36], 53) },
   // ... "duniya uski mutthi mein hai": his fist closes over the army (slow motion)
-  { a: T.fist, b: B("s3-mutthi"), kind: "cu", place: "army", s0: sh([1.2, 5.0, 4.2], [-0.4, 3.4, -30], 42), s1: sh([1.1, 4.9, 3.6], [-0.6, 3.2, -30], 38) },
+  { a: T.fist, b: B("s3-mutthi"), kind: "cu", place: "army", s0: sh([1.2, 7.6, 4.6], [-0.4, 0.5, -30], 42), s1: sh([1.1, 7.5, 4.0], [-0.6, 0.5, -30], 38) },
   // s4: before the throne: the fires die and he turns to dust
   { a: T.zawal, b: T.bas, kind: "w", place: "hall", life: 1, cold: 0, hero: 470, s0: sh([0.3, 2.3, -10.0], [0, 2.1, -16], 44), s1: sh([0.2, 2.1, -8.4], [0, 1.9, -16], 50) },
   // ... "bas yeh taaj bacha": low on the floor, the crown tumbles down the steps
