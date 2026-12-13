@@ -114,6 +114,10 @@ const RICH_ASH: Partial<Look> = {
   turbanShade: "#68625e",
   skin: "#a88a74",
   skinShade: "#7a6454",
+  // terror: the proud heavy lids open wide
+  lid: 0,
+  eyes: 1.22,
+  pupilSize: 0.7,
 };
 const POOR_FACE: Partial<Look> = {
   ...makeFace(7002, { age: 0.42 }),
@@ -213,7 +217,7 @@ const SEGS: Seg[] = [
   // s2: crane down from the huge pale sun onto the plain of Qiyamat; the Hadith badge
   { a: A("s2-ameer"), b: T.aishWala, kind: "w", place: "plain", s0: sh([0, 46, 34], [0, 40, -300], 62), s1: sh([2.4, 2.6, 8.5], [0, 1.3, -6], 50), hero: 170 },
   // ... low, beside him: the proud man in blue silk and gold dragged towards the red glow
-  { a: T.aishWala, b: T.dipScene, kind: "w", place: "plain", follow: "rich", s0: sh([1.6, 0.7, 3.4], [-3, 1.3, -1], 48), s1: sh([1.2, 0.75, 3.0], [-3.2, 1.4, -1.2], 46), hero: 300 },
+  { a: T.aishWala, b: T.dipScene, kind: "w", place: "plain", follow: "rich", s0: sh([1.6, 0.8, 3.4], [-0.9, 1.15, -1.2], 48), s1: sh([1.3, 0.85, 3.0], [-1.0, 1.2, -1.3], 46), hero: 300 },
   // s3: the column of red light closes over him for one second; he falls out of it kneeling, ash-grey
   { a: T.dipScene, b: T.poochA, kind: "w", place: "plain", s0: sh([RICH_DIP[0] + 4, 1.4, 4.2], [RICH_DIP[0] - 0.5, 2.6, -2.5], 46), s1: sh([RICH_DIP[0] + 3.4, 1.3, 3.4], [RICH_DIP[0] - 0.3, 2.0, -2.2], 44), hero: 300 },
   // ... "kabhi aaram dekha?": the gold memory panes of his life float around him
@@ -223,9 +227,9 @@ const SEGS: Seg[] = [
   // ... the panes crack and fall as ash; pull back and up: one small grey man by the red glow
   { a: T.bhulaA, b: B("s2-ameer"), kind: "w", place: "plain", s0: sh([RICH_DIP[0] + 1.9, 1.0, 0.9], [RICH_DIP[0], 1.2, -2], 40), s1: sh([RICH_DIP[0] + 4.6, 4.6, 6.4], [RICH_DIP[0], 0.8, -2], 48), hero: 240 },
   // s4: a leaking mud hut on a grey morning; the poor man on his mat by an empty bowl
-  { a: A("s4-gareeb"), b: T.plain4, kind: "w", place: "hut", s0: sh([1.8, 1.15, 1.6], [0.3, 0.6, -1.1], 44), s1: sh([1.35, 1.0, 0.9], [0.3, 0.65, -1.1], 40), hero: 330 },
+  { a: A("s4-gareeb"), b: T.plain4, kind: "w", place: "hut", s0: sh([2.2, 1.35, 2.2], [0.0, 0.75, -1.4], 46), s1: sh([1.8, 1.2, 1.5], [0.1, 0.7, -1.3], 42), hero: 120 },
   // ... the same man limping over the salt towards the gold glow
-  { a: T.plain4, b: T.dipSceneB, kind: "w", place: "plain", follow: "poor", s0: sh([-1.6, 0.8, 3.3], [3, 1.3, -1], 48), s1: sh([-1.3, 0.85, 3.0], [3.2, 1.4, -1.2], 46), hero: 300 },
+  { a: T.plain4, b: T.dipSceneB, kind: "w", place: "plain", follow: "poor", s0: sh([-1.6, 0.8, 3.4], [0.9, 1.15, -1.2], 48), s1: sh([-1.3, 0.85, 3.0], [1.0, 1.2, -1.3], 46), hero: 300 },
   // s5: the column of gold light closes over him; he comes out standing straight, in white
   { a: T.dipSceneB, b: T.poochB, kind: "w", place: "plain", s0: sh([POOR_DIP[0] - 4, 1.4, 4.2], [POOR_DIP[0] + 0.5, 2.6, -2.5], 46), s1: sh([POOR_DIP[0] - 3.4, 1.3, 3.4], [POOR_DIP[0] + 0.3, 2.0, -2.2], 44), hero: 300 },
   // ... "kabhi takleef dekhi?": the grey panes of his hardship
@@ -307,7 +311,7 @@ const poorPose = (f: number): Partial<MusafirPose> => {
   return { lean: 4, headTilt: -10, armF: [60, 30], armB: [40, 30], brow: 0.2, mouth: "open", look: 0 };
 };
 const servPose = (f: number, i: number): Partial<MusafirPose> => ({
-  armF: [150 + 18 * Math.sin(f / 5 + i * 2), 40], // a big fan, slowly waved
+  armF: [62 + 14 * Math.sin(f / 5 + i * 2), 70], // serving, a slow fan at the side
   armB: [20, 20],
   headTilt: 8,
   lean: 3,
@@ -385,7 +389,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         <fog attach="fog" args={["#3a1a10", 14, 60]} />
         <FeastHall t={t} />
         <Blob x={HOST_AT[0]} z={HOST_AT[2]} r={0.8} opacity={0.3} />
-        <PostFX focus={focus} range={range} bloom={0.75} saturation={0.32} contrast={0.16} brightness={0.02} />
+        <PostFX focus={focus} range={range} bloom={0.5} saturation={0.28} contrast={0.18} brightness={-0.02} />
       </>
     );
   if (place === "hut")
@@ -414,7 +418,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <DipColumn at={POOR_DIP} kind="jannat" k={colB(f)} t={t} />
       <Blob x={ra[0]} z={ra[2]} r={0.55} opacity={0.3} />
       {f >= T.plain4 && <Blob x={pa[0]} z={pa[2]} r={0.5} opacity={0.3} />}
-      <PostFX focus={focus} range={range} bloom={0.8} saturation={0.08} contrast={0.2} brightness={0.0} />
+      <PostFX focus={focus} range={range} bloom={0.45} saturation={0.12} contrast={0.24} brightness={-0.03} />
     </>
   );
 };
@@ -474,7 +478,7 @@ const Column2D: React.FC<{ f: number; who: "rich" | "poor"; k: number }> = ({ f,
   const w = p.s * 0.75 * (0.6 + 0.5 * k);
   const id = `col-${who}`;
   return (
-    <g style={{ mixBlendMode: "screen" }} opacity={Math.min(1, k * 1.5)}>
+    <g style={{ mixBlendMode: "screen" }} opacity={Math.min(0.75, k * 1.2)}>
       <defs>
         <linearGradient id={id} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor={fire ? "#fff4d0" : "#ffffff"} />
@@ -522,7 +526,7 @@ const Aura2D: React.FC<{ f: number }> = ({ f }) => {
               key={i}
               cx={r.x + (((i * 61) % 100) / 100 - 0.5) * r.s * 0.5 + Math.sin(f / 13 + i) * 20 * life}
               cy={r.y - r.s * (0.45 + life * 0.9)}
-              r={r.s * (0.04 + life * 0.12)}
+              r={r.s * (0.02 + life * 0.06)}
               fill="#5a5660"
               opacity={0.35 * (1 - life)}
             />
@@ -814,8 +818,8 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
       {place === "hall" && <rect width={VW} height={VH} fill="#ffb050" opacity={0.08} style={{ mixBlendMode: "screen" }} />}
       {place === "plain" && kind === "w" && (
         <>
-          <SideLight f={f} color="#ff4a18" side="l" o={0.2 + 0.25 * colA(f)} id="pl" />
-          {f >= A("s4-gareeb") && <SideLight f={f} color="#ffe0a0" side="r" o={0.16 + 0.25 * colB(f)} id="pr" />}
+          <SideLight f={f} color="#ff4a18" side="l" o={0.1 + 0.15 * colA(f)} id="pl" />
+          {f >= A("s4-gareeb") && <SideLight f={f} color="#ffe0a0" side="r" o={0.08 + 0.15 * colB(f)} id="pr" />}
         </>
       )}
       {/* soft dissolve on every cut (0.5 s); the hook's flash-forward is the film's one flash */}
@@ -864,7 +868,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
       )}
       {f >= b0 && f < b1 && (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 260, opacity: interpolate(f, [b0, b0 + 8, b1 - 8, b1], [0, 1, 1, 0]) }}>
-          <div style={{ ...textStyle(46, "#fff2e8"), WebkitTextStroke: "5px #140e14" }}>
+          <div style={{ ...textStyle(54, "#fff2e8"), WebkitTextStroke: "6px #140e14", maxWidth: 960 }}>
             {lang === "en" ? "Hadith of the Prophet " : "Rasoolullah "}
             <Pbuh />
             {lang === "en" ? " · Sahih Muslim 2807" : " ki Hadith · Sahih Muslim 2807"}
@@ -1029,7 +1033,7 @@ const ThumbSplit: React.FC<{ lang: Lang }> = ({ lang }) => (
       <rect width={VW} height={VH} fill="url(#ttop)" />
     </svg>
     <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-3deg)" }}>
-      <div style={thumbText(250, "#ffd83a", 22)}>{lang === "en" ? "1 DIP" : "1 DUBKI"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 250 : 196, "#ffd83a", 22), whiteSpace: "nowrap" }}>{lang === "en" ? "1 DIP" : "1 DUBKI"}</div>
       <div style={{ ...thumbText(104, "#ffffff", 14), marginTop: 6 }}>{lang === "en" ? "…forgot it all?" : "…sab bhool gaya?"}</div>
     </div>
     <Pill x={270} y={1700} text={lang === "en" ? "RICHEST" : "AMEER"} bg="#e8241a" fg="#fff" />

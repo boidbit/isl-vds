@@ -23,11 +23,11 @@ const hot = (c: string, k: number) => new THREE.Color(c).multiplyScalar(k);
 export const DubkiSky: React.FC<{ warm?: number }> = ({ warm = 0 }) => (
   <>
     <GardenSky cols={{ top: mixC("#05060f", "#0c1030", warm), mid: mixC("#1a1838", "#2a2450", warm), low: mixC("#b8a8b4", "#f0dcc0", warm) }} sun={[0, 0.06, -1]} sunPower={0.9} />
-    <hemisphereLight args={["#e8e8ff", "#7a7068", 1.15]} />
-    <ambientLight intensity={0.35} color="#f4f0ff" />
+    <hemisphereLight args={["#c8c8f0", "#4a4440", 0.7]} />
+    <ambientLight intensity={0.15} color="#f4f0ff" />
     {/* the near sun ahead, low and pale */}
-    <directionalLight position={[0, 40, -200]} intensity={1.6} color="#fff2d8" />
-    <directionalLight position={[10, 30, 60]} intensity={0.9} color="#dcdcff" />
+    <directionalLight position={[0, 40, -200]} intensity={1.1} color="#fff2d8" />
+    <directionalLight position={[10, 30, 60]} intensity={0.45} color="#b8bce8" />
   </>
 );
 
@@ -130,16 +130,16 @@ export const SaltPlain: React.FC = () => {
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -200]} receiveShadow>
         <planeGeometry args={[1600, 1600]} />
-        <meshStandardMaterial map={tex} roughness={0.9} color="#f4f2ee" />
+        <meshStandardMaterial map={tex} roughness={0.95} color="#b4b0aa" />
       </mesh>
       {/* coloured light pools on the salt beside each rift (the texture runs from the rift inwards) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[FIRE_X + 5, 0.02, -20]}>
         <planeGeometry args={[10, 200]} />
-        <meshBasicMaterial map={red} transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial map={red} transparent opacity={0.3} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, Math.PI]} position={[JANNAT_X - 5, 0.02, -20]}>
         <planeGeometry args={[10, 200]} />
-        <meshBasicMaterial map={gold} transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial map={gold} transparent opacity={0.25} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
     </>
   );
@@ -177,7 +177,7 @@ export const Rift: React.FC<{ x: number; kind: "fire" | "jannat"; t: number; k?:
       {/* a soft wall of haze rising from the rift (colour only, nothing inside it is shown) */}
       <mesh position={[0, 7, -20]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[200, 16]} />
-        <meshBasicMaterial color={fire ? "#ff5a20" : "#ffe6a8"} transparent opacity={0.16 * k} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+        <meshBasicMaterial color={fire ? "#ff5a20" : "#ffe6a8"} transparent opacity={0.04 * k} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
       </mesh>
       {/* rising embers (fire) or petals + motes (jannat) */}
       {Array.from({ length: parts }, (_, i) => {
@@ -203,8 +203,8 @@ export const Rift: React.FC<{ x: number; kind: "fire" | "jannat"; t: number; k?:
             </mesh>
           );
         })}
-      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff4a10" : "#ffe0a0"} intensity={90 * k} distance={36} decay={1.5} />
-      <pointLight position={[0, 1.5, -30]} color={fire ? "#ff4a10" : "#ffe0a0"} intensity={70 * k} distance={36} decay={1.5} />
+      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff4a10" : "#ffe0a0"} intensity={35 * k} distance={22} decay={1.6} />
+      <pointLight position={[0, 1.5, -30]} color={fire ? "#ff4a10" : "#ffe0a0"} intensity={30 * k} distance={22} decay={1.6} />
     </group>
   );
 };
@@ -238,10 +238,10 @@ export const DipColumn: React.FC<{ at: V3; kind: "fire" | "jannat"; k: number; t
       {[1.3, 0.9].map((r, i) => (
         <mesh key={i} position={[0, h / 2, 0]} rotation={[0, t * (i ? -2 : 1.5), 0]}>
           <cylinderGeometry args={[r * (1 - 0.25 * k), r, h, 32, 1, true]} />
-          <meshBasicMaterial map={tex} transparent opacity={Math.min(1, k * 1.4) * (i ? 1 : 0.8)} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} toneMapped={false} />
+          <meshBasicMaterial map={tex} transparent opacity={Math.min(0.85, k * 1.2) * (i ? 1 : 0.7)} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} toneMapped={false} />
         </mesh>
       ))}
-      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff6a20" : "#fff0c0"} intensity={240 * k} distance={30} decay={1.4} />
+      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff6a20" : "#fff0c0"} intensity={70 * k} distance={16} decay={1.6} />
     </group>
   );
 };
@@ -353,7 +353,7 @@ const HangingLamp: React.FC<{ at: V3; t: number; seed: number }> = ({ at, t, see
           <sphereGeometry args={[0.16, 10, 8]} />
           <meshBasicMaterial color={hot("#ffd080", 3 * fl)} toneMapped={false} />
         </mesh>
-        <pointLight color="#ffb060" intensity={9 * fl} distance={14} decay={1.6} />
+        <pointLight color="#ffb060" intensity={4 * fl} distance={10} decay={1.7} />
       </group>
     </group>
   );
@@ -470,9 +470,9 @@ export const FeastHall: React.FC<{ t: number; red?: number }> = ({ t, red = 0 })
   const emis = mixC("#fff0c8", "#ff3a20", red);
   return (
     <group>
-      <ambientLight intensity={0.35} color="#ffe0c0" />
-      <hemisphereLight args={["#ffe6c0", "#5a2014", 0.7]} />
-      <directionalLight position={[0, 12, -30]} intensity={2.2} color="#ffd89a" />
+      <ambientLight intensity={0.22} color="#ffe0c0" />
+      <hemisphereLight args={["#ffe6c0", "#5a2014", 0.45]} />
+      <directionalLight position={[0, 12, -30]} intensity={1.0} color="#ffd89a" />
       {/* floor + carpet */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -2]}>
         <planeGeometry args={[HALL.w * 2, HALL.front - HALL.back + 4]} />
@@ -502,11 +502,11 @@ export const FeastHall: React.FC<{ t: number; red?: number }> = ({ t, red = 0 })
         <group key={i} position={[x, 0, HALL.back + 0.02]}>
           <mesh position={[0, 3.2, 0]}>
             <planeGeometry args={[1.8, 4.4]} />
-            <meshBasicMaterial color={hot(emis, 1.8)} toneMapped={false} />
+            <meshBasicMaterial color={hot(emis, 1.05)} toneMapped={false} />
           </mesh>
           <mesh position={[0, 5.4, 0]}>
             <circleGeometry args={[0.9, 24, 0, Math.PI]} />
-            <meshBasicMaterial color={hot(emis, 1.8)} toneMapped={false} />
+            <meshBasicMaterial color={hot(emis, 1.05)} toneMapped={false} />
           </mesh>
           <mesh position={[0, 3.6, 0.02]}>
             <torusGeometry args={[1.05, 0.08, 6, 30, Math.PI]} />
@@ -611,8 +611,9 @@ export const RainHut: React.FC<{ t: number }> = ({ t }) => {
   const drip = (t * 1.4) % 1;
   return (
     <group>
-      <ambientLight intensity={0.25} color="#a8b4c8" />
-      <hemisphereLight args={["#9aa8c0", "#3a2e24", 0.55]} />
+      <ambientLight intensity={0.55} color="#a8b4c8" />
+      <hemisphereLight args={["#b8c4d8", "#4a3e34", 1.0]} />
+      <pointLight position={[-2.2, 1.7, -1.0]} color="#c8d4e8" intensity={14} distance={7} decay={1.5} />
       {/* the cold grey light from the window */}
       <directionalLight position={[-6, 6, -2]} intensity={1.6} color="#c8d4e8" />
       <GardenSky cols={{ top: "#4a5260", mid: "#6a7480", low: "#8a929a" }} sun={[-0.5, 0.2, -0.8]} sunPower={0.1} />
@@ -621,14 +622,14 @@ export const RainHut: React.FC<{ t: number }> = ({ t }) => {
         <meshStandardMaterial color="#4a3a2e" roughness={1} />
       </mesh>
       {/* puddle */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.0, 0.01, -0.2]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.01, -2.0]}>
         <circleGeometry args={[0.6, 24]} />
         <meshStandardMaterial color="#5a6a7a" roughness={0.05} metalness={0.6} />
       </mesh>
       {[0, 1, 2].map((i) => {
         const k = (drip + i / 3) % 1;
         return (
-          <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[1.0, 0.02, -0.2]} scale={[0.1 + k * 0.5, 0.1 + k * 0.5, 1]}>
+          <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.02, -2.0]} scale={[0.1 + k * 0.4, 0.1 + k * 0.4, 1]}>
             <ringGeometry args={[0.9, 1, 24]} />
             <meshBasicMaterial color="#c8d4e0" transparent opacity={0.5 * (1 - k)} depthWrite={false} />
           </mesh>
@@ -657,14 +658,14 @@ export const RainHut: React.FC<{ t: number }> = ({ t }) => {
         <meshStandardMaterial map={mud} roughness={1} />
       </mesh>
       {/* the sagging roof of palm sticks, with a hole over the puddle */}
-      {Array.from({ length: 14 }, (_, i) => (i === 9 || i === 10 ? null : (
+      {Array.from({ length: 14 }, (_, i) => (i === 4 ? null : (
         <mesh key={i} position={[-3 + i * 0.45, 2.75 - Math.sin((i / 13) * Math.PI) * 0.12, -0.3]} rotation={[Math.PI / 2, 0, 0.04 * Math.sin(i)]}>
           <cylinderGeometry args={[0.06, 0.06, 6, 5]} />
           <meshStandardMaterial color="#5a4630" roughness={1} />
         </mesh>
       )))}
       {/* falling drip through the hole */}
-      <mesh position={[1.0, 2.6 - drip * 2.6, -0.2]}>
+      <mesh position={[-1.2, 2.6 - drip * 2.6, -2.0]}>
         <sphereGeometry args={[0.03, 6, 4]} />
         <meshBasicMaterial color="#d8e4f0" />
       </mesh>
