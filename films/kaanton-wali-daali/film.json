@@ -13,7 +13,7 @@
   "voice": {
     "enabled": true,
     "model": "gemini-3.8-flash-tts",
-    "maxPause": 0.35,
+    "maxPause": 0.27,
     "tempo": {
       "ur": 1.0,
       "en": 1.0

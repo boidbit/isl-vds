@@ -64,10 +64,15 @@ type PPose = Omit<GolPose, "view" | "flip"> & { view?: GolPose["view"] };
 type Act = { id: string; at: V3; yaw: number; pose: PPose; basket?: boolean; hop?: number };
 const P = (id: string, at: V3, yaw: number, pose: PPose, more: Partial<Act> = {}): Act => ({ id, at, yaw, pose, ...more });
 const HEAD = (at: V3, h: number): V3 => add(at, [0, (h * GOL_HEAD_Y) / GOL_UNITS, 0]);
-/** the hand of a side-view "reach" pose, in the world */
+/** the hand of a side-view "reach" pose, in the world (GolSir: hand at (1.19, -2.57) units, body rotated by `lean`
+ * degrees round the hip at -1.27) */
 const reachHand = (at: V3, yaw: number, h: number, lean = 0): V3 => {
-  const k = 1 + lean / 45;
-  return add(add(at, scl(fwd(yaw), ((1.19 + 0.9 * (k - 1)) * h) / GOL_UNITS)), [0, ((2.57 - 1.2 * (k - 1)) * h) / GOL_UNITS, 0]);
+  const a = (lean * PI) / 180;
+  const hx = 1.19, hy = -2.57 + 1.27;
+  const x = hx * Math.cos(a) - hy * Math.sin(a);
+  const y = hx * Math.sin(a) + hy * Math.cos(a) - 1.27;
+  const u = h / GOL_UNITS;
+  return add(add(at, scl(fwd(yaw), x * u)), [0, -y * u, 0]);
 };
 
 // ------------------------------------------------------------------ the branch (hero prop, 2D toon drawing)
@@ -76,11 +81,12 @@ const BR_A = add(onPath(BZ - 0.1, -0.78), [0, 0.06, 0]);
 const BR_B = add(onPath(BZ + 0.15, 0.74), [0, 0.06, 0]);
 const BR_MID = mixV(BR_A, BR_B, 0.5);
 // he stands on the path just before it (coming from -z), faces +z
-const MZ = BZ - 0.95;
+const MZ = BZ - 0.66;
+const BEND = 55;
 const MS = onPath(MZ, 0.05);
 const MS_YAW = PI;
 // where it lands: beyond the low wall, uphill (-x)
-const REST_MID = add(on(PATH_X(BZ + 0.4) - 3.1, BZ + 0.4), [0, 0.06, 0]);
+const REST_MID = add(on(PATH_X(BZ + 0.4) - 3.7, BZ + 0.4), [0, 0.06, 0]);
 const REST_A = add(REST_MID, [0.1, 0, -0.75]);
 const REST_B = add(REST_MID, [-0.1, 0, 0.75]);
 
@@ -90,8 +96,14 @@ const G1 = () => T("s3-musafir", 1, 0.6); // grabbed
 const G2 = () => T("s3-musafir", 1, 0.78); // lifted, turned
 const G3 = () => T("s3-musafir", 1, 0.9); // tossed, lands
 const branchAt = (f: number): [V3, V3] => {
+  if (f < B("s1-hook")) {
+    const k = ik(f, T("s1-hook", 0, 0.6), T("s1-hook", 0, 0.88));
+    const hand = reachHand(MS, MS_YAW, HGT.musafir, BEND);
+    const d = scl([hand[0] - BR_MID[0], hand[1] - BR_MID[1], hand[2] - BR_MID[2]], k);
+    return [add(BR_A, d), add(BR_B, d)];
+  }
   if (f < G1()) return [BR_A, BR_B];
-  const hand = reachHand(MS, MS_YAW, HGT.musafir, 30);
+  const hand = reachHand(MS, MS_YAW, HGT.musafir, BEND);
   const up = ik(f, G1(), G2());
   const toss = ik(f, G2(), G3());
   const liftMid = add(mixV(BR_MID, hand, up), [0, 0.5 * up, 0]);
@@ -158,7 +170,7 @@ const ToonBranch: React.FC<{ a: { x: number; y: number }; b: { x: number; y: num
 // ------------------------------------------------------------------ walkers
 /** walking along the path: z(f) passes zc at frame fc; dodge = sideways step around the branch */
 const walkZ = (f: number, fc: number, speed: number, zc = BZ) => zc + ((f - fc) / FPS) * speed;
-const dodgeS = (z: number, side: number) => side * 1.0 * Math.exp(-Math.pow((z - BZ) / 1.25, 2));
+const dodgeS = (z: number, side: number) => side === 0.001 ? -0.65 : side * 1.0 * Math.exp(-Math.pow((z - BZ) / 1.25, 2)) + Math.abs(side) * 0.55 * Math.max(0, Math.min(1, (z - BZ - 0.6) / 1.8));
 const walker = (id: string, f: number, fc: number, speed: number, side: number, pose: PPose, more: Partial<Act> = {}): Act => {
   const z = walkZ(f, fc, speed);
   const s = dodgeS(z, side);
@@ -188,11 +200,11 @@ const SHOTS: () => Def[] = () => [
   // 1. hook (flash-forward): macro at ground level, side-on; his feet stop, he bends, the hand closes on the branch
   {
     a: 0,
-    cam: (_f, k) => ({ pos: add(BR_MID, mixV([3.4, 0.75, 0.2], [2.7, 0.6, 0.0], k)), at: add(BR_MID, mixV([-0.1, 0.55, -0.45], [-0.1, 0.45, -0.4], k)), fov: lerp(40, 36, k) }),
+    cam: (_f, k) => ({ pos: add(BR_MID, mixV([5.2, 1.1, -0.1], [4.3, 0.9, -0.2], k)), at: add(BR_MID, mixV([-0.1, 0.6, -0.35], [-0.1, 0.5, -0.3], k)), fov: 40 }),
     cast: (f) => {
       const h = T("s1-hook", 0, 0.42);
-      const bend = ik(f, h - 14, h + 4);
-      return [P("musafir", onPath(MZ - Math.max(0, ((h - 20 - f) / FPS) * 0.9), 0.05), MS_YAW, { arms: bend > 0.3 ? "reach" : "down", lean: 32 * bend, walk: f < h - 20 ? (f / FPS) * 4.4 : 0, amp: f < h - 20 ? 0.85 : 0, brow: 0.6, mouth: "flat", blink: blinkAt(f, 70), lookY: 0.6 * bend })];
+      const bend = ik(f, h - 16, h + 6);
+      return [P("musafir", onPath(MZ - Math.max(0, ((h - 20 - f) / FPS) * 0.9), 0.05), MS_YAW, { arms: bend > 0.3 ? "reach" : "down", lean: BEND * bend, walk: f < h - 20 ? (f / FPS) * 4.4 : 0, amp: f < h - 20 ? 0.85 : 0, brow: 0.6, mouth: "flat", blink: blinkAt(f, 70), lookY: 0.6 * bend })];
     },
     branch: true,
   },
@@ -202,58 +214,35 @@ const SHOTS: () => Def[] = () => [
     cam: (_f, k) => ({ pos: add(BR_MID, mixV([1.0, 0.7, 2.2], [7.5, 8.5, 15], io(k))), at: mixV(add(BR_MID, [0, 0.1, 0]), onPath(-10, 0), k * 0.7), fov: lerp(40, 46, k) }),
     branch: true,
   },
-  // 3. low angle at path level, the branch big in the foreground: the merchant (basket on his head) steps around it
+  // 3. THREE TRIES in one low shot at path level, the branch in the foreground: the merchant (basket on his head)
+  //    steps round it, the old man glances and goes round, the boy hops over it; the camera slides slowly
   {
     a: LN("s2-raasta", 1),
-    cam: (_f, k) => ({ pos: add(onPath(BZ + 2.3, -0.4), [lerp(-0.2, 0.35, k), 0.42, 0]), at: add(onPath(BZ - 6, 0), [0, 1.0, 0]), fov: 44 }),
+    cam: (_f, k) => ({ pos: add(onPath(BZ + 5.0, 0.3), [lerp(-0.15, 0.2, k), 0.9, 0]), at: add(onPath(BZ - 5, -0.3), [0, 0.8, 0]), fov: 48 }),
     cast: (f) => {
-      const fc = T("s2-raasta", 1, 0.32);
-      const z = walkZ(f, fc, 1.3);
-      const near = Math.exp(-Math.pow((z - BZ) / 1.6, 2));
-      return [walker("saudagar", f, fc, 1.3, -0.8, { arms: "up", brow: -0.2 * near, mouth: near > 0.4 ? "frown" : "flat", lookX: -0.6 * near, lookY: 0.5 * near, blink: blinkAt(f, 55), tilt: 4 * near }, { basket: true })];
-    },
-    branch: true,
-  },
-  // 4. side medium, higher: the old man looks, shrugs and goes round; the boy hops over it behind him
-  {
-    a: T("s2-raasta", 1, 0.52),
-    cam: (f, k) => {
-      const fc = T("s2-raasta", 1, 0.66);
-      const z = walkZ(f, fc, 1.0);
-      return { pos: add(onPath(BZ + 0.4, 0), [lerp(6.6, 6.0, k), 2.5, 1.6]), at: add(onPath(lerp(BZ, z, 0.3), -0.3), [0, 0.75, 0]), fov: 40 };
-    },
-    cast: (f) => {
-      const fc = T("s2-raasta", 1, 0.66);
-      const z = walkZ(f, fc, 1.0);
-      const near = Math.exp(-Math.pow((z - BZ) / 1.4, 2));
-      const fb = fc + 26;
-      const zb = walkZ(f, fb, 1.6);
-      const hop = Math.max(0, Math.sin(PI * cl((zb - (BZ - 0.7)) / 1.4))) * 0.45;
+      const near = (z: number) => Math.exp(-Math.pow((z - BZ) / 1.5, 2));
+      const f1 = T("s2-raasta", 1, 0.12), f2 = T("s2-raasta", 1, 0.55), f3 = T("s2-raasta", 1, 0.92);
+      const z1 = walkZ(f, f1, 1.3), z2 = walkZ(f, f2, 1.05), z3 = walkZ(f, f3, 1.7);
+      const hop = Math.max(0, Math.sin(PI * cl((z3 - (BZ - 0.7)) / 1.4))) * 0.45;
       return [
-        walker("buzurg", f, fc, 1.0, -1, { arms: "down", brow: 0.3 * near, mouth: "flat", lookX: -0.5 * near, lookY: 0.4 * near, tilt: 7 * near * sn(f, 6), blink: blinkAt(f, 65, 9), lean: 6 }),
-        walker("ladka", f, fb, 1.6, 0, { arms: hop > 0.05 ? "up" : "down", amp: 1.4, brow: 0.5, mouth: hop > 0.1 ? "smile" : "flat", blink: blinkAt(f, 50, 3) }, { hop }),
+        walker("saudagar", f, f1, 1.3, -1.05, { arms: "up", brow: -0.2 * near(z1), mouth: near(z1) > 0.4 ? "frown" : "flat", lookX: -0.5 * near(z1), lookY: 0.5 * near(z1), blink: blinkAt(f, 55), tilt: 4 * near(z1) }, { basket: true }),
+        walker("buzurg", f, f2, 1.05, -1.05, { arms: "down", brow: 0.3 * near(z2), mouth: "flat", lookX: -0.4 * near(z2), lookY: 0.45 * near(z2), tilt: 7 * near(z2) * sn(f, 6), blink: blinkAt(f, 65, 9), lean: 6 }),
+        walker("ladka", f, f3, 1.7, 0.15, { arms: hop > 0.05 ? "up" : "down", amp: 1.4, brow: 0.5, mouth: hop > 0.1 ? "smile" : "flat", blink: blinkAt(f, 50, 3) }, { hop }),
       ];
     },
     branch: true,
   },
-  // 5. wide → medium close-up: the tired traveller comes down the path towards us, wipes his brow (tilt + slow blink)
+  // 5. ONE CONTINUOUS MOVE: wide in front of the tired traveller coming down the path → the camera circles round him
+  //    (downhill side) → over his shoulder, tilting down to the branch; he stops on "ruka"
   {
     a: LN("s3-musafir", 0),
     cam: (f, k) => {
       const m = musafirAt(f);
-      return { pos: add(onPath(BZ + lerp(6.5, 2.6, io(k)), 0.5), [0, lerp(1.6, 1.45, k), 0]), at: add(m, [0, lerp(1.1, 1.35, k), 0]), fov: lerp(44, 34, k) };
+      const th = PI * io(k);
+      const r = lerp(5.6, 3.4, io(k));
+      return { pos: add(m, [r * Math.sin(th) * 0.9 + lerp(0.3, -0.5, k), lerp(1.5, 2.5, k), r * Math.cos(th)]), at: mixV(add(m, [0, 1.25, 0]), add(BR_MID, [0.1, 0.15, 0]), ik(f, LN("s3-musafir", 1), STOP())), fov: lerp(42, 42, k) };
     },
-    cast: (f) => [P("musafir", musafirAt(f), MS_YAW, { ...musafirWalk(f), arms: "down", brow: 0.85, mouth: "frown", blink: 0.35 + 0.65 * blinkAt(f, 34), tilt: 3 * sn(f, 11), headUp: -0.05 })],
-    branch: true,
-  },
-  // 6. over his shoulder (back view, lower left): the camera tilts down to the branch; he stops on "ruka"
-  {
-    a: LN("s3-musafir", 1),
-    cam: (f, k) => {
-      const m = musafirAt(f);
-      return { pos: add(m, [lerp(-0.75, -0.6, k), lerp(2.25, 2.05, k), -2.3]), at: mixV(add(m, [0.2, 1.1, 2]), add(BR_MID, [0.1, 0.1, 0]), io(k)), fov: 42 };
-    },
-    cast: (f) => [P("musafir", musafirAt(f), MS_YAW, { ...musafirWalk(f), arms: "down", brow: 0.5, mouth: "flat", lookY: 0.6, headUp: -0.15 })],
+    cast: (f) => [P("musafir", musafirAt(f), MS_YAW, { ...musafirWalk(f), arms: "down", brow: f < LN("s3-musafir", 1) ? 0.85 : 0.5, mouth: f < LN("s3-musafir", 1) ? "frown" : "flat", blink: f < LN("s3-musafir", 1) ? 0.35 + 0.65 * blinkAt(f, 34) : 0, tilt: 3 * sn(f, 11), lookY: f < LN("s3-musafir", 1) ? 0 : 0.6, headUp: f < LN("s3-musafir", 1) ? -0.05 : -0.15 })],
     branch: true,
   },
   // 7. FOLLOW THE OBJECT: low beside the branch; he bends, grabs it, lifts and throws it over the wall (dust on "hata di")
@@ -264,12 +253,12 @@ const SHOTS: () => Def[] = () => [
       const m = mixV(a, b, 0.5);
       const ride = ik(f, G1(), G3() + 6);
       const base = mixV(MS, BR_MID, 0.5);
-      return { pos: add(base, [lerp(3.7, 2.4, ride), lerp(1.0, 1.5, ride), lerp(0.3, 0.6, ride)]), at: add(mixV(base, m, ride), [0, lerp(0.75, 0.25, ride), 0]), fov: 40 };
+      return { pos: add(base, [lerp(4.9, 3.9, ride), lerp(1.2, 1.8, ride), lerp(0.2, 0.7, ride)]), at: add(mixV(base, m, ride * 0.85), [0, lerp(0.7, 0.3, ride), 0]), fov: 42 };
     },
     cast: (f) => {
       const bend = ik(f, G0(), G1()) * (1 - ik(f, G2(), G2() + 8));
       const turn = ik(f, G2() - 6, G2() + 4);
-      return [P("musafir", MS, lerp(MS_YAW, PI / 2 + 0.3, turn), { arms: f > G0() + 4 && f < G3() ? "reach" : "down", lean: 30 * bend, brow: 0.4, mouth: f > G3() ? "smile" : "grit", lookY: 0.5 * bend, blink: blinkAt(f, 80) })];
+      return [P("musafir", MS, lerp(MS_YAW, PI / 2 + 0.3, turn), { arms: f > G0() + 4 && f < G3() ? "reach" : "down", lean: BEND * bend, brow: 0.4, mouth: f > G3() ? "smile" : "grit", lookY: 0.5 * bend, blink: blinkAt(f, 80) })];
     },
     branch: true,
     dust: true,
@@ -285,7 +274,7 @@ const SHOTS: () => Def[] = () => [
       const fk = T("s4-koi-nahi", 0, 0.32);
       return [
         P("musafir", musafirOn(f), 0 + PI, { walk: (f / FPS) * 4.2, amp: 0.85, arms: "down", mouth: "smile", blink: blinkAt(f, 70) }),
-        walker("bachcha", f, fk, -2.6, 0, { walk: (f / FPS) * 11, amp: 1.7, arms: "down", mouth: "smile", brow: 0.4, blink: blinkAt(f, 40, 5) }),
+        walker("bachcha", f, fk, -2.6, 0.001, { walk: (f / FPS) * 11, amp: 1.7, arms: "down", mouth: "smile", brow: 0.4, blink: blinkAt(f, 40, 5) }),
       ];
     },
     branch: true,
@@ -305,7 +294,7 @@ const SHOTS: () => Def[] = () => [
   // 11. "Aur aap…": slow push on the branch lying beyond the wall in warm light (end line)
   {
     a: LN("s6-sawaal", 0),
-    cam: (_f, k) => ({ pos: add(REST_MID, mixV([-1.9, 1.7, 1.3], [-1.3, 1.25, 0.9], k)), at: add(REST_MID, [0.15, 0.1, 0]), fov: lerp(42, 36, k) }),
+    cam: (_f, k) => ({ pos: add(REST_MID, mixV([-0.4, 2.0, 3.0], [-0.3, 1.55, 2.2], k)), at: add(REST_MID, [0, 0.05, 0]), fov: lerp(42, 36, k) }),
     branch: true,
     gold: true,
   },
@@ -333,9 +322,9 @@ const CARDS = (): CardDef[] => [
   {
     from: A("s5-hadith") + 2,
     to: LN("s5-hadith", 1) + 4,
-    arabic: ["بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ", "وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ", "فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ"],
-    translit: "Baynama rajulun yamshi bi-tareeqin, wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.",
-    tarjuma: { ur: "Ek aadmi raaste par ja raha tha, usne kaanton wali daali dekhi aur hata di. Allah ne uski qadr ki aur use bakhsh diya.", en: "A man walking on a road found a thorny branch and moved it. Allah appreciated it and forgave him." },
+    arabic: ["وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ", "فَأَخَّرَهُ فَشَكَرَ اللَّهُ لَهُ", "فَغَفَرَ لَهُ"],
+    translit: "Wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.",
+    tarjuma: { ur: "Usne raaste par kaanton wali daali payi aur use hata diya. Allah ne uski qadr ki aur use bakhsh diya.", en: "He found a thorny branch on the road and moved it. Allah appreciated it and forgave him." },
   },
 ];
 const cardAt = (f: number) => CARDS().find((c) => f >= c.from && f < c.to);
@@ -355,7 +344,7 @@ const goldK = (f: number) => ik(f, A("s5-hadith"), LN("s5-hadith", 1) + 20);
 const World: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS;
   const { def, shot } = shotAt(f);
-  const L0 = mixLight(TOON_ASR, TOON_MAGHRIB_GOLD, goldK(f));
+  const L0 = mixLight(TOON_ASR, TOON_MAGHRIB_GOLD, 0.65 * goldK(f));
   const c: V3 = [shot.at[0], 0, shot.at[2]];
   return (
     <>
@@ -367,7 +356,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <Olives3D t={t} />
       <VillageFar3D />
       <ToonClouds c={c} n={9} />
-      {def.gold && <Shafts3D beams={[0, 1, 2].map((i) => ({ from: add(on(-26, 40 + i * 6), [0, 14, 0]), to: add(musafirOn(f), [i * 1.5 - 1.5, 0, 2 + i]), r: 0.9 + i * 0.3 }))} color="#ffd8a0" opacity={0.07} />}
+      {false && def.gold && <Shafts3D beams={[0, 1, 2].map((i) => ({ from: add(on(-26, 40 + i * 6), [0, 14, 0]), to: add(musafirOn(f), [i * 1.5 - 1.5, 0, 2 + i]), r: 0.9 + i * 0.3 }))} color="#ffd8a0" opacity={0.07} />}
       <Dust3D c={[shot.at[0], 1, shot.at[2]]} t={t} r={8} n={70} size={0.025} color="#fff4d6" />
       <PostFX focus={shot.at} range={24} bloom={0.25} saturation={0.14} contrast={0.1} />
     </>
