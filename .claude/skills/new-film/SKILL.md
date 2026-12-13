@@ -134,6 +134,17 @@ in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("K
 "Gold found… then?"). `zoom` 1.2-1.6 on the face (`focus` 0..1), red `circle` or `arrow` on the mystery
 (output coordinates 0..1). Text sits on the top (default) away from faces. Check it in the contact sheet.
 
+## 3c2. Arabic card + frame thumbnail: ASK every new film (owner, 2026-12-13)
+The owner's best video (340k views) had a gold-framed cream card on a purple, rayed background with the Arabic
+text (the kalima) in big naskh, the transliteration as the bold yellow word caption under it, and a frame cut from
+that moment as the thumbnail (no extra text). So with the style question ALWAYS ask, in one short line each:
+1. "Video mein Arabic card daalun?" Offer what fits THIS film: the Hadith's key Arabic words, a kalima / dua /
+   tasbeeh the story mentions, or an ayat (an ayat = tilawat rules 3a2: real qari, never TTS). Arabic only from the
+   source text (`npm run hadith`, the Quran text), never typed from memory; harakat as in the source.
+2. "Thumbnail usi card ka frame rakhun, ya design wala?" If the card: `thumbnail.at` = a frame where the whole card
+   and its caption are on screen, no extra text, keep the design thumbnail as `-v2`.
+Wait for the answer; do not add either on your own.
+
 ## 3d. Shot list + camera settings (owner, 2026-12-04: "har second kuch ho raha ho")
 - After the voice exists, write the shot list **per clause**, not per scene: ~1.5 shots per line, a new picture every
   ~2-2.5 s. Give each shot a type: establishing (wide) / action (medium) / reaction (close-up of the LISTENER) /
@@ -189,6 +200,21 @@ npm run typecheck && npm test && npm run validate:films -- <id>
 ```
 (`npm ci` first if `tsx` is missing.)
 
+## 7b. Voice check: every clip says EXACTLY its line (owner, 2026-12-13, before frames or render)
+`ek-dubki` went out with "sallallahu alaihi" at the end of the hook and "wasallam" at the start of the next line
+(the salawat in two pieces) and half of the Instagram line ("dukhi") after "subscribe kijiye": the take was cut at
+the wrong places and nobody listened. So after every voice.yml / re-cut:
+1. Run word-times.yml (it runs `scripts/voice-check.py <id> <lang>` for ur + en and FAILS on a problem): Whisper
+   hears every clip, the check compares it with the line's script text and flags words of the next/previous line at
+   the start or end, cut-off words, a line that does not match, a stray half word after the last word, and a salawat
+   split over two clips or said a different number of times. Report: `films/<id>/voice-check-<lang>.txt`.
+2. Fix a bad cut WITHOUT a new voice call: find the real pauses in the raw take (energy, 50 ms windows) and write
+   `films/<id>/cuts-<lang>.json` by hand (`[end, start]` drops a stray word between lines), then
+   `VOICE_RAW=1 VOICE_CUTS=films/<id>/cuts-<lang>.json npm run voice -- <id> --lang <lang>` (0 calls),
+   `scripts/voice-clock.py`, commit, run word-times.yml (no recut, it would overwrite the hand cuts) again.
+3. Show the owner the heard transcript (from the report) next to the script for both languages, then the frame
+   sheet. Render only after the owner's OK.
+
 ## 8. Frame check: code every 0.25 s + eyes every 1 s (owner, 2026-12-07, replaces "one contact sheet")
 Random stills miss what happens between them (a person talking with his back to the other, two people inside each
 other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub render:
@@ -203,7 +229,7 @@ other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub 
    text on faces, OTS where both people line up on screen. Then the end + platform badge at 0.5 s for the longest
    ending (`--lang en --platform instagram --every 0.5 --from <story end s>`) and any spot you changed
    (`--frames 120,480,…`).
-Send the owner the 1 s sheets only when they ask; otherwise say what the check found and fixed.
+Always show the owner the 1 s sheet (one picture) and the voice-check transcript BEFORE the render (owner, 2026-12-13: "pehle contact sheet kyon nahi dikhai"), and render only after the OK.
 Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop), not a bug.
 
 ## 9. After the owner says OK

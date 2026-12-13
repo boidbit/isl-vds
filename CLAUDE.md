@@ -62,6 +62,12 @@ ending. Count it BEFORE the voice: ~2.3 Urdu words/s and ~2.4 English words/s in
 (lead + tail); a 50 s Short = story ≤ 46 s ≈ 90 Urdu / 85 English words. Show the owner the estimate with the script;
 after voice.yml check both timing.json totals and fix the text (never a faster voice) before building scenes.
 
+## Voice check + owner sees it first (owner, 2026-12-13)
+After every voice: word-times.yml runs `scripts/voice-check.py` (every clip word for word against the script: no
+split or doubled salawat, no stray word). Then show the owner the heard transcript and the 1 s frame sheet, and render
+only after the OK. Every new film also asks: Arabic card (kalima/Hadith/ayat, gold card like the 340k video) and its
+frame as thumbnail? Details: skill `new-film` 3c2 + 7b.
+
 ## Main branch (owner, 2026-12-04: "jo commit hoga, main mein daal")
 The default branch `claude/jolly-ramanujan-rxofi6` is **main**. Every commit a session pushes goes into main too, in
 the same turn: push the session branch, then fast-forward main (`git push origin HEAD:claude/jolly-ramanujan-rxofi6`;
