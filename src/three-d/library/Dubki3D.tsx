@@ -217,7 +217,7 @@ export const DipColumn: React.FC<{ at: V3; kind: "fire" | "jannat"; k: number; t
     () =>
       canvasTex(64, 256, (c) => {
         const g = c.createLinearGradient(0, 256, 0, 0);
-        const a = fire ? ["rgba(255,250,220,1)", "rgba(255,140,40,0.95)", "rgba(220,40,10,0.6)", "rgba(120,10,0,0)"] : ["rgba(255,255,250,1)", "rgba(255,235,170,0.95)", "rgba(255,210,140,0.5)", "rgba(255,220,180,0)"];
+        const a = fire ? ["rgba(255,170,60,0.9)", "rgba(230,80,20,0.8)", "rgba(170,25,5,0.5)", "rgba(120,10,0,0)"] : ["rgba(255,225,150,0.9)", "rgba(240,190,90,0.75)", "rgba(220,170,100,0.4)", "rgba(255,220,180,0)"];
         g.addColorStop(0, a[0]);
         g.addColorStop(0.3, a[1]);
         g.addColorStop(0.7, a[2]);
@@ -238,10 +238,10 @@ export const DipColumn: React.FC<{ at: V3; kind: "fire" | "jannat"; k: number; t
       {[1.3, 0.9].map((r, i) => (
         <mesh key={i} position={[0, h / 2, 0]} rotation={[0, t * (i ? -2 : 1.5), 0]}>
           <cylinderGeometry args={[r * (1 - 0.25 * k), r, h, 32, 1, true]} />
-          <meshBasicMaterial map={tex} transparent opacity={Math.min(0.85, k * 1.2) * (i ? 1 : 0.7)} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} toneMapped={false} />
+          <meshBasicMaterial map={tex} transparent opacity={Math.min(0.42, k * 0.6) * (i ? 1 : 0.6)} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} toneMapped={false} />
         </mesh>
       ))}
-      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff6a20" : "#fff0c0"} intensity={70 * k} distance={16} decay={1.6} />
+      <pointLight position={[0, 1.5, 0]} color={fire ? "#ff6a20" : "#fff0c0"} intensity={28 * k} distance={14} decay={1.6} />
     </group>
   );
 };

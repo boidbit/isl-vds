@@ -478,10 +478,10 @@ const Column2D: React.FC<{ f: number; who: "rich" | "poor"; k: number }> = ({ f,
   const w = p.s * 0.75 * (0.6 + 0.5 * k);
   const id = `col-${who}`;
   return (
-    <g style={{ mixBlendMode: "screen" }} opacity={Math.min(0.75, k * 1.2)}>
+    <g style={{ mixBlendMode: "screen" }} opacity={Math.min(0.4, k * 0.6)}>
       <defs>
         <linearGradient id={id} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor={fire ? "#fff4d0" : "#ffffff"} />
+          <stop offset="0" stopColor={fire ? "#ffb060" : "#ffe6a0"} />
           <stop offset="0.35" stopColor={fire ? "#ff9a30" : "#ffe8a8"} />
           <stop offset="1" stopColor={fire ? "#c02008" : "#ffd890"} stopOpacity={0} />
         </linearGradient>
