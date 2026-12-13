@@ -902,7 +902,7 @@ export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number
           <Diamond x="calc(100% - 58px)" y="calc(100% - 58px)" />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30 }}>
             {c.arabic.map((a, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 92, lineHeight: 1.5, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)", opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)) }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 118, lineHeight: 1.4, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)", opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)) }}>
                 {a}
               </div>
             ))}
