@@ -1,0 +1,333 @@
+// Style sample (owner, 2026-12-13): a 5 s "epic" look test in hybrid 3D, built on the Badshah kahan hain hall.
+// A king's gold crown falls in front of the empty thrones, hits the basalt floor and settles. The epic grammar:
+//  - speed ramp: real speed while it falls, 0.12x slow motion at the hit (sparks, dust and embers hang in the air),
+//    then snap back to real speed for the bounce and the wobble;
+//  - backlight: a bright high window behind the thrones with god rays towards the lens, cold moon beam vs warm fire;
+//  - grade: muted colour, heavy contrast, teal shadows / warm highlights, vignette, moving film grain;
+//  - camera: low heroic angle near the floor, slow push in with a slight roll, a small shake on the hit.
+// Original shot: no character, logo or frame copied from any film. Nothing depicts Allah, angels or a Prophet.
+// Everything is driven by the frame number (seeded random only).
+
+import React, { useEffect, useMemo } from "react";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useFrame, useThree } from "@react-three/fiber";
+import * as PP from "postprocessing";
+import * as THREE from "three";
+import { CameraRig, hash2, mixV, type Shot, type V3 } from "./library/World3D";
+import { CROWN_FLOOR, DustBurst, GoldCrown, KingsHall } from "./library/Badshah3D";
+import { useAmiriQuran } from "../two-d/film/Tilawat";
+
+const FPS = 30;
+export const EPIC_SAMPLE_FRAMES = 150;
+const VW = 1080;
+const VH = 1920;
+
+// ------------------------------------------------------------------ speed ramp (real seconds -> story seconds)
+const smooth = (k: number) => k * k * (3 - 2 * k);
+const SLOW = 0.12;
+const speed = (r: number) => {
+  if (r < 1.05) return 1;
+  if (r < 1.25) return 1 + (SLOW - 1) * smooth((r - 1.05) / 0.2);
+  if (r < 3.6) return SLOW;
+  if (r < 3.9) return SLOW + (1 - SLOW) * smooth((r - 3.6) / 0.3);
+  return 1;
+};
+/** Story time for each frame (the integral of the speed ramp). */
+const TAU: number[] = (() => {
+  const out: number[] = [0];
+  let tau = 0;
+  const sub = 20;
+  for (let f = 1; f <= EPIC_SAMPLE_FRAMES; f++) {
+    for (let i = 0; i < sub; i++) tau += speed((f - 1 + (i + 0.5) / sub) / FPS) / (FPS * sub);
+    out.push(tau);
+  }
+  return out;
+})();
+
+// ------------------------------------------------------------------ the crown's motion (story time)
+const G = 9.8;
+const S = 0.42; // crown scale (the crown model is 2 m wide)
+const DROP = 6.8; // fall height (m)
+const HIT = Math.sqrt((2 * DROP) / G); // story time of the first contact
+const LAND_TILT = 0.75;
+const REST_TILT = 0.3;
+const SPOT: V3 = [CROWN_FLOOR[0], 0, CROWN_FLOOR[2]];
+/** Real frame of the first contact (for sound and shake). */
+const HIT_FRAME = TAU.findIndex((t) => t >= HIT);
+const bounceH = (d: number) => {
+  const v1 = 1.9;
+  const t1 = (2 * v1) / G;
+  if (d < t1) return v1 * d - 0.5 * G * d * d;
+  const v2 = 0.55;
+  const t2 = (2 * v2) / G;
+  const e = d - t1;
+  if (e < t2) return v2 * e - 0.5 * G * e * e;
+  return 0;
+};
+const SECOND_CONTACT = HIT + (2 * 1.9) / G;
+const crownPose = (tau: number) => {
+  if (tau < HIT) {
+    const y = DROP - 0.5 * G * tau * tau;
+    const rest = S * (Math.sin(LAND_TILT) + 0.06);
+    return { pos: [SPOT[0] - 0.25 * (HIT - tau), rest + y, SPOT[2] + 0.15 * (HIT - tau)] as V3, tilt: LAND_TILT + 2.7 * (HIT - tau), yaw: 1.4 * tau, roll: 0.35 * (HIT - tau) };
+  }
+  const d = tau - HIT;
+  const tilt = REST_TILT + (LAND_TILT - REST_TILT) * Math.exp(-3.2 * d) * Math.cos(9 * d);
+  const y = S * (Math.abs(Math.sin(tilt)) + 0.06) + bounceH(d);
+  const slide = 0.35 * (1 - Math.exp(-2.5 * d));
+  return { pos: [SPOT[0] + slide * 0.6, y, SPOT[2] + slide * 0.5] as V3, tilt, yaw: 1.4 * HIT + 2.4 * (1 - Math.exp(-1.6 * d)), roll: 0 };
+};
+
+// ------------------------------------------------------------------ sparks, chips, embers, shock ring
+const SPARKS = 90;
+const Sparks: React.FC<{ tau: number }> = ({ tau }) => {
+  const im = useMemo(
+    () =>
+      new THREE.InstancedMesh(
+        new THREE.BoxGeometry(0.012, 0.012, 1),
+        new THREE.MeshBasicMaterial({ color: "#ffb040", transparent: true, opacity: 1, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }),
+        SPARKS,
+      ),
+    [],
+  );
+  const ob = useMemo(() => new THREE.Object3D(), []);
+  const d = tau - HIT;
+  im.visible = d > 0 && d < 0.9;
+  if (!im.visible) return <primitive object={im} />;
+  for (let i = 0; i < SPARKS; i++) {
+    const a = hash2(i, 7) * Math.PI * 2;
+    const out = 2.5 + hash2(i, 8) * 5.5;
+    const up = 1.5 + hash2(i, 9) * 4.5;
+    const life = 0.35 + hash2(i, 10) * 0.5;
+    const v = new THREE.Vector3(Math.cos(a) * out, up, Math.sin(a) * out * 0.8);
+    const p = new THREE.Vector3(SPOT[0] + v.x * d, Math.max(0.02, 0.08 + v.y * d - 0.5 * G * d * d), SPOT[2] + v.z * d);
+    const vel = new THREE.Vector3(v.x, v.y - G * d, v.z);
+    const len = Math.min(0.5, 0.05 + vel.length() * 0.035) * (d < life ? 1 : 0);
+    ob.position.copy(p);
+    ob.lookAt(p.clone().add(vel));
+    ob.scale.set(1, 1, Math.max(0.0001, len));
+    ob.updateMatrix();
+    im.setMatrixAt(i, ob.matrix);
+  }
+  im.instanceMatrix.needsUpdate = true;
+  (im.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - d / 0.85);
+  return <primitive object={im} />;
+};
+
+const CHIPS = 26;
+const Chips: React.FC<{ tau: number }> = ({ tau }) => {
+  const im = useMemo(() => new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.035, 0), new THREE.MeshStandardMaterial({ color: "#2a2426", roughness: 0.6, metalness: 0.2 }), CHIPS), []);
+  const ob = useMemo(() => new THREE.Object3D(), []);
+  const d = Math.max(0, tau - HIT);
+  im.visible = tau > HIT;
+  for (let i = 0; i < CHIPS; i++) {
+    const a = hash2(i, 21) * Math.PI * 2;
+    const out = 0.8 + hash2(i, 22) * 2.2;
+    const up = 1 + hash2(i, 23) * 2.6;
+    const tFly = (2 * up) / G;
+    const dd = Math.min(d, tFly);
+    const skid = Math.max(0, d - tFly) * 0.3;
+    ob.position.set(SPOT[0] + Math.cos(a) * out * (dd + skid * (1 - Math.exp(-d))), 0.03 + Math.max(0, up * dd - 0.5 * G * dd * dd), SPOT[2] + Math.sin(a) * out * (dd + skid));
+    ob.rotation.set(d * 9 * hash2(i, 24), d * 7, 0);
+    ob.scale.setScalar(0.6 + hash2(i, 25) * 1.2);
+    ob.updateMatrix();
+    im.setMatrixAt(i, ob.matrix);
+  }
+  im.instanceMatrix.needsUpdate = true;
+  return <primitive object={im} />;
+};
+
+const EMBERS = 260;
+const Embers: React.FC<{ tau: number }> = ({ tau }) => {
+  const im = useMemo(
+    () =>
+      new THREE.InstancedMesh(
+        new THREE.SphereGeometry(0.018, 6, 4),
+        new THREE.MeshBasicMaterial({ color: "#ff8a30", transparent: true, opacity: 0.9, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }),
+        EMBERS,
+      ),
+    [],
+  );
+  const ob = useMemo(() => new THREE.Object3D(), []);
+  for (let i = 0; i < EMBERS; i++) {
+    const x0 = (hash2(i, 31) - 0.5) * 16;
+    const z0 = -4 - hash2(i, 32) * 15;
+    const rise = 0.35 + hash2(i, 33) * 0.7;
+    const h = (hash2(i, 34) * 9 + tau * rise) % 9;
+    const sw = Math.sin(tau * (1.2 + hash2(i, 35)) + i) * 0.35;
+    ob.position.set(x0 + sw + tau * 0.25, 0.2 + h, z0 + Math.cos(tau * 0.9 + i) * 0.25);
+    ob.scale.setScalar((0.5 + hash2(i, 36) * 1.3) * Math.sin(Math.PI * (h / 9)));
+    ob.updateMatrix();
+    im.setMatrixAt(i, ob.matrix);
+  }
+  im.instanceMatrix.needsUpdate = true;
+  return <primitive object={im} />;
+};
+
+const ShockRing: React.FC<{ tau: number }> = ({ tau }) => {
+  const d = tau - HIT;
+  if (d <= 0 || d > 0.9) return null;
+  const k = 1 - Math.pow(1 - d / 0.9, 2.2);
+  return (
+    <mesh position={[SPOT[0], 0.03, SPOT[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.3 + 3.4 * k, 0.3 + 3.4 * k, 1]}>
+      <ringGeometry args={[0.82, 1, 64]} />
+      <meshBasicMaterial color="#c8b090" transparent opacity={0.45 * (1 - k)} depthWrite={false} />
+    </mesh>
+  );
+};
+
+/** The high window behind the thrones: the backlight and the god-ray source. */
+const useSun = () =>
+  useMemo(() => {
+    const m = new THREE.Mesh(
+      new THREE.CircleGeometry(1.5, 48),
+      new THREE.MeshBasicMaterial({ color: "#fff2d8", transparent: true, depthWrite: false, toneMapped: false }),
+    );
+    m.position.set(-0.6, 12.2, -19.5);
+    return m;
+  }, []);
+
+// ------------------------------------------------------------------ post stack (epic grade)
+const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
+  const { gl, scene, camera } = useThree();
+  const fx = useMemo(() => {
+    const composer = new PP.EffectComposer(gl, { frameBufferType: THREE.HalfFloatType });
+    composer.addPass(new PP.RenderPass(scene, camera));
+    const dof = new PP.DepthOfFieldEffect(camera, { worldFocusRange: 2.2, bokehScale: 4.2, resolutionScale: 0.5 });
+    dof.target = new THREE.Vector3();
+    const rays = new PP.GodRaysEffect(camera, sun, { samples: 80, density: 0.97, decay: 0.95, weight: 0.55, exposure: 0.62, clampMax: 1, blur: true, resolutionScale: 0.5 });
+    const bloom = new PP.BloomEffect({ intensity: 1.1, luminanceThreshold: 0.55, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.8 });
+    const tone = new PP.ToneMappingEffect({ mode: PP.ToneMappingMode.ACES_FILMIC });
+    const hue = new PP.HueSaturationEffect({ saturation: -0.38 });
+    const bc = new PP.BrightnessContrastEffect({ brightness: -0.03, contrast: 0.32 });
+    const vig = new PP.VignetteEffect({ offset: 0.28, darkness: 0.72 });
+    const ca = new PP.ChromaticAberrationEffect({ offset: new THREE.Vector2(0.0011, 0.0007), radialModulation: true, modulationOffset: 0.3 });
+    composer.addPass(new PP.EffectPass(camera, dof));
+    composer.addPass(new PP.EffectPass(camera, rays));
+    composer.addPass(new PP.EffectPass(camera, bloom, tone, hue, bc, vig));
+    composer.addPass(new PP.EffectPass(camera, ca));
+    composer.addPass(new PP.EffectPass(camera, new PP.SMAAEffect()));
+    return { composer, dof };
+  }, [gl, scene, camera, sun]);
+  useEffect(() => () => fx.composer.dispose(), [fx]);
+  const size = gl.getSize(new THREE.Vector2());
+  fx.composer.setSize(size.x, size.y, false);
+  fx.dof.target!.set(...focus);
+  gl.toneMappingExposure = 1.0;
+  useFrame(() => {
+    fx.composer.render();
+  }, 1);
+  return null;
+};
+
+// ------------------------------------------------------------------ camera (real time, with a hit shake)
+const CAM_A: Shot = { pos: [1.5, 0.3, -3.8], at: [0.1, 2.0, -10.5], fov: 54, roll: -4 };
+const CAM_B: Shot = { pos: [0.55, 0.26, -6.1], at: [0.25, 1.35, -10.5], fov: 46, roll: 2 };
+const camAt = (f: number, tau: number): Shot => {
+  const k = smooth(Math.min(1, f / (EPIC_SAMPLE_FRAMES - 1)));
+  const d = tau - HIT;
+  const sh = d > 0 ? 0.05 * Math.exp(-4 * d) : 0;
+  const shake: V3 = [Math.sin(tau * 71) * sh, Math.sin(tau * 53 + 1) * sh, 0];
+  const pos = mixV(CAM_A.pos, CAM_B.pos, k);
+  return { pos: [pos[0] + shake[0], pos[1] + shake[1], pos[2]], at: mixV(CAM_A.at, CAM_B.at, k), fov: CAM_A.fov! + (CAM_B.fov! - CAM_A.fov!) * k, roll: CAM_A.roll! + (CAM_B.roll! - CAM_A.roll!) * k };
+};
+
+const World: React.FC<{ f: number }> = ({ f }) => {
+  const tau = TAU[Math.min(f, TAU.length - 1)];
+  const sun = useSun();
+  const c = crownPose(tau);
+  const shot = camAt(f, tau);
+  const lift = Math.max(0, c.pos[1] - 0.5);
+  return (
+    <>
+      <CameraRig shot={shot} />
+      <KingsHall t={tau} life={0.42} cold={0.55} spot={SPOT} />
+      <fog attach="fog" args={["#0a0c12", 9, 36]} />
+      <primitive object={sun} />
+      {/* the backlight: a hard rim from the window down onto the floor in front of the thrones */}
+      <directionalLight position={[-0.6, 12.2, -19.5]} intensity={2.2} color="#ffe6c0" />
+      <pointLight position={[SPOT[0], 0.5, SPOT[2] - 1.2]} intensity={tau > HIT ? 9 * Math.exp(-5 * (tau - HIT)) : 0} color="#ffa040" distance={6} decay={2} />
+      <group position={c.pos} rotation={new THREE.Euler(c.tilt, c.yaw, c.roll, "YXZ")} scale={S}>
+        <GoldCrown glow={0.35} />
+      </group>
+      {/* contact shadow that sharpens as the crown comes down */}
+      <mesh position={[c.pos[0], 0.015, c.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.55 + lift * 0.1, 0.4 + lift * 0.08, 1]}>
+        <circleGeometry args={[1, 32]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.55 / (1 + lift)} depthWrite={false} />
+      </mesh>
+      <DustBurst at={SPOT} k={(tau - HIT) / 1.7} s={1.25} />
+      <ShockRing tau={tau} />
+      <Sparks tau={tau} />
+      <Chips tau={tau} />
+      <Embers tau={tau} />
+      <EpicFX sun={sun} focus={c.pos} />
+    </>
+  );
+};
+
+// ------------------------------------------------------------------ 2D layers on top: tint, grain, title
+const Grade: React.FC<{ f: number }> = ({ f }) => (
+  <>
+    {/* teal shadows, warm top light */}
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,170,90,0.20) 0%, rgba(20,60,72,0.0) 45%, rgba(8,48,60,0.38) 100%)", mixBlendMode: "soft-light" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
+    {/* moving film grain */}
+    <AbsoluteFill style={{ opacity: 0.16, mixBlendMode: "overlay" }}>
+      <svg width={VW} height={VH}>
+        <filter id={`grain-${f}`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f + 1} stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width={VW} height={VH} filter={`url(#grain-${f})`} />
+      </svg>
+    </AbsoluteFill>
+  </>
+);
+
+const Title: React.FC<{ f: number }> = ({ f }) => {
+  const o = interpolate(f, [118, 134], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const y = interpolate(f, [118, 149], [14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300, opacity: o, transform: `translateY(${y}px)` }}>
+      <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 64, color: "#f0d8a0", direction: "rtl", textShadow: "0 0 24px rgba(255,190,90,0.55)" }}>أَيْنَ مُلُوكُ الأَرْضِ</div>
+      <div style={{ marginTop: 18, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 50, letterSpacing: 10, color: "#e8dcc4", textTransform: "uppercase", textShadow: "0 2px 18px rgba(0,0,0,0.8)" }}>
+        Kahan hain
+      </div>
+      <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 50, letterSpacing: 10, color: "#e8dcc4", textTransform: "uppercase", textShadow: "0 2px 18px rgba(0,0,0,0.8)" }}>
+        zameen ke badshah?
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const sfx = (file: string, from: number, volume: number, dur = 5) => (
+  <Sequence key={`${file}-${from}`} from={Math.max(0, from)} durationInFrames={Math.round(dur * FPS)}>
+    <Audio src={staticFile(file)} volume={volume} />
+  </Sequence>
+);
+
+export const EpicCrownSample: React.FC = () => {
+  const f = useCurrentFrame();
+  useAmiriQuran();
+  const second = TAU.findIndex((t) => t >= SECOND_CONTACT);
+  const fadeIn = interpolate(f, [0, 8], [1, 0], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ background: "#05060a" }}>
+      {sfx("sfx/real/rumble.mp3", 0, 0.35, 5)}
+      {sfx("sfx/whoosh.wav", 4, 0.5, 2)}
+      {sfx("sfx/slowmo.wav", 30, 0.55, 3)}
+      {sfx("sfx/real/crown-clink.mp3", HIT_FRAME, 0.9, 3)}
+      {sfx("sfx/real/boom.mp3", HIT_FRAME, 0.6, 4)}
+      {second > 0 && sfx("sfx/real/crown-clink.mp3", second, 0.45, 3)}
+      <AbsoluteFill>
+        <ThreeCanvas width={VW} height={VH} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 50, near: 0.05, far: 1500, position: [0, 2, 8] }}>
+          <World f={f} />
+        </ThreeCanvas>
+      </AbsoluteFill>
+      <Grade f={f} />
+      <Title f={f} />
+      <AbsoluteFill style={{ background: "#000", opacity: fadeIn }} />
+    </AbsoluteFill>
+  );
+};

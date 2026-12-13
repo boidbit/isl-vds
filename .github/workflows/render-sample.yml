@@ -1,0 +1,62 @@
+# Render any short test/sample composition (e.g. sample-epic-crown) to an MP4 + a few stills, for a session
+# without a local browser. Frames are split over 5 machines, joined, and published to the release "sample-<comp>".
+name: Render sample
+on:
+  workflow_dispatch:
+    inputs:
+      comp: { description: "Composition id", required: true, default: sample-epic-crown }
+      stills: { description: "Still times in seconds, space separated", default: "0.8 1.6 2.6 4.8" }
+
+permissions:
+  contents: write
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix: { part: [0, 1, 2, 3, 4] }
+    env:
+      COMP: ${{ inputs.comp }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Render part ${{ matrix.part }}
+        run: |
+          TOTAL=$(npx remotion compositions src/index.ts --gl=swangle 2>/dev/null | awk -v id="$COMP" '$1 == id { print $4 }')
+          echo "total frames: $TOTAL"
+          N=5; I=${{ matrix.part }}
+          A=$(( TOTAL * I / N )); B=$(( TOTAL * (I + 1) / N - 1 ))
+          mkdir -p parts
+          npx remotion render src/index.ts "$COMP" "parts/p$I.mkv" --frames=$A-$B --codec=h264-mkv --audio-codec=pcm-16 --crf=16 --gl=swangle --timeout=300000
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: parts/*.mkv, retention-days: 3 }
+
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    env:
+      COMP: ${{ inputs.comp }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, merge-multiple: true }
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Join, encode, stills
+        run: |
+          mkdir -p out
+          for i in 0 1 2 3 4; do echo "file '$PWD/parts/p$i.mkv'"; done > list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "out/$COMP.mp4"
+          n=1
+          for s in ${{ inputs.stills }}; do
+            ffmpeg -loglevel error -y -ss "$s" -i "out/$COMP.mp4" -frames:v 1 -q:v 2 "out/$COMP-still-$n.jpg"; n=$((n+1))
+          done
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$COMP.mp4"
+      - name: Publish to release sample-<comp>
+        run: |
+          TAG="sample-$COMP"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Sample: $COMP" --notes "Style sample render of the composition $COMP." --latest=false
+          gh release upload "$TAG" out/* --clobber
