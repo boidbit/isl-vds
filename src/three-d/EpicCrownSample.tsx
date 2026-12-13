@@ -15,7 +15,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as PP from "postprocessing";
 import * as THREE from "three";
 import { CameraRig, hash2, mixV, type Shot, type V3 } from "./library/World3D";
-import { CROWN_FLOOR, DustBurst, GoldCrown, KingsHall } from "./library/Badshah3D";
+import { CROWN_FLOOR, GoldCrown, KingsHall } from "./library/Badshah3D";
 import { useAmiriQuran } from "../two-d/film/Tilawat";
 
 const FPS = 30;
@@ -75,18 +75,18 @@ const crownPose = (tau: number) => {
   const d = tau - HIT;
   const tilt = REST_TILT + (LAND_TILT - REST_TILT) * Math.exp(-3.2 * d) * Math.cos(9 * d);
   const y = S * (Math.abs(Math.sin(tilt)) + 0.06) + bounceH(d);
-  const slide = 0.35 * (1 - Math.exp(-2.5 * d));
-  return { pos: [SPOT[0] + slide * 0.6, y, SPOT[2] + slide * 0.5] as V3, tilt, yaw: 1.4 * HIT + 2.4 * (1 - Math.exp(-1.6 * d)), roll: 0 };
+  const slide = 0.3 * (1 - Math.exp(-2.5 * d));
+  return { pos: [SPOT[0] + slide * 0.8, y, SPOT[2] + slide * 0.2] as V3, tilt, yaw: 1.4 * HIT + 2.4 * (1 - Math.exp(-1.6 * d)), roll: 0 };
 };
 
 // ------------------------------------------------------------------ sparks, chips, embers, shock ring
-const SPARKS = 90;
+const SPARKS = 55;
 const Sparks: React.FC<{ tau: number }> = ({ tau }) => {
   const im = useMemo(
     () =>
       new THREE.InstancedMesh(
-        new THREE.BoxGeometry(0.012, 0.012, 1),
-        new THREE.MeshBasicMaterial({ color: "#ffb040", transparent: true, opacity: 1, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }),
+        new THREE.BoxGeometry(0.0055, 0.0055, 1),
+        new THREE.MeshBasicMaterial({ color: "#ffd890", transparent: true, opacity: 1, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }),
         SPARKS,
       ),
     [],
@@ -99,11 +99,11 @@ const Sparks: React.FC<{ tau: number }> = ({ tau }) => {
     const a = hash2(i, 7) * Math.PI * 2;
     const out = 2.5 + hash2(i, 8) * 5.5;
     const up = 1.5 + hash2(i, 9) * 4.5;
-    const life = 0.35 + hash2(i, 10) * 0.5;
+    const life = 0.22 + hash2(i, 10) * 0.4;
     const v = new THREE.Vector3(Math.cos(a) * out, up, Math.sin(a) * out * 0.8);
     const p = new THREE.Vector3(SPOT[0] + v.x * d, Math.max(0.02, 0.08 + v.y * d - 0.5 * G * d * d), SPOT[2] + v.z * d);
     const vel = new THREE.Vector3(v.x, v.y - G * d, v.z);
-    const len = Math.min(0.5, 0.05 + vel.length() * 0.035) * (d < life ? 1 : 0);
+    const len = Math.min(0.24, 0.03 + vel.length() * 0.02) * (d < life ? 1 : 0);
     ob.position.copy(p);
     ob.lookAt(p.clone().add(vel));
     ob.scale.set(1, 1, Math.max(0.0001, len));
@@ -111,7 +111,7 @@ const Sparks: React.FC<{ tau: number }> = ({ tau }) => {
     im.setMatrixAt(i, ob.matrix);
   }
   im.instanceMatrix.needsUpdate = true;
-  (im.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - d / 0.85);
+  (im.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - d / 0.65);
   return <primitive object={im} />;
 };
 
@@ -165,6 +165,44 @@ const Embers: React.FC<{ tau: number }> = ({ tau }) => {
   return <primitive object={im} />;
 };
 
+const puffTex = () => {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 128;
+  const c = cv.getContext("2d")!;
+  const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,255,255,0.9)");
+  g.addColorStop(0.45, "rgba(255,255,255,0.35)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(cv);
+};
+const PUFFS = 70;
+/** Soft billowing dust from the hit: camera-facing puffs that roll outward along the floor and slowly rise. */
+const SoftDust: React.FC<{ tau: number }> = ({ tau }) => {
+  const tex = useMemo(puffTex, []);
+  const d = tau - HIT;
+  if (d <= 0 || d > 2.6) return null;
+  return (
+    <group>
+      {Array.from({ length: PUFFS }, (_, i) => {
+        const a = hash2(i, 61) * Math.PI * 2;
+        const sp = 0.7 + hash2(i, 62) * 1.6;
+        const k = 1 - Math.exp(-2.2 * d * (0.7 + hash2(i, 63)));
+        const r = 0.15 + sp * k;
+        const y = 0.12 + (0.15 + hash2(i, 64) * 0.7) * k + d * 0.08;
+        const size = 0.25 + 1.1 * k * (0.6 + hash2(i, 65));
+        const o = 0.3 * Math.min(1, d * 8) * Math.max(0, 1 - d / 2.6) * (0.5 + hash2(i, 66) * 0.5);
+        return (
+          <sprite key={i} position={[SPOT[0] + Math.cos(a) * r, y, SPOT[2] + Math.sin(a) * r * 0.7]} scale={[size, size * 0.8, 1]}>
+            <spriteMaterial map={tex} color={hash2(i, 67) > 0.5 ? "#a89884" : "#7d7266"} transparent opacity={o} depthWrite={false} rotation={hash2(i, 68) * 6} />
+          </sprite>
+        );
+      })}
+    </group>
+  );
+};
+
 const ShockRing: React.FC<{ tau: number }> = ({ tau }) => {
   const d = tau - HIT;
   if (d <= 0 || d > 0.9) return null;
@@ -180,11 +218,17 @@ const ShockRing: React.FC<{ tau: number }> = ({ tau }) => {
 /** The high window behind the thrones: the backlight and the god-ray source. */
 const useSun = () =>
   useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-0.55, -1.6);
+    shape.lineTo(0.55, -1.6);
+    shape.lineTo(0.55, 0.9);
+    shape.absarc(0, 0.9, 0.55, 0, Math.PI, false);
+    shape.lineTo(-0.55, -1.6);
     const m = new THREE.Mesh(
-      new THREE.CircleGeometry(1.5, 48),
-      new THREE.MeshBasicMaterial({ color: "#fff2d8", transparent: true, depthWrite: false, toneMapped: false }),
+      new THREE.ShapeGeometry(shape, 24),
+      new THREE.MeshBasicMaterial({ color: "#ffe9c4", transparent: true, depthWrite: false, toneMapped: false }),
     );
-    m.position.set(-0.6, 12.2, -19.5);
+    m.position.set(0, 5.4, -19.45);
     return m;
   }, []);
 
@@ -196,11 +240,11 @@ const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
     composer.addPass(new PP.RenderPass(scene, camera));
     const dof = new PP.DepthOfFieldEffect(camera, { worldFocusRange: 2.2, bokehScale: 4.2, resolutionScale: 0.5 });
     dof.target = new THREE.Vector3();
-    const rays = new PP.GodRaysEffect(camera, sun, { samples: 80, density: 0.97, decay: 0.95, weight: 0.55, exposure: 0.62, clampMax: 1, blur: true, resolutionScale: 0.5 });
-    const bloom = new PP.BloomEffect({ intensity: 1.1, luminanceThreshold: 0.55, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.8 });
+    const rays = new PP.GodRaysEffect(camera, sun, { samples: 90, density: 0.96, decay: 0.94, weight: 0.42, exposure: 0.5, clampMax: 1, blur: true, resolutionScale: 0.5 });
+    const bloom = new PP.BloomEffect({ intensity: 0.8, luminanceThreshold: 0.78, luminanceSmoothing: 0.2, mipmapBlur: true, radius: 0.8 });
     const tone = new PP.ToneMappingEffect({ mode: PP.ToneMappingMode.ACES_FILMIC });
-    const hue = new PP.HueSaturationEffect({ saturation: -0.38 });
-    const bc = new PP.BrightnessContrastEffect({ brightness: -0.03, contrast: 0.32 });
+    const hue = new PP.HueSaturationEffect({ saturation: -0.5 });
+    const bc = new PP.BrightnessContrastEffect({ brightness: -0.05, contrast: 0.4 });
     const vig = new PP.VignetteEffect({ offset: 0.28, darkness: 0.72 });
     const ca = new PP.ChromaticAberrationEffect({ offset: new THREE.Vector2(0.0011, 0.0007), radialModulation: true, modulationOffset: 0.3 });
     composer.addPass(new PP.EffectPass(camera, dof));
@@ -223,7 +267,7 @@ const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
 
 // ------------------------------------------------------------------ camera (real time, with a hit shake)
 const CAM_A: Shot = { pos: [1.5, 0.3, -3.8], at: [0.1, 2.0, -10.5], fov: 54, roll: -4 };
-const CAM_B: Shot = { pos: [0.55, 0.26, -6.1], at: [0.25, 1.35, -10.5], fov: 46, roll: 2 };
+const CAM_B: Shot = { pos: [0.6, 0.3, -5.4], at: [0.25, 1.55, -10.5], fov: 48, roll: 2 };
 const camAt = (f: number, tau: number): Shot => {
   const k = smooth(Math.min(1, f / (EPIC_SAMPLE_FRAMES - 1)));
   const d = tau - HIT;
@@ -243,10 +287,10 @@ const World: React.FC<{ f: number }> = ({ f }) => {
     <>
       <CameraRig shot={shot} />
       <KingsHall t={tau} life={0.42} cold={0.55} spot={SPOT} />
-      <fog attach="fog" args={["#0a0c12", 9, 36]} />
+      <fog attach="fog" args={["#07080c", 15, 48]} />
       <primitive object={sun} />
       {/* the backlight: a hard rim from the window down onto the floor in front of the thrones */}
-      <directionalLight position={[-0.6, 12.2, -19.5]} intensity={2.2} color="#ffe6c0" />
+      <directionalLight position={[0, 6, -19]} intensity={2.4} color="#ffe2b8" />
       <pointLight position={[SPOT[0], 0.5, SPOT[2] - 1.2]} intensity={tau > HIT ? 9 * Math.exp(-5 * (tau - HIT)) : 0} color="#ffa040" distance={6} decay={2} />
       <group position={c.pos} rotation={new THREE.Euler(c.tilt, c.yaw, c.roll, "YXZ")} scale={S}>
         <GoldCrown glow={0.35} />
@@ -256,7 +300,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         <circleGeometry args={[1, 32]} />
         <meshBasicMaterial color="#000000" transparent opacity={0.55 / (1 + lift)} depthWrite={false} />
       </mesh>
-      <DustBurst at={SPOT} k={(tau - HIT) / 1.7} s={1.25} />
+      <SoftDust tau={tau} />
       <ShockRing tau={tau} />
       <Sparks tau={tau} />
       <Chips tau={tau} />
