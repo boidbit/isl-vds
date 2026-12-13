@@ -29,3 +29,9 @@ Hook 2, open loop 2, heart 1 (ek musafir, hadith mein sirf itna hi hai), twist 1
 
 ## Length estimate
 ~85 words (Arabic mila kar) + 8 scenes ≈ 46 s story + 4 s ending ≈ 50 s. Tight hai; zarurat ho to 1.5 min wala format.
+
+## v2 (length fix, 2026-12-13): the first take was ~61 s (limit 50 s)
+- s2#1 -> "Sab bachkar nikal jaate… koi aur hata dega." / "Everyone stepped around it… someone else will move it."
+- s4 -> "Kisi ne nahi dekha… lekin Rasoolullah ﷺ ne bataya:" / "No one saw him… but the Messenger of Allah ﷺ told us:"
+- Arabic: only the main part: وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ، فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ
+- Endings shortened (~3 s each).
