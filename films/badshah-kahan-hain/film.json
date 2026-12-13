@@ -1,0 +1,293 @@
+{
+  "id": "badshah-kahan-hain",
+  "title": "Badshah Kahan Hain?",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 7382 https://sunnah.com/bukhari:7382"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, grave, majestic, natural unhurried pace; the first question a hushed echoing whisper, then a low gripping question, proud and heavy for the kings and their armies, a sudden quiet fall at 'mitti mein', awe and reverence for the Hadith lines, slow and immense for the earth and the heavens, the words 'Main hoon Badshah' full of majesty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic voice: deep, grave, majestic, natural unhurried pace; the first question a hushed echoing whisper, then a low gripping question, proud and heavy for the kings and their armies, a sudden quiet fall at 'into the dust', awe and reverence for the Hadith lines, slow and immense for the earth and the heavens, the words 'I am the King' full of majesty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.1
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Kahan hain badshah?",
+      "en": "Where are the kings?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi Hadith kahaniyon ke liye subscribe kijiye.",
+      "voiceText": "ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Subscribe for more stories from the Hadith."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost apne ohde par naaz karta hai, use bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त अपने ओहदे पर नाज़ करता है, उसे भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend proud of his status, and follow."
+      },
+      "style": "warm"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon se share kijiye, aur page follow karein.",
+      "voiceText": "घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share it with your family, and follow the page."
+      },
+      "style": "warm"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Ek din ek sawal poocha jayega… jiska jawab koi badshah nahi dega? 👑",
+      "alts": [
+        "Sone ke takht, hazaaron ke lashkar… phir kahan gaye saare badshah?",
+        "Duniya ke saare badshah… aur sirf ek sawal. Aakhir tak dekhna"
+      ],
+      "description": "Duniya mein bade-bade badshah aaye, sone ke takht aur hazaaron ke lashkar ke saath. Har ek ko laga zameen uski hai… lekin Qayamat ke din ek sawal poocha jayega…\n\n💬 Aur aap… kis cheez par itrate hain?\n\n📖 Reference: Sahih al-Bukhari 7382 https://sunnah.com/bukhari:7382 · Rasoolullah ﷺ ne bataya ki Qayamat ke din Allah zameen ko mutthi mein le lega aur aasman ko apne daahine haath mein lapet dega, phir farmayega: Main Badshah hoon, kahan hain zameen ke badshah?\n🎨 Badshahon ke darbar aur takht sirf tasawwur (imagination) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Qayamat",
+        "#AllahKiAzmat",
+        "#Akhirat",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#HadithStories",
+        "#SahihBukhari"
+      ]
+    },
+    "en": {
+      "title": "One day a question will be asked… and no king will answer? 👑",
+      "alts": [
+        "Thrones of gold, armies in thousands… where did all the kings go?",
+        "All the kings of the world… and one question. Watch till the end"
+      ],
+      "description": "Great kings came, with thrones of gold and armies in thousands. Each one thought the earth was his… but on the Day of Resurrection one question will be asked…\n\n💬 And you… what are you proud of?\n\n📖 Reference: Sahih al-Bukhari 7382 https://sunnah.com/bukhari:7382 · The Prophet ﷺ said that on the Day of Resurrection Allah will grasp the earth and fold the heavens in His right hand, then say: I am the King, where are the kings of the earth?\n🎨 The courts and thrones of the kings are imagination; the words of the Hadith are real.\n\n🔔 Subscribe for more stories from the Hadith.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#DayOfJudgement",
+        "#GreatnessOfAllah",
+        "#Akhirah",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#HadithStories",
+        "#SahihBukhari"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Kahan hain zameen ke badshah? 👑",
+        "alts": [],
+        "description": "Sone ke takht, hazaaron ke lashkar… phir ek din ek sawal.\n\n💬 Aur aap… kis cheez par itrate hain?\n📩 Us dost ko bhejiye jo apne ohde par naaz karta hai.\n\n📖 Sahih al-Bukhari 7382",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#UrduReels",
+          "#Akhirat",
+          "#AllahuAkbar"
+        ]
+      },
+      "en": {
+        "title": "Where are the kings of the earth? 👑",
+        "alts": [],
+        "description": "Thrones of gold, armies in thousands… then one day, one question.\n\n💬 And you… what are you proud of?\n📩 Send this to a friend proud of his status.\n\n📖 Sahih al-Bukhari 7382",
+        "hashtags": [
+          "#IslamicReels",
+          "#HadithReels",
+          "#MuslimReels",
+          "#Akhirah",
+          "#AllahuAkbar"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Badshahon ki Hadith… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Qayamat ke din Allah zameen aur aasman ko lapet dega… phir ek sawal.\n\n💬 Aur aap… kis cheez par itrate hain?\n👨‍👩‍👧 Ghar walon se share kijiye.\n\n📖 Sahih al-Bukhari 7382",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Hadith",
+          "#Qayamat",
+          "#Allah"
+        ]
+      },
+      "en": {
+        "title": "The Hadith of the kings… share it with your family",
+        "alts": [],
+        "description": "On the Day of Resurrection Allah will fold the earth and the heavens… then one question.\n\n💬 And you… what are you proud of?\n👨‍👩‍👧 Share it with your family.\n\n📖 Sahih al-Bukhari 7382",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Hadith",
+          "#DayOfJudgement",
+          "#Allah"
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kahan hain… zameen ke badshah?",
+          "voiceText": "कहाँ हैं… ज़मीन के बादशाह?",
+          "en": {
+            "text": "Where… are the kings of the earth?"
+          },
+          "style": "hushed whisper, echoing"
+        }
+      ]
+    },
+    {
+      "id": "s2-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Yeh sawal ek din zaroor poocha jayega. Lekin kaun poochega?",
+          "voiceText": "यह सवाल एक दिन ज़रूर पूछा जाएगा। लेकिन कौन पूछेगा?",
+          "en": {
+            "text": "One day, this will surely be asked. But by whom?"
+          },
+          "style": "low, gripping"
+        }
+      ]
+    },
+    {
+      "id": "s3-badshah",
+      "place": {
+        "ur": "Duniya ke badshah",
+        "en": "Kings of the world"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Duniya mein bade-bade badshah aaye… sone ke takht, hazaaron ke lashkar.",
+          "voiceText": "दुनिया में बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।",
+          "en": {
+            "text": "Great kings came… thrones of gold, armies in thousands."
+          },
+          "style": "proud, heavy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Har ek ko laga, yeh zameen uski hai… phir sab mitti mein chale gaye.",
+          "voiceText": "हर एक को लगा, यह ज़मीन उसकी है… फिर सब मिट्टी में चले गए।",
+          "en": {
+            "text": "Each one thought the earth was his… then all went into the dust."
+          },
+          "style": "proud, then a quiet fall"
+        }
+      ]
+    },
+    {
+      "id": "s4-qayamat",
+      "place": {
+        "ur": "Qayamat ka din",
+        "en": "The Day of Resurrection"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne bataya: Qayamat ke din Allah poori zameen ko mutthi mein le lega…",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: क़यामत के दिन अल्लाह पूरी ज़मीन को मुट्ठी में ले लेगा…",
+          "en": {
+            "text": "The Prophet ﷺ said: on the Day of Resurrection, Allah will grasp the whole earth…",
+            "voiceText": "The Prophet, peace be upon him, said: on the Day of Resurrection, Allah will grasp the whole earth…"
+          },
+          "style": "awe, reverent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "…aur aasman ko apne daahine haath mein lapet dega.",
+          "voiceText": "…और आसमान को अपने दाहिने हाथ में लपेट देगा।",
+          "en": {
+            "text": "…and fold the heavens in His right hand."
+          },
+          "style": "slow, immense"
+        }
+      ]
+    },
+    {
+      "id": "s5-malik",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir farmayega: Main hoon Badshah… kahan hain zameen ke badshah?",
+          "voiceText": "फिर फ़रमाएगा: मैं हूँ बादशाह… कहाँ हैं ज़मीन के बादशाह?",
+          "en": {
+            "text": "Then He will say: I am the King… where are the kings of the earth?"
+          },
+          "style": "majestic, then a hushed question",
+          "pauseAfter": 2
+        }
+      ]
+    },
+    {
+      "id": "s6-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kis cheez par itrate hain?",
+          "voiceText": "और आप… किस चीज़ पर इतराते हैं?",
+          "en": {
+            "text": "And you… what are you proud of?"
+          },
+          "style": "soft, slow"
+        }
+      ]
+    }
+  ]
+}
