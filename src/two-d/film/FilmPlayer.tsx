@@ -246,7 +246,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
         <TilawatCard arabic={qariLine.ayat.arabic} tarjuma={qariLine.text} refText={`Quran ${qariLine.ayat.ref}`} local={local - qariLine.from} frames={qariLine.frames} top={short ? "52%" : "33%"} maxWidth={short ? 980 : 1440} />
       )}
       {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} />}
-      {short && chunk && (
+      {short && chunk && !visuals.noCaptions?.(nominal) && (
         <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, (local - chunk.from + 2) / 4), transform: `translateY(${(1 - Math.min(1, (local - chunk.from + 2) / 5)) * 22}px)` }}>
           <div
             style={{

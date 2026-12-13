@@ -53,6 +53,8 @@ export type FilmVisuals = {
   sfx: SfxCue[];
   /** HTML overlays (title cards, end text) on the nominal timeline. Use `tr(lang, {ur, en})` for on-screen text. */
   overlay?: (nominalFrame: number, lang: Lang) => React.ReactNode;
+  /** True where the overlay shows its own caption (an Arabic card with its transliteration): the word captions hide. */
+  noCaptions?: (nominalFrame: number) => boolean;
   /** Optional (3D films): describe a nominal frame for the automatic frame check (scripts/frame-check.ts). */
   inspect?: (nominalFrame: number, ctx: SceneCtx) => FrameInfo | null;
   /** Optional: hand-made thumbnails (owner 2026-12-13: "thumbnail bahut basic hai… curiosity bade"). [0] replaces the

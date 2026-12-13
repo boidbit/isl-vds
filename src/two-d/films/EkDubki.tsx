@@ -836,6 +836,111 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
   );
 };
 
+// ------------------------------------------------------------------ Hadith card (owner, 2026-12-13: "card ke saath render")
+// Like the owner's 340k-view kalima video: a cream card with a gold frame and corner diamonds on a purple background
+// with soft light rays, the Arabic from the source (Sahih Muslim 2807, harakat as in the hadith-api text) and the
+// transliteration as the big yellow caption under it, a small translation under that. Shown on the two
+// "Kahega: Nahi, Allah ki qasam…" lines; the normal word captions hide while it is up (noCaptions).
+type CardDef = { from: number; to: number; arabic: string[]; translit: string; tarjuma: { ur: string; en: string } };
+const CARDS = (): CardDef[] => [
+  {
+    from: LN("s2-ameer", 3) - 6,
+    to: LN("s2-ameer", 4) - 2,
+    arabic: ["لاَ وَاللَّهِ يَا رَبِّ"],
+    translit: "Laa wallaahi yaa Rabb!",
+    tarjuma: { ur: "Nahi, Allah ki qasam, ae Rabb!", en: "No, by Allah, my Lord!" },
+  },
+  {
+    from: LN("s4-gareeb", 3) - 6,
+    to: LN("s4-gareeb", 4) - 2,
+    arabic: ["لاَ وَاللَّهِ يَا رَبِّ", "مَا مَرَّ بِي بُؤُسٌ قَطُّ"],
+    translit: "Laa wallaahi yaa Rabb, maa marra bii bu'sun qatt!",
+    tarjuma: { ur: "Nahi, Allah ki qasam, ae Rabb, mujh par kabhi koi takleef nahi guzri!", en: "No, by Allah, my Lord, no hardship ever touched me!" },
+  },
+];
+const cardAt = (f: number) => CARDS().find((c) => f >= c.from && f < c.to);
+
+const Diamond: React.FC<{ x: string; y: string }> = ({ x, y }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: 34, height: 34, marginLeft: -17, marginTop: -17, transform: "rotate(45deg)", background: "#c9952e", border: "3px solid #fff4da", boxShadow: "0 0 0 3px #c9952e" }}>
+    <div style={{ position: "absolute", left: 9, top: 9, width: 10, height: 10, borderRadius: 10, background: "#fff4da" }} />
+  </div>
+);
+
+/** One full-screen card; k = 0..1 reveal, t = seconds (rays turn slowly), sweep = 0..1 how far the caption is lit. */
+export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number }> = ({ c, lang, k, t, sweep }) => {
+  const words = c.translit.split(" ");
+  const lit = Math.ceil(words.length * sweep);
+  const top = 600 - (c.arabic.length - 1) * 80;
+  const hgt = 300 + c.arabic.length * 140;
+  return (
+    <AbsoluteFill style={{ opacity: Math.min(1, k * 1.4) }}>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 46%, #6a4a5e 0%, #3a2a52 38%, #221a3c 72%, #171230 100%)" }} />
+      {/* soft light rays turning slowly behind the card */}
+      <AbsoluteFill style={{ transform: `rotate(${t * 3}deg) scale(1.6)`, opacity: 0.55 }}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <div key={i} style={{ position: "absolute", left: "50%", top: "46%", width: 90, height: 1400, marginLeft: -45, transformOrigin: "50% 0", transform: `rotate(${i * 30}deg)`, background: "linear-gradient(180deg, rgba(255,214,150,0.32), rgba(255,214,150,0))" }} />
+        ))}
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 46%, rgba(255,200,140,0.35) 0%, rgba(255,200,140,0) 40%)" }} />
+      {Array.from({ length: 22 }, (_, i) => {
+        const y = (((i * 137) % 100) / 100 + t * 0.02 * (1 + (i % 3))) % 1;
+        return <div key={`m${i}`} style={{ position: "absolute", left: `${((i * 61) % 100)}%`, top: `${(1 - y) * 100}%`, width: 6, height: 6, borderRadius: 6, background: "#f4e6ff", opacity: 0.45 }} />;
+      })}
+      {/* the card */}
+      <div
+        style={{
+          position: "absolute", left: 44, right: 44, top, height: hgt,
+          transform: `scale(${0.9 + 0.1 * Math.min(1, k)}) translateY(${(1 - Math.min(1, k)) * 40}px)`,
+          borderRadius: 34, background: "#d8a032", padding: 16, boxShadow: "0 30px 60px rgba(0,0,0,0.45), 0 0 80px rgba(255,200,120,0.35)",
+        }}
+      >
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 22, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)" }}>
+          <div style={{ position: "absolute", inset: 26, borderRadius: 14, border: "4px solid #d8a032" }} />
+          <Diamond x="58px" y="58px" />
+          <Diamond x="calc(100% - 58px)" y="58px" />
+          <Diamond x="58px" y="calc(100% - 58px)" />
+          <Diamond x="calc(100% - 58px)" y="calc(100% - 58px)" />
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30 }}>
+            {c.arabic.map((a, i) => (
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 92, lineHeight: 1.5, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)", opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)) }}>
+                {a}
+              </div>
+            ))}
+            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih Muslim 2807</div>
+          </div>
+        </div>
+      </div>
+      {/* transliteration: the big yellow caption, words light up in turn */}
+      <div style={{ position: "absolute", left: 50, right: 50, top: top + hgt + 50, textAlign: "center", lineHeight: 1.12 }}>
+        {words.map((w, i) => (
+          <span key={i} style={{ ...textStyle(84, i < lit ? "#ffd23a" : "#fff3d6"), display: "inline-block", margin: "0 12px", transform: `scale(${i === lit - 1 ? 1.06 : 1})` }}>
+            {w}
+          </span>
+        ))}
+        <div style={{ ...textStyle(40, "#ffffff"), WebkitTextStroke: "5px #140e14", marginTop: 22, fontWeight: 800 }}>{tr(lang, c.tarjuma)}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
+  const c = cardAt(f);
+  if (!c) return null;
+  const k = Math.min(interpolate(f, [c.from, c.from + 12], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [c.to - 10, c.to], [1, 0], { extrapolateLeft: "clamp" }));
+  const sweep = interpolate(f, [c.from + 10, c.to - 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} />;
+};
+
+/** Thumbnail 1 (owner, 2026-12-13): the card frame itself, as in the 340k video (no extra text). */
+const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => {
+  useAmiriQuran();
+  return (
+    <AbsoluteFill style={{ background: "#171230" }}>
+      <HadithCard c={CARDS()[1]} lang={lang} k={1} t={2} sweep={0.55} />
+    </AbsoluteFill>
+  );
+};
+
 // ------------------------------------------------------------------ overlay
 const textStyle = (size: number, color = "#ffd25a"): React.CSSProperties => ({
   fontFamily: "Inter, 'DejaVu Sans', sans-serif",
@@ -859,6 +964,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const b1 = T.aishWala;
   return (
     <AbsoluteFill>
+      <CardLayer f={f} lang={lang} />
       {f >= h0 && f < h1 && (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 230, opacity: interpolate(f, [h0, h0 + 6, h1 - 8, h1], [0, 1, 1, 0]) }}>
           <div style={{ ...textStyle(104), maxWidth: 980, lineHeight: 1.06 }}>
@@ -1123,5 +1229,6 @@ export const ekDubkiVisuals: FilmVisuals = {
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: SFX,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
-  thumbnails: [ThumbSplit, ThumbCup],
+  thumbnails: [ThumbCard, ThumbSplit, ThumbCup],
+  noCaptions: (f) => !!cardAt(f),
 };
