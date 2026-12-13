@@ -65,10 +65,10 @@
     },
     "instagram": {
       "speaker": "narrator",
-      "text": "Jo dost apne ohde par naaz karta hai, use bhejiye, aur follow karein.",
-      "voiceText": "जो दोस्त अपने ओहदे पर नाज़ करता है, उसे भेजिए, और फ़ॉलो करें।",
+      "text": "Yeh sawal dosto tak pahunchaiye, aur follow karein.",
+      "voiceText": "यह सवाल दोस्तों तक पहुँचाइए, और फ़ॉलो करें।",
       "en": {
-        "text": "Send this to a friend proud of his status, and follow."
+        "text": "Pass this question to a friend, and follow."
       },
       "style": "warm"
     },
@@ -196,10 +196,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Yeh sawal ek din zaroor poocha jayega. Lekin kaun poochega?",
-          "voiceText": "यह सवाल एक दिन ज़रूर पूछा जाएगा। लेकिन कौन पूछेगा?",
+          "text": "Yeh sawal ek din poocha jayega… lekin kaun poochega?",
+          "voiceText": "यह सवाल एक दिन पूछा जाएगा… लेकिन कौन पूछेगा?",
           "en": {
-            "text": "One day, this will surely be asked. But by whom?"
+            "text": "One day this will be asked… but by whom?"
           },
           "style": "low, gripping"
         }
@@ -214,8 +214,8 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Duniya mein bade-bade badshah aaye… sone ke takht, hazaaron ke lashkar.",
-          "voiceText": "दुनिया में बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।",
+          "text": "Bade-bade badshah aaye… sone ke takht, hazaaron ke lashkar.",
+          "voiceText": "बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।",
           "en": {
             "text": "Great kings came… thrones of gold, armies in thousands."
           },
@@ -271,7 +271,7 @@
             "text": "Then He will say: I am the King… where are the kings of the earth?"
           },
           "style": "majestic, then a hushed question",
-          "pauseAfter": 2
+          "pauseAfter": 1
         }
       ]
     },
