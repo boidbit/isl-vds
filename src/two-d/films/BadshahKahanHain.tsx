@@ -55,7 +55,7 @@ const T = {
   card: P("s6-malik", 0, 0.32), // "Main hoon Badshah…"
   cardEnd: LN("s6-malik", 0) + LEN("s6-malik", 0) + 4,
   jawab: A("s7-jawab"),
-  asli: P("s7-jawab", 0, 0.5), // "Asli Badshah sirf Allah hai."
+  asli: LN("s7-jawab", 0) + 6, // "Asli Badshah sirf Allah hai."
 };
 
 // ------------------------------------------------------------------ the king (faceKey 7301, in films/LOOKS-LOG.md) and his court

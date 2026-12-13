@@ -203,7 +203,7 @@
             "text": "There was a king. People bowed their heads before him."
           },
           "style": "proud, heavy, slow",
-          "pauseAfter": 0.4
+          "pauseAfter": 0.3
         }
       ]
     },
@@ -218,7 +218,7 @@
             "text": "He thought the world was in his fist."
           },
           "style": "low, proud, the last words pressed slowly",
-          "pauseAfter": 0.6
+          "pauseAfter": 0.5
         }
       ]
     },
@@ -233,7 +233,7 @@
             "text": "Then one day, it was all gone… only this crown remained."
           },
           "style": "a quiet fall, sad and slow",
-          "pauseAfter": 0.3
+          "pauseAfter": 0.2
         }
       ]
     },
@@ -284,10 +284,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Yeh taaj usi badshah ka tha. Asli Badshah sirf Allah hai.",
-          "voiceText": "यह ताज उसी बादशाह का था। असली बादशाह सिर्फ़ अल्लाह है।",
+          "text": "Asli Badshah sirf Allah hai.",
+          "voiceText": "असली बादशाह सिर्फ़ अल्लाह है।",
           "en": {
-            "text": "This crown was that king's. The true King is Allah alone."
+            "text": "The true King is Allah alone."
           },
           "style": "soft, then firm and full of awe on the last words"
         }
