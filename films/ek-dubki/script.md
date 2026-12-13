@@ -5,8 +5,11 @@ Owner asked (2026-12-13): "social media ke according redefine karo: direct chhot
 46 s (CLAUDE.md "Length is a hard limit"): "Qayamat ke din" → "Qayamat mein", "Woh kahega" → "Kahega",
 "kabhi koi aaram" → "kabhi aaram", "Zindagi bhar ki saari aish" → "Saari aish" (same for dukh).
 
-Hook: Poori zindagi aish ki… aur ek second mein sab bhool gaya. Kaise?
-1. Rasoolullah ﷺ ne bataya: Qayamat mein, duniya ka sabse aish wala jahannami laaya jayega.
+Voice check 2026-12-13: the first Urdu voice came to 47.9 s story (over 46), so "aur" left the hook, "Qayamat mein" left
+line 1 (the place card "Qayamat ka din" says it), the Instagram ending became "Dukhi dost ko bhejiye, aur follow karein.",
+and each dip scene was joined to the scene that brings its man (4 scenes, 0.55 s lead/tail saved each).
+Hook: Poori zindagi aish ki… ek second mein sab bhool gaya. Kaise?
+1. Rasoolullah ﷺ ne bataya: duniya ka sabse aish wala jahannami laaya jayega.
 2. Use aag mein bas ek dubki di jayegi.
 3. Poocha jayega: kabhi aaram dekha?
 4. Kahega: Nahi, Allah ki qasam… kabhi nahi!

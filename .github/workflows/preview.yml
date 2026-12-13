@@ -1,0 +1,58 @@
+# Preview stills for a session without a local browser: frame sheets (every N s) and the thumbnails of a film,
+# committed to the branch `preview/<film>` (folder preview/) so the session can `git fetch` and look at them.
+name: Preview sheets
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: "Film id", required: true }
+      lang:
+        description: "ur or en"
+        type: choice
+        options: [ur, en]
+        default: ur
+      every: { description: "Seconds between frames (sheets)", default: "1" }
+      frames: { description: "Optional frame list (e.g. 120,480) instead of the grid", default: "" }
+      thumbs: { description: "Also render the thumbnails (all variants)", type: boolean, default: true }
+      sheets: { description: "Render the frame sheets", type: boolean, default: true }
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FILM: ${{ inputs.film }}
+      REMOTION_GL: swangle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Frame sheets
+        if: inputs.sheets
+        run: |
+          ARGS="--lang ${{ inputs.lang }} --out preview/sheets-${{ inputs.lang }}"
+          if [ -n "${{ inputs.frames }}" ]; then ARGS="$ARGS --frames ${{ inputs.frames }}"; else ARGS="$ARGS --every ${{ inputs.every }}"; fi
+          npx tsx scripts/frame-sheets.ts "$FILM" $ARGS
+          rm -rf preview/sheets-${{ inputs.lang }}/frames
+      - name: Thumbnails
+        if: inputs.thumbs
+        run: |
+          mkdir -p preview/thumbs
+          for C in $(npx remotion compositions src/index.ts --quiet 2>/dev/null | tr ' ' '\n' | grep -E "^thumb-$FILM(-|$)"); do
+            npx remotion still src/index.ts "$C" "preview/thumbs/$C.png" --gl=swangle
+            ffmpeg -loglevel error -y -i "preview/thumbs/$C.png" -q:v 3 "preview/thumbs/$C.jpg" && rm "preview/thumbs/$C.png"
+          done
+      - name: Push to preview/<film>
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv preview /tmp/preview
+          git checkout --orphan "preview/$FILM"
+          git rm -rfq . && rm -rf ./* || true
+          cp -r /tmp/preview ./preview
+          git add -f preview
+          git commit -qm "preview: $FILM (run ${{ github.run_id }})"
+          git push -f origin "HEAD:refs/heads/preview/$FILM"

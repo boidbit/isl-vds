@@ -34,7 +34,7 @@ const tmp = join(out, "frames");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const chromiumOptions = { gl: "angle" as const };
+const chromiumOptions = { gl: (process.env.REMOTION_GL ?? "angle") as "angle" | "swangle" };
 
 console.log(`Bundling…`);
 const serveUrl = await bundle({ entryPoint: join(root, "src/index.ts"), publicDir: join(root, "public") });

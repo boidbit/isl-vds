@@ -65,10 +65,10 @@
   },
   "instagram": {
    "speaker": "narrator",
-   "text": "Kisi dukhi dost ko bhejiye, aur follow karein.",
-   "voiceText": "किसी दुखी दोस्त को भेजिए, और फ़ॉलो करें।",
+   "text": "Dukhi dost ko bhejiye, aur follow karein.",
+   "voiceText": "दुखी दोस्त को भेजिए, और फ़ॉलो करें।",
    "en": {
-    "text": "Send this to a friend who is hurting, and follow."
+    "text": "Send this to a hurting friend, and follow."
    },
    "style": "warm"
   },
@@ -182,8 +182,8 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Poori zindagi aish ki… aur ek second mein sab bhool gaya. Kaise?",
-     "voiceText": "पूरी ज़िंदगी ऐश की… और एक सेकंड में सब भूल गया। कैसे?",
+     "text": "Poori zindagi aish ki… ek second mein sab bhool gaya. Kaise?",
+     "voiceText": "पूरी ज़िंदगी ऐश की… एक सेकंड में सब भूल गया। कैसे?",
      "en": {
       "text": "A whole life of luxury… forgotten in one second. How?"
      },
@@ -196,22 +196,13 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Rasoolullah ﷺ ne bataya: Qayamat mein, duniya ka sabse aish wala jahannami laaya jayega.",
-     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: क़यामत में, दुनिया का सबसे ऐश वाला जहन्नमी लाया जाएगा।",
+     "text": "Rasoolullah ﷺ ne bataya: duniya ka sabse aish wala jahannami laaya jayega.",
+     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: दुनिया का सबसे ऐश वाला जहन्नमी लाया जाएगा।",
      "en": {
-      "text": "The Prophet ﷺ said: on Judgement Day, the most pampered man on earth, headed for Hell, is brought."
+      "text": "The Prophet ﷺ said: the most pampered man on earth, headed for Hell, is brought."
      },
      "style": "grave"
-    }
-   ],
-   "place": {
-    "ur": "Qayamat ka din",
-    "en": "The Day of Judgement"
-   }
-  },
-  {
-   "id": "s3-aag",
-   "lines": [
+    },
     {
      "speaker": "narrator",
      "text": "Use aag mein bas ek dubki di jayegi.",
@@ -248,7 +239,11 @@
      },
      "style": "heavy"
     }
-   ]
+   ],
+   "place": {
+    "ur": "Qayamat ka din",
+    "en": "The Day of Judgement"
+   }
   },
   {
    "id": "s4-gareeb",
@@ -261,12 +256,7 @@
       "text": "Then the most miserable man on earth, headed for Paradise."
      },
      "style": "slow, sad"
-    }
-   ]
-  },
-  {
-   "id": "s5-jannat",
-   "lines": [
+    },
     {
      "speaker": "narrator",
      "text": "Use jannat mein ek dubki di jayegi.",
