@@ -691,10 +691,10 @@ export const SkyScroll: React.FC<{ at: V3; w: number; h: number; k: number; t: n
     [],
   );
   const geo = useMemo(() => new THREE.PlaneGeometry(w, h, 160, 1), [w, h]);
-  // page curl: everything right of xr wraps round a cylinder of radius R
+  // page curl: everything right of xr winds back (away from the camera) into a tightening roll
   const e = Math.max(0, Math.min(1, k));
-  const R = 0.5 + 1.6 * (1 - e);
-  const xr = w / 2 - e * (w / 2 + 1.5);
+  const R = 0.35 + 1.4 * (1 - e);
+  const xr = w / 2 - e * (w + 0.1);
   const base = useMemo(() => Float32Array.from(geo.attributes.position.array as Float32Array), [geo]);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
@@ -704,8 +704,9 @@ export const SkyScroll: React.FC<{ at: V3; w: number; h: number; k: number; t: n
     let z = 0;
     if (x0 > xr) {
       const th = (x0 - xr) / R;
-      x = xr + R * Math.sin(th);
-      z = R * (1 - Math.cos(th));
+      const r = Math.max(0.12, R * (1 - 0.07 * th / (Math.PI * 2)));
+      x = xr + r * Math.sin(th);
+      z = -(R - r * Math.cos(th));
     }
     pos.setXYZ(i, x, y0, z);
   }
@@ -716,7 +717,10 @@ export const SkyScroll: React.FC<{ at: V3; w: number; h: number; k: number; t: n
       <directionalLight position={[-4, 6, 8]} intensity={1.6} color="#fff0dc" />
       <ambientLight intensity={0.15} />
       <mesh geometry={geo} position={at} rotation={[0, 0, 0.02 * Math.sin(t * 0.4)]}>
-        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.45} roughness={0.9} side={THREE.DoubleSide} />
+        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.55} roughness={0.9} side={THREE.FrontSide} />
+      </mesh>
+      <mesh geometry={geo} position={at} rotation={[0, 0, 0.02 * Math.sin(t * 0.4)]}>
+        <meshStandardMaterial color="#3a2a5a" emissive="#c89a48" emissiveIntensity={0.35} roughness={0.8} side={THREE.BackSide} />
       </mesh>
     </>
   );

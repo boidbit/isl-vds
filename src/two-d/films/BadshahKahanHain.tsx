@@ -129,7 +129,7 @@ const KINGS = [K1, K2, K3, K4];
 const kingAt = (i: number): V3 => [THRONE_X[i], DAIS_H, KING_Z];
 /** Each king turns to dust in turn on "phir sab mitti mein chale gaye". */
 const fadeK = (f: number, i: number) => ck(f, T.mitti + i * 9, T.mitti + i * 9 + 22);
-const BAL_KING: V3 = [0.3, BALCONY_Y, 1.6];
+const BAL_KING: V3 = [0.6, BALCONY_Y, 1.6];
 
 // ------------------------------------------------------------------ the crowns
 type CrownState = { at: V3; tilt: number; spin: number; dust: number };
@@ -169,11 +169,11 @@ const SEGS: Seg[] = [
   // s2: crane up from the crown on the floor to the four empty thrones in the dust
   { a: A("s2-sawal"), b: T.lekin, kind: "w", place: "hall", life: 0, cold: 1, s0: sh([0.9, 0.45, -7.0], [0.2, 0.3, -9.6], 44), s1: sh([0.2, 3.4, -4.2], [0, 2.0, -15], 52) },
   // ... "lekin kaun poochega?": push in on the middle of the empty dais
-  { a: T.lekin, b: B("s2-sawal"), kind: "w", place: "hall", life: 0, cold: 1, s0: sh([0.3, 2.6, -8.2], [0, 2.3, -16], 46), s1: sh([0.0, 2.4, -10.4], [0, 2.5, -16], 40) },
+  { a: T.lekin, b: B("s2-sawal"), kind: "w", place: "hall", life: 0, cold: 1, s0: sh([0.2, 3.2, -4.6], [0, 2.0, -15], 50), s1: sh([0.1, 2.6, -7.2], [0, 1.9, -15], 42) },
   // s3: the hall alive: track along the four kings standing before their thrones
-  { a: T.alive, b: T.lashkar, kind: "w", place: "hall", life: 1, hero: 300, s0: sh([-6.4, 2.1, -7.6], [-4.4, 2.0, -14.5], 44), s1: sh([3.6, 2.2, -7.9], [5.6, 2.0, -14.5], 44) },
+  { a: T.alive, b: T.lashkar, kind: "w", place: "hall", life: 1, hero: 300, s0: sh([-5.7, 2.2, -8.6], [-5.2, 1.9, -15.4], 48), s1: sh([5.0, 2.3, -8.8], [5.4, 1.9, -15.4], 48) },
   // ... "hazaaron ke lashkar": over a king's shoulder on his balcony, the endless army below
-  { a: T.lashkar, b: T.laga, kind: "w", place: "army", hero: 520, s0: sh([1.3, 6.3, 4.6], [-0.6, 3.8, -30], 50), s1: sh([1.7, 6.5, 4.2], [-1.6, 3.2, -34], 54) },
+  { a: T.lashkar, b: T.laga, kind: "w", place: "army", hero: 520, s0: sh([1.5, 5.4, 5.6], [-0.6, 3.6, -30], 50), s1: sh([1.8, 5.6, 5.2], [-1.6, 3.2, -34], 54) },
   // ... "yeh zameen uski hai": the maharaja's proud laughing face
   { a: T.laga, b: T.mitti, kind: "cu", place: "hall", life: 1, s0: CU_K4, s1: CU_K4 },
   // ... "phir sab mitti mein chale gaye": the whole dais; one by one the kings turn to dust, the crowns drop, the fires die
@@ -181,7 +181,7 @@ const SEGS: Seg[] = [
   // s4: the earth in the dark; on "mutthi mein le lega" it is drawn in, smaller and smaller, into the dark
   { a: T.space, b: T.scroll, kind: "w", place: "space", s0: sh([0, 0.8, 9], [0, 0, -12], 46), s1: sh([0, 0.3, 4], [0, 0, -14], 44) },
   // ... "aasman ko … lapet dega": the sky of stars rolls up like a scroll
-  { a: T.scroll, b: B("s4-qayamat"), kind: "w", place: "sky", s0: sh([0, 0, 8.6], [0, 0, 0], 52), s1: sh([0, 0, 9.4], [0, 0, 0], 54) },
+  { a: T.scroll, b: B("s4-qayamat"), kind: "w", place: "sky", s0: sh([0.6, -0.4, 15.5], [0, 0, 0], 48), s1: sh([-0.4, 0.3, 14.2], [0, 0, 0], 48) },
   // s5: the hook replayed: the crown slams into the dust again; the card comes on "Main hoon Badshah"
   { a: T.replay, b: T.cardEnd, kind: "w", place: "hall", life: 0, cold: 1, s0: HOOK0, s1: HOOK1 },
   // ... the silence: the whole empty hall, the crown lying in the dust
@@ -281,7 +281,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <>
         <CameraRig shot={shot} />
         <CosmosSky t={t} dim={1} />
-        <SkyScroll at={[0, 0, 0]} w={7.4} h={11} k={k} t={t} />
+        <SkyScroll at={[0, 0, 0]} w={6.6} h={9.6} k={k} t={t} />
         <PostFX focus={[0, 0, 0]} range={20} bloom={0.6} saturation={0.1} contrast={0.2} brightness={0} />
       </>
     );
