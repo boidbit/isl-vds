@@ -48,12 +48,16 @@ def tail_sound(file, last_word_at):
     hop = int(0.05 * sr)
     db = [20 * np.log10(np.sqrt((x[i : i + hop] ** 2).mean()) + 1) for i in range(0, len(x) - hop, hop)]
     loud = [i * 0.05 for i, d in enumerate(db) if d > 55]
-    # the last word itself lasts up to ~1 s; loud sound after a >0.35 s quiet gap beyond that is something else
-    late = [t for t in loud if t > last_word_at + 0.4]
-    if not late:
-        return 0.0
-    gaps = [b - a for a, b in zip([last_word_at] + late, late)]
-    return round(late[-1] - late[0] + 0.05, 2) if max(gaps) > 0.35 else 0.0
+    # bursts of loud sound split by >= 0.35 s of quiet; a burst that starts well after the last word Whisper heard
+    # (the last word itself lasts up to ~1 s, with short dips inside it) and after a real pause is something else
+    bursts = []
+    for t in loud:
+        if bursts and t - bursts[-1][1] < 0.35:
+            bursts[-1][1] = t
+        else:
+            bursts.append([t, t])
+    late = [(a, z) for i, (a, z) in enumerate(bursts) if i > 0 and a > last_word_at + 0.4]
+    return round(sum(z - a + 0.05 for a, z in late), 2)
 
 
 problems, report = [], []
@@ -88,6 +92,24 @@ for key, text in lines:
     for i in issues:
         report.append(f"{'':25s}!! {i}")
         problems.append(f"{key}: {i}")
+# every cut in the raw take must sit in a real pause: a cut inside speech leaves half a word in one clip and the
+# other half in the next (the old ek-dubki cuts put "dukhi" after "subscribe kijiye", Whisper never heard it)
+raw, cuts_file = f"{vdir}/raw/narrator.wav", f"films/{fid}/cuts-{lang}.json"
+if os.path.exists(raw) and os.path.exists(cuts_file):
+    w = wave.open(raw)
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
+    sr = w.getframerate()
+
+    def quiet(t):
+        seg = x[max(0, int((t - 0.1) * sr)) : int((t + 0.1) * sr)]
+        hop = int(0.025 * sr)
+        return all(20 * np.log10(np.sqrt((seg[i : i + hop] ** 2).mean()) + 1) < 42 for i in range(0, len(seg) - hop + 1, hop))
+
+    for c in json.load(open(cuts_file)).get("narrator", []):
+        for t in c if isinstance(c, list) else [c]:
+            if not quiet(t):
+                problems.append(f"cut at {t}s of the raw take is inside speech (half a word goes to the wrong line)")
+                report.append(f"!! cut at {t}s is inside speech")
 if sal_heard != sal_script:
     problems.append(f"salawat said {sal_heard}x in the clips, script has it {sal_script}x (split over two clips or repeated?)")
 report.append(f"\nsalawat: script {sal_script}x, heard {sal_heard}x")

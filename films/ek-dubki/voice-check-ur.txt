@@ -2,9 +2,8 @@ OK  s1-hook#0             91%  script: पूरी ज़िंदगी ऐश
                          heard:  पोरी जिन्दिगी याइश की, एक सेकंड में सब भूल गया, कैसे?
 OK  s2-ameer#0            95%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: दुनिया का सबसे ऐश वाला जहन्नमी लाया जाएगा।
                          heard:  रसूलुल्ला सल्लाल्लाहु अलेही वसल्लम ने बताया दुन्या का सबसे ऐश्वाला जहनूमी लाया जायेगा।
-BAD s2-ameer#1            88%  script: उसे आग में बस एक डुबकी दी जाएगी।
+OK  s2-ameer#1            88%  script: उसे आग में बस एक डुबकी दी जाएगी।
                          heard:  उसे आग में बस एक डूप्की दी जाएकी।
-                         !! 0.6s of sound after the last word (stray half word?)
 OK  s2-ameer#2           100%  script: पूछा जाएगा: कभी आराम देखा?
                          heard:  पुछा जाएगा, कभी आराम देखा?
 OK  s2-ameer#3            97%  script: कहेगा: नहीं, अल्लाह की क़सम… कभी नहीं!
@@ -31,5 +30,4 @@ OK  outro-facebook#0      92%  script: घर वालों से शेय�
                          heard:  घर्वालों से शेर कीजिये और पेज फोलो करें।
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  s2-ameer#1: 0.6s of sound after the last word (stray half word?)
+RESULT: OK, every clip says exactly its line

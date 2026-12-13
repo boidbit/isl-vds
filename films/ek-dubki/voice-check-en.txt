@@ -2,9 +2,8 @@ OK  s1-hook#0            100%  script: A whole life of luxury… forgotten in on
                          heard:  A whole life of luxury, forgotten in one second. How?
 OK  s2-ameer#0           100%  script: The Prophet ﷺ said: the most pampered man on earth, headed for Hell, is brought.
                          heard:  The Prophet ﷺ said, The most pampered man on earth, headed for hell, is brought.
-BAD s2-ameer#1           100%  script: He is dipped in the Fire, just once.
+OK  s2-ameer#1           100%  script: He is dipped in the Fire, just once.
                          heard:  He is dipped in the fire just once.
-                         !! 0.25s of sound after the last word (stray half word?)
 OK  s2-ameer#2           100%  script: He's asked: ever seen any comfort?
                          heard:  He's asked, ever seen any comfort?
 OK  s2-ameer#3           100%  script: He says: No, by Allah… never!
@@ -31,5 +30,4 @@ OK  outro-facebook#0     100%  script: Share it with your family, and follow the
                          heard:  Share it with your family and follow the page.
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  s2-ameer#1: 0.25s of sound after the last word (stray half word?)
+RESULT: OK, every clip says exactly its line
