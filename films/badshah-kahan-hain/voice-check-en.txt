@@ -1,0 +1,27 @@
+OK  s1-hook#0            100%  script: Where… are the kings of the earth?
+                         heard:  Where are the kings of the Earth?
+OK  s2-sawal#0           100%  script: One day this will be asked… but by whom?
+                         heard:  One day this will be asked, but by whom?
+OK  s3-badshah#0         100%  script: Great kings came… thrones of gold, armies in thousands.
+                         heard:  Great kings came, thrones of gold, armies in thousands.
+OK  s3-badshah#1         100%  script: Each one thought the earth was his… then all went into the dust.
+                         heard:  Each one thought the earth was his, then all went into the dust.
+OK  s4-qayamat#0         100%  script: The Prophet, peace be upon him, said: on the Day of Resurrection, Allah will grasp the whole earth…
+                         heard:  The Prophet, peace be upon him, said, On the day of resurrection, Allah will grasp the whole earth.
+OK  s4-qayamat#1         100%  script: …and fold the heavens in His right hand.
+                         heard:  and fold the heavens in his right hand.
+OK  s5-malik#0           100%  script: Then He will say: I am the King… where are the kings of the earth?
+                         heard:  Then he will say, I am the king. Where are the kings of the earth?
+OK  s6-sawal#0           100%  script: And you… what are you proud of?
+                         heard:  And you, what are you proud of?
+OK  outro-youtube#0      100%  script: Subscribe for more stories from the Hadith.
+                         heard:  Subscribe for more stories from the hadith.
+OK  outro-instagram#0    100%  script: Pass this question to a friend, and follow.
+                         heard:  Pass this question to a friend and follow.
+OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
+                         heard:  Share it with your family and follow the page.
+!! cut at 32.8s is inside speech
+
+salawat: script 0x, heard 0x
+RESULT: 1 problem(s):
+  cut at 32.8s of the raw take is inside speech (half a word goes to the wrong line)

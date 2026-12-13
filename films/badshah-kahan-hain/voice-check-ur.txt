@@ -1,0 +1,57 @@
+BAD s1-hook#0             76%  script: कहाँ हैं… ज़मीन के बादशाह?
+                         heard:  कहां है जमीन के पाथशाः
+                         !! missing at end: 'बदशह'
+BAD s2-sawal#0            80%  script: यह सवाल एक दिन पूछा जाएगा… लेकिन कौन पूछेगा?
+                         heard:  सवाल एक दिन पूछा जाएगा लेकिन कौन पूछेगा बड़े बढ़े बाज़ा आये
+                         !! extra at end: 'बडबढबजआय'
+BAD s3-badshah#0          63%  script: बड़े-बड़े बादशाह आए… सोने के तख़्त, हज़ारों के लश्कर।
+                         heard:  सुने के तख्थ खजारों के लश्कर
+                         !! missing at start: 'बडबडबदशहआए'
+BAD s3-badshah#1          90%  script: हर एक को लगा, यह ज़मीन उसकी है… फिर सब मिट्टी में चले गए।
+                         heard:  को लगा ये जमीन उसकी है, फिर सब मिट्टी में चले गए।
+                         !! missing at start: 'हरएक'
+                         !! 1.45s of sound after the last word (stray half word?)
+BAD s4-qayamat#0          81%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: क़यामत के दिन अल्लाह पूरी ज़मीन को मुट्ठी में ले लेगा…
+                         heard:  अलही वसल्लम ने बताया, कयामत के दिन अल्लह पूरी जमीन को मूथ्छी में ले लेगा।
+                         !! missing at start: 'रसलललहसललललह'
+OK  s4-qayamat#1          90%  script: …और आसमान को अपने दाहिने हाथ में लपेट देगा।
+                         heard:  और आस्मान को अपने दाहिने हाथ में लबेट देखा।
+OK  s5-malik#0            87%  script: फिर फ़रमाएगा: मैं हूँ बादशाह… कहाँ हैं ज़मीन के बादशाह?
+                         heard:  फिर फरमाएगा, मैं हूं बाथशाः कहां है जमीन के बाथशाः?
+OK  s6-sawal#0            93%  script: और आप… किस चीज़ पर इतराते हैं?
+                         heard:  और आप किस चीस पर इत्राते हैं?
+BAD outro-youtube#0       89%  script: ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।
+                         heard:  ऐसी हदीस कहानियों के लिए सबस्क्राइब कीजी ? ये सबाल ...
+                         !! extra at end: 'यसबल'
+BAD outro-instagram#0     60%  script: यह सवाल दोस्तों तक पहुँचाइए, और फ़ॉलो करें।
+                         heard:  दोस्तों तक पाँचाईये और फ़ोलो करें गर्वालों से लिए।
+                         !! missing at start: 'यहसवल'
+                         !! extra at end: 'गरवलसलए'
+BAD outro-facebook#0      59%  script: घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।
+                         heard:  और पेज फोलो करें।
+                         !! missing at start: 'घरवलसशयरकजए'
+!! cut at 5.38s is inside speech
+!! cut at 15.78s is inside speech
+!! cut at 21.258s is inside speech
+!! cut at 29.78s is inside speech
+!! cut at 59.463s is inside speech
+!! cut at 64.5s is inside speech
+
+salawat: script 1x, heard 1x
+RESULT: 16 problem(s):
+  s1-hook#0: missing at end: 'बदशह'
+  s2-sawal#0: extra at end: 'बडबढबजआय'
+  s3-badshah#0: missing at start: 'बडबडबदशहआए'
+  s3-badshah#1: missing at start: 'हरएक'
+  s3-badshah#1: 1.45s of sound after the last word (stray half word?)
+  s4-qayamat#0: missing at start: 'रसलललहसललललह'
+  outro-youtube#0: extra at end: 'यसबल'
+  outro-instagram#0: missing at start: 'यहसवल'
+  outro-instagram#0: extra at end: 'गरवलसलए'
+  outro-facebook#0: missing at start: 'घरवलसशयरकजए'
+  cut at 5.38s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 15.78s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 21.258s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 29.78s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 59.463s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 64.5s of the raw take is inside speech (half a word goes to the wrong line)
