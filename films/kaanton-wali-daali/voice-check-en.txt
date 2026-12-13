@@ -7,11 +7,11 @@ OK  s2-raasta#1          100%  script: Everyone stepped around it… someone els
 OK  s3-musafir#0          96%  script: Then a tired traveller came.
                          heard:  Then a tired traveler came.
 OK  s3-musafir#1         100%  script: He saw the branch… stopped… and moved it away with his own hands.
-                         heard:  He saw the branch, stopped, and moved it away with his own hands.
+                         heard:  He saw the branch, stopped and moved it away with his own hands.
 OK  s4-koi-nahi#0        100%  script: No one saw him… but the Messenger of Allah ﷺ told us:
                          heard:  No one saw him, but the messenger of Allah sallallahu alaihi wasallam told us.
-OK  s5-hadith#0           98%  script: Wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.
-                         heard:  Wajada ghusna shawkin ala ttariqi, fa akhrahu, fa shakrallahu lahu, fa ghafara lahu.
+OK  s5-hadith#0           96%  script: Wajada ghusna shawkin 'ala-t-tareeqi fa-akhkharahu, fa-shakara-llahu lahu, fa-ghafara lahu.
+                         heard:  Wajada ghusna shawkin ala ttariqi, fa akhrahu, fa shakarallahu lahu, fa ghafarallahu.
 OK  s5-hadith#1          100%  script: Allah appreciated it… and forgave him.
                          heard:  Allah appreciated it and forgave him.
 OK  s6-sawaal#0          100%  script: And you… ever moved a thorn from someone's way?
