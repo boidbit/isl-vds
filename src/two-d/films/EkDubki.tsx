@@ -867,11 +867,11 @@ const Diamond: React.FC<{ x: string; y: string }> = ({ x, y }) => (
 );
 
 /** One full-screen card; k = 0..1 reveal, t = seconds (rays turn slowly), sweep = 0..1 how far the caption is lit. */
-export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number; source?: string }> = ({ c, lang, k, t, sweep, source = "Sahih Muslim 2807" }) => {
+export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number; source?: string; arSize?: number; trSize?: number }> = ({ c, lang, k, t, sweep, source = "Sahih Muslim 2807", arSize = 118, trSize = 84 }) => {
   const words = c.translit.split(" ");
   const lit = Math.ceil(words.length * sweep);
-  const top = 600 - (c.arabic.length - 1) * 80;
-  const hgt = 300 + c.arabic.length * 140;
+  const top = 600 - (c.arabic.length - 1) * 80 * (arSize / 118);
+  const hgt = 300 + c.arabic.length * 140 * (arSize / 118);
   return (
     <AbsoluteFill style={{ opacity: Math.min(1, k * 1.4) }}>
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 46%, #6a4a5e 0%, #3a2a52 38%, #221a3c 72%, #171230 100%)" }} />
@@ -902,7 +902,7 @@ export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number
           <Diamond x="calc(100% - 58px)" y="calc(100% - 58px)" />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30 }}>
             {c.arabic.map((a, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 118, lineHeight: 1.4, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)", opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)) }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: arSize, lineHeight: 1.4, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)", opacity: Math.min(1, Math.max(0, k * 2 - i * 0.5)) }}>
                 {a}
               </div>
             ))}
@@ -913,7 +913,7 @@ export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number
       {/* transliteration: the big yellow caption, words light up in turn */}
       <div style={{ position: "absolute", left: 50, right: 50, top: top + hgt + 50, textAlign: "center", lineHeight: 1.12 }}>
         {words.map((w, i) => (
-          <span key={i} style={{ ...textStyle(84, i < lit ? "#ffd23a" : "#fff3d6"), display: "inline-block", margin: "0 12px", transform: `scale(${i === lit - 1 ? 1.06 : 1})` }}>
+          <span key={i} style={{ ...textStyle(trSize, i < lit ? "#ffd23a" : "#fff3d6"), display: "inline-block", margin: "0 12px", transform: `scale(${i === lit - 1 ? 1.06 : 1})` }}>
             {w}
           </span>
         ))}
