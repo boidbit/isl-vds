@@ -54,6 +54,8 @@ jobs:
           for L in $( [ "${{ inputs.lang }}" = both ] && echo "ur en" || echo "${{ inputs.lang }}" ); do
             python3 scripts/word-times.py "$FILM" "$L" "${{ inputs.model }}"
             python3 scripts/caption-times.py "$FILM" "$L"
+            # word-for-word check of every clip against the script (no doubled/split salawat, no stray words)
+            python3 scripts/voice-check.py "$FILM" "$L" || echo "$L" >> /tmp/voice-check-failed
           done
       - name: Commit
         env:
@@ -61,10 +63,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add films/$FILM/words-*.json films/$FILM/cuts-*.json 2>/dev/null || git add films/$FILM/words-*.json
+          git add films/$FILM/words-*.json films/$FILM/cuts-*.json films/$FILM/voice-check-*.txt 2>/dev/null || git add films/$FILM/words-*.json
           git add -f public/voice/$FILM/ 2>/dev/null || true
           git add -f public/voice/$FILM-en/ 2>/dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -m "word times: $FILM (run ${{ github.run_id }})"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Voice check result
+        run: |
+          if [ -f /tmp/voice-check-failed ]; then echo "::error::voice check found problems: read films/${{ inputs.film }}/voice-check-*.txt"; exit 1; fi
