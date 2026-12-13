@@ -20,8 +20,6 @@ OK  outro-instagram#0    100%  script: Pass this question to a friend, and follo
                          heard:  Pass this question to a friend and follow.
 OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
                          heard:  Share it with your family and follow the page.
-!! cut at 51.9s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 1 problem(s):
-  cut at 51.9s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: OK, every clip says exactly its line

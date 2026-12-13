@@ -12,9 +12,8 @@ OK  s5-qayamat#1         100%  script: …और आसमान को अप�
                          heard:  और आस्मान को अपने दाहिने हाथ में लपेट देगा।
 OK  s6-malik#0            96%  script: फिर फ़रमाएगा: मैं हूँ बादशाह… कहाँ हैं ज़मीन के बादशाह?
                          heard:  फिर फरमाएगा, मैं हु बादशा, कहां हैं जमीन के बादशा
-BAD s7-jawab#0            86%  script: असली बादशाह सिर्फ़ अल्लाह है।
+OK  s7-jawab#0            86%  script: असली बादशाह सिर्फ़ अल्लाह है।
                          heard:  अस्ली वाद्शाः सिर्फ अल्ला है।
-                         !! 0.2s of sound after the last word (stray half word?)
 OK  outro-youtube#0       95%  script: ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।
                          heard:  ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिये।
 OK  outro-instagram#0     88%  script: यह सवाल दोस्तों तक पहुँचाइए, और फ़ॉलो करें।
@@ -23,5 +22,4 @@ OK  outro-facebook#0      92%  script: घर वालों से शेय�
                          heard:  घर्वालों से शेर कीजिये और पेज फोलो करें।
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  s7-jawab#0: 0.2s of sound after the last word (stray half word?)
+RESULT: OK, every clip says exactly its line
