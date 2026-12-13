@@ -11,19 +11,17 @@ OK  s5-qayamat#0         100%  script: The Prophet, peace be upon him, said: on 
 OK  s5-qayamat#1         100%  script: …and fold the heavens in His right hand.
                          heard:  and fold the heavens in his right hand.
 OK  s6-malik#0           100%  script: Then He will say: I am the King… where are the kings of the earth?
-                         heard:  Then he will say, I am the King. Where are the Kings of the Earth?
-OK  s7-jawab#0            97%  script: This crown was that king's. The true King is Allah alone.
-                         heard:  For this crown was that king's. The true king is Allah alone.
+                         heard:  Then he will say, I am the king. Where are the kings of the earth?
+OK  s7-jawab#0           100%  script: The true King is Allah alone.
+                         heard:  The true king is Allah alone.
 OK  outro-youtube#0      100%  script: Subscribe for more stories from the Hadith.
                          heard:  Subscribe for more stories from the hadith.
 OK  outro-instagram#0    100%  script: Pass this question to a friend, and follow.
                          heard:  Pass this question to a friend and follow.
 OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
                          heard:  Share it with your family and follow the page.
-!! cut at 32.64s is inside speech
-!! cut at 51.5s is inside speech
+!! cut at 51.9s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 2 problem(s):
-  cut at 32.64s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 51.5s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 1 problem(s):
+  cut at 51.9s of the raw take is inside speech (half a word goes to the wrong line)
