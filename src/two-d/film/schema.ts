@@ -116,7 +116,8 @@ export const FilmSchema = z.object({
       /** Narrator + one character voice in ONE Gemini call (max 2 speakers per call), instead of one call each. */
       oneCall: z.boolean().default(false),
       /** Cut every silence inside a line down to this many seconds (slow takes with long "…" pauses), e.g. 0.3. */
-      maxPause: z.number().min(0.1).max(1).optional(),
+      /** a number for every language, or per language ({ ur: 0.27, en: 0.2 }) */
+      maxPause: z.union([z.number().min(0.1).max(1), z.record(z.string(), z.number().min(0.1).max(1))]).optional(),
           /** Platform endings: "same" = spoken at the end of the narration take (new films, no extra call); "separate" =
        * their own narrator call (films voiced before endings existed). */
       endingsCall: z.enum(["same", "separate"]).default("same"),

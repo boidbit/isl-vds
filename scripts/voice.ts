@@ -163,7 +163,7 @@ const FX: Record<string, string> = {
 /** Speed-up for this language (film.json voice.tempo), pitch kept. */
 const TEMPO = film.voice.tempo?.[lang] ?? 1;
 /** film.json voice.maxPause: every silence inside a line is cut down to this many seconds (a slow, pause-heavy take). */
-const MAX_PAUSE = film.voice.maxPause;
+const MAX_PAUSE = typeof film.voice.maxPause === "object" ? film.voice.maxPause[lang] : film.voice.maxPause;
 const SHORTEN = MAX_PAUSE ? `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE}:stop_threshold=-40dB:stop_silence=${MAX_PAUSE}:detection=rms,` : "";
 
 const treat = (pcm: Pcm, speaker: string): Pcm => {
