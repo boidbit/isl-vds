@@ -1,0 +1,35 @@
+OK  s1-hook#0            100%  script: A whole life of luxury… forgotten in one second. How?
+                         heard:  A whole life of luxury, forgotten in one second. How?
+OK  s2-ameer#0           100%  script: The Prophet ﷺ said: the most pampered man on earth, headed for Hell, is brought.
+                         heard:  The Prophet ﷺ said, The most pampered man on earth, headed for hell, is brought.
+BAD s2-ameer#1           100%  script: He is dipped in the Fire, just once.
+                         heard:  He is dipped in the fire just once.
+                         !! 0.25s of sound after the last word (stray half word?)
+OK  s2-ameer#2           100%  script: He's asked: ever seen any comfort?
+                         heard:  He's asked, ever seen any comfort?
+OK  s2-ameer#3           100%  script: He says: No, by Allah… never!
+                         heard:  He says, No, by Allah, never.
+OK  s2-ameer#4           100%  script: All that luxury… gone in one dip.
+                         heard:  All that luxury, gone in one dip.
+OK  s4-gareeb#0          100%  script: Then the most miserable man on earth, headed for Paradise.
+                         heard:  Then the most miserable man on earth headed for paradise.
+OK  s4-gareeb#1          100%  script: He is dipped in Paradise, just once.
+                         heard:  He is dipped in paradise just once.
+OK  s4-gareeb#2          100%  script: He's asked: ever seen any hardship?
+                         heard:  He's asked, ever seen any hardship?
+OK  s4-gareeb#3          100%  script: He says: No, by Allah… never!
+                         heard:  He says, No, by Allah, never.
+OK  s4-gareeb#4          100%  script: All that pain… gone in one dip.
+                         heard:  All that pain, gone in one dip.
+OK  s6-sawal#0           100%  script: And you… which dip are you preparing for?
+                         heard:  And you, which dip are you preparing for?
+OK  outro-youtube#0      100%  script: Subscribe for more stories from the Hadith.
+                         heard:  Subscribe for more stories from the hadith.
+OK  outro-instagram#0    100%  script: Send this to a hurting friend, and follow.
+                         heard:  Send this to a hurting friend and follow.
+OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
+                         heard:  Share it with your family and follow the page.
+
+salawat: script 1x, heard 1x
+RESULT: 1 problem(s):
+  s2-ameer#1: 0.25s of sound after the last word (stray half word?)
