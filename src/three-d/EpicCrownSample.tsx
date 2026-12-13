@@ -115,7 +115,7 @@ const Sparks: React.FC<{ tau: number }> = ({ tau }) => {
   return <primitive object={im} />;
 };
 
-const CHIPS = 26;
+const CHIPS = 16;
 const Chips: React.FC<{ tau: number }> = ({ tau }) => {
   const im = useMemo(() => new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.035, 0), new THREE.MeshStandardMaterial({ color: "#2a2426", roughness: 0.6, metalness: 0.2 }), CHIPS), []);
   const ob = useMemo(() => new THREE.Object3D(), []);
@@ -130,7 +130,7 @@ const Chips: React.FC<{ tau: number }> = ({ tau }) => {
     const skid = Math.max(0, d - tFly) * 0.3;
     ob.position.set(SPOT[0] + Math.cos(a) * out * (dd + skid * (1 - Math.exp(-d))), 0.03 + Math.max(0, up * dd - 0.5 * G * dd * dd), SPOT[2] + Math.sin(a) * out * (dd + skid));
     ob.rotation.set(d * 9 * hash2(i, 24), d * 7, 0);
-    ob.scale.setScalar(0.6 + hash2(i, 25) * 1.2);
+    ob.scale.setScalar(0.3 + hash2(i, 25) * 0.6);
     ob.updateMatrix();
     im.setMatrixAt(i, ob.matrix);
   }
@@ -192,10 +192,10 @@ const SoftDust: React.FC<{ tau: number }> = ({ tau }) => {
         const r = 0.15 + sp * k;
         const y = 0.12 + (0.15 + hash2(i, 64) * 0.7) * k + d * 0.08;
         const size = 0.25 + 1.1 * k * (0.6 + hash2(i, 65));
-        const o = 0.3 * Math.min(1, d * 8) * Math.max(0, 1 - d / 2.6) * (0.5 + hash2(i, 66) * 0.5);
+        const o = 0.55 * Math.min(1, d * 8) * Math.max(0, 1 - d / 2.6) * (0.5 + hash2(i, 66) * 0.5);
         return (
           <sprite key={i} position={[SPOT[0] + Math.cos(a) * r, y, SPOT[2] + Math.sin(a) * r * 0.7]} scale={[size, size * 0.8, 1]}>
-            <spriteMaterial map={tex} color={hash2(i, 67) > 0.5 ? "#a89884" : "#7d7266"} transparent opacity={o} depthWrite={false} rotation={hash2(i, 68) * 6} />
+            <spriteMaterial map={tex} color={hash2(i, 67) > 0.5 ? "#d0bc9c" : "#a89680"} transparent opacity={o} depthWrite={false} rotation={hash2(i, 68) * 6} />
           </sprite>
         );
       })}
@@ -215,20 +215,50 @@ const ShockRing: React.FC<{ tau: number }> = ({ tau }) => {
   );
 };
 
+const beamTex = () => {
+  const cv = document.createElement("canvas");
+  cv.width = 8;
+  cv.height = 256;
+  const c = cv.getContext("2d")!;
+  const g = c.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, "rgba(255,255,255,0.9)");
+  g.addColorStop(0.6, "rgba(255,255,255,0.45)");
+  g.addColorStop(1, "rgba(255,255,255,0.05)");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 8, 256);
+  return new THREE.CanvasTexture(cv);
+};
+/** A soft cone of light from the window (`from`) spreading onto the floor (`to`): additive, brightest at the window. */
+const Beam: React.FC<{ from: V3; to: V3; r0: number; r1: number; o: number }> = ({ from, to, r0, r1, o }) => {
+  const tex = useMemo(beamTex, []);
+  const a = new THREE.Vector3(...from);
+  const b = new THREE.Vector3(...to);
+  const dir = b.clone().sub(a);
+  const len = dir.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize().negate());
+  const mid = a.clone().add(b).multiplyScalar(0.5);
+  return (
+    <mesh position={mid} quaternion={q}>
+      <cylinderGeometry args={[r0, r1, len, 32, 1, true]} />
+      <meshBasicMaterial map={tex} color="#ffd8a0" transparent opacity={o} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
+    </mesh>
+  );
+};
+
 /** The high window behind the thrones: the backlight and the god-ray source. */
 const useSun = () =>
   useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(-0.55, -1.6);
-    shape.lineTo(0.55, -1.6);
-    shape.lineTo(0.55, 0.9);
-    shape.absarc(0, 0.9, 0.55, 0, Math.PI, false);
-    shape.lineTo(-0.55, -1.6);
+    shape.moveTo(-0.32, -1.2);
+    shape.lineTo(0.32, -1.2);
+    shape.lineTo(0.32, 0.8);
+    shape.absarc(0, 0.8, 0.32, 0, Math.PI, false);
+    shape.lineTo(-0.32, -1.2);
     const m = new THREE.Mesh(
       new THREE.ShapeGeometry(shape, 24),
-      new THREE.MeshBasicMaterial({ color: "#ffe9c4", transparent: true, depthWrite: false, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: "#d8b888", transparent: true, depthWrite: false, toneMapped: false }),
     );
-    m.position.set(0, 5.4, -19.45);
+    m.position.set(0, 5.0, -19.45);
     return m;
   }, []);
 
@@ -240,7 +270,7 @@ const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
     composer.addPass(new PP.RenderPass(scene, camera));
     const dof = new PP.DepthOfFieldEffect(camera, { worldFocusRange: 2.2, bokehScale: 4.2, resolutionScale: 0.5 });
     dof.target = new THREE.Vector3();
-    const rays = new PP.GodRaysEffect(camera, sun, { samples: 90, density: 0.96, decay: 0.94, weight: 0.42, exposure: 0.5, clampMax: 1, blur: true, resolutionScale: 0.5 });
+    const rays = new PP.GodRaysEffect(camera, sun, { samples: 100, density: 0.97, decay: 0.955, weight: 0.6, exposure: 0.7, clampMax: 1, blur: true, resolutionScale: 0.5 });
     const bloom = new PP.BloomEffect({ intensity: 0.8, luminanceThreshold: 0.78, luminanceSmoothing: 0.2, mipmapBlur: true, radius: 0.8 });
     const tone = new PP.ToneMappingEffect({ mode: PP.ToneMappingMode.ACES_FILMIC });
     const hue = new PP.HueSaturationEffect({ saturation: -0.5 });
@@ -266,7 +296,7 @@ const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
 };
 
 // ------------------------------------------------------------------ camera (real time, with a hit shake)
-const CAM_A: Shot = { pos: [1.5, 0.3, -3.8], at: [0.1, 2.0, -10.5], fov: 54, roll: -4 };
+const CAM_A: Shot = { pos: [0.95, 0.3, -3.8], at: [0.1, 2.0, -10.5], fov: 54, roll: -4 };
 const CAM_B: Shot = { pos: [0.6, 0.3, -5.4], at: [0.25, 1.55, -10.5], fov: 48, roll: 2 };
 const camAt = (f: number, tau: number): Shot => {
   const k = smooth(Math.min(1, f / (EPIC_SAMPLE_FRAMES - 1)));
@@ -289,6 +319,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <KingsHall t={tau} life={0.42} cold={0.55} spot={SPOT} />
       <fog attach="fog" args={["#07080c", 15, 48]} />
       <primitive object={sun} />
+      <Beam from={[0, 5.2, -19.3]} to={[SPOT[0] + 0.3, 0, SPOT[2] + 0.5]} r0={0.35} r1={1.9} o={0.11} />
+      <Beam from={[0, 5.2, -19.3]} to={[-3.2, 0, -8.5]} r0={0.3} r1={1.3} o={0.06} />
+      <Beam from={[0, 5.2, -19.3]} to={[3.4, 0, -9.5]} r0={0.3} r1={1.2} o={0.05} />
       {/* the backlight: a hard rim from the window down onto the floor in front of the thrones */}
       <directionalLight position={[0, 6, -19]} intensity={2.4} color="#ffe2b8" />
       <pointLight position={[SPOT[0], 0.5, SPOT[2] - 1.2]} intensity={tau > HIT ? 9 * Math.exp(-5 * (tau - HIT)) : 0} color="#ffa040" distance={6} decay={2} />
@@ -333,7 +366,9 @@ const Title: React.FC<{ f: number }> = ({ f }) => {
   const o = interpolate(f, [118, 134], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const y = interpolate(f, [118, 149], [14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300, opacity: o, transform: `translateY(${y}px)` }}>
+    <>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.45) 24%, rgba(0,0,0,0) 40%)", opacity: o }} />
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 170, opacity: o, transform: `translateY(${y}px)` }}>
       <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 64, color: "#f0d8a0", direction: "rtl", textShadow: "0 0 24px rgba(255,190,90,0.55)" }}>أَيْنَ مُلُوكُ الأَرْضِ</div>
       <div style={{ marginTop: 18, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 50, letterSpacing: 10, color: "#e8dcc4", textTransform: "uppercase", textShadow: "0 2px 18px rgba(0,0,0,0.8)" }}>
         Kahan hain
@@ -342,6 +377,7 @@ const Title: React.FC<{ f: number }> = ({ f }) => {
         zameen ke badshah?
       </div>
     </AbsoluteFill>
+    </>
   );
 };
 
