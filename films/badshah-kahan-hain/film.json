@@ -271,7 +271,7 @@
             "text": "Then He will say: I am the King… where are the kings of the earth?"
           },
           "style": "majestic, then a hushed question",
-          "pauseAfter": 1
+          "pauseAfter": 0.5
         }
       ]
     },

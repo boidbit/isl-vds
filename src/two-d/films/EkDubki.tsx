@@ -841,7 +841,7 @@ const Picture: React.FC<{ f: number; ctx: SceneCtx }> = ({ f, ctx }) => {
 // with soft light rays, the Arabic from the source (Sahih Muslim 2807, harakat as in the hadith-api text) and the
 // transliteration as the big yellow caption under it, a small translation under that. Shown on the two
 // "Kahega: Nahi, Allah ki qasam…" lines; the normal word captions hide while it is up (noCaptions).
-type CardDef = { from: number; to: number; arabic: string[]; translit: string; tarjuma: { ur: string; en: string } };
+export type CardDef = { from: number; to: number; arabic: string[]; translit: string; tarjuma: { ur: string; en: string } };
 const CARDS = (): CardDef[] => [
   {
     from: LN("s2-ameer", 3) - 6,
@@ -867,7 +867,7 @@ const Diamond: React.FC<{ x: string; y: string }> = ({ x, y }) => (
 );
 
 /** One full-screen card; k = 0..1 reveal, t = seconds (rays turn slowly), sweep = 0..1 how far the caption is lit. */
-export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number }> = ({ c, lang, k, t, sweep }) => {
+export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number; source?: string }> = ({ c, lang, k, t, sweep, source = "Sahih Muslim 2807" }) => {
   const words = c.translit.split(" ");
   const lit = Math.ceil(words.length * sweep);
   const top = 600 - (c.arabic.length - 1) * 80;
@@ -906,7 +906,7 @@ export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number
                 {a}
               </div>
             ))}
-            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih Muslim 2807</div>
+            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>{source}</div>
           </div>
         </div>
       </div>
