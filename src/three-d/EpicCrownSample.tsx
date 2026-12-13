@@ -52,9 +52,9 @@ const DROP = 6.8; // fall height (m)
 const HIT = Math.sqrt((2 * DROP) / G); // story time of the first contact
 const LAND_TILT = 0.75;
 const REST_TILT = 0.3;
-const SPOT: V3 = [CROWN_FLOOR[0], 0, CROWN_FLOOR[2]];
+export const SPOT: V3 = [CROWN_FLOOR[0], 0, CROWN_FLOOR[2]];
 /** Real frame of the first contact (for sound and shake). */
-const HIT_FRAME = TAU.findIndex((t) => t >= HIT);
+export const HIT_FRAME = TAU.findIndex((t) => t >= HIT);
 const bounceH = (d: number) => {
   const v1 = 1.9;
   const t1 = (2 * v1) / G;
@@ -81,7 +81,7 @@ const crownPose = (tau: number) => {
 
 // ------------------------------------------------------------------ the crown (the film's GoldCrown with its two gold rims laid flat round the band)
 /** A big royal crown: gold band with 7 points, pearls, red/teal stones, a crimson velvet cap. */
-const SampleCrown: React.FC<{ glow?: number }> = ({ glow = 0.3 }) => {
+export const SampleCrown: React.FC<{ glow?: number }> = ({ glow = 0.3 }) => {
   const g = <meshStandardMaterial color="#f2c040" metalness={0.55} roughness={0.3} emissive="#ff9a10" emissiveIntensity={0.18 + glow * 0.5} />;
   return (
     <group>
@@ -188,7 +188,7 @@ const Chips: React.FC<{ tau: number }> = ({ tau }) => {
 };
 
 const EMBERS = 260;
-const Embers: React.FC<{ tau: number }> = ({ tau }) => {
+export const Embers: React.FC<{ tau: number }> = ({ tau }) => {
   const im = useMemo(
     () =>
       new THREE.InstancedMesh(
@@ -278,7 +278,7 @@ const beamTex = () => {
   return new THREE.CanvasTexture(cv);
 };
 /** A soft cone of light from the window (`from`) spreading onto the floor (`to`): additive, brightest at the window. */
-const Beam: React.FC<{ from: V3; to: V3; r0: number; r1: number; o: number }> = ({ from, to, r0, r1, o }) => {
+export const Beam: React.FC<{ from: V3; to: V3; r0: number; r1: number; o: number }> = ({ from, to, r0, r1, o }) => {
   const tex = useMemo(beamTex, []);
   const a = new THREE.Vector3(...from);
   const b = new THREE.Vector3(...to);
@@ -295,7 +295,7 @@ const Beam: React.FC<{ from: V3; to: V3; r0: number; r1: number; o: number }> = 
 };
 
 /** The high window behind the thrones: the backlight and the god-ray source. */
-const useSun = () =>
+export const useSun = () =>
   useMemo(() => {
     const shape = new THREE.Shape();
     shape.moveTo(-0.32, -1.2);
@@ -312,12 +312,12 @@ const useSun = () =>
   }, []);
 
 // ------------------------------------------------------------------ post stack (epic grade)
-const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
+export const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3; range?: number; bokeh?: number }> = ({ sun, focus, range = 2.2, bokeh = 4.2 }) => {
   const { gl, scene, camera } = useThree();
   const fx = useMemo(() => {
     const composer = new PP.EffectComposer(gl, { frameBufferType: THREE.HalfFloatType });
     composer.addPass(new PP.RenderPass(scene, camera));
-    const dof = new PP.DepthOfFieldEffect(camera, { worldFocusRange: 2.2, bokehScale: 4.2, resolutionScale: 0.5 });
+    const dof = new PP.DepthOfFieldEffect(camera, { worldFocusRange: range, bokehScale: bokeh, resolutionScale: 0.5 });
     dof.target = new THREE.Vector3();
     const rays = new PP.GodRaysEffect(camera, sun, { samples: 100, density: 0.97, decay: 0.955, weight: 0.6, exposure: 0.7, clampMax: 1, blur: true, resolutionScale: 0.5 });
     const bloom = new PP.BloomEffect({ intensity: 0.8, luminanceThreshold: 0.78, luminanceSmoothing: 0.2, mipmapBlur: true, radius: 0.8 });
@@ -332,7 +332,7 @@ const EpicFX: React.FC<{ sun: THREE.Mesh; focus: V3 }> = ({ sun, focus }) => {
     composer.addPass(new PP.EffectPass(camera, ca));
     composer.addPass(new PP.EffectPass(camera, new PP.SMAAEffect()));
     return { composer, dof };
-  }, [gl, scene, camera, sun]);
+  }, [gl, scene, camera, sun, range, bokeh]);
   useEffect(() => () => fx.composer.dispose(), [fx]);
   const size = gl.getSize(new THREE.Vector2());
   fx.composer.setSize(size.x, size.y, false);
@@ -356,16 +356,17 @@ const camAt = (f: number, tau: number): Shot => {
   return { pos: [pos[0] + shake[0], pos[1] + shake[1], pos[2]], at: mixV(CAM_A.at, CAM_B.at, k), fov: CAM_A.fov! + (CAM_B.fov! - CAM_A.fov!) * k, roll: CAM_A.roll! + (CAM_B.roll! - CAM_A.roll!) * k };
 };
 
-const World: React.FC<{ f: number }> = ({ f }) => {
-  const tau = TAU[Math.min(f, TAU.length - 1)];
+/** The whole crown-fall shot; the film reuses it (f = local frame, `shot` overrides the camera, `cold` the hall's coldness). */
+export const EpicCrownWorld: React.FC<{ f: number; shot?: Shot; cold?: number; life?: number }> = ({ f, shot: over, cold = 0.55, life = 0.42 }) => {
+  const tau = TAU[Math.max(0, Math.min(f, TAU.length - 1))];
   const sun = useSun();
   const c = crownPose(tau);
-  const shot = camAt(f, tau);
+  const shot = over ?? camAt(f, tau);
   const lift = Math.max(0, c.pos[1] - 0.5);
   return (
     <>
       <CameraRig shot={shot} />
-      <KingsHall t={tau} life={0.42} cold={0.55} spot={SPOT} />
+      <KingsHall t={tau} life={life} cold={cold} spot={SPOT} />
       <fog attach="fog" args={["#07080c", 15, 48]} />
       <primitive object={sun} />
       <Beam from={[0, 5.2, -19.3]} to={[SPOT[0] + 0.3, 0, SPOT[2] + 0.5]} r0={0.35} r1={1.9} o={0.11} />
@@ -393,7 +394,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ------------------------------------------------------------------ 2D layers on top: tint, grain, title
-const Grade: React.FC<{ f: number }> = ({ f }) => (
+export const EpicGrade: React.FC<{ f: number }> = ({ f }) => (
   <>
     {/* teal shadows, warm top light */}
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,170,90,0.20) 0%, rgba(20,60,72,0.0) 45%, rgba(8,48,60,0.38) 100%)", mixBlendMode: "soft-light" }} />
@@ -451,10 +452,10 @@ export const EpicCrownSample: React.FC = () => {
       {second > 0 && sfx("sfx/real/crown-clink.mp3", second, 0.45, 3)}
       <AbsoluteFill>
         <ThreeCanvas width={VW} height={VH} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 50, near: 0.05, far: 1500, position: [0, 2, 8] }}>
-          <World f={f} />
+          <EpicCrownWorld f={f} />
         </ThreeCanvas>
       </AbsoluteFill>
-      <Grade f={f} />
+      <EpicGrade f={f} />
       <Title f={f} />
       <AbsoluteFill style={{ background: "#000", opacity: fadeIn }} />
     </AbsoluteFill>
