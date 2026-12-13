@@ -181,7 +181,7 @@ const SEGS: Seg[] = [
   // s4: the earth in the dark; on "mutthi mein le lega" it is drawn in, smaller and smaller, into the dark
   { a: T.space, b: T.scroll, kind: "w", place: "space", s0: sh([0, 0.8, 9], [0, 0, -12], 46), s1: sh([0, 0.3, 4], [0, 0, -14], 44) },
   // ... "aasman ko … lapet dega": the sky of stars rolls up like a scroll
-  { a: T.scroll, b: B("s4-qayamat"), kind: "w", place: "sky", s0: sh([0.6, -0.4, 15.5], [0, 0, 0], 48), s1: sh([-0.4, 0.3, 14.2], [0, 0, 0], 48) },
+  { a: T.scroll, b: B("s4-qayamat"), kind: "w", place: "sky", s0: sh([0.6, -0.4, 15.5], [0, 0, 0], 48), s1: sh([-1.9, 0.3, 14.2], [-2.5, 0, 0], 48) },
   // s5: the hook replayed: the crown slams into the dust again; the card comes on "Main hoon Badshah"
   { a: T.replay, b: T.cardEnd, kind: "w", place: "hall", life: 0, cold: 1, s0: HOOK0, s1: HOOK1 },
   // ... the silence: the whole empty hall, the crown lying in the dust
