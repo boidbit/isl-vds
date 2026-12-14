@@ -95,12 +95,12 @@ const MASJ0 = () => A("s2-masjid"); // the masjid verandah, men in dhikr
 const LANE0 = () => LN("s2-masjid", 1) - 4; // Hamid walks past with a sack
 const LIPS0 = () => LN("s2-masjid", 2) - 4; // macro: his lips move
 const CARD0 = () => LN("s3-hadith", 0) - 2;
-const CARD1 = () => B("s3-hadith") - 4;
+const CARD1 = () => T("s3-hadith", 1, 0.1); // then the real balance under the big meaning words
 const DHK0 = () => A("s4-tarazu"); // the two phrases big over his lips
 const GIANT0 = () => LN("s4-tarazu", 1) - 6; // the giant balance in the copper sky
 const GLOW0 = () => T("s4-tarazu", 1, 0.5); // "…ye do kalime doosre mein": the gold glow
-const SINK0 = () => T("s4-tarazu", 1, 0.7); // the gold pan sinks (slow)
-const DUSK0 = () => LN("s4-tarazu", 2) - 8; // dusk in the mandi, Hamid smiling, lips moving
+const SINK0 = () => T("s4-tarazu", 1, 0.58); // the gold pan sinks (slow)
+const DUSK0 = () => B("s4-tarazu") - 8; // dusk in the mandi (the ending), Hamid smiling, lips moving
 const END0 = () => LN("s4-tarazu", 2) - 4;
 
 type Place = "faceHook" | "mandi" | "faceLips" | "giant";
@@ -124,9 +124,11 @@ const mandiTilt = (f: number) => {
 };
 /** the giant balance: the heap pulls its pan down, then the gold glow sinks the other pan (slow motion) */
 const giantTilt = (f: number) => {
-  const down = 0.36 * ik(f, GIANT0() + 6, GLOW0() - 4);
-  const sink = ik(f, SINK0(), B("s4-tarazu") + 40);
-  return lerp(down, -0.4, sink) + 0.012 * Math.sin(f / 13);
+  const down = 0.36 * ik(f, GIANT0() + 4, GLOW0() - 6);
+  // slow motion: the gold pan takes the whole question line to go all the way down, a small settle at the end
+  const sink = ik(f, SINK0(), LN("s4-tarazu", 2) + 26);
+  const settle = f > LN("s4-tarazu", 2) + 26 ? 0.02 * Math.exp(-(f - LN("s4-tarazu", 2) - 26) / 12) * Math.sin((f - LN("s4-tarazu", 2)) / 3) : 0;
+  return lerp(down, -0.42, sink) + settle + 0.008 * Math.sin(f / 13);
 };
 const headSackOf = (at: V3, h: number, k = 0): V3 => [at[0], h * 1.0 + 0.04 - k * 0.05, at[2]];
 
@@ -135,7 +137,7 @@ const mandiState = (f: number): MandiState => {
   const end = f >= DUSK0();
   const hs = hamidWorld(f);
   return {
-    dusk: end ? 0.92 : giant ? lerp(0.5, 0.8, ck(f, GIANT0(), DUSK0())) : 0,
+    dusk: end ? 0.72 : giant ? lerp(0.5, 0.78, ck(f, GIANT0(), DUSK0())) : 0,
     tilt: end ? 0.3 + 0.01 * Math.sin(f / 17) : mandiTilt(f),
     left: f >= DROPF() ? 1 : 0,
     giant: giant ? ik(f, GIANT0() - 4, GIANT0() + 18) : 0,
@@ -251,27 +253,28 @@ const mandiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   if (f < MASJ0()) {
     // close on the empty right pan as it rides up and sways
     const pan = panAt(TARAZU, 1, mandiTilt(f), 1);
-    const s = moveShot(f, PAN0(), MASJ0(), sh(add(pan, [0.9, 0.35, 1.3]), add(pan, [0, 0.05, 0]), 38), sh(add(pan, [0.55, 0.2, 0.85]), add(pan, [0, 0.05, 0]), 34));
-    return { shot: drift(f, s, 0.01), focus: pan, range: 0.8 };
+    const s = moveShot(f, PAN0(), MASJ0(), sh(add(pan, [0.55, 0.95, 1.5]), add(pan, [-0.35, -0.1, -0.1]), 40), sh(add(pan, [0.4, 0.75, 1.1]), add(pan, [-0.2, -0.05, 0]), 36));
+    return { shot: drift(f, s, 0.01), focus: pan, range: 1.2 };
   }
   if (f < LANE0()) {
     // the masjid verandah from the lane: men sitting in dhikr, a slow push in
-    const s = moveShot(f, MASJ0(), LANE0(), sh([-3.3, 1.5, 3.55], [-8.6, 1.05, 3.2], 40), sh([-4.7, 1.3, 3.35], [-8.6, 1.0, 3.2], 38));
+    const s = moveShot(f, MASJ0(), LANE0(), sh([-1.4, 1.75, 3.6], [-8.8, 1.35, 3.2], 44), sh([-2.9, 1.55, 3.4], [-8.8, 1.25, 3.2], 42));
     return { shot: drift(f, s, 0.015), focus: [-8.6, 1.0, 3.2], range: 2.4 };
   }
   if (f < LIPS0()) {
     // over his shoulder as he walks past the masjid with the sack
     const w = hamidWorld(f);
     const at: V3 = w ? w.at : LANE;
-    const s = sh(add(at, [0.85, 2.05, 1.85]), add(at, [-1.6, 1.2, -2.6]), 42);
+    const s = sh(add(at, [0.8, 1.62, 3.1]), add(at, [-1.3, 1.45, -3.2]), 42);
     return { shot: drift(f, s, 0.02), focus: add(at, [-2, 1, -1]), range: 3 };
   }
   if (f < DHK0()) {
     // behind the Hadith card: a slow orbit round the balance at noon
     const k = ck(f, CARD0(), DHK0());
-    const a = lerp(0.55, -0.35, k);
-    const pos: V3 = [TARAZU[0] + Math.sin(a) * 4.4, 1.9, TARAZU[2] + Math.cos(a) * 4.4];
-    return { shot: sh(pos, add(TARAZU, [0, 1.8, 0]), 40), focus: add(TARAZU, [0, 1.8, 0]), range: 0.25 };
+    const a = lerp(0.65, -0.3, k);
+    const r = lerp(5.6, 4.6, io(ck(f, CARD1(), DHK0())));
+    const pos: V3 = [TARAZU[0] + Math.sin(a) * r, lerp(1.4, 1.2, k), TARAZU[2] + Math.cos(a) * r];
+    return { shot: sh(pos, add(TARAZU, [0, 1.7, 0]), 44), focus: add(TARAZU, [0, 1.7, 0]), range: f < CARD1() ? 0.25 : 3 };
   }
   // dusk: Hamid by the balance, a slow pull back and up through the ending
   const k = ck(f, DUSK0(), DUSK0() + 150);
@@ -282,13 +285,13 @@ const mandiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
 
 const GIANT_CAM = (f: number): Shot => {
   const k = ck(f, GIANT0(), DUSK0());
-  return sh([lerp(-1.5, 1.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [0, lerp(18, 20, k), MANDI.GIANT[2]], 54, lerp(-2, 1, k));
+  return sh([lerp(-1.5, 2.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [lerp(0, 3.5, io(k)), lerp(25, 27, k), MANDI.GIANT[2]], 60, lerp(-2, 1, k));
 };
 
 const shotAt = (f: number): ShotOut => {
   const p = placeAt(f);
   if (p === "mandi") return { place: p, ...mandiShot(f) };
-  if (p === "giant") return { place: p, shot: GIANT_CAM(f), focus: [0, 18, MANDI.GIANT[2]], range: 200 };
+  if (p === "giant") return { place: p, shot: GIANT_CAM(f), focus: [0, 26, MANDI.GIANT[2]], range: 200 };
   // close-ups: the mandi behind, softly out of focus
   return { place: p, shot: drift(f, sh([2.4, 0.9, 2.6], [-1.2, 1.6, -2.6], 36), 0.02), focus: [5, 1, 6], range: 0.2 };
 };
@@ -338,21 +341,63 @@ const DustFront: React.FC<{ f: number; n?: number; o?: number }> = ({ f, n = 60,
     })}
   </g>
 );
-/** The jute sack on his head in a close-up (face-local coordinates; the head centre is at about (0, -330)). */
+/** The jute sack on his head in a close-up (face-local coordinates; the head centre is at about (0, -330), the top of
+ * the head cloth at about -420). A lumpy sack with a tied ear, sitting on the head cloth. */
 const Sack2D: React.FC<{ press?: number }> = ({ press = 0 }) => (
-  <g transform={`translate(0 ${-520 + press * 10})`}>
-    <path d="M -360 40 Q -380 -40 -300 -110 Q -120 -170 60 -165 Q 270 -160 360 -100 Q 410 -30 370 45 Q 200 95 0 92 Q -200 95 -360 40 Z" fill="#c4a066" stroke="#5a3e1e" strokeWidth={7} strokeLinejoin="round" />
-    <path d="M -330 -10 Q 0 30 340 -15" fill="none" stroke="#a8302a" strokeWidth={18} opacity={0.55} />
-    <path d="M -320 18 Q 0 52 330 12" fill="none" stroke="#a8302a" strokeWidth={8} opacity={0.5} />
-    {Array.from({ length: 26 }, (_, i) => (
-      <line key={i} x1={-330 + i * 26} y1={-140 + (i % 3) * 6} x2={-340 + i * 26} y2={70} stroke="#8a6a3a" strokeWidth={2} opacity={0.35} />
+  <g transform={`translate(0 ${-505 + press * 8})`}>
+    <path d="M -270 70 Q -300 -20 -250 -120 Q -170 -215 -10 -222 Q 170 -226 250 -140 Q 300 -50 275 60 Q 150 100 0 98 Q -150 100 -270 70 Z" fill="#c4a066" stroke="#5a3e1e" strokeWidth={7} strokeLinejoin="round" />
+    <path d="M -262 -4 Q 0 34 268 -6" fill="none" stroke="#a8302a" strokeWidth={18} opacity={0.55} />
+    <path d="M -258 24 Q 0 58 266 22" fill="none" stroke="#a8302a" strokeWidth={8} opacity={0.5} />
+    {Array.from({ length: 20 }, (_, i) => (
+      <line key={i} x1={-240 + i * 25} y1={-200 + Math.abs(i - 10) * 6} x2={-248 + i * 25} y2={84} stroke="#8a6a3a" strokeWidth={2} opacity={0.35} />
     ))}
-    <path d="M 340 -70 q 60 -6 80 18 q -16 30 -64 22" fill="#b89458" stroke="#5a3e1e" strokeWidth={6} />
-    <ellipse cx={0} cy={85} rx={330} ry={22} fill="#3a2410" opacity={0.28} />
+    <path d="M -120 -150 q 60 30 130 -6" fill="none" stroke="#9a7a46" strokeWidth={5} opacity={0.6} />
+    <path d="M 255 -120 q 62 -18 92 8 q -10 36 -70 36" fill="#b89458" stroke="#5a3e1e" strokeWidth={6} strokeLinejoin="round" />
+    <path d="M 262 -96 l 22 -10" stroke="#5a3e1e" strokeWidth={6} strokeLinecap="round" />
+    <ellipse cx={0} cy={88} rx={240} ry={18} fill="#3a2410" opacity={0.3} />
+  </g>
+);
+/** Both arms raised, fists gripping the sack's lower corners (drawn over the body, under the sack). */
+const ArmsUp: React.FC<{ press?: number }> = ({ press = 0 }) => {
+  const skin = (HAMID as { skin?: string }).skin ?? "#b27a52";
+  const arm = (sd: number) => {
+    const sx = sd * 205,
+      sy = -175;
+    const ex = sd * (318 + press * 6),
+      ey = -300;
+    const hx = sd * 262,
+      hy = -428 + press * 8;
+    return (
+      <g key={sd}>
+        <path d={`M ${sx} ${sy} Q ${sd * 300} ${-230} ${ex} ${ey} Q ${sd * 300} ${-380} ${hx} ${hy}`} fill="none" stroke="#3a2a1a" strokeWidth={86} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M ${sx} ${sy} Q ${sd * 300} ${-230} ${ex} ${ey}`} fill="none" stroke={HAMID.robe} strokeWidth={74} strokeLinecap="round" />
+        <path d={`M ${ex} ${ey} Q ${sd * 300} ${-380} ${hx} ${hy}`} fill="none" stroke={skin} strokeWidth={60} strokeLinecap="round" />
+        <path d={`M ${sd * 300} ${-330} q ${-sd * 14} -20 ${-sd * 6} -44`} fill="none" stroke="#5a3a22" strokeWidth={4} opacity={0.5} />
+        <ellipse cx={hx} cy={hy - 6} rx={42} ry={36} fill={skin} stroke="#3a2a1a" strokeWidth={6} />
+        {[0, 1, 2].map((k) => (
+          <path key={k} d={`M ${hx - sd * 30} ${hy - 30 + k * 18} q ${sd * 22} -6 ${sd * 40} 2`} fill="none" stroke="#3a2a1a" strokeWidth={4} opacity={0.6} />
+        ))}
+      </g>
+    );
+  };
+  return <g>{[-1, 1].map(arm)}</g>;
+};
+/** Sweat beads on the temples, slipping down. */
+const Sweat: React.FC<{ f: number }> = ({ f }) => (
+  <g>
+    {[
+      [-118, -360, 0],
+      [104, -372, 7],
+      [-70, -410, 15],
+      [128, -300, 22],
+    ].map(([x, y, ph], i) => {
+      const k = (((f + ph * 3) / 45) % 1 + 1) % 1;
+      return <path key={i} d={`M ${x} ${y + k * 60} q -8 14 0 20 q 8 -6 0 -20 Z`} fill="#eaf4ff" stroke="#6a8aa0" strokeWidth={2} opacity={0.85 * Math.sin(k * Math.PI)} />;
+    })}
   </g>
 );
 
-const FaceCU: React.FC<{ f: number; a: number; b: number; p: Partial<FrontPose>; push?: number; dark?: number; y?: number; s0?: number; sack?: number; light?: "l" | "r" }> = ({
+const FaceCU: React.FC<{ f: number; a: number; b: number; p: Partial<FrontPose>; push?: number; dark?: number; y?: number; s0?: number; sack?: number; light?: "l" | "r"; arms?: boolean }> = ({
   f,
   a,
   b,
@@ -363,6 +408,7 @@ const FaceCU: React.FC<{ f: number; a: number; b: number; p: Partial<FrontPose>;
   s0 = 1.7,
   sack = 0,
   light = "r",
+  arms = false,
 }) => {
   const k = ck(f, a, b);
   const s = s0 + push * io(k);
@@ -374,8 +420,12 @@ const FaceCU: React.FC<{ f: number; a: number; b: number; p: Partial<FrontPose>;
       <g transform={`translate(${x} ${yy})`}>
         <MusafirFront x={0} y={0} s={s} look={HAMID} pose={{ t: f / 30, eyeOpen: blink(f, 5), ...p }} light={light} />
         {sack > 0 && (
-          <g transform={`scale(${s}) rotate(${p.tilt ?? 0} 0 -330)`}>
-            <Sack2D press={sack} />
+          <g transform={`scale(${s})`}>
+            {arms && <ArmsUp press={sack} />}
+            {arms && <Sweat f={f} />}
+            <g transform={`rotate(${p.tilt ?? 0} 0 -330)`}>
+              <Sack2D press={sack} />
+            </g>
           </g>
         )}
       </g>
@@ -385,10 +435,10 @@ const FaceCU: React.FC<{ f: number; a: number; b: number; p: Partial<FrontPose>;
 
 /** His lips in macro: the face pushed in so the mouth sits near the middle of the frame. */
 const LipsCU: React.FC<{ f: number; a: number; b: number; replay?: boolean }> = ({ f, a, b, replay }) => {
-  const talk = 0.35 + 0.45 * Math.abs(Math.sin(f / 2.6)) * (0.6 + 0.4 * Math.sin(f / 11));
+  const talk = Math.sin(f / 2.2) > 0.1 ? 0.12 + 0.18 * Math.abs(Math.sin(f / 3.7)) : 0;
   return (
     <>
-      <FaceCU f={f} a={a} b={b} s0={3.4} push={0.5} y={1830} dark={0.2} sack={1} p={{ brow: -0.45, wide: 0, lookX: 0.05, lookY: 0.1, mouth: "neutral", talk, tilt: 3, turn: 0.06, eyeOpen: replay ? 0.55 : blink(f, 5) }} />
+      <FaceCU f={f} a={a} b={b} s0={4.4} push={0.35} y={2120} dark={0.2} sack={1} arms p={{ brow: -0.45, wide: 0, lookX: 0.05, lookY: 0.1, mouth: "neutral", talk, tilt: 3, turn: 0.06, eyeOpen: replay ? 0.55 : blink(f, 5) }} />
       <SideLight f={f} id="lips" color="#ffcf7a" cx={0.85} cy={0.15} r={0.9} o={0.4} />
       <DustFront f={f} n={50} o={0.45} />
     </>
@@ -402,7 +452,7 @@ const Picture: React.FC<{ f: number; ctx?: SceneCtx }> = ({ f }) => {
     const strain = 0.5 + 0.5 * Math.sin(f / 5);
     return (
       <>
-        <FaceCU f={f} a={0} b={WIDE0()} s0={1.85} push={0.25} y={1640} dark={0.18} sack={strain} p={{ brow: -1, wide: 0.1, lookX: -0.15, lookY: -0.3, mouth: strain > 0.6 ? "pant" : "neutral", tilt: -3 + strain * 2, turn: -0.06 }} />
+        <FaceCU f={f} a={0} b={WIDE0()} s0={1.7} push={0.3} y={1720} dark={0.18} sack={strain} arms p={{ brow: -1, wide: 0, eyeOpen: lerp(0.7, 0.4, strain), lookX: -0.1, lookY: -0.5, mouth: "pant", tilt: -3 + strain * 2, turn: -0.06 }} />
         <SideLight f={f} id="sun" color="#fff0c0" cx={0.9} cy={0.05} r={0.95} o={0.5} />
         <DustFront f={f} n={70} o={0.55} />
       </>
@@ -432,7 +482,42 @@ const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   if (!c) return null;
   const k = Math.min(interpolate(f, [c.from, c.from + 12], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [c.to - 10, c.to], [1, 0], { extrapolateLeft: "clamp" }));
   const sweep = interpolate(f, [c.from + 6, LN("s3-hadith", 1) - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source="Sahih al-Bukhari 7563 · 6406" arSize={86} trSize={54} />;
+  const push = 1 + 0.07 * interpolate(f, [c.from, c.to], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "50% 42%" }}>
+      <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source="Sahih al-Bukhari 7563 · 6406" arSize={86} trSize={54} />
+    </div>
+  );
+};
+
+/** After the card: the meaning in three big beats over the real balance. */
+const MEANING = [
+  { k: 0.0, t: { ur: "Do kalime…", en: "Two phrases…" }, c: "#ffffff", size: 96 },
+  { k: 0.2, t: { ur: "zubaan par HALKE", en: "LIGHT on the tongue" }, c: "#fff4d8", size: 104 },
+  { k: 0.45, t: { ur: "tarazu mein BHAARI", en: "HEAVY on the scale" }, c: "#ffd25a", size: 116 },
+  { k: 0.72, t: { ur: "Rahman ko pyare", en: "beloved to the Most Merciful" }, c: "#ffe9a8", size: 88 },
+];
+const MeaningLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
+  const a = CARD1(),
+    b = DHK0() - 6;
+  if (f < a || f >= b) return null;
+  const n = LEN("s3-hadith", 1);
+  const l0 = LN("s3-hadith", 1);
+  const out = 1 - ck(f, b - 8, b);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 230, opacity: out }}>
+      {MEANING.map((m, i) => {
+        const at = l0 + m.k * n;
+        if (f < at - 2) return null;
+        const kk = ik(f, at - 2, at + 8);
+        return (
+          <div key={i} style={{ ...textStyle(m.size, m.c), maxWidth: 1000, lineHeight: 1.08, marginTop: i ? 18 : 0, opacity: kk, transform: `translateY(${(1 - kk) * 30}px) scale(${lerp(0.92, 1, kk)})` }}>
+            {tr(lang, m.t)}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };
 
 // ------------------------------------------------------------------ the two phrases, big over blur
@@ -441,7 +526,7 @@ const DHIKR = [
   { ar: ["سُبْحَانَ اللَّهِ", "الْعَظِيمِ"], ro: "SubhanAllahil Azeem", m: { ur: "Allah paak hai, sabse azeem", en: "Glory be to Allah, the Most Great" } },
 ];
 // second phrase start inside s4-tarazu#0 in seconds (public/voice/<id>/timing.json words); the first starts with the line
-const DK: Record<Lang, number> = { ur: 1.95, en: 1.75 };
+const DK: Record<Lang, number> = { ur: 2.4, en: 1.92 };
 const dhikrAt = (f: number, lang: Lang = "ur") => {
   const a = LN("s4-tarazu", 0) - 5;
   const m = LN("s4-tarazu", 0) + Math.round((DK[lang] ?? DK.ur) * FPS) - 5;
@@ -486,11 +571,11 @@ const DhikrLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
               })}
               <div style={{ transform: `scale(${sc})`, textAlign: "center", marginTop: -80, width: VW - 40, padding: "30px 0 60px", borderRadius: 60, background: "radial-gradient(ellipse at 50% 50%, rgba(16,9,2,0.7) 0%, rgba(16,9,2,0.45) 65%, rgba(16,9,2,0) 100%)" }}>
                 {w.ar.map((x, i) => (
-                  <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 200, lineHeight: 1.35, direction: "rtl", whiteSpace: "nowrap", color: "#ffe9a8", textShadow: "0 6px 0 #6a3a08, 0 0 46px rgba(255,190,80,0.85), 0 0 110px rgba(255,160,40,0.5)" }}>
+                  <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 170, lineHeight: 1.75, direction: "rtl", whiteSpace: "nowrap", color: "#ffe9a8", textShadow: "0 6px 0 #6a3a08, 0 0 46px rgba(255,190,80,0.85), 0 0 110px rgba(255,160,40,0.5)" }}>
                     {x}
                   </div>
                 ))}
-                <div style={{ ...textStyle(Math.min(110, Math.round(1000 / (w.ro.length * 0.6)))), color: "#ffd84a", marginTop: 0 }}>{w.ro}</div>
+                <div style={{ ...textStyle(Math.min(110, Math.round(1000 / (w.ro.length * 0.6)))), color: "#ffd84a", marginTop: 34 }}>{w.ro}</div>
                 <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 54, color: "#fff6e2", marginTop: 20, textShadow: "0 3px 12px rgba(0,0,0,0.9)" }}>{tr(lang, w.m)}</div>
               </div>
             </AbsoluteFill>
@@ -509,9 +594,9 @@ const GiantLabel: React.FC<{ f: number }> = ({ f }) => {
   const pp = project(shotCamera(shot, VW, VH), add(pan, [0, 3.2, 0]), VW, VH);
   const k = Math.min(ik(f, GLOW0() - 4, GLOW0() + 12), 1 - ck(f, DUSK0() - 8, DUSK0()));
   return (
-    <div style={{ position: "absolute", left: pp.x - 260, top: pp.y - 170, width: 520, textAlign: "center", opacity: k, transform: `scale(${lerp(0.85, 1, k)})` }}>
+    <div style={{ position: "absolute", left: pp.x - 300, top: pp.y - 210, width: 600, textAlign: "center", opacity: k, transform: `scale(${lerp(0.85, 1, k)})` }}>
       {["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "سُبْحَانَ اللَّهِ الْعَظِيمِ"].map((x, i) => (
-        <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 58, lineHeight: 1.5, direction: "rtl", whiteSpace: "nowrap", color: "#fff1c0", textShadow: "0 0 18px rgba(255,200,90,0.95), 0 0 46px rgba(255,170,60,0.7), 0 3px 0 #6a3a08" }}>
+        <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 74, lineHeight: 1.5, direction: "rtl", whiteSpace: "nowrap", color: "#fff1c0", textShadow: "0 0 18px rgba(255,200,90,0.95), 0 0 46px rgba(255,170,60,0.7), 0 3px 0 #6a3a08" }}>
           {x}
         </div>
       ))}
@@ -550,6 +635,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
         </AbsoluteFill>
       )}
       <CardLayer f={f} lang={lang} />
+      <MeaningLayer f={f} lang={lang} />
       <DhikrLayer f={f} lang={lang} />
       <GiantLabel f={f} />
       {f >= END0() && (
@@ -575,7 +661,7 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
       </World3D>
       <AbsoluteFill>
         <svg width={VW} height={VH}>
-          <FaceCU f={f} a={0} b={WIDE0()} s0={1.95} push={0} y={1720} dark={0.15} sack={0.6} p={{ brow: -1, wide: 0.15, lookX: 0.2, lookY: -0.25, mouth: "pant", tilt: -2, turn: -0.05, eyeOpen: 1 }} />
+          <FaceCU f={f} a={0} b={WIDE0()} s0={1.75} push={0} y={1800} dark={0.15} sack={0.6} arms p={{ brow: -1, wide: 0, lookX: 0.1, lookY: -0.5, mouth: "pant", tilt: -2, turn: -0.05, eyeOpen: 0.55 }} />
           <SideLight f={0} id="cover" color="#fff0c0" cx={0.9} cy={0.05} r={0.95} o={0.5} />
           <DustFront f={9} n={70} o={0.5} />
         </svg>
@@ -585,12 +671,12 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
         <div style={{ ...textStyle(96, "#ffe28a"), maxWidth: 1000, lineHeight: 1.04 }}>{tr(lang, { ur: "Sabse bhaari…", en: "The heaviest…" })}</div>
         <div style={{ ...textStyle(112, "#ffffff"), maxWidth: 1000, lineHeight: 1.04 }}>{tr(lang, { ur: "wazan ZERO?", en: "weighed ZERO?" })}</div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 340, height: 330, borderRadius: 30, background: "#d8a032", padding: 14, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.4)" }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 330, height: 380, borderRadius: 30, background: "#d8a032", padding: 14, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.4)" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 20, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)" }}>
           <div style={{ position: "absolute", inset: 18, borderRadius: 12, border: "4px solid #d8a032" }} />
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", paddingBottom: 30 }}>
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", paddingBottom: 56 }}>
             {["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "سُبْحَانَ اللَّهِ الْعَظِيمِ"].map((x, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 76, lineHeight: 1.45, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 72, lineHeight: 1.5, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
                 {x}
               </div>
             ))}
@@ -642,7 +728,7 @@ export const doHalkeKalimeVisuals: FilmVisuals = {
   sfx: sfxList(),
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   thumbnails: [FilmCover],
-  noCaptions: (f) => !!cardAt(f) || (f >= DHK0() - 6 && f < GIANT0()) || f < WIDE0() || (f >= PAN0() && f < MASJ0()),
+  noCaptions: (f) => !!cardAt(f) || (f >= CARD1() && f < DHK0()) || (f >= DHK0() - 6 && f < GIANT0()) || f < WIDE0() || (f >= PAN0() && f < MASJ0()),
   inspect: (f: number) => {
     const p = placeAt(f);
     if (cardAt(f) || p === "giant") return null;

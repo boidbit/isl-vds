@@ -4,58 +4,32 @@ OK  s1-bojh#1            100%  script: पर जो सबसे भारी �
                          heard:  पर जो सब से भारी निकले उसका वजन कुछ नहीं था
 OK  s2-masjid#0           94%  script: मस्जिद में लोग घंटों ज़िक्र करते हैं।
                          heard:  मस्जिद में लोग घंटों सिक्र करते हैं
-OK  s2-masjid#1           91%  script: हामिद के पास वक़्त नहीं।
-                         heard:  हामित के पास वक्त नहीं।
-BAD s2-masjid#2           62%  script: बस बोरी उठाते वक़्त… उसके होंठ हिलते हैं।
-                         heard:  वस बोरी उठाते वच्ट उसके
-                         !! missing at end: 'हठहलतह'
-BAD s3-hadith#0           74%  script: हदीस में है: कलिमतानि ख़फ़ीफ़तानि अलल-लिसान, सक़ीलतानि फ़िल-मीज़ान।
-                         heard:  हुड हिल दें। हदीस में है कलिमतानी खफिफतानी अलल लिसान
-                         !! extra at start: 'हडहलद'
-                         !! missing at end: 'सकलतनफलमजन'
-BAD s3-hadith#1           67%  script: दो कलिमे… ज़ुबान पर हल्के, तराज़ू में भारी, रहमान को प्यारे।
-                         heard:  सकीलतानी फिल्मीजान दो कलिमे जबान पर हल्के तराजों में भारी
-                         !! extra at start: 'सकलतनफलमजन'
-                         !! missing at end: 'रहमनकपयर'
-BAD s4-tarazu#0           54%  script: सुब्हानअल्लाहि व बिहम्दिही… सुब्हानअल्लाहिल अज़ीम।
-                         heard:  रह्मान को प्यारे सूब्हान अल्लाही वभी हमदीही
-                         !! extra at start: 'रहमनकपयर'
-                         !! missing at end: 'सबहनअललहलअजम'
-                         !! does not match the script (54%)
-BAD s4-tarazu#1           60%  script: उम्र भर की बोरियाँ एक पलड़े में… ये दो कलिमे दूसरे में।
-                         heard:  सुभाण लाहे लजीम। अमर भर की बोरियां एक पलड़े में।
-                         !! extra at start: 'सभणलहलजमअ'
-                         !! missing at end: 'यदकलमदसरम'
-BAD s4-tarazu#2            9%  script: और आप… आज कितनी बार कहेंगे?
-                         heard:  ये दू कलमें दूसरे में।
-                         !! does not match the script (9%)
-BAD outro-youtube#0       57%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
-                         heard:  और आप आज किननी बार कहेंगे? जो दोस्त कहता है वक्त नहीं!
-                         !! extra at start: 'औरआपआजकननबरकहग'
-                         !! missing at end: 'उसयभजए'
-BAD outro-instagram#0     68%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
-                         heard:  उसे ये भेजिये। जो दोस्त कहता है वक्त नहीं।
-                         !! extra at start: 'उसयभजय'
-                         !! missing at end: 'उसयभजए'
-BAD outro-facebook#0      82%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
-                         heard:  उसे ये भेजिये। जो दोस्त कहता है वक्त नहीं, उसे ये भेजिये।
-                         !! extra at start: 'उसयभजय'
+OK  s2-masjid#1          100%  script: हामिद के पास वक़्त नहीं।
+                         heard:  हामिद के पास वक्त नहीं।
+OK  s2-masjid#2           84%  script: बस बोरी उठाते वक़्त… उसके होंठ हिलते हैं।
+                         heard:  बस बोरी उठाते वच्ट, उसके होड हिलते हैं।
+OK  s3-hadith#0          100%  script: हदीस में है: कलिमतानि ख़फ़ीफ़तानि अलल-लिसान, सक़ीलतानि फ़िल-मीज़ान।
+                         heard:  हदीस में है कलिमतानी खफिफतानी अलल्लिसान सकीलतानी फिल्मीजान
+OK  s3-hadith#1          100%  script: दो कलिमे… ज़ुबान पर हल्के, तराज़ू में भारी, रहमान को प्यारे।
+                         heard:  दो कलिमें जुबान पर हल्के तराजों में भारी रह्मान को प्यारे
+BAD s4-tarazu#0           62%  script: सुब्हानअल्लाहि व बिहम्दिही… सुब्हानअल्लाहिल अज़ीम।
+                         heard:  सुभाण लाही वभिहम्दिही। सुभाण लाहि लजीम।
+                         !! missing at start: 'सबहनअल'
+OK  s4-tarazu#1           90%  script: उम्र भर की बोरियाँ एक पलड़े में… ये दो कलिमे दूसरे में।
+                         heard:  औमर बहर की बोरियां एक पलड़े में ये दो कलमें दूसरे में.
+OK  s4-tarazu#2          100%  script: और आप… आज कितनी बार कहेंगे?
+                         heard:  और आप आज कितनी बार कहेंगे?
+OK  outro-youtube#0      100%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
+                         heard:  जो दोस्त कहता है वक्त नहीं उसे ये भेजिए।
+OK  outro-instagram#0     95%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
+                         heard:  जो दोस्त कहता है वक्त नहीं, उसे ये भेजिये।
+OK  outro-facebook#0      95%  script: जो दोस्त कहता है 'वक़्त नहीं', उसे ये भेजिए।
+                         heard:  जो दोस्त कहता है वक्त नहीं, उसे ये भीजिये।
+!! cut at 44.07s is inside speech
+!! cut at 50.36s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 16 problem(s):
-  s2-masjid#2: missing at end: 'हठहलतह'
-  s3-hadith#0: extra at start: 'हडहलद'
-  s3-hadith#0: missing at end: 'सकलतनफलमजन'
-  s3-hadith#1: extra at start: 'सकलतनफलमजन'
-  s3-hadith#1: missing at end: 'रहमनकपयर'
-  s4-tarazu#0: extra at start: 'रहमनकपयर'
-  s4-tarazu#0: missing at end: 'सबहनअललहलअजम'
-  s4-tarazu#0: does not match the script (54%)
-  s4-tarazu#1: extra at start: 'सभणलहलजमअ'
-  s4-tarazu#1: missing at end: 'यदकलमदसरम'
-  s4-tarazu#2: does not match the script (9%)
-  outro-youtube#0: extra at start: 'औरआपआजकननबरकहग'
-  outro-youtube#0: missing at end: 'उसयभजए'
-  outro-instagram#0: extra at start: 'उसयभजय'
-  outro-instagram#0: missing at end: 'उसयभजए'
-  outro-facebook#0: extra at start: 'उसयभजय'
+RESULT: 3 problem(s):
+  s4-tarazu#0: missing at start: 'सबहनअल'
+  cut at 44.07s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 50.36s of the raw take is inside speech (half a word goes to the wrong line)
