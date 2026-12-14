@@ -707,7 +707,7 @@ const sfxList = (): FilmVisuals["sfx"] => [
   sfx("magic-shimmer.mp3", T("s1-hook", 0, 0.45), 0.2),
   sfx("rain.mp3", DUK0(), 0.34, WAD1()),
   sfx("fire-crackle.mp3", DUK0(), 0.16, WAD1()),
-  sfx("footsteps-mud.mp3", DOOR0() - 8, 0.25, DOOR0() + 40),
+  sfx("steps-mud.mp3", DOOR0() - 8, 0.25, DOOR0() + 40),
   sfx("heartbeat-slow.mp3", FACE0(), 0.22, UP0()),
   sfx("storm-wind.mp3", WAD1(), 0.2, RAIN0()),
   sfx("thunder.mp3", WAD1() + 8, 0.3),
