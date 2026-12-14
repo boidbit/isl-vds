@@ -82,8 +82,8 @@ const RING: { x: number; z: number; l: number; h: number }[] = [
 const base = (f: number): Partial<MusafirPose> => ({ time: f / 30, step: 0, walk: 0 });
 /** dua hands: 0 down, 1 raised (palms up at the chest) */
 const duaArms = (k: number, f: number): Partial<MusafirPose> => ({
-  armF: [lerp(8, 62, k) + sn(f, 9) * 2 * k, lerp(10, 118, k)],
-  armB: [lerp(-6, 58, k), lerp(8, 112, k)],
+  armF: [lerp(8, 46, k) + sn(f, 9) * 2 * k, lerp(10, 104, k)],
+  armB: [lerp(-6, 42, k), lerp(8, 98, k)],
 });
 
 // ------------------------------------------------------------------ places + camera per scene
@@ -119,7 +119,7 @@ const shotAt = (f: number): ShotOut => {
     // a slow orbit round the tip, then a push straight into the drop
     const k = ck(f, 0, ROOM0());
     const a = lerp(0.55, -0.25, io(k));
-    const r = lerp(1.25, 0.36, Math.pow(io(k), 1.4));
+    const r = lerp(1.25, 0.5, Math.pow(io(k), 1.4));
     const c: V3 = [NEEDLE_TIP[0], NEEDLE_TIP[1] - 0.18, NEEDLE_TIP[2]];
     return { place: p, shot: drift(sh(orbit(c, r, a, lerp(0.35, 0.02, k)), c, lerp(34, 28, k)), 0.01), focus: c, range: 0.5 };
   }
@@ -127,8 +127,8 @@ const shotAt = (f: number): ShotOut => {
     const f0 = ROOM0();
     if (f < FACE0()) {
       // the empty handi (macro), then a slow lateral pan past the sleeping children to Karim lifting his hands
-      const s0 = sh([1.95, 0.42, 1.15], [1.2, 0.16, 0.32], 38);
-      const s1 = sh([0.1, 0.62, 1.35], [-1.1, 0.25, -1.0], 40);
+      const s0 = sh([0.25, 0.45, 1.35], [1.25, 0.15, 0.35], 38);
+      const s1 = sh([-0.6, 0.75, 0.9], [-2.0, 0.22, -0.95], 40);
       const s2 = sh([0.75, 1.05, 2.0], [0.45, 0.82, -0.7], 38);
       const m1 = T("s1-boond", 1, 0.33);
       const s = f < m1 ? moveShot(f, f0, m1, s0, s1) : moveShot(f, m1, FACE0(), s1, s2);
@@ -146,9 +146,9 @@ const shotAt = (f: number): ShotOut => {
   }
   if (p === "kamra") {
     // dawn: Karim lifts his hands fully; push in, then hold on his face in the warm window light
-    const s0 = sh([1.4, 0.9, 1.9], [0.45, 0.78, -0.6], 40);
-    const s1 = sh([0.85, 0.98, 1.0], [0.5, 0.9, -0.6], 34);
-    const s2 = sh([0.78, 1.12, 1.25], [0.5, 0.86, -0.6], 32);
+    const s0 = sh([1.4, 0.9, 1.9], [0.45, 0.95, -0.6], 40);
+    const s1 = sh([0.95, 1.0, 1.7], [0.5, 1.2, -0.6], 36);
+    const s2 = sh([0.85, 1.0, 1.55], [0.5, 1.26, -0.6], 34);
     const m = LN("s4-haath", 1);
     const s = f < m ? moveShot(f, DAWN0(), m, s0, s1) : moveShot(f, m, B("s4-haath"), s1, s2);
     return { place: p, shot: drift(s, 0.012), focus: FACE, range: 1.8 };
@@ -222,7 +222,7 @@ const actorsAt = (f: number): Puppet3DActor[] => {
   if (p === "kamra") return [{ key: "karim", at: KARIM_AT, face: [0, 0, 1], h: 1.66, look: KARIM, pose: karimRoomPose(f), hero: true, light: "r" }];
   if (p === "maidan") {
     const up = ik(f, A("s3-samundar") + 6, A("s3-samundar") + 40);
-    const out: Puppet3DActor[] = [{ key: "karim", at: [0, 0, 0], face: [0, 0, 1], h: 1.66, look: KARIM, pose: { ...base(f), headTilt: -12, ...duaArms(up, f), brow: 0.2 } as Partial<MusafirPose>, hero: true }];
+    const out: Puppet3DActor[] = [{ key: "karim", at: [0, 0, 0], face: [0, 0, 1], h: 1.66, look: KARIM, pose: { ...base(f), headTilt: -12, ...duaArms(up, f), brow: 0.2 } as Partial<MusafirPose>, hero: f < T("s3-samundar", 0, 0.3) }];
     // the people nearest him rise in with the fill, each with his own dua
     RING.forEach((r, i) => {
       const appear = ck(f, A("s3-samundar") + 20 + i * 6, A("s3-samundar") + 32 + i * 6);
@@ -272,9 +272,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         focus={focus}
         range={range}
         bloom={place === "maidan" || place === "needle" || place === "zameen" ? 0.85 : place === "khet" ? 0.3 : 0.5}
-        saturation={place === "kamra" ? 0.18 : 0.26}
+        saturation={place === "kamra" ? 0.02 : place === "khet" ? 0.12 : 0.24}
         contrast={0.12}
-        brightness={place === "kamra" ? 0.03 : 0.01}
+        brightness={place === "kamra" ? 0.02 : place === "khet" ? -0.06 : 0.01}
       />
     </>
   );

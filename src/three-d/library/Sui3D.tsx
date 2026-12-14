@@ -300,7 +300,7 @@ const Diya: React.FC<{ at: V3; t: number; glow?: number }> = ({ at, t, glow = 1 
         <sphereGeometry args={[1, 12, 10]} />
         <meshBasicMaterial color="#ff9a3a" transparent opacity={0.45} toneMapped={false} depthWrite={false} />
       </mesh>
-      <pointLight position={[0.06, 0.15, 0.1]} intensity={5.5 * fl * glow} distance={7.5} decay={1.6} color="#ffb060" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
+      <pointLight position={[0.06, 0.15, 0.1]} intensity={5.5 * fl * glow} distance={7.5} decay={1.6} color="#ffd0a0" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
     </group>
   );
 };
@@ -368,11 +368,11 @@ const SleepingKids: React.FC<{ at: V3; t: number }> = ({ at, t }) => {
             <sphereGeometry args={[1, 16, 10]} />
             <meshStandardMaterial color="#efe6d2" roughness={1} />
           </mesh>
-          <mesh position={[-0.7 * (k ? 0.86 : 1), 0.24, 0]} scale={0.1 * (k ? 0.9 : 1)}>
+          <mesh position={[-0.7 * (k ? 0.86 : 1), 0.27, 0]} scale={0.13 * (k ? 0.9 : 1)}>
             <sphereGeometry args={[1, 20, 14]} />
             <meshStandardMaterial color="#b98258" roughness={0.7} />
           </mesh>
-          <mesh position={[-0.73 * (k ? 0.86 : 1), 0.28, 0]} scale={[0.1 * (k ? 0.9 : 1), 0.075, 0.1 * (k ? 0.9 : 1)]}>
+          <mesh position={[-0.74 * (k ? 0.86 : 1), 0.31, 0]} scale={[0.13 * (k ? 0.9 : 1), 0.1, 0.13 * (k ? 0.9 : 1)]}>
             <sphereGeometry args={[1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
             <meshStandardMaterial color="#1e1410" roughness={0.8} />
           </mesh>
@@ -403,7 +403,7 @@ const Motes: React.FC<{ c: V3; t: number; n?: number; r?: number; color?: string
 
 export const Kamra: React.FC<{ t: number; dawn?: number; diya?: number }> = ({ t, dawn = 0, diya = 1 }) => {
   const { W, D, Hgt } = KAMRA;
-  const wall = useMemo(() => mudTex("#b8946c", "rgba(60,36,18,0.45)", 11), []);
+  const wall = useMemo(() => mudTex("#c4ac8c", "rgba(60,40,24,0.4)", 11), []);
   const floor = useMemo(() => mudTex("#6e4a30", "rgba(30,18,10,0.4)", 23), []);
   const mat = useMemo(
     () =>
@@ -425,7 +425,7 @@ export const Kamra: React.FC<{ t: number; dawn?: number; diya?: number }> = ({ t
   return (
     <>
       <color attach="background" args={["#05060c"]} />
-      <EnvGrad top="#1a1420" mid="#6a3a1a" low="#120a06" spot="#ffb060" />
+      <EnvGrad top="#1a1a28" mid="#5a4a3a" low="#120e0a" spot="#ffd8b0" />
       <ambientLight intensity={0.3 + dawn * 0.25} color={dawn > 0.5 ? "#ffd2a0" : "#5a6aa0"} />
       {/* floor, walls, ceiling */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
@@ -572,12 +572,12 @@ export const Khet: React.FC<{ t: number; sunUp?: number }> = ({ t, sunUp = 0.5 }
     return m;
   }, []);
   const sunY = -0.05 + sunUp * 0.3;
-  const sky: SkyDef = { top: "#3a6ab0", mid: "#ffb880", low: "#c8905a", sun: [0, sunY, -1], sunCol: "#ffb860", sunSize: 1.4 };
+  const sky: SkyDef = { top: "#2a5aa8", mid: "#f0a070", low: "#b07a4a", sun: [0, sunY, -1], sunCol: "#ff9a40", sunSize: 1.2 };
   return (
     <>
       <SkyDome s={sky} t={t} />
       <EnvGrad top="#4a7ab8" mid="#ffcf90" low="#7a5a30" spot="#fff0c0" />
-      <fog attach="fog" args={["#f0c08a", 30, 150]} />
+      <fog attach="fog" args={["#e8a878", 40, 170]} />
       <hemisphereLight args={["#bcd8ff", "#7a5a2a", 0.7]} />
       <directionalLight position={[0, 6 + sunUp * 10, -40]} intensity={1.8} color="#ffd8a0" />
       <directionalLight position={[10, 20, 20]} intensity={0.6} color="#ffffff" />
@@ -812,8 +812,8 @@ export const Samundar: React.FC<{ t: number; amp?: number }> = ({ t, amp = 1 }) 
     g.rotateX(-Math.PI / 2);
     return g;
   }, []);
-  const m1 = useMemo(() => oceanMat("#06304e", "#e8a888", sunDir), [sunDir]);
-  const m2 = useMemo(() => oceanMat("#06304e", "#e8a888", sunDir), [sunDir]);
+  const m1 = useMemo(() => oceanMat("#06405a", "#f0b890", sunDir), [sunDir]);
+  const m2 = useMemo(() => oceanMat("#06405a", "#f0b890", sunDir), [sunDir]);
   const cam = useThree((st) => st.camera);
   for (const m of [m1, m2]) {
     m.userData.u.uTime.value = t;
@@ -822,13 +822,13 @@ export const Samundar: React.FC<{ t: number; amp?: number }> = ({ t, amp = 1 }) 
   // the fine patch follows the camera (snapped, so the waves do not slide)
   const cx = Math.round(cam.position.x / 20) * 20;
   const cz = Math.round(cam.position.z / 20) * 20;
-  const sky: SkyDef = { top: "#16246a", mid: "#ff9a6a", low: "#2a2a4a", sun: [0, 0.05, -1], sunCol: "#ffcf8a", sunSize: 5, stars: 0.2 };
+  const sky: SkyDef = { top: "#16306a", mid: "#ff9a6a", low: "#1a3a4a", sun: [0, 0.05, -1], sunCol: "#ffcf8a", sunSize: 5, stars: 0.2 };
   return (
     <>
       <SkyDome s={sky} t={t} />
-      <EnvGrad top="#1a2a6a" mid="#6a6aa0" low="#06101e" spot="#ffd8a0" />
+      <EnvGrad top="#1a3a7a" mid="#4a7aa8" low="#04121e" spot="#ffd8a0" />
       <fog attach="fog" args={["#b08a9a", 300, 1400]} />
-      <hemisphereLight args={["#ffc8a0", "#0a2030", 0.6]} />
+      <hemisphereLight args={["#ffd0a8", "#0a3040", 0.55]} />
       <directionalLight position={[0, 60, -1000]} intensity={3.2} color="#ffc070" />
       <mesh geometry={near} material={m1} position={[cx, 0, cz]} />
       <mesh geometry={far} material={m2} position={[cx, -0.05, cz]} />
