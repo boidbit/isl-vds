@@ -7,7 +7,7 @@ OK  s2-roti#1            100%  script: दरवाज़े पर एक भ�
 OK  s2-roti#2            100%  script: दे दी… तो कल?
                          heard:  देदी तो कल।
 OK  s3-duniya#0          100%  script: हदीस में है: शुरू से अल्लाह ने कितना दिया है…
-                         heard:  हदीस में है शुरू से अल्लाह ने कितना दिया है
+                         heard:  हदीस में है, शुरू से अल्लाह ने कितना दिया है।
 OK  s3-duniya#1          100%  script: हर बारिश, हर नदी, हर चिड़िया का दाना…
                          heard:  हर बारिश, हर नदी, हर चिडिया का दाना
 OK  s3-duniya#2           95%  script: …फिर भी, उसके हाथ में जो है, ज़रा भी कम नहीं हुआ।
@@ -26,8 +26,6 @@ OK  outro-instagram#0     91%  script: जो दोस्त देने स�
                          heard:  जो दोस्त देने से डरता है उसे ये बहीजीए।
 OK  outro-facebook#0      94%  script: जो दोस्त देने से डरता है, उसे ये भेजिए।
                          heard:  जो दोस्त देने से डरता है उसे ये भेजिये।
-!! cut at 17.8s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 1 problem(s):
-  cut at 17.8s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: OK, every clip says exactly its line
