@@ -3,14 +3,11 @@ OK  s1-jodd#0            100%  script: Your body has 360 joints… and each one 
 OK  s1-jodd#1             96%  script: Irfan did not know this. His morning was… just a rush.
                          heard:  Earfun did not know this. His warning was just a rush.
 OK  s2-amal#0            100%  script: The Prophet ﷺ said: every SubhanAllah is charity… every Alhamdulillah is charity… every Allahu Akbar is charity.
-                         heard:  The Prophet, sallallahu alayhi wa sallam, said, Every subhanallah is charity. Every alhamdulillah is charity. Every allahu akbar is charity.
-BAD s2-amal#1             66%  script: Moving a thorn from the road is charity. A kind word is charity.
-                         heard:  Moving a thorn from the road is charity. A kind word is charity. وَيُجْسِئُوا مِنْ ذَلِكَ رَقْأَتَانِ يَرْكَعُهُ مَا مِنَ الدُّهَةَ
-                         !! extra at end: 'ويجسيوامنذلكرقاتانيركعهمامنالدهة'
-                         !! does not match the script (66%)
-BAD s3-duha#0             11%  script: Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.
-                         heard:  Thanks for watching!
-                         !! does not match the script (11%)
+                         heard:  The Prophet, sallallahu alayhi wasallam, said, Every subhanallah is charity. Every alhamdulillah is charity. Every allahu akbar is charity.
+OK  s2-amal#1            100%  script: Moving a thorn from the road is charity. A kind word is charity.
+                         heard:  Moving a thorn from the road is charity. A kind word is charity.
+OK  s3-duha#0             82%  script: Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.
+                         heard:  ˌWa yujsīʾū min dhālika raqʿa tāni Yarkaʾū huma ˌmina dduha
 OK  s3-duha#1             98%  script: …and in place of all of that, two rak'ahs of Duha are enough.
                          heard:  And in place of all of that, two rakaas of duha are enough.
 OK  s3-duha#2             98%  script: Irfan prayed two rak'ahs… and the charity of all 360 joints was done.
@@ -20,19 +17,17 @@ OK  s3-duha#3            100%  script: And you… which joint will you give char
 OK  outro-youtube#0      100%  script: Subscribe for more Hadith like this.
                          heard:  Subscribe for more hadith like this.
 OK  outro-instagram#0    100%  script: Send this to a friend who says 'no time'.
-                         heard:  send this to a friend who says, no time.
+                         heard:  Send this to a friend who says, no time.
 OK  outro-facebook#0     100%  script: Share with your family, and follow us.
                          heard:  share with your family, and follow us.
-!! cut at 25.56s is inside speech
-!! cut at 50.536s is inside speech
-!! cut at 59.559s is inside speech
+!! cut at 25.6s is inside speech
+!! cut at 26.3s is inside speech
+!! cut at 50.5s is inside speech
+!! cut at 59.56s is inside speech
 
-salawat: script 1x, heard 0x
-RESULT: 7 problem(s):
-  s2-amal#1: extra at end: 'ويجسيوامنذلكرقاتانيركعهمامنالدهة'
-  s2-amal#1: does not match the script (66%)
-  s3-duha#0: does not match the script (11%)
-  cut at 25.56s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 50.536s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 59.559s of the raw take is inside speech (half a word goes to the wrong line)
-  salawat said 0x in the clips, script has it 1x (split over two clips or repeated?)
+salawat: script 1x, heard 1x
+RESULT: 4 problem(s):
+  cut at 25.6s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 26.3s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 50.5s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 59.56s of the raw take is inside speech (half a word goes to the wrong line)
