@@ -88,6 +88,7 @@ export const SkyDome: React.FC<{ s: SkyDef; t: number; r?: number }> = ({ s, t, 
   u.uStars.value = s.stars ?? 0;
   u.uTime.value = t;
   const cam = useThree((st) => st.camera);
+  r = Math.min(r, 1000); // inside the camera's far plane (1500)
   return (
     <mesh position={cam.position.toArray() as V3} material={mat} renderOrder={-10} frustumCulled={false}>
       <sphereGeometry args={[r, 48, 32]} />
@@ -164,13 +165,13 @@ export const Drop3D: React.FC<{ at: V3; r: number; wobble?: number; t: number }>
         metalness: 0,
         roughness: 0.02,
         transmission: 1,
-        thickness: 0.6,
+        thickness: 0.35,
         ior: 1.33,
         clearcoat: 1,
         clearcoatRoughness: 0.02,
         envMapIntensity: 2.2,
-        attenuationColor: new THREE.Color("#bfe8ff"),
-        attenuationDistance: 2.5,
+        attenuationColor: new THREE.Color("#d8f2ff"),
+        attenuationDistance: 6,
       }),
     [],
   );
@@ -179,6 +180,17 @@ export const Drop3D: React.FC<{ at: V3; r: number; wobble?: number; t: number }>
     <group position={[at[0], at[1] - r * 0.92, at[2]]} scale={[r / sq, r * sq * 1.12, r / sq]}>
       <mesh material={mat}>
         <sphereGeometry args={[1, 64, 48]} />
+      </mesh>
+      <mesh scale={1.04}>
+        <sphereGeometry args={[1, 48, 32]} />
+        <shaderMaterial
+          transparent
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          side={THREE.BackSide}
+          vertexShader={`varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`}
+          fragmentShader={`varying vec3 vN; varying vec3 vV; void main(){ float r = pow(1.0 - abs(dot(vN, vV)), 2.5); gl_FragColor = vec4(vec3(0.75,0.9,1.0) * r * 1.6, r); }`}
+        />
       </mesh>
       {/* the neck where it clings to the tip */}
       <mesh position={[0, 0.86, 0]} scale={[0.34, 0.42, 0.34]} material={mat}>
@@ -222,19 +234,15 @@ export const NEEDLE_TIP: V3 = [0, 1.6, 0];
 /** The hook macro: the needle tip, the drop, bokeh. `swell` grows the drop (0..1). */
 export const NeedleMacro: React.FC<{ t: number; swell?: number }> = ({ t, swell = 0 }) => (
   <>
-    <color attach="background" args={["#060a18"]} />
-    <EnvGrad top="#1a2a5a" mid="#c9a46a" low="#0a1022" spot="#fff4dc" />
+    <color attach="background" args={["#0c1c3e"]} />
+    <EnvGrad top="#3a5aa8" mid="#ffd29a" low="#0c1a3a" spot="#ffffff" />
     <ambientLight intensity={0.25} color="#6a80c0" />
     <directionalLight position={[3, 5, 4]} intensity={2.4} color="#ffe2b0" />
     <pointLight position={[-2, 2.4, 2]} intensity={6} distance={8} color="#8ac8ff" />
     <Needle3D tip={NEEDLE_TIP} tilt={0.16} yaw={0.4} />
-    <Drop3D at={NEEDLE_TIP} r={0.16 + 0.06 * swell} wobble={1} t={t} />
+    <Drop3D at={NEEDLE_TIP} r={0.12 + 0.05 * swell} wobble={1} t={t} />
     <Bokeh t={t} />
-    {/* a dark sea far below with glints: a hint of the ending */}
-    <mesh position={[0, -3, -10]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[80, 40]} />
-      <meshStandardMaterial color="#0c1a34" metalness={0.6} roughness={0.25} />
-    </mesh>
+    <Bokeh t={t} n={60} c={[0, -2, -12]} spread={12} cols={["#3a8ad8", "#8ad0ff", "#ffd28a"]} />
   </>
 );
 
@@ -292,7 +300,7 @@ const Diya: React.FC<{ at: V3; t: number; glow?: number }> = ({ at, t, glow = 1 
         <sphereGeometry args={[1, 12, 10]} />
         <meshBasicMaterial color="#ff9a3a" transparent opacity={0.45} toneMapped={false} depthWrite={false} />
       </mesh>
-      <pointLight position={[0.06, 0.15, 0.1]} intensity={9 * fl * glow} distance={7.5} decay={1.6} color="#ffb060" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
+      <pointLight position={[0.06, 0.15, 0.1]} intensity={5.5 * fl * glow} distance={7.5} decay={1.6} color="#ffb060" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
     </group>
   );
 };
@@ -395,7 +403,7 @@ const Motes: React.FC<{ c: V3; t: number; n?: number; r?: number; color?: string
 
 export const Kamra: React.FC<{ t: number; dawn?: number; diya?: number }> = ({ t, dawn = 0, diya = 1 }) => {
   const { W, D, Hgt } = KAMRA;
-  const wall = useMemo(() => mudTex("#a8724a", "rgba(50,28,14,0.5)", 11), []);
+  const wall = useMemo(() => mudTex("#b8946c", "rgba(60,36,18,0.45)", 11), []);
   const floor = useMemo(() => mudTex("#6e4a30", "rgba(30,18,10,0.4)", 23), []);
   const mat = useMemo(
     () =>
@@ -418,7 +426,7 @@ export const Kamra: React.FC<{ t: number; dawn?: number; diya?: number }> = ({ t
     <>
       <color attach="background" args={["#05060c"]} />
       <EnvGrad top="#1a1420" mid="#6a3a1a" low="#120a06" spot="#ffb060" />
-      <ambientLight intensity={0.16 + dawn * 0.22} color={dawn > 0.5 ? "#ffd2a0" : "#5a6aa0"} />
+      <ambientLight intensity={0.3 + dawn * 0.25} color={dawn > 0.5 ? "#ffd2a0" : "#5a6aa0"} />
       {/* floor, walls, ceiling */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[W, D]} />
@@ -482,8 +490,8 @@ export const Kamra: React.FC<{ t: number; dawn?: number; diya?: number }> = ({ t
       </group>
       {/* moon / dawn light through the window onto the floor */}
       <spotLight position={[KAMRA.WINDOW[0] - 0.2, KAMRA.WINDOW[1] + 0.3, -D / 2 - 1.2]} target-position={[0.2, 0, 0.4]} angle={0.36} penumbra={0.6} intensity={18 + dawn * 40} distance={9} decay={1.4} color={winCol} castShadow />
-      <mesh position={[-0.2, 1.2, -1.2]} rotation={[0.9, 0, 0]}>
-        <cylinderGeometry args={[0.35, 0.9, 2.8, 20, 1, true]} />
+      <mesh position={[-0.45, 1.35, -1.75]} rotation={[0.75, 0, 0]}>
+        <cylinderGeometry args={[0.3, 0.6, 1.6, 20, 1, true]} />
         <meshBasicMaterial color={winCol} transparent opacity={0.05 + dawn * 0.06} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
       </mesh>
       {/* the niche with the diya */}
@@ -564,14 +572,14 @@ export const Khet: React.FC<{ t: number; sunUp?: number }> = ({ t, sunUp = 0.5 }
     return m;
   }, []);
   const sunY = -0.05 + sunUp * 0.3;
-  const sky: SkyDef = { top: "#2a5a9a", mid: "#ffc488", low: "#c8905a", sun: [0, sunY, -1], sunCol: "#ffcf7a", sunSize: 2.2 };
+  const sky: SkyDef = { top: "#3a6ab0", mid: "#ffb880", low: "#c8905a", sun: [0, sunY, -1], sunCol: "#ffb860", sunSize: 1.4 };
   return (
     <>
       <SkyDome s={sky} t={t} />
       <EnvGrad top="#4a7ab8" mid="#ffcf90" low="#7a5a30" spot="#fff0c0" />
       <fog attach="fog" args={["#f0c08a", 30, 150]} />
       <hemisphereLight args={["#bcd8ff", "#7a5a2a", 0.7]} />
-      <directionalLight position={[0, 6 + sunUp * 10, -40]} intensity={2.6} color="#ffd8a0" />
+      <directionalLight position={[0, 6 + sunUp * 10, -40]} intensity={1.8} color="#ffd8a0" />
       <directionalLight position={[10, 20, 20]} intensity={0.6} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, -50]}>
         <planeGeometry args={[400, 260]} />
@@ -626,7 +634,7 @@ export const Khet: React.FC<{ t: number; sunUp?: number }> = ({ t, sunUp = 0.5 }
 
 // ------------------------------------------------------------------ the one plain
 export const CROWD_N = 36000;
-export const MAIDAN_R = 1400;
+export const MAIDAN_R = 900;
 /** radius of person i (phyllotaxis spiral, denser near the centre so the near crowd reads) */
 const crowdR = (i: number) => 3 + Math.pow(i / CROWD_N, 0.72) * MAIDAN_R;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -666,7 +674,7 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
     const n = 60000;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      const r = MAIDAN_R + Math.pow(H(i, 31), 0.8) * 2600;
+      const r = Math.min(1240, MAIDAN_R * 0.55 + Math.pow(H(i, 31), 0.8) * 700);
       const a = H(i, 32) * Math.PI * 2;
       pos[i * 3] = Math.cos(a) * r;
       pos[i * 3 + 1] = 0.8;
@@ -712,19 +720,20 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
   };
   return (
     <>
-      <SkyDome s={sky} t={t} r={6000} />
-      <fog attach="fog" args={["#c88a7a", 120, 3400]} />
-      <hemisphereLight args={["#8a9ad8", "#6a4a2a", 0.75]} />
-      <directionalLight position={[60, 40, -100]} intensity={1.6} color="#ffb080" />
+      <SkyDome s={sky} t={t} />
+      <fog attach="fog" args={["#d8a08a", 150, 1400]} />
+      <hemisphereLight args={["#b8c4ff", "#8a6a3a", 1.3]} />
+      <directionalLight position={[80, 120, 260]} intensity={2.2} color="#ffd0a0" />
+      <directionalLight position={[60, 30, -300]} intensity={1.2} color="#ff9a6a" />
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[6000, 64]} />
-        <meshStandardMaterial color="#8a7a4a" roughness={1} />
+        <circleGeometry args={[1300, 64]} />
+        <meshStandardMaterial color="#c0a066" roughness={1} />
       </mesh>
       {/* far mountains in a ring */}
       {Array.from({ length: 36 }, (_, i) => {
         const a = (i / 36) * Math.PI * 2 + H(i, 1) * 0.1;
-        const r = 4200 + H(i, 2) * 600;
-        const h = 260 + H(i, 3) * 520;
+        const r = 1250 + H(i, 2) * 150;
+        const h = 90 + H(i, 3) * 170;
         return (
           <mesh key={i} position={[Math.cos(a) * r, h * 0.45, Math.sin(a) * r]}>
             <coneGeometry args={[h * 1.6, h, 5]} />
@@ -757,7 +766,9 @@ vec3 wave(vec2 p){
   r += gerst(p, normalize(vec2(0.9, 0.4)), 0.21, 0.22, 1.35);
   r += gerst(p, normalize(vec2(-0.8, 0.2)), 0.47, 0.09, 2.1);
   r += gerst(p, normalize(vec2(0.3, -0.9)), 1.1, 0.035, 3.3);
-  r += gerst(p, normalize(vec2(-0.2, 0.7)), 2.3, 0.014, 4.9);
+  r += gerst(p, normalize(vec2(-0.2, 0.7)), 2.3, 0.02, 4.9);
+  r += gerst(p, normalize(vec2(0.7, -0.5)), 4.1, 0.012, 6.3);
+  r += gerst(p, normalize(vec2(-0.6, -0.6)), 6.7, 0.007, 8.1);
   return r * uAmp;
 }`;
 
@@ -777,7 +788,7 @@ const oceanMat = (deep: string, sky: string, sun: THREE.Vector3) => {
         `#include <normal_fragment_maps>
          vec3 V = normalize(vViewPosition);
          float fres = pow(1.0 - abs(dot(V, normal)), 4.0);
-         diffuseColor.rgb = mix(diffuseColor.rgb, uSky, clamp(fres * 0.9, 0.0, 0.9));
+         diffuseColor.rgb = mix(diffuseColor.rgb, uSky, clamp(fres * 0.55, 0.0, 0.6));
          // subsurface green-blue in the wave faces, white foam on the crests
          diffuseColor.rgb += vec3(0.02, 0.12, 0.12) * smoothstep(-0.4, 0.9, vH);
          float foam = smoothstep(1.05, 1.5, vH) * (0.6 + 0.4 * fract(sin(dot(floor(vWp.xz*3.0), vec2(12.9,78.2)))*43758.5));
@@ -797,12 +808,12 @@ export const Samundar: React.FC<{ t: number; amp?: number }> = ({ t, amp = 1 }) 
   }, []);
   const far = useMemo(() => {
     // a ring of coarse water to the horizon around the fine patch
-    const g = new THREE.RingGeometry(290, 9000, 128, 40);
+    const g = new THREE.RingGeometry(290, 1450, 128, 30);
     g.rotateX(-Math.PI / 2);
     return g;
   }, []);
-  const m1 = useMemo(() => oceanMat("#0b3a5a", "#ffc890", sunDir), [sunDir]);
-  const m2 = useMemo(() => oceanMat("#0b3a5a", "#ffc890", sunDir), [sunDir]);
+  const m1 = useMemo(() => oceanMat("#06304e", "#e8a888", sunDir), [sunDir]);
+  const m2 = useMemo(() => oceanMat("#06304e", "#e8a888", sunDir), [sunDir]);
   const cam = useThree((st) => st.camera);
   for (const m of [m1, m2]) {
     m.userData.u.uTime.value = t;
@@ -811,19 +822,19 @@ export const Samundar: React.FC<{ t: number; amp?: number }> = ({ t, amp = 1 }) 
   // the fine patch follows the camera (snapped, so the waves do not slide)
   const cx = Math.round(cam.position.x / 20) * 20;
   const cz = Math.round(cam.position.z / 20) * 20;
-  const sky: SkyDef = { top: "#1a2a6a", mid: "#ffb070", low: "#3a2a3a", sun: [0, 0.06, -1], sunCol: "#ffcf8a", sunSize: 5, stars: 0.15 };
+  const sky: SkyDef = { top: "#16246a", mid: "#ff9a6a", low: "#2a2a4a", sun: [0, 0.05, -1], sunCol: "#ffcf8a", sunSize: 5, stars: 0.2 };
   return (
     <>
-      <SkyDome s={sky} t={t} r={12000} />
-      <EnvGrad top="#2a3a7a" mid="#ffb070" low="#0a1a2a" spot="#fff0c0" />
-      <fog attach="fog" args={["#e89a6a", 400, 9000]} />
+      <SkyDome s={sky} t={t} />
+      <EnvGrad top="#1a2a6a" mid="#6a6aa0" low="#06101e" spot="#ffd8a0" />
+      <fog attach="fog" args={["#b08a9a", 300, 1400]} />
       <hemisphereLight args={["#ffc8a0", "#0a2030", 0.6]} />
       <directionalLight position={[0, 60, -1000]} intensity={3.2} color="#ffc070" />
       <mesh geometry={near} material={m1} position={[cx, 0, cz]} />
       <mesh geometry={far} material={m2} position={[cx, -0.05, cz]} />
       {/* the sun's road on the water: a glittering strip */}
       {Array.from({ length: 220 }, (_, i) => {
-        const z = cz - 10 - Math.pow(H(i, 1), 1.4) * 4000;
+        const z = cz - 10 - Math.pow(H(i, 1), 1.4) * 1300;
         const spread = 4 + (cz - z) * 0.05;
         const tw = Math.max(0, Math.sin(t * (4 + H(i, 2) * 6) + i));
         return (
@@ -919,9 +930,9 @@ export const Zameen: React.FC<{ t: number; spin?: number }> = ({ t, spin = 0 }) 
       const u = H(i, 41) * 2 - 1;
       const a = H(i, 42) * Math.PI * 2;
       const s = Math.sqrt(1 - u * u);
-      pos[i * 3] = Math.cos(a) * s * 4000;
-      pos[i * 3 + 1] = u * 4000;
-      pos[i * 3 + 2] = Math.sin(a) * s * 4000;
+      pos[i * 3] = Math.cos(a) * s * 1200;
+      pos[i * 3 + 1] = u * 1200;
+      pos[i * 3 + 2] = Math.sin(a) * s * 1200;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -949,8 +960,8 @@ export const Zameen: React.FC<{ t: number; spin?: number }> = ({ t, spin = 0 }) 
         <sphereGeometry args={[EARTH_R * 1.09, 64, 48]} />
       </mesh>
       {/* the sun far off */}
-      <mesh position={[-2400, 900, 1600]}>
-        <sphereGeometry args={[60, 24, 16]} />
+      <mesh position={[-900, 340, 600]}>
+        <sphereGeometry args={[22, 24, 16]} />
         <meshBasicMaterial color="#fff6e0" toneMapped={false} />
       </mesh>
     </>

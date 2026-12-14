@@ -92,7 +92,9 @@ type ShotOut = { place: Place; shot: Shot; focus: V3; range: number };
 
 // key frames
 const ROOM0 = () => T("s1-boond", 1, 0) - 2; // into the drop → the room
-const KHET0 = () => T("s2-ibaadi", 0, 0.42); // out of the window → the field
+const KHET0 = () => T("s1-boond", 2, 0.5); // out of the window → the field
+const FACE0 = () => T("s1-boond", 1, 0.7); // the push onto his face ("itna bada kaise maange?" on screen)
+const UP0 = () => LN("s1-boond", 2) + 14; // the camera leaves him for the window
 const SEA0 = () => LN("s3-samundar", 1) - 4; // stars → the ocean
 const EARTH0 = () => T("s3-samundar", 3, 0.62); // pull-back → the whole earth
 const DAWN0 = () => T("s4-haath", 0, 0.3); // the earth → dawn in the room
@@ -117,48 +119,48 @@ const shotAt = (f: number): ShotOut => {
     // a slow orbit round the tip, then a push straight into the drop
     const k = ck(f, 0, ROOM0());
     const a = lerp(0.55, -0.25, io(k));
-    const r = lerp(1.9, 0.42, Math.pow(io(k), 1.4));
+    const r = lerp(1.25, 0.36, Math.pow(io(k), 1.4));
     const c: V3 = [NEEDLE_TIP[0], NEEDLE_TIP[1] - 0.18, NEEDLE_TIP[2]];
     return { place: p, shot: drift(sh(orbit(c, r, a, lerp(0.35, 0.02, k)), c, lerp(34, 28, k)), 0.01), focus: c, range: 0.5 };
   }
   if (p === "kamra" && f < DAWN0()) {
     const f0 = ROOM0();
-    if (f < LN("s1-boond", 2)) {
+    if (f < FACE0()) {
       // the empty handi (macro), then a slow lateral pan past the sleeping children to Karim lifting his hands
       const s0 = sh([1.95, 0.42, 1.15], [1.2, 0.16, 0.32], 38);
       const s1 = sh([0.1, 0.62, 1.35], [-1.1, 0.25, -1.0], 40);
       const s2 = sh([0.75, 1.05, 2.0], [0.45, 0.82, -0.7], 38);
-      const m1 = T("s1-boond", 1, 0.38);
-      const s = f < m1 ? moveShot(f, f0, m1, s0, s1) : moveShot(f, m1, LN("s1-boond", 2), s1, s2);
+      const m1 = T("s1-boond", 1, 0.33);
+      const s = f < m1 ? moveShot(f, f0, m1, s0, s1) : moveShot(f, m1, FACE0(), s1, s2);
       const focus: V3 = f < m1 ? (f < lerp(f0, m1, 0.45) ? KAMRA.HANDI : KAMRA.KIDS) : FACE;
-      return { place: p, shot: drift(s), focus, range: 1.2 };
+      return { place: p, shot: drift(s), focus, range: 2.6 };
     }
-    if (f < A("s2-ibaadi")) {
+    if (f < UP0()) {
       // "itna bada kaise maange?": a slow push onto his face, low and close
-      const s = moveShot(f, LN("s1-boond", 2), A("s2-ibaadi") + 10, sh([0.62, 0.98, 1.25], [0.5, 0.9, -0.6], 34), sh([0.56, 0.96, 0.62], [0.5, 0.92, -0.6], 30));
-      return { place: p, shot: drift(s, 0.01), focus: FACE, range: 0.6 };
+      const s = moveShot(f, FACE0(), UP0(), sh([0.62, 0.98, 1.25], [0.5, 0.9, -0.6], 34), sh([0.56, 0.96, 0.62], [0.5, 0.92, -0.6], 30));
+      return { place: p, shot: drift(s, 0.01), focus: FACE, range: 1.6 };
     }
     // "Allah farmata hai…": the camera rises past him to the window and the moon
-    const s = moveShot(f, A("s2-ibaadi"), KHET0(), sh([0.4, 1.1, 1.0], [0.0, 1.3, -1.5], 40), sh([-0.55, 1.72, -1.55], [-0.6, 1.8, -3.0], 44));
+    const s = moveShot(f, UP0(), KHET0(), sh([0.4, 1.1, 1.0], [0.0, 1.3, -1.5], 40), sh([-0.55, 1.72, -1.55], [-0.6, 1.8, -3.0], 44));
     return { place: p, shot: drift(s, 0.01), focus: KAMRA.WINDOW, range: 1.5 };
   }
   if (p === "kamra") {
     // dawn: Karim lifts his hands fully; push in, then hold on his face in the warm window light
     const s0 = sh([1.4, 0.9, 1.9], [0.45, 0.78, -0.6], 40);
     const s1 = sh([0.85, 0.98, 1.0], [0.5, 0.9, -0.6], 34);
-    const s2 = sh([0.66, 0.98, 0.7], [0.5, 0.94, -0.6], 30);
+    const s2 = sh([0.78, 1.12, 1.25], [0.5, 0.86, -0.6], 32);
     const m = LN("s4-haath", 1);
     const s = f < m ? moveShot(f, DAWN0(), m, s0, s1) : moveShot(f, m, B("s4-haath"), s1, s2);
-    return { place: p, shot: drift(s, 0.012), focus: FACE, range: 0.8 };
+    return { place: p, shot: drift(s, 0.012), focus: FACE, range: 1.8 };
   }
   if (p === "khet") {
     // high over the field at sunrise ("Yaa 'ibaadee"), then a low glide over the wheat towards the sun
-    const m = LN("s2-ibaadi", 1);
+    const m = LN("s1-boond", 3);
     if (f < m) {
       const s = moveShot(f, KHET0(), m + 8, sh([0, 46, 30], [0, 8, -80], 50), sh([0, 30, 18], [0, 6, -80], 46));
       return { place: p, shot: drift(s, 0.2), focus: [0, 0, -60], range: 80 };
     }
-    const s = moveShot(f, m, B("s2-ibaadi"), sh([-3.4, 1.5, 6], [-1.4, 1.4, -30], 44), sh([-1.6, 2.6, -26], [0, 2.4, -70], 46));
+    const s = moveShot(f, m, A("s3-samundar"), sh([-3.4, 1.5, 6], [-1.4, 1.4, -30], 44), sh([-1.6, 2.6, -26], [0, 2.4, -70], 46));
     return { place: p, shot: drift(s, 0.05), focus: [0, 1, -30], range: 30 };
   }
   if (p === "maidan") {
@@ -184,8 +186,8 @@ const shotAt = (f: number): ShotOut => {
     }
     // exponential rise: 1.5 m → 2.4 km while looking down at the needle's spot
     const k = ck(f, back0, EARTH0());
-    const hgt = 1.5 * Math.pow(1600, io(k));
-    const s = sh([0.7 + k * 40, hgt, -3.9 + hgt * 0.9], [0, 0, -6 - hgt * 0.4], lerp(32, 60, k));
+    const hgt = 1.5 * Math.pow(420, io(k));
+    const s = sh([0.7 + k * 20, hgt, -3.9 + hgt * 0.7], [0, 0, -6 - hgt * 1.1], lerp(32, 58, k));
     return { place: p, shot: s, focus: [0, 0, -6], range: 2 + hgt };
   }
   // the earth: pulling back from the ocean glow to the whole globe, then nearing the night side for the room
@@ -243,7 +245,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <CameraRig shot={shot} />
       {place === "needle" && <NeedleMacro t={t} swell={ik(f, ROOM0() - 40, ROOM0())} />}
       {place === "kamra" && <Kamra t={t} dawn={f >= DAWN0() ? ik(f, DAWN0(), DAWN0() + 30) : 0} />}
-      {place === "khet" && <Khet t={t} sunUp={ck(f, KHET0(), B("s2-ibaadi"))} />}
+      {place === "khet" && <Khet t={t} sunUp={ck(f, KHET0(), A("s3-samundar"))} />}
       {place === "maidan" && (
         <Maidan
           t={t}
@@ -254,7 +256,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       )}
       {place === "sea" && (
         <>
-          <Samundar t={t} amp={0.3 + 0.7 * ck(shot.pos[1], 2, 60)} />
+          <Samundar t={t} amp={0.55 + 0.45 * ck(shot.pos[1], 2, 60)} />
           <NeedleOverSea
             t={t}
             dip={f < LN("s3-samundar", 2) ? ik(f, T("s3-samundar", 1, 0.25), T("s3-samundar", 1, 0.9)) : 1 - ik(f, LN("s3-samundar", 3), T("s3-samundar", 3, 0.16))}
@@ -269,7 +271,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       <PostFX
         focus={focus}
         range={range}
-        bloom={place === "maidan" || place === "needle" || place === "zameen" ? 0.85 : 0.5}
+        bloom={place === "maidan" || place === "needle" || place === "zameen" ? 0.85 : place === "khet" ? 0.3 : 0.5}
         saturation={place === "kamra" ? 0.18 : 0.26}
         contrast={0.12}
         brightness={place === "kamra" ? 0.03 : 0.01}
@@ -278,18 +280,13 @@ const World: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-/** How dark the 2D puppets should be (room by lamp light reads warm and dim). */
+/** The 2D puppets (the player draws `render` inside its SVG); lamp-lit rooms read warm and dim. */
 const Picture: React.FC<{ f: number }> = ({ f }) => {
   const p = placeAt(f);
   const actors = actorsAt(f);
   if (!actors.length) return null;
-  const s = shotAt(f).shot;
-  const dim = p === "kamra" ? (f >= DAWN0() ? "brightness(0.95) sepia(0.15)" : "brightness(0.72) sepia(0.35) saturate(1.1)") : p === "maidan" ? "brightness(0.9) sepia(0.2)" : "none";
-  return (
-    <AbsoluteFill style={{ filter: dim }}>
-      <Puppets3D shot={s} actors={actors} />
-    </AbsoluteFill>
-  );
+  const dim = p === "kamra" ? (f >= DAWN0() ? "brightness(0.98) sepia(0.12)" : "brightness(0.82) sepia(0.22)") : p === "maidan" ? "brightness(0.95) sepia(0.15)" : undefined;
+  return <Puppets3D shot={shotAt(f).shot} actors={actors} filter={dim ? () => dim : undefined} />;
 };
 
 // ------------------------------------------------------------------ Hadith card (Arabic from films/samundar-aur-sui/source.md)
@@ -334,7 +331,7 @@ const DIPS = (): { at: number; col: string; w: number }[] => [
 ];
 const HOOK1 = 80;
 const END0 = () => LN("s4-haath", 1) - 6;
-const IBAADI = () => [T("s2-ibaadi", 0, 0.5), LN("s2-ibaadi", 1) + 20];
+const IBAADI = () => [T("s1-boond", 2, 0.5), LN("s1-boond", 3) + 20];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   useAmiriQuran();
   const dip = Math.max(0, ...DIPS().map((d) => 1 - Math.abs(f - d.at) / d.w));
@@ -347,8 +344,8 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
           <div style={{ ...textStyle(108), maxWidth: 980, lineHeight: 1.04 }}>{tr(lang, { ur: "Sirf 1 boond?", en: "Just 1 drop?" })}</div>
         </AbsoluteFill>
       )}
-      {f >= ROOM0() && f < LN("s1-boond", 2) && (
-        <AbsoluteFill style={{ alignItems: "flex-start", justifyContent: "flex-start", padding: "120px 0 0 70px", opacity: interpolate(f, [ROOM0() + 4, ROOM0() + 14, LN("s1-boond", 2) - 10, LN("s1-boond", 2)], [0, 0.9, 0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+      {f >= ROOM0() && f < FACE0() && (
+        <AbsoluteFill style={{ alignItems: "flex-start", justifyContent: "flex-start", padding: "120px 0 0 70px", opacity: interpolate(f, [ROOM0() + 4, ROOM0() + 14, FACE0() - 10, FACE0()], [0, 0.9, 0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
           <div style={{ ...textStyle(40, "#fff2d0"), WebkitTextStroke: "5px #1a1008", letterSpacing: 2 }}>{tr(lang, { ur: "EK MISAAL", en: "AN EXAMPLE" })}</div>
         </AbsoluteFill>
       )}
@@ -356,6 +353,11 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 300, opacity: interpolate(f, [i0, i0 + 14, i1 - 12, i1], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
           <div style={{ fontFamily: "'Amiri Quran', 'Amiri', serif", fontSize: 150, color: "#ffe6a0", textShadow: "0 0 30px rgba(255,200,110,0.85), 0 6px 18px rgba(0,0,0,0.5)", transform: `scale(${1 + (f - i0) * 0.0012})` }}>يَا عِبَادِي</div>
           <div style={{ ...textStyle(46, "#fff2d0"), WebkitTextStroke: "5px #1a1008", marginTop: 10 }}>{tr(lang, { ur: "Ae Mere bandon…", en: "O My servants…" })}</div>
+        </AbsoluteFill>
+      )}
+      {f >= FACE0() + 4 && f < UP0() && (
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 210, opacity: interpolate(f, [FACE0() + 4, FACE0() + 14, UP0() - 8, UP0()], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+          <div style={{ ...textStyle(78, "#fff2d0"), maxWidth: 940, lineHeight: 1.08, fontStyle: "italic" }}>{tr(lang, { ur: "“Itna bada kaise maangoon?”", en: "“How can I ask for so much?”" })}</div>
         </AbsoluteFill>
       )}
       <CardLayer f={f} lang={lang} />
@@ -377,10 +379,10 @@ const sfxList = (): FilmVisuals["sfx"] => [
   sfx("underwater.mp3", ROOM0() - 30, 0.25, ROOM0() + 6),
   sfx("crickets.mp3", ROOM0(), 0.22, KHET0()),
   sfx("fire-crackle.mp3", ROOM0(), 0.12, KHET0()),
-  sfx("heartbeat-slow.mp3", LN("s1-boond", 2) - 6, 0.25, A("s2-ibaadi") + 10),
-  sfx("magic-shimmer.mp3", T("s2-ibaadi", 0, 0.45), 0.3),
-  sfx("meadow.mp3", KHET0(), 0.3, B("s2-ibaadi")),
-  sfx("flock.mp3", LN("s2-ibaadi", 1), 0.22, B("s2-ibaadi")),
+  sfx("heartbeat-slow.mp3", FACE0() - 6, 0.25, UP0()),
+  sfx("magic-shimmer.mp3", T("s1-boond", 2, 0.45), 0.3),
+  sfx("meadow.mp3", KHET0(), 0.3, A("s3-samundar")),
+  sfx("flock.mp3", LN("s1-boond", 3), 0.22, A("s3-samundar")),
   sfx("storm-wind.mp3", A("s3-samundar"), 0.14, SEA0()),
   sfx("crowd-murmur.mp3", A("s3-samundar") + 30, 0.18, SEA0()),
   sfx("magic-shimmer.mp3", T("s3-samundar", 0, 0.5), 0.3),
@@ -405,12 +407,12 @@ export const samundarAurSuiVisuals: FilmVisuals = {
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: sfxList(),
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
-  noCaptions: (f) => !!cardAt(f) || (f >= IBAADI()[0] && f < IBAADI()[1] && f < LN("s2-ibaadi", 1)),
+  noCaptions: (f) => !!cardAt(f) || (f >= IBAADI()[0] && f < IBAADI()[1] && f < LN("s1-boond", 3)),
   inspect: (f: number, _ctx: SceneCtx) => {
     const p = placeAt(f);
     const a = actorsAt(f);
     return {
-      closeUp: p === "kamra" && f >= LN("s1-boond", 2) && f < A("s2-ibaadi"),
+      closeUp: p === "kamra" && f >= FACE0() && f < UP0(),
       shot: shotAt(f).shot,
       actors: a.map((x) => ({ key: x.key, at: x.at, h: x.pose.kneel ? x.h * 0.62 : x.h, face: x.face })),
       solids:
