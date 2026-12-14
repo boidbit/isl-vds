@@ -15,12 +15,14 @@ import { AbsoluteFill, interpolate } from "remotion";
 import type { Lang } from "../film/schema";
 import { tr, type FilmVisuals, type SceneCtx, type SceneVisual } from "../film/types";
 import { useAmiriQuran } from "../film/Tilawat";
-import { CameraRig, moveShot, PostFX, Blob, type Shot, type V3 } from "../../three-d/library/World3D";
+import { CameraRig, moveShot, PostFX, Blob, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
 import { BodyMap, Chhat, CHHAT, IrfanRoom, LANE, mapNodeWorld, Qasba, ROOM, Streaks } from "../../three-d/library/Jodd3D";
 import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
 import type { Look, MusafirPose } from "../Musafir";
 import { makeFace } from "../faces";
 import { HadithCard, type CardDef } from "./EkDubki";
+import { HighCtrThumb } from "../film/HighCtrThumb";
+import { VH, VW } from "../kit";
 import { L, R } from "./TeenSauSaathJoddClock";
 
 type SId = keyof typeof R;
@@ -130,7 +132,7 @@ const thornPos = (f: number): V3 => {
   const ir = irfLane(f);
   const ground = LANE.THORN;
   const hand: V3 = [ir[0] + 0.2, 1.05, ir[2] - 0.32];
-  const gutter: V3 = [1.95, 0.03, ir[2] - 0.15];
+  const gutter: V3 = [ir[0] - 1.05, 0.03, ir[2] - 0.15];
   if (f < THORN_LIFT()[0]) return ground;
   if (f < lift) return mix3(ground, hand, ik(f, THORN_LIFT()[0], lift));
   if (f < toss) return hand;
@@ -229,7 +231,7 @@ const actorsAt = (f: number): Puppet3DActor[] => {
     const [, , , boy] = KFR();
     out.push({ key: "chai", at: [-1.15, 0, LANE.STALL[2] - 0.15], face: [0.5, 0, 0.9], h: 1.64, look: CHAIWALA, pose: { ...base(f), pour: true, mouth: "smile", brow: 0.3, armF: [40, 80], armB: [10, 30] } as Partial<MusafirPose> });
     const ir0 = irfLane(f);
-    const bz = lerp(-26, ir0[2] - 1.1, ik(f, boy - 40, boy + 2));
+    const bz = lerp(-26, ir0[2] - 0.8, ik(f, boy - 40, boy + 2));
     const arrived = f > boy + 2;
     out.push({
       key: "boy",
@@ -287,11 +289,9 @@ const shotAt = (f: number): ShotOut => {
       // down to the thorn: a macro at ground level
       s = moveShot(f, bend + 2, bend + 14, track([1.5, 0, -1.7], 1.2), sh([0.85, 0.34, LANE.THORN[2] + 1.6], [0.2, 0.12, LANE.THORN[2]], 34));
     } else if (f < toss + 6) {
-      const th = thornPos(f);
-      s = moveShot(f, lift - 14, toss + 6, sh([0.85, 0.34, LANE.THORN[2] + 1.6], [0.2, 0.12, LANE.THORN[2]], 34), sh([-1.8, 1.25, ir[2] + 1.9], [ir[0] + 0.6, 0.95, ir[2] - 0.2], 42));
-      void th;
+      s = moveShot(f, lift - 14, lift + 10, sh([0.85, 0.34, LANE.THORN[2] + 1.6], [0.2, 0.12, LANE.THORN[2]], 34), sh([0.55, 1.1, ir[2] - 2.9], [0.05, 0.95, ir[2] - 0.1], 56));
     } else {
-      s = moveShot(f, toss + 6, boy + 8, sh([-1.8, 1.25, ir[2] + 1.9], [ir[0] + 0.6, 0.95, ir[2] - 0.2], 42), sh([1.9, 1.2, ir[2] - 0.55], [-0.05, 1.05, ir[2] - 0.55], 46));
+      s = moveShot(f, toss + 6, boy + 8, sh([0.55, 1.1, ir[2] - 2.9], [0.05, 0.95, ir[2] - 0.1], 56), sh([1.95, 1.15, ir[2] - 0.4], [-0.05, 1.0, ir[2] - 0.4], 68));
     }
     void kA;
     void kB;
@@ -339,11 +339,13 @@ const holoAt = (f: number): { at: V3; yaw: number; scale: number; appear: number
 };
 
 // ------------------------------------------------------------------ 3D world
-const World: React.FC<{ f: number }> = ({ f }) => {
+const World: React.FC<{ f: number; so?: Shot; sharp?: boolean; holoO?: { at: V3; scale: number } }> = ({ f, so, sharp, holoO }) => {
   const t = f / 30;
-  const { place, shot, focus, range } = shotAt(f);
+  const { place, shot: shot0, focus, range } = shotAt(f);
+  const shot = so ?? shot0;
   const actors = actorsAt(f);
-  const holo = holoAt(f);
+  const holo0 = holoAt(f);
+  const holo = holoO ? { ...holo0, at: holoO.at, scale: holoO.scale, yaw: Math.atan2(shot.pos[0] - holoO.at[0], shot.pos[2] - holoO.at[2]) } : holo0;
   const lit = litAt(f);
   const [sw0, sw1] = SWEEP();
   const sweep = ik(f, sw0, sw1);
@@ -380,17 +382,17 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       {actors.map((a) => (
         <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.26} opacity={0.3} />
       ))}
-      <PostFX focus={focus} range={range} bloom={0.55} saturation={place === "room" ? 0.1 : 0.2} contrast={0.12} brightness={place === "room" ? 0.03 : 0} />
+      <PostFX focus={focus} range={sharp ? 80 : range} bloom={0.55} saturation={place === "room" ? 0.1 : 0.2} contrast={0.12} brightness={place === "room" ? 0.03 : 0} />
     </>
   );
 };
 
 /** The 2D puppets (the player draws `render` inside its SVG). */
-const Picture: React.FC<{ f: number }> = ({ f }) => {
+const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
   const actors = actorsAt(f);
   const p = placeAt(f);
   const dim = p === "room" ? "brightness(0.92) sepia(0.06)" : undefined;
-  return <Puppets3D shot={shotAt(f).shot} actors={actors} filter={dim ? () => dim : undefined} />;
+  return <Puppets3D shot={so ?? shotAt(f).shot} actors={actors} filter={dim ? () => dim : undefined} />;
 };
 
 // ------------------------------------------------------------------ Hadith card (Arabic from films/teen-sau-saath-jodd/source.md, Muslim 720)
@@ -490,6 +492,30 @@ const sfxList = (): FilmVisuals["sfx"] => [
   { file: "sfx/chime.wav", at: END0(), volume: 0.3 },
 ];
 
+// ------------------------------------------------------------------ cover (owner's high-CTR model, new-film 3c): the tired morning on top, the lit 360 below
+const ThumbPanel: React.FC<{ f: number; so: Shot; tint: string; holoO?: { at: V3; scale: number } }> = ({ f, so, tint, holoO }) => (
+  <AbsoluteFill style={{ background: "#0a0c12" }}>
+    <World3D w={VW} h={VH}>
+      <World f={f} so={so} sharp holoO={holoO} />
+    </World3D>
+    <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
+      <Picture f={f} so={so} />
+    </svg>
+    <AbsoluteFill style={{ background: tint, mixBlendMode: "multiply" }} />
+  </AbsoluteFill>
+);
+const ThumbSplit: React.FC<{ lang: Lang }> = ({ lang }) => (
+  <HighCtrThumb
+    top={<ThumbPanel f={10} so={sh([-0.2, 1.3, 1.45], [-0.45, 1.34, -0.1], 33)} tint="#9db0dc" />}
+    bottom={<ThumbPanel f={END0() + 12} so={sh([0.85, 1.05, 2.1], [0.95, 0.9, -0.6], 55)} holoO={{ at: [1.5, 0, -1.3], scale: 0.85 }} tint="#ffe9b8" />}
+    topShift={-720}
+    bottomShift={-420}
+    label={lang === "en" ? "THIS MORNING'S ACCOUNT" : "SUBAH KA HISAAB"}
+    lines={lang === "en" ? ["360 JOINTS,", "CHARITY PAID?"] : ["360 JODD KA", "SADQA DIYA?"]}
+    ribbon="Sahih Muslim 720 · 1007"
+  />
+);
+
 const beatsOf = (id: SId) => Object.keys(L).filter((k) => k.startsWith(id + "#")).sort().map((k) => L[k]);
 const scene = (id: SId): SceneVisual => ({
   nominal: [A(id), B(id)],
@@ -501,6 +527,7 @@ const scene = (id: SId): SceneVisual => ({
 export const teenSauSaathJoddVisuals: FilmVisuals = {
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: sfxList(),
+  thumbnails: [ThumbSplit],
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   noCaptions: (f) => !!cardAt(f),
   inspect: (f: number, _ctx: SceneCtx) => {
