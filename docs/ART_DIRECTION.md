@@ -130,6 +130,7 @@ grade, split toning, vignette, grain and thumbnail text/stroke/frame colours). A
 | ek-khajoor-do-betiyan | `palm-dusk` (Blender plates) | Madinah lane at golden dusk, her door + stone step, date palms | warm low sun, blue Nishita sky | white text, orange frame |
 | ladka-jaadugar-badshah | `royal-teal` (Blender plates) | old kingdom: teal throne hall, gold road + monk hut, storm peak, sea, red-sunset plain with a huge crowd | fire-lit hall, noon road, storm grey, red sunset | gold text, teal stroke, crimson frame |
 | main-bimaar-tha | (3D grade via PostFX, no preset) | today's flat + hospital ward + gold mist plain + dhaba street | phone-blue night, cold mint, amber-gold mist, warm door light | high-CTR split cover (HighCtrThumb): yellow text, red label, gold ribbon |
+| raah-chalta-aadmi | (3D toon grade via PostFX, no preset) | morning-gold bazaar lane + Aangan courtyard with a neem and a dhikr ring | low morning sun, gold shafts, blurred gold tint for the dhikr words | split cover: gold street + coin on top, the ring under the tree below, "Sirf sikke ke liye aaya…" / "phir?" |
 
 Older films get their preset on their next render (check one still first: their scene grades were tuned without it).
 Ideas still free: misty blue-green hills, night market with lamps, snowy north, golden harvest, rainy city.
