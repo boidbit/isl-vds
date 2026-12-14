@@ -51,4 +51,4 @@ Style: Hybrid 3D, Short ~50 s, design cover (thumbnail).
 - Allah and the Throne (Arsh) are never shown or voiced: only darkness and light. "Hukm hoga" is the narrator.
 - The Prophet ﷺ and Abu Dharr are only named by the narrator; no one is shown.
 - "Abhi der nahi hui" rests on Muslim 158 (belief no longer helps when the sun rises in the west): a second Hadith, shown in the reference line.
-- Ayat 36:38 is shown and recited by a real qari (Alafasy), never TTS.
+- No ayat and no Arabic card (owner, 2026-12-14), so no tilawat. Ayat 36:38 is not shown.
