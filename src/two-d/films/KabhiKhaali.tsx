@@ -132,8 +132,8 @@ const wadiState = (f: number): WadiState => {
       sunA: f < l0 ? 1.3 : 1.3 + k * Math.PI * 2 * 2.5,
       dusk: 0,
       cloud: f * 2 + k * 2600,
-      flash: flashAt(f, [16, 54, 92, l0 + 10]),
-      bolt: f < 54 ? 1 : f < 92 ? 2 : 3,
+      flash: flashAt(f, [10, 30, 52, 74, 96, l0 + 10]),
+      bolt: f < 30 ? 1 : f < 52 ? 2 : f < 74 ? 3 : f < 96 ? 1 : 2,
       moon: 0,
     };
   }
@@ -393,7 +393,7 @@ const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov,
   return (
     <>
       <CameraRig shot={shot} />
-      {place === "wadi" && <Wadi t={t} cam={shot.pos} s={wadiState(f)} rings={f >= RAIN0() && f < BIRD0() ? 1 : 0} rainNear={f >= RAIN0() && f < NADI0() ? 1 : undefined} />}
+      {place === "wadi" && <Wadi t={t} cam={shot.pos} s={wadiState(f)} rings={f >= RAIN0() && f < BIRD0() ? 1 : 0} rainNear={f >= RAIN0() && f < NADI0() ? 1 : f < DUK0() ? 0.4 : undefined} />}
       {place === "dukan" && (
         <Dukan
           t={t}
@@ -685,11 +685,11 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
           <div style={{ position: "absolute", inset: 18, borderRadius: 12, border: "4px solid #d8a032" }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             {c.arabic.map((x, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 88, lineHeight: 1.3, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 88, lineHeight: 1.3, marginTop: -40, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
                 {x}
               </div>
             ))}
-            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1, marginTop: 22 }}>Sahih al-Bukhari 4684</div>
+            <div style={{ position: "absolute", bottom: 30, fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih al-Bukhari 4684</div>
           </div>
         </div>
       </div>
