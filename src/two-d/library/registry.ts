@@ -347,4 +347,11 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-elephant-trumpet": { description: "Elephant Trumpets Growls.flac (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-war-drums": { description: "Tribe Drum Loop (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-camel-bell": { description: "animal neck bell clinking (camel bell)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-phone-vibrate": { description: "cell phone vibrate wood table_loopable.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-phone-ring": { description: "MODERN CELLPHONE RINGER.mp3 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-call-end": { description: "Phone call disconnect (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-hospital-beep": { description: "Heart Monitor Beep (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-keys": { description: "keys - rustling 03.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-sizzle": { description: "Cooking - Frying onions - sizzling - stirring (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-room-fan": { description: "Ceiling Fan Wind.WAV (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };

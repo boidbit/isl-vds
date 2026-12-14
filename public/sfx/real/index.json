@@ -87,5 +87,12 @@
   "monkeys": "monkeys.mp3",
   "elephant-trumpet": "elephant-trumpet.mp3",
   "war-drums": "war-drums.mp3",
-  "camel-bell": "camel-bell.mp3"
+  "camel-bell": "camel-bell.mp3",
+  "phone-vibrate": "phone-vibrate.mp3",
+  "phone-ring": "phone-ring.mp3",
+  "call-end": "call-end.mp3",
+  "hospital-beep": "hospital-beep.mp3",
+  "keys": "keys.mp3",
+  "sizzle": "sizzle.mp3",
+  "room-fan": "room-fan.mp3"
 }

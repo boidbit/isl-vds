@@ -93,3 +93,10 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `elephant-trumpet.mp3` | [Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/) | D.jones | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `war-drums.mp3` | [Tribe Drum Loop](https://freesound.org/people/PearceWilsonKing/sounds/342465/) | PearceWilsonKing | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `camel-bell.mp3` | [Bell0003.WAV](https://freesound.org/people/fmiramar_/sounds/397343/) | fmiramar_ | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `phone-vibrate.mp3` | [cell phone vibrate wood table_loopable.wav](https://freesound.org/people/mobaudio/sounds/384485/) | mobaudio | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `phone-ring.mp3` | [MODERN CELLPHONE RINGER.mp3](https://freesound.org/people/domenian/sounds/610332/) | domenian | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `call-end.mp3` | [Phone call disconnect](https://freesound.org/people/JonasTisell/sounds/610144/) | JonasTisell | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `hospital-beep.mp3` | [Heart Monitor Beep](https://freesound.org/people/samfk360/sounds/148897/) | samfk360 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `keys.mp3` | [keys - rustling 03.wav](https://freesound.org/people/Anthousai/sounds/336561/) | Anthousai | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `sizzle.mp3` | [Cooking - Frying onions - sizzling - stirring](https://freesound.org/people/GoatsheadCastle/sounds/741620/) | GoatsheadCastle | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `room-fan.mp3` | [Ceiling Fan Wind.WAV](https://freesound.org/people/zach_ramirez/sounds/572941/) | zach_ramirez | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
