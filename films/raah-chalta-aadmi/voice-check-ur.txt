@@ -1,31 +1,55 @@
 OK  s1-sikka#0            90%  script: ये आदमी बस सिक्के के पीछे आया था।
                          heard:  ये आगमी बस सिक्के के पीछे आथा।
-OK  s1-sikka#1            93%  script: लेकिन एक फ़रिश्ते ने अल्लाह से इसका ज़िक्र किया।
-                         heard:  लेकिन एक फरिष्ते ने अल्ला से इसका जिकर किया
-OK  s2-majlis#0           92%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: फ़रिश्ते ऐसी मजलिस ढूँढते हैं।
-                         heard:  रसूल उल्ला सललाल्लाहु अलैही वसल्लम ने बताया फरिषते ऐसी मज्लि से ढूनते हैं।
-OK  s2-majlis#1           94%  script: अल्लाह ने, जो सब जानता है, पूछा: मेरे बंदे क्या कहते हैं?
-                         heard:  अला ने जो सब जानता है पुछा, मेरे बंदे ये क्या कहते हैं?
-BAD s2-majlis#2           95%  script: फ़रिश्ते बोले: सुब्हानअल्लाह… अल्लाहु अकबर… अलहम्दुलिल्लाह।
-                         heard:  फरिष्ते बोले, सुब्हान अल्ला, अल्लाहु अकबर, अल्हम्दु लिल्लाह।
-                         !! 0.15s of sound after the last word (stray half word?)
-OK  s2-majlis#3           96%  script: अल्लाह ने सबको माफ़ कर दिया।
-                         heard:  अल्ला ने सब को माफ कर दिया।
-OK  s3-ghair#0            90%  script: एक फ़रिश्ता बोला: इनमें एक ग़ैर भी था, बस काम से आया था।
-                         heard:  एक फरिष्ता बोला, इनमें गहर भी था, बस काम से आया था।
-OK  s3-ghair#1            85%  script: अल्लाह ने फ़रमाया: हुमुल जुलसाउ, ला यश्क़ा बिहिम जलीसुहुम।
-                         heard:  अल्ला ने फरमाया, खुमुल जुलसाओ ला यश्का भिहिं जलीसुहुम।
-OK  s3-ghair#2           100%  script: इनके साथ बैठने वाला भी महरूम नहीं रहता।
-                         heard:  इनके साथ बैठने वाला भी महुरूम नहीं रहता।
-OK  s3-ghair#3            80%  script: और आप… आज सुब्हानअल्लाह कहेंगे?
-                         heard:  और आप आथ सबानला कहेंगे?
-OK  outro-youtube#0       92%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
-                         heard:  मैं नेक नहीं कहने वाले दोस्त को ये भेजिया है।
-OK  outro-instagram#0     89%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
-                         heard:  सुनो, मैं नेक नहीं कहने वाले दोस्त को ये भेज़े हैं।
-OK  outro-facebook#0      84%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
-                         heard:  सुनु, मैं नेक नहीं कहने वाले दोस्त को ये भेटिय।
+BAD s1-sikka#1            76%  script: लेकिन एक फ़रिश्ते ने अल्लाह से इसका ज़िक्र किया।
+                         heard:  लिकिन एक फरिष्ते ने अल्ला से इसका जिकर किया रसूलुल्ला सल्ललाहु
+                         !! extra at end: 'रसलललसलललह'
+BAD s2-majlis#0           69%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: फ़रिश्ते ऐसी मजलिस ढूँढते हैं।
+                         heard:  आलाही वसल्लम ने बताया, फरिष्तें ऐसी मश्लि से ढूँडते हैं।
+                         !! missing at start: 'रसलललहसललललहअ'
+OK  s2-majlis#1           98%  script: अल्लाह ने, जो सब जानता है, पूछा: मेरे बंदे क्या कहते हैं?
+                         heard:  अल्ला ने जो सब जानता है पुछा, मेरे बंदे क्या कहते हैं?
+BAD s2-majlis#2            0%  script: फ़रिश्ते बोले: सुब्हानअल्लाह… अल्लाहु अकबर… अलहम्दुलिल्लाह।
+                         heard:  
+                         !! does not match the script (0%)
+BAD s2-majlis#3           78%  script: अल्लाह ने सबको माफ़ कर दिया।
+                         heard:  सब को माफ कर दिया।
+                         !! missing at start: 'अललहन'
+OK  s3-ghair#0            86%  script: एक फ़रिश्ता बोला: इनमें एक ग़ैर भी था, बस काम से आया था।
+                         heard:  एक फरिष्टा बोला, इनमें गहर भी था, बस काम से आया था.
+BAD s3-ghair#1            73%  script: अल्लाह ने फ़रमाया: हुमुल जुलसाउ, ला यश्क़ा बिहिम जलीसुहुम।
+                         heard:  ताने फरमाया, खुमुल जुलसाओ ला यश्गा भिहिं जलीसूहुम।
+                         !! missing at start: 'अललह'
+OK  s3-ghair#2            97%  script: इनके साथ बैठने वाला भी महरूम नहीं रहता।
+                         heard:  इंके साथ बैठने वाला भी महुरूम नहीं रहता।
+OK  s3-ghair#3            84%  script: और आप… आज सुब्हानअल्लाह कहेंगे?
+                         heard:  और आप आज सबाननला कहेंगे?
+BAD outro-youtube#0       87%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  मैं नेक नहीं कहने वाले दोस्त को ये भेजिया है। सुनो।
+                         !! extra at end: 'यहसन'
+BAD outro-instagram#0     83%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  मैं नेक नहीं कहने वाले दोस्त को ये भईजिया हैं। सुनूप।
+                         !! extra at end: 'ईजयहसनप'
+OK  outro-facebook#0      91%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  मैं नेक नहीं कहने वाले दोस्त को ये भेटी।
+!! cut at 11.06s is inside speech
+!! cut at 23.16s is inside speech
+!! cut at 31.42s is inside speech
+!! cut at 39.68s is inside speech
+!! cut at 53.085s is inside speech
+!! cut at 62.61s is inside speech
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  s2-majlis#2: 0.15s of sound after the last word (stray half word?)
+RESULT: 13 problem(s):
+  s1-sikka#1: extra at end: 'रसलललसलललह'
+  s2-majlis#0: missing at start: 'रसलललहसललललहअ'
+  s2-majlis#2: does not match the script (0%)
+  s2-majlis#3: missing at start: 'अललहन'
+  s3-ghair#1: missing at start: 'अललह'
+  outro-youtube#0: extra at end: 'यहसन'
+  outro-instagram#0: extra at end: 'ईजयहसनप'
+  cut at 11.06s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 23.16s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 31.42s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 39.68s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 53.085s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 62.61s of the raw take is inside speech (half a word goes to the wrong line)
