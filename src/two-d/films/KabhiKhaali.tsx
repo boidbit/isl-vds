@@ -685,11 +685,11 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
           <div style={{ position: "absolute", inset: 18, borderRadius: 12, border: "4px solid #d8a032" }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             {c.arabic.map((x, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 88, lineHeight: 1.3, marginTop: -40, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 84, lineHeight: 1.3, marginTop: -64, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
                 {x}
               </div>
             ))}
-            <div style={{ position: "absolute", bottom: 30, fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih al-Bukhari 4684</div>
+            <div style={{ position: "absolute", bottom: 22, fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih al-Bukhari 4684</div>
           </div>
         </div>
       </div>
