@@ -294,12 +294,12 @@ const ring = (f: number) => [1, 2, 3, 4, 5, 6].map((i) => ringAct(f, i));
 const street = (f: number): Act[] => {
   const near = (at: V3) => Math.exp(-Math.pow(len3(sub(at, coinAt(f).c)) / 1.6, 2));
   const fruit: V3 = [2.0, 0, 1.4];
-  const m0: V3 = [-1.7, 0, -1.0 + ((f - 60) / FPS) * 0.8];
+  const m0: V3 = [1.5, 0, -2.4 + ((f - 60) / FPS) * 0.9];
   const kid: V3 = [0.6 - Math.min(2.2, Math.max(0, (f - 70) / FPS) * 1.6), 0, -1.6 - Math.min(2.6, Math.max(0, (f - 70) / FPS) * 1.4)];
   const nm = near(m0);
   return [
     P("phalwala", fruit, yawTo(fruit, [3.4, 0, 1.4]) + 0.9 * near(fruit), { arms: "reach", brow: 0.3, mouth: near(fruit) > 0.3 ? "o" : "smile", open: 0.4, lookX: -0.6 * near(fruit), blink: blinkAt(f, 66) }),
-    P("mashki", m0, PI, { walk: (f / FPS) * 4, amp: 0.9, arms: "down", brow: 0.4 * nm, mouth: nm > 0.4 ? "o" : "flat", open: 0.4, lookY: 0.6 * nm }, { hop: 0.25 * Math.max(0, Math.sin(PI * ck(f, GATE_F() - 30, GATE_F() - 14))) }),
+    P("mashki", m0, PI, { walk: (f / FPS) * 4, amp: 0.9, arms: "down", brow: 0.4 * nm, mouth: nm > 0.4 ? "o" : "flat", open: 0.4, lookY: 0.6 * nm }, {}),
     P("bachcha", kid, yawTo(kid, [-3.4, 0, -3.0]), { walk: (f / FPS) * 9, amp: f > 70 ? 1.5 : 0, arms: "up", mouth: "smile", brow: 0.4, blink: blinkAt(f, 50, 3) }),
   ];
 };
@@ -331,7 +331,8 @@ const SHOTS: () => Def[] = () => [
       const cs = Math.min(s + 2.3, S_GATE - 0.4);
       const { p, t } = pathAt(cs);
       const c = coinAt(f).c;
-      return { pos: add(p, [t[2] * 0.55, 0.62, -t[0] * 0.55]), at: add(c, [0, 0.45, 0]), fov: 44 };
+      const hh = HEAD(hero(f), HGT.rangrez);
+      return { pos: add(p, [t[2] * 0.35, 0.7, -t[0] * 0.35]), at: mixV(add(c, [0, 0.2, 0]), add(hh, [0, -0.35, 0]), 0.5), fov: 48 };
     },
     cast: (f) => [hero(f), ...street(f)],
   },
@@ -357,7 +358,7 @@ const SHOTS: () => Def[] = () => [
     a: A("s2-majlis"),
     cam: (f, k) => {
       const h = hero(f).at;
-      return { pos: add(h, [lerp(1.6, 1.25, k), lerp(1.75, 1.6, k), lerp(-0.85, -0.6, k)]), at: mixV(add(C, [0, 0.35, 0]), add(h, [-1.2, 1.0, 0.25]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.55), fov: 40 };
+      return { pos: add(h, [lerp(1.7, 1.35, k), lerp(1.8, 1.65, k), lerp(-0.45, -0.3, k)]), at: mixV(add(C, [0, 0.3, 0.3]), add(h, [-1.2, 1.0, 0.1]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.5), fov: 46 };
     },
     cast: (f) => all(f),
   },
@@ -371,7 +372,7 @@ const SHOTS: () => Def[] = () => [
   //    turning slowly: "what do My servants say?" (the source ribbon here)
   {
     a: LN("s2-majlis", 1),
-    cam: (f, k) => ({ pos: orbit(C, lerp(4.6, 3.8, k), lerp(5.2, 4.4, k), lerp(-0.35, 0.25, k)), at: add(C, [-0.3, 0.2, 0]), fov: 42 }),
+    cam: (f, k) => ({ pos: orbit(C, lerp(5.6, 5.0, k), lerp(5.8, 5.2, k), lerp(-0.3, 0.22, k)), at: add(C, [-0.2, 0.3, 0]), fov: 50 }),
     cast: (f) => all(f),
   },
   // 7. THE DHIKR: a slow eye-level orbit of the ring, blurred behind three big gold words.
