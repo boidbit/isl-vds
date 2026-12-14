@@ -6,12 +6,12 @@ OK  s2-amal#0            100%  script: The Prophet ﷺ said: every SubhanAllah i
                          heard:  The Prophet, sallallahu alayhi wasallam, said, Every subhanallah is charity. Every alhamdulillah is charity. Every allahu akbar is charity.
 OK  s2-amal#1            100%  script: Moving a thorn from the road is charity. A kind word is charity.
                          heard:  Moving a thorn from the road is charity. A kind word is charity.
-OK  s3-duha#0             82%  script: Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.
-                         heard:  ˌWa yujsīʾū min dhālika raqʿa tāni Yarkaʾū huma ˌmina dduha
+OK  s3-duha#0             84%  script: Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.
+                         heard:  Why you see OO min thalika rak 'a thani, yarka 'u huma minadduha.
 OK  s3-duha#1             98%  script: …and in place of all of that, two rak'ahs of Duha are enough.
                          heard:  And in place of all of that, two rakaas of duha are enough.
 OK  s3-duha#2             98%  script: Irfan prayed two rak'ahs… and the charity of all 360 joints was done.
-                         heard:  Irfan prayed two rakas and the charity of all 360 joints was done.
+                         heard:  Irfan prayed two rakas, and the charity of all 360 joints was done.
 OK  s3-duha#3            100%  script: And you… which joint will you give charity for today?
                          heard:  And you, which joint will you give charity for today?
 OK  outro-youtube#0      100%  script: Subscribe for more Hadith like this.
