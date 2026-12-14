@@ -576,7 +576,7 @@ export const Khet: React.FC<{ t: number; sunUp?: number }> = ({ t, sunUp = 0.5 }
       o.scale.set(1, 0.8 + H(i, 5) * 0.5, 1);
       o.updateMatrix();
       mesh.setMatrixAt(i, o.matrix);
-      mesh.setColorAt(i, col.set(H(i, 6) > 0.3 ? "#f0c060" : "#c89a3a").multiplyScalar(0.8 + H(i, 7) * 0.4));
+      mesh.setColorAt(i, col.set(H(i, 6) > 0.45 ? "#f0c860" : H(i, 6) > 0.15 ? "#d8b048" : "#9aa848").multiplyScalar(0.8 + H(i, 7) * 0.4));
     }
     mesh.frustumCulled = false;
     return mesh;
@@ -587,18 +587,18 @@ export const Khet: React.FC<{ t: number; sunUp?: number }> = ({ t, sunUp = 0.5 }
     return m;
   }, []);
   const sunY = -0.05 + sunUp * 0.3;
-  const sky: SkyDef = { top: "#2a5aa8", mid: "#f0a070", low: "#b07a4a", sun: [0, sunY, -1], sunCol: "#ff9a40", sunSize: 1.2 };
+  const sky: SkyDef = { top: "#1f5ec8", mid: "#8cc0ec", low: "#e8dcb0", sun: [0, sunY, -1], sunCol: "#fff0c0", sunSize: 0.8 };
   return (
     <>
       <SkyDome s={sky} t={t} />
-      <EnvGrad top="#4a7ab8" mid="#ffcf90" low="#7a5a30" spot="#fff0c0" />
-      <fog attach="fog" args={["#e8a878", 40, 170]} />
+      <EnvGrad top="#5a8ad0" mid="#e8eef0" low="#6a7a3a" spot="#fff6dc" />
+      <fog attach="fog" args={["#b8d0e4", 110, 320]} />
       <hemisphereLight args={["#bcd8ff", "#7a5a2a", 0.7]} />
-      <directionalLight position={[0, 6 + sunUp * 10, -40]} intensity={1.8} color="#ffd8a0" />
+      <directionalLight position={[0, 6 + sunUp * 10, -40]} intensity={2.0} color="#fff2d8" />
       <directionalLight position={[10, 20, 20]} intensity={0.6} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, -50]}>
         <planeGeometry args={[400, 260]} />
-        <meshStandardMaterial color="#a8803a" roughness={1} />
+        <meshStandardMaterial color="#a8883a" roughness={1} />
       </mesh>
       <primitive object={wheat} />
       {/* the river: a strip of light that winds to the sun */}
@@ -684,6 +684,21 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
     m.frustumCulled = false;
     return m;
   }, []);
+  // the rising lights: a thick cloud (not a flat sheet, which reads as a line on the horizon)
+  const cloud = useMemo(() => {
+    const n = 20000;
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const r = MAIDAN_R * 0.5 + Math.pow(H(i, 41), 0.8) * 650;
+      const a = H(i, 42) * Math.PI * 2;
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = H(i, 43) * 140;
+      pos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    return g;
+  }, []);
   // a far carpet of points beyond the instanced crowd, to the horizon
   const carpet = useMemo(() => {
     const n = 60000;
@@ -695,8 +710,12 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
       pos[i * 3 + 1] = 0.8;
       pos[i * 3 + 2] = Math.sin(a) * r;
     }
+    const cl = new Float32Array(n * 3);
+    const pal = ["#f4f0e6", "#f4f0e6", "#2a4a8a", "#7a2a2a", "#2a6a4a", "#c8a040", "#5a3a6a", "#3a3a3a"].map((c) => new THREE.Color(c));
+    for (let i = 0; i < n; i++) pal[Math.floor(H(i, 33) * pal.length)].toArray(cl, i * 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(cl, 3));
     return g;
   }, []);
   const o = useMemo(() => new THREE.Object3D(), []);
@@ -725,24 +744,24 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
   }
   mb.instanceMatrix.needsUpdate = mh.instanceMatrix.needsUpdate = lights.instanceMatrix.needsUpdate = true;
   const sky: SkyDef = {
-    top: dusk > 0.5 ? "#141a44" : "#2a3a7a",
-    mid: "#e89a6a",
-    low: "#5a3a3a",
-    sun: [0.6, -0.02 + (1 - dusk) * 0.08, -1],
-    sunCol: "#ff9a5a",
-    sunSize: 3,
+    top: dusk > 0.5 ? "#16367a" : "#1f5ec8",
+    mid: dusk > 0.5 ? "#7ea8dc" : "#8cc0ec",
+    low: "#dcd4b8",
+    sun: [0.6, 0.04 + (1 - dusk) * 0.12, -1],
+    sunCol: "#fff0c8",
+    sunSize: 1.4,
     stars: 0.3 + rise * 0.7,
   };
   return (
     <>
       <SkyDome s={sky} t={t} />
-      <fog attach="fog" args={["#d8a08a", 150, 1400]} />
-      <hemisphereLight args={["#b8c4ff", "#8a6a3a", 1.3]} />
-      <directionalLight position={[80, 120, 260]} intensity={2.2} color="#ffd0a0" />
-      <directionalLight position={[60, 30, -300]} intensity={1.2} color="#ff9a6a" />
+      <fog attach="fog" args={["#a8c4e0", 600, 2200]} />
+      <hemisphereLight args={["#cfe0ff", "#7a7048", 1.3]} />
+      <directionalLight position={[80, 120, 260]} intensity={2.3} color="#fff4e0" />
+      <directionalLight position={[60, 30, -300]} intensity={0.8} color="#ffd8b0" />
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[1300, 64]} />
-        <meshStandardMaterial color="#c0a066" roughness={1} />
+        <meshStandardMaterial color="#a09868" roughness={1} />
       </mesh>
       {/* far mountains in a ring */}
       {Array.from({ length: 36 }, (_, i) => {
@@ -752,18 +771,18 @@ export const Maidan: React.FC<{ t: number; fill: number; rise: number; dusk?: nu
         return (
           <mesh key={i} position={[Math.cos(a) * r, h * 0.45, Math.sin(a) * r]}>
             <coneGeometry args={[h * 1.6, h, 5]} />
-            <meshStandardMaterial color="#5a5a8a" roughness={1} />
+            <meshStandardMaterial color="#4e5e78" roughness={1} flatShading />
           </mesh>
         );
       })}
       <primitive object={mb} />
       <primitive object={mh} />
       <points geometry={carpet}>
-        <pointsMaterial color="#d8c8a8" size={1.6} sizeAttenuation transparent opacity={ss(0.55, 1, fill) * 0.9} depthWrite={false} />
+        <pointsMaterial vertexColors size={2.2} sizeAttenuation transparent opacity={ss(0.55, 1, fill) * 0.9} depthWrite={false} />
       </points>
       <primitive object={lights} />
       {/* far lights rising beyond the crowd, a haze of gold */}
-      <points geometry={carpet} position={[0, 4 + rise * 160, 0]}>
+      <points geometry={cloud} position={[0, 4 + rise * 160, 0]}>
         <pointsMaterial color="#ffd88a" size={3} sizeAttenuation transparent opacity={ss(0.2, 0.9, rise)} depthWrite={false} toneMapped={false} />
       </points>
     </>
@@ -949,8 +968,12 @@ export const Zameen: React.FC<{ t: number; spin?: number }> = ({ t, spin = 0 }) 
       pos[i * 3 + 1] = u * 1200;
       pos[i * 3 + 2] = Math.sin(a) * s * 1200;
     }
+    const cl = new Float32Array(n * 3);
+    const pal = ["#f4f0e6", "#f4f0e6", "#2a4a8a", "#7a2a2a", "#2a6a4a", "#c8a040", "#5a3a6a", "#3a3a3a"].map((c) => new THREE.Color(c));
+    for (let i = 0; i < n; i++) pal[Math.floor(H(i, 33) * pal.length)].toArray(cl, i * 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(cl, 3));
     return g;
   }, []);
   return (

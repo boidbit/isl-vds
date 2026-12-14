@@ -147,7 +147,7 @@ const shotAt = (f: number): ShotOut => {
   if (p === "kamra") {
     // dawn: Karim lifts his hands fully; push in, then hold on his face in the warm window light
     const s0 = sh([1.4, 0.9, 1.9], [0.45, 0.95, -0.6], 40);
-    const s1 = sh([0.95, 1.0, 1.7], [0.5, 1.2, -0.6], 36);
+    const s1 = sh([0.95, 1.0, 1.7], [0.5, 1.26, -0.6], 36);
     const s2 = sh([0.85, 1.0, 1.55], [0.5, 1.26, -0.6], 34);
     const m = LN("s4-haath", 1);
     const s = f < m ? moveShot(f, DAWN0(), m, s0, s1) : moveShot(f, m, B("s4-haath"), s1, s2);
@@ -171,8 +171,8 @@ const shotAt = (f: number): ShotOut => {
     const k = ck(f, f0, f1);
     const s0 = sh([0.4, 1.4, 4.2], [0, 1.2, 0], 40);
     const s1 = sh([0, 26, 44], [0, 0, -10], 46);
-    const s2 = sh([0, 220, 420], [0, 40, -400], 52);
-    const s3 = sh([0, 320, 520], [0, 420, -900], 56);
+    const s2 = sh([0, 70, 150], [0, 0, -220], 50);
+    const s3 = sh([0, 140, 240], [0, 150, -800], 54);
     const s = k < 0.28 ? moveShot(k, 0, 0.28, s0, s1) : k < 0.72 ? moveShot(k, 0.28, 0.72, s1, s2) : moveShot(k, 0.72, 1, s2, s3);
     return { place: p, shot: drift(s, 0.05 + k * 0.6), focus: k < 0.25 ? [0, 1.2, 0] : [0, 0, -200], range: k < 0.25 ? 3 : 2000 };
   }
@@ -279,9 +279,9 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         focus={focus}
         range={range}
         bloom={place === "maidan" || place === "needle" || place === "zameen" ? 0.85 : place === "khet" ? 0.3 : 0.5}
-        saturation={place === "kamra" ? 0.02 : place === "khet" ? 0.12 : 0.24}
+        saturation={place === "kamra" ? 0.02 : place === "khet" || place === "maidan" ? 0.16 : 0.2}
         contrast={0.12}
-        brightness={place === "kamra" ? 0.02 : place === "khet" ? -0.06 : 0.01}
+        brightness={place === "kamra" ? 0.02 : place === "khet" ? -0.02 : 0.01}
       />
     </>
   );
