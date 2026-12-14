@@ -827,7 +827,7 @@ export const Samundar: React.FC<{ t: number; amp?: number }> = ({ t, amp = 1 }) 
         const spread = 4 + (cz - z) * 0.05;
         const tw = Math.max(0, Math.sin(t * (4 + H(i, 2) * 6) + i));
         return (
-          <mesh key={i} position={[cx + (H(i, 3) - 0.5) * spread, 0.9, z]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.6 + (cz - z) * 0.006, 0.12 + (cz - z) * 0.001, 1]}>
+          <mesh key={i} position={[cx + (H(i, 3) - 0.5) * spread, 0.05 + amp * (0.4 + Math.min(1, (cz - z) / 400) * 1.2), z]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.6 + (cz - z) * 0.006, 0.12 + (cz - z) * 0.001, 1]}>
             <planeGeometry />
             <meshBasicMaterial color="#fff0c0" transparent opacity={tw * 0.9} toneMapped={false} depthWrite={false} />
           </mesh>
@@ -849,7 +849,7 @@ export const NeedleOverSea: React.FC<{ t: number; dip: number; drop: number; bas
         [0, 1, 2].map((k) => {
           const ph = ((t * 0.9 + k / 3) % 1) as number;
           return (
-            <mesh key={k} position={[base[0], 0.95, base[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={0.2 + ph * 2.2}>
+            <mesh key={k} position={[base[0], 0.12, base[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={0.2 + ph * 2.2}>
               <ringGeometry args={[0.9, 1, 48]} />
               <meshBasicMaterial color="#ffffff" transparent opacity={(1 - ph) * 0.5} depthWrite={false} />
             </mesh>
