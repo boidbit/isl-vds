@@ -1,0 +1,305 @@
+{
+  "id": "samundar-aur-sui",
+  "title": "Samundar aur Sui",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih Muslim 2577 https://sunnah.com/muslim:2577"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": {
+      "ur": 0.18,
+      "en": 0.15
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, heavy, warm and gripping, every word landing in the heart; natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight): the first line hushed and mysterious like a secret, heavy and sad at the hungry children, a broken whisper at 'itna bada kaise maange', grave and full of awe for the words of Allah, the Arabic words of the Hadith reverent and clear (clear classical Arabic, not sung), rising bigger and bigger at the whole of mankind and jinn in one plain, slow and huge at the needle and the sea, then warm and hopeful when Karim raises his hands again. The last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller, cinematic voice: deep, heavy, warm and gripping, every word landing in the heart; natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight): the first line hushed and mysterious like a secret, heavy and sad at the hungry children, a broken whisper at 'how could he ask so much', grave and full of awe for the words of Allah, the Arabic words of the Hadith reverent and clear (clear classical Arabic, not sung), rising bigger and bigger at the whole of mankind and jinn in one plain, slow and huge at the needle and the sea, then warm and hopeful when Karim raises his hands again. The last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    },
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Sirf 1 boond?",
+      "en": "Just 1 drop?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Allah ki azmat ki aur kahaniyon ke liye subscribe karein.",
+      "voiceText": "अल्लाह की अज़मत की और कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more on Allah's greatness."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost maangne se jhijhakta hai… use ye bhejiye.",
+      "voiceText": "जो दोस्त माँगने से झिझकता है… उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who's shy to ask."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Apne ghar walon ke saath share karein, aur follow karein.",
+      "voiceText": "अपने घर वालों के साथ शेयर करें, और फ़ॉलो करें।",
+      "en": {
+        "text": "Share this with your family, and follow us."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-boond",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sui ki nok par ek boond… Allah ke khazane ka hisaab.",
+          "voiceText": "सुई की नोक पर एक बूँद… अल्लाह के ख़ज़ाने का हिसाब।",
+          "en": {
+            "text": "A drop on a needle… and Allah's treasure."
+          },
+          "style": "hushed, mysterious, slow, like a secret, a breath after 'boond'",
+          "pauseAfter": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s2-karim",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bachche bhooke so gaye… Karim ne haath uthaye, phir rok liye.",
+          "voiceText": "बच्चे भूखे सो गए… करीम ने हाथ उठाए, फिर रोक लिए।",
+          "en": {
+            "text": "His children slept hungry. Karim raised his hands… and stopped."
+          },
+          "style": "low, heavy, sad"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Itna bada kaise maange?",
+          "voiceText": "इतना बड़ा कैसे माँगे?",
+          "en": {
+            "text": "How could he ask so much?"
+          },
+          "style": "a broken whisper",
+          "pauseAfter": 0.15
+        }
+      ]
+    },
+    {
+      "id": "s3-ibaadi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Allah farmata hai: Yaa 'ibaadee…",
+          "voiceText": "अल्लाह फ़रमाता है: या इबादी…",
+          "en": {
+            "text": "Allah says: Yaa 'ibaadee…",
+            "voiceText": "Allah says: Yaa ibaadee…"
+          },
+          "style": "grave and reverent; the two Arabic words clear and slow, full of awe"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ae Mere bandon… Mujhse khana maango, Main tumhein khilaunga.",
+          "voiceText": "ऐ मेरे बंदो… मुझसे खाना माँगो, मैं तुम्हें खिलाऊँगा।",
+          "en": {
+            "text": "O My servants… ask Me for food, I will feed you."
+          },
+          "style": "warm, strong, full of promise"
+        }
+      ]
+    },
+    {
+      "id": "s4-maidan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Saare insaan aur jinn, pehle se aakhri tak, ek maidan mein maangein… aur Main sabko de doon…",
+          "voiceText": "सारे इंसान और जिन्न, पहले से आख़िरी तक, एक मैदान में माँगें… और मैं सबको दे दूँ…",
+          "en": {
+            "text": "If all humans and jinn, first to last, asked in one place… and I gave everyone…"
+          },
+          "style": "rising, growing bigger and bigger, epic and full of wonder, holding the end open"
+        }
+      ]
+    },
+    {
+      "id": "s5-samundar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Maa naqasa dhaalika mimmaa 'indee, illaa kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
+          "voiceText": "मा नक़सा ज़ालिका मिम्मा इन्दी, इल्ला कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।",
+          "en": {
+            "text": "Maa naqasa dhaalika mimmaa 'indee, illaa kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
+            "voiceText": "Maa naqasa dhaalika mimmaa indee, illaa kamaa yanqusul mikhyatu idhaa udkhilal bahr."
+          },
+          "style": "reverent, clear classical Arabic at a natural pace, deep and powerful, not sung"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Mere khazane se bas utna kam hoga… jitna sui dubone se samundar.",
+          "voiceText": "मेरे ख़ज़ाने से बस उतना कम होगा… जितना सुई डुबोने से समुंदर।",
+          "en": {
+            "text": "My treasure would lose no more than the sea loses to a needle."
+          },
+          "style": "slow, huge, awe-struck, the last word landing like a wave",
+          "pauseAfter": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s6-haath",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Karim ne phir haath uthaye… poore.",
+          "voiceText": "करीम ने फिर हाथ उठाए… पूरे।",
+          "en": {
+            "text": "Karim raised his hands again… fully."
+          },
+          "style": "warm, hopeful, a quiet smile"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj kya maangenge?",
+          "voiceText": "और आप… आज क्या माँगेंगे?",
+          "en": {
+            "text": "And you… what will you ask today?"
+          },
+          "style": "soft, slow, personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Sui ki nok par ek boond… isme Allah ke khazane ka kya raaz hai? 💧",
+      "alts": [
+        "Bachche bhooke so gaye… phir usne dua kyun rok di?",
+        "Sirf ek boond… aur poori duniya ki dua | aakhir tak dekhiye"
+      ],
+      "description": "Raat. Bachche bhooke so gaye. Karim ne dua ke liye haath uthaye… aur rok liye. Itna bada kaise maange?\n\n💬 Aur aap… aaj Allah se kya maangenge?\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577 · Hadees-e-Qudsi: Allah farmata hai, ae Mere bandon, tum sab bhooke ho siwaye uske jise Main khilaun, to Mujhse khana maango, Main tumhein khilaunga… agar tumhare pehle aur aakhri, insaan aur jinn, sab ek maidan mein khade ho kar Mujhse maangein aur Main har ek ko uska maanga de doon, to isse Mere paas jo hai usme utna hi kam hoga jitna sui ko samundar mein daalne se samundar kam hota hai.\n🎨 Karim aur uska ghar ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.\n\n🔔 Allah ki azmat ki aur kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#HadeesQudsi",
+        "#Dua",
+        "#AllahKiAzmat",
+        "#Rizq",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#SahihMuslim"
+      ]
+    },
+    "en": {
+      "title": "One drop on a needle… what does it say about Allah's treasure? 💧",
+      "alts": [
+        "His children slept hungry… so why did he stop his dua?",
+        "Just one drop… and the prayers of all mankind | watch till the end"
+      ],
+      "description": "Night. His children slept hungry. Karim raised his hands to pray… and stopped. How could he ask for so much?\n\n💬 And you… what will you ask Allah today?\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577 · Hadith Qudsi: Allah says, O My servants, all of you are hungry except whom I feed, so ask Me for food and I will feed you… if the first and last of you, humans and jinn, stood in one place and asked Me, and I gave each one what he asked, that would not decrease what I have any more than a needle decreases the sea when it is put into it.\n🎨 Karim and his home are an example (imagination); the words of the Hadith are real.\n\n🔔 Subscribe for more on Allah's greatness.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#HadithQudsi",
+        "#Dua",
+        "#AllahsMercy",
+        "#Provision",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#SahihMuslim"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Sui ki nok par ek boond… kya raaz hai? 💧",
+        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya. 💧\n\nJo dost maangne se jhijhakta hai, use ye reel bhejiye.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Dua",
+          "#AllahKiAzmat",
+          "#ReelsIndia"
+        ]
+      },
+      "en": {
+        "title": "One drop on a needle… what's the secret? 💧",
+        "description": "His children slept hungry… and Karim was too shy to ask. 💧\n\nSend this to a friend who's shy to ask Allah.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Dua",
+          "#HadithQudsi",
+          "#MuslimReels"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Sui ki nok par ek boond… Allah ke khazane ka raaz 💧",
+        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya.\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Dua",
+          "#FamilyReminder",
+          "#SahihMuslim"
+        ]
+      },
+      "en": {
+        "title": "One drop on a needle… the secret of Allah's treasure 💧",
+        "description": "His children slept hungry… and Karim was too shy to ask.\n\nShare this with your family.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Dua",
+          "#FamilyReminder",
+          "#HadithQudsi"
+        ]
+      }
+    }
+  }
+}
