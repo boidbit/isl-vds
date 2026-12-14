@@ -1,18 +1,18 @@
 OK  s1-boond#0           100%  script: One drop… and Allah's treasure.
                          heard:  One drop and Allah's treasure.
 OK  s1-boond#1           100%  script: His children slept hungry. Karim raised his hands… and stopped.
-                         heard:  His children slept hungry. Kareem raised his hands and stopped.
-OK  s1-boond#2            88%  script: Allah says: Yaa ibaadee…
-                         heard:  Allah says, Ya ibadih. Om.
-OK  s1-boond#3           100%  script: O My servants… ask Me for food, I will feed you.
-                         heard:  My servants, ask me for food. I will feed you.
+                         heard:  His children slept hungry. Karim raised his hands and stopped.
+OK  s1-boond#2            93%  script: Allah says: Yaa ibaadee…
+                         heard:  Allah says, Ya Ibadah.
+OK  s1-boond#3            97%  script: O My servants… ask Me for food, I will feed you.
+                         heard:  Oh my servants, ask me for food. I will feed you.
 OK  s3-samundar#0        100%  script: If all humans and jinn asked in one place… and I gave everyone…
-                         heard:  If all humans and jinn asked in one place and I gave everyone...
+                         heard:  If all humans and jinn asked in one place, and I gave everyone...
 OK  s3-samundar#1        100%  script: …it would take from My treasure only…
                          heard:  It would take from my treasure only.
-BAD s3-samundar#2          0%  script: Kamaa yanqusul mikhyatu idhaa udkhilal bahr.
-                         heard:  
-                         !! does not match the script (0%)
+BAD s3-samundar#2         16%  script: Kamaa yanqusul mikhyatu idhaa udkhilal bahr.
+                         heard:  as does the ocean when it enters the sea.
+                         !! does not match the script (16%)
 OK  s3-samundar#3        100%  script: …what a needle takes from the sea.
                          heard:  what a needle takes from the sea.
 OK  s4-haath#0           100%  script: Karim raised his hands again… fully.
@@ -25,9 +25,55 @@ OK  outro-instagram#0    100%  script: Send this to a friend who's shy to ask.
                          heard:  Send this to a friend who's shy to ask.
 OK  outro-facebook#0     100%  script: Share with your family, and follow us.
                          heard:  Share with your family and follow us.
-!! cut at 16.5s is inside speech
+!! cut at 3.54s is inside speech
+!! cut at 4.12s is inside speech
+!! cut at 11.22s is inside speech
+!! cut at 11.72s is inside speech
+!! cut at 15.14s is inside speech
+!! cut at 15.92s is inside speech
+!! cut at 21.72s is inside speech
+!! cut at 21.94s is inside speech
+!! cut at 29.74s is inside speech
+!! cut at 30.2s is inside speech
+!! cut at 33.81s is inside speech
+!! cut at 34.28s is inside speech
+!! cut at 38.92s is inside speech
+!! cut at 39.5s is inside speech
+!! cut at 42.96s is inside speech
+!! cut at 43.66s is inside speech
+!! cut at 47.98s is inside speech
+!! cut at 48.38s is inside speech
+!! cut at 51.98s is inside speech
+!! cut at 52.48s is inside speech
+!! cut at 55.7s is inside speech
+!! cut at 56.1s is inside speech
+!! cut at 59.12s is inside speech
+!! cut at 59.74s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 2 problem(s):
-  s3-samundar#2: does not match the script (0%)
-  cut at 16.5s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 25 problem(s):
+  s3-samundar#2: does not match the script (16%)
+  cut at 3.54s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 4.12s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 11.22s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 11.72s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 15.14s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 15.92s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 21.72s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 21.94s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 29.74s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 30.2s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 33.81s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 34.28s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 38.92s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 39.5s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 42.96s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 43.66s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 47.98s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 48.38s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 51.98s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 52.48s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 55.7s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 56.1s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 59.12s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 59.74s of the raw take is inside speech (half a word goes to the wrong line)

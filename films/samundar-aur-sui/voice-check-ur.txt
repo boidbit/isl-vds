@@ -1,45 +1,77 @@
-BAD s1-boond#0            79%  script: एक बूँद… और अल्लाह का ख़ज़ाना।
-                         heard:  एक बून्ध और अल्लाह का खजाना बच्छे बू....
-                         !! extra at end: 'बचछब'
-OK  s1-boond#1            93%  script: बच्चे भूखे सो गए… करीम ने हाथ उठाए, फिर रोक लिए।
-                         heard:  भूखे सो गए, करीम ने हाथ उठाए फिर रोक लिए।
+OK  s1-boond#0            97%  script: एक बूँद… और अल्लाह का ख़ज़ाना।
+                         heard:  एक बून्द और अल्लाह का खजाना।
+OK  s1-boond#1            96%  script: बच्चे भूखे सो गए… करीम ने हाथ उठाए, फिर रोक लिए।
+                         heard:  बच्चे बूखे सो गए। करीम ने हाथ उठाए फिर रोक लिए।
 OK  s1-boond#2            96%  script: अल्लाह फ़रमाता है: या इबादी…
                          heard:  अल्लाँ फरमाता है या इबादी।
-OK  s1-boond#3            92%  script: ऐ मेरे बंदो… मुझसे खाना माँगो, मैं तुम्हें खिलाऊँगा।
-                         heard:  मेरे बंदू, मुझ से खाना मांगो, मैं तुम्हें खिलाउंगा
+OK  s1-boond#3            88%  script: ऐ मेरे बंदो… मुझसे खाना माँगो, मैं तुम्हें खिलाऊँगा।
+                         heard:  एए मेरे बंदू, मुझ से खाना मांगो, मैं तुम्हें खिलाउंगा
 OK  s3-samundar#0         97%  script: अगर सारे इंसान और जिन्न एक मैदान में माँगें… और मैं सबको दे दूँ…
                          heard:  अगर सारे इनसान और जिन एक मैदान में मांगें और मैं सब को दे दूँ।
 OK  s3-samundar#1        100%  script: …तो मेरे ख़ज़ाने में उतनी ही कमी होगी…
                          heard:  तो मेरे खजाने में उतनी ही कमी होगी।
-OK  s3-samundar#2         88%  script: कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।
-                         heard:  कमा यन्कुस ल्मिख्यतु इदा उद्छिल अल्बहर।
-OK  s3-samundar#3        100%  script: …जितनी सुई डुबोने से समुंदर में।
-                         heard:  जितनी सूई डबोने से समुंदर में
+OK  s3-samundar#2         84%  script: कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।
+                         heard:  कमा यन्कुस ल्मिख्यतु इदा उद्छिल अल्पहर।
+OK  s3-samundar#3         93%  script: …जितनी सुई डुबोने से समुंदर में।
+                         heard:  जितनी सूई दुबोने से समुंदर में
 OK  s4-haath#0            92%  script: करीम ने फिर हाथ उठाए… पूरे।
                          heard:  करीम ने फिर हाथ उठाये पूरे
 OK  s4-haath#1           100%  script: और आप… आज क्या माँगेंगे?
                          heard:  और आप आज क्या मागिंगे?
 OK  outro-youtube#0      100%  script: ऐसी और कहानियों के लिए सब्सक्राइब करें।
                          heard:  ऐसी और कहानियों के लिए सब्सक्राइब करें।
-BAD outro-instagram#0     64%  script: झिझकने वाले दोस्त को ये भेजिए।
-                         heard:  वाले दोस्त को ये भेजिये। गर्वालों!
-                         !! missing at start: 'झझकन'
-                         !! extra at end: 'यगरवल'
-BAD outro-facebook#0      81%  script: घर वालों को शेयर करें, और फ़ॉलो करें।
-                         heard:  को शेर करें और फोलो करें.
-                         !! missing at start: 'घरवल'
-!! cut at 5.6s is inside speech
-!! cut at 17.3s is inside speech
-!! cut at 61.64s is inside speech
-!! cut at 64.6s is inside speech
+OK  outro-instagram#0     57%  script: झिझकने वाले दोस्त को ये भेजिए।
+                         heard:  जिजगने वारे दोस्त को ये भेचिये।
+OK  outro-facebook#0      97%  script: घर वालों को शेयर करें, और फ़ॉलो करें।
+                         heard:  घर्वालों को शेर करें और फॉलो करें.
+!! cut at 4.3s is inside speech
+!! cut at 4.86s is inside speech
+!! cut at 10.72s is inside speech
+!! cut at 11.9s is inside speech
+!! cut at 16.12s is inside speech
+!! cut at 16.88s is inside speech
+!! cut at 21.84s is inside speech
+!! cut at 22.64s is inside speech
+!! cut at 30.34s is inside speech
+!! cut at 30.96s is inside speech
+!! cut at 35.34s is inside speech
+!! cut at 36.04s is inside speech
+!! cut at 40.64s is inside speech
+!! cut at 41.64s is inside speech
+!! cut at 45.9s is inside speech
+!! cut at 46.62s is inside speech
+!! cut at 50.28s is inside speech
+!! cut at 50.82s is inside speech
+!! cut at 54.18s is inside speech
+!! cut at 55.06s is inside speech
+!! cut at 58.74s is inside speech
+!! cut at 59.94s is inside speech
+!! cut at 63.44s is inside speech
+!! cut at 64.02s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 8 problem(s):
-  s1-boond#0: extra at end: 'बचछब'
-  outro-instagram#0: missing at start: 'झझकन'
-  outro-instagram#0: extra at end: 'यगरवल'
-  outro-facebook#0: missing at start: 'घरवल'
-  cut at 5.6s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 17.3s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 61.64s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 64.6s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 24 problem(s):
+  cut at 4.3s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 4.86s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 10.72s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 11.9s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 16.12s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 16.88s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 21.84s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 22.64s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 30.34s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 30.96s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 35.34s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 36.04s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 40.64s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 41.64s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 45.9s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 46.62s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 50.28s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 50.82s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 54.18s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 55.06s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 58.74s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 59.94s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 63.44s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 64.02s of the raw take is inside speech (half a word goes to the wrong line)
