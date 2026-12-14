@@ -1,45 +1,45 @@
-OK  s1-boond#0           100%  script: सुई की नोक पर एक बूँद… अल्लाह के ख़ज़ाने का हिसाब।
-                         heard:  सुई की नोक पर एक बूंद अल्लाह के खजाने का हिसांब।
-OK  s1-boond#1            91%  script: बच्चे भूखे सो गए… करीम ने हाथ उठाए, फिर रोक लिए।
-                         heard:  बच्चे बूखे सो गए। करीम ने हाथ उठाए फिर रोख लिए।
-OK  s1-boond#2           100%  script: इतना बड़ा कैसे माँगे?
-                         heard:  इतना बड़ा कैसे मांगे?
-OK  s2-ibaadi#0           96%  script: अल्लाह फ़रमाता है: या इबादी…
-                         heard:  अल्लाँ फरमाता है या इबादी
-OK  s2-ibaadi#1           88%  script: ऐ मेरे बंदो… मुझसे खाना माँगो, मैं तुम्हें खिलाऊँगा।
-                         heard:  है मेरी बन्दो, मुझ से खाना मांगो, मैं तुम्हे खिलाउंगा
+BAD s1-boond#0            79%  script: एक बूँद… और अल्लाह का ख़ज़ाना।
+                         heard:  एक बून्ध और अल्लाह का खजाना बच्छे बू....
+                         !! extra at end: 'बचछब'
+OK  s1-boond#1            93%  script: बच्चे भूखे सो गए… करीम ने हाथ उठाए, फिर रोक लिए।
+                         heard:  भूखे सो गए, करीम ने हाथ उठाए फिर रोक लिए।
+OK  s1-boond#2            96%  script: अल्लाह फ़रमाता है: या इबादी…
+                         heard:  अल्लाँ फरमाता है या इबादी।
+OK  s1-boond#3            92%  script: ऐ मेरे बंदो… मुझसे खाना माँगो, मैं तुम्हें खिलाऊँगा।
+                         heard:  मेरे बंदू, मुझ से खाना मांगो, मैं तुम्हें खिलाउंगा
 OK  s3-samundar#0         97%  script: अगर सारे इंसान और जिन्न एक मैदान में माँगें… और मैं सबको दे दूँ…
-                         heard:  अगर सारे इनसान और जिन एक मैदान में मांगे और मैं सब को दे दूँ।
-BAD s3-samundar#1         93%  script: …तो मेरे ख़ज़ाने में उतनी ही कमी होगी…
-                         heard:  तो मेरे खदाने में उतनी ही कमी होगी
-                         !! 1.5s of sound after the last word (stray half word?)
-BAD s3-samundar#2         61%  script: कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।
-                         heard:  मिख्यतू इदा उद्छिल अल्महर।
-                         !! missing at start: 'कमयनकसल'
-OK  s3-samundar#3         86%  script: …जितनी सुई डुबोने से समुंदर में।
-                         heard:  जितनी सुई टुपोने से समुंदर में
+                         heard:  अगर सारे इनसान और जिन एक मैदान में मांगें और मैं सब को दे दूँ।
+OK  s3-samundar#1        100%  script: …तो मेरे ख़ज़ाने में उतनी ही कमी होगी…
+                         heard:  तो मेरे खजाने में उतनी ही कमी होगी।
+OK  s3-samundar#2         88%  script: कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।
+                         heard:  कमा यन्कुस ल्मिख्यतु इदा उद्छिल अल्बहर।
+OK  s3-samundar#3        100%  script: …जितनी सुई डुबोने से समुंदर में।
+                         heard:  जितनी सूई डबोने से समुंदर में
 OK  s4-haath#0            92%  script: करीम ने फिर हाथ उठाए… पूरे।
                          heard:  करीम ने फिर हाथ उठाये पूरे
 OK  s4-haath#1           100%  script: और आप… आज क्या माँगेंगे?
-                         heard:  और आप आज क्या मागेंगे?
+                         heard:  और आप आज क्या मागिंगे?
 OK  outro-youtube#0      100%  script: ऐसी और कहानियों के लिए सब्सक्राइब करें।
                          heard:  ऐसी और कहानियों के लिए सब्सक्राइब करें।
-BAD outro-instagram#0     71%  script: जो दोस्त माँगने से झिझकता है… उसे ये भेजिए।
-                         heard:  जो दोस्त मांगने से जेजगता है, उसे ये भेजिये। घर्वालों!
-                         !! extra at end: 'यघरवल'
-BAD outro-facebook#0      76%  script: घर वालों को शेयर करें, और फ़ॉलो करें।
-                         heard:  आपको शेर करें और फोलो करें.
+BAD outro-instagram#0     64%  script: झिझकने वाले दोस्त को ये भेजिए।
+                         heard:  वाले दोस्त को ये भेजिये। गर्वालों!
+                         !! missing at start: 'झझकन'
+                         !! extra at end: 'यगरवल'
+BAD outro-facebook#0      81%  script: घर वालों को शेयर करें, और फ़ॉलो करें।
+                         heard:  को शेर करें और फोलो करें.
                          !! missing at start: 'घरवल'
-!! cut at 44.08s is inside speech
-!! cut at 53.3s is inside speech
-!! cut at 74.3s is inside speech
+!! cut at 5.6s is inside speech
+!! cut at 17.3s is inside speech
+!! cut at 61.64s is inside speech
+!! cut at 64.6s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 7 problem(s):
-  s3-samundar#1: 1.5s of sound after the last word (stray half word?)
-  s3-samundar#2: missing at start: 'कमयनकसल'
-  outro-instagram#0: extra at end: 'यघरवल'
+RESULT: 8 problem(s):
+  s1-boond#0: extra at end: 'बचछब'
+  outro-instagram#0: missing at start: 'झझकन'
+  outro-instagram#0: extra at end: 'यगरवल'
   outro-facebook#0: missing at start: 'घरवल'
-  cut at 44.08s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 53.3s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 74.3s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 5.6s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 17.3s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 61.64s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 64.6s of the raw take is inside speech (half a word goes to the wrong line)
