@@ -43,7 +43,12 @@ export type GolPose = {
   /** walk / run phase (radians) and amplitude (0 stand, 1 walk, 1.7 run) */
   walk?: number;
   amp?: number;
-  arms?: "down" | "spear" | "shield-up" | "cover" | "pump" | "up" | "reach";
+  /** "lap" / "dua" / "tasbeeh" are for a seated puppet (`sit`), but work standing too. */
+  arms?: "down" | "spear" | "shield-up" | "cover" | "pump" | "up" | "reach" | "lap" | "dua" | "tasbeeh";
+  /** 0..1 sits down cross-legged on the ground (1 = seated; in between = sitting down / getting up). */
+  sit?: number;
+  /** tasbeeh bead phase (radians): the thumb clicks a bead each turn. */
+  beads?: number;
   /** 0..1 knocked back (stumble) */
   recoil?: number;
 };
@@ -211,8 +216,24 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
   const tx = v === "3q" ? 0.06 : 0;
 
   // legs
+  const sit = Math.max(0, Math.min(1, pose.sit ?? 0));
+  const drop = sit * 1.08;
   const legs: { p: [Pt, Pt, Pt]; front: boolean; dir: number }[] = [];
-  if (sideish) {
+  if (sit > 0) {
+    const hy = hip[1] + drop;
+    const mixP = (a: Pt, b: Pt): Pt => [a[0] + (b[0] - a[0]) * sit, a[1] + (b[1] - a[1]) * sit];
+    if (sideish) {
+      for (const [o, front] of [[-0.08, false], [0.08, true]] as const) {
+        const hp: Pt = [0.05, hy];
+        legs.push({ p: [hp, mixP([0.05, (hy + 0) / 2], [0.9 + o, -0.32 + o]), mixP([0.08, 0], [0.22 + o * 3, -0.05])], front, dir: 1 });
+      }
+    } else {
+      for (const sd of [-1, 1]) {
+        const hp: Pt = [sd * 0.3 + tx, hy];
+        legs.push({ p: [hp, mixP([sd * 0.33 + tx, hy / 2], [sd * 1.0 + tx, -0.14]), mixP([sd * 0.36 + tx, 0], [-sd * 0.28 + tx, -0.04])], front: true, dir: v === "3q" ? 1 : -sd * 0.4 });
+      }
+    }
+  } else if (sideish) {
     for (const [k, front] of [
       [0, false],
       [Math.PI, true],
@@ -253,6 +274,14 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
         armL.push({ p: limb([0.05, sh], Math.PI * 0.42, 0.6, Math.PI * 0.5, 0.56), front });
         continue;
       }
+      if (arms === "lap" || (arms === "tasbeeh" && !front)) {
+        armL.push({ p: [[0.05, sh], [front ? 0.28 : 0.12, sh + 0.62], [front ? 0.72 : 0.6, sh + 1.12]], front });
+        continue;
+      }
+      if (arms === "dua" || arms === "tasbeeh") {
+        armL.push({ p: [[0.05, sh], [front ? 0.3 : 0.18, sh + 0.66], [front ? 0.78 : 0.7, sh + (arms === "dua" ? 0.38 : 0.62)]], front });
+        continue;
+      }
       const a1 = -swing * Math.sin(ph + k) * (run ? 1.3 : 1);
       armL.push({ p: limb([0.05, sh], a1, 0.6, a1 + (run ? 1.5 : 0.25), 0.56), front });
     }
@@ -260,7 +289,10 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
     for (const sd of [-1, 1]) {
       const sx = sd * (tw - 0.08) + tx;
       let p: [Pt, Pt, Pt];
-      if (arms === "cover") p = [[sx, sh], [sd * 1.15 + tx, -3.45], [sd * 0.55 + tx, -4.45]];
+      if (arms === "lap" || (arms === "tasbeeh" && sd < 0)) p = [[sx, sh], [sd * (tw + 0.3) + tx, sh + 0.6], [sd * (tw + 0.05) + tx, sh + 1.12]];
+      else if (arms === "dua") p = [[sx, sh], [sd * (tw + 0.28) + tx, sh + 0.68], [sd * 0.4 + tx, sh + 0.36]];
+      else if (arms === "tasbeeh") p = [[sx, sh], [sd * (tw + 0.25) + tx, sh + 0.7], [sd * 0.3 + tx, sh + 0.66]];
+      else if (arms === "cover") p = [[sx, sh], [sd * 1.15 + tx, -3.45], [sd * 0.55 + tx, -4.45]];
       else if (arms === "up") p = [[sx, sh], [sd * 1.15 + tx, -3.85], [sd * 1.35 + tx, -4.95]];
       else if (arms === "reach" && sd > 0) p = [[sx, sh], [sd * 0.95 + tx, -2.85], [sd * 0.7 + tx, -2.55]];
       else if (arms === "shield-up" && sd < 0) p = [[sx, sh], [-1.2 + tx, -3.7], [-0.55 + tx, -5.0]];
@@ -282,7 +314,7 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
   return (
     <g transform={`translate(${x} ${y}) scale(${s * ((v === "back" ? !pose.flip : pose.flip) ? -1 : 1)} ${s})`} opacity={opacity}>
       <ellipse cx={0} cy={0.02} rx={0.95} ry={0.2} fill="#140c06" opacity={0.25} />
-      <g transform={`rotate(${lean} 0 ${hip[1]})`}>
+      <g transform={`translate(0 ${drop}) rotate(${lean} 0 ${hip[1]})`}>
         {shieldBack && <Shield at={[-0.35, sh + 0.75]} r={0.66} col={look.shield!} squash={0.45} />}
         {armL.filter((a) => !a.front).map((a, i) => (
           <g key={`ab${i}`}>
@@ -303,7 +335,7 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
           <Foot at={l.p[2]} dir={l.dir} />
         </g>
       ))}
-      <g transform={`rotate(${lean} 0 ${hip[1]})`}>
+      <g transform={`translate(0 ${drop}) rotate(${lean} 0 ${hip[1]})`}>
         <path d={torso} fill={look.tunic} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
         <path d={`M${tx + (sideish ? -tw * 0.3 : tw * 0.25)} ${sh - 0.1} L${tx + (sideish ? -tw * 0.1 : tw * 0.55)} -1.0`} stroke="#3a1c0c" strokeOpacity={0.12} strokeWidth={0.5} />
         <path d={`M${-tw - 0.05 + tx} -1.12 Q${tx} -0.98 ${tw + 0.05 + tx} -1.12`} stroke={look.trim} strokeWidth={0.12} fill="none" />
@@ -325,6 +357,24 @@ export const GolSir: React.FC<{ x: number; y: number; s: number; look: GolLook; 
         {arms === "shield-up" && look.shield && !sideish && <Shield at={[-0.3 + tx, -5.35]} r={0.95} col={look.shield} squash={0.42} rot={82} />}
         {arms === "shield-up" && look.shield && sideish && <Shield at={[0.25, -4.85]} r={0.8} col={look.shield} squash={0.35} rot={80} />}
         {arms === "cover" && armL.map((a, i) => <Hand key={`hc${i}`} at={a.p[2]} skin={look.skin} />)}
+        {arms === "tasbeeh" && (() => {
+          const hnd = armL.filter((a) => a.front).map((a) => a.p[2]).sort((a, b) => (sideish ? b[0] - a[0] : b[0] - a[0]))[0];
+          if (!hnd) return null;
+          const n = 11;
+          const tick = ((pose.beads ?? 0) / (Math.PI * 2)) % 1;
+          return (
+            <g>
+              {Array.from({ length: n }, (_, i) => {
+                const a = (i / n) * Math.PI * 2 + tick * (Math.PI * 2) / n;
+                const bx = hnd[0] + Math.sin(a) * 0.16;
+                const by = hnd[1] + 0.26 + Math.cos(a) * 0.24;
+                return <circle key={`bd${i}`} cx={bx} cy={by} r={0.055} fill={i === 0 ? "#e8c070" : "#7a3a22"} stroke={INK} strokeWidth={0.025} />;
+              })}
+              <circle cx={hnd[0]} cy={hnd[1] + 0.56} r={0.06} fill="#3a6a4a" stroke={INK} strokeWidth={0.025} />
+              <Hand at={hnd} skin={look.skin} />
+            </g>
+          );
+        })()}
       </g>
     </g>
   );

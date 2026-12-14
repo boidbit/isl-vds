@@ -16,6 +16,7 @@ import { GolSirSheet, ToonKankarTest, TOON_TEST_FRAMES } from "./three-d/ToonKan
 import { EPIC_SAMPLE_FRAMES, EpicCrownSample } from "./three-d/EpicCrownSample";
 import { RegistanSheet } from "./two-d/films/RegistanOont";
 import { KaantonSheet } from "./two-d/films/KaantonDaali";
+import { RaahChaltaSheet } from "./two-d/films/RaahChaltaAadmi";
 import { Turnaround, turnaroundPages } from "./two-d/Turnaround";
 import { MountainGallery } from "./two-d/library/MountainGallery";
 import { VillageGallery } from "./two-d/library/VillageGallery";
@@ -70,6 +71,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="test-golsir-sheet" component={GolSirSheet} durationInFrames={2} fps={30} width={1920} height={1080} />
     <Composition id="sheet-registan-ka-oont" component={RegistanSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="sheet-kaanton-wali-daali" component={KaantonSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="sheet-raah-chalta-aadmi" component={RaahChaltaSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="sample-epic-crown" component={EpicCrownSample} durationInFrames={EPIC_SAMPLE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-3d-qabeela" component={QabeelaTest3D} durationInFrames={TEST3D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ink-style-test" component={InkStyleTest} durationInFrames={INK_TEST_FRAMES} fps={30} width={1080} height={1920} />
