@@ -68,8 +68,8 @@
     },
     "instagram": {
       "speaker": "narrator",
-      "text": "Jo dost maangne se jhijhakta hai… use ye bhejiye.",
-      "voiceText": "जो दोस्त माँगने से झिझकता है… उसे ये भेजिए।",
+      "text": "Jhijhakne wale dost ko ye bhejiye.",
+      "voiceText": "झिझकने वाले दोस्त को ये भेजिए।",
       "en": {
         "text": "Send this to a friend who's shy to ask."
       },
@@ -91,13 +91,12 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Sui ki nok par ek boond… Allah ke khazane ka hisaab.",
-          "voiceText": "सुई की नोक पर एक बूँद… अल्लाह के ख़ज़ाने का हिसाब।",
+          "text": "Ek boond… aur Allah ka khazana.",
+          "voiceText": "एक बूँद… और अल्लाह का ख़ज़ाना।",
           "en": {
-            "text": "A drop on a needle… and Allah's treasure."
+            "text": "One drop… and Allah's treasure."
           },
-          "style": "hushed, mysterious, slow, like a secret, a breath after 'boond'",
-          "pauseAfter": 0.1
+          "style": "hushed, mysterious, slow, like a secret, a breath after 'boond'"
         },
         {
           "speaker": "narrator",
@@ -108,21 +107,6 @@
           },
           "style": "low, heavy, sad"
         },
-        {
-          "speaker": "narrator",
-          "text": "Itna bada kaise maange?",
-          "voiceText": "इतना बड़ा कैसे माँगे?",
-          "en": {
-            "text": "How could he ask so much?"
-          },
-          "style": "a broken whisper",
-          "pauseAfter": 0.15
-        }
-      ]
-    },
-    {
-      "id": "s2-ibaadi",
-      "lines": [
         {
           "speaker": "narrator",
           "text": "Allah farmata hai: Yaa 'ibaadee…",
@@ -182,8 +166,7 @@
           "en": {
             "text": "…what a needle takes from the sea."
           },
-          "style": "slow, huge, the last word landing like a wave",
-          "pauseAfter": 0.25
+          "style": "slow, huge, the last word landing like a wave"
         }
       ]
     },
