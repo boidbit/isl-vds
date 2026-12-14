@@ -656,7 +656,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
 /** Thumbnail: a designed split cover. Top: the coin rolling away from the rangrez's reaching hand in the gold street;
  * bottom: the quiet ring of men under the tree where it stopped, and the question. */
 const SplitCover: React.FC<{ lang: Lang }> = ({ lang }) => {
-  const sz = 190;
+  const sz = 150;
   const coin = (cx: number, cy: number, r: number) => (
     <g>
       <ellipse cx={cx + r * 0.12} cy={cy} rx={r * 0.42} ry={r} fill="#8a5a12" stroke="#1c1510" strokeWidth={6} />
@@ -686,29 +686,29 @@ const SplitCover: React.FC<{ lang: Lang }> = ({ lang }) => {
         {[0, 1, 2].map((i) => (
           <path key={`m${i}`} d={`M${560 - i * 40} ${HH * 0.43 + i * 26} L${760 - i * 30} ${HH * 0.43 + i * 26}`} stroke="#fff6d8" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
         ))}
-        <GolSir x={300} y={HH * 0.52 - 10} s={sz} look={LK.rangrez} pose={{ view: "side", arms: "reach", lean: 34, mouth: "o", open: 0.9, wide: 0.9, brow: 0.9, lookY: 0.4, walk: 1.1, amp: 1.6 }} />
+        <GolSir x={330} y={HH * 0.5} s={sz} look={LK.rangrez} pose={{ view: "side", arms: "reach", lean: 16, mouth: "o", open: 0.9, wide: 0.9, brow: 0.9, lookY: 0.4, walk: 1.1, amp: 1.6 }} />
         {coin(840, HH * 0.44, 92)}
         <rect y={HH * 0.52} width={W} height={HH * 0.48} fill="url(#sc-bot)" />
         <rect y={HH * 0.52 - 6} width={W} height={12} fill="#1c1510" />
-        <circle cx={W * 0.5} cy={HH * 0.6} r={300} fill="#3f6a2a" stroke="#1c1510" strokeWidth={6} />
-        <circle cx={W * 0.28} cy={HH * 0.57} r={200} fill="#4f7a2e" stroke="#1c1510" strokeWidth={6} />
-        <circle cx={W * 0.74} cy={HH * 0.58} r={220} fill="#5f8a34" stroke="#1c1510" strokeWidth={6} />
-        <rect x={W * 0.5 - 40} y={HH * 0.6} width={80} height={HH * 0.2} fill="#6a4e36" stroke="#1c1510" strokeWidth={6} />
-        <ellipse cx={W * 0.5} cy={HH * 0.9} rx={420} ry={90} fill="#d8b45e" stroke="#1c1510" strokeWidth={5} />
+        <circle cx={W * 0.5} cy={HH * 0.66} r={250} fill="#3f6a2a" stroke="#1c1510" strokeWidth={6} />
+        <circle cx={W * 0.3} cy={HH * 0.64} r={170} fill="#4f7a2e" stroke="#1c1510" strokeWidth={6} />
+        <circle cx={W * 0.72} cy={HH * 0.645} r={180} fill="#5f8a34" stroke="#1c1510" strokeWidth={6} />
+        <rect x={W * 0.5 - 40} y={HH * 0.66} width={80} height={HH * 0.14} fill="#6a4e36" stroke="#1c1510" strokeWidth={6} />
+        <ellipse cx={W * 0.5} cy={HH * 0.82} rx={440} ry={80} fill="#d8b45e" stroke="#1c1510" strokeWidth={5} />
         {[
           ["buzurg", 150, "front", "tasbeeh"],
           ["baap", 360, "front", "dua"],
           ["hammal", 720, "front", "dua"],
           ["jawan", 930, "front", "tasbeeh"],
         ].map(([id, x, v, arms], i) => (
-          <GolSir key={i} x={x as number} y={HH * 0.9 + 10} s={120} look={LK[id as string]} pose={{ view: v as GolPose["view"], sit: 1, arms: arms as GolPose["arms"], beads: i, mouth: "o", open: 0.2, blink: 0.5, lookY: 0.3 }} />
+          <GolSir key={i} x={x as number} y={HH * 0.82 + 10} s={100} look={LK[id as string]} pose={{ view: v as GolPose["view"], sit: 1, arms: arms as GolPose["arms"], beads: i, mouth: "o", open: 0.2, blink: 0.5, lookY: 0.3 }} />
         ))}
-        {coin(W * 0.5, HH * 0.885, 34)}
+        {coin(W * 0.5, HH * 0.81, 30)}
       </svg>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 70 }}>
         <div style={{ ...textStyle(104), maxWidth: 1000, lineHeight: 1.05 }}>{tr(lang, { ur: "Sirf sikke ke liye aaya…", en: "Came only for a coin…" })}</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 300 }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 50 }}>
         <div style={{ ...textStyle(150), color: "#fff2c8" }}>{tr(lang, { ur: "phir?", en: "then?" })}</div>
       </AbsoluteFill>
     </AbsoluteFill>
