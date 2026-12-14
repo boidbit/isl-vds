@@ -693,7 +693,7 @@ export const coverScene = (d = 2.6, side = 0.0, up = 0.15, aim = 0.3, fov = 34):
 };
 const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
   useAmiriQuran();
-  const { f, shot, cast } = coverScene(2.4, 0, 1.0, -0.25, 36);
+  const { f, shot, cast } = coverScene(2.9, 0.8, 1.0, -0.2, 38);
   const c = CARDS()[0];
   return (
     <AbsoluteFill style={{ background: "#1a1006" }}>
@@ -705,14 +705,14 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 90 }}>
         <div style={{ ...textStyle(108), maxWidth: 1000, lineHeight: 1.05 }}>{tr(lang, { ur: "Sirf sikke ke liye aaya tha…", en: "He only came for a coin…" })}</div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 50, right: 50, top: 1230, height: 470, borderRadius: 34, background: "#d8a032", padding: 16, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.45)" }}>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 1190, height: 520, borderRadius: 34, background: "#d8a032", padding: 16, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.45)" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 22, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)" }}>
           <div style={{ position: "absolute", inset: 24, borderRadius: 14, border: "4px solid #d8a032" }} />
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6 }}>
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 0 }}>
             {c.arabic.map((x, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 92, lineHeight: 1.45, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>{x}</div>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 82, lineHeight: 1.55, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>{x}</div>
             ))}
-            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 30, color: "#a87420", letterSpacing: 1, marginTop: 4 }}>Sahih al-Bukhari 6408</div>
+            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 30, color: "#a87420", letterSpacing: 1, marginTop: 34 }}>Sahih al-Bukhari 6408</div>
           </div>
         </div>
       </div>
