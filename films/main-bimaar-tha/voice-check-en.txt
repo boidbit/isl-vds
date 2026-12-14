@@ -1,0 +1,39 @@
+OK  s1-hook#0            100%  script: On Judgement Day, Allah will say: O son of Adam… I was sick, and you did not visit Me.
+                         heard:  On Judgment Day, Allah will say, O son of Adam, I was sick and you did not visit me.
+OK  s2-hairat#0           98%  script: O my Lord! How could I visit You… You are the Lord of the worlds!
+                         heard:  Oh my lord, how could I visit you? You are the lord of the worlds!
+OK  s3-replay#0          100%  script: Allah will say: Did you not know… My servant so-and-so was sick, and you did not visit him?
+                         heard:  Allah will say, Did you not know, my servant so -and -so was sick, and you did not visit him?
+OK  s4-raaz#0            100%  script: Had you visited him… you would have found Me with him.
+                         heard:  Had you visited him, you would have found me with him.
+OK  s5-khana-paani#0     100%  script: The same will be asked… about the hungry and the thirsty.
+                         heard:  The same will be asked about the hungry and the thirsty.
+BAD s6-end#0              81%  script: And you… when did you last visit someone sick?
+                         heard:  And you, when did you last visit?
+                         !! missing at end: 'smnsck'
+BAD outro-youtube#0       32%  script: For more Hadith stories… subscribe.
+                         heard:  someone's sick.
+                         !! missing at start: 'frmrhdthstr'
+                         !! missing at end: 'bscrb'
+                         !! does not match the script (32%)
+BAD outro-instagram#0     38%  script: Send this to your family group… and follow.
+                         heard:  for more Hadith stories.
+                         !! extra at start: 'frmrh'
+                         !! missing at end: 'fmlgrpndfllw'
+                         !! does not match the script (38%)
+BAD outro-facebook#0      62%  script: Share it with your family… and follow the page.
+                         heard:  Subscribe, send this to your family group, and follow. Share it with your family, and follow the page.
+                         !! extra at start: 'sbscrbsndthstrfmlgrpndfllw'
+                         !! does not match the script (62%)
+
+salawat: script 0x, heard 0x
+RESULT: 9 problem(s):
+  s6-end#0: missing at end: 'smnsck'
+  outro-youtube#0: missing at start: 'frmrhdthstr'
+  outro-youtube#0: missing at end: 'bscrb'
+  outro-youtube#0: does not match the script (32%)
+  outro-instagram#0: extra at start: 'frmrh'
+  outro-instagram#0: missing at end: 'fmlgrpndfllw'
+  outro-instagram#0: does not match the script (38%)
+  outro-facebook#0: extra at start: 'sbscrbsndthstrfmlgrpndfllw'
+  outro-facebook#0: does not match the script (62%)
