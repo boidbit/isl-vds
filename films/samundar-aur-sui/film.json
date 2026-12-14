@@ -59,10 +59,10 @@
   "endings": {
     "youtube": {
       "speaker": "narrator",
-      "text": "Allah ki azmat ki aur kahaniyon ke liye subscribe karein.",
-      "voiceText": "अल्लाह की अज़मत की और कहानियों के लिए सब्सक्राइब करें।",
+      "text": "Aisi aur kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी और कहानियों के लिए सब्सक्राइब करें।",
       "en": {
-        "text": "Subscribe for more on Allah's greatness."
+        "text": "Subscribe for more stories like this."
       },
       "style": "warm, friendly, a smile in the voice"
     },
@@ -77,10 +77,10 @@
     },
     "facebook": {
       "speaker": "narrator",
-      "text": "Apne ghar walon ke saath share karein, aur follow karein.",
-      "voiceText": "अपने घर वालों के साथ शेयर करें, और फ़ॉलो करें।",
+      "text": "Ghar walon ko share karein, aur follow karein.",
+      "voiceText": "घर वालों को शेयर करें, और फ़ॉलो करें।",
       "en": {
-        "text": "Share this with your family, and follow us."
+        "text": "Share with your family, and follow us."
       },
       "style": "warm, friendly, a smile in the voice"
     }
@@ -98,12 +98,7 @@
           },
           "style": "hushed, mysterious, slow, like a secret, a breath after 'boond'",
           "pauseAfter": 0.1
-        }
-      ]
-    },
-    {
-      "id": "s2-karim",
-      "lines": [
+        },
         {
           "speaker": "narrator",
           "text": "Bachche bhooke so gaye… Karim ne haath uthaye, phir rok liye.",
@@ -126,7 +121,7 @@
       ]
     },
     {
-      "id": "s3-ibaadi",
+      "id": "s2-ibaadi",
       "lines": [
         {
           "speaker": "narrator",
@@ -150,46 +145,50 @@
       ]
     },
     {
-      "id": "s4-maidan",
+      "id": "s3-samundar",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Saare insaan aur jinn, pehle se aakhri tak, ek maidan mein maangein… aur Main sabko de doon…",
-          "voiceText": "सारे इंसान और जिन्न, पहले से आख़िरी तक, एक मैदान में माँगें… और मैं सबको दे दूँ…",
+          "text": "Agar saare insaan aur jinn ek maidan mein maangein… aur Main sabko de doon…",
+          "voiceText": "अगर सारे इंसान और जिन्न एक मैदान में माँगें… और मैं सबको दे दूँ…",
           "en": {
-            "text": "If all humans and jinn, first to last, asked in one place… and I gave everyone…"
+            "text": "If all humans and jinn asked in one place… and I gave everyone…"
           },
           "style": "rising, growing bigger and bigger, epic and full of wonder, holding the end open"
-        }
-      ]
-    },
-    {
-      "id": "s5-samundar",
-      "lines": [
+        },
         {
           "speaker": "narrator",
-          "text": "Maa naqasa dhaalika mimmaa 'indee, illaa kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
-          "voiceText": "मा नक़सा ज़ालिका मिम्मा इन्दी, इल्ला कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।",
+          "text": "…to Mere khazane mein utni hi kami hogi…",
+          "voiceText": "…तो मेरे ख़ज़ाने में उतनी ही कमी होगी…",
           "en": {
-            "text": "Maa naqasa dhaalika mimmaa 'indee, illaa kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
-            "voiceText": "Maa naqasa dhaalika mimmaa indee, illaa kamaa yanqusul mikhyatu idhaa udkhilal bahr."
+            "text": "…it would take from My treasure only…"
+          },
+          "style": "slow, huge, awe-struck"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
+          "voiceText": "कमा यन्क़ुसुल मिख़यतु इज़ा उद्ख़िलल बह्र।",
+          "en": {
+            "text": "Kamaa yanqusul-mikhyatu idhaa udkhilal-bahr.",
+            "voiceText": "Kamaa yanqusul mikhyatu idhaa udkhilal bahr."
           },
           "style": "reverent, clear classical Arabic at a natural pace, deep and powerful, not sung"
         },
         {
           "speaker": "narrator",
-          "text": "Mere khazane se bas utna kam hoga… jitna sui dubone se samundar.",
-          "voiceText": "मेरे ख़ज़ाने से बस उतना कम होगा… जितना सुई डुबोने से समुंदर।",
+          "text": "…jitni sui dubone se samundar mein.",
+          "voiceText": "…जितनी सुई डुबोने से समुंदर में।",
           "en": {
-            "text": "My treasure would lose no more than the sea loses to a needle."
+            "text": "…what a needle takes from the sea."
           },
-          "style": "slow, huge, awe-struck, the last word landing like a wave",
+          "style": "slow, huge, the last word landing like a wave",
           "pauseAfter": 0.25
         }
       ]
     },
     {
-      "id": "s6-haath",
+      "id": "s4-haath",
       "lines": [
         {
           "speaker": "narrator",
