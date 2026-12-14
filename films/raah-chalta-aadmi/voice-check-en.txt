@@ -1,23 +1,22 @@
 OK  s1-sikka#0           100%  script: This man came in only for a coin.
                          heard:  This man came in only for a coin.
-BAD s1-sikka#1            86%  script: Yet an angel mentioned him to Allah.
-                         heard:  Yet, an angel mentioned him.
-                         !! missing at end: 'tllh'
-BAD s2-majlis#0           95%  script: The Messenger of Allah, peace be upon him, said: angels search for such gatherings.
-                         heard:  to Allah. The messenger of Allah, peace be upon him, said, Angels search for such gatherings.
-                         !! extra at start: 'tllh'
-OK  s2-majlis#1           94%  script: Allah, who knows best, asked: what do My servants say?
-                         heard:  A law who knows best asked, What do my servants say?
+OK  s1-sikka#1           100%  script: Yet an angel mentioned him to Allah.
+                         heard:  Yet, an angel mentioned him to Allah.
+OK  s2-majlis#0          100%  script: The Messenger of Allah, peace be upon him, said: angels search for such gatherings.
+                         heard:  The messenger of Allah, peace be upon him, said angels search for such gatherings.
+OK  s2-majlis#1          100%  script: Allah, who knows best, asked: what do My servants say?
+                         heard:  Allah who knows best asked, What do my servants say?
 OK  s2-majlis#2           98%  script: The angels said: SubhanAllah… Allahu Akbar… Alhamdulillah.
                          heard:  The angel said, Subhanallah, Allahu Akbar, Alhamdulillah.
 OK  s2-majlis#3          100%  script: And Allah forgave them all.
                          heard:  And Allah forgave them all.
-BAD s3-ghair#0            92%  script: One angel said: one man wasn't one of them, he just came for a need.
-                         heard:  One angel said, one man wasn't one of them, he just came for a need. Allah said.
-                         !! extra at end: 'llhsd'
-BAD s3-ghair#1            83%  script: Allah said: Humul julasaa-u, laa yashqaa bihim jaleesuhum.
-                         heard:  humul julasa 'u la yashka bihim jaleesuhum.
-                         !! missing at start: 'llhsd'
+OK  s3-ghair#0           100%  script: One angel said: one man wasn't one of them, he just came for a need.
+                         heard:  One angel said, one man wasn't one of them, he just came for a need.
+BAD s3-ghair#1            19%  script: Allah said: Humul julasaa-u, laa yashqaa bihim jaleesuhum.
+                         heard:  Allah said, هم الجلساء لا يشكى بهم جليسهم
+                         !! extra at end: 'همالجلساءلايشكىبهمجليسهم'
+                         !! missing at end: 'hmljlslshqbhmjlshm'
+                         !! does not match the script (19%)
 OK  s3-ghair#2           100%  script: Whoever sits with them is never left in misery.
                          heard:  Whoever sits with them is never left in misery.
 OK  s3-ghair#3           100%  script: And you… will you say SubhanAllah today?
@@ -28,30 +27,11 @@ OK  outro-instagram#0    100%  script: Send this to a friend who feels unworthy.
                          heard:  Send this to a friend who feels unworthy.
 OK  outro-facebook#0     100%  script: Send this to a friend who feels unworthy.
                          heard:  Send this to a friend who feels unworthy.
-!! cut at 2.92s is inside speech
-!! cut at 6.839s is inside speech
-!! cut at 13.152s is inside speech
-!! cut at 18.149s is inside speech
-!! cut at 24.614s is inside speech
-!! cut at 38.84s is inside speech
-!! cut at 42.702s is inside speech
-!! cut at 46.296s is inside speech
-!! cut at 49.04s is inside speech
-!! cut at 51.536s is inside speech
+!! cut at 55.82s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 14 problem(s):
-  s1-sikka#1: missing at end: 'tllh'
-  s2-majlis#0: extra at start: 'tllh'
-  s3-ghair#0: extra at end: 'llhsd'
-  s3-ghair#1: missing at start: 'llhsd'
-  cut at 2.92s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 6.839s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 13.152s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 18.149s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 24.614s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 38.84s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 42.702s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 46.296s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 49.04s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 51.536s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 4 problem(s):
+  s3-ghair#1: extra at end: 'همالجلساءلايشكىبهمجليسهم'
+  s3-ghair#1: missing at end: 'hmljlslshqbhmjlshm'
+  s3-ghair#1: does not match the script (19%)
+  cut at 55.82s of the raw take is inside speech (half a word goes to the wrong line)
