@@ -110,9 +110,9 @@ const pathAt = (s: number): { p: V3; t: V3 } => {
 const DROP = 6; // the coin lands and spins on its edge
 const LUNGE = () => Math.min(44, LN("s1-sikka", 0) + 34); // his hand comes down on it
 const ROLL0 = () => LUNGE() + 12; // it squirts out and rolls away
-const GATE_F = () => LN("s1-sikka", 1, 4);
-const CEN_F = () => GATE_F() + 40;
-const SETTLE = () => CEN_F() + 24;
+const GATE_F = () => LN("s1-sikka", 1, 36); // "…ne Allah": through the gate
+const CEN_F = () => LN("s1-sikka", 1, 72); // "zikr": into the middle of the ring
+const SETTLE = () => Math.min(CEN_F() + 22, A("s2-majlis") - 6);
 const coinS = (f: number) => {
   if (f < ROLL0()) return 0;
   if (f < GATE_F()) return S_GATE * Math.pow(ck(f, ROLL0(), GATE_F()), 0.92);
@@ -180,6 +180,7 @@ const ToonCoin: React.FC<{ s: CoinState; P2: (v: V3) => { x: number; y: number; 
   const mark = rim(COIN_R * 0.38, 0.013, s.spin);
   const c = P2(add(s.c, scl(n, 0.013)));
   const pxR = c.pxPerM * COIN_R;
+  const gR = Math.min(pxR, 70);
   const INKC = "#1c1510";
   return (
     <g>
@@ -191,7 +192,7 @@ const ToonCoin: React.FC<{ s: CoinState; P2: (v: V3) => { x: number; y: number; 
       <ellipse cx={c.x - pxR * 0.25} cy={c.y - pxR * 0.3} rx={pxR * 0.22} ry={pxR * 0.1} fill="#fff6d0" opacity={0.75} transform={`rotate(-30 ${c.x - pxR * 0.25} ${c.y - pxR * 0.3})`} />
       {glint > 0 && (
         <g opacity={glint}>
-          <path d={`M${c.x + pxR * 0.4} ${c.y - pxR * 1.9} L${c.x + pxR * 0.55} ${c.y - pxR * 0.55} L${c.x + pxR * 1.9} ${c.y - pxR * 0.4} L${c.x + pxR * 0.55} ${c.y - pxR * 0.25} L${c.x + pxR * 0.4} ${c.y + pxR * 1.1} L${c.x + pxR * 0.25} ${c.y - pxR * 0.25} L${c.x - pxR * 1.1} ${c.y - pxR * 0.4} L${c.x + pxR * 0.25} ${c.y - pxR * 0.55} Z`} fill="#fffbe6" />
+          <path transform={`translate(${c.x + pxR * 0.4 - gR * 0.4} ${c.y - pxR * 0.4})`} d={`M${gR * 0.4} ${-gR * 1.5} L${gR * 0.55} ${-gR * 0.15} L${gR * 1.9} 0 L${gR * 0.55} ${gR * 0.15} L${gR * 0.4} ${gR * 1.5} L${gR * 0.25} ${gR * 0.15} L${-gR * 1.1} 0 L${gR * 0.25} ${-gR * 0.15} Z`} fill="#fffbe6" />
         </g>
       )}
     </g>
@@ -309,6 +310,7 @@ type Def = { a: number; cam: (f: number, k: number) => Shot; cast: (f: number) =
 const orbit = (c: V3, r: number, h: number, a: number): V3 => [c[0] + Math.cos(a) * r, h, c[2] + Math.sin(a) * r];
 const all = (f: number) => [hero(f), ...ring(f)];
 
+const OTS_OUT = 3.2, OTS_AIM = 3.6; // hand-over shot: how far in from the two mats, how high
 const SHOTS: () => Def[] = () => [
   // 1. HOOK: macro on the cobbles. The coin lands, spins on its edge in the low sun; behind it the rangrez rushes in
   //    and slaps his hand down: it squirts out and rolls straight at the lens; the camera backs away with it.
@@ -358,7 +360,7 @@ const SHOTS: () => Def[] = () => [
     a: A("s2-majlis"),
     cam: (f, k) => {
       const h = hero(f).at;
-      return { pos: add(h, [lerp(1.7, 1.35, k), lerp(1.8, 1.65, k), lerp(-0.45, -0.3, k)]), at: mixV(add(C, [0, 0.3, 0.3]), add(h, [-1.2, 1.0, 0.1]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.5), fov: 46 };
+      return { pos: add(h, [lerp(2.9, 2.55, k), lerp(2.15, 1.95, k), lerp(-0.85, -0.7, k)]), at: mixV(add(C, [0, 0.35, 0.2]), add(h, [-1.4, 0.9, 0.05]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.45), fov: 44 };
     },
     cast: (f) => all(f),
   },
@@ -385,7 +387,7 @@ const SHOTS: () => Def[] = () => [
   // 8. "forgave them all": the camera cranes up out of the ring into the neem leaves, the light turning to gold.
   {
     a: LN("s2-majlis", 3),
-    cam: (f, k) => ({ pos: add(C, [lerp(1.8, 0.6, k), lerp(1.3, 4.6, io(k)), lerp(1.5, 0.4, k)]), at: mixV(add(C, [0, 0.55, 0]), add(AANGAN_TREE, [1.6, 6.2, 1.4]), io(k)), fov: lerp(42, 48, k) }),
+    cam: (f, k) => ({ pos: orbit(C, lerp(3.7, 3.1, io(k)), lerp(2.3, 4.1, io(k)), 0.755 + lerp(-0.35, 0.3, k)), at: add(C, [0, lerp(0.55, 0.2, k), 0]), fov: lerp(44, 48, k) }),
     cast: (f) => all(f),
     gold: true,
   },
@@ -393,26 +395,26 @@ const SHOTS: () => Def[] = () => [
   //    one sitting with empty hands, watching the coin.
   {
     a: A("s3-ghair"),
-    cam: (f, k) => ({ pos: orbit(C, lerp(3.7, 2.45, io(k)), lerp(1.7, 1.2, k), lerp(PI - 1.0, PI + 0.2, io(k))), at: mixV(add(C, [0, 0.5, 0]), HEAD(hero(f), HGT.rangrez), io(k)), fov: lerp(42, 30, io(k)) }),
+    cam: (f, k) => ({ pos: orbit(C, lerp(3.6, 1.15, io(k)), lerp(2.3, 1.25, io(k)), lerp(PI - 0.6, PI + 0.2, io(k))), at: mixV(add(C, [0, 0.5, 0]), HEAD(hero(f), HGT.rangrez), io(k)), fov: lerp(42, 32, io(k)) }),
     cast: (f) => all(f),
     gold: true,
   },
   // 10. (the gold card covers the frame) same framing held, drifting
   {
     a: LN("s3-ghair", 1),
-    cam: (f, k) => ({ pos: orbit(C, 2.45, 1.2, PI + 0.2 + 0.08 * k), at: HEAD(hero(f), HGT.rangrez), fov: 30 }),
+    cam: (f, k) => ({ pos: orbit(C, 1.15, 1.25, PI + 0.2 + 0.08 * k), at: HEAD(hero(f), HGT.rangrez), fov: 32 }),
     cast: (f) => all(f),
     gold: true,
     noDip: true,
   },
-  // 11. Low across the ring on the two of them: the old man reaches into the middle, picks the coin up and, smiling,
+  // 11. From above the middle of the ring, looking down on the two of them: the old man reaches into the middle, picks the coin up and, smiling,
   //     puts it in the rangrez's hand. He smiles back.
   {
     a: LN("s3-ghair", 2),
     cam: (f, k) => {
       const m = mixV(SEAT(0), SEAT(1), 0.5);
       const dir = nrm(sub(C, m));
-      return { pos: add(add(m, scl(dir, lerp(2.05, 1.85, k))), [-dir[2] * 0.25 * (1 - k), lerp(0.98, 0.9, k), dir[0] * 0.25 * (1 - k)]), at: add(m, [0, 0.72, 0]), fov: 38 };
+      return { pos: add(m, add(scl(dir, lerp(OTS_OUT, OTS_OUT - 0.2, k)), [0, lerp(OTS_AIM, OTS_AIM - 0.3, k), 0])), at: add(m, add(scl(dir, 0.35), [0, 0.62, 0])), fov: 46 };
     },
     cast: (f) => all(f),
     gold: true,
@@ -423,7 +425,7 @@ const SHOTS: () => Def[] = () => [
     a: LN("s3-ghair", 3),
     cam: (f, k) => {
       const up = ik(f, LN("s3-ghair", 3, 50), B("s3-ghair") + 150);
-      return { pos: add(orbit(C, lerp(2.6, 3.2, k), lerp(0.95, 1.1, k), PI + 0.02), [lerp(0, 2.5, up), lerp(0, 9.5, up), lerp(0, 5.5, up)]), at: mixV(add(GATE, [0.2, 1.0, 0]), [8, 2.5, -14], io(up) * 0.85), fov: lerp(36, 46, up) };
+      return { pos: add(orbit(C, lerp(2.9, 3.3, k), lerp(1.2, 1.3, k), PI + 0.02), [lerp(0, 2.5, up), lerp(0, 9.5, up), lerp(0, 5.5, up)]), at: mixV(add(GATE, [0.2, 1.0, 0]), [8, 2.5, -14], io(up) * 0.85), fov: lerp(36, 46, up) };
     },
     cast: (f) => [...all(f), ...gatePass(f)],
     gold: true,
@@ -460,11 +462,13 @@ const DHIKR = [
   { ar: "اللَّهُ أَكْبَرُ", ro: "Allahu Akbar", m: { ur: "Allah sabse bada hai", en: "Allah is the Greatest" } },
   { ar: "الْحَمْدُ لِلَّهِ", ro: "Alhamdulillah", m: { ur: "Saari taareef Allah ki hai", en: "All praise is for Allah" } },
 ];
-const DK = [0, 0.34, 0.66, 1];
-const dhikrAt = (f: number) => {
-  const a = LN("s2-majlis", 2), n = LEN("s2-majlis", 2);
+// word starts inside s2-majlis#2 in seconds (public/voice/<id>/timing.json words): SubhanAllah, Allahu Akbar,
+// Alhamdulillah, end. English: its own word times mapped onto the Urdu clock (stretched linearly between line starts).
+const DK: Record<Lang, number[]> = { ur: [1.26, 2.82, 4.24, 5.3], en: [1.51, 3.0, 4.3, 5.3] };
+const dhikrAt = (f: number, lang: Lang = "ur") => {
+  const a = LN("s2-majlis", 2), n = LEN("s2-majlis", 2), d = DK[lang] ?? DK.ur;
   for (let i = 0; i < 3; i++) {
-    const f0 = a + DK[i] * n - 4, f1 = a + DK[i + 1] * n - 4;
+    const f0 = a + Math.min(d[i] * FPS, n) - 5, f1 = i === 2 ? LN("s2-majlis", 3) - 2 : a + d[i + 1] * FPS - 5;
     if (f >= f0 && f < f1) return { i, k: ck(f, f0, f1), f0, f1 };
   }
   return null;
@@ -474,10 +478,10 @@ const DhikrLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const a = LN("s2-majlis", 2) - 6, b = LN("s2-majlis", 3) + 2;
   if (f < a || f >= b) return null;
   const veil = Math.min(ck(f, a, a + 10), 1 - ck(f, b - 10, b));
-  const d = dhikrAt(f);
+  const d = dhikrAt(f, lang);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ backdropFilter: `blur(${14 * veil}px)`, WebkitBackdropFilter: `blur(${14 * veil}px)`, background: `radial-gradient(circle at 50% 46%, rgba(40,24,8,${0.18 * veil}) 0%, rgba(20,12,4,${0.55 * veil}) 100%)` }} />
+      <AbsoluteFill style={{ backdropFilter: `blur(${14 * veil}px)`, WebkitBackdropFilter: `blur(${14 * veil}px)`, background: `radial-gradient(circle at 50% 46%, rgba(30,18,6,${0.42 * veil}) 0%, rgba(14,8,2,${0.72 * veil}) 100%)` }} />
       {d && (() => {
         const w = DHIKR[d.i];
         const inK = io(ck(d.k, 0, 0.18));
@@ -491,10 +495,10 @@ const DhikrLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
               const r = 260 + 120 * d.k + (j % 3) * 30;
               return <div key={j} style={{ position: "absolute", left: W / 2 + Math.cos(ang) * r - 5, top: HH * 0.45 + Math.sin(ang) * r * 0.7 - 5, width: 10, height: 10, borderRadius: 10, background: "#ffe6a0", boxShadow: "0 0 14px #ffc860", opacity: 0.4 + 0.4 * Math.sin(j + f / 6) }} />;
             })}
-            <div style={{ transform: `scale(${sc})`, textAlign: "center", marginTop: -120 }}>
+            <div style={{ transform: `scale(${sc})`, textAlign: "center", marginTop: -120, padding: "10px 56px 40px", borderRadius: 48, background: "radial-gradient(ellipse at 50% 50%, rgba(16,9,2,0.62) 0%, rgba(16,9,2,0.35) 70%, rgba(16,9,2,0) 100%)" }}>
               <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 200, lineHeight: 1.5, direction: "rtl", color: "#ffe39a", textShadow: "0 4px 0 #6a3a08, 0 0 40px rgba(255,190,80,0.75), 0 0 90px rgba(255,160,40,0.45)" }}>{w.ar}</div>
-              <div style={{ ...textStyle(96), marginTop: -20 }}>{w.ro}</div>
-              <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 700, fontSize: 40, color: "#fff4dc", marginTop: 14, textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{tr(lang, w.m)}</div>
+              <div style={{ ...textStyle(112), marginTop: -20 }}>{w.ro}</div>
+              <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 48, color: "#fff4dc", marginTop: 14, textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{tr(lang, w.m)}</div>
             </div>
           </AbsoluteFill>
         );
@@ -542,11 +546,11 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         <Shafts3D
           beams={[0, 1, 2, 3].map((i) => ({ from: add(AANGAN_TREE, [2.2 + i * 0.7, 7.5, 1.2 + i * 0.5]), to: add(C, [0.8 - i * 0.6, 0, 0.6 - i * 0.4]), r: 0.35 + 0.12 * i }))}
           color="#ffe2a0"
-          opacity={0.05 + 0.05 * g}
+          opacity={0.035 + 0.02 * g}
         />
       )}
       <Dust3D c={[shot.at[0], 1.2, shot.at[2]]} t={t} r={inside ? 5 : 8} n={inside ? 90 : 60} size={0.02} color="#fff0c8" />
-      <PostFX focus={shot.at} range={lerp(shotIdx(f) === 0 ? 1.8 : 16, 0.6, blur)} bloom={0.32 + 0.25 * g} saturation={0.2} contrast={0.1} brightness={0.02 + 0.04 * g} />
+      <PostFX focus={shot.at} range={lerp(shotIdx(f) === 0 ? 1.8 : 16, 0.6, blur)} bloom={0.3 + 0.12 * g} saturation={0.2} contrast={0.1} brightness={0.02 + 0.04 * g} />
     </>
   );
 };
