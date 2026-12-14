@@ -1,0 +1,37 @@
+OK  s1-bojh#0             86%  script: Hamid lifts hundred-kilo sacks all day.
+                         heard:  Hamid lifts 100 kilo sacks all day.
+OK  s1-bojh#1            100%  script: But the heaviest thing he carried… weighed nothing.
+                         heard:  but the heaviest thing he carried weighed nothing.
+OK  s2-masjid#0           83%  script: People sit in dhikr for hours.
+                         heard:  People sit in Vicar for hours.
+OK  s2-masjid#1          100%  script: Hamid has no time.
+                         heard:  Hamid has no time.
+OK  s2-masjid#2          100%  script: Only, as he lifts each sack… his lips move.
+                         heard:  Only, as he lifts each sack, his lips move.
+BAD s3-hadith#0           42%  script: The Hadith says: Kalimataani khafeefataani alal-lisaan, thaqeelataani fil-meezaan.
+                         heard:  The Hadith says The second word is another light word on the tongue Another heavy word on the scale
+                         !! extra at end: 'gnthrhvwrdnthscl'
+                         !! missing at end: 'flmzn'
+                         !! does not match the script (42%)
+OK  s3-hadith#1          100%  script: Two phrases… light on the tongue, heavy on the scale, beloved to the Most Merciful.
+                         heard:  two phrases, light on the tongue, heavy on the scale, beloved to the most merciful.
+BAD s4-tarazu#0            0%  script: SubhanAllahi wa bihamdihi… SubhanAllahil Azeem.
+                         heard:  سبحان الله و بحمده سبحان الله العظيم
+                         !! does not match the script (0%)
+OK  s4-tarazu#1          100%  script: A lifetime of sacks on one side… two phrases on the other.
+                         heard:  A lifetime of sacks on one side, two phrases on the other.
+OK  s4-tarazu#2          100%  script: And you… how many times today?
+                         heard:  And you, how many times today?
+OK  outro-youtube#0      100%  script: Send this to the friend who says 'I have no time.'
+                         heard:  Send this to the friend who says, I have no time.
+OK  outro-instagram#0    100%  script: Send this to the friend who says 'I have no time.'
+                         heard:  Send this to the friend who says I have no time.
+OK  outro-facebook#0     100%  script: Send this to the friend who says 'I have no time.'
+                         heard:  Send this to the friend who says, I have no time.
+
+salawat: script 0x, heard 0x
+RESULT: 4 problem(s):
+  s3-hadith#0: extra at end: 'gnthrhvwrdnthscl'
+  s3-hadith#0: missing at end: 'flmzn'
+  s3-hadith#0: does not match the script (42%)
+  s4-tarazu#0: does not match the script (0%)
