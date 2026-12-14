@@ -1,0 +1,41 @@
+OK  s1-boond#0           100%  script: A drop on a needle… and Allah's treasure.
+                         heard:  A drop on a needle and Allah's treasure.
+OK  s1-boond#1           100%  script: His children slept hungry. Karim raised his hands… and stopped.
+                         heard:  his children slept hungry. Karim raised his hands and stopped.
+OK  s1-boond#2           100%  script: How could he ask so much?
+                         heard:  How could he ask so much?
+BAD s2-ibaadi#0           78%  script: Allah says: Yaa ibaadee…
+                         heard:  Allah says, Ya Ibadih, O my God.
+                         !! extra at end: 'hmgd'
+OK  s2-ibaadi#1          100%  script: O My servants… ask Me for food, I will feed you.
+                         heard:  My servants, ask me for food, I will feed you.
+OK  s3-samundar#0        100%  script: If all humans and jinn asked in one place… and I gave everyone…
+                         heard:  If all humans and jinn asked in one place, and I gave everyone...
+OK  s3-samundar#1        100%  script: …it would take from My treasure only…
+                         heard:  It would take from my treasure only.
+BAD s3-samundar#2         79%  script: Kamaa yanqusul mikhyatu idhaa udkhilal bahr.
+                         heard:  Miqyatu, idha udkhila al -bahar.
+                         !! missing at start: 'kmnqslmkh'
+OK  s3-samundar#3        100%  script: …what a needle takes from the sea.
+                         heard:  What a needle takes from the sea.
+OK  s4-haath#0           100%  script: Karim raised his hands again… fully.
+                         heard:  Karim raised his hands again, fully.
+OK  s4-haath#1           100%  script: And you… what will you ask today?
+                         heard:  And you, what will you ask today?
+OK  outro-youtube#0      100%  script: Subscribe for more stories like this.
+                         heard:  Subscribe for more stories like this.
+OK  outro-instagram#0    100%  script: Send this to a friend who's shy to ask.
+                         heard:  Send this to a friend who's shy to ask.
+OK  outro-facebook#0     100%  script: Share with your family, and follow us.
+                         heard:  Share with your family and follow us.
+!! cut at 19.68s is inside speech
+!! cut at 37.64s is inside speech
+!! cut at 52.7s is inside speech
+
+salawat: script 0x, heard 0x
+RESULT: 5 problem(s):
+  s2-ibaadi#0: extra at end: 'hmgd'
+  s3-samundar#2: missing at start: 'kmnqslmkh'
+  cut at 19.68s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 37.64s of the raw take is inside speech (half a word goes to the wrong line)
+  cut at 52.7s of the raw take is inside speech (half a word goes to the wrong line)
