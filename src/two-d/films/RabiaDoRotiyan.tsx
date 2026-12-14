@@ -525,8 +525,8 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => {
         maxWidth={980}
       />
       <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
-        <div style={{ ...thumbText(lang === "en" ? 118 : 150, "#ffffff", 16), whiteSpace: "nowrap" }}>{lang === "en" ? "Why send back" : "18 rotiyan"}</div>
-        <div style={{ ...thumbText(lang === "en" ? 140 : 150, "#ffd83a", 20), marginTop: 10, whiteSpace: "nowrap" }}>{lang === "en" ? "18 loaves?" : "wapas kyun?"}</div>
+        <div style={{ ...thumbText(lang === "en" ? 96 : 116, "#ffffff", 14), whiteSpace: "nowrap" }}>{lang === "en" ? "Why send back" : "18 rotiyan"}</div>
+        <div style={{ ...thumbText(lang === "en" ? 124 : 112, "#ffd83a", 18), marginTop: 10, whiteSpace: "nowrap" }}>{lang === "en" ? "18 loaves?" : "wapas kyun?"}</div>
       </div>
     </AbsoluteFill>
   );
@@ -534,9 +534,9 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => {
 /** 2: the tray going back at the door on top, the 20 rotis on the cloth below (owner's high-CTR model). */
 const ThumbSplit: React.FC<{ lang: Lang }> = ({ lang }) => (
   <HighCtrThumb
-    top={<ThumbFrame f={T("s1-hook", 0.58)} so={sh([1.42, 1.5, -1.05], [0.92, 1.18, -3.5], 34)} />}
-    bottom={<ThumbFrame f={B("s6-tilawat") - 2} so={sh([TRAY_DASTAR[0] + 0.02, 0.95, TRAY_DASTAR[2] + 0.62], TRAY_DASTAR, 40)} />}
-    topShift={-560}
+    top={<ThumbFrame f={T("s1-hook", 0.58)} so={sh([1.3, 1.55, -0.3], [1.0, 1.2, -3.5], 40)} />}
+    bottom={<ThumbFrame f={A("s9-sawaal") + 24} so={sh([TRAY_DASTAR[0] + 0.02, 0.95, TRAY_DASTAR[2] + 0.62], TRAY_DASTAR, 40)} />}
+    topShift={-400}
     bottomShift={-520}
     label={lang === "en" ? "ONLY 2 IN THE HOUSE" : "GHAR MEIN SIRF 2"}
     lines={lang === "en" ? ["18 SENT BACK,", "20 KEPT. WHY?"] : ["18 WAPAS,", "20 RAKH LI. KYUN?"]}
