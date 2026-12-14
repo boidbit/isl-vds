@@ -1,47 +1,25 @@
-OK  s1-hook#0             93%  script: The guests were hungry… so why did she send back 18 loaves?
+OK  kahani#0              93%  script: The guests were hungry… so why did she send back 18 loaves?
                          heard:  The guests were hungry, so why did she send back eighteen loaves?
-OK  s2-do-rotiyan#0       98%  script: A little earlier… a pious woman had only 2 loaves at home. A beggar came, and she gave him both.
-                         heard:  A little earlier, a pious woman had only two loaves at home. A beggar came, and she gave him both.
-OK  s3-thaal-18#0         93%  script: Then a maid brought a tray. She counted… 18. She sent it back.
-                         heard:  Then, a maid brought a tray. She counted. Eighteen. She sent it back.
-OK  s4-thaal-20#0         90%  script: The maid came again… now 20. She kept them.
+OK  kahani#1              97%  script: A pious woman had only 2 loaves at home. A beggar came, and she gave him both.
+                         heard:  A pious woman had only two loaves at home. A beggar came, and she gave him both.
+OK  kahani#2              92%  script: A maid brought a tray. She counted… 18. She sent it back.
+                         heard:  A maid brought a tray. She counted. Eighteen. She sent it back.
+OK  kahani#3              90%  script: The maid came again… now 20. She kept them.
                          heard:  The maid came again, now twenty. She kept them.
-OK  s5-waada#0            96%  script: She said: I gave 2 loaves for Allah. Allah has promised:
+OK  kahani#4              96%  script: She said: I gave 2 loaves for Allah. Allah has promised:
                          heard:  She said, I gave two loaves for Allah, Allah has promised.
-BAD s7-das-guna#0         83%  script: One good deed, ten times over… 2 become 20.
-                         heard:  One good deed, ten times over. Two become twenty.
-                         !! extra at end: 'twnt'
-OK  s8-raaz#0             86%  script: And 18? The maid had kept 2 for herself.
+OK  kahani#6              86%  script: And 18? The maid had kept 2 for herself.
                          heard:  And eighteen, the maid, had kept two for herself.
-BAD s9-sawaal#0           61%  script: And you… still give when money's tight?
-                         heard:  And you, still give when money's tight? Subscribe for more stories of trust in Allah.
-                         !! extra at end: 'sbscrbfrmrstrsftrstnllh'
-                         !! does not match the script (61%)
-BAD outro-youtube#0       31%  script: Subscribe for more stories of trust in Allah.
-                         heard:  Send this to a friend who stopped giving in hard times.
-                         !! extra at start: 'sndthst'
-                         !! missing at start: 'sbscrb'
-                         !! extra at end: 'ppdgvngnhrdtms'
-                         !! missing at end: 'rsftrstnllh'
-                         !! does not match the script (31%)
-BAD outro-instagram#0     29%  script: Send this to a friend who stopped giving in hard times… and follow.
-                         heard:  and follow.
-                         !! missing at start: 'sndthstfrndwhstppdgvngnhrdtms'
-                         !! does not match the script (29%)
+OK  kahani#7             100%  script: And you… still give when money's tight?
+                         heard:  And you, still give when money's tight?
+OK  outro-youtube#0      100%  script: Subscribe for more stories of trust in Allah.
+                         heard:  Subscribe for more stories of trust in Allah.
+OK  outro-instagram#0    100%  script: Send this to a friend who stopped giving in hard times… and follow.
+                         heard:  Send this to a friend who stopped giving in hard times, and follow.
 OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
                          heard:  Share it with your family and follow the page.
 !! cut at 40.34s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 11 problem(s):
-  s7-das-guna#0: extra at end: 'twnt'
-  s9-sawaal#0: extra at end: 'sbscrbfrmrstrsftrstnllh'
-  s9-sawaal#0: does not match the script (61%)
-  outro-youtube#0: extra at start: 'sndthst'
-  outro-youtube#0: missing at start: 'sbscrb'
-  outro-youtube#0: extra at end: 'ppdgvngnhrdtms'
-  outro-youtube#0: missing at end: 'rsftrstnllh'
-  outro-youtube#0: does not match the script (31%)
-  outro-instagram#0: missing at start: 'sndthstfrndwhstppdgvngnhrdtms'
-  outro-instagram#0: does not match the script (29%)
+RESULT: 1 problem(s):
   cut at 40.34s of the raw take is inside speech (half a word goes to the wrong line)

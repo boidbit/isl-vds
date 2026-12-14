@@ -1,28 +1,23 @@
-OK  s1-hook#0             85%  script: मेहमान भूखे थे… फिर भी उसने अठारह रोटियाँ वापस क्यों कीं?
-                         heard:  महमान भूके थे फिर भी उसने अथारा रोथियां वापस क्यो किएं?
-OK  s2-do-rotiyan#0       97%  script: थोड़ी देर पहले… एक नेक औरत के घर सिर्फ़ दो रोटियाँ थीं। फ़क़ीर आया, तो दोनों दे दीं।
-                         heard:  तोड़ी दिर पहले, एक नेक औरत के घर सिर्फ दो रोटियां थी। फकीर आया तो दोनो देदी।
-OK  s3-thaal-18#0         91%  script: फिर नौकरानी थाल लाई। उसने गिनीं… अठारह। रोटियाँ वापस कर दीं।
+OK  kahani#0              85%  script: मेहमान भूखे थे… फिर भी उसने अठारह रोटियाँ वापस क्यों कीं?
+                         heard:  महमान भुके थे फिर भी उसने अथारा रोथियां वापस क्यो किएं?
+OK  kahani#1              94%  script: थोड़ी देर पहले… एक नेक औरत के घर सिर्फ़ दो रोटियाँ थीं। फ़क़ीर आया, तो दोनों दे दीं।
+                         heard:  तोड़ी दिर पहले एक नेक औरत के घर सिर्फ दो रोटियां थी। पकीर आया तो दोनो देदी।
+OK  kahani#2              91%  script: फिर नौकरानी थाल लाई। उसने गिनीं… अठारह। रोटियाँ वापस कर दीं।
                          heard:  फेर नौकरानी थाल लाई, उसने गिनी अथारा रोटियां वाबस कर दी।
-OK  s4-thaal-20#0         88%  script: नौकरानी फिर आई… अब बीस। उसने रख लीं।
-                         heard:  नौकरानी फेर आई अब 20 उसने रकली।
-OK  s5-waada#0            96%  script: उसने कहा: दो रोटियाँ अल्लाह के लिए दी थीं। अल्लाह का वादा है:
+OK  kahani#3              88%  script: नौकरानी फिर आई… अब बीस। उसने रख लीं।
+                         heard:  नौकरानी फिर आई अब 20 उसने रकली।
+OK  kahani#4              96%  script: उसने कहा: दो रोटियाँ अल्लाह के लिए दी थीं। अल्लाह का वादा है:
                          heard:  उसने कहा, दो रोटियां अल्ला के लिए दी थी, अल्ला का वादा है।
-OK  s7-das-guna#0         85%  script: एक नेकी का दस गुना… दो की बीस।
-                         heard:  एक नेकी का दस कुना दो की भीस
-BAD s8-raaz#0             82%  script: और अठारह इसलिए आई, क्योंकि नौकरानी ने दो अपने लिए रख ली थीं।
-                         heard:  एक और अथारा इसले आइ ही क्योकि नौकरानी ने दो अपने लिए रखनी थी
-                         !! 0.55s of sound after the last word (stray half word?)
-OK  s9-sawaal#0          100%  script: और आप… तंगी में भी देते हैं?
+OK  kahani#6              82%  script: और अठारह इसलिए आई, क्योंकि नौकरानी ने दो अपने लिए रख ली थीं।
+                         heard:  एक और अथारा इसले आइइं, क्योकि नौकरानी ने दो अपने लिए रखनी थी।
+OK  kahani#7             100%  script: और आप… तंगी में भी देते हैं?
                          heard:  और आप तंगी में भी देते हैं।
 OK  outro-youtube#0       98%  script: ऐसी यक़ीन वाली कहानियों के लिए सब्सक्राइब करें।
                          heard:  ऐसी यक्लीन वाली कहानियों के लिए सब्सक्राइब करें।
-BAD outro-instagram#0     90%  script: जो दोस्त तंगी में देना छोड़ रहा है… उसे ये रील भेजिए, और फ़ॉलो करें।
-                         heard:  जो दोस्त तंगी में देना छोड़ रहा है, उसे ये रिल भेजिये। और फॉलो करें गर्वालों।
-                         !! extra at end: 'गरवल'
-BAD outro-facebook#0      80%  script: घर वालों के साथ शेयर करें, और पेज फ़ॉलो करें।
-                         heard:  के साज शैर करें और पेज फोलो करें.
-                         !! missing at start: 'घरवल'
+OK  outro-instagram#0     93%  script: जो दोस्त तंगी में देना छोड़ रहा है… उसे ये रील भेजिए, और फ़ॉलो करें।
+                         heard:  जो दोस्त तंगी में देना छोर रहा है, उसे ये रील भेजिये। और फोलो करें।
+OK  outro-facebook#0      92%  script: घर वालों के साथ शेयर करें, और पेज फ़ॉलो करें।
+                         heard:  घर्वालों के साज शैर करें और पेज फोलो करें.
 !! cut at 6.792s is inside speech
 !! cut at 39.154s is inside speech
 !! cut at 47.04s is inside speech
@@ -30,10 +25,7 @@ BAD outro-facebook#0      80%  script: घर वालों के साथ �
 !! cut at 61.94s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 8 problem(s):
-  s8-raaz#0: 0.55s of sound after the last word (stray half word?)
-  outro-instagram#0: extra at end: 'गरवल'
-  outro-facebook#0: missing at start: 'घरवल'
+RESULT: 5 problem(s):
   cut at 6.792s of the raw take is inside speech (half a word goes to the wrong line)
   cut at 39.154s of the raw take is inside speech (half a word goes to the wrong line)
   cut at 47.04s of the raw take is inside speech (half a word goes to the wrong line)
