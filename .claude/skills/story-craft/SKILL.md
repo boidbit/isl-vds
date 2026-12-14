@@ -1,6 +1,6 @@
 ---
 name: story-craft
-description: Use for every new film BEFORE film.json, when the owner asks for a story suggestion ("suggest karo", "agli kahani do", "next Short kya banayein"), gives only a topic / rough idea / Hadith number, a GPT-written script, or says the story feels flat ("jaan nahi hai", "engaging banao"). Turns a source into an engaging Short story (hook with an open question, structure, the heart character, reveal, ending on the source's own words) and scores it before any code. Also has a list of good story Hadith.
+description: Use for every new film BEFORE film.json, when the owner asks for a story suggestion ("suggest karo", "agli kahani do", "next Short kya banayein"), gives only a topic / rough idea / Hadith number, a GPT-written script, or says the story feels flat ("jaan nahi hai", "engaging banao"). Turns a source into an engaging Short story (hook with an open question, structure, the heart character, reveal, ending on the source's own words) and scores it before any code, plus the share test (0b: owner 2026-12-14, from real Instagram numbers; Claude fills it, the owner only confirms). Also has a list of good story Hadith.
 ---
 
 # Story craft: tell it, don't report it
@@ -14,12 +14,40 @@ The owner does not give Hadith numbers. You choose:
 1. `ls films/` = stories already made; skip them and anything with the same lesson as the last 2 films.
 2. Offer **3 picks** from the ideas list below (or a new one you found with `npm run hadith -- search "<english
    words>"`), each different in feeling (e.g. mystery / mercy / courage) and in place/look from the last films:
-   `**Title**` (Roman Urdu) - hook line for the first 3 s - one-line story - reference - place + look.
-   Mark your favourite with "(meri pasand)". Ask one question: "Kaunsi banayein? 1, 2 ya 3".
+   `**Title**` (Roman Urdu) - hook line for the first 3 s - one-line story - reference - place + look - **the 4
+   share-test answers, filled in by you, + score /8** (section 0b; the owner only confirms, never fills them).
+   Mark your favourite with "(meri pasand)": the best share score, a tie goes to the stronger first frame. Ask one
+   question: "Kaunsi banayein? 1, 2 ya 3".
 3. If the owner says "tum hi chuno" / "koi bhi", take your favourite and start `new-film` at once.
 4. Owner gives only a topic ("cheel wali kahani", "qarz wali"): find the reference with
    `npm run hadith -- search "<english words>"` (Bukhari + Muslim), confirm the text is that story, go on.
 After a film is made, delete its row from the ideas list (and add 1-2 new good ones you found on the way).
+
+## 0b. Share test (owner, 2026-12-14): shares decide reach
+Instagram weighs reach by skip rate first, then share rate (likes, saves, comments after). Our first 4 reels
+(`films/REELS-LOG.md`): the two that went far had share rates of **4.3% and 6.7%**, the two that stayed small
+**0.6-0.8%**; likes and skips did not separate them (ek-dubki was skipped less than register-aur-parchi and still
+stayed small). People share a reel to send someone good news they can act on. Answer these 4 yourself for every pick
+and every script (owner, 2026-12-14: "khud bharo, main bas confirmation dunga"), 0-2 each:
+1. **Dard + kisko bhejenge:** a common pain of the viewer (gunahon se mayoosi, dua qubool nahi hoti, rizq ki tangi,
+   koi apna bimaar) and the one person he will send it to: "us dost ko jo …". 0 = "apno ko" / "sabko" / no pain.
+2. **Chaabi:** one thing the viewer can do today in ~5 s (kalima, Astaghfirullah, one call to a sick relative, ₹10
+   sadqa) that the story ties to the reward. Information (a number, a scene of the Akhirah) is not a key.
+3. **Aam aadmi hero:** one ordinary lead the viewer can stand in for (a sinner, a naanbai, a mother, a farmer).
+   0 = two mirrored leads, or a lead nobody wants to be (a jahannami, a villain).
+4. **Raaz → twist at the end, umeed at the end:** the hook question is answered only in the last ~10-15 s, with a
+   twist; the first frame shows the mystery or the person, never fire / Jahannam glow / a red sky; the story ends on
+   good news (bishaarat), not a warning.
+Below 6/8 or any 0: rewrite or do not offer it. Show the 4 answers + score with each pick (step 0) and the script.
+What the numbers showed (in-sample: confirm with every new reel in `films/REELS-LOG.md`, fix this test if one breaks it):
+- register-aur-parchi 378K, share 6.7% (8/8): mayoosi → kalima → an ordinary sinner → "bhaari kya nikla?" answered last.
+- istighfar-wala-naanbai 85K, share 4.3% (8/8): dua qubool nahi → Astaghfirullah → a baker → "asal mein kaun tha?" last.
+- jannat-ka-aakhri-aadmi 5.2K, share 0.8% (2/8): opened on the red Jahannam glow (skip 48.5%, our worst), the lead comes
+  out of Jahannam, the payoff is information (10×), "apno ko bhejiye".
+- ek-dubki 3.4K, share 0.6% (2/8): two mirrored leads, the loop closes at the half, no key; a Jahannam dip "dukhi dost ko".
+Checked and NOT the reason: the gold Arabic card cover (ek-dubki had one too; 82-87% of views come from the Reels tab,
+which plays from frame 0, the cover is seen only on the profile/Explore; a card helps when the words are known by
+heart, like the kalima), and the "dost ko bhejiye" caption (all 4 had it). Comments were ~0% on all 4.
 
 ## 1. Read the whole source, not a summary
 Get the full text first: `npm run hadith -- <bukhari|muslim|abudawud|tirmidhi|nasai|ibnmajah> <number> --film <id>`
@@ -45,6 +73,8 @@ The viewer must want an answer the video gives only near the end. Three kinds th
 - **An upside-down result**: "Lakdi mein hazaar dinar?" / "Ek billi… aur jahannam?"
 - **A hidden thing**: a shadow passes, cut, the thing is gone.
 Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the reference.
+**First frame** (the Reels tab plays from frame 0): the mystery or the person, never fire, Jahannam glow or a red sky
+(jannat-ka-aakhri-aadmi opened on the red glow: 48.5% skipped, our worst; section 0b).
 
 ## 3. Pick a structure (vary it from the last films)
 - **Flash-forward**: show the most curious moment, then "Kahani shuru hoti hai…" (samundar-mein-1000-dinar).
@@ -82,6 +112,8 @@ not spoken), then the signature question.
 - Never "like/subscribe", never shaming or a fatwa tone; heart-touching, not preachy.
 - Same look every film: end-card chime, last shot held on the main face or the clue in warm light, the question
   in the normal captions. The same question is the 💬 line in the description.
+- Data (0b): comments stay ~0% on every reel, so the question is identity, not reach; reach comes from the send
+  reason in the platform ending, aimed at the person named in share-test question 1.
 
 Then the platform ending (~4 s, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
 story's problem (who would this help? "jo dost … pareshan hai, use bhejiye"), one per YouTube / Instagram / Facebook.
@@ -108,7 +140,8 @@ gap, from the source's meaning; do not invent dialogue that is not in the source
 | Heart | nobody to feel for | feelings told | we live it with one person |
 | Twist / reveal | none | told | shown (replay, cut, close-up) |
 | Ending | invented moral | source paraphrased | source's own words + end line |
-Below 8: rewrite before film.json. Tell the owner the score in one line.
+Below 8: rewrite before film.json. Plus the share test (0b): below 6/8 or any 0 = rewrite. Tell the owner both
+scores in one line ("Story 9/10 · Share 8/8").
 
 ## 7. Example: before / after (Sahih al-Bukhari 439)
 - **Before (GPT):** "Ek qabeele ki ladki ki laal patti gum ho gayi. Logon ne ek aurat par ilzaam lagaya. Phir patti
@@ -134,8 +167,12 @@ Say clearly which parts are tasawwur.
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms)
 Before offering any idea, list `films/` on ALL branches (`git ls-tree -d --name-only <branch> films/`) and grep their
 references: on 2026-12-06 three "new" picks had already been made on other branches. Remove a row once its film exists.
-| Idea | Reference | Hook / twist | Care |
-|---|---|---|---|
-| Masjid ki safai wali | Bukhari 458 | a poor woman who swept the masjid dies at night, buried without telling anyone; next morning one question: "Why did you not tell me? Show me her grave." | Prophet ﷺ never shown; his words only by the narrator |
-| Kaanton wali daali | Bukhari 652 | everyone steps around a thorny branch; one man moves it and is forgiven | short (30-40 s) (issue "idea: Kaanton Wali Daali") |
-| Sheher ke kinare se daudta aadmi | Quran, Yaseen 36:13-27 | a man runs from the far end of the city: "Ae meri qaum!"; killed (shadow), his last words "Kaash meri qaum jaanti…" | the messengers are never shown, only the townspeople's faces |
+A number may carry a letter (`Muslim 2984a`): grep the bare number. Made already (skip): raaste-ka-musafir (Muslim
+2567), registan-ka-oont (Muslim 2747). Old-style renders from November, only on old branches (releases exist):
+baadal-aur-baagh-ka-raaz (Muslim 2984a), qarz-maaf-karne-wala-tajir (Bukhari 2078), do-khazane,
+jo-aaj-bhi-dhans-raha-hai: remake only if the owner says it never went on Instagram.
+| Idea | Reference | Hook / twist | Share test (0b, by Claude) | Care |
+|---|---|---|---|---|
+| Main bimaar tha | Muslim 2569 | Qayamat: "Ae Aadam ke bete, main bimaar tha, tum mujhe dekhne nahi aaye." His reply: "Ae mere Rab, main aapko kaise dekhta, aap to saare jahaanon ke Rab hain?" Last: "Mera falan banda bimaar tha… tum uske paas jaate, to mujhe uske paas paate." | 8/8: a sick, lonely relative → family group + the sick friend ("Allah tumhare paas hai") · one call today · every viewer ("Aadam ka beta") · Allah's answer last | Allah never shown, no light or figure for Him, His words by the narrator; the man may have his own voice (his reply is in the Hadith); the sick part whole, food + drink in one narrator line after the twist (a mirrored half lost viewers in ek-dubki); Qiyamat only briefly and in a new look (register, muflis, jannat used the plain) |
+| Maa se zyada meharbaan | Bukhari 5999 | Captives brought in; one mother runs from child to child and holds each to her chest, then finds her own son. "Kya ye maa apne bachche ko aag mein daal sakti hai?" "Nahi." Last: "Allah apne bandon par is maa se zyada meharbaan hai." | 7/8: mayoosi → maa ko / mayoos dost ko · key soft, "Ya Allah, maaf kar de" (1) · an ordinary mother · the twist is the last line | Prophet ﷺ and the Companions never shown: his question and their "Nahi" by the narrator; only the embrace (no nursing); no fire on screen; say "is maa se zyada", never the popular "70 maaon" (not in this Hadith) |
+| Raah chalta aadmi bhi maaf | Bukhari 6408 | A man steps into a dhikr circle only for some work. Allah asks the angels about His servants (He knows better) and forgives them all. An angel: "unmein ek aisa tha jo unmein se nahi tha, bas kisi kaam se aaya tha." Last: "Ye woh log hain jinke saath baithne wala bhi mehroom nahi rehta." | 8/8: "main nek nahi" → us dost ko jo majlis se bhaagta hai · SubhanAllah, Alhamdulillah, Allahu Akbar now · a passer-by · the twist is the last line | Allah and angels never shown or voiced (no wings, no light figures), the whole Q&A by the narrator, compressed: a long Hadith, run the 5b gap check (jannat-ka-aakhri-aadmi: "ek baar dekhega to samajh nahi aayegi") |
