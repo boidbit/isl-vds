@@ -37,7 +37,7 @@ export const MANDI = {
   /** the seth's takht */
   TAKHT: [1.9, 0, -1.0] as V3,
   /** the giant balance in the sky (signature) */
-  GIANT: [0, 6, -46] as V3,
+  GIANT: [0, 14, -46] as V3,
   GIANT_S: 10,
 };
 

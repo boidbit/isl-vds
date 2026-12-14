@@ -285,13 +285,13 @@ const mandiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
 
 const GIANT_CAM = (f: number): Shot => {
   const k = ck(f, GIANT0(), DUSK0());
-  return sh([lerp(-1.5, 2.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [lerp(0, 3.5, io(k)), lerp(17, 19, k), MANDI.GIANT[2]], 60, lerp(-2, 1, k));
+  return sh([lerp(-1.5, 2.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [lerp(0, 3.5, io(k)), lerp(25, 27, k), MANDI.GIANT[2]], 60, lerp(-2, 1, k));
 };
 
 const shotAt = (f: number): ShotOut => {
   const p = placeAt(f);
   if (p === "mandi") return { place: p, ...mandiShot(f) };
-  if (p === "giant") return { place: p, shot: GIANT_CAM(f), focus: [0, 18, MANDI.GIANT[2]], range: 200 };
+  if (p === "giant") return { place: p, shot: GIANT_CAM(f), focus: [0, 26, MANDI.GIANT[2]], range: 200 };
   // close-ups: the mandi behind, softly out of focus
   return { place: p, shot: drift(f, sh([2.4, 0.9, 2.6], [-1.2, 1.6, -2.6], 36), 0.02), focus: [5, 1, 6], range: 0.2 };
 };
