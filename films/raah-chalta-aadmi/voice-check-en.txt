@@ -1,0 +1,41 @@
+OK  s1-sikka#0           100%  script: This man came in only for a coin.
+                         heard:  This man came in, only for a coin.
+OK  s1-sikka#1           100%  script: Yet an angel mentioned him to Allah.
+                         heard:  Yet, an angel mentioned him to Allah.
+BAD s2-majlis#0           84%  script: The Messenger of Allah, peace be upon him, said: angels search for such gatherings.
+                         heard:  The messenger of Allah, peace be upon him, said angels search for such gatherings. Allah Thanks for watching!
+                         !! extra at end: 'llhthnksfrwtchng'
+BAD s2-majlis#1           81%  script: Allah, who knows best, asked: what do My servants say?
+                         heard:  who knows best, asked, What do my servants say? The angels said,
+                         !! extra at end: 'thnglssd'
+BAD s2-majlis#2           84%  script: The angels said: SubhanAllah… Allahu Akbar… Alhamdulillah.
+                         heard:  Subhanallah, Allahu Akbar, Alhamdulillah.
+                         !! missing at start: 'thnglssd'
+OK  s2-majlis#3          100%  script: And Allah forgave them all.
+                         heard:  and Allah forgave them all.
+OK  s3-ghair#0           100%  script: One angel said: one man wasn't one of them, he just came for a need.
+                         heard:  One angel said, one man wasn't one of them, he just came for a need.
+BAD s3-ghair#1            19%  script: Allah said: Humul julasaa-u, laa yashqaa bihim jaleesuhum.
+                         heard:  Allah said, همول جلساء لا يشقى بهم جليزهم
+                         !! extra at end: 'همولجلساءلايشقىبهمجليزهم'
+                         !! missing at end: 'hmljlslshqbhmjlshm'
+                         !! does not match the script (19%)
+OK  s3-ghair#2           100%  script: Whoever sits with them is never left in misery.
+                         heard:  Whoever sits with them is never left in misery.
+OK  s3-ghair#3           100%  script: And you… will you say SubhanAllah today?
+                         heard:  And you, will you say Subhanallah today?
+OK  outro-youtube#0      100%  script: Send this to a friend who feels unworthy.
+                         heard:  Send this to a friend who feels unworthy.
+OK  outro-instagram#0    100%  script: Send this to a friend who feels unworthy.
+                         heard:  Send this to a friend who feels unworthy.
+OK  outro-facebook#0     100%  script: Send this to a friend who feels unworthy.
+                         heard:  Send this to a friend who feels unworthy.
+
+salawat: script 0x, heard 0x
+RESULT: 6 problem(s):
+  s2-majlis#0: extra at end: 'llhthnksfrwtchng'
+  s2-majlis#1: extra at end: 'thnglssd'
+  s2-majlis#2: missing at start: 'thnglssd'
+  s3-ghair#1: extra at end: 'همولجلساءلايشقىبهمجليزهم'
+  s3-ghair#1: missing at end: 'hmljlslshqbhmjlshm'
+  s3-ghair#1: does not match the script (19%)

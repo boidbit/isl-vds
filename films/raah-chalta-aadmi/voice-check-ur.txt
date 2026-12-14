@@ -1,0 +1,103 @@
+BAD s1-sikka#0            65%  script: ये आदमी बस सिक्के के पीछे आया था।
+                         heard:  ये आद्मी बस सिक्के के बीचे आया था। लेकिन एक फरश्ते ने
+                         !! extra at end: 'लकनएकफरशतन'
+BAD s1-sikka#1            48%  script: लेकिन एक फ़रिश्ते ने अल्लाह से इसका ज़िक्र किया।
+                         heard:  अल्ला से इसका जिक्र किया। सुब्हान अल्ला, अल्ला हु अगबर।
+                         !! missing at start: 'लकनएकफरशतन'
+                         !! extra at end: 'सबहनअललअललहअगबर'
+                         !! does not match the script (48%)
+BAD s2-majlis#0           11%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: फ़रिश्ते ऐसी मजलिस ढूँढते हैं।
+                         heard:  अल्हम्दु लिल्ला। सब को माफ कर दिया। एक घैर भी था। सूरा फता की वो आयद पढ़ रहे थे।
+                         !! extra at start: 'अलहमद'
+                         !! extra at end: 'सबकमफकरदयएकघरभथसरफतकवआयदपढरहथ'
+                         !! missing at end: 'हसललललहअलहवसललमनबतयफरशतऐसमजलसढढतह'
+                         !! does not match the script (11%)
+BAD s2-majlis#1           36%  script: अल्लाह ने, जो सब जानता है, पूछा: मेरे बंदे क्या कहते हैं?
+                         heard:  फतहना लका फतहमुबीना जिसका मतलब है, बेशक हमने आपको वाजह फतहा दी है।
+                         !! extra at start: 'फतहनलकफतहमब'
+                         !! missing at start: 'अललह'
+                         !! missing at end: 'पछमरबदकयकहतह'
+                         !! does not match the script (36%)
+BAD s2-majlis#2           22%  script: फ़रिश्ते बोले: सुब्हानअल्लाह… अल्लाहु अकबर… अलहम्दुलिल्लाह।
+                         heard:  क्या कुई सालिम ऐसे फटा करता हैं। रसूलुल्ला सल्लालाहु लेहें वसल्लम ने बदाया, फरिष्ते ऐसी मजलिस थुनदते हैं।
+                         !! extra at start: 'कयकईसलमऐसफटकरतहरसलल'
+                         !! missing at start: 'फरशतब'
+                         !! extra at end: 'लहवसललमनबदयफरषतऐसमजलसथनदतह'
+                         !! does not match the script (22%)
+                         !! 0.2s of sound after the last word (stray half word?)
+BAD s2-majlis#3           44%  script: अल्लाह ने सबको माफ़ कर दिया।
+                         heard:  अल्लाँ ने जो सब जानता है पुछा
+                         !! extra at end: 'जनतहपछ'
+                         !! missing at end: 'कमफकरदय'
+                         !! does not match the script (44%)
+BAD s3-ghair#0            33%  script: एक फ़रिश्ता बोला: इनमें एक ग़ैर भी था, बस काम से आया था।
+                         heard:  मेरे बंदे क्या कहते हैं? फरिष्ते बोले, सुभान अल्ला, अल्ला हु अगबर।
+                         !! extra at start: 'मरबदकयकहतह'
+                         !! extra at end: 'सभनअललअललहअगबर'
+                         !! missing at end: 'इनमएकगरभथबसकमसआयथ'
+                         !! does not match the script (33%)
+BAD s3-ghair#1            25%  script: अल्लाह ने फ़रमाया: हुमुल जुलसाउ, ला यश्क़ा बिहिम जलीसुहुम।
+                         heard:  अल्हम्दुरिल्ला, अल्ला ने सब को माफ कर दिया, एक फरिष्था बोला,
+                         !! extra at start: 'अलहमदरलल'
+                         !! extra at end: 'षथबल'
+                         !! missing at end: 'मयहमलजलसउलयशकबहमजलसहम'
+                         !! does not match the script (25%)
+BAD s3-ghair#2            35%  script: इनके साथ बैठने वाला भी महरूम नहीं रहता।
+                         heard:  इनमें एक घैर भी था, बस काम से आया था, अल्लाह ने फरमाया,
+                         !! missing at end: 'नहरहत'
+                         !! does not match the script (35%)
+BAD s3-ghair#3            33%  script: और आप… आज सुब्हानअल्लाह कहेंगे?
+                         heard:  खुमुल जुलसा हो, ला यश्का भिहिम जलीसूहम।
+                         !! does not match the script (33%)
+BAD outro-youtube#0       29%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  इनके साथ बैटने वाला भी महरूम नहीं रहता। और आप…
+                         !! extra at end: 'भमहरमनहरहतऔरआप'
+                         !! missing at end: 'दसतकयभजए'
+                         !! does not match the script (29%)
+BAD outro-instagram#0     71%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  आज सूब्हान अल्ला कहेंगे, मैं नेक नहीं कहने वाले दोस्त को ये भीजिये।
+                         !! extra at start: 'आजसबहनअललकहग'
+                         !! 0.2s of sound after the last word (stray half word?)
+BAD outro-facebook#0      94%  script: 'मैं नेक नहीं' कहने वाले दोस्त को ये भेजिए।
+                         heard:  मैं नेक नहीं कहने वाले दोस्त को ये भीजिये।
+                         !! 3.55s of sound after the last word (stray half word?)
+
+salawat: script 1x, heard 1x
+RESULT: 37 problem(s):
+  s1-sikka#0: extra at end: 'लकनएकफरशतन'
+  s1-sikka#1: missing at start: 'लकनएकफरशतन'
+  s1-sikka#1: extra at end: 'सबहनअललअललहअगबर'
+  s1-sikka#1: does not match the script (48%)
+  s2-majlis#0: extra at start: 'अलहमद'
+  s2-majlis#0: extra at end: 'सबकमफकरदयएकघरभथसरफतकवआयदपढरहथ'
+  s2-majlis#0: missing at end: 'हसललललहअलहवसललमनबतयफरशतऐसमजलसढढतह'
+  s2-majlis#0: does not match the script (11%)
+  s2-majlis#1: extra at start: 'फतहनलकफतहमब'
+  s2-majlis#1: missing at start: 'अललह'
+  s2-majlis#1: missing at end: 'पछमरबदकयकहतह'
+  s2-majlis#1: does not match the script (36%)
+  s2-majlis#2: extra at start: 'कयकईसलमऐसफटकरतहरसलल'
+  s2-majlis#2: missing at start: 'फरशतब'
+  s2-majlis#2: extra at end: 'लहवसललमनबदयफरषतऐसमजलसथनदतह'
+  s2-majlis#2: does not match the script (22%)
+  s2-majlis#2: 0.2s of sound after the last word (stray half word?)
+  s2-majlis#3: extra at end: 'जनतहपछ'
+  s2-majlis#3: missing at end: 'कमफकरदय'
+  s2-majlis#3: does not match the script (44%)
+  s3-ghair#0: extra at start: 'मरबदकयकहतह'
+  s3-ghair#0: extra at end: 'सभनअललअललहअगबर'
+  s3-ghair#0: missing at end: 'इनमएकगरभथबसकमसआयथ'
+  s3-ghair#0: does not match the script (33%)
+  s3-ghair#1: extra at start: 'अलहमदरलल'
+  s3-ghair#1: extra at end: 'षथबल'
+  s3-ghair#1: missing at end: 'मयहमलजलसउलयशकबहमजलसहम'
+  s3-ghair#1: does not match the script (25%)
+  s3-ghair#2: missing at end: 'नहरहत'
+  s3-ghair#2: does not match the script (35%)
+  s3-ghair#3: does not match the script (33%)
+  outro-youtube#0: extra at end: 'भमहरमनहरहतऔरआप'
+  outro-youtube#0: missing at end: 'दसतकयभजए'
+  outro-youtube#0: does not match the script (29%)
+  outro-instagram#0: extra at start: 'आजसबहनअललकहग'
+  outro-instagram#0: 0.2s of sound after the last word (stray half word?)
+  outro-facebook#0: 3.55s of sound after the last word (stray half word?)
