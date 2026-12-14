@@ -29,7 +29,7 @@
     "maxPause": 0.15,
     "endingsCall": "same"
   },
-  "assets": [],
+  "assets": ["three-bimaar", "sfx-room-fan", "sfx-phone-vibrate", "sfx-phone-ring", "sfx-crickets", "sfx-phone-typing", "sfx-breeze", "sfx-heartbeat-slow", "sfx-hospital-beep", "sfx-call-end", "sfx-footsteps-stone", "sfx-magic-shimmer", "sfx-heartbeat", "sfx-city-street", "sfx-sizzle", "sfx-keys", "sfx-latch", "sfx-door"],
   "captionColor": "#ffd25a",
   "thumbnail": {
     "at": 0,
@@ -128,7 +128,6 @@
     },
     {
       "id": "s2-hairat",
-      "place": { "ur": "Qayamat ka din", "en": "Judgement Day" },
       "lines": [
         {
           "speaker": "aadmi",

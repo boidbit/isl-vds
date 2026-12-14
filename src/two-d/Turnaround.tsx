@@ -37,7 +37,13 @@ const CLOTHES: Partial<Look>[] = [
 ];
 
 import { KHAIBARI as CK_KHAIBARI } from "./films/ChoriKiChadarLooks";
+import { MAIN_BIMAAR_LOOKS as MB } from "./films/MainBimaarTha";
 export const TURN_ROWS: TurnRow[] = [
+  // main-bimaar-tha: a young man of today, his Nani, a hungry boy, a thirsty labourer
+  { name: "Bimaar: aadmi (7201)", look: MB.AADMI },
+  { name: "Bimaar: Nani (7202)", look: MB.NANI },
+  { name: "Bimaar: bhooka ladka (7203)", look: MB.BOY },
+  { name: "Bimaar: mazdoor (7204)", look: MB.MAZDOOR },
   // chori-ki-chadar: only the people of Khaibar (faces). The Sahaba of the caravan are never drawn from the front.
   { name: "Chadar: Khaibar kisaan (4831)", look: CK_KHAIBARI[0] },
   { name: "Chadar: Khaibar kisaan (4832)", look: CK_KHAIBARI[1] },

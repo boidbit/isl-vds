@@ -867,7 +867,7 @@ const Diamond: React.FC<{ x: string; y: string }> = ({ x, y }) => (
 );
 
 /** One full-screen card; k = 0..1 reveal, t = seconds (rays turn slowly), sweep = 0..1 how far the caption is lit. */
-export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number; source?: string; arSize?: number; trSize?: number }> = ({ c, lang, k, t, sweep, source = "Sahih Muslim 2807", arSize = 118, trSize = 84 }) => {
+export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number; sweep: number; source?: string; arSize?: number; trSize?: number; srcGap?: number }> = ({ c, lang, k, t, sweep, source = "Sahih Muslim 2807", arSize = 118, trSize = 84, srcGap = 0 }) => {
   const words = c.translit.split(" ");
   const lit = Math.ceil(words.length * sweep);
   const top = 600 - (c.arabic.length - 1) * 80 * (arSize / 118);
@@ -906,7 +906,7 @@ export const HadithCard: React.FC<{ c: CardDef; lang: Lang; k: number; t: number
                 {a}
               </div>
             ))}
-            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>{source}</div>
+            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1, marginTop: srcGap }}>{source}</div>
           </div>
         </div>
       </div>
