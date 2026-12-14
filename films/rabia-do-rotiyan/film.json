@@ -1,0 +1,318 @@
+{
+  "id": "rabia-do-rotiyan",
+  "title": "Do Rotiyan",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Fariduddin Attar, Tazkirat al-Awliya (Rabia Basri chapter; English: Arberry, Muslim Saints and Mystics) - folktale, not a Hadith",
+      "Quran 6:160 https://quran.com/6/160"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango: deep, heavy, warm voice, natural unhurried pace; a hushed puzzled question at the start, calm storytelling for the house and the beggar, slow counting at the numbers, warm certainty and reverence for Allah's promise, a gentle smiling reveal about the maid, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller: deep, heavy, warm voice, natural unhurried pace; a hushed puzzled question at the start, calm storytelling for the house and the beggar, slow counting at the numbers, warm certainty and reverence for Allah's promise, a gentle smiling reveal about the maid, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.1
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "18 wapas kyun?",
+      "en": "Why send back 18?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi yaqeen wali kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी यक़ीन वाली कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more stories of trust in Allah."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost tangi mein dena chhod raha hai… use ye reel bhejiye, aur follow karein.",
+      "voiceText": "जो दोस्त तंगी में देना छोड़ रहा है… उसे ये रील भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a friend who stopped giving in hard times… and follow."
+      },
+      "style": "warm"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath share karein, aur page follow karein.",
+      "voiceText": "घर वालों के साथ शेयर करें, और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share it with your family, and follow the page."
+      },
+      "style": "warm"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Mehmaan bhookhe the… phir bhi 18 rotiyan wapas kyun ki? 🍞",
+      "alts": [
+        "Ghar mein sirf 2 rotiyan… aur woh bhi faqeer ko de di. Phir kya hua?",
+        "Ek nek aurat ne rotiyan gini… aur thaal lauta diya. Aakhir tak dekhna"
+      ],
+      "description": "Ghar mein do mehmaan bhookhe baithe the, aur sirf 2 rotiyan thi. Usne woh bhi faqeer ko de di… phir darwaze par rotiyon ka thaal aaya, aur usne wapas bhej diya.\n\n💬 Aur aap… tangi mein bhi dete hain?\n\n📖 Riwayat: Fariduddin Attar, Tazkirat al-Awliya (yeh Hadith nahi, buzurgon ki riwayat hai) · Quran 6:160: Jo ek neki laayega, uske liye uska das guna hai. https://quran.com/6/160\n🎙️ Tilawat: Mishary Rashid Alafasy\n🎨 Ghar aur log tasawwur (imagination) par mabni hain.\n\n🔔 Aisi yaqeen wali kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Sadqa",
+        "#Tawakkul",
+        "#QuranVerses",
+        "#IslamicShorts",
+        "#UrduStories",
+        "#Rizq",
+        "#AllahKaWaada",
+        "#Barkat"
+      ]
+    },
+    "en": {
+      "title": "The guests were hungry… so why did she send back 18 loaves? 🍞",
+      "alts": [
+        "Only 2 loaves at home… and she gave them to a beggar. Then what?",
+        "She counted the loaves… and sent the tray back. Watch till the end"
+      ],
+      "description": "Two guests sat hungry, and there were only 2 loaves in the house. She gave even those to a beggar… then a tray of bread came to the door, and she sent it back.\n\n💬 And you… still give when money's tight?\n\n📖 Source: Fariduddin Attar, Tazkirat al-Awliya (a story of the pious, not a Hadith) · Quran 6:160: Whoever comes with a good deed will have ten times the like of it. https://quran.com/6/160\n🎙️ Recitation: Mishary Rashid Alafasy\n🎨 The house and the people are imagined.\n\n🔔 Subscribe for more stories of trust in Allah.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Charity",
+        "#Tawakkul",
+        "#QuranVerses",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#Sadaqah",
+        "#TrustInAllah",
+        "#Barakah"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "18 rotiyan wapas kyun? 🍞",
+        "alts": [],
+        "description": "Ghar mein sirf 2 rotiyan thi… aur usne woh bhi de di.\n\n💬 Aur aap… tangi mein bhi dete hain?\n📩 Us dost ko bhejiye jo tangi mein dena chhod raha hai.\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
+        "hashtags": [
+          "#IslamicReels",
+          "#SadqaKiBarkat",
+          "#UrduReels",
+          "#Tawakkul",
+          "#QuranReels"
+        ]
+      },
+      "en": {
+        "title": "Why send back 18 loaves? 🍞",
+        "alts": [],
+        "description": "Only 2 loaves at home… and she gave even those away.\n\n💬 And you… still give when money's tight?\n📩 Send this to a friend who stopped giving in hard times.\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
+        "hashtags": [
+          "#IslamicReels",
+          "#CharityReels",
+          "#MuslimReels",
+          "#Tawakkul",
+          "#QuranReels"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "2 rotiyan ki kahani… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Mehmaan bhookhe the, phir bhi 18 rotiyan wapas… kyun?\n\n💬 Aur aap… tangi mein bhi dete hain?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Sadqa",
+          "#Barkat",
+          "#Allah"
+        ]
+      },
+      "en": {
+        "title": "The story of 2 loaves… share it with your family",
+        "alts": [],
+        "description": "The guests were hungry, yet 18 loaves went back… why?\n\n💬 And you… still give when money's tight?\n👨‍👩‍👧 Share it with your family.\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Charity",
+          "#Barakah",
+          "#Allah"
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mehmaan bhookhe the… phir bhi usne 18 rotiyan wapas kyun ki?",
+          "voiceText": "मेहमान भूखे थे… फिर भी उसने अठारह रोटियाँ वापस क्यों कीं?",
+          "en": {
+            "text": "The guests were hungry… so why did she send back 18 loaves?"
+          },
+          "style": "hushed, puzzled, a gripping question",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s2-do-rotiyan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Thodi der pehle… ek nek aurat ke ghar sirf 2 rotiyan thi. Faqeer aaya, to dono de di.",
+          "voiceText": "थोड़ी देर पहले… एक नेक औरत के घर सिर्फ़ दो रोटियाँ थीं। फ़क़ीर आया, तो दोनों दे दीं।",
+          "en": {
+            "text": "A little earlier… a pious woman had only 2 loaves at home. A beggar came, and she gave him both."
+          },
+          "style": "calm storytelling, a soft surprise at 'dono de di'",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s3-thaal-18",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir naukrani thaal laayi. Usne gini… 18. Rotiyan wapas kar di.",
+          "voiceText": "फिर नौकरानी थाल लाई। उसने गिनीं… अठारह। रोटियाँ वापस कर दीं।",
+          "en": {
+            "text": "Then a maid brought a tray. She counted… 18. She sent it back."
+          },
+          "style": "counting slowly, then a firm quiet 'wapas'",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s4-thaal-20",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Naukrani phir aayi… ab 20. Usne rakh li.",
+          "voiceText": "नौकरानी फिर आई… अब बीस। उसने रख लीं।",
+          "en": {
+            "text": "The maid came again… now 20. She kept them."
+          },
+          "style": "light, a small smile",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s5-waada",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne kaha: 2 rotiyan Allah ke liye di thi. Allah ka waada hai:",
+          "voiceText": "उसने कहा: दो रोटियाँ अल्लाह के लिए दी थीं। अल्लाह का वादा है:",
+          "en": {
+            "text": "She said: I gave 2 loaves for Allah. Allah has promised:"
+          },
+          "style": "warm, certain, reverent at 'Allah ka waada'",
+          "pauseAfter": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s6-tilawat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jo ek neki laayega, uske liye uska das guna hai.",
+          "en": {
+            "text": "Whoever comes with a good deed will have ten times the like of it."
+          },
+          "tilawat": {
+            "ref": "6:160",
+            "reciter": "ar.alafasy",
+            "arabic": "مَن جَآءَ بِٱلْحَسَنَةِ فَلَهُۥ عَشْرُ أَمْثَالِهَا"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-das-guna",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek neki ka das guna… 2 ki 20.",
+          "voiceText": "एक नेकी का दस गुना… दो की बीस।",
+          "en": {
+            "text": "One good deed, ten times over… 2 become 20."
+          },
+          "style": "awe, slow and clear",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s8-raaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur 18 isliye aayi, kyunki naukrani ne 2 apne liye rakh li thi.",
+          "voiceText": "और अठारह इसलिए आई, क्योंकि नौकरानी ने दो अपने लिए रख ली थीं।",
+          "en": {
+            "text": "And 18? The maid had kept 2 for herself."
+          },
+          "style": "a gentle reveal with a hint of a smile, no blame",
+          "pauseAfter": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s9-sawaal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… tangi mein bhi dete hain?",
+          "voiceText": "और आप… तंगी में भी देते हैं?",
+          "en": {
+            "text": "And you… still give when money's tight?"
+          },
+          "style": "soft and slow, personal"
+        }
+      ]
+    }
+  ]
+}
