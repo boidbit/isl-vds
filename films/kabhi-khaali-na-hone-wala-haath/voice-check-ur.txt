@@ -1,0 +1,47 @@
+OK  s1-hook#0             91%  script: आसमान और ज़मीन बने… तब से आज तक, एक दिन भी बिना दिए नहीं गुज़रा।
+                         heard:  आस्मान और जमीन बने, तब से आज तक एक दिन भी बिना दिये नहीं कुस्रा।
+OK  s2-roti#0            100%  script: इस रोटी वाले के पास आख़िरी रोटी है।
+                         heard:  इस रोटी वाले के पास आखरी रोटी हैं।
+OK  s2-roti#1             90%  script: दरवाज़े पर एक भूखा।
+                         heard:  दर्वासे पर एक भूखा।
+OK  s2-roti#2            100%  script: दे दी… तो कल?
+                         heard:  दे दी तो काल।
+OK  s3-duniya#0          100%  script: हदीस में है: शुरू से अल्लाह ने कितना दिया है…
+                         heard:  हदीस में है शुरू से अल्लाह ने कितना दिया है
+OK  s3-duniya#1          100%  script: हर बारिश, हर नदी, हर चिड़िया का दाना…
+                         heard:  हर बारिश, हर नदी, हर चिडिया का दाना
+OK  s3-duniya#2           95%  script: …फिर भी, उसके हाथ में जो है, ज़रा भी कम नहीं हुआ।
+                         heard:  पिर भी उसके हाथ में जो है जरा भी कम नहीं हुआ।
+OK  s4-di#0              100%  script: उसने रोटी दे दी।
+                         heard:  उसने रोटी देदी।
+BAD s4-di#1               73%  script: अल्लाह ने फ़रमाया: अन्फ़िक़, उन्फ़िक़ अलैक…
+                         heard:  अल्लाह नि फरमाया अन्फिग।
+                         !! missing at end: 'कउनफकअलक'
+BAD s4-di#2               29%  script: ख़र्च करो, मैं तुम पर ख़र्च करूँगा।
+                         heard:  उन्फिक अलेक खर्ज करो
+                         !! extra at start: 'उनफकअलक'
+                         !! missing at end: 'मतमपरखरचकरग'
+                         !! does not match the script (29%)
+BAD s4-di#3               29%  script: और आप… आज क्या देंगे?
+                         heard:  मैं तुम पर खरच करूंगा
+                         !! does not match the script (29%)
+BAD outro-youtube#0       58%  script: जो दोस्त देने से डरता है, उसे ये भेजिए।
+                         heard:  और आप आज क्या देंगे जो दोस्त देने से डरता हैं?
+                         !! extra at start: 'औरआपआजकयदग'
+                         !! missing at end: 'उसयभजए'
+BAD outro-instagram#0     76%  script: जो दोस्त देने से डरता है, उसे ये भेजिए।
+                         heard:  उसे ये भहीजिये। जो दोस्त देने से डरता है, उसे ये भहीजिये।
+                         !! extra at start: 'उसयभहजय'
+OK  outro-facebook#0      94%  script: जो दोस्त देने से डरता है, उसे ये भेजिए।
+                         heard:  जो दोस्त देने से डरता है उसे ये भेजिये।
+
+salawat: script 0x, heard 0x
+RESULT: 8 problem(s):
+  s4-di#1: missing at end: 'कउनफकअलक'
+  s4-di#2: extra at start: 'उनफकअलक'
+  s4-di#2: missing at end: 'मतमपरखरचकरग'
+  s4-di#2: does not match the script (29%)
+  s4-di#3: does not match the script (29%)
+  outro-youtube#0: extra at start: 'औरआपआजकयदग'
+  outro-youtube#0: missing at end: 'उसयभजए'
+  outro-instagram#0: extra at start: 'उसयभहजय'

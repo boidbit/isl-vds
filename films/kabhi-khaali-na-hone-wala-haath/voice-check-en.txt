@@ -1,0 +1,61 @@
+BAD s1-hook#0             90%  script: Since the heavens and the earth were made… not a single day has passed without giving.
+                         heard:  Since the heavens and the earth were made, not a single day has passed without giving this roticeller.
+                         !! extra at end: 'thsrtcllr'
+BAD s2-roti#0             64%  script: This roti seller has one last roti.
+                         heard:  has one last roti.
+                         !! missing at start: 'thsrtsllr'
+                         !! does not match the script (64%)
+OK  s2-roti#1            100%  script: A hungry man at his door.
+                         heard:  A hungry man at his door.
+OK  s2-roti#2            100%  script: Give it… and tomorrow?
+                         heard:  Give it, and tomorrow.
+OK  s3-duniya#0          100%  script: The Hadith says: see all Allah has given since the start…
+                         heard:  The Hadith says, See all Allah has given since the start.
+OK  s3-duniya#1          100%  script: every rain, every river, every bird's grain…
+                         heard:  Every rain, every river, every bird's grain.
+OK  s3-duniya#2          100%  script: …and still, what is in His Hand has not decreased at all.
+                         heard:  And still, what is in his hand has not decreased at all.
+OK  s4-di#0              100%  script: He gave the roti.
+                         heard:  He gave the roti.
+BAD s4-di#1               73%  script: Allah said: Anfiq, unfiq alayk…
+                         heard:  Allah said, unfiqh.
+                         !! missing at end: 'nfqlk'
+                         !! does not match the script (73%)
+BAD s4-di#2               33%  script: Spend, and I will spend on you.
+                         heard:  Unfick a lake. Spend.
+                         !! extra at start: 'nfcklk'
+                         !! missing at end: 'ndwllspndn'
+                         !! does not match the script (33%)
+BAD s4-di#3               50%  script: And you… what will you give today?
+                         heard:  and I will spend on you. And you?
+                         !! extra at end: 'spndnnd'
+                         !! missing at end: 'gvtd'
+                         !! does not match the script (50%)
+BAD outro-youtube#0       54%  script: Send this to a friend who is afraid to give.
+                         heard:  What will you give today? Send this to a friend.
+                         !! extra at start: 'whtwllgvtd'
+                         !! missing at end: 'whsfrdtgv'
+                         !! does not match the script (54%)
+BAD outro-instagram#0     82%  script: Send this to a friend who is afraid to give.
+                         heard:  who is afraid to give. Send this to a friend who is afraid to give.
+                         !! extra at start: 'whsfrdtgv'
+OK  outro-facebook#0     100%  script: Send this to a friend who is afraid to give.
+                         heard:  Send this to a friend who is afraid to give.
+
+salawat: script 0x, heard 0x
+RESULT: 15 problem(s):
+  s1-hook#0: extra at end: 'thsrtcllr'
+  s2-roti#0: missing at start: 'thsrtsllr'
+  s2-roti#0: does not match the script (64%)
+  s4-di#1: missing at end: 'nfqlk'
+  s4-di#1: does not match the script (73%)
+  s4-di#2: extra at start: 'nfcklk'
+  s4-di#2: missing at end: 'ndwllspndn'
+  s4-di#2: does not match the script (33%)
+  s4-di#3: extra at end: 'spndnnd'
+  s4-di#3: missing at end: 'gvtd'
+  s4-di#3: does not match the script (50%)
+  outro-youtube#0: extra at start: 'whtwllgvtd'
+  outro-youtube#0: missing at end: 'whsfrdtgv'
+  outro-youtube#0: does not match the script (54%)
+  outro-instagram#0: extra at start: 'whsfrdtgv'
