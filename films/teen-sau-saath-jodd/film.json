@@ -1,0 +1,269 @@
+{
+  "id": "teen-sau-saath-jodd",
+  "title": "Teen Sau Saath Jodd",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih Muslim 1007 https://sunnah.com/muslim:1007",
+      "Sahih Muslim 720 https://sunnah.com/muslim:720"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": {
+      "ur": 0.18,
+      "en": 0.15
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "Hindi-Urdu Hindustani storyteller, bright, warm and gripping, a friend sharing something astonishing: the first line curious and big on '360', light and human for Irfan's rushed morning, reverent and warm for the Prophet's words, each 'sadqa' a little brighter, the Arabic words of the Hadith clear and reverent (clear classical Arabic, not sung), then the big reveal 'do rakat kaafi hain' rising with relief and joy, calm and complete at the end, the last question soft and personal. Natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight). Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller, bright, warm and gripping, a friend sharing something astonishing: the first line curious and big on '360', light and human for Irfan's rushed morning, reverent and warm for the Prophet's words, each 'sadqa' a little brighter, the Arabic words of the Hadith clear and reverent (clear classical Arabic, not sung), then the big reveal 'two rak'ahs are enough' rising with relief and joy, calm and complete at the end, the last question soft and personal. Natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight). Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    },
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "360 jodd ka sadqa?",
+      "en": "360 joints, 360 charities?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi aur Hadees ke liye subscribe karein.",
+      "voiceText": "ऐसी और हदीस के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more Hadith like this."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost kehta hai 'time nahi', use ye bhejiye.",
+      "voiceText": "जो दोस्त कहता है 'टाइम नहीं', उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who says 'no time'."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ko share karein, aur follow karein.",
+      "voiceText": "घर वालों को शेयर करें, और फ़ॉलो करें।",
+      "en": {
+        "text": "Share with your family, and follow us."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-jodd",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aapke jism mein 360 jodd hain… aur har jodd ka sadqa, aaj subah se aap par baaki hai.",
+          "voiceText": "आपके जिस्म में 360 जोड़ हैं… और हर जोड़ का सदक़ा, आज सुबह से आप पर बाक़ी है।",
+          "en": {
+            "text": "Your body has 360 joints… and each one owes a charity, from this very morning."
+          },
+          "style": "curious and gripping from the first word, like sharing a secret fact; the number 360 clear and big, a short breath after the dots"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Irfan ko ye nahi pata tha. Uski subah… bas bhaag-daud thi.",
+          "voiceText": "इरफ़ान को ये नहीं पता था। उसकी सुबह… बस भाग-दौड़ थी.",
+          "en": {
+            "text": "Irfan did not know this. His morning was… just a rush."
+          },
+          "style": "light, a little tired and human, a small smile"
+        }
+      ]
+    },
+    {
+      "id": "s2-amal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne farmaya: har SubhanAllah sadqa… har Alhamdulillah sadqa… har Allahu Akbar sadqa.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: हर सुब्हानल्लाह सदक़ा… हर अल्हम्दुलिल्लाह सदक़ा… हर अल्लाहु अकबर सदक़ा।",
+          "en": {
+            "text": "The Prophet ﷺ said: every SubhanAllah is charity… every Alhamdulillah is charity… every Allahu Akbar is charity."
+          },
+          "style": "warm and respectful, each phrase slower and brighter than the last, reverent for the Prophet"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Raaste se kaanta hataana sadqa. Achhi baat kehna sadqa.",
+          "voiceText": "रास्ते से काँटा हटाना सदक़ा। अच्छी बात कहना सदक़ा।",
+          "en": {
+            "text": "Moving a thorn from the road is charity. A kind word is charity."
+          },
+          "style": "gentle and quick, a warm smile, small things made big"
+        }
+      ]
+    },
+    {
+      "id": "s3-duha",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.",
+          "voiceText": "व युज्ज़िउ मिन ज़ालिका रक्अ़तानि यर्कउ़हुमा मिनज़्ज़ुहा।",
+          "en": {
+            "text": "Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.",
+            "voiceText": "Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha."
+          },
+          "style": "reverent, clear classical Arabic at a natural pace, deep and powerful, not sung"
+        },
+        {
+          "speaker": "narrator",
+          "text": "…aur in sab ki jagah, do rakat Duha kaafi hain.",
+          "voiceText": "…और इन सब की जगह, दो रकअत ज़ुहा काफ़ी हैं।",
+          "en": {
+            "text": "…and in place of all of that, two rak'ahs of Duha are enough."
+          },
+          "style": "the big reveal: bright, rising, full of relief and joy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Irfan ne do rakat parhi… aur uske 360 jodd ka sadqa poora hua.",
+          "voiceText": "इरफ़ान ने दो रकअत पढ़ी… और उसके 360 जोड़ का सदक़ा पूरा हुआ।",
+          "en": {
+            "text": "Irfan prayed two rak'ahs… and the charity of all 360 joints was done."
+          },
+          "style": "warm, calm and complete, a quiet smile"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj kaunsa jodd sadqa karenge?",
+          "voiceText": "और आप… आज कौन सा जोड़ सदक़ा करेंगे?",
+          "en": {
+            "text": "And you… which joint will you give charity for today?"
+          },
+          "style": "soft, slow and personal, a question to a friend"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Aapke jism mein 360 jodd hain… har ek ka sadqa baaki hai, par kaise? 🤔",
+      "alts": [
+        "Roz subah 360 sadqe aap par wajib… lekin 'time nahi' wale kya karein?",
+        "Sirf ek chhota amal… aur poore 360 jodd ka hisaab? | aakhir tak dekhiye"
+      ],
+      "description": "Subah ki bhaag-daud mein ek aadmi ko pata nahi tha ki uske jism ke har jodd ka sadqa uspar baaki hai. Phir Hadith ne ek aasan raasta bataya… 🤔\n\n💬 Aur aap… aaj kaunsa jodd sadqa karenge?\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720 · Hadith: insaan 360 jodd ke saath bana hai aur subah har jodd par sadqa hai; Hadith mein iska ek aasan tareeqa bhi bataya gaya hai.\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi aur Hadees ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Sadqa",
+        "#Duha",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#UrduStories",
+        "#Namaz",
+        "#Dua"
+      ]
+    },
+    "en": {
+      "title": "Your body has 360 joints… each owes a charity today, but how? 🤔",
+      "alts": [
+        "360 charities are due on you every morning… what if you have 'no time'?",
+        "One tiny act… and all 360 joints settled? | watch till the end"
+      ],
+      "description": "In the rush of the morning, a man did not know that every joint of his body owed a charity. Then the Hadith showed an easy way… 🤔\n\n💬 And you… which joint will you give charity for today?\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720 · Hadith: every person is created with 360 joints, and charity is due for each every morning; the Hadith also gives an easy way to cover it.\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.\n\n🔔 Subscribe for more Hadith like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Charity",
+        "#Duha",
+        "#SahihMuslim",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#Prayer",
+        "#Sadaqah"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Aapke jism mein 360 jodd hain… har ek ka sadqa baaki hai 🤔",
+        "description": "Jo dost kehta hai 'time nahi', use ye reel bhejiye. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Sadqa",
+          "#Duha",
+          "#ReelsIndia"
+        ]
+      },
+      "en": {
+        "title": "Your body has 360 joints… each owes a charity 🤔",
+        "description": "Send this to a friend who says 'no time'. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Sadaqah",
+          "#Duha",
+          "#Reels"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Aapke jism mein 360 jodd… har ek ka sadqa baaki hai 🤔",
+        "description": "Ghar walon ke saath share karein. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Sadqa",
+          "#Family",
+          "#Duha"
+        ]
+      },
+      "en": {
+        "title": "Your body has 360 joints… each owes a charity 🤔",
+        "description": "Share it with your family. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Sadaqah",
+          "#Family",
+          "#Duha"
+        ]
+      }
+    }
+  }
+}
