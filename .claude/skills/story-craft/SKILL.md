@@ -38,7 +38,12 @@ and every script (owner, 2026-12-14: "khud bharo, main bas confirmation dunga"),
 4. **Raaz → twist at the end, umeed at the end:** the hook question is answered only in the last ~10-15 s, with a
    twist; the first frame shows the mystery or the person, never fire / Jahannam glow / a red sky; the story ends on
    good news (bishaarat), not a warning.
-Below 6/8 or any 0: rewrite or do not offer it. Show them to the owner as a block of its own, "Share test (4 sawaal)":
+**Hint, not a gate (owner, 2026-12-14: "kewal 2 viral story hain, uske base par viral ka paimana set nahi karna, alag
+alag sochna"):** two hits are not a rule. A low score is stated honestly but never kills a pick by itself; the 4 sawaal
+are only one lens. **Diversity rule for step 0:** the 3 picks differ in feeling (awe, mystery, warmth, suspense, hope,
+not three "pain → key"), in structure (§3) and in format (a character story, a world/awe story, an object story); at
+least ONE is an experiment that breaks the 2 hits' pattern, marked "experiment". Log every result in
+`films/REELS-LOG.md`; only change the test after 5-6 reels, never from one or two. Show them to the owner as a block of its own, "Share test (4 sawaal)":
 each question written in full, its answer and its score, for each pick (step 0) and with the script; never folded
 into another list (owner, 2026-12-14: "4 sawal ka kya hua, vo kaha hai").
 What the numbers showed (in-sample: confirm with every new reel in `films/REELS-LOG.md`, fix this test if one breaks it):
