@@ -157,7 +157,7 @@ const irfanPose = (f: number): { at: V3; face: V3; pose: Partial<MusafirPose>; h
         step: f / 4.4,
         lean: go > 0.02 ? 9 : 5,
         headTilt: go > 0.02 ? 4 : 10 + stretch * 8 * ck(f, LN("s1-jodd", 1) - 6, LN("s1-jodd", 1) + 50),
-        armF: go > 0.02 ? [24, 40] : [150 - ck(f, LN("s1-jodd", 1) + 20, LN("s1-jodd", 1) + 46) * 120, 120 - ck(f, LN("s1-jodd", 1) + 20, LN("s1-jodd", 1) + 46) * 80],
+        armF: go > 0.02 ? [24, 40] : [24 + (1 - ck(f, LN("s1-jodd", 1) + 20, LN("s1-jodd", 1) + 46)) * 44, 40 + (1 - ck(f, LN("s1-jodd", 1) + 20, LN("s1-jodd", 1) + 46)) * 56], // front view: the arm swings in the frame plane, so [68, 96] = a hand rubbing the neck/jaw (150/120 made a hooked arm)
         armB: [6, 12],
         brow: -0.5,
         eyeOpen: 0.7,
