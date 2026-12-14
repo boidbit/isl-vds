@@ -153,7 +153,7 @@
             "text": "This man came in only for a coin."
           },
           "style": "quick and curious, like a secret",
-          "pauseAfter": 0.2
+          "pauseAfter": 0.1
         },
         {
           "speaker": "narrator",
@@ -162,8 +162,7 @@
           "en": {
             "text": "Yet an angel mentioned him to Allah."
           },
-          "style": "hushed, full of wonder, flowing",
-          "pauseAfter": 0.35
+          "style": "hushed, full of wonder, flowing"
         }
       ]
     },
@@ -205,8 +204,7 @@
           "en": {
             "text": "And Allah forgave them all."
           },
-          "style": "soft, tender",
-          "pauseAfter": 0.3
+          "style": "soft, tender"
         }
       ]
     },
@@ -240,7 +238,7 @@
             "text": "Whoever sits with them is never left in misery."
           },
           "style": "warm, full of hope",
-          "pauseAfter": 0.35
+          "pauseAfter": 0.25
         },
         {
           "speaker": "narrator",

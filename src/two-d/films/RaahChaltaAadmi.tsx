@@ -484,7 +484,7 @@ const DHIKR = [
 ];
 // word starts inside s2-majlis#2 in seconds (public/voice/<id>/timing.json words): SubhanAllah, Allahu Akbar,
 // Alhamdulillah, end. English: its own word times mapped onto the Urdu clock (stretched linearly between line starts).
-const DK: Record<Lang, number[]> = { ur: [1.26, 2.82, 4.24, 5.3], en: [1.51, 3.0, 4.3, 5.3] };
+const DK: Record<Lang, number[]> = { ur: [1.31, 2.46, 3.77, 4.85], en: [1.42, 2.69, 3.99, 4.87] };
 const dhikrAt = (f: number, lang: Lang = "ur") => {
   const a = LN("s2-majlis", 2), n = LEN("s2-majlis", 2), d = DK[lang] ?? DK.ur;
   for (let i = 0; i < 3; i++) {

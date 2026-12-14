@@ -2,27 +2,27 @@
 export const R = {
  "s1-sikka": [
   0,
-  215
+  199
  ],
  "s2-majlis": [
-  215,
-  771
+  199,
+  818
  ],
  "s3-ghair": [
-  771,
-  1241
+  818,
+  1362
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-sikka#0": 9,
- "s1-sikka#1": 100,
- "s2-majlis#0": 224,
- "s2-majlis#1": 389,
- "s2-majlis#2": 510,
- "s2-majlis#3": 680,
- "s3-ghair#0": 780,
- "s3-ghair#1": 908,
- "s3-ghair#2": 1067,
- "s3-ghair#3": 1149
+ "s1-sikka#1": 83,
+ "s2-majlis#0": 208,
+ "s2-majlis#1": 398,
+ "s2-majlis#2": 570,
+ "s2-majlis#3": 722,
+ "s3-ghair#0": 827,
+ "s3-ghair#1": 974,
+ "s3-ghair#2": 1134,
+ "s3-ghair#3": 1263
 };
-export const TOTAL = 1241;
+export const TOTAL = 1362;
