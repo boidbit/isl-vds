@@ -18,6 +18,7 @@ import { RegistanSheet } from "./two-d/films/RegistanOont";
 import { KaantonSheet } from "./two-d/films/KaantonDaali";
 import { RaahChaltaSheet } from "./two-d/films/RaahChaltaAadmi";
 import { KabhiKhaaliSheet } from "./two-d/films/KabhiKhaali";
+import { DoHalkeKalimeSheet } from "./two-d/films/DoHalkeKalime";
 import { Turnaround, turnaroundPages } from "./two-d/Turnaround";
 import { MountainGallery } from "./two-d/library/MountainGallery";
 import { VillageGallery } from "./two-d/library/VillageGallery";
@@ -75,6 +76,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="sheet-raah-chalta-aadmi" component={RaahChaltaSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     {/* "thumb-" prefix: preview.yml renders it with the covers (turnaround sheet for docs/turnarounds/) */}
     <Composition id="thumb-kabhi-khaali-na-hone-wala-haath-turnaround" component={KabhiKhaaliSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="thumb-do-halke-kalime-turnaround" component={DoHalkeKalimeSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="sample-epic-crown" component={EpicCrownSample} durationInFrames={EPIC_SAMPLE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-3d-qabeela" component={QabeelaTest3D} durationInFrames={TEST3D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ink-style-test" component={InkStyleTest} durationInFrames={INK_TEST_FRAMES} fps={30} width={1080} height={1920} />
