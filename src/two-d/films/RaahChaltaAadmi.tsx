@@ -22,7 +22,7 @@ import { tr, type FilmVisuals, type FrameInfo, type SceneVisual } from "../film/
 import { useAmiriQuran } from "../film/Tilawat";
 import { VH, VW } from "../kit";
 import { GOL_HEAD_Y, GOL_UNITS, GolSir, type GolLook, type GolPose } from "../library/GolSir";
-import { CameraRig, mixV, PostFX, project, shotCamera, type Shot, type V3 } from "../../three-d/library/World3D";
+import { CameraRig, mixV, PostFX, project, shotCamera, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
 import { Dust3D, Shafts3D } from "../../three-d/library/Feel3D";
 import { AANGAN_GATE, AANGAN_RING, AANGAN_TREE, AanganSet } from "../../three-d/library/Aangan3D";
 import { HadithCard, type CardDef } from "./EkDubki";
@@ -69,8 +69,13 @@ const LK: Record<string, GolLook> = {
   phalwala: { skin: "#a06a40", tunic: "#6a8a3a", trim: "#f4e8c8", belt: "#4a3018", gear: "turban", gearCol: "#c8402a", flap: "#c8402a", beard: "#2a1c12" },
   mashki: { skin: "#7e5032", tunic: "#5a6a7a", trim: "#d8ccb0", belt: "#3a2a1a", gear: "cap", gearCol: "#e8e0d0", beard: "#1a1410" },
   bachcha: { skin: "#b07850", tunic: "#c83a3a", trim: "#f4e8c8", belt: "#6a2a1a", gear: "cap", gearCol: "#2a6aa8" },
+  // the morning street, each busy with his own day (owner 2026-12-14: the hook bazaar was empty)
+  saudagar: { skin: "#c49068", tunic: "#d8b46a", trim: "#7a2a1a", belt: "#5a3a1a", gear: "turban", gearCol: "#7a2a4a", flap: "#7a2a4a", beard: "#5a5048" },
+  grahak: { skin: "#94603c", tunic: "#e8e0cc", trim: "#3a6a8a", belt: "#3a3a3a", gear: "cap", gearCol: "#8a3a2a", beard: "#2a1c12" },
+  bojhwala: { skin: "#7a4a2e", tunic: "#a85a3a", trim: "#e8d8b0", belt: "#3a2414", gear: "turban", gearCol: "#e8dcc4", flap: "#e8dcc4" },
+  jhaduwala: { skin: "#b8845e", tunic: "#6a5a8a", trim: "#e8dcc0", belt: "#3a2a1a", gear: "cap", gearCol: "#f0e8d8", beard: "#d8d4cc" },
 };
-const HGT: Record<string, number> = { rangrez: 1.74, buzurg: 1.64, hammal: 1.78, jawan: 1.72, baap: 1.76, beta: 1.18, dukandar: 1.68, phalwala: 1.7, mashki: 1.72, bachcha: 1.08 };
+const HGT: Record<string, number> = { rangrez: 1.74, buzurg: 1.64, hammal: 1.78, jawan: 1.72, baap: 1.76, beta: 1.18, dukandar: 1.68, phalwala: 1.7, mashki: 1.72, bachcha: 1.08, saudagar: 1.7, grahak: 1.74, bojhwala: 1.78, jhaduwala: 1.62 };
 
 type PPose = Omit<GolPose, "view" | "flip"> & { view?: GolPose["view"] };
 type Act = { id: string; at: V3; yaw: number; pose: PPose; hop?: number };
@@ -302,6 +307,21 @@ const street = (f: number): Act[] => {
     P("phalwala", fruit, yawTo(fruit, [3.4, 0, 1.4]) + 0.9 * near(fruit), { arms: "reach", brow: 0.3, mouth: near(fruit) > 0.3 ? "o" : "smile", open: 0.4, lookX: -0.6 * near(fruit), blink: blinkAt(f, 66) }),
     P("mashki", m0, PI, { walk: (f / FPS) * 4, amp: 0.9, arms: "down", brow: 0.4 * nm, mouth: nm > 0.4 ? "o" : "flat", open: 0.4, lookY: 0.6 * nm }, {}),
     P("bachcha", kid, yawTo(kid, [-3.4, 0, -3.0]), { walk: (f / FPS) * 9, amp: f > 70 ? 1.5 : 0, arms: "up", mouth: "smile", brow: 0.4, blink: blinkAt(f, 50, 3) }),
+    ...crowd(f),
+  ];
+};
+/** the street behind the hook: a merchant haggling with a buyer, a porter crossing, an old man sweeping his step */
+const CROWD_IDS = ["saudagar", "grahak", "bojhwala", "jhaduwala"];
+const crowd = (f: number): Act[] => {
+  const sd: V3 = [-3.05, 0, 8.7], gk: V3 = [-2.7, 0, 9.5];
+  const haggle = sn(f, 9) > 0.2;
+  const bj: V3 = [-2.1 - Math.min(f / FPS, 4) * 0.6, 0, 13.4];
+  const jh: V3 = [1.95, 0, 7.4];
+  return [
+    P("saudagar", sd, yawTo(sd, gk), { arms: haggle ? "up" : "down", mouth: f % 18 < 9 ? "o" : "smile", open: 0.4, brow: 0.3, lean: 4 * sn(f, 11), blink: blinkAt(f, 58, 5) }),
+    P("grahak", gk, yawTo(gk, sd), { arms: haggle ? "down" : "reach", mouth: haggle ? "frown" : "o", open: 0.3, brow: -0.2, tilt: 6 * sn(f, 13), blink: blinkAt(f, 63, 9) }),
+    P("bojhwala", bj, PI / 2, { walk: (f / FPS) * 3.6, amp: 0.8, arms: "up", lean: 10, mouth: "grit", brow: 0.2 }),
+    P("jhaduwala", jh, yawTo(jh, [-1.2, 0, 9]), { arms: "reach", lean: 22 + 10 * sn(f, 5), mouth: "flat", brow: 0.2, lookY: 0.8, blink: blinkAt(f, 72, 2) }),
   ];
 };
 
@@ -322,7 +342,7 @@ const SHOTS: () => Def[] = () => [
       const sw = 0.25 * k;
       return { pos: add(c, [o[0] * Math.cos(sw) - o[2] * Math.sin(sw), o[1], o[2] * Math.cos(sw) + o[0] * Math.sin(sw)]), at: add(c, mixV([0, 0.05, 0.15], [0, 0.22, 0.7], ik(f, LUNGE() - 20, ROLL0() + 10))), fov: lerp(30, 36, k) };
     },
-    cast: (f) => [hero(f)],
+    cast: (f) => [hero(f), ...crowd(f)],
   },
   // 2. FOLLOW THE OBJECT down the street: the camera runs ahead of the coin, low, looking back at it and at him
   //    chasing; the water carrier hops over it, the boy runs after it laughing; it turns left into the dark gateway.
@@ -360,7 +380,7 @@ const SHOTS: () => Def[] = () => [
     a: A("s2-majlis"),
     cam: (f, k) => {
       const h = hero(f).at;
-      return { pos: add(h, [lerp(2.9, 2.55, k), lerp(2.15, 1.95, k), lerp(-0.85, -0.7, k)]), at: mixV(add(C, [0, 0.35, 0.2]), add(h, [-1.4, 0.9, 0.05]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.45), fov: 44 };
+      return { pos: add(h, [lerp(3.05, 2.85, k), lerp(3.2, 3.1, k), lerp(-1.6, -1.5, k)]), at: mixV(add(C, [0.5, 0.1, 0.4]), add(h, [-1.2, 0.6, 0.1]), ik(f, HESIT()[0], HESIT()[0] + 16) * 0.18), fov: 45 };
     },
     cast: (f) => all(f),
   },
@@ -477,28 +497,28 @@ const DhikrLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   useAmiriQuran();
   const a = LN("s2-majlis", 2) - 6, b = LN("s2-majlis", 3) + 2;
   if (f < a || f >= b) return null;
-  const veil = Math.min(ck(f, a, a + 10), 1 - ck(f, b - 10, b));
+  const veil = Math.min(ck(f, a, a + 6), 1 - ck(f, b - 8, b));
   const d = dhikrAt(f, lang);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ backdropFilter: `blur(${14 * veil}px)`, WebkitBackdropFilter: `blur(${14 * veil}px)`, background: `radial-gradient(circle at 50% 46%, rgba(30,18,6,${0.42 * veil}) 0%, rgba(14,8,2,${0.72 * veil}) 100%)` }} />
+      <AbsoluteFill style={{ backdropFilter: `blur(${24 * veil}px)`, WebkitBackdropFilter: `blur(${24 * veil}px)`, background: `radial-gradient(circle at 50% 46%, rgba(40,24,8,${0.55 * veil}) 0%, rgba(12,7,2,${0.82 * veil}) 100%)` }} />
       {d && (() => {
         const w = DHIKR[d.i];
-        const inK = io(ck(d.k, 0, 0.18));
-        const outK = 1 - io(ck(d.k, 0.86, 1));
+        const inK = io(ck(d.k, 0, 0.12));
+        const outK = 1 - io(ck(d.k, 0.9, 1));
         const op = inK * outK * veil;
-        const sc = lerp(0.82, 1, inK) + 0.04 * d.k;
+        const sc = lerp(0.9, 1, inK) + 0.03 * d.k;
         return (
           <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: op }}>
             {Array.from({ length: 14 }, (_, j) => {
               const ang = (j / 14) * PI * 2 + d.k * 0.6;
-              const r = 260 + 120 * d.k + (j % 3) * 30;
+              const r = 380 + 110 * d.k + (j % 3) * 34;
               return <div key={j} style={{ position: "absolute", left: W / 2 + Math.cos(ang) * r - 5, top: HH * 0.45 + Math.sin(ang) * r * 0.7 - 5, width: 10, height: 10, borderRadius: 10, background: "#ffe6a0", boxShadow: "0 0 14px #ffc860", opacity: 0.4 + 0.4 * Math.sin(j + f / 6) }} />;
             })}
-            <div style={{ transform: `scale(${sc})`, textAlign: "center", marginTop: -120, padding: "10px 56px 40px", borderRadius: 48, background: "radial-gradient(ellipse at 50% 50%, rgba(16,9,2,0.62) 0%, rgba(16,9,2,0.35) 70%, rgba(16,9,2,0) 100%)" }}>
-              <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 200, lineHeight: 1.5, direction: "rtl", color: "#ffe39a", textShadow: "0 4px 0 #6a3a08, 0 0 40px rgba(255,190,80,0.75), 0 0 90px rgba(255,160,40,0.45)" }}>{w.ar}</div>
-              <div style={{ ...textStyle(112), marginTop: -20 }}>{w.ro}</div>
-              <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 48, color: "#fff4dc", marginTop: 14, textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{tr(lang, w.m)}</div>
+            <div style={{ transform: `scale(${sc})`, textAlign: "center", marginTop: -80, width: W - 40, padding: "30px 0 60px", borderRadius: 60, background: "radial-gradient(ellipse at 50% 50%, rgba(16,9,2,0.7) 0%, rgba(16,9,2,0.45) 65%, rgba(16,9,2,0) 100%)" }}>
+              <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 260, lineHeight: 1.45, direction: "rtl", whiteSpace: "nowrap", color: "#ffe9a8", textShadow: "0 6px 0 #6a3a08, 0 0 46px rgba(255,190,80,0.85), 0 0 110px rgba(255,160,40,0.5)" }}>{w.ar}</div>
+              <div style={{ ...textStyle(Math.min(150, Math.round(1000 / (w.ro.length * 0.64)))), color: "#ffd84a", marginTop: -10 }}>{w.ro}</div>
+              <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 60, color: "#fff6e2", marginTop: 22, textShadow: "0 3px 12px rgba(0,0,0,0.9)" }}>{tr(lang, w.m)}</div>
             </div>
           </AbsoluteFill>
         );
@@ -531,9 +551,10 @@ const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
 // ------------------------------------------------------------------ 3D world
 const gateOpen = 1;
 const goldK = (f: number) => ik(f, LN("s2-majlis", 3), LN("s2-majlis", 3, 40));
-const World: React.FC<{ f: number }> = ({ f }) => {
+const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov, focusRange }) => {
   const t = f / FPS;
-  const { def, shot } = shotAt(f);
+  const { def, shot: sh } = shotAt(f);
+  const shot = ov ?? sh;
   const g = def.gold ? goldK(f) : 0;
   const inside = shotIdx(f) >= 2;
   const blur = def.blur ? ik(f, LN("s2-majlis", 2) - 6, LN("s2-majlis", 2) + 6) : 0;
@@ -550,19 +571,19 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         />
       )}
       <Dust3D c={[shot.at[0], 1.2, shot.at[2]]} t={t} r={inside ? 5 : 8} n={inside ? 90 : 60} size={0.02} color="#fff0c8" />
-      <PostFX focus={shot.at} range={lerp(shotIdx(f) === 0 ? 1.8 : 16, 0.6, blur)} bloom={0.3 + 0.12 * g} saturation={0.2} contrast={0.1} brightness={0.02 + 0.04 * g} />
+      <PostFX focus={shot.at} range={focusRange ?? lerp(shotIdx(f) === 0 ? 1.8 : 16, 0.6, blur)} bloom={0.3 + 0.12 * g} saturation={0.2} contrast={0.1} brightness={0.02 + 0.04 * g} />
     </>
   );
 };
 
 // ------------------------------------------------------------------ 2D layer
 const SHADOW = "#2a1e0c";
-const Cut: React.FC<{ f: number }> = ({ f }) => {
-  const { def, shot } = shotAt(f);
+const Cut: React.FC<{ f: number; ov?: Shot; cast?: Act[]; soft?: string[]; poses?: Record<string, Partial<PPose>> }> = ({ f, ov, cast, soft = [], poses = {} }) => {
+  const { def, shot: sh } = shotAt(f);
+  const shot = ov ?? sh;
   const cam = shotCamera(shot, W, HH);
   const P2 = (v: V3) => project(cam, v, W, HH);
-  const acts = def
-    .cast(f)
+  const acts = (cast ?? def.cast(f))
     .map((a) => ({ a, p: P2(a.at) }))
     .filter(({ a, p }) => p.inFront && Math.hypot(a.at[0] - shot.pos[0], a.at[2] - shot.pos[2]) > 0.55);
   const people = acts.map(({ a, p }) => {
@@ -576,12 +597,12 @@ const Cut: React.FC<{ f: number }> = ({ f }) => {
     const ahead = P2(add(a.at, [fx, 0, fz]));
     const view = a.pose.view ?? (c > 0.8 ? "front" : c > 0.3 ? "3q" : c > -0.75 ? "side" : "back");
     const flip = ahead.x < p.x;
-    const pose: GolPose = { ...a.pose, view, flip };
+    const pose: GolPose = { ...a.pose, ...poses[a.id], view, flip };
     const ground = P2(a.at);
     return {
       dist: p.dist,
       el: (
-        <g key={a.id}>
+        <g key={a.id} filter={soft.includes(a.id) || (!ov && shotIdx(f) === 0 && CROWD_IDS.includes(a.id)) ? "url(#rc-soft)" : undefined}>
           <ellipse cx={ground.x} cy={ground.y} rx={s * (a.pose.sit ? 1.05 : 0.75)} ry={s * 0.18} fill={SHADOW} opacity={0.24 * (1 - Math.min(1, (a.hop ?? 0) * 2))} />
           <GolSir x={head.x} y={head.y + headY(a.pose) * s} s={s} look={LK[a.id]} pose={pose} />
         </g>
@@ -596,6 +617,9 @@ const Cut: React.FC<{ f: number }> = ({ f }) => {
   return (
     <svg width={W} height={HH} viewBox={`0 0 ${W} ${HH}`} style={{ position: "absolute", inset: 0 }}>
       <defs>
+        <filter id="rc-soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={9} />
+        </filter>
         <radialGradient id="rc-vig" cx="0.5" cy="0.5" r="0.78">
           <stop offset="0.6" stopColor="#000" stopOpacity={0} />
           <stop offset="1" stopColor="#2a1606" stopOpacity={0.26} />
@@ -653,63 +677,47 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   );
 };
 
-/** Thumbnail: a designed split cover. Top: the coin rolling away from the rangrez's reaching hand in the gold street;
- * bottom: the quiet ring of men under the tree where it stopped, and the question. */
-const SplitCover: React.FC<{ lang: Lang }> = ({ lang }) => {
-  const sz = 150;
-  const coin = (cx: number, cy: number, r: number) => (
-    <g>
-      <ellipse cx={cx + r * 0.12} cy={cy} rx={r * 0.42} ry={r} fill="#8a5a12" stroke="#1c1510" strokeWidth={6} />
-      <ellipse cx={cx} cy={cy} rx={r * 0.42} ry={r} fill="#e8b23a" stroke="#1c1510" strokeWidth={6} />
-      <ellipse cx={cx} cy={cy} rx={r * 0.3} ry={r * 0.72} fill="none" stroke="#b07a18" strokeWidth={4} strokeDasharray="8 6" />
-      <ellipse cx={cx - r * 0.1} cy={cy - r * 0.35} rx={r * 0.08} ry={r * 0.22} fill="#fff6d0" opacity={0.8} />
-    </g>
-  );
+/** Cover (owner 2026-12-14, like the 340k video): a real film frame. The rangrez's face in front, the ring of men
+ * blurred behind him, the gold Hadith card above with the Arabic, and one line of hook. */
+const COVER_F = () => HESIT()[0] + 10;
+/** He stands at the edge of the ring and looks back at us; behind him the men sit in dhikr round the coin. */
+export const coverScene = (d = 2.6, side = 0.0, up = 0.15, aim = 0.3, fov = 34): { f: number; shot: Shot; cast: Act[] } => {
+  const f = COVER_F();
+  const dirR = nrm(sub(C, EDGE));
+  const sd: V3 = [-dirR[2], 0, dirR[0]];
+  const cam = add(EDGE, add(scl(dirR, -d), add(scl(sd, side), [0, 0, 0])));
+  const me = P("rangrez", EDGE, yawTo(EDGE, cam), { arms: "down", brow: 0.75, mouth: "o", open: 0.35, wide: 0.6, lookY: 0.1, blink: 0 });
+  const h = HEAD(me, HGT.rangrez);
+  const shot: Shot = { pos: [cam[0], h[1] + up, cam[2]], at: add(h, add(scl(sd, side * 0.3), [0, aim, 0])), fov };
+  return { f, shot, cast: [me, ...ring(f)] };
+};
+const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
+  useAmiriQuran();
+  const { f, shot, cast } = coverScene(2.4, 0, 1.0, -0.25, 36);
+  const c = CARDS()[0];
   return (
-    <AbsoluteFill>
-      <svg width={W} height={HH} viewBox={`0 0 ${W} ${HH}`}>
-        <defs>
-          <linearGradient id="sc-top" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#3a74c8" />
-            <stop offset="0.55" stopColor="#ffd9a0" />
-            <stop offset="1" stopColor="#e8a85a" />
-          </linearGradient>
-          <linearGradient id="sc-bot" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2e4a2a" />
-            <stop offset="1" stopColor="#c8a070" />
-          </linearGradient>
-        </defs>
-        <rect width={W} height={HH * 0.52} fill="url(#sc-top)" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <rect key={i} x={-40 + i * 240} y={HH * 0.2 - (i % 2) * 60} width={200} height={HH * 0.32 + (i % 2) * 60} fill={["#d9a86a", "#ead8b4", "#c87a52", "#e2b9a4", "#d4b47c"][i]} stroke="#1c1510" strokeWidth={5} />
-        ))}
-        {[0, 1, 2].map((i) => (
-          <path key={`m${i}`} d={`M${560 - i * 40} ${HH * 0.43 + i * 26} L${760 - i * 30} ${HH * 0.43 + i * 26}`} stroke="#fff6d8" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
-        ))}
-        <GolSir x={330} y={HH * 0.5} s={sz} look={LK.rangrez} pose={{ view: "side", arms: "reach", lean: 16, mouth: "o", open: 0.9, wide: 0.9, brow: 0.9, lookY: 0.4, walk: 1.1, amp: 1.6 }} />
-        {coin(840, HH * 0.44, 92)}
-        <rect y={HH * 0.52} width={W} height={HH * 0.48} fill="url(#sc-bot)" />
-        <rect y={HH * 0.52 - 6} width={W} height={12} fill="#1c1510" />
-        <circle cx={W * 0.5} cy={HH * 0.66} r={250} fill="#3f6a2a" stroke="#1c1510" strokeWidth={6} />
-        <circle cx={W * 0.3} cy={HH * 0.64} r={170} fill="#4f7a2e" stroke="#1c1510" strokeWidth={6} />
-        <circle cx={W * 0.72} cy={HH * 0.645} r={180} fill="#5f8a34" stroke="#1c1510" strokeWidth={6} />
-        <rect x={W * 0.5 - 40} y={HH * 0.66} width={80} height={HH * 0.14} fill="#6a4e36" stroke="#1c1510" strokeWidth={6} />
-        <ellipse cx={W * 0.5} cy={HH * 0.82} rx={440} ry={80} fill="#d8b45e" stroke="#1c1510" strokeWidth={5} />
-        {[
-          ["buzurg", 150, "front", "tasbeeh"],
-          ["baap", 360, "front", "dua"],
-          ["hammal", 720, "front", "dua"],
-          ["jawan", 930, "front", "tasbeeh"],
-        ].map(([id, x, v, arms], i) => (
-          <GolSir key={i} x={x as number} y={HH * 0.82 + 10} s={100} look={LK[id as string]} pose={{ view: v as GolPose["view"], sit: 1, arms: arms as GolPose["arms"], beads: i, mouth: "o", open: 0.2, blink: 0.5, lookY: 0.3 }} />
-        ))}
-        {coin(W * 0.5, HH * 0.81, 30)}
-      </svg>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 70 }}>
-        <div style={{ ...textStyle(104), maxWidth: 1000, lineHeight: 1.05 }}>{tr(lang, { ur: "Sirf sikke ke liye aaya…", en: "Came only for a coin…" })}</div>
+    <AbsoluteFill style={{ background: "#1a1006" }}>
+      <World3D w={W} h={HH}>
+        <World f={f} ov={shot} focusRange={1.1} />
+      </World3D>
+      <Cut f={f} ov={shot} cast={cast} soft={RING_IDS.filter(Boolean)} />
+      <AbsoluteFill style={{ background: "linear-gradient(rgba(20,10,2,0.7) 0%, rgba(20,10,2,0) 22%, rgba(20,10,2,0) 52%, rgba(20,10,2,0.78) 100%)" }} />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 90 }}>
+        <div style={{ ...textStyle(108), maxWidth: 1000, lineHeight: 1.05 }}>{tr(lang, { ur: "Sirf sikke ke liye aaya tha…", en: "He only came for a coin…" })}</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 50 }}>
-        <div style={{ ...textStyle(150), color: "#fff2c8" }}>{tr(lang, { ur: "phir?", en: "then?" })}</div>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 1230, height: 470, borderRadius: 34, background: "#d8a032", padding: 16, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.45)" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 22, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)" }}>
+          <div style={{ position: "absolute", inset: 24, borderRadius: 14, border: "4px solid #d8a032" }} />
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6 }}>
+            {c.arabic.map((x, i) => (
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 92, lineHeight: 1.45, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>{x}</div>
+            ))}
+            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 30, color: "#a87420", letterSpacing: 1, marginTop: 4 }}>Sahih al-Bukhari 6408</div>
+          </div>
+        </div>
+      </div>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 70 }}>
+        <div style={{ ...textStyle(64), color: "#fff2c8", maxWidth: 980 }}>{tr(lang, { ur: "…aur Allah ne kya farmaya?", en: "…and what did Allah say?" })}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -762,7 +770,7 @@ export const raahChaltaAadmiVisuals: FilmVisuals = {
   sfx: SFX(),
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   inspect: (f) => inspect(f),
-  thumbnails: [SplitCover],
+  thumbnails: [FilmCover],
   noCaptions: (f) => !!cardAt(f) || !!dhikrAt(f),
 };
 
