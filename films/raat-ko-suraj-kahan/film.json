@@ -1,0 +1,250 @@
+{
+  "id": "raat-ko-suraj-kahan",
+  "title": "Raat Ko Suraj Kahan Jaata Hai",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199",
+      "Sahih Muslim 158 https://sunnah.com/muslim:158"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": {
+      "ur": 0.18,
+      "en": 0.12
+    },
+    "tempo": {
+      "ur": 1.08,
+      "en": 1.06
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "Hindi-Urdu Hindustani storyteller, quiet wonder: the first question curious and hushed, as if looking at the sky at dusk; the Prophet's words and the journey beneath the Throne slow, reverent and a little awed; the line 'ek din uska sajda qabool nahi hoga' with a tremor of gravity, then the order and 'maghrib se nikalega' low and weighty; then warm relief for 'abhi der nahi hui', and the last question soft, slow and personal. Natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight). Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller, quiet wonder: the first question curious and hushed, as if looking at the sky at dusk; the Prophet's words and the journey beneath the Throne slow, reverent and a little awed; the line 'a day will come when its prostration will not be accepted' with a tremor of gravity, then the order and 'it will rise from the west' low and weighty; then warm relief for 'it is not too late yet', and the last question soft, slow and personal. Natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight). Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    },
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffc46b",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Suraj raat ko kahan?",
+      "en": "Where does the sun go?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi hairat-angez Hadees ke liye subscribe karein.",
+      "voiceText": "ऐसी हैरत-अंगेज़ हदीस के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more Hadith that will amaze you."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost sawaal poochta rehta hai, use ye bhejiye.",
+      "voiceText": "जो दोस्त सवाल पूछता रहता है, उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who keeps asking big questions."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ko share karein, aur follow karein.",
+      "voiceText": "घर वालों को शेयर करें, और फ़ॉलो करें।",
+      "en": {
+        "text": "Share with your family, and follow us."
+      },
+      "style": "warm, bright and friendly, a smile in the voice"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-shaam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Shaam ko suraj doob jaata hai… lekin raat ko wo jaata kahan hai?",
+          "voiceText": "शाम को सूरज डूब जाता है… लेकिन रात को वो जाता कहाँ है?",
+          "en": {
+            "text": "The sun sets every evening… but where does it go at night?"
+          },
+          "style": "hushed and curious, eyes on the dusk sky, a breath after the dots"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne Abu Dharr se yahi poochha. Unhone kaha: Allah aur uska Rasool behtar jaante hain.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने अबू ज़र से यही पूछा। उन्होंने कहा: अल्लाह और उसका रसूल बेहतर जानते हैं।",
+          "en": {
+            "text": "The Prophet ﷺ asked Abu Dharr this very question. He said: Allah and His Messenger know best."
+          },
+          "style": "calm and reverent; the humble reply soft"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir farmaya: wo Arsh ke neeche sajde mein gir jaata hai… aur ijazat milne par dobara nikalta hai.",
+          "voiceText": "फिर फ़रमाया: वो अर्श के नीचे सज्दे में गिर जाता है… और इजाज़त मिलने पर दोबारा निकलता है।",
+          "en": {
+            "text": "Then he said: it falls in prostration beneath the Throne… and rises again once it is given permission."
+          },
+          "style": "slow, awed and hushed, each 'sajda' and 'ijazat' with weight"
+        }
+      ]
+    },
+    {
+      "id": "s2-din",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lekin ek din uska sajda qabool nahi hoga. Hukm hoga: jahan se aaya, wahin laut ja… aur wo maghrib se nikalega.",
+          "voiceText": "लेकिन एक दिन उसका सज्दा क़ुबूल नहीं होगा। हुक्म होगा: जहाँ से आया, वहीं लौट जा… और वो मग़रिब से निकलेगा।",
+          "en": {
+            "text": "But a day will come when its prostration will not be accepted. The order will be: return from where you came… and it will rise from the west."
+          },
+          "style": "a tremor of gravity; the order low and heavy; 'maghrib se' slow, a breath before it"
+        }
+      ]
+    },
+    {
+      "id": "s3-subah",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aaj bhi wo mashriq se nikla… abhi der nahi hui.",
+          "voiceText": "आज भी वो मशरिक़ से निकला… अभी देर नहीं हुई।",
+          "en": {
+            "text": "Today it rose from the east again… it is not too late yet."
+          },
+          "style": "warm relief, a small smile in the voice"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj sajda kab karenge?",
+          "voiceText": "और आप… आज सज्दा कब करेंगे?",
+          "en": {
+            "text": "And you… when will you prostrate today?"
+          },
+          "style": "soft, slow and personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Raat ko suraj kahan jaata hai? Jawab Hadith mein hai… 🌅",
+      "alts": [
+        "Suraj roz kisse ijazat maangta hai? | aakhir tak dekhiye",
+        "Ek din suraj ke saath wo hoga jo kabhi nahi hua… 😮"
+      ],
+      "description": "Shaam ko suraj doob jaata hai… lekin raat ko wo jaata kahan hai? Rasoolullah ﷺ ne iska jawab diya, aur us jawab mein ek aisa din bhi hai jo abhi aana baaki hai… 🌅\n\n💬 Aur aap… aaj sajda kab karenge?\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.\n\n🔔 Aisi hairat-angez Hadees ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Suraj",
+        "#Sajda",
+        "#SahihBukhari",
+        "#IslamicShorts",
+        "#UrduStories",
+        "#Quran",
+        "#Hairat"
+      ]
+    },
+    "en": {
+      "title": "Where does the sun go at night? The Hadith has the answer… 🌅",
+      "alts": [
+        "Who does the sun ask permission from every night? | watch till the end",
+        "One day something will happen to the sun that never has… 😮"
+      ],
+      "description": "The sun sets every evening… but where does it go at night? The Prophet ﷺ answered, and in that answer is a day that has not come yet… 🌅\n\n💬 And you… when will you prostrate today?\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.\n\n🔔 Subscribe for more Hadith that will amaze you.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Sun",
+        "#Sujood",
+        "#SahihBukhari",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#Faith",
+        "#Wonder"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Raat ko suraj kahan jaata hai? 🌅",
+        "description": "Jo dost sawaal poochta rehta hai, use ye reel bhejiye. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Suraj",
+          "#Sajda",
+          "#Hairat"
+        ]
+      },
+      "en": {
+        "title": "Where does the sun go at night? 🌅",
+        "description": "Send this to a friend who keeps asking big questions. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Sun",
+          "#Sujood",
+          "#Wonder"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Raat ko suraj kahan jaata hai? 🌅",
+        "description": "Ghar walon ke saath share karein. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Suraj",
+          "#Family",
+          "#Sajda"
+        ]
+      },
+      "en": {
+        "title": "Where does the sun go at night? 🌅",
+        "description": "Share it with your family. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Sun",
+          "#Family",
+          "#Sujood"
+        ]
+      }
+    }
+  }
+}
