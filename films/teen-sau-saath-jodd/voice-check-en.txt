@@ -1,0 +1,83 @@
+BAD s1-jodd#0             75%  script: Your body has 360 joints… and each one owes a charity, from this very morning.
+                         heard:  Your body has 360 joints, and each one owes a charity.
+                         !! missing at end: 'frmthsvrmrnng'
+BAD s1-jodd#1             81%  script: Irfan did not know this. His morning was… just a rush.
+                         heard:  from this very morning. Earfun did not know this. His morning was just a rush.
+                         !! extra at start: 'frmthsvrmrnng'
+BAD s2-amal#0             89%  script: The Prophet ﷺ said: every SubhanAllah is charity… every Alhamdulillah is charity… every Allahu Akbar is charity.
+                         heard:  The Prophet, sallallahu alayhi wasallam, said, Every subhanallah is charity. Every alhamdulillah is charity.
+                         !! missing at end: 'vrllhkbrschrt'
+BAD s2-amal#1             51%  script: Moving a thorn from the road is charity. A kind word is charity.
+                         heard:  Every Allahu Akbar is charity. Moving a thorn from the road?
+                         !! extra at start: 'vrllhkbrschrt'
+                         !! missing at end: 'schrtkndwrdschrt'
+                         !! does not match the script (51%)
+BAD s3-duha#0             26%  script: Wa yujzi'u min dhalika rak'atani yarka'uhuma minad-duha.
+                         heard:  is charity. A kind word is charity.
+                         !! extra at start: 'schrtk'
+                         !! missing at start: 'wjzm'
+                         !! extra at end: 'wrdschrt'
+                         !! missing at end: 'hlkrktnrkhmmnddh'
+                         !! does not match the script (26%)
+BAD s3-duha#1             37%  script: …and in place of all of that, two rak'ahs of Duha are enough.
+                         heard:  Why you see you mean thalika raq 'a thani? Yarka 'u huma mina dduha.
+                         !! extra at start: 'whsmn'
+                         !! missing at start: 'ndnplcfllf'
+                         !! missing at end: 'rngh'
+                         !! does not match the script (37%)
+BAD s3-duha#2             34%  script: Irfan prayed two rak'ahs… and the charity of all 360 joints was done.
+                         heard:  And in place of all of that, two Rakahs of Dhuha are enough. Irfan prayed two Rakahs.
+                         !! extra at start: 'ndnplcfllfthttwrkhsfdhhrngh'
+                         !! missing at end: 'ndthchrtflljntswsdn'
+                         !! does not match the script (34%)
+BAD s3-duha#3             47%  script: And you… which joint will you give charity for today?
+                         heard:  and the charity of all 360 joints was done. And you.
+                         !! extra at end: 'lljntswsdnnd'
+                         !! does not match the script (47%)
+BAD outro-youtube#0       26%  script: Subscribe for more Hadith like this.
+                         heard:  Which joint will you give charity for today?
+                         !! extra at start: 'whchjntwllgvchrt'
+                         !! missing at start: 'sbscrb'
+                         !! missing at end: 'mrhdthlkths'
+                         !! does not match the script (26%)
+BAD outro-instagram#0     38%  script: Send this to a friend who says 'no time'.
+                         heard:  Subscribe for more hadith like this.
+                         !! extra at start: 'sbscrbfrmrh'
+                         !! missing at end: 'sntm'
+                         !! does not match the script (38%)
+BAD outro-facebook#0      65%  script: Share with your family, and follow us.
+                         heard:  Send this to a friend who says no time. Share with your family, and follow us.
+                         !! extra at start: 'sndthstfrndwhssntm'
+                         !! does not match the script (65%)
+
+salawat: script 1x, heard 1x
+RESULT: 29 problem(s):
+  s1-jodd#0: missing at end: 'frmthsvrmrnng'
+  s1-jodd#1: extra at start: 'frmthsvrmrnng'
+  s2-amal#0: missing at end: 'vrllhkbrschrt'
+  s2-amal#1: extra at start: 'vrllhkbrschrt'
+  s2-amal#1: missing at end: 'schrtkndwrdschrt'
+  s2-amal#1: does not match the script (51%)
+  s3-duha#0: extra at start: 'schrtk'
+  s3-duha#0: missing at start: 'wjzm'
+  s3-duha#0: extra at end: 'wrdschrt'
+  s3-duha#0: missing at end: 'hlkrktnrkhmmnddh'
+  s3-duha#0: does not match the script (26%)
+  s3-duha#1: extra at start: 'whsmn'
+  s3-duha#1: missing at start: 'ndnplcfllf'
+  s3-duha#1: missing at end: 'rngh'
+  s3-duha#1: does not match the script (37%)
+  s3-duha#2: extra at start: 'ndnplcfllfthttwrkhsfdhhrngh'
+  s3-duha#2: missing at end: 'ndthchrtflljntswsdn'
+  s3-duha#2: does not match the script (34%)
+  s3-duha#3: extra at end: 'lljntswsdnnd'
+  s3-duha#3: does not match the script (47%)
+  outro-youtube#0: extra at start: 'whchjntwllgvchrt'
+  outro-youtube#0: missing at start: 'sbscrb'
+  outro-youtube#0: missing at end: 'mrhdthlkths'
+  outro-youtube#0: does not match the script (26%)
+  outro-instagram#0: extra at start: 'sbscrbfrmrh'
+  outro-instagram#0: missing at end: 'sntm'
+  outro-instagram#0: does not match the script (38%)
+  outro-facebook#0: extra at start: 'sndthstfrndwhssntm'
+  outro-facebook#0: does not match the script (65%)
