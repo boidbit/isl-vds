@@ -6,15 +6,15 @@ export const R = {
  ],
  "s2-masjid": [
   214,
-  479
+  511
  ],
  "s3-hadith": [
-  479,
-  838
+  511,
+  874
  ],
  "s4-tarazu": [
-  838,
-  1169
+  874,
+  1230
  ]
 } as const;
 export const L: Record<string, number> = {
@@ -23,10 +23,10 @@ export const L: Record<string, number> = {
  "s2-masjid#0": 223,
  "s2-masjid#1": 321,
  "s2-masjid#2": 383,
- "s3-hadith#0": 488,
- "s3-hadith#1": 650,
- "s4-tarazu#0": 847,
- "s4-tarazu#1": 969,
- "s4-tarazu#2": 1101
+ "s3-hadith#0": 520,
+ "s3-hadith#1": 719,
+ "s4-tarazu#0": 883,
+ "s4-tarazu#1": 1012,
+ "s4-tarazu#2": 1144
 };
-export const TOTAL = 1169;
+export const TOTAL = 1230;

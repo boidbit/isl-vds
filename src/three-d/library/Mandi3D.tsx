@@ -20,7 +20,7 @@ const H = (i: number, k: number) => hash2(i * 1.37 + k * 0.11, k * 3.7 + i * 0.0
 
 // ------------------------------------------------------------------ light
 export const MANDI_NOON: Light = { top: "#5a86c0", mid: "#c8d8e4", low: "#f4e6c8", sun: [-0.35, 0.88, 0.32], sunCol: "#fff6e4", sunI: 2.9, amb: "#e8dcc8", ambI: 0.95, fog: "#e8dcc0", near: 30, far: 260, stars: 0 };
-export const MANDI_DUSK: Light = { top: "#3a3260", mid: "#d06a3e", low: "#ffb066", sun: [-0.82, 0.12, -0.55], sunCol: "#ff9a52", sunI: 2.3, amb: "#a07062", ambI: 0.72, fog: "#c87a50", near: 24, far: 300, stars: 0 };
+export const MANDI_DUSK: Light = { top: "#3a3260", mid: "#d06a3e", low: "#ffb066", sun: [-0.82, 0.22, 0.45], sunCol: "#ffa862", sunI: 2.5, amb: "#c09080", ambI: 0.95, fog: "#c87a50", near: 24, far: 300, stars: 0 };
 
 // ------------------------------------------------------------------ positions (metres)
 export const MANDI = {
@@ -248,7 +248,7 @@ export const Tarazu3D: React.FC<{ at: V3; s?: number; tilt: number; left?: numbe
   t,
 }) => {
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6a4a2e", roughness: 0.85 }), []);
-  const brass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c8962e", metalness: 0.9, roughness: 0.28, envMapIntensity: 1.2 }), []);
+  const brass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d8a440", metalness: 0.45, roughness: 0.32, emissive: "#3a2408", side: THREE.DoubleSide }), []);
   const iron = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2e2a28", metalness: 0.75, roughness: 0.4 }), []);
   const heapList = useMemo(() => {
     // a mountain of sacks heaped in the left pan (dish-local, y up)
@@ -321,7 +321,7 @@ export const Tarazu3D: React.FC<{ at: V3; s?: number; tilt: number; left?: numbe
               <torusGeometry args={[PAN_R * 0.97, 0.018, 8, 40]} />
             </mesh>
             {sd === -1 && left > 0 && <Sacks list={[{ p: [0, -0.02, 0], r: 0.4 }]} scale={0.62 * Math.min(1, left)} />}
-            {sd === -1 && heap > 0 && <Sacks list={heapList.slice(0, Math.max(1, Math.round(heapList.length * Math.min(1, heap))))} scale={0.33} tint="#e6d0b0" />}
+            {sd === -1 && heap > 0 && <Sacks list={heapList.slice(0, Math.max(1, Math.round(heapList.length * Math.min(1, heap))))} scale={0.42} tint="#e6d0b0" />}
             {sd === 1 && right > 0 && <Sacks list={[{ p: [0, -0.02, 0], r: 0.2 }]} scale={0.62 * Math.min(1, right)} />}
             {sd === 1 && glow > 0 && (
               <>
