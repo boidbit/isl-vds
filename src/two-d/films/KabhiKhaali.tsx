@@ -163,7 +163,8 @@ const drift = (f: number, s: Shot, a = 0.03): Shot => ({ ...s, pos: [s.pos[0] + 
 const W = (x: number, z: number, up: number): V3 => [x, wadiH(x, z) + up, z];
 const RIVER = (z: number, up: number): V3 => [meander(z), Math.max(up, wadiH(meander(z), z) + up), z];
 const { ROTI, HERO, TRAV_OUT, TRAV_IN, TIN } = DUKAN;
-const HERO_HEAD: V3 = [HERO[0], 1.0, HERO[2]];
+/** the hungry man at the end: sitting by the fire across from him, under the roof */
+const TRAV_SIT: V3 = [0.62, 0, -0.5];
 
 const wadiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   if (f < DUK0()) {
@@ -227,7 +228,7 @@ const dukanShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   }
   if (f < DOOR0()) {
     // insert: the empty flour tin, the empty paraat… to the one roti on the tava
-    const s = moveShot(f, TIN0(), DOOR0(), sh([-0.35, 1.05, 1.55], add(TIN, [0, 0.12, 0]), 38), sh([0.55, 0.95, 0.75], ROTI, 36));
+    const s = moveShot(f, TIN0(), DOOR0(), sh([0.15, 1.6, 1.15], [-0.7, 0.15, -0.15], 46), sh([0.4, 1.3, 0.55], ROTI, 40));
     const kf = ck(f, TIN0(), DOOR0());
     return { shot: drift(f, s, 0.006), focus: kf < 0.5 ? add(TIN, [0, 0.1, 0]) : ROTI, range: 0.5 };
   }
@@ -243,14 +244,14 @@ const dukanShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   }
   if (f < POV0()) {
     // the match: from the moon to the round roti on the tava, top-down, puffing
-    const s = moveShot(f, TAVA0(), POV0() + 6, sh(add(ROTI, [0, 0.62, 0.02]), ROTI, 30), sh(add(ROTI, [0.05, 0.48, 0.16]), ROTI, 34));
+    const s = moveShot(f, TAVA0(), POV0() + 6, sh(add(ROTI, [0.3, 0.62, 0.42]), ROTI, 38), sh(add(ROTI, [0.22, 0.48, 0.34]), ROTI, 36));
     return { shot: { ...s, roll: lerp(0, 14, ck(f, TAVA0(), POV0())) }, focus: ROTI, range: 0.3 };
   }
   // the end: outside in the rain at dusk, slowly pulling back and up (it keeps moving through the ending)
   const k = ck(f, WIDE0(), WIDE0() + 140);
   const e = Math.max(0, f - (WIDE0() + 140)) / 30;
   const pos: V3 = [lerp(2.1, 3.0, io(k)) + e * 0.06, lerp(1.35, 1.9, io(k)) + e * 0.04, lerp(5.0, 8.4, io(k)) + e * 0.22];
-  return { shot: drift(f, sh(pos, [lerp(-0.05, 0, k), lerp(0.75, 0.95, k), -0.4], lerp(38, 42, k)), 0.02), focus: [0, 0.8, -0.2], range: 3 };
+  return { shot: drift(f, sh(pos, [lerp(-0.05, 0, k), lerp(0.6, 0.85, k), -0.5], lerp(34, 40, k)), 0.02), focus: [0, 0.6, -0.5], range: 3 };
 };
 
 const shotAt = (f: number): ShotOut => {
@@ -361,11 +362,11 @@ const actorsAt = (f: number): Puppet3DActor[] => {
   out.push({ key: "rotiwala", at: HERO, face: [0.75, 0, 0.8], h: 1.7, look: ROTIWALA, pose: { ...base(f, 3), kneel: 0.92, lean: 4, headTilt: 2, armF: [18, 30], armB: [14, 26], brow: 0.2, mouth: "smile", look: 0.7 } as Partial<MusafirPose>, hero: true, light: "r" });
   out.push({
     key: "musafir",
-    at: TRAV_IN,
-    face: [-0.8, 0, -0.7],
+    at: TRAV_SIT,
+    face: [-1, 0, 0.35],
     h: 1.74,
     look: MUSAFIR,
-    pose: { ...base(f, 17), lean: 3, headTilt: 6 + eat * 4, armF: [40 + eat * 18, 100], armB: [30, 90], brow: 0.3, mouth: "smile", look: -0.3 } as Partial<MusafirPose>,
+    pose: { ...base(f, 17), kneel: 0.9, lean: 6, headTilt: 6 + eat * 4, armF: [40 + eat * 18, 100], armB: [30, 90], brow: 0.3, mouth: "smile", look: -0.3 } as Partial<MusafirPose>,
     holdF: handRoti(),
     light: "l",
   });
@@ -401,8 +402,8 @@ const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov,
           moon={s4 ? 1 : 0}
           rain={s4 ? 0.7 : 1}
           roti={rotiOn ? { at: rotiAt, puff, flip: f < TAVA0() ? flipK : 0 } : null}
-          steam={rotiOn ? 1 : 0.35}
-          travSteam={f >= WIDE0() ? [TRAV_IN[0] - 0.25, 1.15, TRAV_IN[2] - 0.15] : null}
+          steam={rotiOn ? (s4 ? 0.4 : 1) : 0.35}
+          travSteam={f >= WIDE0() ? [TRAV_SIT[0] - 0.2, 0.85, TRAV_SIT[2] + 0.05] : null}
         />
       )}
       {place === "dukan" &&
@@ -611,13 +612,13 @@ const textStyle = (size: number, color = "#ffd25a"): React.CSSProperties => ({
 /** Soft dips where the place changes (~0.5 s). */
 const DIPS = (): { at: number; col: string; w: number }[] => [
   { at: DUK0(), col: "#c8d0c8", w: 8 },
-  { at: FACE0(), col: "#0c0e0c", w: 6 },
-  { at: UP0(), col: "#0c0e0c", w: 6 },
+  { at: FACE0(), col: "#2c2620", w: 6 },
+  { at: UP0(), col: "#2c2620", w: 6 },
   { at: WAD1(), col: "#2a3030", w: 9 },
   { at: TAVA0(), col: "#fff4d8", w: 9 },
-  { at: POV0(), col: "#140c08", w: 6 },
-  { at: CARD1(), col: "#140c08", w: 6 },
-  { at: WIDE0(), col: "#0c0e0c", w: 7 },
+  { at: POV0(), col: "#3a2618", w: 6 },
+  { at: CARD1(), col: "#3a2618", w: 6 },
+  { at: WIDE0(), col: "#2c2620", w: 7 },
 ];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   useAmiriQuran();
