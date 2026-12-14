@@ -179,7 +179,7 @@
   },
   "scenes": [
     {
-      "id": "s1-hook",
+      "id": "kahani",
       "lines": [
         {
           "speaker": "narrator",
@@ -190,42 +190,25 @@
           },
           "style": "hushed, puzzled, a gripping question",
           "pauseAfter": 0.2
-        }
-      ]
-    },
-    {
-      "id": "s2-do-rotiyan",
-      "lines": [
+        },
         {
           "speaker": "narrator",
           "text": "Thodi der pehle… ek nek aurat ke ghar sirf 2 rotiyan thi. Faqeer aaya, to dono de di.",
           "voiceText": "थोड़ी देर पहले… एक नेक औरत के घर सिर्फ़ दो रोटियाँ थीं। फ़क़ीर आया, तो दोनों दे दीं।",
           "en": {
-            "text": "A little earlier… a pious woman had only 2 loaves at home. A beggar came, and she gave him both."
+            "text": "A pious woman had only 2 loaves at home. A beggar came, and she gave him both."
           },
-          "style": "calm storytelling, a soft surprise at 'dono de di'",
-          "pauseAfter": 0.2
-        }
-      ]
-    },
-    {
-      "id": "s3-thaal-18",
-      "lines": [
+          "style": "calm storytelling, a soft surprise at 'dono de di'"
+        },
         {
           "speaker": "narrator",
           "text": "Phir naukrani thaal laayi. Usne gini… 18. Rotiyan wapas kar di.",
           "voiceText": "फिर नौकरानी थाल लाई। उसने गिनीं… अठारह। रोटियाँ वापस कर दीं।",
           "en": {
-            "text": "Then a maid brought a tray. She counted… 18. She sent it back."
+            "text": "A maid brought a tray. She counted… 18. She sent it back."
           },
-          "style": "counting slowly, then a firm quiet 'wapas'",
-          "pauseAfter": 0.2
-        }
-      ]
-    },
-    {
-      "id": "s4-thaal-20",
-      "lines": [
+          "style": "counting slowly, then a firm quiet 'wapas'"
+        },
         {
           "speaker": "narrator",
           "text": "Naukrani phir aayi… ab 20. Usne rakh li.",
@@ -233,14 +216,8 @@
           "en": {
             "text": "The maid came again… now 20. She kept them."
           },
-          "style": "light, a small smile",
-          "pauseAfter": 0.2
-        }
-      ]
-    },
-    {
-      "id": "s5-waada",
-      "lines": [
+          "style": "light, a small smile"
+        },
         {
           "speaker": "narrator",
           "text": "Usne kaha: 2 rotiyan Allah ke liye di thi. Allah ka waada hai:",
@@ -248,14 +225,8 @@
           "en": {
             "text": "She said: I gave 2 loaves for Allah. Allah has promised:"
           },
-          "style": "warm, certain, reverent at 'Allah ka waada'",
-          "pauseAfter": 0.1
-        }
-      ]
-    },
-    {
-      "id": "s6-tilawat",
-      "lines": [
+          "style": "warm, certain, reverent at 'Allah ka waada'"
+        },
         {
           "speaker": "narrator",
           "text": "Jo ek neki laayega, uske liye uska das guna hai.",
@@ -269,27 +240,7 @@
             "from": 0,
             "to": 8.95
           }
-        }
-      ]
-    },
-    {
-      "id": "s7-das-guna",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Ek neki ka das guna… 2 ki 20.",
-          "voiceText": "एक नेकी का दस गुना… दो की बीस।",
-          "en": {
-            "text": "One good deed, ten times over… 2 become 20."
-          },
-          "style": "awe, slow and clear",
-          "pauseAfter": 0.2
-        }
-      ]
-    },
-    {
-      "id": "s8-raaz",
-      "lines": [
+        },
         {
           "speaker": "narrator",
           "text": "Aur 18 isliye aayi, kyunki naukrani ne 2 apne liye rakh li thi.",
@@ -298,13 +249,8 @@
             "text": "And 18? The maid had kept 2 for herself."
           },
           "style": "a gentle reveal with a hint of a smile, no blame",
-          "pauseAfter": 0.3
-        }
-      ]
-    },
-    {
-      "id": "s9-sawaal",
-      "lines": [
+          "pauseAfter": 0.2
+        },
         {
           "speaker": "narrator",
           "text": "Aur aap… tangi mein bhi dete hain?",
