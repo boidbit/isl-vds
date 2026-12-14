@@ -11,30 +11,31 @@
 4. Weakest: the sun itself asks permission every night; the ordinary person is the viewer, shown as a boy.
 5. Strangest detail: the sun bows and ASKS PERMISSION to rise, every night.
 
-## Script (draft 1, ~78 words Urdu = ~34 s + ayah ~5 s + ending ~4 s)
+## Script (v2: owner chose no Arabic card, so Abu Dharr's humble reply is back; ~87 words Urdu = ~38 s + ending ~4 s)
 **s1-shaam**
 - #0 Shaam ko suraj doob jaata hai… lekin raat ko wo jaata kahan hai?
-- #1 Rasoolullah ﷺ ne Abu Dharr se yahi poochha, phir farmaya: wo Arsh ke neeche sajde mein gir jaata hai… aur ijazat milne par dobara nikalta hai.
+- #1 Rasoolullah ﷺ ne Abu Dharr se yahi poochha. Unhone kaha: Allah aur uska Rasool behtar jaante hain.
+- #2 Phir farmaya: wo Arsh ke neeche sajde mein gir jaata hai… aur ijazat milne par dobara nikalta hai.
 
 **s2-din**
 - #0 Lekin ek din uska sajda qabool nahi hoga. Hukm hoga: jahan se aaya, wahin laut ja… aur wo maghrib se nikalega.
 
-**s3-ayat**
-- tilawat: 36:38 first phrase, "Wash-shamsu tajri li-mustaqarrin laha" (real qari, Alafasy; the Hadith itself says this is the ayah's meaning)
-- #1 Aaj bhi wo mashriq se nikla… abhi der nahi hui.
-- #2 Aur aap… aaj sajda kab karenge?
+**s3-subah**
+- #0 Aaj bhi wo mashriq se nikla… abhi der nahi hui.
+- #1 Aur aap… aaj sajda kab karenge?
 
-**End line on screen:** "Suraj bhi sajda karta hai." + small "Sahih Bukhari 3199 · Muslim 158".
-(The longer format would also keep Abu Dharr's humble reply "Allah aur uska Rasool behtar jaante hain" and a longer journey.)
+**End line on screen:** "Suraj bhi sajda karta hai." + small "Sahih Bukhari 3199 · Muslim 158". No Arabic card, no ayat (owner, 2026-12-14).
+Style: Hybrid 3D, Short ~50 s, design cover (thumbnail).
 
 ## Picture plan (one row per line: line -> what the viewer SEES -> what he understands)
 | line | sees | understands |
 |---|---|---|
 | s1#0 | a shepherd boy on a golden hill, flock around him, the sun sinking behind the ridge, long shadows | the daily sunset, and the boy wondering where it goes |
-| s1#1 | the camera follows the sun under the horizon into a vast dark; the sun disc lowers and its light spreads flat like a bow; a far gold ray comes and it rises again | it bows and asks permission every night |
-| s2#0 | the same hill shot as s1: now the sun comes UP in the west, the flock and shadows frozen; the disc stops and a dark wave of "no" passes; it turns back | a day will come when it is told to go back and rises in the west (replay of the first shot) |
-| ayat | the gold tilawat page over the dawn | the ayah is the Hadith's own proof |
-| s3#1-2 | next morning the sun rises in the east, the boy kneels in sajda on the hill, then looks at us | still time; the question to the viewer |
+| s1#1 | the hill at dusk, the boy looking up; the words of the question and the humble answer (his small bow of the head) | even the one asked says "Allah knows best" |
+| s1#2 | the camera follows the sun under the horizon into a vast dark; the sun disc lowers and its light spreads flat like a bow; a far gold ray comes and it rises again | it bows and asks permission every night |
+| s2#0 | the same hill shot as s1#0: now the sun comes UP in the west, the flock and shadows frozen; the disc stops, a dark wave of "no" passes, it turns back | a day will come when it is told to go back and rises in the west (replay of the first shot) |
+| s3#0 | next morning the sun rises in the east, gold on the boy's face | still time |
+| s3#1 | the boy kneels in sajda on the hill, then looks at us (the end shot on his face) | the question to the viewer |
 
 ## Share test (4 sawaal): a hint, not a gate
 1. Dard + kisko bhejenge: a viewer who stopped asking big questions / the "science vs deen" friend: "us dost ko jo kehta hai sab ittefaq hai" -> 1
