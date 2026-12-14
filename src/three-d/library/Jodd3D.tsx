@@ -681,7 +681,7 @@ export const Qasba: React.FC<{ t: number; thorn?: number; thornAt?: V3 }> = ({ t
 };
 
 // ------------------------------------------------------------------ Chhat: a rooftop at Duha time
-export const CHHAT = { MAT: [0.6, 0.015, -0.2] as V3, HOLO: [-1.5, 0, -0.9] as V3 };
+export const CHHAT = { MAT: [0.6, 0.015, -0.2] as V3, HOLO: [0.5, 0, -1.9] as V3 };
 export const Chhat: React.FC<{ t: number }> = ({ t }) => {
   const concrete = getTex("concrete", () =>
     canvasTex(
@@ -779,11 +779,11 @@ export const Chhat: React.FC<{ t: number }> = ({ t }) => {
         <meshStandardMaterial map={mat} roughness={1} />
       </mesh>
       {/* a laundry line + clothes, water tanks, a charpai with chillies */}
-      <Cyl p={[2.4, 2.1, -1.5]} r={0.012} h={4.0} c="#222" rot={[0, 0, Math.PI / 2]} seg={4} />
-      <Box p={[0.4, 1.05, -1.5]} s={[0.05, 2.1, 0.05]} c="#4a3a2a" />
-      <Box p={[4.4, 1.05, -1.5]} s={[0.05, 2.1, 0.05]} c="#4a3a2a" />
-      {[0.8, 1.4, 2.0, 2.6, 3.2, 3.8].map((x, k) => (
-        <Cloth key={k} p={[x, 2.1, -1.5]} w={0.45} h={0.9} c={PALETTE[(k * 3) % 8]} t={t} ph={k} />
+      <Cyl p={[4.6, 2.1, -3.2]} r={0.012} h={4.0} c="#222" rot={[0, 0, Math.PI / 2]} seg={4} />
+      <Box p={[2.6, 1.05, -3.2]} s={[0.05, 2.1, 0.05]} c="#4a3a2a" />
+      <Box p={[6.6, 1.05, -3.2]} s={[0.05, 2.1, 0.05]} c="#4a3a2a" />
+      {[3.0, 3.6, 4.2, 4.8, 5.4, 6.0].map((x, k) => (
+        <Cloth key={k} p={[x, 2.1, -3.2]} w={0.45} h={0.9} c={PALETTE[(k * 3) % 8]} t={t} ph={k} />
       ))}
       <Cyl p={[3.6, 0.5, -3.7]} r={0.55} h={1.0} c="#2a2e34" seg={16} />
       <Cyl p={[3.6, 1.1, -3.7]} r={0.2} h={0.2} c="#2a2e34" seg={10} />

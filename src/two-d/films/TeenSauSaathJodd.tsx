@@ -104,7 +104,8 @@ const litAt = (f: number) => {
   let n = 0;
   SP.forEach((s) => {
     const [a, b] = spf(s);
-    n = Math.max(n, lerp(s.n0, s.n1, ik(f, a + 10, b + 8)));
+    const k = ik(f, a + 10, b + 8);
+    if (k > 0) n = Math.max(n, lerp(s.n0, s.n1, k));
   });
   return n;
 };
@@ -301,19 +302,20 @@ const shotAt = (f: number): ShotOut => {
   const [s0, s1] = SWEEP();
   const hologramAt = CHHAT.HOLO;
   const w0 = sh([0.5, 1.05, 3.9], [0.55, 0.72, -0.2], 40);
-  const w1 = sh([-0.4, 1.45, 3.5], [-0.95, 0.95, -0.7], 42);
-  const w2 = sh([0.15, 1.9, 5.8], [-0.3, 1.0, -0.5], 46);
-  const face0 = sh([0.55, 1.2, 2.1], [0.6, 1.16, -0.2], 31);
-  const face1 = sh([0.58, 1.18, 1.55], [0.6, 1.14, -0.2], 29);
+  const wA = sh([0.5, 1.5, 5.3], [0.5, 0.95, -0.9], 44);
+  const w2 = sh([0.38, 1.75, 5.9], [0.5, 1.0, -0.9], 46);
+  const face0 = sh([0.6, 1.04, 3.4], [0.6, 1.04, -0.2], 30);
+  const face1 = sh([0.6, 1.04, 3.0], [0.6, 1.04, -0.2], 29);
   let s: Shot;
   const endCut = LN("s3-duha", 3) - 10;
-  if (f < s0) s = moveShot(f, c0, s0, w0, sh([0.2, 1.25, 3.7], [-0.2, 0.85, -0.4], 41));
-  else if (f < s1 + 8) s = moveShot(f, s0, s1 + 8, sh([0.2, 1.25, 3.7], [-0.2, 0.85, -0.4], 41), w1);
-  else if (f < endCut) s = moveShot(f, s1 + 8, endCut, w1, w2);
-  else s = moveShot(f, endCut, B("s3-duha"), face0, face1);
+  if (f < s0) s = moveShot(f, c0, s0, w0, wA);
+  else if (f < endCut - 30) s = moveShot(f, s0, endCut - 30, wA, w2);
+  else if (f < endCut + 18) s = moveShot(f, endCut - 30, endCut + 18, w2, face0);
+  else s = moveShot(f, endCut + 18, B("s3-duha"), face0, face1);
+  void s1;
   void hologramAt;
   const ir = irfanPose(f).at;
-  return { place: p, shot: s, focus: f >= endCut ? [0.6, 1.1, -0.2] : [ir[0], 1.0, ir[2]], range: f >= endCut ? 4 : 8 };
+  return { place: p, shot: s, focus: f >= endCut + 10 ? [0.6, 1.1, -0.2] : [ir[0], 1.0, ir[2]], range: f >= endCut + 10 ? 4 : 8 };
 };
 
 /** the body-map's place + the way it faces (always towards the camera, so it never turns edge-on) */

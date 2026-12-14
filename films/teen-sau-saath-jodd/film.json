@@ -17,7 +17,7 @@
     "model": "gemini-3.8-flash-tts",
     "maxPause": {
       "ur": 0.18,
-      "en": 0.15
+      "en": 0.1
     },
     "tempo": {
       "ur": 1.1,
