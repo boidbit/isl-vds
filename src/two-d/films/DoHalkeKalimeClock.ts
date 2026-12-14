@@ -14,7 +14,7 @@ export const R = {
  ],
  "s4-tarazu": [
   874,
-  1230
+  1250
  ]
 } as const;
 export const L: Record<string, number> = {
@@ -26,7 +26,7 @@ export const L: Record<string, number> = {
  "s3-hadith#0": 520,
  "s3-hadith#1": 719,
  "s4-tarazu#0": 883,
- "s4-tarazu#1": 1012,
- "s4-tarazu#2": 1144
+ "s4-tarazu#1": 1011,
+ "s4-tarazu#2": 1162
 };
-export const TOTAL = 1230;
+export const TOTAL = 1250;

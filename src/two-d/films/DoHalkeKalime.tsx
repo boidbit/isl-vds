@@ -285,7 +285,7 @@ const mandiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
 
 const GIANT_CAM = (f: number): Shot => {
   const k = ck(f, GIANT0(), DUSK0());
-  return sh([lerp(-1.5, 1.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [0, lerp(17, 19, k), MANDI.GIANT[2]], 48, lerp(-2, 1, k));
+  return sh([lerp(-1.5, 2.5, k), lerp(1.2, 1.7, k), lerp(9, 6.5, io(k))], [lerp(0, 3.5, io(k)), lerp(17, 19, k), MANDI.GIANT[2]], 60, lerp(-2, 1, k));
 };
 
 const shotAt = (f: number): ShotOut => {
@@ -482,7 +482,12 @@ const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   if (!c) return null;
   const k = Math.min(interpolate(f, [c.from, c.from + 12], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [c.to - 10, c.to], [1, 0], { extrapolateLeft: "clamp" }));
   const sweep = interpolate(f, [c.from + 6, LN("s3-hadith", 1) - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source="Sahih al-Bukhari 7563 · 6406" arSize={86} trSize={54} />;
+  const push = 1 + 0.07 * interpolate(f, [c.from, c.to], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "50% 42%" }}>
+      <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source="Sahih al-Bukhari 7563 · 6406" arSize={86} trSize={54} />
+    </div>
+  );
 };
 
 /** After the card: the meaning in three big beats over the real balance. */
@@ -521,7 +526,7 @@ const DHIKR = [
   { ar: ["سُبْحَانَ اللَّهِ", "الْعَظِيمِ"], ro: "SubhanAllahil Azeem", m: { ur: "Allah paak hai, sabse azeem", en: "Glory be to Allah, the Most Great" } },
 ];
 // second phrase start inside s4-tarazu#0 in seconds (public/voice/<id>/timing.json words); the first starts with the line
-const DK: Record<Lang, number> = { ur: 1.95, en: 1.75 };
+const DK: Record<Lang, number> = { ur: 2.4, en: 1.92 };
 const dhikrAt = (f: number, lang: Lang = "ur") => {
   const a = LN("s4-tarazu", 0) - 5;
   const m = LN("s4-tarazu", 0) + Math.round((DK[lang] ?? DK.ur) * FPS) - 5;
