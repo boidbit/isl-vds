@@ -1,13 +1,13 @@
 OK  s1-hook#0            100%  script: Since the heavens and the earth were made… not a single day has passed without giving.
                          heard:  Since the heavens and the earth were made, not a single day has passed without giving.
-OK  s2-roti#0            100%  script: This roti seller has one last roti.
-                         heard:  This roti seller has one last roti.
+OK  s2-roti#0             94%  script: This roti seller has one last roti.
+                         heard:  This roti cellar has one last roti.
 OK  s2-roti#1            100%  script: A hungry man at his door.
-                         heard:  a hungry man at his door.
+                         heard:  A hungry man at his door.
 OK  s2-roti#2            100%  script: Give it… and tomorrow?
                          heard:  Give it, and tomorrow.
 OK  s3-duniya#0          100%  script: The Hadith says: see all Allah has given since the start…
-                         heard:  The Hadith says, See all Allah has given since the start.
+                         heard:  The hadith says, See all Allah has given since the start.
 OK  s3-duniya#1          100%  script: every rain, every river, every bird's grain…
                          heard:  Every rain, every river, every bird's grain.
 OK  s3-duniya#2          100%  script: …and still, what is in His Hand has not decreased at all.
@@ -26,8 +26,6 @@ OK  outro-instagram#0     98%  script: Send this to a friend who is afraid to gi
                          heard:  Send this to a friend who was afraid to give.
 OK  outro-facebook#0     100%  script: Send this to a friend who is afraid to give.
                          heard:  Send this to a friend who is afraid to give.
-!! cut at 23.712s is inside speech
 
 salawat: script 0x, heard 0x
-RESULT: 1 problem(s):
-  cut at 23.712s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: OK, every clip says exactly its line
