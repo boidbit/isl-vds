@@ -38,7 +38,9 @@ and every script (owner, 2026-12-14: "khud bharo, main bas confirmation dunga"),
 4. **Raaz → twist at the end, umeed at the end:** the hook question is answered only in the last ~10-15 s, with a
    twist; the first frame shows the mystery or the person, never fire / Jahannam glow / a red sky; the story ends on
    good news (bishaarat), not a warning.
-Below 6/8 or any 0: rewrite or do not offer it. Show the 4 answers + score with each pick (step 0) and the script.
+Below 6/8 or any 0: rewrite or do not offer it. Show them to the owner as a block of its own, "Share test (4 sawaal)":
+each question written in full, its answer and its score, for each pick (step 0) and with the script; never folded
+into another list (owner, 2026-12-14: "4 sawal ka kya hua, vo kaha hai").
 What the numbers showed (in-sample: confirm with every new reel in `films/REELS-LOG.md`, fix this test if one breaks it):
 - register-aur-parchi 378K, share 6.7% (8/8): mayoosi → kalima → an ordinary sinner → "bhaari kya nikla?" answered last.
 - istighfar-wala-naanbai 85K, share 4.3% (8/8): dua qubool nahi → Astaghfirullah → a baker → "asal mein kaun tha?" last.
