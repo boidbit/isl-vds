@@ -1,0 +1,305 @@
+{
+  "id": "kabhi-khaali-na-hone-wala-haath",
+  "title": "Kabhi Khaali Na Hone Wala Haath",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 7419 https://sunnah.com/bukhari:7419",
+      "Sahih al-Bukhari 4684 https://sunnah.com/bukhari:4684"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "maxPause": {
+      "ur": 0.18,
+      "en": 0.15
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, heavy, warm and gripping, every word landing in the heart; natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight): the first line hushed and full of wonder like a secret, tense and close at the last roti and the hungry man at the door, a worried half-whisper at 'to kal?', growing bigger and bigger through every rain, every river, every bird's grain, then slow, huge and certain at 'zara bhi kam nahi hua', simple and quiet at 'usne roti de di', the Arabic words of the Hadith reverent and clear (clear classical Arabic, not sung), then the translation warm, strong and full of promise. The last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own.",
+        "styleEn": "English storyteller, cinematic voice: deep, heavy, warm and gripping, every word landing in the heart; natural pace, never rushed (a 50-second Short: keep it moving, but give the big moments their weight): the first line hushed and full of wonder like a secret, tense and close at the last roti and the hungry man at the door, a worried half-whisper at 'and tomorrow?', growing bigger and bigger through every rain, every river, every bird's grain, then slow, huge and certain at 'has not decreased at all', simple and quiet at 'he gave the roti', the Arabic words of the Hadith reverent and clear (clear classical Arabic, not sung), then the translation warm, strong and full of promise. The last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
+      }
+    },
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Aakhri roti… de doon?",
+      "en": "My last roti… give it?"
+    },
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Jo dost dene se darta hai, use ye bhejiye.",
+      "voiceText": "जो दोस्त देने से डरता है, उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who is afraid to give."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost dene se darta hai, use ye bhejiye.",
+      "voiceText": "जो दोस्त देने से डरता है, उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who is afraid to give."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Jo dost dene se darta hai, use ye bhejiye.",
+      "voiceText": "जो दोस्त देने से डरता है, उसे ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who is afraid to give."
+      },
+      "style": "warm, friendly, a smile in the voice"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aasmaan aur zameen bane… tab se aaj tak, ek din bhi bina diye nahi guzra.",
+          "voiceText": "आसमान और ज़मीन बने… तब से आज तक, एक दिन भी बिना दिए नहीं गुज़रा।",
+          "en": {
+            "text": "Since the heavens and the earth were made… not a single day has passed without giving."
+          },
+          "style": "hushed, full of wonder, like a secret, a breath after 'bane'",
+          "pauseAfter": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s2-roti",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Is roti wale ke paas aakhri roti hai.",
+          "voiceText": "इस रोटी वाले के पास आख़िरी रोटी है।",
+          "en": {
+            "text": "This roti seller has one last roti."
+          },
+          "style": "close, tense, low"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Darwaze par ek bhookha.",
+          "voiceText": "दरवाज़े पर एक भूखा।",
+          "en": {
+            "text": "A hungry man at his door."
+          },
+          "style": "heavy, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "De di… to kal?",
+          "voiceText": "दे दी… तो कल?",
+          "en": {
+            "text": "Give it… and tomorrow?"
+          },
+          "style": "a worried half-whisper",
+          "pauseAfter": 0.15
+        }
+      ]
+    },
+    {
+      "id": "s3-duniya",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hadith mein hai: shuru se Allah ne kitna diya hai…",
+          "voiceText": "हदीस में है: शुरू से अल्लाह ने कितना दिया है…",
+          "en": {
+            "text": "The Hadith says: see all Allah has given since the start…"
+          },
+          "style": "grave, full of awe, opening wide"
+        },
+        {
+          "speaker": "narrator",
+          "text": "har baarish, har nadi, har chidiya ka daana…",
+          "voiceText": "हर बारिश, हर नदी, हर चिड़िया का दाना…",
+          "en": {
+            "text": "every rain, every river, every bird's grain…"
+          },
+          "style": "rising, growing bigger with every word"
+        },
+        {
+          "speaker": "narrator",
+          "text": "…phir bhi, Uske haath mein jo hai, zara bhi kam nahi hua.",
+          "voiceText": "…फिर भी, उसके हाथ में जो है, ज़रा भी कम नहीं हुआ।",
+          "en": {
+            "text": "…and still, what is in His Hand has not decreased at all."
+          },
+          "style": "slow, huge and certain, the last words landing heavy",
+          "pauseAfter": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s4-di",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Usne roti de di.",
+          "voiceText": "उसने रोटी दे दी।",
+          "en": {
+            "text": "He gave the roti."
+          },
+          "style": "simple, quiet, warm"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Allah ne farmaya: Anfiq, unfiq alaik…",
+          "voiceText": "अल्लाह ने फ़रमाया: अन्फ़िक़, उन्फ़िक़ अलैक…",
+          "en": {
+            "text": "Allah said: Anfiq, unfiq alaik…",
+            "voiceText": "Allah said: Anfiq, unfiq alayk…"
+          },
+          "style": "grave and reverent; the Arabic words clear and slow (clear classical Arabic, not sung)"
+        },
+        {
+          "speaker": "narrator",
+          "text": "kharch karo, Main tum par kharch karunga.",
+          "voiceText": "ख़र्च करो, मैं तुम पर ख़र्च करूँगा।",
+          "en": {
+            "text": "Spend, and I will spend on you."
+          },
+          "style": "warm, strong, full of promise",
+          "pauseAfter": 0.15
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj kya denge?",
+          "voiceText": "और आप… आज क्या देंगे?",
+          "en": {
+            "text": "And you… what will you give today?"
+          },
+          "style": "soft, slow, personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Aakhri roti, darwaze par bhookha… de di to kal kya hoga? 🫓",
+      "alts": [
+        "Roti wale ki aakhri roti… aur ek bhookha musafir | aakhir tak dekhiye",
+        "Shuru se aaj tak sab ko diya… phir bhi kya kam hua?"
+      ],
+      "description": "Baarish. Nadi kinare roti ka chhota sa stall. Tave par aakhri roti… aur darwaze par ek bhookha musafir. De de, to kal kya khayega?\n\n💬 Aur aap… aaj kya denge?\n\n📖 Reference: Sahih al-Bukhari 7419 https://sunnah.com/bukhari:7419 · Sahih al-Bukhari 4684 https://sunnah.com/bukhari:4684 · Rasoolullah ﷺ ne farmaya: Allah ne farmaya, kharch karo, Main tum par kharch karunga. Allah ka haath bhara hua hai, raat din ka lagataar kharch use kam nahi karta. Dekho, aasmaan aur zameen banane se ab tak usne kitna kharch kiya, phir bhi jo Uske haath mein hai woh kam nahi hua.\n🎨 Roti wala aur musafir ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Sadqa",
+        "#Rizq",
+        "#Kharch",
+        "#SahihBukhari",
+        "#UrduStories",
+        "#IslamicShorts",
+        "#HadeesQudsi"
+      ]
+    },
+    "en": {
+      "title": "His last roti, a hungry man at the door… give it, then what? 🫓",
+      "alts": [
+        "A roti seller's last roti… and a hungry traveller | watch till the end",
+        "Given to all since the start… and what has decreased?"
+      ],
+      "description": "Rain. A small roti stall by the river. The last roti on the pan… and a hungry traveller at the door. If he gives it, what will he eat tomorrow?\n\n💬 And you… what will you give today?\n\n📖 Reference: Sahih al-Bukhari 7419 https://sunnah.com/bukhari:7419 · Sahih al-Bukhari 4684 https://sunnah.com/bukhari:4684 · The Prophet ﷺ said: Allah said, spend, and I shall spend on you. Allah's Hand is full, and continuous spending night and day does not lessen it. Do you see what He has spent since He created the heavens and the earth? Yet it has not decreased what is in His Hand.\n🎨 The roti seller and the traveller are an example (imagination); the words of the Hadith are real.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Charity",
+        "#Sadaqah",
+        "#Rizq",
+        "#SahihBukhari",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#HadithQudsi"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Aakhri roti… de doon? 🫓",
+        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal? 🫓\n\nJo dost dene se darta hai, use ye reel bhejiye.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Sadqa",
+          "#Rizq",
+          "#ReelsIndia"
+        ]
+      },
+      "en": {
+        "title": "My last roti… give it? 🫓",
+        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow? 🫓\n\nSend this to a friend who is afraid to give.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Hadith",
+          "#Sadaqah",
+          "#Charity",
+          "#MuslimReels"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Aakhri roti… aur Allah ka vaada 🫓",
+        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal?\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Sadqa",
+          "#FamilyReminder",
+          "#SahihBukhari"
+        ]
+      },
+      "en": {
+        "title": "The last roti… and Allah's promise 🫓",
+        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow?\n\nShare this with your family.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Hadith",
+          "#Charity",
+          "#FamilyReminder",
+          "#SahihBukhari"
+        ]
+      }
+    }
+  }
+}
