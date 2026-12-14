@@ -578,7 +578,7 @@ const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov,
 
 // ------------------------------------------------------------------ 2D layer
 const SHADOW = "#2a1e0c";
-const Cut: React.FC<{ f: number; ov?: Shot; cast?: Act[]; soft?: string[]; poses?: Record<string, Partial<PPose>> }> = ({ f, ov, cast, soft = [], poses = {} }) => {
+const Cut: React.FC<{ f: number; ov?: Shot; cast?: Act[]; soft?: string[]; poses?: Record<string, Partial<PPose>>; noCoin?: boolean }> = ({ f, ov, cast, soft = [], poses = {}, noCoin }) => {
   const { def, shot: sh } = shotAt(f);
   const shot = ov ?? sh;
   const cam = shotCamera(shot, W, HH);
@@ -612,7 +612,7 @@ const Cut: React.FC<{ f: number; ov?: Shot; cast?: Act[]; soft?: string[]; poses
   const cs = coinAt(f);
   const cp = P2(cs.c);
   const glint = shotIdx(f) === 0 ? 0.5 + 0.5 * Math.sin(f * 0.9) : shotIdx(f) === 2 ? ik(f, SETTLE() - 4, SETTLE() + 6) * (1 - ik(f, SETTLE() + 10, SETTLE() + 26)) : 0;
-  const coin = cp.inFront ? { dist: cp.dist - 0.05, el: <ToonCoin key="coin" s={cs} P2={P2} glint={glint} /> } : null;
+  const coin = cp.inFront && !noCoin ? { dist: cp.dist - 0.05, el: <ToonCoin key="coin" s={cs} P2={P2} glint={glint} /> } : null;
   const layers = [...people, ...(coin ? [coin] : [])].sort((x, y) => y.dist - x.dist);
   return (
     <svg width={W} height={HH} viewBox={`0 0 ${W} ${HH}`} style={{ position: "absolute", inset: 0 }}>
@@ -700,7 +700,7 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
       <World3D w={W} h={HH}>
         <World f={f} ov={shot} focusRange={1.1} />
       </World3D>
-      <Cut f={f} ov={shot} cast={cast} soft={RING_IDS.filter(Boolean)} />
+      <Cut f={f} ov={shot} cast={cast} soft={RING_IDS.filter(Boolean)} noCoin />
       <AbsoluteFill style={{ background: "linear-gradient(rgba(20,10,2,0.7) 0%, rgba(20,10,2,0) 22%, rgba(20,10,2,0) 52%, rgba(20,10,2,0.78) 100%)" }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 90 }}>
         <div style={{ ...textStyle(108), maxWidth: 1000, lineHeight: 1.05 }}>{tr(lang, { ur: "Sirf sikke ke liye aaya tha…", en: "He only came for a coin…" })}</div>
