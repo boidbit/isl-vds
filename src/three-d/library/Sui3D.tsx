@@ -372,9 +372,24 @@ const SleepingKids: React.FC<{ at: V3; t: number }> = ({ at, t }) => {
             <sphereGeometry args={[1, 20, 14]} />
             <meshStandardMaterial color="#b98258" roughness={0.7} />
           </mesh>
-          <mesh position={[-0.74 * (k ? 0.86 : 1), 0.31, 0]} scale={[0.13 * (k ? 0.9 : 1), 0.1, 0.13 * (k ? 0.9 : 1)]}>
+          {/* hair on the pillow side, the sleeping face turned up: closed eyes, a small nose, a soft mouth */}
+          <mesh position={[-0.73 * (k ? 0.86 : 1), 0.27, 0]} rotation={[0, 0, Math.PI / 2]} scale={0.135 * (k ? 0.9 : 1)}>
             <sphereGeometry args={[1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
             <meshStandardMaterial color="#1e1410" roughness={0.8} />
+          </mesh>
+          {[-1, 1].map((sd) => (
+            <mesh key={sd} position={[-0.66 * (k ? 0.86 : 1), 0.385 * (k ? 0.96 : 1), sd * 0.045]} rotation={[0, 0, 0]} scale={[0.012, 0.004, 0.03]}>
+              <sphereGeometry args={[1, 8, 6]} />
+              <meshBasicMaterial color="#3a2014" />
+            </mesh>
+          ))}
+          <mesh position={[-0.6 * (k ? 0.86 : 1), 0.39 * (k ? 0.96 : 1), 0]} scale={[0.02, 0.016, 0.016]}>
+            <sphereGeometry args={[1, 8, 6]} />
+            <meshStandardMaterial color="#a8704a" roughness={0.8} />
+          </mesh>
+          <mesh position={[-0.56 * (k ? 0.86 : 1), 0.37 * (k ? 0.96 : 1), 0]} scale={[0.008, 0.004, 0.022]}>
+            <sphereGeometry args={[1, 8, 6]} />
+            <meshBasicMaterial color="#7a3a2a" />
           </mesh>
         </group>
       ))}
@@ -854,7 +869,7 @@ export const NeedleOverSea: React.FC<{ t: number; dip: number; drop: number; bas
   return (
     <>
       <Needle3D tip={tip} tilt={0.12} yaw={0.3} />
-      {drop > 0 && <Drop3D at={tip} r={0.16 * drop} wobble={1} t={t} />}
+      {drop > 0 && <Drop3D at={tip} r={0.13 * drop} wobble={1} t={t} />}
       {/* rings where it touches the water */}
       {dip > 0.55 &&
         [0, 1, 2].map((k) => {

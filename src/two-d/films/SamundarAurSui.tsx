@@ -157,8 +157,8 @@ const shotAt = (f: number): ShotOut => {
     // high over the field at sunrise ("Yaa 'ibaadee"), then a low glide over the wheat towards the sun
     const m = LN("s1-boond", 3);
     if (f < m) {
-      const s = moveShot(f, KHET0(), m + 8, sh([0, 46, 30], [0, 8, -80], 50), sh([0, 30, 18], [0, 6, -80], 46));
-      return { place: p, shot: drift(s, 0.2), focus: [0, 0, -60], range: 80 };
+      const s = moveShot(f, KHET0(), m + 8, sh([0, 16, 16], [0, 3, -60], 48), sh([0, 9, 8], [0, 2.5, -60], 46));
+      return { place: p, shot: drift(s, 0.08), focus: [0, 0, -30], range: 60 };
     }
     const s = moveShot(f, m, A("s3-samundar"), sh([-3.4, 1.5, 6], [-1.4, 1.4, -30], 44), sh([-1.6, 2.6, -26], [0, 2.4, -70], 46));
     return { place: p, shot: drift(s, 0.05), focus: [0, 1, -30], range: 30 };
@@ -179,10 +179,17 @@ const shotAt = (f: number): ShotOut => {
   if (p === "sea") {
     const tip: V3 = [0, 1.2, -6];
     // close on the needle over the waves; during the card it holds; then the pull-back over the whole ocean
-    const back0 = T("s3-samundar", 3, 0.18);
-    if (f < back0) {
-      const s = moveShot(f, SEA0(), back0, sh([1.1, 1.5, -3.2], tip, 36), sh([0.7, 1.25, -3.9], [0, 0.9, -6], 32));
+    const back0 = T("s3-samundar", 3, 0.44);
+    if (f < LN("s3-samundar", 3)) {
+      const s = moveShot(f, SEA0(), LN("s3-samundar", 3), sh([1.1, 1.5, -3.2], tip, 36), sh([0.7, 1.25, -3.9], [0, 0.9, -6], 32));
       return { place: p, shot: drift(s, 0.01), focus: tip, range: 0.8 };
+    }
+    if (f < back0) {
+      // the needle comes up out of the sea with one drop on its tip: the hook shot, now answered
+      const rise = ik(f, LN("s3-samundar", 3), T("s3-samundar", 3, 0.16));
+      const tp: V3 = [0, lerp(-0.6, 1.6, rise), -6];
+      const s = sh([0.9, tp[1] + 0.12, -4.4], [0, tp[1] - 0.1, -6], 30);
+      return { place: p, shot: drift(s, 0.005), focus: tp, range: 0.4 };
     }
     // exponential rise: 1.5 m → 2.4 km while looking down at the needle's spot
     const k = ck(f, back0, EARTH0());
@@ -193,8 +200,8 @@ const shotAt = (f: number): ShotOut => {
   // the earth: pulling back from the ocean glow to the whole globe, then nearing the night side for the room
   const f0 = EARTH0();
   const kk = ck(f, f0, DAWN0());
-  const d = lerp(EARTH_R * 1.25, EARTH_R * 3.4, io(Math.min(1, kk * 1.6))) - (kk > 0.7 ? (kk - 0.7) * EARTH_R * 3 : 0);
-  return { place: p, shot: sh([d * 0.25, d * 0.18, d], [0, 0, 0], 40), focus: [0, 0, 0], range: 400 };
+  const d = lerp(EARTH_R * 3.1, EARTH_R * 4.6, io(Math.min(1, kk * 1.6))) - (kk > 0.7 ? (kk - 0.7) * EARTH_R * 3 : 0);
+  return { place: p, shot: sh([d * 0.25, d * 0.18, d], [0, 0, 0], 40), focus: [0, 0, d - EARTH_R], range: 4000 };
 };
 
 // ------------------------------------------------------------------ people in a frame
