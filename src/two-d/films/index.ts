@@ -34,6 +34,8 @@ import raahChaltaJson from "../../../films/raah-chalta-aadmi/film.json";
 import { raahChaltaAadmiVisuals } from "./RaahChaltaAadmi";
 import samundarSuiJson from "../../../films/samundar-aur-sui/film.json";
 import { samundarAurSuiVisuals } from "./SamundarAurSui";
+import kabhiKhaaliJson from "../../../films/kabhi-khaali-na-hone-wala-haath/film.json";
+import { kabhiKhaaliVisuals } from "./KabhiKhaali";
 import { registanOontVisuals } from "./RegistanOont";
 import hafteJson from "../../../films/hafte-ki-machhliyan/film.json";
 import { hafteKiMachhliyanVisuals } from "./HafteKiMachhliyan";
@@ -93,6 +95,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "kaanton-wali-daali": { film: FilmSchema.parse(kaantonDaaliJson), visuals: kaantonDaaliVisuals },
   "raah-chalta-aadmi": { film: FilmSchema.parse(raahChaltaJson), visuals: raahChaltaAadmiVisuals },
   "samundar-aur-sui": { film: FilmSchema.parse(samundarSuiJson), visuals: samundarAurSuiVisuals },
+  "kabhi-khaali-na-hone-wala-haath": { film: FilmSchema.parse(kabhiKhaaliJson), visuals: kabhiKhaaliVisuals },
   "hafte-ki-machhliyan": { film: FilmSchema.parse(hafteJson), visuals: hafteKiMachhliyanVisuals },
   "godi-ka-bachcha-bola": { film: FilmSchema.parse(godiJson), visuals: godiKaBachchaBolaVisuals },
   "jahaz-ka-suraakh": { film: FilmSchema.parse(jahazJson), visuals: jahazKaSuraakhVisuals },
