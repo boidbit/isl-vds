@@ -133,6 +133,20 @@ Suspense, never the ending. `at` = nominal frame with a big emotional face (fear
 in view (pot, closed cave, dog). `text` = 2-4 BIG words that open a question ("Khazana mila… phir?" /
 "Gold found… then?"). `zoom` 1.2-1.6 on the face (`focus` 0..1), red `circle` or `arrow` on the mystery
 (output coordinates 0..1). Text sits on the top (default) away from faces. Check it in the contact sheet.
+**High-CTR cover (owner, 2026-12-14: "aese high CTR banao", the owner's examples in `docs/thumb-examples/`):** two moments
+split top/bottom (the problem in cold/dark colours, the answer in warm gold), one big emotional face in each, a 3-7
+word question in huge gold-yellow letters with a thick dark outline + glow in the MIDDLE band, a small red label box
+on top ("QAYAMAT KA SAWAAL"), a gold ribbon with the reference. Our rules on top of the owner's model:
+- Made from the film's own frames: the viewer must find the same faces in the video (a different art style = swipe).
+- Key text inside the middle 3:4 band: the Instagram grid crops 9:16 covers to 3:4 (top label/bottom line get cut).
+- Words only from the source's meaning (the owner's "SIRF 1 SECOND" for a Hadith that says "one dip": use "1 DUBKI").
+- Never a line that sounds disrespectful ("Allah bimaar?"), never a first-person line of Allah next to a person's
+  face (it reads as that person speaking), never a pious-looking man (pagdi, topi, beard) as the one in the fire:
+  make the contrast the story's (aish vs dukh), not the clothes'.
+- The cover is seen only on the profile, Explore and search (~10-15% of Instagram views); the Reels tab plays from
+  frame 0, so frame 0 needs the same hook (story-craft 0b, "First frame").
+The kit (`Thumbnail.tsx`) today: one frame + zoom + text top/bottom + circle/arrow; the split, middle text, label and
+ribbon are added with the first film that uses them (main-bimaar-tha).
 
 ## 3c2. Arabic card + frame thumbnail: ASK every new film (owner, 2026-12-13)
 The owner's best video (340k views) had a gold-framed cream card on a purple, rayed background with the Arabic

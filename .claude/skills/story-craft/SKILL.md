@@ -30,7 +30,7 @@ Instagram weighs reach by skip rate first, then share rate (likes, saves, commen
 stayed small). People share a reel to send someone good news they can act on. Answer these 4 yourself for every pick
 and every script (owner, 2026-12-14: "khud bharo, main bas confirmation dunga"), 0-2 each:
 1. **Dard + kisko bhejenge:** a common pain of the viewer (gunahon se mayoosi, dua qubool nahi hoti, rizq ki tangi,
-   koi apna bimaar) and the one person he will send it to: "us dost ko jo …". 0 = "apno ko" / "sabko" / no pain.
+   koi apna bimaar) and the one person the viewer will send it to: "us dost ko jo …". 0 = "apno ko" / "sabko" / no pain.
 2. **Chaabi:** one thing the viewer can do today in ~5 s (kalima, Astaghfirullah, one call to a sick relative, ₹10
    sadqa) that the story ties to the reward. Information (a number, a scene of the Akhirah) is not a key.
 3. **Aam aadmi hero:** one ordinary lead the viewer can stand in for (a sinner, a naanbai, a mother, a farmer).
