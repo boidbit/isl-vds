@@ -1,0 +1,193 @@
+{
+  "id": "main-bimaar-tha",
+  "title": "Main Bimaar Tha",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": ["Sahih Muslim 2569 (Hadith Qudsi) https://sunnah.com/muslim:2569"],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, warm, gripping, natural unhurried pace; quiet and intimate at the start, reverent and grave whenever reporting Allah's words, slow and heavy at 'mera falan banda bimaar tha', a hushed, trembling awe on 'mujhe uske paas paate', gentle on the hungry and the thirsty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic voice: deep, warm, gripping, natural unhurried pace; quiet and intimate at the start, reverent and grave whenever reporting Allah's words, slow and heavy at 'My servant so-and-so was sick', a hushed, trembling awe on 'you would have found Me with him', gentle on the hungry and the thirsty, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "aadmi": {
+        "voice": "Iapetus",
+        "style": "Hindi-Urdu speaking an ordinary young man of today (mid-20s) on the Day of Judgement: stunned and confused, voice shaking, a helpless, breaking plea. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word",
+        "styleEn": "English speaking an ordinary young man of today (mid-20s) on the Day of Judgement: stunned and confused, voice shaking, a helpless, breaking plea. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word"
+      }
+    },
+    "tempo": { "ur": 1.1, "en": 1.1 },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": { "ur": "Bimaar ko dekhne nahi gaye?", "en": "You didn't visit the sick?" },
+    "zoom": 1,
+    "focus": [0.5, 0.5]
+  },
+  "languages": ["ur", "en"],
+  "captions": { "ur": true, "en": true },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi Hadith ke liye… subscribe karein.",
+      "voiceText": "ऐसी हदीस के लिए… सब्सक्राइब करें।",
+      "en": { "text": "For more Hadith stories… subscribe." },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Ye reel family group mein bhejiye… aur follow karein.",
+      "voiceText": "ये रील फ़ैमिली ग्रुप में भेजिए… और फ़ॉलो करें।",
+      "en": { "text": "Send this to your family group… and follow." },
+      "style": "warm, personal, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Family group mein share karein… aur page follow karein.",
+      "voiceText": "फ़ैमिली ग्रुप में शेयर करें… और पेज फ़ॉलो करें।",
+      "en": { "text": "Share it with your family… and follow the page." },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Qayamat ka wo sawaal jo har insaan se hoga… aapke paas jawab hai? 😢",
+      "alts": [
+        "Ye call kiski thi? Qayamat mein iska sawaal hoga… 😢",
+        "Allah farmayega: “Main bimaar tha”… is Hadith ko aakhir tak dekhiye"
+      ],
+      "description": "Raat ko phone baja… usne call kaat di.\nPhir Qayamat ke din Allah ek insaan se ek sawaal karega… jiska jawab uske paas nahi hoga.\n\n💬 Aur aap… aakhri baar kisi bimaar se kab mile?\n\n📖 Reference: Sahih Muslim 2569 (Hadith Qudsi) https://sunnah.com/muslim:2569 · Qayamat ke din Allah farmayega: Ae Aadam ke bete, main bimaar tha, tum mujhe dekhne nahi aaye… mera falan banda bimaar tha; agar tum uske paas jaate, to mujhe uske paas paate. Yahi sawaal bhooke ko khana aur pyaase ko paani na dene par bhi hoga.\n🎨 Phone, hospital aur Qayamat ka manzar sirf tasawwur hain; Hadith ke alfaaz asli hain.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#HadithQudsi", "#SahihMuslim", "#Qayamat", "#Iyadat", "#IslamicShorts", "#UrduStories", "#HadithStories"]
+    },
+    "en": {
+      "title": "Judgement Day's question for every human… do you have an answer? 😢",
+      "alts": [
+        "Whose call did he decline? Judgement Day will ask… 😢",
+        "Allah will say: “I was sick”… watch this Hadith till the end"
+      ],
+      "description": "The phone rang at night… he declined the call.\nThen, on Judgement Day, Allah will ask a man a question… one he cannot answer.\n\n💬 And you… when did you last visit someone sick?\n\n📖 Reference: Sahih Muslim 2569 (Hadith Qudsi) https://sunnah.com/muslim:2569 · On the Day of Judgement Allah will say: O son of Adam, I was sick and you did not visit Me… My servant so-and-so was sick; had you visited him, you would have found Me with him. The same will be asked about feeding the hungry and giving water to the thirsty.\n🎨 The phone, the hospital and the scene of Judgement Day are imagination; the words of the Hadith are real.\n\n🔔 Subscribe for more stories from the Hadith.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#HadithQudsi", "#SahihMuslim", "#JudgementDay", "#VisitTheSick", "#IslamicShorts", "#MuslimFamily", "#HadithStories"]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ye call kiski thi? Qayamat mein iska sawaal hoga… 😢",
+        "alts": [],
+        "description": "Raat ko phone baja… usne call kaat di. Phir Qayamat ke din Allah ek insaan se ek sawaal karega…\n\n💬 Aur aap… aakhri baar kisi bimaar se kab mile?\n📩 Ye reel family group mein bhejiye: koi apna bimaar ho to aaj hi call kijiye.\n\n📖 Sahih Muslim 2569 (Hadith Qudsi)\n🎨 Phone aur hospital ka hissa tasawwur hai; Hadith ke alfaaz asli hain.",
+        "hashtags": ["#IslamicReels", "#HadithQudsi", "#Qayamat", "#UrduReels", "#IslamicReminder"]
+      },
+      "en": {
+        "title": "Whose call was it? Judgement Day will ask… 😢",
+        "alts": [],
+        "description": "The phone rang at night… he declined it. Then, on Judgement Day, Allah will ask a man a question…\n\n💬 And you… when did you last visit someone sick?\n📩 Send this to your family group: if someone is sick, call them today.\n\n📖 Sahih Muslim 2569 (Hadith Qudsi)\n🎨 The phone and the hospital are imagination; the words of the Hadith are real.",
+        "hashtags": ["#IslamicReels", "#HadithQudsi", "#JudgementDay", "#MuslimReels", "#IslamicReminder"]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Qayamat ka ye sawaal… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Raat ko phone baja… usne call kaat di. Phir Qayamat ke din Allah ek insaan se ek sawaal karega…\n\n💬 Aur aap… aakhri baar kisi bimaar se kab mile?\n👨‍👩‍👧 Ghar walon ke saath share karein: koi apna bimaar ho to aaj hi milne jaayein.\n\n📖 Sahih Muslim 2569 (Hadith Qudsi)",
+        "hashtags": ["#IslamicVideo", "#Hadith", "#MuslimFamily", "#UrduIslamic", "#Iyadat"]
+      },
+      "en": {
+        "title": "This question of Judgement Day… share it with your family",
+        "alts": [],
+        "description": "The phone rang at night… he declined it. Then, on Judgement Day, Allah will ask a man a question…\n\n💬 And you… when did you last visit someone sick?\n👨‍👩‍👧 Share this with your family: if someone is sick, visit them today.\n\n📖 Sahih Muslim 2569 (Hadith Qudsi)",
+        "hashtags": ["#IslamicVideo", "#Hadith", "#MuslimFamily", "#VisitTheSick", "#FaithReminder"]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Qayamat ke din Allah ek insaan se farmayega: Ae Aadam ke bete… main bimaar tha, tum mujhe dekhne nahi aaye.",
+          "voiceText": "क़यामत के दिन अल्लाह एक इंसान से फ़रमाएगा: ऐ आदम के बेटे… मैं बीमार था, तुम मुझे देखने नहीं आए।",
+          "en": { "text": "On Judgement Day, Allah will say: O son of Adam… I was sick, and you did not visit Me." },
+          "style": "intimate hush, then reverent and grave on Allah's words"
+        }
+      ]
+    },
+    {
+      "id": "s2-hairat",
+      "place": { "ur": "Qayamat ka din", "en": "Judgement Day" },
+      "lines": [
+        {
+          "speaker": "aadmi",
+          "text": "Ae mere Rab! Main aapko kaise dekhne aata… aap to saare jahaanon ke Rab hain!",
+          "voiceText": "ऐ मेरे रब! मैं आपको कैसे देखने आता… आप तो सारे जहानों के रब हैं!",
+          "en": { "text": "O my Lord! How could I visit You… You are the Lord of the worlds!" },
+          "style": "stunned, confused, a trembling plea"
+        }
+      ]
+    },
+    {
+      "id": "s3-replay",
+      "place": { "ur": "Usi raat… call ki doosri taraf", "en": "That night… the other end of the call" },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Allah farmayega: Kya tumhe pata nahi tha… mera falan banda bimaar tha, aur tum use dekhne nahi gaye?",
+          "voiceText": "अल्लाह फ़रमाएगा: क्या तुम्हें पता नहीं था… मेरा फ़लाँ बंदा बीमार था, और तुम उसे देखने नहीं गए?",
+          "en": { "text": "Allah will say: Did you not know… My servant so-and-so was sick, and you did not visit him?" },
+          "style": "reverent, grave, slow and heavy"
+        }
+      ]
+    },
+    {
+      "id": "s4-raaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Agar tum uske paas jaate… to mujhe uske paas paate.",
+          "voiceText": "अगर तुम उसके पास जाते… तो मुझे उसके पास पाते।",
+          "en": { "text": "Had you visited him… you would have found Me with him." },
+          "style": "a hushed, trembling awe; slow"
+        }
+      ]
+    },
+    {
+      "id": "s5-khana-paani",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Yahi sawaal… bhooke aur pyaase ka bhi hoga.",
+          "voiceText": "यही सवाल… भूखे और प्यासे का भी होगा।",
+          "en": { "text": "The same will be asked… about the hungry and the thirsty." },
+          "style": "gentle, grave"
+        }
+      ]
+    },
+    {
+      "id": "s6-end",
+      "place": { "ur": "Abhi… aaj raat", "en": "Now… tonight" },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aakhri baar kisi bimaar se kab mile?",
+          "voiceText": "और आप… आख़िरी बार किसी बीमार से कब मिले?",
+          "en": { "text": "And you… when did you last visit someone sick?" },
+          "style": "soft and slow, personal"
+        }
+      ]
+    }
+  ]
+}

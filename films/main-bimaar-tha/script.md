@@ -76,9 +76,20 @@ vs pale gold.
 
 ## Thumbnail (owner's high-CTR model, `docs/thumb-examples/`)
 Split: TOP cold blue = he declines the call (thumb on the red button); BOTTOM warm = the Nani in bed, phone in hand,
-a tear, eyes on the door. Middle band: "MERA BANDA BIMAAR THA… / TUM DEKHNE NAHI GAYE?" (huge gold-yellow, dark
-outline, glow); red label on top "QAYAMAT KA SAWAAL"; gold ribbon "Sahih Muslim 2569". English: "MY SERVANT WAS
-SICK… / YOU DIDN'T VISIT?" + "JUDGEMENT DAY". Made from the film's own frames, so the faces match the video.
+a tear, eyes on the door. Middle band: "BIMAAR KO DEKHNE / NAHI GAYE?" (huge gold-yellow, dark outline, glow); red
+label on top "QAYAMAT KA SAWAAL"; gold ribbon "Sahih Muslim 2569". English: "YOU DIDN'T VISIT / THE SICK?" + label
+"JUDGEMENT DAY". Changed 2026-12-14 from "Mera banda bimaar tha…": a first-person line of Allah next to his face would
+read as him speaking (new-film 3c). Made from the film's own frames, so the faces match the video.
+
+## Samajh check (new-film 3e): what the viewer sees and understands with the sound OFF
+| Line | Viewer sees | Understands from the picture alone |
+|---|---|---|
+| s1 Qayamat… main bimaar tha, tum dekhne nahi aaye | phone rings, name hidden; his thumb declines; his face in blue light; the screen goes black; tag "Qayamat ka din" → he stands alone in endless pale-gold mist | he ignored a call; now he is alone in the Hereafter, being addressed |
+| s2 Ae mere Rab… | close-up: confused, hands open, looking up and around | he answers, helpless, he does not understand |
+| s3 Kya tumhe pata nahi tha… mera falan banda bimaar tha | tag "Usi raat… call ki doosri taraf": the Nani in a hospital bed, phone at her ear, the call drops; she looks at the door; the visitor's chair is empty | the call he declined was his sick Nani's; nobody came |
+| s4 Agar tum uske paas jaate… | the gold Arabic card, its words light up; then his face breaks, tears | the key sentence; he understands |
+| s5 Yahi sawaal… bhooke aur pyaase ka bhi hoga | a hungry boy at a dhaba window, a labourer with an empty bottle (same city night) | the same goes for the hungry and the thirsty |
+| s6 Aur aap… kab mile? | match cut on the phone: it rings in his flat, "Nani" now readable; he answers, grabs his keys, stands | there is still time: he goes to her |
 
 ## Publish (drafts)
 - YouTube title: "Qayamat ka ek sawaal jo aapse bhi hoga… “Mera banda bimaar tha”"
