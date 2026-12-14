@@ -1003,22 +1003,23 @@ export type WadiState = {
 export const Wadi: React.FC<{ t: number; cam: V3; s: WadiState; rainNear?: number; rings?: number }> = ({ t, cam, s, rainNear, rings = 0 }) => {
   const { era, storm, sunA, dusk, flash, moon } = s;
   const sunY = Math.sin(sunA);
-  const day = ss(-0.12, 0.25, sunY);
+  // a time-lapse never drops to a black night: the darkest pass is a blue moonlit dusk, so every frame stays readable
+  const day = 0.5 + 0.5 * ss(-0.12, 0.25, sunY);
   const night = (1 - day) * (1 - dusk * 0.6);
   const green = ss(0.14, 0.62, era);
   const fill = ss(0.06, 0.3, era);
   const fields = ss(0.72, 0.86, era);
   const smoke = ss(0.82, 0.92, era);
   const sky: SkyDef = {
-    top: C(C(C("#07101e", "#4d7fb4", day), "#30465e", dusk), "#20272b", storm),
-    mid: C(C(C("#141c2e", "#cfdde4", day), "#e8a274", dusk), "#4b5452", storm),
-    low: C(C(C("#0a0e16", "#7d8a7a", day), "#5a4636", dusk), "#2a2e2c", storm),
+    top: C(C(C("#07101e", "#4d7fb4", day), "#30465e", dusk), "#3a4448", storm),
+    mid: C(C(C("#141c2e", "#cfdde4", day), "#e8a274", dusk), "#76807c", storm),
+    low: C(C(C("#0a0e16", "#7d8a7a", day), "#5a4636", dusk), "#444a46", storm),
     sun: [Math.cos(sunA) * 0.5, sunY, -0.85],
     sunCol: C(C("#000000", "#ffe0b0", day * (1 - storm)), "#ff9a58", dusk),
     sunSize: 1.1,
     stars: night * (1 - storm) * 0.9,
   };
-  const fog = C(C(C("#101828", "#b6c4c4", day), "#b88a70", dusk), "#3c4442", storm);
+  const fog = C(C(C("#101828", "#b6c4c4", day), "#b88a70", dusk), "#5e6866", storm);
   const sunI = 1.7 * day * (1 - storm * 0.75);
   return (
     <>
@@ -1037,7 +1038,7 @@ export const Wadi: React.FC<{ t: number; cam: V3; s: WadiState; rainNear?: numbe
       {era > 0.42 && era < 0.95 && <Flock3D c={[meander(-200) + 20, 34, -200]} t={t} n={420} spread={46} arrive={ss(0.42, 0.52, era)} scale={1.3} />}
       <GrainStone t={t} />
       <Bolt seed={s.bolt} from={[cam[0] - 60 + (s.bolt % 3) * 60, 200, cam[2] - 260]} to={[cam[0] - 40 + (s.bolt % 3) * 50, wadiH(cam[0] - 40 + (s.bolt % 3) * 50, cam[2] - 260), cam[2] - 260]} k={flash} />
-      <Rain3D c={cam} t={t} n={4200} size={[30, 22, 30]} amount={rainNear ?? storm} len={0.9} speed={14} opacity={0.26} />
+      <Rain3D c={cam} t={t} n={4200} size={[30, 22, 30]} amount={rainNear ?? storm * 0.75} len={0.8} speed={14} opacity={0.2} />
       <Moon3D from={cam} dir={[-0.18, 0.12 + moon * 0.06, -1]} k={moon} dist={900} r={26} />
     </>
   );

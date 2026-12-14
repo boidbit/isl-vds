@@ -99,10 +99,10 @@ const RISE0 = () => LN("s3-duniya", 2) + 4; // villages, dusk, the smokes
 const ZARA0 = () => T("s3-duniya", 2, 0.56); // "…zara bhi kam nahi hua" big
 const MOON0 = () => B("s3-duniya") - 52; // the moon fills the frame
 const TAVA0 = () => A("s4-di"); // match: the roti on the tava
-const POV0 = () => T("s4-di", 0, 0.12); // he holds it out to us
-const TAKE = () => T("s4-di", 0, 0.92); // it leaves his hands
+const POV0 = () => T("s4-di", 0, 0.45); // he holds it out to us
+const TAKE = () => LN("s4-di", 1) - 6; // it leaves his hands
 const CARD0 = () => LN("s4-di", 1) - 4;
-const CARD1 = () => LN("s4-di", 3) - 2;
+const CARD1 = () => T("s4-di", 2, 0.55); // the card holds through the Arabic and its meaning
 const WIDE0 = () => LN("s4-di", 3) + 30; // the stall in the rain
 const END0 = () => LN("s4-di", 3) - 4;
 
@@ -132,8 +132,8 @@ const wadiState = (f: number): WadiState => {
       sunA: f < l0 ? 1.3 : 1.3 + k * Math.PI * 2 * 2.5,
       dusk: 0,
       cloud: f * 2 + k * 2600,
-      flash: flashAt(f, [16, 54, 92, l0 + 10]),
-      bolt: f < 54 ? 1 : f < 92 ? 2 : 3,
+      flash: flashAt(f, [10, 30, 52, 74, 96, l0 + 10]),
+      bolt: f < 30 ? 1 : f < 52 ? 2 : f < 74 ? 3 : f < 96 ? 1 : 2,
       moon: 0,
     };
   }
@@ -163,16 +163,17 @@ const drift = (f: number, s: Shot, a = 0.03): Shot => ({ ...s, pos: [s.pos[0] + 
 const W = (x: number, z: number, up: number): V3 => [x, wadiH(x, z) + up, z];
 const RIVER = (z: number, up: number): V3 => [meander(z), Math.max(up, wadiH(meander(z), z) + up), z];
 const { ROTI, HERO, TRAV_OUT, TRAV_IN, TIN } = DUKAN;
-const HERO_HEAD: V3 = [HERO[0], 1.0, HERO[2]];
+/** the hungry man at the end: sitting by the fire across from him, under the roof */
+const TRAV_SIT: V3 = [0.62, 0, -0.5];
 
 const wadiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   if (f < DUK0()) {
     // low over the dry channel, gliding downstream; rising as the ages race by
     const k = ck(f, 0, DUK0());
     const z = lerp(40, -40, io(k));
-    const up = lerp(2.4, 26, Math.pow(ik(f, T("s1-hook", 0, 0.35), DUK0()), 1.3));
+    const up = lerp(7, 34, ik(f, T("s1-hook", 0, 0.3), T("s1-hook", 0, 0.62))) + 10 * ik(f, T("s1-hook", 0, 0.62), DUK0());
     const pos = W(meander(z) + lerp(5, 18, k), z, up);
-    const at: V3 = [meander(z - 90), lerp(4, 0, k), z - 90];
+    const at: V3 = [meander(z - 90), lerp(-2, -6, k), z - 90];
     return { shot: drift(f, sh(pos, at, lerp(44, 50, k)), 0.15), focus: at, range: 400 };
   }
   if (f < RAIN0()) {
@@ -200,10 +201,10 @@ const wadiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   if (f < RISE0()) {
     // har chidiya ka daana: close on the sparrows pecking grain on a river stone
     const k = ck(f, BIRD0(), RISE0());
-    const a = lerp(0.9, 0.55, k);
-    const r = lerp(0.95, 0.75, k);
-    const pos: V3 = [SPARROW[0] + Math.sin(a) * r, SPARROW[1] + 0.18, SPARROW[2] + Math.cos(a) * r];
-    return { shot: sh(pos, add(SPARROW, [0, 0.0, 0]), 30), focus: add(SPARROW, [0, 0.04, 0]), range: 0.25 };
+    const a = lerp(0.9, 0.5, k);
+    const r = lerp(1.9, 1.45, k);
+    const pos: V3 = [SPARROW[0] + Math.sin(a) * r, SPARROW[1] + lerp(0.5, 0.4, k), SPARROW[2] + Math.cos(a) * r];
+    return { shot: sh(pos, add(SPARROW, [0, 0.02, 0]), 34), focus: add(SPARROW, [0, 0.04, 0]), range: 0.6 };
   }
   // up and away over all of it: the villages come, the dusk, the smokes; then the moon fills the frame
   const k = ik(f, RISE0(), ZARA0() + 20);
@@ -216,7 +217,7 @@ const wadiShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   const mk = ik(f, MOON0() - 6, B("s3-duniya") - 4);
   const moonAt = wadiMoonAt(pos, Math.max(st.moon, 0.01));
   const at: V3 = [lerp(look[0], moonAt[0], mk), lerp(look[1], moonAt[1], mk), lerp(look[2], moonAt[2], mk)];
-  return { shot: sh(pos, at, lerp(lerp(30, 50, k), 7, Math.pow(mk, 1.6))), focus: k < 0.2 ? SPARROW : look, range: k < 0.2 ? 3 : 900 };
+  return { shot: sh(pos, at, lerp(lerp(30, 50, k), 12, Math.pow(mk, 1.6))), focus: k < 0.2 ? SPARROW : mk > 0 ? moonAt : look, range: k < 0.2 ? 3 : 2000 };
 };
 
 const dukanShot = (f: number): { shot: Shot; focus: V3; range: number } => {
@@ -227,7 +228,7 @@ const dukanShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   }
   if (f < DOOR0()) {
     // insert: the empty flour tin, the empty paraat… to the one roti on the tava
-    const s = moveShot(f, TIN0(), DOOR0(), sh([-0.55, 0.78, 0.95], add(TIN, [0, 0.08, 0]), 34), sh([0.35, 0.72, 0.55], ROTI, 32));
+    const s = moveShot(f, TIN0(), DOOR0(), sh([0.15, 1.6, 1.15], [-0.7, 0.15, -0.15], 46), sh([0.4, 1.3, 0.55], ROTI, 40));
     const kf = ck(f, TIN0(), DOOR0());
     return { shot: drift(f, s, 0.006), focus: kf < 0.5 ? add(TIN, [0, 0.1, 0]) : ROTI, range: 0.5 };
   }
@@ -243,14 +244,14 @@ const dukanShot = (f: number): { shot: Shot; focus: V3; range: number } => {
   }
   if (f < POV0()) {
     // the match: from the moon to the round roti on the tava, top-down, puffing
-    const s = moveShot(f, TAVA0(), POV0() + 6, sh(add(ROTI, [0, 0.62, 0.02]), ROTI, 30), sh(add(ROTI, [0.05, 0.48, 0.16]), ROTI, 34));
+    const s = moveShot(f, TAVA0(), POV0() + 6, sh(add(ROTI, [0.3, 0.62, 0.42]), ROTI, 38), sh(add(ROTI, [0.22, 0.48, 0.34]), ROTI, 36));
     return { shot: { ...s, roll: lerp(0, 14, ck(f, TAVA0(), POV0())) }, focus: ROTI, range: 0.3 };
   }
   // the end: outside in the rain at dusk, slowly pulling back and up (it keeps moving through the ending)
   const k = ck(f, WIDE0(), WIDE0() + 140);
   const e = Math.max(0, f - (WIDE0() + 140)) / 30;
-  const pos: V3 = [lerp(1.3, 2.6, io(k)) + e * 0.06, lerp(1.05, 1.7, io(k)) + e * 0.04, lerp(3.4, 7.6, io(k)) + e * 0.22];
-  return { shot: drift(f, sh(pos, [lerp(-0.05, 0, k), lerp(0.75, 0.95, k), -0.4], lerp(38, 42, k)), 0.02), focus: [0, 0.8, -0.2], range: 3 };
+  const pos: V3 = [lerp(2.1, 3.0, io(k)) + e * 0.06, lerp(1.35, 1.9, io(k)) + e * 0.04, lerp(5.0, 8.4, io(k)) + e * 0.22];
+  return { shot: drift(f, sh(pos, [lerp(-0.05, 0, k), lerp(0.6, 0.85, k), -0.5], lerp(34, 40, k)), 0.02), focus: [0, 0.6, -0.5], range: 3 };
 };
 
 const shotAt = (f: number): ShotOut => {
@@ -361,11 +362,11 @@ const actorsAt = (f: number): Puppet3DActor[] => {
   out.push({ key: "rotiwala", at: HERO, face: [0.75, 0, 0.8], h: 1.7, look: ROTIWALA, pose: { ...base(f, 3), kneel: 0.92, lean: 4, headTilt: 2, armF: [18, 30], armB: [14, 26], brow: 0.2, mouth: "smile", look: 0.7 } as Partial<MusafirPose>, hero: true, light: "r" });
   out.push({
     key: "musafir",
-    at: TRAV_IN,
-    face: [-0.8, 0, -0.7],
+    at: TRAV_SIT,
+    face: [-1, 0, 0.35],
     h: 1.74,
     look: MUSAFIR,
-    pose: { ...base(f, 17), lean: 3, headTilt: 6 + eat * 4, armF: [40 + eat * 18, 100], armB: [30, 90], brow: 0.3, mouth: "smile", look: -0.3 } as Partial<MusafirPose>,
+    pose: { ...base(f, 17), kneel: 0.9, lean: 6, headTilt: 6 + eat * 4, armF: [40 + eat * 18, 100], armB: [30, 90], brow: 0.3, mouth: "smile", look: -0.3 } as Partial<MusafirPose>,
     holdF: handRoti(),
     light: "l",
   });
@@ -392,7 +393,7 @@ const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov,
   return (
     <>
       <CameraRig shot={shot} />
-      {place === "wadi" && <Wadi t={t} cam={shot.pos} s={wadiState(f)} rings={f >= RAIN0() && f < BIRD0() ? 1 : 0} rainNear={f >= RAIN0() && f < NADI0() ? 1 : undefined} />}
+      {place === "wadi" && <Wadi t={t} cam={shot.pos} s={wadiState(f)} rings={f >= RAIN0() && f < BIRD0() ? 1 : 0} rainNear={f >= RAIN0() && f < NADI0() ? 1 : f < DUK0() ? 0.4 : undefined} />}
       {place === "dukan" && (
         <Dukan
           t={t}
@@ -401,8 +402,8 @@ const World: React.FC<{ f: number; ov?: Shot; focusRange?: number }> = ({ f, ov,
           moon={s4 ? 1 : 0}
           rain={s4 ? 0.7 : 1}
           roti={rotiOn ? { at: rotiAt, puff, flip: f < TAVA0() ? flipK : 0 } : null}
-          steam={rotiOn ? 1 : 0.35}
-          travSteam={f >= WIDE0() ? [TRAV_IN[0] - 0.25, 1.15, TRAV_IN[2] - 0.15] : null}
+          steam={rotiOn ? (s4 ? 0.4 : 1) : 0.35}
+          travSteam={f >= WIDE0() ? [TRAV_SIT[0] - 0.2, 0.85, TRAV_SIT[2] + 0.05] : null}
         />
       )}
       {place === "dukan" &&
@@ -611,13 +612,13 @@ const textStyle = (size: number, color = "#ffd25a"): React.CSSProperties => ({
 /** Soft dips where the place changes (~0.5 s). */
 const DIPS = (): { at: number; col: string; w: number }[] => [
   { at: DUK0(), col: "#c8d0c8", w: 8 },
-  { at: FACE0(), col: "#0c0e0c", w: 6 },
-  { at: UP0(), col: "#0c0e0c", w: 6 },
+  { at: FACE0(), col: "#2c2620", w: 6 },
+  { at: UP0(), col: "#2c2620", w: 6 },
   { at: WAD1(), col: "#2a3030", w: 9 },
   { at: TAVA0(), col: "#fff4d8", w: 9 },
-  { at: POV0(), col: "#140c08", w: 6 },
-  { at: CARD1(), col: "#140c08", w: 6 },
-  { at: WIDE0(), col: "#0c0e0c", w: 7 },
+  { at: POV0(), col: "#3a2618", w: 6 },
+  { at: CARD1(), col: "#3a2618", w: 6 },
+  { at: WIDE0(), col: "#2c2620", w: 7 },
 ];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   useAmiriQuran();
@@ -677,18 +678,18 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(rgba(10,14,12,0.72) 0%, rgba(10,14,12,0) 24%, rgba(10,14,12,0) 70%, rgba(10,14,12,0.55) 100%)" }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 90 }}>
-        <div style={{ ...textStyle(112, "#ffe28a"), maxWidth: 1000, lineHeight: 1.04 }}>{tr(lang, { ur: "Aakhri roti… de doon?", en: "My last roti… give it?" })}</div>
+        <div style={{ ...textStyle(100, "#ffe28a"), maxWidth: 1000, lineHeight: 1.06 }}>{tr(lang, { ur: "Aakhri roti…", en: "My last roti…" })}<br />{tr(lang, { ur: "de doon?", en: "give it away?" })}</div>
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 70, right: 70, top: 360, height: 300, borderRadius: 30, background: "#d8a032", padding: 14, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 0 90px rgba(255,200,120,0.4)" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 20, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)" }}>
           <div style={{ position: "absolute", inset: 18, borderRadius: 12, border: "4px solid #d8a032" }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             {c.arabic.map((x, i) => (
-              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 92, lineHeight: 1.5, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
+              <div key={i} style={{ fontFamily: "AmiriQuran, serif", fontSize: 84, lineHeight: 1.3, marginTop: -64, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>
                 {x}
               </div>
             ))}
-            <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1, marginTop: 6 }}>Sahih al-Bukhari 4684</div>
+            <div style={{ position: "absolute", bottom: 22, fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 28, color: "#a87420", letterSpacing: 1 }}>Sahih al-Bukhari 4684</div>
           </div>
         </div>
       </div>
@@ -706,7 +707,7 @@ const sfxList = (): FilmVisuals["sfx"] => [
   sfx("magic-shimmer.mp3", T("s1-hook", 0, 0.45), 0.2),
   sfx("rain.mp3", DUK0(), 0.34, WAD1()),
   sfx("fire-crackle.mp3", DUK0(), 0.16, WAD1()),
-  sfx("footsteps-mud.mp3", DOOR0() - 8, 0.25, DOOR0() + 40),
+  sfx("steps-mud.mp3", DOOR0() - 8, 0.25, DOOR0() + 40),
   sfx("heartbeat-slow.mp3", FACE0(), 0.22, UP0()),
   sfx("storm-wind.mp3", WAD1(), 0.2, RAIN0()),
   sfx("thunder.mp3", WAD1() + 8, 0.3),
@@ -736,7 +737,7 @@ export const kabhiKhaaliVisuals: FilmVisuals = {
   sfx: sfxList(),
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   thumbnails: [FilmCover],
-  noCaptions: (f) => !!cardAt(f) || (f >= ZARA0() && f < B("s3-duniya") - 30),
+  noCaptions: (f) => !!cardAt(f) || (f >= ZARA0() && f < B("s3-duniya") - 30) || (f >= FACE0() + 4 && f < UP0()),
   inspect: (f: number) => {
     const p = placeAt(f);
     if (cardAt(f)) return null;
@@ -760,8 +761,8 @@ export const KabhiKhaaliSheet: React.FC = () => (
           { brow: -0.9, mouth: "sad", lookX: 0.4, turn: 0.15 },
           { brow: 0.4, mouth: "smile", lookX: -0.2, turn: -0.12 },
         ].map((pp, c) => (
-          <g key={`${r}-${c}`} transform={`translate(${260 + c * 330 + r * 980} 980)`}>
-            <MusafirFront x={0} y={0} s={0.62} look={lk} pose={{ t: 0, eyeOpen: 1, ...(pp as Partial<FrontPose>) }} light="l" />
+          <g key={`${r}-${c}`} transform={`translate(${180 + c * 300 + r * 960} 860)`}>
+            <MusafirFront x={0} y={0} s={0.56} look={lk} pose={{ t: 0, eyeOpen: 1, ...(pp as Partial<FrontPose>) }} light="l" />
           </g>
         )),
       )}
