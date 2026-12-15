@@ -247,7 +247,7 @@ const SEGS: Seg[] = [
   { a: T.niyyatS, b: T.innamal, place: "plain", s0: sh([0, 9, 9], [0, 0.2, 0], 40), s1: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), focus: [0, 0.1, 0], range: 2 },
   // ... the gold card (Bukhari 1) over the relics, then the last shot: night, two hands (2D) over the blurred courtyard
   { a: T.innamal, b: T.aap, place: "plain", s0: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), s1: sh([0, 0.85, 1.7], [0, 0.1, 0], 34), focus: [0, 0.1, 0], range: 2 },
-  { a: T.aap, b: T.end + 400, place: "yard", light: YARD_NIGHT, s0: sh([0.9, 1.0, 0.8], [-0.4, 1.1, -3.6], 40), s1: sh([0.8, 1.0, 0.6], [-0.5, 1.1, -3.6], 38), focus: [5, 1, 5], range: 0.1 },
+  { a: T.aap, b: T.end + 400, place: "yard", light: YARD_NIGHT, s0: sh([-0.6, 1.0, 0.9], [2.6, 1.6, -3.2], 40), s1: sh([-0.5, 1.0, 0.7], [2.6, 1.6, -3.2], 38), focus: [5, 1, 5], range: 0.1 },
 ];
 /** The segment playing at f; a gap between two segments keeps the earlier one. */
 const segAt = (f: number) => SEGS.reduce((cur, s) => (s.a <= f && s.a >= cur.a ? s : cur), SEGS[0]);
@@ -390,9 +390,9 @@ const masjidActors = (f: number): Actor[] => {
     { key: "aalim", at: MASJID.TEACHER, h: 1.15, face: [0, 0, 1], hero: !replay, dark: 0.3, draw: puppet(f, AALIM, { kneel: 1, lean: 4, headTilt: replay ? -6 : 4 + 4 * sn(f, 20), armF: [replay ? 30 : 50 + 12 * Math.max(0, sn(f, 9)), 60], armB: [10, 40], look: 0 }, 21) },
   ];
   // the students sit in an arc before him (gone in the replay: there it is only him and the praise at the door)
-  for (let i = 0; i < (replay ? 0 : 3); i++) {
-    const a = -0.36 + i * 0.36;
-    const at: V3 = [Math.sin(a) * 1.7, 0, MASJID.TEACHER[2] + Math.cos(a) * 1.7 + (i === 1 ? 0.35 : 0)];
+  for (let i = 0; i < (replay ? 0 : 2); i++) {
+    const a = [-0.55, 0.55][i]; // to his sides, so the camera sees him between them
+    const at: V3 = [Math.sin(a) * 1.5, 0, MASJID.TEACHER[2] + Math.cos(a) * 1.5];
     out.push({ key: `s${i}`, at, h: 1.15, face: [-Math.sin(a), 0, -Math.cos(a)], dark: 0.35, draw: puppet(f, extra(2 + i), kneelPose(f, 1), 50 + i, at[0] < 0 ? "l" : "r") });
   }
   for (let i = 0; i < 3; i++) {
@@ -418,6 +418,7 @@ const haveliActors = (f: number): Actor[] => {
   // the street watching, both sides
   for (let i = 0; i < 6; i++) {
     const side = i % 2 ? 1 : -1;
+    if (!replay && side < 0) continue; // the opening camera stands on the left: no heads in front of it
     const at: V3 = [side * (1.8 + (i >> 1) * 1.1), 0, 3.0 + (i >> 1) * 1.2];
     const cheer = replay && f > T.kaha3 ? Math.max(0, Math.sin((f - T.kaha3) / 5 + i)) : 0;
     out.push({ key: `w${i}`, at, h: 1.75, face: [-side * 0.6, 0, -1], dark: 0.25, draw: puppet(f, extra(30 + i), { lean: 2, headTilt: -6, armF: [cheer > 0 ? 140 * cheer + 20 : 10, 30], armB: [-6, 10], look: 0 }, 90 + i, side < 0 ? "l" : "r") });

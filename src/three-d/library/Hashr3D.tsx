@@ -431,8 +431,8 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
     });
     return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 });
   }, []);
-  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c07a4a", roughness: 0.8, side: THREE.DoubleSide, emissive: "#3a1c0c", emissiveIntensity: 1 }), []);
-  const stand = useMemo(() => new THREE.MeshStandardMaterial({ map: mudTex("#a07a56", 1), roughness: 0.95, emissive: "#24180e", emissiveIntensity: 1 }), []);
+  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c07a4a", roughness: 0.8, side: THREE.DoubleSide, emissive: "#6a3418", emissiveIntensity: 1 }), []);
+  const stand = useMemo(() => new THREE.MeshStandardMaterial({ map: mudTex("#a07a56", 1), roughness: 0.95, emissive: "#4a3626", emissiveIntensity: 1 }), []);
   const palm = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2a1a", roughness: 0.95 }), []);
   const frond = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1e2a18", roughness: 0.9, side: THREE.DoubleSide }), []);
   // the lamp breathes; on each sob (flicker 0..1 pulse) it dips
@@ -458,7 +458,7 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
       </mesh>
       {/* a low mud stand for the lamp */}
       {/* cool moonlight fill from the open side of the yard */}
-      <pointLight position={[2.6, 3.2, 2.4]} intensity={3.2} distance={14} decay={1.4} color="#8a9ad0" />
+      <pointLight position={[2.4, 3.4, 2.6]} intensity={16} distance={18} decay={1.2} color="#8e9ed8" />
       <mesh material={stand} position={[YARD.LAMP[0], (YARD.LAMP[1] - 0.04) / 2, YARD.LAMP[2]]} castShadow receiveShadow>
         <cylinderGeometry args={[0.2, 0.26, YARD.LAMP[1] - 0.04, 12]} />
       </mesh>
@@ -500,7 +500,7 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
           <sphereGeometry args={[0.03, 10, 8]} />
           <meshBasicMaterial color="#ffd07a" toneMapped={false} />
         </mesh>
-        <pointLight position={[0.11, 0.18, 0.1]} intensity={6 * fl} distance={9} decay={1.6} color="#ffb060" castShadow />
+        <pointLight position={[0.11, 0.18, 0.1]} intensity={3.6 * fl} distance={7} decay={1.7} color="#ffb060" castShadow />
       </group>
     </>
   );
@@ -565,11 +565,11 @@ export const MasjidHall: React.FC<{ t: number }> = ({ t }) => {
       </mesh>
       <mesh position={[0, 1.4, -12.18]}>
         <planeGeometry args={[1.5, 2.8]} />
-        <meshStandardMaterial color="#5a4428" roughness={0.8} />
+        <meshStandardMaterial color="#9a7a4a" emissive="#4a3818" emissiveIntensity={1} roughness={0.8} />
       </mesh>
       <mesh position={[0, 2.85, -12.17]}>
         <circleGeometry args={[0.75, 24, 0, Math.PI]} />
-        <meshStandardMaterial color="#5a4428" roughness={0.8} />
+        <meshStandardMaterial color="#9a7a4a" emissive="#4a3818" emissiveIntensity={1} roughness={0.8} />
       </mesh>
       <mesh material={gold} position={[0, 1.4, -12.16]}>
         <boxGeometry args={[1.66, 0.06, 0.02]} />
@@ -681,10 +681,10 @@ export const Haveli: React.FC<{ t: number; open?: number }> = ({ t, open = 1 }) 
           ))}
         </group>
       ))}
-      {/* dark inside the gate */}
+      {/* the warm lit court inside the gate */}
       <mesh position={[g[0], 3.15, g[2] - 0.82]}>
         <planeGeometry args={[3.2, 4.8]} />
-        <meshStandardMaterial color="#2a1a10" />
+        <meshStandardMaterial color="#c88a4e" emissive="#7a4420" emissiveIntensity={1} roughness={0.9} />
       </mesh>
       {/* three steps up to the gate */}
       {[0, 1, 2].map((k) => (
