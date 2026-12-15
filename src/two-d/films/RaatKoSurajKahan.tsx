@@ -82,12 +82,12 @@ const EAST = 1;
 const elAt = (f: number): number => {
   if (f < A("s2-din")) return lerp(13, -2.4, ik(f, 6, 172)); // sets behind the western ridge
   if (f < EAST0() - 6) return lerp(-3, 9.5, ik(f, REPLAY() + 14, B("s2-din") - 2)); // rises in the west
-  return lerp(2.5, 28, ik(f, EAST0(), END0() + 70));
+  return lerp(4.6, 30, ik(f, EAST0(), END0() + 70));
 };
 const sideAt = (f: number) => (f < EAST0() - 6 ? WEST : EAST);
 const sunDir = (f: number): V3 => {
   const e = (elAt(f) * Math.PI) / 180;
-  return sideAt(f) === WEST ? [0.02, Math.sin(e), -Math.cos(e)] : [0.18, Math.sin(e), Math.cos(e)];
+  return sideAt(f) === WEST ? [0.02, Math.sin(e), -Math.cos(e)] : [0.11, Math.sin(e), Math.cos(e)];
 };
 const GOLD: Light = { top: "#5a82c4", mid: "#f2b878", low: "#ffdca2", sun: [0, 0.2, -1], sunCol: "#ffc47a", sunI: 2.8, amb: "#e8d0b0", ambI: 1.15, fog: "#f0cfa4", near: 80, far: 900, stars: 0 };
 const SUNSET: Light = { top: "#4a5a9c", mid: "#eca078", low: "#ffcc90", sun: [0, 0.08, -1], sunCol: "#ffb066", sunI: 2.3, amb: "#b8a0b8", ambI: 1.0, fog: "#e6b494", near: 70, far: 800, stars: 0.05 };
@@ -317,10 +317,12 @@ const shotAt = (f: number): ShotOut => {
   const s0 = sh([4.6, 0.7, -3], [0, 0.55, -3], 40); // the side (+x), the sun behind him (+z, left of the frame)
   const s1 = sh([4.1, 0.75, -3], [0, 0.6, -3], 38);
   const e2 = sh([-0.6, 1.1, -5.6], [0, 1.2, -3], 26); // his face, held for the end card
-  if (f < EAST0() + 38) return { place: "hill", shot: moveShot(f, EAST0() - 6, EAST0() + 38, e0, e1), focus: [0, 1.5, 0], range: 40 };
-  if (f < dn - 18) return { place: "hill", shot: moveShot(f, EAST0() + 38, dn - 18, f0, sh([0.5, 1.08, 1.2], [0, 1.22, -3], 29)), focus: eye, range: 3 };
-  if (f < up + 4) return { place: "hill", shot: moveShot(f, dn - 18, up + 4, s0, s1), focus: [0, 0.6, -3], range: 5 };
-  return { place: "hill", shot: moveShot(f, up + 4, B("s3-subah") + 24, sh([2.4, 1.0, -4.6], [0, 1.15, -3], 34), e2), focus: eye, range: 3 };
+  const cutE = T("s3-subah", 0, 0.58);
+  if (f < cutE) return { place: "hill", shot: moveShot(f, EAST0() - 6, cutE, e0, e1), focus: [0, 1.5, 0], range: 40 };
+  if (f < dn - 18) return { place: "hill", shot: moveShot(f, cutE, dn - 18, f0, sh([0.5, 1.08, 1.2], [0, 1.22, -3], 29)), focus: eye, range: 3 };
+  if (f < up + 6) return { place: "hill", shot: moveShot(f, dn - 18, up + 6, s0, s1), focus: [0, 0.6, -3], range: 5 };
+  // after the sajda a soft light dip hides the cut to his face (an orbit would cross-fade the side and front puppets)
+  return { place: "hill", shot: moveShot(f, up + 8, B("s3-subah") + 40, sh([-0.9, 1.1, -5.9], [0, 1.18, -3], 29), e2), focus: eye, range: 3 };
 };
 
 // ------------------------------------------------------------------ 3D world
@@ -355,7 +357,7 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean; sunO?: V3; sunC?:
       <Atmosphere L={sunO ? { ...lightAt(f), sun: sunO } : lightAt(f)} at={[0, 0, -4]} shadow={34} />
       <Steppe cam={shot.pos} t={t} wind={1 + 0.4 * (f > A("s2-din") ? 1 : 0)} tint={dusk} lum={lightAt(f).sunI / 3 * 0.6 + lightAt(f).ambI * 0.4} />
       <SheepFar c={[-9, 0, -17]} t={t} n={28} spread={8} heading={Math.PI / 2} walk={ik(f, WALK()[0], WALK()[0] + 30) * (f < A("s2-din") ? 1 : 0) * 0.5} />
-      <SunOrb p={sunP} r={30} col={sunC ?? (ik(f, 40, 150) > 0.5 && f < A("s2-din") ? "#ffb070" : "#ffe0a0")} glow={1} bright={sunC ? 1.5 : 1.3} />
+      <SunOrb p={sunP} r={30} col={sunC ?? (ik(f, 40, 150) > 0.5 && f < A("s2-din") ? "#ffb070" : f < EAST0() ? "#ffd08a" : "#ffe0a0")} glow={1} bright={sunC ? 1.5 : f >= A("s2-din") && f < EAST0() ? 1.7 : 1.3} />
       {actors.map((a) => (
         <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.26} opacity={0.3} />
       ))}
@@ -396,6 +398,7 @@ const DIPS = (): { at: number; col: string; w: number }[] => [
   { at: A("s2-din") - 2, col: "#0a1030", w: 8 },
   { at: REPLAY() - 4, col: "#0a0c24", w: 10 },
   { at: EAST0() - 3, col: "#fff2d0", w: 8 },
+  { at: SAJDA()[2] + 6, col: "#fff2d0", w: 6 },
 ];
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const dip = Math.max(0, ...DIPS().map((d) => 1 - Math.abs(f - d.at) / d.w));
