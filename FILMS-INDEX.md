@@ -56,7 +56,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | rabia-do-rotiyan | Do Rotiyan | Fariduddin Attar, Tazkirat al-Awliya (Rabia Basri chapter; English: Arberry, Muslim Saints and Mystics) - folktale, not a Hadith; Quran 6:160 | main | film-rabia-do-rotiyan (2026-12-15) |
 | registan-ka-oont | Registan ka Oont | Muslim 2747 | main | film-registan-ka-oont (2026-12-09) |
 | register-aur-parchi | 99 Register aur ek Parchi | Tirmidhi 2639 | main | film-register-aur-parchi (2026-12-11) |
-| sabse-pehle-teen | Sabse Pehle Teen | Muslim 1905; Tirmidhi 2382; Bukhari 1 | claude/sabse-pehle-teen | - |
+| sabse-pehle-teen | Sabse Pehle Teen | Muslim 1905; Tirmidhi 2382; Bukhari 1 | claude/sabse-pehle-teen | film-sabse-pehle-teen (2026-12-15) |
 | samundar-aur-sui | Samundar aur Sui | Muslim 2577 | main | film-samundar-aur-sui (2026-12-14) |
 | samundar-mein-1000-dinar | Samundar Mein 1,000 Dinar | Bukhari 2291 | main | film-samundar-mein-1000-dinar (2026-11-28) |
 | sau-qatl-ki-tauba | Sau Qatl Ki Tauba | Muslim 2766; Bukhari 3470 | main | film-sau-qatl-ki-tauba (2026-12-04) |
