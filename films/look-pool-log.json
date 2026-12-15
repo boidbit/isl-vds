@@ -81,6 +81,12 @@
      "palette": 0,
      "seed": 8304,
      "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 2,
+     "seed": 8305,
+     "role": "side"
     }
    ]
   }
