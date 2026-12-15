@@ -36,6 +36,8 @@ import samundarSuiJson from "../../../films/samundar-aur-sui/film.json";
 import teenSauJson from "../../../films/teen-sau-saath-jodd/film.json";
 import { samundarAurSuiVisuals } from "./SamundarAurSui";
 import { teenSauSaathJoddVisuals } from "./TeenSauSaathJodd";
+import raatKoSurajJson from "../../../films/raat-ko-suraj-kahan/film.json";
+import { raatKoSurajKahanVisuals } from "./RaatKoSurajKahan";
 import rabiaDoRotiyanJson from "../../../films/rabia-do-rotiyan/film.json";
 import { rabiaDoRotiyanVisuals } from "./RabiaDoRotiyan";
 import kabhiKhaaliJson from "../../../films/kabhi-khaali-na-hone-wala-haath/film.json";
@@ -102,6 +104,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "raah-chalta-aadmi": { film: FilmSchema.parse(raahChaltaJson), visuals: raahChaltaAadmiVisuals },
   "samundar-aur-sui": { film: FilmSchema.parse(samundarSuiJson), visuals: samundarAurSuiVisuals },
   "teen-sau-saath-jodd": { film: FilmSchema.parse(teenSauJson), visuals: teenSauSaathJoddVisuals },
+  "raat-ko-suraj-kahan": { film: FilmSchema.parse(raatKoSurajJson), visuals: raatKoSurajKahanVisuals },
   "rabia-do-rotiyan": { film: FilmSchema.parse(rabiaDoRotiyanJson), visuals: rabiaDoRotiyanVisuals },
   "kabhi-khaali-na-hone-wala-haath": { film: FilmSchema.parse(kabhiKhaaliJson), visuals: kabhiKhaaliVisuals },
   "do-halke-kalime": { film: FilmSchema.parse(doHalkeKalimeJson), visuals: doHalkeKalimeVisuals },

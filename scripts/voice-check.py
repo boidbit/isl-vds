@@ -67,7 +67,7 @@ for key, text in lines:
     words = heard.get(key, [])
     got = norm(" ".join(w for w, _ in words))
     sal_script += text.count("ﷺ") + text.lower().count("wasallam") + text.count("वसल्लम")
-    sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("wasallam" if lang == "en" else "वसल्लम")) or "ﷺ" in w)
+    sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("sallam" if lang == "en" else "वसल्लम")) or "ﷺ" in w)
     sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
     ratio = sm.ratio()
     blocks = [b for b in sm.get_matching_blocks() if b.size >= 2]

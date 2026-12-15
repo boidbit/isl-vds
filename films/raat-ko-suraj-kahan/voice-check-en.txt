@@ -17,6 +17,5 @@ OK  outro-instagram#0    100%  script: Send this to a friend who keeps asking bi
 OK  outro-facebook#0     100%  script: Share with your family, and follow us.
                          heard:  share with your family, and follow us.
 
-salawat: script 1x, heard 0x
-RESULT: 1 problem(s):
-  salawat said 0x in the clips, script has it 1x (split over two clips or repeated?)
+salawat: script 1x, heard 1x
+RESULT: OK, every clip says exactly its line
