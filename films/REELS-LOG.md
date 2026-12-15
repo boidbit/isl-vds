@@ -53,7 +53,7 @@ ending: `films/<id>/film.json` has `endings` only for films made from 7 Dec on; 
 | Ek tajir ke paas sirf ek neki | 4 Dec | 1.6K | 37.3% | 1 | 98 | 0 | ? |
 | Aadhi raat... badshah ki chhat (mahal-ki-chhat-par-oont) | 7 Dec | 1.5K | 35.8% | 6 (0.4%) | 81 | 2 | yes |
 | Sui ki nok par ek boond (samundar-aur-sui) | 14 Dec | 1.3K | ~55% (log) | 3 (0.2%) | 39 | 2 | yes |
-| Aakhri roti... de doon? (kabhi-khaali-na-hone-wala-haath) | 15 Dec | 0 (just posted) | | | | | **cut at upload** (owner), first line also cut |
+| Aakhri roti... de doon? (kabhi-khaali-na-hone-wala-haath) | 15 Dec | 1.3K at ~1 h (see below) | 23.2% | ~2 (0.3% of viewers) | 64 | 0 | **cut at upload** (owner), first line also cut |
 
 What it shows (read 2026-12-15, n = 18 reels, one account):
 1. **Skip is a cliff, not a slope.** 16 reels sit at 21-37.5%. The only two above 40% are the two that opened with no
@@ -85,3 +85,19 @@ above is what film.json has, not what was uploaded: finding 4 is weaker than wri
 or without it). Ask the owner per reel, and add a column "posted with: hook line / CTA" from now on. Read this reel at
 2-3 h and 24 h: skip % = verdict on the hook cut, share % = story + no CTA (two changes at once, the two numbers still
 point at different causes).
+
+### kabhi-khaali-na-hone-wala-haath, read at ~1 h (15 Dec, 15:02; posted 14:04)
+Posted with: first line CUT (it was 6.5 s: "Aasmaan aur zameen bane..."), spoken CTA CUT (3.1 s), length 0:37, cover text
+"Aur aap... aaj kya denge?". Views 1,303, viewers 672 (1.94 views per viewer; the 5 logged reels 1.10-1.17: many replays,
+short + looping reel, early audience unknown), avg watch 10 s / 37 s, **skip 23.2%** (2nd lowest of 19 reels; the 16
+person-first reels had a median of ~32%), share 0.3% (~2 shares; the count tile still shows 0, numbers lag), like 5.9%,
+save 0.3%, repost 0.3% (above typical), comments 0, follows 0. Sources: Reels tab 88.3%, Explore 10.9%, Feed 0.5%. At 1 h it
+is ahead of "your typical reel" (~1.25K vs ~0.95K).
+Retention (read off the graph, approximate): ~50% left at ~4-5 s, ~35% at ~6-7 s, ~20% at ~12 s, ~14% at 0:37 (the two hits
+kept ~40% to the end). The steepest loss sits where the story leaves the man at the door (0-6.4 s: "aakhri roti,
+bhookha, de di to kal?") for the 15 s block "Hadith mein hai: shuru se Allah ne kitna diya... baarish, nadi, chidiya" (6.4-21.5 s),
+which is information, not a person. Hypothesis from ONE reel: after a person-hook, a long abstract / information block
+loses the viewer (same shape as samundar-aur-sui: the 3D work sat after the cliff). Check against the hits' retention graphs
+and this reel at 24 h before it becomes a rule.
+Reading so far: the hook cut worked (skip 23.2% vs ~32%); no CTA + 0.3% share fits the no-CTA group (median 0.09%), but 1 h
+is early, the story differs, and two things changed at once. Read again at 24 h.
