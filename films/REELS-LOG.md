@@ -4,6 +4,8 @@ Add a row whenever the owner sends insights (Instagram "Reel insights", YouTube 
 affects reach in this order: skip, share, like, save, repost, comment. Then check the reel against the share test
 (skill `story-craft` 0b): if a reel breaks the test (say, high shares with no key), say so and fix the test.
 Newest first. Urdu Instagram account unless noted.
+From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
+not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
 | Film | Posted | Views | Viewers | Skip | Share | Like | Save | Repost | Comm. | Avg watch / length | Follows | Reels tab | Share test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

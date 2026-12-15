@@ -20,7 +20,7 @@ const usePlan = (filmId: string, timing: Timing | null, lang: Lang = "ur", platf
   return useMemo(() => ({ film, visuals, plan: planFilm(film, visuals, timing, lang, platform) }), [film, visuals, timing, lang, platform]);
 };
 
-/** The platform ending's call-to-action badge (YouTube subscribe, Instagram send + follow, Facebook share + follow). */
+/** The platform ending's call-to-action badge (YouTube subscribe, Instagram send + follow pill, Facebook share + follow pill; the voice has ONE ask only). */
 const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: number }> = ({ platform, lang, k, frame }) => {
   const pop = easeOutBack(Math.min(1, k));
   const ur = lang === "ur";

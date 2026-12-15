@@ -126,8 +126,8 @@ export const FilmSchema = z.object({
     })
     .default({}),
   assets: z.array(z.string()).default([]),
-  /** Story-specific call to action per platform, spoken by the narrator after the last scene (~2-3 s): YouTube =
-   * subscribe, Instagram = send to a friend + follow, Facebook = share + follow. Each platform video differs only here. */
+  /** Story-specific call to action per platform, spoken by the narrator after the last scene (~2-2.5 s): YouTube =
+   * subscribe, Instagram = send to a friend, Facebook = share with family: ONE ask, no "follow" in the voice (2026-12-15). Each platform video differs only here. */
   endings: z.object({ youtube: LineSchema, instagram: LineSchema, facebook: LineSchema }).optional(),
   /** Title / description / hashtags per channel: ur/en = YouTube; instagram/facebook = those accounts (5 hashtags each). */
   publish: z

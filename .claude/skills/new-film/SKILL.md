@@ -108,7 +108,7 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
   no fake claims. `alts`: 2 more hooks (stakes / "aakhir tak dekhna" / relatable question).
 - `description`: line 1-2 = cinematic setup + cliffhanger (first ~100 chars show in the feed), then a comment
   question ("Aap hote to kya karte?"), then `📖 Reference: <refs>` + one-line Hadith meaning (the video has no
-  Hadith text card), then `🔔` subscribe line (IG/FB captions: follow / share line instead).
+  Hadith text card), then `🔔` subscribe line (IG/FB captions: the follow / share line instead: the follow ask lives here, not in the voice).
 - `hashtags`: 8-12, `#Shorts` first, broad (`#IslamicStories #Hadith`) + story-specific; English channel uses English.
 - Urdu = Roman Urdu; English = natural English, same no-spoiler rules.
 - Never call the series "sachchi kahani": some films will add fictional parts. If a film adds fiction to a Hadith
@@ -118,9 +118,11 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
 The owner posts on 6 accounts: YouTube, Instagram, Facebook × Urdu, English. Only the LAST part differs per platform;
 the render job re-renders only that tail (`film-<id>[-en]-ig|-fb`), never the whole film.
 - `film.json` → `endings: {youtube, instagram, facebook}`: each one narrator line (`text`, `voiceText`, `en.text`,
-  `style`), ~3.5-4 s, **written for THIS story, never a fixed slogan**: YouTube = why subscribe ("aisi kahaniyan aati
-  rahengi"); Instagram = send it to a friend who has the story's problem + follow ("Jo dost dua qubool na hone se
-  pareshan hai… use ye reel bhejiye, aur follow karein"); Facebook = share with family + follow the page.
+  `style`), **~2-2.5 s and ONE ask only (owner, 2026-12-15: no "follow karein" in the voice)**, written for THIS story,
+  never a fixed slogan: YouTube = why subscribe ("aisi kahaniyan aati rahengi"); Instagram = send it to a friend who has
+  the story's problem ("Jo dost dua qubool na hone se pareshan hai… use ye reel bhejiye"); Facebook = share with family.
+  The follow ask goes into the caption / bio. Old films keep their endings (no re-voice). The on-screen CTA badge in
+  `FilmPlayer.tsx` is unchanged.
 - Voice in the SAME Gemini call (`voice.endingsCall: "same"`, default), so a language still costs one request.
   "separate" only when adding endings to an already voiced film.
 - The last story scene ends on the story's own end line; the endings come after it (scene `outro`, player adds the
@@ -262,4 +264,6 @@ render, listen to the last 5 s of every mp4 (whisper) and confirm the full endin
 
 ## Reply to the owner (short)
 Film id, story score (+ what you changed in the telling), dialogue yes/no (whose voice, which source line), Hadith drift points (if any), new assets built, new
-sounds fetched, what the frame check found and fixed, "push karun?".
+sounds fetched, what the frame check found and fixed (incl. "first 3 s gate passed"), "push karun?".
+After the owner posts: ask for the insights at ~3 h and 24 h and for what he changed at upload (first line, CTA, length);
+log them in `films/REELS-LOG.md` (CLAUDE.md "Reading a reel").

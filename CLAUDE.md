@@ -40,7 +40,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `registry.ts`; `src/two-d/Musafir.tsx` human puppet, `Dog2D.tsx`; `src/two-d/film/` player, schema, timeline.
 - Two videos per film: `film-<id>` (Urdu/Hindi channel) and `film-<id>-en` (English channel).
 - **6 accounts (owner, 2026-12-07):** YouTube / Instagram / Facebook × ur / en. `film.json` `endings` = 3 story-specific
-  last lines (YT subscribe, IG send to a friend + follow, FB share + follow), voiced in the same call; render makes
+  last lines (YT subscribe, IG send to a friend, FB share with family), voiced in the same call, **ONE ask each, ~2-2.5 s, never
+  "follow karein" in the voice (owner, 2026-12-15: follows ran 0.1-0.3% of views with or without it); the follow line lives in the caption**; render makes
   `-ig` / `-fb` mp4s by re-rendering only the ending; `publish.instagram|facebook.{ur,en}` with 5 hashtags each. Ask
   "short ya lamba?" with the style question. Details: skill `new-film` 3b2.
 - **Captions (owner, 2026-12-04, replaces the 2026-11-29 "no Urdu subtitles" rule):** both videos may carry the bold
@@ -99,7 +100,17 @@ stars, a map, fire or red glow, black, a title or text card. Numbers: 16 reels h
 ENGINE (skip 21% got 11.6K views, skip 36% got 402K). Awe shots (space, water, a whole world) come after the hook (4 s+)
 or with the person in them; a mystery-and-replay film may replay a place, but a person is in it from frame 0.
 The camera plan names frame 0 (who, doing what, which problem) and the owner sees it before the build; step 8 of
-`new-film` checks 0-5 s every 0.25 s: a person in EVERY frame, else fix before the render.
+`new-film` checks 0-5 s every 0.25 s: a person in EVERY frame, else fix before the render. Line 1 of the script is
+that person's problem, never a cosmic or general line ("Aasmaan aur zameen bane…": the owner had to cut it at upload).
+**Hook target (owner, 2026-12-15): skip <= ~37%** (the range of our 16 person-first reels). Once there, do NOT polish
+the hook further: those 16 reels had shares from 0% to 5.7% and views from 1.5K to 402K, and 11 of them had a lower skip
+than the 402K reel yet stayed at 1.5-11.6K. Spend the effort on the story's share design instead.
+
+## Reading a reel (owner, 2026-12-15)
+Judge every reel by **skip % and share % (shares / views)**, read at ~3 h and again at 24 h from the owner's insights
+screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% of the views). Each row in
+`films/REELS-LOG.md` also says what was posted: first line kept or cut, spoken CTA yes / no / text-only, length in
+seconds. The owner edits at upload, so ask when it is not clear; never assume it from `film.json`.
 
 ## Styles (owner, 2026-12-04): two styles, ask every new film
 Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason

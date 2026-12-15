@@ -89,7 +89,10 @@ Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the ref
 his problem in the first sentence. Never an object, place or effect alone, and a "mystery" must be a person's mystery,
 not a thing's: no water drop, glass, bokeh, sky, map, fire / Jahannam glow / red sky, black or title card
 (jannat-ka-aakhri-aadmi, red glow: 48.6% skipped; samundar-aur-sui, glass drop on black: ~55%; the other 16
-reels: 21-37%). Write the frame-0 line in the pick block and the script: "frame 0: <who> <doing what> <problem>".
+reels: 21-37%). Write the frame-0 line in the pick block and the script: "frame 0: <who> <doing what> <problem>". Line 1 is that
+person's problem, never a cosmic / general sentence ("Aasmaan aur zameen bane…" was cut by the owner at upload).
+**Hook target: skip <= ~37%, then stop polishing** (owner, 2026-12-15): below that the skip rate did not separate hits
+from flops (11 reels had less skip than the 402K reel and stayed at 1.5-11.6K); put the effort into the share design (0b).
 
 ## 3. Pick a structure (vary it from the last films)
 - **Flash-forward**: show the most curious moment, then "Kahani shuru hoti hai…" (samundar-mein-1000-dinar).
@@ -130,8 +133,9 @@ not spoken), then the signature question.
 - Data (0b): comments stay ~0% on every reel, so the question is identity, not reach; reach comes from the send
   reason in the platform ending, aimed at the person named in share-test question 1.
 
-Then the platform ending (~4 s, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
+Then the platform ending (~2-2.5 s, ONE ask, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
 story's problem (who would this help? "jo dost … pareshan hai, use bhejiye"), one per YouTube / Instagram / Facebook.
+No "follow karein" in the voice (owner, 2026-12-15); the follow line goes in the caption.
 
 ## 5b. Gap check: no missing information (owner, 2026-12-04, from ladka-jaadugar-badshah)
 A line-per-scene script loses facts. Before scoring, walk the lines one by one and answer for each:
