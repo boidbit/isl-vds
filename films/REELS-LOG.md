@@ -7,6 +7,20 @@ Newest first. Urdu Instagram account unless noted.
 From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
 not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
+## Nichod after 18 reels + the owner's checks (15 Dec): what changes in the next films
+1. Frame 0 + first 3 s = a person with a problem; line 1 = his problem (never cosmic / general). Hook target skip <= ~37%.
+2. After the hook, NO long abstract/information block: keep a person acting in every beat (kabhi-khaali lost 30 points of
+   viewers in 5-12 s exactly there; the hits are flat from 8 s to 40 s).
+3. Share design is the engine (the hits: shares 3.5-6.7%); skip only opens the door.
+4. Ending: ONE ask, ~2-2.5 s. The CTA era (7 Dec on) had a median share of 1.4% vs 0.09% before: plausible helper (~60-65%), so it
+   stays; "follow karein" in the voice is UNDER REVIEW.
+5. Looks: people drawn at random from the 10-look pool (CLAUDE.md "Look pool"), not by hand.
+6. Read every reel at 1 h, 3 h and 24 h (owner, 2026-12-15: "chalne wali reel pehle 1 ghante me rang dikha deti hai"; kabhi-khaali
+   was ~1.3x the typical reel at 1 h with share 0.3% and the owner called it a flop; our only 1 h reading so far). Send the 1 h screen
+   for every next reel so a 1 h line (views vs typical, skip, share) can be set from real hits.
+7. Story must fit ~50 s by itself (source ~90 words or less, one person, one turn), never squeezed.
+8. Profile grid: same face type on 4 covers, 5+ cover text styles, one off-brand tile; pool + (open, not confirmed) cover rules B, C.
+
 | Film | Posted | Views | Viewers | Skip | Share | Like | Save | Repost | Comm. | Avg watch / length | Follows | Reels tab | Share test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | samundar-aur-sui (read at ~2.5 h, curve flat) | 14 Dec | 1,224 | 1,091 | 55.1% | 0.3% (3) | 3.0% (33) | 0.5% (5) | 0.1% (1) | 0 | 7 s / 49 s | 2 | 86.2% | not run on this pick (chosen for the visual idea) |

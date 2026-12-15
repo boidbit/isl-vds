@@ -17,7 +17,9 @@ the SAME frames coming back. So:
      garden, school, well…). A library set may only come back if it is transformed: other time of day or weather,
      another layout, new colours, new props, the camera on its other side. Never the same street/room as the hero set
      of a recent film (e.g. the NightTown street was in aabid-ki-kasam, mahal and naanbai: rest it).
-   - **Lead characters**: brand-new `LOOKS` entries (face shape, nose, eyes, beard, build, age, clothes AND colours).
+   - **Lead characters**: DRAWN AT RANDOM from the look pool: `npm run looks -- <film-id> --lead man|woman|boy|young|mid|old --side N --need woman,boy`
+     (skill `characters` 2b), then a new face seed each. Hand-made `LOOKS` only for what the pool cannot give (a king, a revered
+     Imam from behind). Before the pool: brand-new `LOOKS` entries (face shape, nose, eyes, beard, build, age, clothes AND colours).
      Never the same lead face in two films in a row; the `LOOKS` of a past lead is only for a far background extra.
    - **Light + palette**: night blue/amber, dawn gold, noon desert white, rainy grey-green, sunset red, lamp-lit
      interior… not the same mood as the film before.

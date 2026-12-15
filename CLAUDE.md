@@ -139,6 +139,13 @@ No repetitive content: each film gets new lead characters (new `LOOKS`, face + c
 transformed main set, light and opening shot, different from the last 3 films in `films/LOOKS-LOG.md` (library =
 parts, never a finished look to repeat). Tell the owner in the camera plan what is new; add the film's row to the log.
 Details: skill `film-assets` step 0.
+**Look pool (owner, 2026-12-15: "puppet ka look sabme same jata hai, 8-10 looks rakh, randomly laga"):** the people of every
+film are drawn AT RANDOM from 10 archetypes (naujawan, dukaandaar, mazdoor, ameer, kisan, buzurg-ganja, ladka, maa, nani,
+pardesi: different build, age, beard or none, headwear or bare head, skin range, palette; 3 palettes each) in
+`src/two-d/library/LookPool.ts`. Run `npm run looks -- <film-id> --lead man|woman|boy|young|mid|old|any --side N --need woman,boy`
+(not the lead of the last 5 films, nothing used by the last 2; logged in `films/look-pool-log.json`), then
+`poolLook(id, seed, palette)` + `poolScale(id)` with a NEW face seed per person. Sheets: `docs/turnarounds/look-pool-1..4.jpg`.
+The long-white-beard buzurg in a white turban is NOT in the pool (it was on every cover); only if the story needs him and the owner says so.
 
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no

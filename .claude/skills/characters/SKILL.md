@@ -37,6 +37,21 @@ hajaro face type hai… charcter ke look, details sb skill me yaad rakh… ghode
   (Uwais Qarni, Ibrahim bin Adham, ...) are drawn ONLY FROM BEHIND (owner 2026-12-11): rich back view (`back` on Musafir), over-the-shoulder and hand inserts; never a front/side face, no faceless or veil look.
   Everyone else keeps a makeFace face. Never show the revered ones falling, pushed or beaten.
 
+## 2b. Look pool: 10 archetypes drawn at random (owner, 2026-12-15)
+makeFace gives millions of FACES, but with the same body, beard and pale robe + white turban every man looked like one
+puppet (profile grid, 4 covers with one face type). The pool fixes the SILHOUETTE first, then makeFace fills the face.
+- `src/two-d/library/LookPool.ts`: `POOL` = naujawan (clean-shaven, bare head), dukaandaar (stout, cap, boxed beard),
+  mazdoor (lean, head-wrap, stubble), ameer (heavy, goatee, big turban), kisan (walrus moustache, no beard, cap),
+  buzurg-ganja (bald old man, grey moustache, stoop), ladka (boy, scale 0.68), maa, nani (old woman, stoop), pardesi
+  (tall, dark skin, short beard, white cap). Each has 3 palettes. `poolLook(id, seed, palette)`, `poolScale(id)`.
+- Draw at random, never by hand: `npm run looks -- <film-id> --lead man --side 2 --need woman,boy` (lead: not the lead of
+  the last 5 films; nobody used by the last 2 films; result logged in `films/look-pool-log.json`). Write the pool ids +
+  seeds into the film's `films/LOOKS-LOG.md` row and into the camera plan; the owner can say "ye wala badlo".
+- Still a NEW face seed per person (section 2) and the turnaround rows: add the film's people to `TURN_ROWS` as before.
+- Not in the pool on purpose: the long-white-beard buzurg in a white turban (rested: it was on every cover). Revered
+  Imams/auliya stay back-view only (CLAUDE.md); build them by hand when a story needs one.
+- Sheets of all 10: `docs/turnarounds/look-pool-1..4.jpg`.
+
 ## 3. Animals: every species in every view
 - `AnimalAny` / `Animals3D` (src/two-d/library/Animals.tsx): `SPECIES` horse, donkey, camel, cow, goat, sheep, dog,
   cat; views side / front / back / top picked with the same `viewFor`; diagonal walk gait, tail swish, graze.

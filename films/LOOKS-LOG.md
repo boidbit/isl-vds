@@ -2,6 +2,8 @@
 
 A new film must differ from each of the last 3 rows in main set, lead faces, light/palette, opening shot and
 signature moment. Newest first.
+From 2026-12-15 the leads and side people come from the look pool (`npm run looks`, `src/two-d/library/LookPool.ts`, log in
+`films/look-pool-log.json`): write the pool ids + face seeds in the "Leads" column.
 
 | Film | Style | Main set(s) | Leads (LOOKS) | Light / palette | Opening shot | Signature moment |
 |---|---|---|---|---|---|---|

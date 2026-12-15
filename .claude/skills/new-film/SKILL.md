@@ -192,6 +192,7 @@ was told, never SHOWN; camera rode objects (arrow, straps) instead of people. Sh
 At step 8, check the sheet against this table, row by row, and fix every row that fails before showing the owner.
 
 ## 4. Assets: reuse first, build the rest → skill `film-assets`
+People: run `npm run looks -- <film-id> …` FIRST (random look pool, skill `characters` 2b) and put the picks (pool ids, palette, seed) in the camera plan.
 ## 5. Sounds: real recordings → skill `film-sounds`
 
 ## 5b. Pace and life → skills `motion-bar` (the owner's numbers) and `fast-and-alive` (quick gestures, living faces).

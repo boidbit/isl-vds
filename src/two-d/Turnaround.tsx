@@ -11,6 +11,7 @@ import { GUARD as GW_GUARD, HERO as GW_HERO, KEEPER as GW_KEEPER, Y2 as GW_Y2, Y
 import { LOOKS, type Look } from "./Musafir";
 import { MusafirAny, type ViewInfo } from "./MusafirViews";
 import { ANIMAL_TURNAROUND } from "./library/Animals";
+import { POOL, poolLook } from "./library/LookPool";
 import { ApeTurnaround } from "./library/Bandar";
 import { ABRAHA as HR_ABRAHA, AM as HR_AM, MAKKANS as HR_MAKKANS, SOLDIERS as HR_SOLDIERS } from "./films/HaathiRuk";
 import { ELDER as HK_ELDER, SILENT as HK_SILENT, TRICKSTERS as HK_TRICK, WARNERS as HK_WARN, YOUNGER as HK_YOUNGER } from "./films/HafteKiMachhliyanLooks";
@@ -72,6 +73,8 @@ export const TURN_ROWS: TurnRow[] = [
     const woman = cl.headwear === "scarf";
     return { name: `makeFace(${101 + i})${woman ? " (aurat)" : ""}`, look: { ...makeFace(101 + i, { woman, age: [0.3, 0.5, 0.8, 0.25, 0.6, 0.4][i] }), ...cl } };
   }),
+  // look pool (owner, 2026-12-15): 10 archetypes, palette 0, seed 9000+i (src/two-d/library/LookPool.ts)
+  ...POOL.map((e, i): TurnRow => ({ name: `Pool: ${e.id} (${9001 + i})`, look: poolLook(e.id, 9001 + i, 0) })),
 ];
 
 const COLS: { label: string; v: ViewInfo }[] = [
