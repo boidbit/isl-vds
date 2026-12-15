@@ -1,5 +1,5 @@
 OK  s1-shaheed#0         100%  script: The Messenger of Allah, peace be upon him, said: the first whose case will be judged on the Day of Resurrection… will be a martyr.
-                         heard:  The Messenger of Allah, peace be upon him, said, The first whose case will be judged on the day of resurrection will be a martyr.
+                         heard:  The messenger of Allah, peace be upon him, said, the first whose case will be judged on the day of resurrection will be a martyr.
 OK  s1-shaheed#1         100%  script: That day every nation will be on its knees. And he will be brought forward.
                          heard:  That day, every nation will be on its knees, and he will be brought forward.
 OK  s2-nematein#0        100%  script: Allah will remind him of the blessings He gave him… and he will admit them all.
@@ -7,15 +7,15 @@ OK  s2-nematein#0        100%  script: Allah will remind him of the blessings He
 OK  s2-nematein#1        100%  script: He will be asked: what did you do with them? He will say: I fought for You… until I was martyred.
                          heard:  He will be asked, what did you do with them? He will say, I fought for you until I was martyred.
 OK  s3-jhooth-1#0         96%  script: Allah will say: You lie! You fought so that people would say… how brave he is. And it was said.
-                         heard:  A law will say, you lie. You fought so that people would say, how brave he is, and it was said.
+                         heard:  A law will say, you lie. You fought so that people would say, how brave he is. And it was said.
 OK  s4-ghaseet-1#0       100%  script: The order will be given… and he will be dragged on his face and thrown into the Fire.
                          heard:  The order will be given, and he will be dragged on his face and thrown into the fire.
 OK  s4-ghaseet-1#1       100%  script: That was the first. The second… was one who recited the Quran.
                          heard:  That was the first. The second was one who recited the Qur 'an.
 OK  s5-abu-hurairah#0     99%  script: While telling this Hadith, Abu Hurairah, may Allah be pleased with him, broke down in tears three times. The martyr had been judged… now came the second.
-                         heard:  While telling this hadith, Abu Huraira, may Allah be pleased with him, broke down in tears three times. The martyr had been judged. Now came the second.
+                         heard:  While telling this hadith, Abu Huraira, may Allah be pleased with him, broke down in tears three times. The martyr had been judged, now came the second.
 OK  s6-aalim#0            98%  script: The second… learned knowledge, taught it, and recited the Quran. He will say: I learned it for You… I recited for You.
-                         heard:  the second, learned knowledge, taught it, and recited the Qur 'an. He will say, I learned it for you. I recite it for you.
+                         heard:  the second, learned knowledge, taught it, and recited the Quran. He will say, I learned it for you. I recite it for you.
 OK  s6-aalim#1           100%  script: You lie! You learned so that people would say he is a scholar. You recited so they would say… he is a reciter. And it was said.
                          heard:  You lie. You learned so that people would say he is a scholar. You recited so they would say he is a reciter. And it was said.
 OK  s7-ghaseet-2#0       100%  script: He too will be dragged on his face… towards the Fire.
@@ -23,11 +23,11 @@ OK  s7-ghaseet-2#0       100%  script: He too will be dragged on his face… tow
 OK  s8-sakhi#0           100%  script: The third… whom Allah gave every kind of wealth. He will say: wherever You wanted it spent, I spent it… for You.
                          heard:  The third, whom Allah gave every kind of wealth. He will say, wherever you wanted it spent, I spent it for you.
 OK  s8-sakhi#1           100%  script: You lie! You gave so that it would be said… how generous he is. And it was said. And he too… into the Fire.
-                         heard:  You lie. You gave so that it would be said how generous he is. And it was said. And he too into the fire.
+                         heard:  You lie. You gave so that it would be said how generous he is. And it was said. And he too, into the fire.
 OK  s9-niyyat#0          100%  script: All three did great deeds. Only one thing was missing… intention.
-                         heard:  All three did great deeds, only one thing was missing, intention.
+                         heard:  All three did great deeds. Only one thing was missing. Intention.
 OK  s9-niyyat#1          100%  script: Innamal a'maalu bin-niyyaat. Deeds are judged by intentions.
-                         heard:  Innamal aamaloo binniyat Deeds are judged by intentions.
+                         heard:  Innamal amalu binniyat. Deeds are judged by intentions.
 OK  s9-niyyat#2          100%  script: And you… who was today's good deed for?
                          heard:  And you, who was today's good deed for?
 OK  outro-youtube#0      100%  script: Send this to the friend who does good in secret.
