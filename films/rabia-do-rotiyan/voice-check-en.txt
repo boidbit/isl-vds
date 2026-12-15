@@ -1,0 +1,23 @@
+OK  kahani#0              93%  script: The guests were hungry… so why did she send back 18 loaves?
+                         heard:  The guests were hungry, so why did she send back eighteen loaves?
+OK  kahani#1              97%  script: A pious woman had only 2 loaves at home. A beggar came, and she gave him both.
+                         heard:  A pious woman had only two loaves at home. A beggar came, and she gave him both.
+OK  kahani#2              92%  script: A maid brought a tray. She counted… 18. She sent it back.
+                         heard:  A maid brought a tray. She counted. Eighteen. She sent it back.
+OK  kahani#3              90%  script: The maid came again… now 20. She kept them.
+                         heard:  The maid came again, now twenty. She kept them.
+OK  kahani#4              96%  script: She said: I gave 2 loaves for Allah. Allah has promised:
+                         heard:  She said, I gave two loaves for Allah, Allah has promised.
+OK  kahani#6              86%  script: And 18? The maid had kept 2 for herself.
+                         heard:  And eighteen, the maid, had kept two for herself.
+OK  kahani#7             100%  script: And you… still give when money's tight?
+                         heard:  And you, still give when money's tight?
+OK  outro-youtube#0      100%  script: Subscribe for more stories of trust in Allah.
+                         heard:  Subscribe for more stories of trust in Allah.
+OK  outro-instagram#0    100%  script: Send this to a friend who stopped giving in hard times… and follow.
+                         heard:  Send this to a friend who stopped giving in hard times, and follow.
+OK  outro-facebook#0     100%  script: Share it with your family, and follow the page.
+                         heard:  Share it with your family and follow the page.
+
+salawat: script 0x, heard 0x
+RESULT: OK, every clip says exactly its line
