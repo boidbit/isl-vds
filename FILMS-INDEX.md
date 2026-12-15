@@ -41,7 +41,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | laal-mohar | Laal Mohar (ek misaal, Sahih al-Bukhari 6133) | Bukhari 6133 | main | - |
 | laal-patti-aur-cheel | Laal Patti aur Cheel | Bukhari 439 | main | film-laal-patti-aur-cheel (2026-11-29) |
 | ladka-jaadugar-badshah | Ladka, Jaadugar aur Badshah | Muslim 3005 | main | film-ladka-jaadugar-badshah (2026-12-01) |
-| maa-se-zyada-meharbaan | Maa se zyada meharbaan | Bukhari 5999 | main | - |
+| maa-se-zyada-meharbaan | Maa se zyada meharbaan | Bukhari 5999 | main | film-maa-se-zyada-meharbaan (2026-12-15) |
 | mahal-ki-chhat-par-oont | Mahal Ki Chhat Par Oont | Ibrahim bin Adham (rah) ka mashhoor waqia: Tazkiratul Auliya (Attar), Masnavi (Rumi); Bukhari 6416 | main | film-mahal-ki-chhat-par-oont (2026-12-06) |
 | main-bimaar-tha | Main Bimaar Tha | Muslim 2569 | main | film-main-bimaar-tha (2026-12-14) |
 | masjid-ki-safai-wali | Masjid Ki Safai Wali (Bukhari 458 / 1337, Muslim 956) + Quran 49:13 | Bukhari 458; Bukhari 1337; Muslim 956; Quran 49:13 | main | - |

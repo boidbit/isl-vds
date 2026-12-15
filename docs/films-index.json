@@ -1397,7 +1397,10 @@
     "claude/sabse-pehle-teen",
     "sfx/49457439728"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-15",
+    "assets": 19
+   }
   },
   {
    "slug": "mahal-ki-chhat-par-oont",
