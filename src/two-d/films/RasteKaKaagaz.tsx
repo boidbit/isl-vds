@@ -22,7 +22,6 @@ import {
   io,
   k01,
   type ManLook,
-  ManBack,
   ManFull,
   ManSide,
   Moon,
@@ -162,21 +161,47 @@ const ArmDua: React.FC<{ look: ManLook; side: -1 | 1; out: number; el: number }>
   </g>
 );
 
-/** Bare feet over ManBack's sandals (same step maths as ManBack, walk = w). */
-const BareFeet: React.FC<{ t: number; look: ManLook; walk: number }> = ({ t, look, walk }) => {
+/** Bishr from behind (own version of ManBack: turban wrapped on the head, hair + ears + neck visible, robe hem, bare feet
+ * when `bare`). Same local frame as ManBack: feet at y=1000, centre x=500; walk = step size, 0 = standing. */
+const BishrBack: React.FC<{ t: number; look: ManLook; walk?: number; bare?: boolean }> = ({ t, look, walk = 1, bare = false }) => {
   const step = Math.sin(t / 4) * walk;
-  const foot = (rot: number, px: number, k: number) => (
-    <g transform={`rotate(${rot} ${px} 720)`}>
-      <path d={`M${px - 38} 944 L${px + 30} 944 L${px + 38} 1000 L${px - 52} 1000 Z`} fill={look.skin} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
-      {[0, 1, 2, 3].map((j) => (
-        <circle key={j} cx={px - 38 + j * 22 + k} cy={998} r={9} fill={look.skin} stroke={C.ink} strokeWidth={3} />
-      ))}
+  const w = Math.sin(t / 5) * 18;
+  const hair = "#2a1e16";
+  const leg = (rot: number, px: number) => (
+    <g transform={`rotate(${f1(rot)} ${px} 720)`}>
+      <rect x={px - 30} y={720} width={60} height={250} fill={C.cream} stroke={C.ink} strokeWidth={6} />
+      {bare ? (
+        <g>
+          <path d={`M${px - 38} 944 L${px + 30} 944 L${px + 38} 1000 L${px - 52} 1000 Z`} fill={look.skin} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+          {[0, 1, 2, 3].map((k) => (
+            <circle key={k} cx={px - 38 + k * 22} cy={998} r={9} fill={look.skin} stroke={C.ink} strokeWidth={3} />
+          ))}
+        </g>
+      ) : (
+        <path d={`M${px - 48} 960 L${px + 38} 960 L${px + 46} 1000 L${px - 60} 1000 Z`} fill="#4a2f2a" stroke={C.ink} strokeWidth={6} />
+      )}
     </g>
   );
   return (
-    <g transform={`translate(0 ${-Math.abs(step) * 10})`}>
-      {foot(step * 10, 440, 4)}
-      {foot(-step * 10, 560, 6)}
+    <g transform={`translate(0 ${f1(-Math.abs(step) * 10)})`}>
+      {leg(step * 10, 440)}
+      {leg(-step * 10, 560)}
+      {/* robe hem below the cloak */}
+      <path d={`M296 880 L704 880 L716 935 L284 935 Z`} fill={look.tunic} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M330 890 L322 930 M420 890 L416 930 M500 890 L500 930 M580 890 L584 930 M670 890 L678 930`} stroke={look.tunicD} strokeWidth={4} />
+      <path d={`M320 250 L680 250 C720 500 ${740 + w} 750 ${760 + w} 900 L${240 + w} 900 C260 750 280 500 320 250 Z`} fill={look.cloak ?? look.tunic} stroke={C.ink} strokeWidth={7} />
+      <path d={`M420 300 C410 500 ${400 + w} 700 ${390 + w} 890 M580 300 C590 500 ${600 + w} 700 ${610 + w} 890 M500 300 L${500 + w} 895`} stroke={C.ink} strokeWidth={3} opacity={0.6} fill="none" />
+      <path d="M320 250 C300 400 285 600 270 880" stroke={C.yel} strokeWidth={7} fill="none" opacity={0.85} />
+      {/* neck, ears, hair, then the turban wrapped on top */}
+      <rect x={458} y={196} width={84} height={72} fill={look.skin} stroke={C.ink} strokeWidth={6} />
+      <ellipse cx={417} cy={178} rx={15} ry={26} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+      <ellipse cx={583} cy={178} rx={15} ry={26} fill={look.skin} stroke={C.ink} strokeWidth={5} />
+      <ellipse cx={500} cy={162} rx={82} ry={98} fill={hair} stroke={C.ink} strokeWidth={7} />
+      <path d="M452 205 C476 222 524 222 548 205 M440 180 C470 200 530 200 560 180" stroke={C.ink} strokeWidth={3} fill="none" opacity={0.35} />
+      <path d="M416 158 C402 90 442 46 500 44 C558 46 598 90 584 158 C560 182 440 182 416 158 Z" fill={look.head} stroke={C.ink} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M426 116 C470 96 530 96 574 116 M422 146 C468 126 532 126 578 146" stroke={look.headL} strokeWidth={8} fill="none" strokeLinecap="round" />
+      <path d="M470 60 C490 80 500 100 496 128" stroke={look.tunicD} strokeWidth={4} fill="none" opacity={0.5} />
+      <path d="M580 140 C614 160 618 208 600 232 C592 210 586 192 572 176 Z" fill={look.head} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
     </g>
   );
 };
@@ -388,7 +413,7 @@ const s1A = (t: number, len: number) => {
       <ellipse cx={x} cy={feet + 6} rx={150 * s} ry={22 * s} fill={C.ink} opacity={0.4} />
       <Pl x={x} feet={feet} s={s} pick={BISHR}>
         <g transform={`rotate(${sway} 500 800)`}>
-          <ManBack t={t} look={BISHR.look} walk={0.8} />
+          <BishrBack t={t} look={BISHR.look} walk={0.8} />
           <g transform={`translate(330 270) rotate(${ang})`}>
             <ArmL look={BISHR.look} />
           </g>
@@ -429,7 +454,7 @@ const s1B = (t: number, len: number) => {
       <ellipse cx={x} cy={feet + 6} rx={170 * s} ry={24 * s} fill={C.ink} opacity={0.4} />
       <Pl x={x} feet={feet} s={s} pick={BISHR}>
         <g transform={`rotate(${sway} 500 800)`}>
-          <ManBack t={t} look={BISHR.look} walk={0.8} />
+          <BishrBack t={t} look={BISHR.look} walk={0.8} />
           <g transform={`translate(330 270) rotate(${-14 + Math.sin(t / 6) * 8})`}>
             <ArmL look={BISHR.look} len={190} />
           </g>
@@ -455,7 +480,7 @@ const s2A = (t: number, len: number) => {
       </g>
       <Pl x={320} feet={2330} s={1.45} pick={BISHR}>
         <g transform={`rotate(${f1(sway + lean)} 500 900)`}>
-          <ManBack t={t} look={BISHR.look} walk={0} />
+          <BishrBack t={t} look={BISHR.look} walk={0} />
         </g>
       </Pl>
       <Motes t={t} x0={300} y0={900} w={700} h={700} n={10} />
@@ -504,7 +529,7 @@ const s2C = (t: number, len: number) => {
       </g>
       <Pl x={430} feet={2330} s={1.5} pick={BISHR}>
         <g transform={`rotate(${f1(bow)} 500 900)`}>
-          <ManBack t={t} look={BISHR.look} walk={0} />
+          <BishrBack t={t} look={BISHR.look} walk={0} />
           <g transform={`translate(670 270) rotate(${f1(ang)})`}>
             <ArmR look={BISHR.look}>
               <g transform={`translate(70 -30) rotate(${f1(-ang + 4)}) scale(0.9)`}>
@@ -566,7 +591,7 @@ const s3A = (t: number, len: number) => {
       {/* Bishr, back to us, at the counter */}
       <Pl x={250} feet={2050} s={1.12} pick={BISHR}>
         <g transform={`rotate(${f1(Math.sin(t / 10) * 1.2)} 500 900)`}>
-          <ManBack t={t} look={BISHR.look} walk={0} />
+          <BishrBack t={t} look={BISHR.look} walk={0} />
           <g transform={`translate(670 270) rotate(${f1(-24 - 5 * Math.sin(t / 5))})`}>
             <ArmR look={BISHR.look} len={290} />
           </g>
@@ -721,34 +746,48 @@ const s4D = faceShot(
 const s5A = (t: number, len: number) => {
   const p = t / len;
   const sx = -520 * p; // world scrolls left as he walks right
+  const awn = [C.pink, C.blueL, C.yel, C.teal, C.pink];
   return (
-    <g transform={cam(540, 1000, 1.03 + 0.08 * p, t, 3, 0.8 - 1.4 * p)}>
+    <g transform={cam(540, 1000, 1.03 + 0.06 * p, t, 3, 0.8 - 1.4 * p)}>
       <Sky id="s5a-sky" top={C.pinkL} bottom={C.yelL} />
-      <g transform={`translate(${f1(sx * 0.25)} 0)`}>
-        <Town x={500} y={1180} s={1.3} good={true} t={t} />
+      <Glow id="s5a-sun" cx={780} cy={520} r={520} color={C.yelL} o={0.9} />
+      <g transform={`translate(${f1(sx * 0.2)} 0)`}>
+        <Town x={520} y={1150} s={2.1} good={true} t={t} />
       </g>
-      <rect x={-600} y={1100} width={2400} height={900} fill="#e9a07c" stroke={C.ink} strokeWidth={5} />
-      {/* stalls */}
-      <g transform={`translate(${f1(sx * 0.6)} 0)`}>
+      <rect x={-600} y={1130} width={2400} height={1100} fill="#e9a07c" stroke={C.ink} strokeWidth={5} />
+      {[1260, 1420, 1640, 1860].map((y, k) => (
+        <line key={k} x1={-600} y1={y} x2={1800} y2={y} stroke={C.ink} strokeWidth={4} opacity={0.2} />
+      ))}
+      {/* stalls: big, two rows deep */}
+      <g transform={`translate(${f1(sx * 0.55)} 0)`}>
         {Array.from({ length: 5 }, (_, k) => (
-          <g key={k} transform={`translate(${-100 + k * 480} 1480)`}>
+          <g key={k} transform={`translate(${-240 + k * 640} 1540) scale(1.5)`}>
             <rect x={0} y={-260} width={300} height={260} fill={C.cream} stroke={C.ink} strokeWidth={6} />
-            <path d="M-30 -260 L330 -260 L300 -350 L0 -350 Z" fill={[C.pink, C.blueL, C.yel, C.teal, C.pink][k]} stroke={C.ink} strokeWidth={6} />
+            <path d="M-30 -260 L330 -260 L300 -350 L0 -350 Z" fill={awn[k]} stroke={C.ink} strokeWidth={6} />
+            <path d="M20 -350 L40 -262 M90 -350 L100 -262 M160 -350 L170 -262 M230 -350 L240 -262" stroke={C.ink} strokeWidth={3} opacity={0.5} />
             <rect x={30} y={-140} width={240} height={30} fill={C.brown} stroke={C.ink} strokeWidth={5} />
             {[0, 1, 2, 3].map((j) => (
-              <circle key={j} cx={60 + j * 60} cy={-160} r={20} fill={[C.red, C.yel, C.teal, C.pinkL][j]} stroke={C.ink} strokeWidth={4} />
+              <circle key={j} cx={60 + j * 60} cy={-160} r={22} fill={[C.red, C.yel, C.teal, C.pinkL][j]} stroke={C.ink} strokeWidth={4} />
             ))}
+            <ellipse cx={80} cy={-12} rx={50} ry={22} fill="#b0602f" stroke={C.ink} strokeWidth={5} />
+            <ellipse cx={220} cy={-12} rx={50} ry={22} fill={C.yel} stroke={C.ink} strokeWidth={5} />
           </g>
         ))}
       </g>
+      {/* people of the market, near human size */}
       <g transform={`translate(${f1(sx * 0.8)} 0)`}>
-        {[0, 1, 2, 3].map((k) => (
-          <Folk key={k} x={160 + k * 380} y={1560} s={0.62} look={[BISHR.look, ITR.look, AURAT.look, NEK.look][k]} bow={0} />
+        {[0, 1, 2, 3, 4].map((k) => (
+          <Folk key={k} x={120 + k * 400} y={1585 + (k % 2) * 30 + Math.sin(t / 6 + k) * 3} s={1.75} look={[BISHR.look, ITR.look, AURAT.look, NEK.look, ITR.look][k]} bow={0} />
         ))}
       </g>
+      {/* a woman with a jug walks the other way */}
+      <ellipse cx={f1(1150 + sx * 0.7 - 120 * p)} cy={1566} rx={80} ry={14} fill={C.ink} opacity={0.3} />
+      <Pl x={1150 + sx * 0.7 - 120 * p} feet={1560} s={0.62} pick={AURAT} flip>
+        <ManSide t={t} look={AURAT.look} walk={0.8} />
+      </Pl>
       {/* the dreamer walks right, in a hurry */}
-      <ellipse cx={420} cy={1706} rx={130} ry={20} fill={C.ink} opacity={0.35} />
-      <Pl x={420} feet={1700} s={0.9} pick={NEK}>
+      <ellipse cx={400} cy={1656} rx={110} ry={18} fill={C.ink} opacity={0.35} />
+      <Pl x={400} feet={1650} s={0.74} pick={NEK}>
         <ManSide t={t} look={NEK.look} walk={1.1} />
       </Pl>
       <Dust2 t={t} />
@@ -772,7 +811,7 @@ const s5B = (t: number, len: number) => {
       <Blur id="l5b-b" v={3}>
         <Pl x={330} feet={2420} s={1.55} pick={BISHR}>
           <g transform={`translate(0 ${f1(drop * 26)}) rotate(${f1(drop * 4)} 500 900)`}>
-            <ManBack t={t} look={BISHR.look} walk={0} />
+            <BishrBack t={t} look={BISHR.look} walk={0} />
           </g>
         </Pl>
       </Blur>
@@ -809,7 +848,7 @@ const s5C = (t: number, len: number) => {
       {pour > 0.05 && <path d={`M${f1(mouthX)} ${f1(mouthY)} L${f1(mouthX + 4)} ${f1(mouthY + streamLen)}`} stroke={C.pinkL} strokeWidth={6} strokeLinecap="round" opacity={0.6} />}
       <Pl x={PX} feet={FEET} s={S} pick={BISHR}>
         <g>
-          <ManBack t={t} look={BISHR.look} walk={0} />
+          <BishrBack t={t} look={BISHR.look} walk={0} />
           <g transform={`translate(670 280) rotate(${f1(aDeg)})`}>
             <ArmR look={BISHR.look} len={230}>
               <g transform={`translate(40 20) rotate(${f1(70 + 110 * tilt)})`}>
@@ -836,7 +875,7 @@ const s5D = (t: number, len: number) => {
       </g>
       <Pl x={540} feet={2320} s={1.5} pick={BISHR}>
         <g transform={`rotate(${f1(bow + sway)} 500 900)`}>
-          <ManBack t={t} look={BISHR.look} walk={0} />
+          <BishrBack t={t} look={BISHR.look} walk={0} />
           {/* both arms rise into dua: seen from behind, backs of the hands */}
           <g transform="translate(330 270)">
             <ArmDua look={BISHR.look} side={-1} out={6 + 20 * raise} el={195 * raise} />
@@ -864,8 +903,7 @@ const s6A = (t: number, len: number) => {
       <polygon points={`${f1(x - 60 * s)},${f1(feet)} ${f1(x + 60 * s)},${f1(feet)} ${f1(x + 360 * s)},${f1(feet + 160 * s)} ${f1(x + 240 * s)},${f1(feet + 160 * s)}`} fill={C.ink} opacity={0.3} />
       <Pl x={x} feet={feet} s={s} pick={BISHR}>
         <g>
-          <ManBack t={t} look={BISHR.look} walk={0.9} />
-          <BareFeet t={t} look={BISHR.look} walk={0.9} />
+          <BishrBack t={t} look={BISHR.look} walk={0.9} bare />
         </g>
       </Pl>
       <Motes t={t} x0={100} y0={800} w={900} h={900} n={14} color={C.yelL} />
@@ -894,7 +932,7 @@ const s6B = (t: number, len: number) => {
       </Pl>
       <Blur id="l6b-b" v={4}>
         <Pl x={900} feet={2400} s={1.5} pick={BISHR}>
-          <ManBack t={t} look={BISHR.look} walk={0.5} />
+          <BishrBack t={t} look={BISHR.look} walk={0.5} />
         </Pl>
       </Blur>
     </g>
@@ -932,7 +970,7 @@ const s6C = (t: number, len: number) => {
       ))}
       <Mist t={t} x={540} y={1650} h={800} n={6} o={0.6} />
       <Pl x={540} feet={2000 - 160 * p} s={0.62 - 0.06 * p} pick={BISHR}>
-        <ManBack t={t} look={BISHR.look} walk={0.9} />
+        <BishrBack t={t} look={BISHR.look} walk={0.9} />
       </Pl>
     </g>
   );
