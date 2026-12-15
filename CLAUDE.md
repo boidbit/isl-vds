@@ -66,6 +66,18 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
+## Script format: always the same (owner, 2026-12-15: "isi format me script diya karoge jb bhi kaam aage badega")
+Every time a script is shown to the owner (3 picks, first draft, after his edit, after a story-craft rewrite, final
+before the voice, the heard transcript after the voice) it uses ONE format, so he can compare picks and spot changes at
+a glance. Template and rules: skill `story-craft` 0c. Short version:
+- Header: **title** (collection + number) · Urdu / English word count · ~seconds (ur / en) against the length limit.
+- `*Frame 0: who, doing what, which problem*` (the first-3-s rule) + share test x/8 + the feeling.
+- Numbered lines, `N:` narrator, `M:` the one character with his own voice (only if `voice.oneCall`); the Prophet ﷺ and
+  Companions are only quoted by `N`. The numbers are the `lines` of film.json, so "line 4 badlo" is unambiguous.
+- Then: IG ending (YT + FB endings are added when film.json is built) and **Drift** (what we added, softened or
+  dropped against the source, one line each; the source link goes with it).
+- After an owner edit show the WHOLE script again in the same format, changed lines marked **(naya)**; never only the diff.
+
 ## Length is a hard limit (owner, 2026-12-11: "strict instructions tha ki 50 second ho")
 When the owner gives a length (e.g. "50 sec max"), it is a hard limit for BOTH videos (ur and en), story + platform
 ending. Count it BEFORE the voice: ~2.3 Urdu words/s and ~2.4 English words/s incl. pauses, plus ~0.9 s per scene

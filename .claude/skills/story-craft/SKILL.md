@@ -61,6 +61,31 @@ Checked and NOT the reason: the gold Arabic card cover (ek-dubki had one too; 82
 which plays from frame 0, the cover is seen only on the profile/Explore; a card helps when the words are known by
 heart, like the kalima), and the "dost ko bhejiye" caption (all 4 had it). Comments were ~0% on all 4.
 
+## 0c. Script format: always this one (owner, 2026-12-15)
+Used for the 3 picks, the first draft, every revision, the final text before the voice and the heard transcript after it.
+Roman Hinglish (as captioned), one block per script:
+
+```
+**<Title>** (<Collection> <number>) · <U> Urdu words / <E> English words · ~<s> s ur / ~<s> s en
+*Frame 0: <person, doing what, which problem>.*
+*Share test <x>/8 · feeling: <awe|mystery|warmth|suspense|hope>*
+
+1. N: ...
+2. N: ... M: ...
+...
+- IG ending: *<one ask>*   (YT + FB endings: added when film.json is built)
+- **Drift:** (a) ... (b) ... (c) ...     Source: <sunnah.com link>
+```
+- `N` = narrator, `M` = the one character with his own voice (`voice.oneCall`, max 2 speakers). The Prophet ﷺ, angels and
+  Companions are quoted by `N`, never voiced. Animals never speak.
+- Line numbers = the `lines` of film.json (same order), so the owner can say "line 4 badlo". If lines are added or cut,
+  renumber and say so.
+- Counts follow CLAUDE.md "Length is a hard limit": ~2.3 Urdu / ~2.4 English words per s + ~0.9 s per scene, ending
+  included. Say when it is the tightest of the set.
+- Drift lists every place where our telling is not the source: our opening, our moral line, dropped parts, softened words.
+- After an owner edit: the WHOLE script again, changed lines marked **(naya)**.
+- Several picks: same block each, then 2-3 lines of opinion and the question.
+
 ## 1. Read the whole source, not a summary
 Get the full text first: `npm run hadith -- <bukhari|muslim|abudawud|tirmidhi|nasai|ibnmajah> <number> --film <id>`
 (English + Arabic + grades, saved as `films/<id>/source.md`, with the sunnah.com link). sunnah.com itself blocks

@@ -29,6 +29,7 @@ asks for it.
 ## 1. Save the script
 `films/<id>/script.md` = the script exactly as pasted (add a 1-line title header only). If the owner gave only a
 Hadith number / topic, write the script yourself with skill `story-craft` and save that.
+Show it to the owner in the fixed script format (skill `story-craft` 0c, CLAUDE.md "Script format"), every time it changes.
 Before writing it, run `npm run films:check -- <number>` (all branches + releases). If it says ALREADY MADE, tell
 the owner which film (slug, branch, release) and ask whether to remake it; never present it as a new story.
 
@@ -264,7 +265,7 @@ NEW take with its own (unchecked) cuts. `jannat-ka-aakhri-aadmi` lost its "subsc
 render, listen to the last 5 s of every mp4 (whisper) and confirm the full ending line is there.
 
 ## Reply to the owner (short)
-Film id, story score (+ what you changed in the telling), dialogue yes/no (whose voice, which source line), Hadith drift points (if any), new assets built, new
+The script in the fixed format (story-craft 0c; after the voice also the heard transcript with the same line numbers). Film id, story score (+ what you changed in the telling), dialogue yes/no (whose voice, which source line), Hadith drift points (if any), new assets built, new
 sounds fetched, what the frame check found and fixed (incl. "first 3 s gate passed"), "push karun?".
 After the owner posts: ask for the insights at ~3 h and 24 h and for what he changed at upload (first line, CTA, length);
 log them in `films/REELS-LOG.md` (CLAUDE.md "Reading a reel").
