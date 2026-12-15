@@ -471,6 +471,7 @@ const ThumbSplit: React.FC<{ lang: Lang }> = ({ lang }) => (
     label={lang === "en" ? "AFTER SUNSET…" : "SHAAM KE BAAD…"}
     lines={lang === "en" ? ["WHERE DOES", "THE SUN GO?"] : ["SURAJ RAAT KO", "KAHAN JAATA HAI?"]}
     ribbon="Sahih Bukhari 3199 · Muslim 158"
+    charW={lang === "en" ? 0.76 : 0.64}
   />
 );
 

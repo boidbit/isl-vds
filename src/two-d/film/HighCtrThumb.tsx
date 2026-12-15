@@ -18,8 +18,10 @@ export const HighCtrThumb: React.FC<{
   lines: string[];
   ribbon: string;
   split?: number;
-}> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960 }) => {
-  const sizes = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * 0.64))));
+  /** average letter width in em; wide capitals (W, D, O, M) need ~0.74 */
+  charW?: number;
+}> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960, charW = 0.64 }) => {
+  const sizes = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
   const block = sizes.reduce((a, s) => a + s * 1.02, 0);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
