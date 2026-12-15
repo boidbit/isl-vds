@@ -245,6 +245,10 @@ other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub 
    text on faces, OTS where both people line up on screen. Then the end + platform badge at 0.5 s for the longest
    ending (`--lang en --platform instagram --every 0.5 --from <story end s>`) and any spot you changed
    (`--frames 120,480,…`).
+3. **First 3 s gate (owner, 2026-12-15):** `npx tsx scripts/frame-sheets.ts <id> --every 0.25 --to 5` (one sheet, 0-5 s). A
+   person (face or body, acting) must be in EVERY frame, with his problem on screen or in the first sentence. A glass
+   drop, water, bokeh, sky, map, glow, black or text-only frame in 0-3 s = fix before the render (CLAUDE.md "First 3
+   seconds"; the two reels that broke it had skip 48.6% and ~55%). Say "gate passed" or what you fixed when you show the sheets.
 Always show the owner the 1 s sheet (one picture) and the voice-check transcript BEFORE the render (owner, 2026-12-13: "pehle contact sheet kyon nahi dikhai"), and render only after the OK.
 Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop), not a bug.
 

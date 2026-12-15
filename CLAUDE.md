@@ -91,6 +91,16 @@ or one continuous camera move (pan/push) inside the same world; scene edges dip 
 mixed effects as the normal transition (at most ONE whip per film, for a shock), no whoosh on every change. Keep the
 life inside the shot instead (slow camera drift, characters acting, wind, light).
 
+## First 3 seconds: a person + a problem (owner, 2026-12-15, from 18 reels in `films/REELS-LOG.md`)
+Frame 0 and the first 3 s show a PERSON (face or body, doing something) and the first sentence names his problem or
+puzzle. Never an object, place or effect alone as the opener, not even as a "mystery": water drop, glass, bokeh, sky,
+stars, a map, fire or red glow, black, a title or text card. Numbers: 16 reels had skip 21-37%; the two that opened on a red Jahannam glow (jannat-ka-aakhri-aadmi 48.6%) and a glass drop
+(samundar-aur-sui ~55%) were the only ones above 40%. Skip rate is the GATE (do not fall off the cliff), shares are the
+ENGINE (skip 21% got 11.6K views, skip 36% got 402K). Awe shots (space, water, a whole world) come after the hook (4 s+)
+or with the person in them; a mystery-and-replay film may replay a place, but a person is in it from frame 0.
+The camera plan names frame 0 (who, doing what, which problem) and the owner sees it before the build; step 8 of
+`new-film` checks 0-5 s every 0.25 s: a person in EVERY frame, else fix before the render.
+
 ## Styles (owner, 2026-12-04): two styles, ask every new film
 Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason
 (owner, 2026-12-04: "jo bhi style hai, puchna hai konsa le aur konsa best rahega"). Options: Ink (3 rang, haath ki

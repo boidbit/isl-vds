@@ -23,3 +23,51 @@ space) sat after the cliff; ~85% never saw it. Share 0.3%: a "dua/greatness" Had
 was only in the last 4 s, where ~10% are left. Lessons: (1) first frame = a person + a problem, in the first second, never
 an abstract object; (2) the share cue ("jis dost ko ...") goes into the first 3 s text, not only the ending; (3) judge a
 story by the owner's hit pattern (a person with a loss, a twist) before the visual idea; (4) run the share test (0b) on every pick.
+
+
+## Account sweep 2026-12-15 (owner's 30-day Instagram insights, all 18 own reels; "Caremaszid app" is not ours)
+Account (Urdu IG): 535,513 views, 414,302 viewers, +651 net followers. Two reels = 91% of the views (489K), 98% of the
+shares, ~94% of the follows (689 of ~735). Shares % = shares / views (the table above uses viewers). Film ids matched
+from the captions; "Imam der se aaye" = nastik-jo-khud-haar-gaya is probable, not confirmed. Send-CTA = a spoken "bhejiye"
+ending: `films/<id>/film.json` has `endings` only for films made from 7 Dec on; older films end on a question to the viewer.
+
+| Reel | Posted | Views | Skip | Shares (% views) | Likes (% views) | Follows | Send-CTA |
+|---|---|---|---|---|---|---|---|
+| 99 register vs ek parchi | 11 Dec | 402K | 36.0% | 23K (5.7%) | 36.6K (9.1%) | 442 | yes |
+| Masjid se nikaala gaya (istighfar-wala-naanbai) | 9 Dec | 87.4K | 26.3% | 3.1K (3.5%) | 10.6K (12.1%) | 247 | yes |
+| Do bhai, ek gunahgar, ek aabid (aabid-ki-kasam) | 5 Dec | 11.6K | **21.2%** | 118 (1.0%) | 419 (3.6%) | 8 | no |
+| Jahannam se nikla aakhri (jannat-ka-aakhri-aadmi) | 12 Dec | 5.3K | **48.6%** | 36 (0.7%) | 427 (8.1%) | 6 | yes |
+| 1 dubki (ek-dubki) | 13 Dec | 5.2K | 31.8% | 39 (0.75%) | 319 (6.1%) | 4 | yes |
+| Imam der se aaye (nastik-jo-khud-haar-gaya) | 8 Dec | 2.7K | 25.0% | **134 (5.0%)** | 139 (5.1%) | 9 | no |
+| Ek billi ki wajah se (billi-aur-aurat) | 30 Nov | 2.4K | 37.5% | 16 (0.7%) | 91 | 1 | no |
+| Namaz mein the... maa ne (jurayj-ki-gawahi) | 3 Dec | 2.3K | 36.1% | 0 | 53 | 2 | no |
+| Gufa band (gufa-ke-teen) | 29 Nov | 2.2K | 32.0% | 2 | 139 | 2 | no |
+| Teen aadmi, ek hi sawaal (teen-aadmi-ek-imtihaan) | 2 Dec | 2.1K | 31.8% | 2 | 110 | 4 | no |
+| Allah ke hukm mein loophole (hafte-ki-machhliyan) | 10 Dec | 2.1K | 29.4% | 43 (2.0%) | 129 | 1 | yes |
+| Kurte mein 40 sone ke sikke (daakuon-ke-saamne-bachcha) | 6 Dec | 2.0K | 27.9% | 16 (0.8%) | 146 | 1 | no |
+| Qayamat ki nishani | 4 Dec | 1.9K | 33.5% | 4 | 61 | 1 | ? |
+| Jalane ki lakdi chiri (samundar-mein-1000-dinar) | 1 Dec | 1.9K | 25.8% | 1 | 68 | 1 | no |
+| Sunsaan maidan mein baadal | 30 Nov | 1.7K | 32.2% | 1 | 69 | 0 | ? |
+| Ek tajir ke paas sirf ek neki | 4 Dec | 1.6K | 37.3% | 1 | 98 | 0 | ? |
+| Aadhi raat... badshah ki chhat (mahal-ki-chhat-par-oont) | 7 Dec | 1.5K | 35.8% | 6 (0.4%) | 81 | 2 | yes |
+| Sui ki nok par ek boond (samundar-aur-sui) | 14 Dec | 1.3K | ~55% (log) | 3 (0.2%) | 39 | 2 | yes |
+| Aakhri roti... de doon? (kabhi-khaali-na-hone-wala-haath) | 15 Dec | 0 (just posted) | | | | | yes |
+
+What it shows (read 2026-12-15, n = 18 reels, one account):
+1. **Skip is a cliff, not a slope.** 16 reels sit at 21-37.5%. The only two above 40% are the two that opened with no
+   person: red Jahannam glow (48.6%) and glass drop on black (~55%). Rule: CLAUDE.md "First 3 seconds". Caveat: n = 2.
+2. **Skip is the gate, not the engine.** 21.2% skip -> 11.6K views; 36.0% skip -> 402K. Low skip alone did not make reach.
+3. **Shares are the engine, but one reel breaks it:** share rate >= 3.5% on 3 reels; two went huge (402K, 87K), "Imam der
+   se aaye" (5.0%, skip 25%) stayed at 2.7K. Shares ~= likes there (134 vs 139): a "use it in an argument" reel. Open
+   question: why no reach (retention curve? first-hour batch? posted the day before the hits?).
+4. **Send-CTA natural experiment (confounded, not proof):** before 7 Dec no reel had a spoken send-ask (median share
+   ~0.1%, n = 10); from 7 Dec the 7 reels with it: 0.2%-5.7%, median 0.75%; but "Imam der se aaye" got 5.0% WITHOUT one,
+   and 4 CTA reels stayed at 0.2-0.75%. The CTA is neither needed nor enough; story and time (audience, story choice)
+   changed at the same time. Test with `CTA: voice / text / none` per reel before deciding.
+5. **Follows come from the hits, not from "follow karein":** 442 + 247 follows on the two hits (0.11% / 0.28% of views);
+   the 16 other reels with or without the ask: 0-9 follows each.
+6. Pending films that open on a place, not a person (check frame 0 against the new gate BEFORE render): `raat-ko-suraj-kahan`
+   (sun going down on a hill), `maa-se-zyada-meharbaan` (high shot of the camp). Live test: `kabhi-khaali-na-hone-wala-haath`
+   (first line "Aasmaan aur zameen bane...") was posted 15 Dec: read its skip rate after 2-3 h and log it.
+Wanted next: retention curve + avg watch time for "Imam der se aaye", "Do bhai" and one 2K reel; the YouTube Studio
+Shorts table (ur + en) and the Instagram English account, to see if the same pattern holds.

@@ -41,7 +41,7 @@ and every script (owner, 2026-12-14: "khud bharo, main bas confirmation dunga"),
 3. **Aam aadmi hero:** one ordinary lead the viewer can stand in for (a sinner, a naanbai, a mother, a farmer).
    0 = two mirrored leads, or a lead nobody wants to be (a jahannami, a villain).
 4. **Raaz → twist at the end, umeed at the end:** the hook question is answered only in the last ~10-15 s, with a
-   twist; the first frame shows the mystery or the person, never fire / Jahannam glow / a red sky; the story ends on
+   twist; frame 0 shows a person + his problem (never an object, glow, place or title card alone, section 2); the story ends on
    good news (bishaarat), not a warning.
 **Hint, not a gate (owner, 2026-12-14: "kewal 2 viral story hain, uske base par viral ka paimana set nahi karna, alag
 alag sochna"):** two hits are not a rule. A low score is stated honestly but never kills a pick by itself; the 4 sawaal
@@ -85,8 +85,11 @@ The viewer must want an answer the video gives only near the end. Three kinds th
 - **An upside-down result**: "Lakdi mein hazaar dinar?" / "Ek billi… aur jahannam?"
 - **A hidden thing**: a shadow passes, cut, the thing is gone.
 Never open with the moral, the setting ("Bahut pehle ki baat hai…") or the reference.
-**First frame** (the Reels tab plays from frame 0): the mystery or the person, never fire, Jahannam glow or a red sky
-(jannat-ka-aakhri-aadmi opened on the red glow: 48.5% skipped, our worst; section 0b).
+**First frame** (the Reels tab plays from frame 0; rule in CLAUDE.md "First 3 seconds"): a PERSON doing something +
+his problem in the first sentence. Never an object, place or effect alone, and a "mystery" must be a person's mystery,
+not a thing's: no water drop, glass, bokeh, sky, map, fire / Jahannam glow / red sky, black or title card
+(jannat-ka-aakhri-aadmi, red glow: 48.6% skipped; samundar-aur-sui, glass drop on black: ~55%; the other 16
+reels: 21-37%). Write the frame-0 line in the pick block and the script: "frame 0: <who> <doing what> <problem>".
 
 ## 3. Pick a structure (vary it from the last films)
 - **Flash-forward**: show the most curious moment, then "Kahani shuru hoti hai…" (samundar-mein-1000-dinar).
