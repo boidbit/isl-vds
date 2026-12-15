@@ -31,7 +31,7 @@ shares, ~94% of the follows (689 of ~735). Shares % = shares / views (the table 
 from the captions; "Imam der se aaye" = nastik-jo-khud-haar-gaya is probable, not confirmed. Send-CTA = a spoken "bhejiye"
 ending: `films/<id>/film.json` has `endings` only for films made from 7 Dec on; older films end on a question to the viewer.
 
-| Reel | Posted | Views | Skip | Shares (% views) | Likes (% views) | Follows | Send-CTA |
+| Reel | Posted | Views | Skip | Shares (% views) | Likes (% views) | Follows | Send-CTA (film.json, NOT checked on the posted file) |
 |---|---|---|---|---|---|---|---|
 | 99 register vs ek parchi | 11 Dec | 402K | 36.0% | 23K (5.7%) | 36.6K (9.1%) | 442 | yes |
 | Masjid se nikaala gaya (istighfar-wala-naanbai) | 9 Dec | 87.4K | 26.3% | 3.1K (3.5%) | 10.6K (12.1%) | 247 | yes |
@@ -51,7 +51,7 @@ ending: `films/<id>/film.json` has `endings` only for films made from 7 Dec on; 
 | Ek tajir ke paas sirf ek neki | 4 Dec | 1.6K | 37.3% | 1 | 98 | 0 | ? |
 | Aadhi raat... badshah ki chhat (mahal-ki-chhat-par-oont) | 7 Dec | 1.5K | 35.8% | 6 (0.4%) | 81 | 2 | yes |
 | Sui ki nok par ek boond (samundar-aur-sui) | 14 Dec | 1.3K | ~55% (log) | 3 (0.2%) | 39 | 2 | yes |
-| Aakhri roti... de doon? (kabhi-khaali-na-hone-wala-haath) | 15 Dec | 0 (just posted) | | | | | yes |
+| Aakhri roti... de doon? (kabhi-khaali-na-hone-wala-haath) | 15 Dec | 0 (just posted) | | | | | **cut at upload** (owner), first line also cut |
 
 What it shows (read 2026-12-15, n = 18 reels, one account):
 1. **Skip is a cliff, not a slope.** 16 reels sit at 21-37.5%. The only two above 40% are the two that opened with no
@@ -71,3 +71,10 @@ What it shows (read 2026-12-15, n = 18 reels, one account):
    (first line "Aasmaan aur zameen bane...") was posted 15 Dec: read its skip rate after 2-3 h and log it.
 Wanted next: retention curve + avg watch time for "Imam der se aaye", "Do bhai" and one 2K reel; the YouTube Studio
 Shorts table (ur + en) and the Instagram English account, to see if the same pattern holds.
+
+Owner, 2026-12-15: he decides at upload and CUT both the first line ("Aasmaan aur zameen bane...", so the reel starts on
+the man with the last roti at the door) and the spoken CTA on `kabhi-khaali-na-hone-wala-haath`. So the "Send-CTA" column
+above is what film.json has, not what was uploaded: finding 4 is weaker than written (any reel may have been posted with
+or without it). Ask the owner per reel, and add a column "posted with: hook line / CTA" from now on. Read this reel at
+2-3 h and 24 h: skip % = verdict on the hook cut, share % = story + no CTA (two changes at once, the two numbers still
+point at different causes).
