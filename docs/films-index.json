@@ -307,12 +307,17 @@
   },
   {
    "slug": "daaku-jo-deewar-par-ruk-gaya",
-   "title": "Daaku jo Deewar par Ruk Gaya (tauba of Fuzail bin Iyaz) — v3 (50 s cut), 2026-12-15",
+   "title": "Daaku jo Deewar par Ruk Gaya",
    "first_line": "Daaku jo Deewar par Ruk Gaya (tauba of Fuzail bin Iyaz) — v3 (50 s cut), 2026-12-15",
-   "refs": [],
+   "refs": [
+    "Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith",
+    "Quran 57:16"
+   ],
    "on_main": true,
    "archived_on_main": false,
-   "branches": [],
+   "branches": [
+    "claude/zealous-bohr-4ah2jo"
+   ],
    "release": null
   },
   {
@@ -1935,6 +1940,21 @@
     "date": "2026-12-15",
     "assets": 21
    }
+  },
+  {
+   "slug": "raste-ka-kaagaz",
+   "title": "Raste Ka Kaagaz",
+   "first_line": "Raste ka Kaagaz",
+   "refs": [
+    "Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter - story of the saints, not a Hadith",
+    "Kitab al-Tawwabin (Ibn Qudamah), Bishr al-Hafi - same story, different details"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/zealous-bohr-4ah2jo"
+   ],
+   "release": null
   },
   {
    "slug": "registan-ka-oont",
