@@ -1,5 +1,5 @@
 {
- "generated_from": "55 branches + releases",
+ "generated_from": "58 branches + releases",
  "films": [
   {
    "slug": "aabid-ki-kasam",
@@ -31,11 +31,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -51,7 +53,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-30",
@@ -66,9 +69,11 @@
     "Muslim 2984a"
    ],
    "on_main": false,
-   "archived_on_main": false,
+   "archived_on_main": true,
    "branches": [
-    "claude/adoring-newton-hixrxk"
+    "claude/adoring-newton-hixrxk",
+    "claude/films-index-check",
+    "claude/natural-voice"
    ],
    "release": {
     "date": "2026-11-27",
@@ -87,13 +92,16 @@
    "branches": [
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-13",
@@ -135,11 +143,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -155,7 +165,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-27",
@@ -170,8 +181,10 @@
     "Muslim 1a"
    ],
    "on_main": false,
-   "archived_on_main": false,
+   "archived_on_main": true,
    "branches": [
+    "claude/films-index-check",
+    "claude/natural-voice",
     "copilot/skyline-hadith-short",
     "sample/charwaha-sketch"
    ],
@@ -205,11 +218,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -225,7 +240,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-30",
@@ -244,6 +260,8 @@
    "branches": [
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -251,7 +269,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-12",
@@ -282,7 +301,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -294,7 +315,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-06",
@@ -321,7 +343,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -331,7 +355,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-07",
@@ -350,8 +375,11 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
@@ -366,9 +394,11 @@
     "Bukhari 6412"
    ],
    "on_main": false,
-   "archived_on_main": false,
+   "archived_on_main": true,
    "branches": [
-    "ccr-58acd966-bbqci1"
+    "ccr-58acd966-bbqci1",
+    "claude/films-index-check",
+    "claude/natural-voice"
    ],
    "release": {
     "date": "2026-11-30",
@@ -400,7 +430,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -413,7 +445,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-05",
@@ -432,6 +465,8 @@
    "branches": [
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -439,7 +474,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-13",
@@ -474,10 +510,12 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -492,7 +530,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-30",
@@ -520,7 +559,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -530,7 +571,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-07",
@@ -575,11 +617,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -595,7 +639,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-27",
@@ -620,7 +665,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -630,7 +677,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-08",
@@ -656,7 +704,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -665,7 +715,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-08",
@@ -689,7 +740,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -697,7 +750,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-08",
@@ -730,8 +784,10 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -744,7 +800,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-04",
@@ -770,7 +827,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -780,7 +839,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-08",
@@ -809,7 +869,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -819,7 +881,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-07",
@@ -852,8 +915,10 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -866,7 +931,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-04",
@@ -887,6 +953,8 @@
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -894,7 +962,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-12",
@@ -911,9 +980,11 @@
     "Quran 17:37"
    ],
    "on_main": false,
-   "archived_on_main": false,
+   "archived_on_main": true,
    "branches": [
-    "ccr-2aa8b50a-p4venp"
+    "ccr-2aa8b50a-p4venp",
+    "claude/films-index-check",
+    "claude/natural-voice"
    ],
    "release": {
     "date": "2026-11-29",
@@ -949,9 +1020,11 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -967,7 +1040,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-30",
@@ -986,13 +1060,16 @@
    "branches": [
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-13",
@@ -1011,8 +1088,11 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
@@ -1047,9 +1127,11 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1065,7 +1147,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": null
   },
@@ -1080,8 +1163,11 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": null
   },
@@ -1117,11 +1203,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1137,7 +1225,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-29",
@@ -1171,9 +1260,11 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1188,7 +1279,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-01",
@@ -1217,7 +1309,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1229,7 +1323,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-06",
@@ -1247,11 +1342,14 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
     "film/rabia-do-rotiyan",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
@@ -1281,7 +1379,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1291,7 +1391,8 @@
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": null
   },
@@ -1308,7 +1409,9 @@
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -1316,7 +1419,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-09",
@@ -1345,7 +1449,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1357,7 +1463,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-06",
@@ -1389,7 +1496,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1401,7 +1510,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-05",
@@ -1445,11 +1555,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1465,7 +1577,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-27",
@@ -1481,9 +1594,11 @@
     "Bukhari 2077"
    ],
    "on_main": false,
-   "archived_on_main": false,
+   "archived_on_main": true,
    "branches": [
-    "ccr-4e9c1153-m9pd8x"
+    "ccr-4e9c1153-m9pd8x",
+    "claude/films-index-check",
+    "claude/natural-voice"
    ],
    "release": {
     "date": "2026-11-29",
@@ -1501,9 +1616,12 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
@@ -1534,7 +1652,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1546,7 +1666,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": null
   },
@@ -1561,8 +1682,11 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": null
   },
@@ -1577,8 +1701,11 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-15",
@@ -1600,7 +1727,9 @@
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -1608,7 +1737,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-09",
@@ -1628,6 +1758,8 @@
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -1635,7 +1767,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-11",
@@ -1653,8 +1786,11 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
@@ -1694,11 +1830,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1714,7 +1852,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-28",
@@ -1747,9 +1886,11 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1762,7 +1903,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-04",
@@ -1783,7 +1925,9 @@
     "ccr-2d1ebadd-z465r8",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/raah-chalta-aadmi",
     "claude/sharp-hypatia-g8lrmj",
@@ -1791,7 +1935,8 @@
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
     "sample/epic-crown",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-09",
@@ -1836,11 +1981,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1856,7 +2003,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-27",
@@ -1895,11 +2043,13 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/gracious-goodall-sjt0z4",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1915,7 +2065,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-29",
@@ -1951,10 +2102,12 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
     "claude/intelligent-shannon-0c5iwu",
     "claude/keen-sagan-quv23i",
     "claude/magical-cerf-1l7ziy",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -1969,7 +2122,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-11-30",
@@ -1988,13 +2142,31 @@
    "archived_on_main": false,
    "branches": [
     "claude/do-halke-kalime",
+    "claude/films-index-check",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
-    "film/rabia-do-rotiyan"
+    "film/rabia-do-rotiyan",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-14",
     "assets": 19
    }
+  },
+  {
+   "slug": "test-awaaz-natural",
+   "title": "Test: natural awaaz (not a film)",
+   "first_line": "Test: natural awaaz (not a film)",
+   "refs": [
+    "Bukhari 7563",
+    "Bukhari 6406"
+   ],
+   "on_main": false,
+   "archived_on_main": false,
+   "branches": [
+    "voice-test/natural-awaaz"
+   ],
+   "release": null
   },
   {
    "slug": "uwais-ki-dua",
@@ -2020,7 +2192,9 @@
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/fervent-franklin-mxs57u",
+    "claude/films-index-check",
     "claude/inspiring-hamilton-1ore6n",
+    "claude/natural-voice",
     "claude/nifty-fermat-kv3i01",
     "claude/nifty-lovelace-bxfpho",
     "claude/raah-chalta-aadmi",
@@ -2032,7 +2206,8 @@
     "sfx/47672393292",
     "sfx/47672775393",
     "sfx/48042093130",
-    "sfx/49210526623"
+    "sfx/49210526623",
+    "voice-test/natural-awaaz"
    ],
    "release": {
     "date": "2026-12-06",
