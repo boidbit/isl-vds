@@ -15,7 +15,9 @@
     "voice": "tsx scripts/voice.ts",
     "sfx": "bash scripts/make-sfx.sh",
     "fetch:sfx": "tsx scripts/fetch-sfx.ts",
-    "hadith": "tsx scripts/hadith.ts"
+    "hadith": "tsx scripts/hadith.ts",
+    "films:index": "python3 scripts/films-index.py",
+    "films:check": "python3 scripts/films-index.py check"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

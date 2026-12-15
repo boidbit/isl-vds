@@ -11,7 +11,12 @@ owner the improved script + drift list before building. Reply in short Hinglish.
 
 ## 0. The owner asks "suggest karo" (no number, maybe no topic)
 The owner does not give Hadith numbers. You choose:
-1. `ls films/` = stories already made; skip them and anything with the same lesson as the last 2 films.
+1. **Already made? Check EVERY branch + release, never only main's `films/` (owner, 2026-12-15: "ye kahani already ban
+   gayi hai", Muslim 2984 + Bukhari 2078 were suggested again because they lived on unmerged branches).** Run
+   `npm run films:check -- <number>` for every Hadith/ayat number of every pick (and a keyword like `qarz`); exit 1 =
+   made, drop the pick. Without a shell, read `FILMS-INDEX.md` on main and search the bare number (`2984`, not
+   `2984a`). The same Hadith under another title counts as made. Also skip anything with the same lesson as the last
+   2 films.
 2. Offer **3 picks** from the ideas list below (or a new one you found with `npm run hadith -- search "<english
    words>"`), each different in feeling (e.g. mystery / mercy / courage) and in place/look from the last films:
    `**Title**` (Roman Urdu) - hook line for the first 3 s - one-line story - reference - place + look - **the 4
@@ -172,8 +177,8 @@ story needs 80 s, make it 80 s (the longer format) and keep the voice at its moo
 Say clearly which parts are tasawwur.
 
 ## Story ideas with a built-in twist (numbers checked with `npm run hadith`; the owner still confirms)
-Before offering any idea, list `films/` on ALL branches (`git ls-tree -d --name-only <branch> films/`) and grep their
-references: on 2026-12-06 three "new" picks had already been made on other branches. Remove a row once its film exists.
+Before offering any idea, run `npm run films:check -- <number>` (all branches + releases, see step 0.1); on 2026-12-06
+and again on 2026-12-15 "new" picks had already been made on other branches. Remove a row once its film exists.
 A number may carry a letter (`Muslim 2984a`): grep the bare number. Made already (skip): raaste-ka-musafir (Muslim
 2567), registan-ka-oont (Muslim 2747). Old-style renders from November, only on old branches (releases exist):
 baadal-aur-baagh-ka-raaz (Muslim 2984a), qarz-maaf-karne-wala-tajir (Bukhari 2078), do-khazane,

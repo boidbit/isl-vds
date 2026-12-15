@@ -1,0 +1,270 @@
+{
+  "id": "jo-aaj-bhi-dhans-raha-hai",
+  "title": "Jo Aaj Bhi Dhans Raha Hai",
+  "fps": 30,
+  "format": "short",
+  "engine": "hybrid3d",
+  "motionBlur": 1,
+  "look": "clay-slate",
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 5789",
+      "Sahih Muslim 91a",
+      "Al-Isra 17:37"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "natural, conversational Hindi storyteller like a gripping YouTube Short; low and mysterious in the first line, a little proud and slow while describing the man and his walk, soft and amused at the reflection, sudden and grave at 'achanak', heavy and slow for 'Qayamat tak', warm and clear while explaining, very soft and personal in the last question; short pauses at the dots, never slow or robotic",
+        "styleEn": "natural, conversational English storyteller like a gripping YouTube Short; low and mysterious at the start, a little proud while describing the man, soft at the reflection, sudden and grave at 'suddenly', heavy for 'until the Day of Resurrection', warm and clear while explaining, very soft and personal in the last question"
+      }
+    }
+  },
+  "assets": [
+    "maghroor",
+    "raahgir",
+    "buzurg",
+    "bachcha",
+    "hammal",
+    "khatoon",
+    "musafir-front",
+    "camel",
+    "goat",
+    "birds",
+    "house-3d",
+    "trough-3d",
+    "crack-3d",
+    "town-ground-3d",
+    "palm-3d",
+    "pot-3d",
+    "clothline-3d",
+    "banner-3d",
+    "lottie-dust-puff",
+    "lottie-dust-plume",
+    "lottie-birds-flock",
+    "lottie-sparkles",
+    "lottie-ripple",
+    "fx-flash",
+    "fx-whip",
+    "sfx-rumble",
+    "sfx-pigeon",
+    "sfx-wings",
+    "sfx-steps-mud",
+    "sfx-cloth",
+    "sfx-whoosh",
+    "sfx-riser",
+    "sfx-shimmer",
+    "sfx-chime",
+    "sfx-pad",
+    "sfx-breeze",
+    "sfx-village-ambience",
+    "sfx-children-play",
+    "sfx-camel",
+    "sfx-goat",
+    "sfx-desert-bed",
+    "sfx-heartbeat-slow",
+    "khush-libaas",
+    "sfx-water-drop",
+    "sfx-earth-crack",
+    "sfx-debris-fall",
+    "sfx-water-slosh",
+    "fx-water-wipe",
+    "sky-3d",
+    "dry-shrub",
+    "dust-motes",
+    "smoke-3d"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Ek aadmi jo aaj tak zameen mein dhans raha hai 😮 Kaun tha woh?",
+      "alts": [
+        "Naya joda, sanwaare baal… aur phir achanak 😮",
+        "Paani mein apni parchhai dekhi… aur phir parchhai khaali thi"
+      ],
+      "description": "Ek aadmi naya, qeemti joda pehne, baal sanwaare, akad kar chal raha tha… apne aap par fida.\nAur achanak… zameen ne use apne andar le liya. Aur woh Qayamat tak usme dhansta rahega.\nTo kya achhe kapde pehenna bura hai? Aakhir tak dekhiye.\n\n💬 Aur aap… aaine mein kise dekhte hain?\n\n📖 Reference: Sahih al-Bukhari 5789 https://sunnah.com/bukhari:5789\n📖 Samjhana: Sahih Muslim 91 https://sunnah.com/muslim:91a (\"Allah khoobsurat hai aur khoobsurati ko pasand karta hai; takabbur haq ko thukrana aur logon ko haqeer samajhna hai\")\n📖 End line: Al-Isra 17:37 (zameen par akad kar mat chalo)\nHadith ka matlab: Rasoolullah ﷺ ne bataya ke ek aadmi do kapdon ka joda pehne, apne aap par fida, baal sanwaare chal raha tha, ke Allah ne use zameen mein dhansa diya, aur woh Qayamat tak usme dhansta rahega.\n(Kuch hisse tasawwur par mabni hain: shehar, gali, paani ki parchhai, kapdon ka rang aur log. Hadith ka hissa waisa hi bataya gaya hai.)\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#Takabbur",
+        "#IslamicShorts",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#IslamicKahani",
+        "#Akad"
+      ]
+    },
+    "en": {
+      "title": "A man who is still sinking into the earth 😮 Who was he?",
+      "alts": [
+        "New suit, combed hair… and then suddenly 😮",
+        "He admired his reflection… then the water was empty"
+      ],
+      "description": "A man walked in a new, costly suit, his hair combed, full of pride… in love with himself.\nAnd suddenly… the earth took him in. And he will go on sinking until the Day of Resurrection.\nSo is wearing fine clothes wrong? Watch till the end.\n\n💬 And you… who do you see in the mirror?\n\n📖 Reference: Sahih al-Bukhari 5789 https://sunnah.com/bukhari:5789\n📖 Explanation: Sahih Muslim 91 https://sunnah.com/muslim:91a (\"Allah is beautiful and loves beauty; pride is rejecting the truth and looking down on people\")\n📖 End line: Al-Isra 17:37 (do not walk on the earth in pride)\nMeaning of the Hadith: the Prophet ﷺ told of a man walking in a two-piece garment, pleased with himself, his hair combed, when Allah made him sink into the earth, and he will go on sinking into it until the Day of Resurrection.\n(Some parts are imagined: the town, the street, the reflection in the water, the colour of the clothes and the people. The Hadith part is told as it is.)\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#Pride",
+        "#IslamicShorts",
+        "#IslamicCartoon",
+        "#IslamicKidsStories",
+        "#Humility"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 660,
+    "text": {
+      "ur": "Aaj tak dhans raha hai?",
+      "en": "Still sinking?"
+    },
+    "zoom": 1.05,
+    "focus": [
+      0.5,
+      0.62
+    ],
+    "circle": {
+      "at": [
+        0.46,
+        0.71
+      ],
+      "r": 0.12
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "text": "Ek aadmi… jo aaj tak zameen mein dhansta ja raha hai. Kaun tha woh?",
+          "voiceText": "एक आदमी… जो आज तक ज़मीन में धँसता जा रहा है। कौन था वो?",
+          "en": {
+            "text": "A man… who is still sinking into the earth, to this day. Who was he?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-akad",
+      "lines": [
+        {
+          "text": "Rasoolullah ﷺ ne ek aadmi ka qissa bataya.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने एक आदमी का क़िस्सा बताया।",
+          "en": {
+            "text": "The Prophet ﷺ told the story of a man.",
+            "voiceText": "The Prophet, peace be upon him, told the story of a man."
+          }
+        },
+        {
+          "text": "Us din usne naya, qeemti joda pehna tha… baal sanwaare hue, aur chaal mein ek ajeeb si akad.",
+          "voiceText": "उस दिन उसने नया, क़ीमती जोड़ा पहना था… बाल सँवारे हुए, और चाल में एक अजीब सी अकड़।",
+          "en": {
+            "text": "That day he wore a new, costly two-piece suit… his hair neatly combed, and a strange pride in his walk."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-aaina",
+      "lines": [
+        {
+          "text": "Hadith kehti hai: woh apne aap par fida tha…",
+          "voiceText": "हदीस कहती है: वो अपने आप पर फ़िदा था…",
+          "en": {
+            "text": "The Hadith says: he was in love with himself…"
+          }
+        },
+        {
+          "text": "jaise duniya mein usse behtar koi na ho.",
+          "voiceText": "जैसे दुनिया में उससे बेहतर कोई न हो।",
+          "en": {
+            "text": "as if no one in the world were better than him."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-achanak",
+      "lines": [
+        {
+          "text": "Aur achanak…",
+          "voiceText": "और अचानक…",
+          "en": {
+            "text": "And suddenly…"
+          }
+        },
+        {
+          "text": "Allah ne use zameen mein dhansa diya.",
+          "voiceText": "अल्लाह ने उसे ज़मीन में धँसा दिया।",
+          "en": {
+            "text": "Allah made him sink into the earth."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-khaali",
+      "lines": [
+        {
+          "text": "Aur woh Qayamat tak usme dhansta, lurhakta chala jayega.",
+          "voiceText": "और वो क़यामत तक उसमें धँसता, लुढ़कता चला जाएगा।",
+          "en": {
+            "text": "And he will go on sinking into it… until the Day of Resurrection."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-samjhana",
+      "lines": [
+        {
+          "text": "To kya achhe kapde pehenna bura hai? Nahi.",
+          "voiceText": "तो क्या अच्छे कपड़े पहनना बुरा है? नहीं।",
+          "en": {
+            "text": "So is wearing fine clothes wrong? No."
+          }
+        },
+        {
+          "text": "Rasoolullah ﷺ ne farmaya: Allah khoobsurat hai, aur khoobsurati ko pasand karta hai.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: अल्लाह ख़ूबसूरत है, और ख़ूबसूरती को पसंद करता है।",
+          "en": {
+            "text": "The Prophet ﷺ said: Allah is beautiful, and He loves beauty.",
+            "voiceText": "The Prophet, peace be upon him, said: Allah is beautiful, and He loves beauty."
+          }
+        },
+        {
+          "text": "Takabbur yeh hai ke insaan haq ko thukra de… aur logon ko haqeer samjhe.",
+          "voiceText": "तकब्बुर ये है कि इंसान हक़ को ठुकरा दे… और लोगों को हक़ीर समझे।",
+          "en": {
+            "text": "Pride is rejecting the truth… and looking down on people."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-ant",
+      "subtitleMax": 0.7,
+      "lines": [
+        {
+          "text": "Aur aap… aaine mein kise dekhte hain?",
+          "voiceText": "और आप… आईने में किसे देखते हैं?",
+          "en": {
+            "text": "And you… who do you see in the mirror?"
+          }
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ]
+}
