@@ -1,19 +1,19 @@
 # Raste ka Kaagaz
 
-**Raste ka Kaagaz** (Tazkirat al-Awliya, Attar; Kitab al-Tawwabin, Ibn Qudamah) · 94 Urdu words / 89 English words · ~49.7 s ur / ~46 s en (estimate, real number after the voice) (story + one-ask ending, limit 50 s)
+**Raste ka Kaagaz** (Tazkirat al-Awliya, Attar; Kitab al-Tawwabin, Ibn Qudamah) · 86 Urdu words / 84 English words · ~49 s ur / ~48 s en (pehli voice 54 s nikli, text chhota kiya; asli number naye voice ke baad) (story + one-ask ending, limit 50 s)
 *Frame 0: raat ki gali, ek jawan mazdoor-numa aadmi peeth se, diwar ka sahara leke tedhi chaal chal raha hai (nashe me).*
 *Share test 7/8 · feeling: hope*
 
-1. N: Ye aadmi raat bhar sharaab me dooba rehta tha.
-2. N: Nashe me use ek kaagaz mila. **M: Bismillahir Rahmanir Raheem… mere Rab ka naam, zameen par?** **(naya)**
-3. N: Sab kuch dekar itr khareeda… kaagaz mehkaya, oonchi jagah rakh diya. **(naya: chhota)**
-4. N: Usi raat ek nek aadmi ko khwab aaya: Bishr se kaho, tune Mera naam mehkaya… main tera naam mehkaunga. **(naya: "Usi raat")**
-5. N: Wo use dhoondhta pahuncha. **M: Mujh jaise ko… mere Rab ne yaad rakha?** N: Bishr ne tauba kar li. **(naya)**
-6. N: Wahi sharaabi… Bishr al-Hafi bana. Aaj bhi uska naam izzat se liya jata hai. **(naya: "Sadiyon baad bhi" → "Aaj bhi")**
+1. N: Ye aadmi raat bhar sharaab me dooba tha. **(naya: "rehta" hata)**
+2. N: Raaste me ek kaagaz mila. **M: Bismillahir Rahmanir Raheem… mere Rab ka naam, zameen par?** **(naya)**
+3. N: Sab kuch dekar itr khareeda… kaagaz mehkaya, oonchi jagah rakha. **(naya: chhota)**
+4. N: Ek nek aadmi ko khwab aaya: Bishr se kaho, tune Mera naam mehkaya… main tera mehkaunga. **(naya: "Usi raat" aur ek "naam" hata)**
+5. N: Wo Bishr tak pahuncha. **M: Mujh jaise ko… mere Rab ne yaad rakha?** N: Bishr ne tauba kar li. **(naya)**
+6. N: Wahi sharaabi… Bishr al-Hafi bana. Naam aaj bhi izzat se liya jata hai. **(naya)**
 7. N: Aur aap… zameen par Allah ka naam dikhe, to?
 
 - `M` = Bishr (apni awaaz, `voice.oneCall`: narrator + Bishr, ek hi call). Baaki log (nek aadmi, itr wala) narrator ke zariye quote hote hain, kyunki ek call me sirf 2 awaazein.
-- IG ending: *Gunah me kho gaye dost ko ye bhejiye.*  YT: *Aisi auliya ki kahaniyon ke liye… subscribe karein.*  FB: *Ye kahani apne ghar walon ko bhi sunaiye.*
+- IG ending: *Bhatke dost ko ye bhejiye.*  YT: *Aisi kahaniyon ke liye subscribe karein.*  FB: *Ye kahani ghar walon ko sunaiye.*  (chhote kiye: pehle wale 3-5 s ke the)
 - **Drift:**
   - (a) Hadith nahi, auliya ka waqia; description me likha, `verified: false`.
   - (b) Riwayaton me tafseel alag: Attar me khwab ek nek aadmi ko aata hai, Hujwiri me Allah seedha Bishr se kehta hai. Hamne Attar wala liya.
@@ -32,9 +32,9 @@ Gap check: 1→2 (nashe me chalte hue kaagaz mila), 2→3 (kaagaz ka adab), 3→
 
 ## English lines (same numbers)
 1. This man drowned in drink every night.
-2. Drunk, he found a paper on the road. M: Bismillahir Rahmanir Raheem… my Lord's name, on the ground?
-3. He spent everything on perfume… scented the paper, and set it up high.
-4. That night a pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours.
-5. The man found him. M: Even someone like me… my Lord remembered? Bishr repented.
-6. That drunkard became Bishr al-Hafi. His name is still honoured today.
+2. He found a paper on the road. M: Bismillahir Rahmanir Raheem… my Lord's name, on the ground?
+3. He spent everything on perfume, scented the paper, and set it up high.
+4. A pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours.
+5. The man reached Bishr. M: Even someone like me… my Lord remembered? Bishr repented.
+6. That drunkard became Bishr al-Hafi, honoured to this day.
 7. And you… seeing Allah's name on the ground, what would you do?

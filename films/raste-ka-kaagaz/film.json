@@ -19,12 +19,12 @@
     "speakers": {
       "narrator": {
         "voice": "Algenib",
-        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: quiet, heavy pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, slow and grave on the words of the dream, soft and moved at the end, the last question slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
-        "styleEn": "English storyteller, cinematic and intimate: quiet, heavy pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, slow and grave on the words of the dream, soft and moved at the end, the last question slow and personal. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, unhurried-but-not-slow pace; quiet pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, grave but steady on the words of the dream, moved at the end, the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: natural, steady pace, not slow; quiet pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, grave but steady on the words of the dream, moved at the end, the last question soft and personal. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
       },
       "bishr": {
         "voice": "Enceladus",
-        "style": "Hindi-Urdu speaking a tired, hoarse young man in his early thirties: ashamed and heavy, a hushed jolt when he reads the Name, then stunned and trembling, close to tears at 'mere Rab ne yaad rakha'. Human and quiet: NOT slurred, NOT comic, never mocking. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word",
+        "style": "Hindi-Urdu speaking a tired, hoarse young man in his early thirties: ashamed and heavy, he reads the Name steadily, then a quick shaken whisper, then stunned and trembling, close to tears at 'mere Rab ne yaad rakha'. Human and quiet: NOT slurred, NOT comic, never mocking. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word",
         "styleEn": "English speaking a tired, hoarse young man in his early thirties: ashamed and heavy, a hushed jolt when he reads the Name, then stunned and trembling, close to tears. Human and quiet: NOT slurred, NOT comic, never mocking. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word"
       }
     },
@@ -32,7 +32,7 @@
       "ur": 1.0,
       "en": 1.0
     },
-    "maxPause": 0.2,
+    "maxPause": 0.15,
     "endingsCall": "same"
   },
   "assets": [
@@ -76,28 +76,28 @@
   "endings": {
     "youtube": {
       "speaker": "narrator",
-      "text": "Aisi auliya ki kahaniyon ke liye… subscribe karein.",
-      "voiceText": "ऐसी औलिया की कहानियों के लिए… सब्सक्राइब करें।",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
       "en": {
-        "text": "For more stories of the saints… subscribe."
+        "text": "For more stories like this, subscribe."
       },
       "style": "warm, brisk"
     },
     "instagram": {
       "speaker": "narrator",
-      "text": "Gunah me kho gaye dost ko ye bhejiye.",
-      "voiceText": "गुनाह में खो गए दोस्त को ये भेजिए।",
+      "text": "Bhatke dost ko ye bhejiye.",
+      "voiceText": "भटके दोस्त को ये भेजिए।",
       "en": {
-        "text": "Send this to a friend lost in sin."
+        "text": "Send this to a friend who lost his way."
       },
       "style": "warm, personal, brisk"
     },
     "facebook": {
       "speaker": "narrator",
-      "text": "Ye kahani apne ghar walon ko bhi sunaiye.",
-      "voiceText": "ये कहानी अपने घर वालों को भी सुनाइए।",
+      "text": "Ye kahani ghar walon ko sunaiye.",
+      "voiceText": "ये कहानी घर वालों को सुनाइए।",
       "en": {
-        "text": "Tell this story to your family too."
+        "text": "Tell this to your family."
       },
       "style": "warm, brisk"
     }
@@ -202,8 +202,8 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Ye aadmi raat bhar sharaab me dooba rehta tha.",
-          "voiceText": "ये आदमी रात भर शराब में डूबा रहता था।",
+          "text": "Ye aadmi raat bhar sharaab me dooba tha.",
+          "voiceText": "ये आदमी रात भर शराब में डूबा था।",
           "en": {
             "text": "This man drowned in drink every night."
           },
@@ -216,10 +216,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Nashe me use ek kaagaz mila.",
-          "voiceText": "नशे में उसे एक काग़ज़ मिला।",
+          "text": "Raaste me ek kaagaz mila.",
+          "voiceText": "रास्ते में एक काग़ज़ मिला।",
           "en": {
-            "text": "Drunk, he found a paper on the road."
+            "text": "He found a paper on the road."
           },
           "style": "curious, quiet"
         },
@@ -230,7 +230,7 @@
           "en": {
             "text": "Bismillahir Rahmanir Raheem… my Lord's name, on the ground?"
           },
-          "style": "reading slowly, a hushed jolt of shame; not slurred, not comic"
+          "style": "reads the Name steadily, then a quick shaken whisper; not slurred, not comic"
         }
       ]
     },
@@ -243,10 +243,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Sab kuch dekar itr khareeda… kaagaz mehkaya, oonchi jagah rakh diya.",
-          "voiceText": "सब कुछ देकर इत्र ख़रीदा… काग़ज़ महकाया, ऊँची जगह रख दिया।",
+          "text": "Sab kuch dekar itr khareeda… kaagaz mehkaya, oonchi jagah rakha.",
+          "voiceText": "सब कुछ देकर इत्र ख़रीदा… काग़ज़ महकाया, ऊँची जगह रखा।",
           "en": {
-            "text": "He spent everything on perfume… scented the paper, and set it up high."
+            "text": "He spent everything on perfume, scented the paper, and set it up high."
           },
           "style": "gentle, tender, a little faster; warm"
         }
@@ -261,10 +261,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Usi raat ek nek aadmi ko khwab aaya: Bishr se kaho, tune Mera naam mehkaya… main tera naam mehkaunga.",
-          "voiceText": "उसी रात एक नेक आदमी को ख़्वाब आया: बिशर से कहो, तूने मेरा नाम महकाया… मैं तेरा नाम महकाऊँगा।",
+          "text": "Ek nek aadmi ko khwab aaya: Bishr se kaho, tune Mera naam mehkaya… main tera mehkaunga.",
+          "voiceText": "एक नेक आदमी को ख़्वाब आया: बिशर से कहो, तूने मेरा नाम महकाया… मैं तेरा महकाऊँगा।",
           "en": {
-            "text": "That night a pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours."
+            "text": "A pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours."
           },
           "style": "hushed night; slow, reverent and grave on the quoted words"
         }
@@ -279,10 +279,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Wo use dhoondhta pahuncha.",
-          "voiceText": "वो उसे ढूँढता पहुँचा।",
+          "text": "Wo Bishr tak pahuncha.",
+          "voiceText": "वो बिशर तक पहुँचा।",
           "en": {
-            "text": "The man found him."
+            "text": "The man reached Bishr."
           },
           "style": "dawn, quick steps"
         },
@@ -315,10 +315,10 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Wahi sharaabi… Bishr al-Hafi bana. Aaj bhi uska naam izzat se liya jata hai.",
-          "voiceText": "वही शराबी… बिशर अल-हाफ़ी बना। आज भी उसका नाम इज़्ज़त से लिया जाता है।",
+          "text": "Wahi sharaabi… Bishr al-Hafi bana. Naam aaj bhi izzat se liya jata hai.",
+          "voiceText": "वही शराबी… बिशर अल-हाफ़ी बना। नाम आज भी इज़्ज़त से लिया जाता है।",
           "en": {
-            "text": "That drunkard became Bishr al-Hafi. His name is still honoured today."
+            "text": "That drunkard became Bishr al-Hafi, honoured to this day."
           },
           "style": "warm, rising, proud and moved"
         }
