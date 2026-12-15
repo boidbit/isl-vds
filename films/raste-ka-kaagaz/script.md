@@ -32,7 +32,7 @@ Gap check: 1→2 (nashe me chalte hue kaagaz mila), 2→3 (kaagaz ka adab), 3→
 
 ## English lines (same numbers)
 1. This man drowned in drink every night.
-2. He found a paper on the road. M: Bismillahir Rahmanir Raheem… my Lord's name, on the ground?
+2. He found a paper on the road. M: In the name of Allah, the Most Gracious, the Most Merciful… my Lord's name, on the ground? (English me Bismillah ka tarjuma: Gemini translate kar deta tha)
 3. He spent everything on perfume, scented the paper, and set it up high.
 4. A pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours.
 5. The man reached Bishr. M: Even someone like me… my Lord remembered? Bishr repented.
