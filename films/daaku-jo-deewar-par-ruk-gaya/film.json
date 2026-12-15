@@ -32,7 +32,7 @@
       "ur": 1.1,
       "en": 1.1
     },
-    "maxPause": 0.2,
+    "maxPause": 0.12,
     "endingsCall": "same"
   },
   "assets": [],
