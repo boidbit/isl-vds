@@ -93,6 +93,8 @@ import { teenGhalatHaathVisuals } from "./TeenGhalatHaath";
 import { ekKhajoorDoBetiyanVisuals } from "./EkKhajoorDoBetiyan";
 import mainBimaarThaJson from "../../../films/main-bimaar-tha/film.json";
 import { mainBimaarThaVisuals } from "./MainBimaarTha";
+import maaSeZyadaJson from "../../../films/maa-se-zyada-meharbaan/film.json";
+import { maaSeZyadaMeharbaanVisuals } from "./MaaSeZyadaMeharbaan";
 
 export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "gufa-wale-naujawan": { film: FilmSchema.parse(gufaWaleJson), visuals: gufaWaleNaujawanVisuals },
@@ -141,4 +143,5 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "ladka-jaadugar-badshah": { film: FilmSchema.parse(ladkaJson), visuals: ladkaJaadugarBadshahVisuals },
   "sheher-ke-kinare-daudta-aadmi": { film: FilmSchema.parse(sheherJson), visuals: sheherKinareVisuals },
   "main-bimaar-tha": { film: FilmSchema.parse(mainBimaarThaJson), visuals: mainBimaarThaVisuals },
+  "maa-se-zyada-meharbaan": { film: FilmSchema.parse(maaSeZyadaJson), visuals: maaSeZyadaMeharbaanVisuals },
 };

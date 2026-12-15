@@ -356,4 +356,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-keys": { description: "keys - rustling 03.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-sizzle": { description: "Cooking - Frying onions - sizzling - stirring (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-room-fan": { description: "Ceiling Fan Wind.WAV (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-baby-cry": { description: "baby cry.mp3 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-baby-cry-hard": { description: "01 baby crying hard.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-child-cry": { description: "R15-57-Child Crying.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-breath-sigh": { description: "Long Sigh 1.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };

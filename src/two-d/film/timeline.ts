@@ -90,7 +90,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
     const t0 = Math.round(LEAD_SECONDS * fps);
     const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
     const line: PlannedLine = { speaker: l.speaker, text: l.text, from: t0, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) };
-    const duration = t0 + frames + Math.round(TAIL_SECONDS * fps) + Math.round(0.4 * fps);
+    const duration = film.silent ? Math.round(film.silent.outroSeconds * fps) : t0 + frames + Math.round(TAIL_SECONDS * fps) + Math.round(0.4 * fps);
     const n0 = scenes.length ? scenes[scenes.length - 1].nominal[1] : 0;
     const nominal: [number, number] = [n0, n0 + duration];
     scenes.push({ id: OUTRO_ID, start: cursor, duration, nominal, lines: [line], knots: [[n0, 0], [n0 + duration, duration]] });

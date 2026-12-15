@@ -94,5 +94,9 @@
   "hospital-beep": "hospital-beep.mp3",
   "keys": "keys.mp3",
   "sizzle": "sizzle.mp3",
-  "room-fan": "room-fan.mp3"
+  "room-fan": "room-fan.mp3",
+  "baby-cry": "baby-cry.mp3",
+  "baby-cry-hard": "baby-cry-hard.mp3",
+  "child-cry": "child-cry.mp3",
+  "breath-sigh": "breath-sigh.mp3"
 }

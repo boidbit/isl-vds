@@ -43,6 +43,8 @@ for (const id of ids) {
         sceneLines(s).forEach((l, i) => !l.en?.text && errors.push(`Scene "${s.id}" line ${i}: English text missing (film.languages has "en")`)),
       );
     film.languages.forEach((l) => !film.publish[l] && warnings.push(`publish.${l} missing: no title/description/hashtags for the ${l} channel`));
+    if (film.silent && film.voice.enabled) errors.push(`silent film: set "voice": { "enabled": false } (no narrator, no TTS)`);
+    if (film.silent && !film.endings) warnings.push(`silent film without "endings": the platform ending card is missing`);
     if (film.voice.enabled) film.scenes.forEach((s) => sceneLines(s).length === 0 && warnings.push(`Scene "${s.id}" has no spoken lines`));
     // platform endings + per-account captions (owner, 2026-12-07)
     if (film.endings && film.languages.includes("en"))

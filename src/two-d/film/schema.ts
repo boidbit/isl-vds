@@ -157,6 +157,10 @@ export const FilmSchema = z.object({
   /** owner, 2026-12-11 (hard 50 s limit): every scene lasts exactly as long as its voice in each language, even shorter
    * than its nominal (Urdu) length: the pictures then play slightly faster. Off = a scene never gets shorter than nominal. */
   fitVoice: z.boolean().default(false),
+  /** Khamosh film (owner, 2026-12-15: "khamosh film pehle try karo"): no narrator, no TTS. Needs voice.enabled=false. A scene lasts
+   * exactly its nominal length; the story text is cards drawn by the visuals' overlay; the platform ending is a card with
+   * `endings.<platform>.text` held for `outroSeconds` (no voice timing). */
+  silent: z.object({ outroSeconds: z.number().min(2).max(8).default(4) }).optional(),
   /** Words per caption chunk (Gol-Sir Toon, owner 2026-12-08: one word at a time, big, pop-in). Default 3 = old films. */
   captionWords: z.number().int().min(1).max(3).default(3),
   /** English/other captions: highlight the word being spoken (colour pop). */

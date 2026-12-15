@@ -1,0 +1,85 @@
+{
+  "id": "maa-se-zyada-meharbaan",
+  "title": "Maa se zyada meharbaan",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "languages": ["ur", "en"],
+  "source": { "references": ["Sahih al-Bukhari 5999"], "verified": false },
+  "voice": { "enabled": false },
+  "silent": { "outroSeconds": 4 },
+  "captions": { "ur": false, "en": false },
+  "loopEnding": true,
+  "transitions": "none",
+  "handheld": 0,
+  "assets": [],
+  "scenes": [{ "id": "kahani" }],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Rahmat ki aisi kahaniyan roz: subscribe karein.",
+      "en": { "text": "More stories of mercy, every day: subscribe." }
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Jo dost Rab se mayoos hai, use ye reel bhejiye. Follow karein.",
+      "en": { "text": "Send this to a friend who has lost hope. Follow us." }
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Apni maa aur ghar walon ke saath share karein. Follow karein.",
+      "en": { "text": "Share it with your mother and family. Follow us." }
+    }
+  },
+  "thumbnail": {
+    "at": 560,
+    "text": { "ur": "Wo kise dhoondh rahi thi?", "en": "Who was she looking for?" },
+    "zoom": 1,
+    "focus": [0.5, 0.5],
+    "textAt": "top"
+  },
+  "publish": {
+    "ur": {
+      "title": "Qaidiyon ke beech ek maa… wo kise dhoondh rahi thi? 😢",
+      "alts": [
+        "Har bachche ko seene se lagati rahi… lekin uska apna bachcha kahan tha? 💔",
+        "Ek maa ki talaash, aur Rasoolullah ﷺ ka sawal jo dil hila de"
+      ],
+      "description": "Qaidiyon ke dere mein ek maa bhaagti hui har chehra dekh rahi hai… wo kise dhoondh rahi thi? Aakhir tak dekhiye. 😢\n\n💬 Aur aap… Rab ki rahmat par kitna yaqeen hai? Comment mein likhiye.\n\n📖 Reference: Sahih al-Bukhari 5999 https://sunnah.com/bukhari:5999\nHadith ka matlab: qaidiyon mein ek maa har bachche ko seene se lagati thi. Rasoolullah ﷺ ne Sahaba se poocha: kya ye apne bachche ko aag mein daal sakti hai? Sahaba ne kaha: nahi. Aap ﷺ ne farmaya: Allah apne bandon par is maa se zyada meharbaan hai.\n\nℹ️ Ye khamosh film hai (koi awaaz nahi, sirf asli aawazein). Maa ka daud kar apne bachche ko dhoondhna aur milna kahani ka tasawwur hai; Hadith mein sirf itna hai ki wo har bachche ko seene se lagati thi.\n\n🔔 Rahmat ki aisi kahaniyan roz: subscribe karein.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#MaaKiMamta", "#AllahKiRehmat", "#IslamicShorts", "#SahihBukhari", "#Rehmat", "#MuslimStories", "#Emaan"]
+    },
+    "en": {
+      "title": "A mother ran through the captives… who was she looking for? 😢",
+      "alts": [
+        "She held every child she found… but where was her own? 💔",
+        "A mother's search, and the Prophet's ﷺ question that stops the heart"
+      ],
+      "description": "In a camp of captives, a mother runs from face to face… who was she looking for? Watch to the end. 😢\n\n💬 And you… how much do you trust His mercy? Tell us in the comments.\n\n📖 Reference: Sahih al-Bukhari 5999 https://sunnah.com/bukhari:5999\nMeaning: among the captives a mother held every child she found close to her. The Prophet ﷺ asked his companions: would she throw her own child into the fire? They said: no. He ﷺ said: Allah is more merciful to His servants than this mother to her child.\n\nℹ️ A silent film (no voice, only real sounds). The mother running and finding her child is imagined; the Hadith only says she held each child she found.\n\n🔔 More stories of mercy every day: subscribe.",
+      "hashtags": ["#Shorts", "#IslamicStories", "#Hadith", "#MercyOfAllah", "#MotherLove", "#IslamicShorts", "#SahihBukhari", "#Faith", "#MuslimStories", "#Iman"]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Qaidiyon ke beech ek maa… wo kise dhoondh rahi thi? 😢",
+        "description": "Qaidiyon ke dere mein ek maa har chehra dekh rahi hai… wo kise dhoondh rahi thi? 😢\n\nJo dost Rab se mayoos hai, use ye reel bhejiye aur follow karein.\n\n💬 Aur aap… Rab ki rahmat par kitna yaqeen hai?\n\n📖 Sahih al-Bukhari 5999\nℹ️ Khamosh film: maa ka bachche ko dhoondhna tasawwur hai.",
+        "hashtags": ["#IslamicReels", "#Hadith", "#Rehmat", "#MaaKiMamta", "#IslamicStories"]
+      },
+      "en": {
+        "title": "A mother ran through the captives… who was she looking for? 😢",
+        "description": "In a camp of captives, a mother runs from face to face… who was she looking for? 😢\n\nSend this to a friend who has lost hope, and follow us.\n\n💬 And you… how much do you trust His mercy?\n\n📖 Sahih al-Bukhari 5999\nℹ️ Silent film: the mother finding her child is imagined.",
+        "hashtags": ["#IslamicReels", "#Hadith", "#MercyOfAllah", "#MotherLove", "#IslamicStories"]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Qaidiyon ke beech ek maa… wo kise dhoondh rahi thi? 😢",
+        "description": "Qaidiyon ke dere mein ek maa har chehra dekh rahi hai… wo kise dhoondh rahi thi? 😢\n\nApni maa aur ghar walon ke saath share karein, aur page ko follow karein.\n\n💬 Aur aap… Rab ki rahmat par kitna yaqeen hai?\n\n📖 Sahih al-Bukhari 5999\nℹ️ Khamosh film: maa ka bachche ko dhoondhna tasawwur hai.",
+        "hashtags": ["#Islam", "#Hadith", "#Maa", "#Family", "#IslamicStories"]
+      },
+      "en": {
+        "title": "A mother ran through the captives… who was she looking for? 😢",
+        "description": "In a camp of captives, a mother runs from face to face… who was she looking for? 😢\n\nShare it with your mother and family, and follow the page.\n\n💬 And you… how much do you trust His mercy?\n\n📖 Sahih al-Bukhari 5999\nℹ️ Silent film: the mother finding her child is imagined.",
+        "hashtags": ["#Islam", "#Hadith", "#Mother", "#Family", "#IslamicStories"]
+      }
+    }
+  }
+}
