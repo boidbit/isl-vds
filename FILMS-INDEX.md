@@ -16,7 +16,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | charwaha-aur-iman | Charwaha Se Sky Scraper? | Muslim 1a | main archive/films; claude/films-index-check, claude/gifted-cerf-quh892 | - |
 | chinti-aur-lashkar | Chinti aur Lashkar | Quran 27:17 | main | film-chinti-aur-lashkar (2026-11-30) |
 | chori-ki-chadar | Chori ki Chadar | Bukhari 4234 | main | film-chori-ki-chadar (2026-12-12) |
-| daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya (tauba of Fuzail bin Iyaz) — v3 (50 s cut), 2026-12-15 | ? | main | - |
+| daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya | Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith; Quran 57:16 | main | - |
 | daakuon-ke-saamne-bachcha | Daakuon Ke Saamne Bachcha | Bahjat-ul-Asrar (waqia); Bukhari 6094 | main | film-daakuon-ke-saamne-bachcha (2026-12-06) |
 | do-baagh-wala | Do Baagh Wala | Quran 18:32 | main | film-do-baagh-wala (2026-12-07) |
 | do-halke-kalime | Do Halke Kalime | Bukhari 7563; Bukhari 6406 | main | film-do-halke-kalime (2026-12-14) |
