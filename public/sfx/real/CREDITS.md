@@ -100,3 +100,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `keys.mp3` | [keys - rustling 03.wav](https://freesound.org/people/Anthousai/sounds/336561/) | Anthousai | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `sizzle.mp3` | [Cooking - Frying onions - sizzling - stirring](https://freesound.org/people/GoatsheadCastle/sounds/741620/) | GoatsheadCastle | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `room-fan.mp3` | [Ceiling Fan Wind.WAV](https://freesound.org/people/zach_ramirez/sounds/572941/) | zach_ramirez | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `baby-cry.mp3` | [baby cry.mp3](https://freesound.org/people/mariiao2/sounds/240372/) | mariiao2 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `baby-cry-hard.mp3` | [01 baby crying hard.wav](https://freesound.org/people/PickleJones/sounds/151085/) | PickleJones | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `child-cry.mp3` | [R15-57-Child Crying.wav](https://freesound.org/people/craigsmith/sounds/479836/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `breath-sigh.mp3` | [Long Sigh 1.wav](https://freesound.org/people/EverydayEldritch/sounds/615223/) | EverydayEldritch | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
