@@ -1,0 +1,57 @@
+BAD s1-gali#0             81%  script: ये आदमी रात भर शराब में डूबा था।
+                         heard:  यह आथमी रात बहर शराब में डूबा था।
+                         !! extra at start: 'यहआथ'
+OK  s2-kaagaz#0           80%  script: रास्ते में एक काग़ज़ मिला।
+                         heard:  रस्ते में कागस मिला
+OK  s2-kaagaz#1           87%  script: बिस्मिल्लाहिर्रहमानिर्रहीम… मेरे रब का नाम, ज़मीन पर?
+                         heard:  बिस्मिल्लाहे रह्माने रहीम। मेरे रब का नाम समीम पर है।
+OK  s3-itr#0              79%  script: सब कुछ देकर इत्र ख़रीदा… काग़ज़ महकाया, ऊँची जगह रखा।
+                         heard:  सबकुच देकर इत्र खरीधा। गाखस महकाया उची जगे रखा।
+BAD s4-khwab#0            87%  script: एक नेक आदमी को ख़्वाब आया: बिशर से कहो, तूने मेरा नाम महकाया… मैं तेरा महकाऊँगा।
+                         heard:  एक नेक आदमी को खौआब आया, बिश्र से कहो, तूने मेरा नाम महकाया, मैं।
+                         !! missing at end: 'तरमहकऊग'
+BAD s5-tauba#0            38%  script: वो बिशर तक पहुँचा।
+                         heard:  तेरा महका हुगा।
+                         !! does not match the script (38%)
+BAD s5-tauba#1            28%  script: मुझ जैसे को… मेरे रब ने याद रखा?
+                         heard:  वो भिश्र तक पाउजा! मुझ्च एसे को!
+                         !! extra at start: 'वभशरतकपउज'
+                         !! missing at end: 'मररबनयदरख'
+                         !! does not match the script (28%)
+BAD s5-tauba#2            22%  script: बिशर ने तौबा कर ली।
+                         heard:  मेरे रब ने याद रखा
+                         !! does not match the script (22%)
+BAD s6-naam#0             50%  script: वही शराबी… बिशर अल-हाफ़ी बना। नाम आज भी इज़्ज़त से लिया जाता है।
+                         heard:  बिशर ने तौबा करली, वही शरापी बिशर अल्हाफी बना।
+                         !! extra at start: 'बशरनतबकरल'
+                         !! missing at end: 'नमआजभइजजतसलयजतह'
+                         !! does not match the script (50%)
+BAD s7-sawal#0            22%  script: और आप… ज़मीन पर अल्लाह का नाम दिखे, तो?
+                         heard:  नाम आज भी इस्थ से लिया जाता है। और आप?
+                         !! extra at start: 'नमआजभइसथसलयजतह'
+                         !! missing at end: 'जमनपरअललहकनमदखत'
+                         !! does not match the script (22%)
+BAD outro-youtube#0       72%  script: ऐसी कहानियों के लिए सब्सक्राइब करें।
+                         heard:  जमीन पर अल्ला का नाम दिखे तो, ऐसी कहानियों के लिए सब्सक्राइब करें।
+                         !! extra at start: 'जमनपरअललकनमदखत'
+OK  outro-instagram#0     82%  script: भटके दोस्त को ये भेजिए।
+                         heard:  बटके दोस्त को ये भेजी हैं।
+OK  outro-facebook#0      92%  script: ये कहानी घर वालों को सुनाइए।
+                         heard:  ये कहनी घर्वालों को सुनाइये।
+
+salawat: script 0x, heard 0x
+RESULT: 14 problem(s):
+  s1-gali#0: extra at start: 'यहआथ'
+  s4-khwab#0: missing at end: 'तरमहकऊग'
+  s5-tauba#0: does not match the script (38%)
+  s5-tauba#1: extra at start: 'वभशरतकपउज'
+  s5-tauba#1: missing at end: 'मररबनयदरख'
+  s5-tauba#1: does not match the script (28%)
+  s5-tauba#2: does not match the script (22%)
+  s6-naam#0: extra at start: 'बशरनतबकरल'
+  s6-naam#0: missing at end: 'नमआजभइजजतसलयजतह'
+  s6-naam#0: does not match the script (50%)
+  s7-sawal#0: extra at start: 'नमआजभइसथसलयजतह'
+  s7-sawal#0: missing at end: 'जमनपरअललहकनमदखत'
+  s7-sawal#0: does not match the script (22%)
+  outro-youtube#0: extra at start: 'जमनपरअललकनमदखत'

@@ -1,0 +1,63 @@
+OK  s1-gali#0            100%  script: This man drowned in drink every night.
+                         heard:  This man drowned in drink every night.
+OK  s2-kaagaz#0          100%  script: He found a paper on the road.
+                         heard:  He found a paper on the road.
+BAD s2-kaagaz#1           39%  script: Bismillahir Rahmanir Raheem… my Lord's name, on the ground?
+                         heard:  In the name of Allah, the Most Gracious, the Most Merciful, in the name of my lord.
+                         !! extra at start: 'nthnmf'
+                         !! missing at end: 'snmnthgrnd'
+                         !! does not match the script (39%)
+BAD s3-itr#0              91%  script: He spent everything on perfume, scented the paper, and set it up high.
+                         heard:  On the ground, he spent everything on perfume, scented the paper, and set it up high.
+                         !! extra at start: 'nthgrnd'
+OK  s4-khwab#0           100%  script: A pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours.
+                         heard:  A pious man dreamed, Tell Bisher, you perfumed my name, I will perfume yours.
+OK  s5-tauba#0           100%  script: The man reached Bishr.
+                         heard:  The man reached Beshear.
+BAD s5-tauba#1            62%  script: Even someone like me… my Lord remembered?
+                         heard:  Even someone like me?
+                         !! missing at end: 'mlrdrmmbrd'
+                         !! does not match the script (62%)
+BAD s5-tauba#2            32%  script: Bishr repented.
+                         heard:  My lord remembered?
+                         !! does not match the script (32%)
+BAD s6-naam#0             67%  script: That drunkard became Bishr al-Hafi, honoured to this day.
+                         heard:  Beshir repented. That drunkard became Beshir al -Hafiq.
+                         !! extra at start: 'bshrrpntd'
+                         !! missing at end: 'hnrdtthsd'
+                         !! does not match the script (67%)
+BAD s7-sawal#0            69%  script: And you… seeing Allah's name on the ground, what would you do?
+                         heard:  honored to this day, and you, seeing Allah's name on the ground.
+                         !! extra at start: 'hnrdtthsd'
+                         !! missing at end: 'whtwldd'
+                         !! does not match the script (69%)
+BAD outro-youtube#0       67%  script: For more stories like this, subscribe.
+                         heard:  What would you do? For more stories like this.
+                         !! extra at start: 'whtwldd'
+                         !! missing at end: 'sbscrb'
+                         !! does not match the script (67%)
+BAD outro-instagram#0     86%  script: Send this to a friend who lost his way.
+                         heard:  Subscribe. Send this to a friend who lost his way.
+                         !! extra at start: 'sbscrb'
+OK  outro-facebook#0     100%  script: Tell this to your family.
+                         heard:  Tell this to your family.
+
+salawat: script 0x, heard 0x
+RESULT: 17 problem(s):
+  s2-kaagaz#1: extra at start: 'nthnmf'
+  s2-kaagaz#1: missing at end: 'snmnthgrnd'
+  s2-kaagaz#1: does not match the script (39%)
+  s3-itr#0: extra at start: 'nthgrnd'
+  s5-tauba#1: missing at end: 'mlrdrmmbrd'
+  s5-tauba#1: does not match the script (62%)
+  s5-tauba#2: does not match the script (32%)
+  s6-naam#0: extra at start: 'bshrrpntd'
+  s6-naam#0: missing at end: 'hnrdtthsd'
+  s6-naam#0: does not match the script (67%)
+  s7-sawal#0: extra at start: 'hnrdtthsd'
+  s7-sawal#0: missing at end: 'whtwldd'
+  s7-sawal#0: does not match the script (69%)
+  outro-youtube#0: extra at start: 'whtwldd'
+  outro-youtube#0: missing at end: 'sbscrb'
+  outro-youtube#0: does not match the script (67%)
+  outro-instagram#0: extra at start: 'sbscrb'
