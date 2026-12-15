@@ -1,0 +1,41 @@
+OK  deewar#0              97%  script: ये रास्ते का सबसे ख़तरनाक डाकू था… आज रात वो गुनाह के लिए एक दीवार पर चढ़ रहा था।
+                         heard:  ये रास्ते का सबसे ख़तरनाक डाकू था। आज रात वो गुनहा के लिए एक दिवार पर चड़ रह था।
+BAD deewar#1              88%  script: अंदर कोई क़ुरान पढ़ रहा था।
+                         heard:  अंदर कुई कुरान पड़ रा था
+                         !! missing at end: 'ढरहथ'
+                         !! 0.45s of sound after the last word (stray half word?)
+BAD deewar#3              70%  script: हाँ, मेरे रब… वक़्त आ गया।
+                         heard:  मेरे रब वच्टा गया
+                         !! 0.35s of sound after the last word (stray half word?)
+OK  khandar#0             98%  script: वो लौट कर एक खंडहर में रुका। वहाँ मुसाफ़िर कह रहे थे:
+                         heard:  वो लोट कर एक खंडर में रोका वहां मुसाफिर कह रहे थे
+OK  khandar#1            100%  script: सुबह तक रुको… रास्ते में फ़ुज़ैल है!
+                         heard:  सुबह तक रुको। रास्ते में फुजैल है।
+BAD khandar#2             83%  script: मैं रात भर गुनाह करता हूँ… और मुसलमान मुझसे डर रहे हैं?
+                         heard:  मैं राद बर कुना करता हूँ पर मुसल्मान मुझ से डर रहे हैं
+                         !! 0.45s of sound after the last word (stray half word?)
+BAD tauba#0               65%  script: या अल्लाह, मैंने तौबा की… अब तेरे घर के पास रहूँगा।
+                         heard:  अब तेरे गार के पास रहूँगा।
+                         !! missing at start: 'यअललहमनतबक'
+BAD tauba#1               93%  script: वही डाकू… फ़ुज़ैल बिन इयाज़ बना।
+                         heard:  वही डाकु फुजेल बिन इयास बना।
+                         !! 0.4s of sound after the last word (stray half word?)
+OK  outro-youtube#0      100%  script: तौबा की ऐसी कहानियों के लिए सब्सक्राइब करें।
+                         heard:  तौबा की ऐसी कहानियों के लिए सब्सक्राइब करें।
+BAD outro-instagram#0     89%  script: उस दोस्त को भेजिए जो सोचता है, देर हो गई।
+                         heard:  उस दोस्त को बेजी एं, जो सोझता है देर हो गई।
+                         !! 0.9s of sound after the last word (stray half word?)
+BAD outro-facebook#0      81%  script: घर वालों के साथ ये कहानी शेयर करें।
+                         heard:  के साथ ये कहानी शेर करें।
+                         !! missing at start: 'घरवल'
+
+salawat: script 0x, heard 0x
+RESULT: 8 problem(s):
+  deewar#1: missing at end: 'ढरहथ'
+  deewar#1: 0.45s of sound after the last word (stray half word?)
+  deewar#3: 0.35s of sound after the last word (stray half word?)
+  khandar#2: 0.45s of sound after the last word (stray half word?)
+  tauba#0: missing at start: 'यअललहमनतबक'
+  tauba#1: 0.4s of sound after the last word (stray half word?)
+  outro-instagram#0: 0.9s of sound after the last word (stray half word?)
+  outro-facebook#0: missing at start: 'घरवल'
