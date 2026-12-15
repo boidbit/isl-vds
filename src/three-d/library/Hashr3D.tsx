@@ -275,11 +275,11 @@ export const HashrPlain: React.FC<{ t: number; dark?: number; darkDir?: V3; ring
       {dark > 0.001 && (
         <group position={[dx * 70, 0, dz * 70]} rotation={[0, Math.atan2(dx, dz), 0]}>
           <mesh position={[0, 40 * dark - 6, 0]}>
-            <planeGeometry args={[220, 90]} />
+            <planeGeometry args={[700, 90]} />
             <meshBasicMaterial map={grad} transparent opacity={Math.min(1, dark * 1.4)} depthWrite={false} fog={false} side={THREE.DoubleSide} color="#000000" />
           </mesh>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 20 - 40 * dark]}>
-            <planeGeometry args={[220, 120]} />
+            <planeGeometry args={[700, 120]} />
             <meshBasicMaterial color="#030306" transparent opacity={0.85 * dark} depthWrite={false} />
           </mesh>
         </group>
@@ -431,7 +431,8 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
     });
     return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 });
   }, []);
-  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c07a4a", roughness: 0.8, side: THREE.DoubleSide }), []);
+  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c07a4a", roughness: 0.8, side: THREE.DoubleSide, emissive: "#3a1c0c", emissiveIntensity: 1 }), []);
+  const stand = useMemo(() => new THREE.MeshStandardMaterial({ map: mudTex("#a07a56", 1), roughness: 0.95, emissive: "#24180e", emissiveIntensity: 1 }), []);
   const palm = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2a1a", roughness: 0.95 }), []);
   const frond = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1e2a18", roughness: 0.9, side: THREE.DoubleSide }), []);
   // the lamp breathes; on each sob (flicker 0..1 pulse) it dips
@@ -456,7 +457,9 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
         <boxGeometry args={[0.5, 3.2, 3.6]} />
       </mesh>
       {/* a low mud stand for the lamp */}
-      <mesh material={wall} position={[YARD.LAMP[0], (YARD.LAMP[1] - 0.04) / 2, YARD.LAMP[2]]} castShadow receiveShadow>
+      {/* cool moonlight fill from the open side of the yard */}
+      <pointLight position={[2.6, 3.2, 2.4]} intensity={3.2} distance={14} decay={1.4} color="#8a9ad0" />
+      <mesh material={stand} position={[YARD.LAMP[0], (YARD.LAMP[1] - 0.04) / 2, YARD.LAMP[2]]} castShadow receiveShadow>
         <cylinderGeometry args={[0.2, 0.26, YARD.LAMP[1] - 0.04, 12]} />
       </mesh>
       {/* the date palm in the corner */}

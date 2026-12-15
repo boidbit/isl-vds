@@ -215,7 +215,7 @@ const SEGS: Seg[] = [
   // s3: "Allah farmayega": the plain, slow push towards him from behind (the gold card covers "Jhooth!")
   { a: A("s3-jhooth-1"), b: T.bahadur - 6, place: "plain", grey: 0.4, s0: sh([0, 2.0, 9], [0, 1.4, 0], 40), s1: sh([0, 1.7, 5], [0, 1.4, 0], 40), focus: [0, 1.4, 0], range: 4 },
   // ... "kitna bahadur hai… aur kaha gaya": the charge again, drained, from just behind his head: his eyes on the hill
-  { a: T.bahadur - 6, b: B("s3-jhooth-1"), place: "field", light: BATTLE_DUST, grey: 1, s0: sh([0.65, 2.1, 5.6], [-14, 3.6, -24], 46), s1: sh([0.65, 2.1, 0.6], [-16, 3.6, -26], 42), focus: [-16, 3.4, -26], range: 6, slow: 0.4, track: (f) => sh([0.9, 1.85, chargeZ(f) + 2.4], [-13, 2.4, -25], 44) },
+  { a: T.bahadur - 6, b: B("s3-jhooth-1"), place: "field", light: BATTLE_DUST, grey: 1, s0: sh([0.65, 2.1, 5.6], [-14, 3.6, -24], 46), s1: sh([0.65, 2.1, 0.6], [-16, 3.6, -26], 42), focus: [-16, 3.4, -26], range: 6, slow: 0.4, track: (f) => sh([1.5, 2.0, chargeZ(f) + 3.8], [-13, 2.3, -25], 44) },
   // s4: "Hukm hoga…": low wide on the plain; he falls onto his face and slides into the rising dark
   { a: T.hukm, b: T.pehla, place: "plain", grey: 0.3, s0: sh([5.5, 1.1, 5.5], [0, 0.6, 0], 40), s1: sh([4.2, 1.0, 3.6], [1.2, 0.5, -8], 44), focus: [0, 0.6, -2], range: 8 },
   // ... "Ye pehla tha. Doosra…": the empty centre, then a man rises from the first ring, seen from behind
@@ -227,7 +227,7 @@ const SEGS: Seg[] = [
   // ... "ab doosre ki baari": the plain, behind the second man walking to the centre
   { a: T.abDoosra, b: B("s5-abu-hurairah"), place: "plain", s0: sh([1.6, 1.4, 13], [0, 1.2, 2], 40), s1: sh([1.2, 1.5, 9], [0, 1.2, -1], 40), focus: [0, 1.2, 4], range: 5 },
   // s6: the halqa in the masjid: behind the students towards him; then the closed Quran on its rehal
-  { a: T.masjid, b: T.quran, place: "masjid", light: MASJID_LIGHT, s0: sh([0, 1.45, -3.6], [0, 0.75, -9.2], 46), s1: sh([0, 1.3, -4.6], [0, 0.75, -9.2], 46), focus: add(MASJID.TEACHER, [0, 1, 0]), range: 3 },
+  { a: T.masjid, b: T.quran, place: "masjid", light: MASJID_LIGHT, s0: sh([0, 2.5, -3.4], [0, 0.6, -9.0], 46), s1: sh([0, 2.2, -4.4], [0, 0.6, -9.0], 46), focus: add(MASJID.TEACHER, [0, 1, 0]), range: 3 },
   { a: T.quran, b: T.kahega2, place: "masjid", light: MASJID_LIGHT, s0: sh([0.7, 0.75, -7.1], add(MASJID.REHAL, [0, 0.36, 0]), 34), s1: sh([0.5, 0.7, -7.4], add(MASJID.REHAL, [0, 0.36, 0]), 30), focus: add(MASJID.REHAL, [0, 0.36, 0]), range: 0.6 },
   // ... "Woh kahega: Tere liye seekha…": the plain, the second man in the centre (side)
   { a: T.kahega2, b: T.aalim - 30, place: "plain", grey: 0.4, s0: sh([-3.2, 1.3, 3.0], [0, 1.4, 0], 38), s1: sh([-2.8, 1.25, 2.6], [0, 1.4, 0], 34), focus: [0, 1.4, 0], range: 2.5 },
@@ -236,18 +236,18 @@ const SEGS: Seg[] = [
   // s7: his drag, a new angle: low from the side, the dark rising on the left
   { a: T.drag2, b: B("s7-ghaseet-2"), place: "plain", grey: 0.4, s0: sh([7.5, 0.55, 0.5], [0, 0.4, -0.4], 40), s1: sh([7.0, 0.5, -1.2], [-3, 0.4, -3], 44), focus: [0, 0.4, -1], range: 8 },
   // s8: the rich man at his gate: gold, a herald, a line of the poor
-  { a: T.sakhi, b: T.kahega3, place: "haveli", light: HAVELI_LIGHT, s0: sh([-2.2, 1.6, 5.8], add(HAVELI.TOP, [0.7, 1.2, 0]), 42), s1: sh([-1.8, 1.5, 4.6], add(HAVELI.TOP, [0.6, 1.3, 0]), 42), focus: add(HAVELI.TOP, [0, 1.2, 0]), range: 3 },
+  { a: T.sakhi, b: T.kahega3, place: "haveli", light: HAVELI_LIGHT, s0: sh([-2.6, 1.7, 8.8], add(HAVELI.TOP, [0.7, 1.2, 0]), 40), s1: sh([-2.2, 1.6, 7.6], add(HAVELI.TOP, [0.6, 1.3, 0]), 40), focus: add(HAVELI.TOP, [0, 1.2, 0]), range: 3 },
   // ... "Woh kahega…": the plain, the third man in the centre (behind, low)
   { a: T.kahega3, b: T.jhooth3, place: "plain", grey: 0.3, s0: sh([-1.4, 1.0, 5.2], [0, 1.5, 0], 38), s1: sh([-1.1, 0.9, 4.0], [0, 1.6, 0], 36), focus: [0, 1.5, 0], range: 3 },
   // ... "bada sakhi hai… aur kaha gaya": the gate again, drained, from behind his head: his eyes on the street crowd
-  { a: T.badaSakhi - 18, b: T.woBhi, place: "haveli", light: HAVELI_LIGHT, grey: 1, s0: sh([-0.35, 2.7, -7.4], [0.4, 1.3, 4.5], 44), s1: sh([-0.35, 2.68, -7.2], [0.1, 1.3, 5], 42), focus: [0, 1.4, 4.5], range: 3 },
+  { a: T.badaSakhi - 18, b: T.woBhi, place: "haveli", light: HAVELI_LIGHT, grey: 1, s0: sh([-0.45, 2.85, -8.4], [0.4, 1.3, 4.5], 44), s1: sh([-0.45, 2.8, -8.2], [0.1, 1.3, 5], 42), focus: [0, 1.4, 4.5], range: 3 },
   // ... "Aur woh bhi… aag mein": from straight above, the dark closing from the right
   { a: T.woBhi, b: B("s8-sakhi"), place: "plain", grey: 0.4, s0: sh([0.01, 12, 1.5], [0, 0, 0], 40), s1: sh([0.01, 16, 2.0], [0, 0, 0], 40), focus: [0, 0, 0], range: 20 },
   // s9: the empty centre: three things left on the ground; crane down to them
   { a: T.niyyatS, b: T.innamal, place: "plain", s0: sh([0, 9, 9], [0, 0.2, 0], 40), s1: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), focus: [0, 0.1, 0], range: 2 },
   // ... the gold card (Bukhari 1) over the relics, then the last shot: night, two hands (2D) over the blurred courtyard
   { a: T.innamal, b: T.aap, place: "plain", s0: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), s1: sh([0, 0.85, 1.7], [0, 0.1, 0], 34), focus: [0, 0.1, 0], range: 2 },
-  { a: T.aap, b: T.end + 400, place: "yard", light: YARD_NIGHT, s0: sh([0.5, 0.6, 0.4], add(YARD.LAMP, [0, -0.2, 0]), 40), s1: sh([0.4, 0.55, 0.2], add(YARD.LAMP, [0, -0.2, 0]), 38), focus: [5, 1, 5], range: 0.1 },
+  { a: T.aap, b: T.end + 400, place: "yard", light: YARD_NIGHT, s0: sh([0.9, 1.0, 0.8], [-0.4, 1.1, -3.6], 40), s1: sh([0.8, 1.0, 0.6], [-0.5, 1.1, -3.6], 38), focus: [5, 1, 5], range: 0.1 },
 ];
 /** The segment playing at f; a gap between two segments keeps the earlier one. */
 const segAt = (f: number) => SEGS.reduce((cur, s) => (s.a <= f && s.a >= cur.a ? s : cur), SEGS[0]);
@@ -378,11 +378,12 @@ const fieldActors = (f: number): Actor[] => {
   const z = chargeZ(f);
   const fallen = !replay && f >= T.shaheed2 ? io(ck(f, T.shaheed2, T.shaheed2 + 34)) : 0;
   const p = fallen > 0 ? fallPose(fallen) : runPose(f * rate);
-  return [{ key: "w", at: [0, 0, z], h: 1.85, face: [0, 0, -1], hero: true, dark: replay ? 0.3 : 0.25, rot: fallen > 0.9 ? -40 * ck(fallen, 0.9, 1) : 0, draw: puppet(f, SHAHEED, p, 11, "l", fallen < 0.5 ? <Sword /> : undefined) }];
+  return [{ key: "w", at: [0, 0, z], h: 1.85, face: [0, 0, -1], hero: true, dark: replay ? 0.05 : 0.25, rot: fallen > 0.9 ? -40 * ck(fallen, 0.9, 1) : 0, draw: puppet(f, SHAHEED, p, 11, "l", fallen < 0.5 ? <Sword /> : undefined) }];
 };
 
 /** The halqa in the masjid: the scholar, his students in a ring, admirers at the door. */
 const masjidActors = (f: number): Actor[] => {
+  if (segAt(f).a === T.quran) return []; // the closed Quran alone on its rehal
   const replay = greyAt(f) === 1;
   const nod = (f0: number) => 10 * Math.max(0, Math.sin(Math.PI * ck(f, f0, f0 + 30)));
   const out: Actor[] = [
@@ -410,14 +411,14 @@ const haveliActors = (f: number): Actor[] => {
     { key: "herald", at: [-2.8, 0, -3.0], h: 1.8, face: [0.6, 0, 1], dark: 0.2, draw: puppet(f, extra(20, { robe: "#e8b030", turban: "#c8322a" }), { lean: -6, headTilt: -10, armF: [150 + 10 * sn(f, 6), 20], armB: [-10, 20], look: 0 }, 70, "l") },
   ];
   // the line of the poor at the foot of the steps, the first one's hands up
-  for (let i = 0; i < (replay ? 0 : 4); i++) {
-    const at: V3 = [1.0 + 0.5 * i, 0, -3.5 + 1.1 * i];
+  for (let i = 0; i < (replay ? 0 : 3); i++) {
+    const at: V3 = [0.7 + 0.45 * i, 0, -3.5 + 1.0 * i];
     out.push({ key: `p${i}`, at, h: 1.7, face: [-0.1, 0, -1], dark: 0.3, draw: puppet(f, extra(21 + i, { robe: ["#7a6a5a", "#5a5048", "#8a7a62", "#6a5a4a"][i], vest: undefined }), { lean: 14, headTilt: 10, armF: [i === 0 ? 80 : 10, i === 0 ? 30 : 40], armB: [i === 0 ? 70 : -6, 30], look: 0 }, 80 + i, "r") });
   }
   // the street watching, both sides
   for (let i = 0; i < 6; i++) {
     const side = i % 2 ? 1 : -1;
-    const at: V3 = [side * (1.8 + (i >> 1) * 1.0), 0, 4.2 + (i >> 1) * 1.6];
+    const at: V3 = [side * (1.8 + (i >> 1) * 1.1), 0, 3.0 + (i >> 1) * 1.2];
     const cheer = replay && f > T.kaha3 ? Math.max(0, Math.sin((f - T.kaha3) / 5 + i)) : 0;
     out.push({ key: `w${i}`, at, h: 1.75, face: [-side * 0.6, 0, -1], dark: 0.25, draw: puppet(f, extra(30 + i), { lean: 2, headTilt: -6, armF: [cheer > 0 ? 140 * cheer + 20 : 10, 30], armB: [-6, 10], look: 0 }, 90 + i, side < 0 ? "l" : "r") });
   }
