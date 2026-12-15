@@ -1,0 +1,22 @@
+OK  s1-shaam#0           100%  script: The sun sets every evening… but where does it go at night?
+                         heard:  The sun sets every evening, but where does it go at night?
+OK  s1-shaam#1            99%  script: The Prophet ﷺ asked Abu Dharr this very question. He said: Allah and His Messenger know best.
+                         heard:  The Prophet, sallallahu alayhi wa sallam, asked Abu Dhar this very question. He said, Allah and his messenger know best.
+OK  s1-shaam#2           100%  script: Then he said: it falls in prostration beneath the Throne… and rises again once it is given permission.
+                         heard:  Then he said, it falls in prostration beneath the throne and rises again once it is given permission.
+OK  s2-din#0             100%  script: But a day will come when its prostration will not be accepted. The order will be: return from where you came… and it will rise from the west.
+                         heard:  but a day will come when its prostration will not be accepted. The order will be, return from where you came, and it will rise from the West.
+OK  s3-subah#0           100%  script: Today it rose from the east again… it is not too late yet.
+                         heard:  Today it rose from the east again. It is not too late yet.
+OK  s3-subah#1           100%  script: And you… when will you prostrate today?
+                         heard:  And you? When will you prostrate today?
+OK  outro-youtube#0      100%  script: Subscribe for more Hadith that will amaze you.
+                         heard:  Subscribe for more hadith that will amaze you.
+OK  outro-instagram#0    100%  script: Send this to a friend who keeps asking big questions.
+                         heard:  Send this to a friend who keeps asking big questions.
+OK  outro-facebook#0     100%  script: Share with your family, and follow us.
+                         heard:  share with your family, and follow us.
+
+salawat: script 1x, heard 0x
+RESULT: 1 problem(s):
+  salawat said 0x in the clips, script has it 1x (split over two clips or repeated?)
