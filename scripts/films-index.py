@@ -188,7 +188,7 @@ def build(fetch: bool) -> dict:
     for b in sorted(branches, key=lambda x: (x != main_ref, x)):
         for kind, base in (("films", "films"), ("archive", ARCHIVE)):
             for name in git("ls-tree", "--name-only", f"{b}:{base}", check=False).split():
-                if not name.endswith(".md"):
+                if not name.endswith(".md") and not name.startswith("test-"):  # test-* folders are voice/look tests, not stories
                     add(b, f"{base}/{name}", name, archived=kind == "archive")
     rel = releases()
     old = {}

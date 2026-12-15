@@ -2154,21 +2154,6 @@
    }
   },
   {
-   "slug": "test-awaaz-natural",
-   "title": "Test: natural awaaz (not a film)",
-   "first_line": "Test: natural awaaz (not a film)",
-   "refs": [
-    "Bukhari 7563",
-    "Bukhari 6406"
-   ],
-   "on_main": false,
-   "archived_on_main": false,
-   "branches": [
-    "voice-test/natural-awaaz"
-   ],
-   "release": null
-  },
-  {
    "slug": "uwais-ki-dua",
    "title": "Woh Jise Koi Nahi Jaanta Tha",
    "first_line": "Woh Jise Koi Nahi Jaanta Tha (Sahih Muslim 2542c, also 2542a)",
