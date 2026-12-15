@@ -1,0 +1,21 @@
+BAD s1-bojh#0             89%  script: हामिद दिन भर सौ किलो की बोरियाँ उठाता है।
+                         heard:  हमें दिन बहर सॉ किलो की बोरियां उठाता है।
+                         !! 0.65s of sound after the last word (stray half word?)
+BAD s1-bojh#1             92%  script: [softly] पर जो सबसे भारी निकली… उसका वज़न कुछ नहीं था।
+                         heard:  पर जो सब से भारी निकली, उसका वजन कुछ नहीं था।
+                         !! missing at start: 'sftl'
+                         !! 0.15s of sound after the last word (stray half word?)
+BAD s2-masjid#0           91%  script: मस्जिद में लोग घंटों ज़िक्र करते हैं।
+                         heard:  मस्जिद में लोग घंटों सदिकर करते हैं
+                         !! 0.25s of sound after the last word (stray half word?)
+OK  s2-masjid#1           82%  script: हामिद के पास वक़्त नहीं।
+                         heard:  हामिद के पास वच्ट नहीं
+OK  s2-masjid#2           77%  script: बस बोरी उठाते वक़्त… [whispers] उसके होंठ हिलते हैं।
+                         heard:  बस बोरी उठाते वाख्त उसके होट हिलते हैं।
+
+salawat: script 0x, heard 0x
+RESULT: 4 problem(s):
+  s1-bojh#0: 0.65s of sound after the last word (stray half word?)
+  s1-bojh#1: missing at start: 'sftl'
+  s1-bojh#1: 0.15s of sound after the last word (stray half word?)
+  s2-masjid#0: 0.25s of sound after the last word (stray half word?)
