@@ -8,9 +8,8 @@ OK  s3-itr#0             100%  script: He spent everything on perfume, scented t
                          heard:  He spent everything on perfume, scented the paper, and set it up high.
 OK  s4-khwab#0           100%  script: A pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours.
                          heard:  A pious man dreamed. Tell Bisher, you perfumed my name, I will perfume yours.
-BAD s5-tauba#0           100%  script: The man reached Bishr.
-                         heard:  The man reached Bisher.
-                         !! 0.15s of sound after the last word (stray half word?)
+OK  s5-tauba#0            92%  script: The man reached Bishr.
+                         heard:  The man reached Fisher.
 OK  s5-tauba#1           100%  script: Even someone like me… my Lord remembered?
                          heard:  Even someone like me, my lord, remembered?
 OK  s5-tauba#2           100%  script: Bishr repented.
@@ -27,5 +26,4 @@ OK  outro-facebook#0     100%  script: Tell this to your family.
                          heard:  Tell this to your family.
 
 salawat: script 0x, heard 0x
-RESULT: 1 problem(s):
-  s5-tauba#0: 0.15s of sound after the last word (stray half word?)
+RESULT: OK, every clip says exactly its line
