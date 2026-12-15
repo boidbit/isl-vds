@@ -101,3 +101,26 @@ loses the viewer (same shape as samundar-aur-sui: the 3D work sat after the clif
 and this reel at 24 h before it becomes a rule.
 Reading so far: the hook cut worked (skip 23.2% vs ~32%); no CTA + 0.3% share fits the no-CTA group (median 0.09%), but 1 h
 is early, the story differs, and two things changed at once. Read again at 24 h.
+
+### Retention graphs of the two hits vs kabhi-khaali (owner's screenshots, 15 Dec ~15:15; read off the graphs, +-5 points)
+Rates match this log (99 register: share 6.7 / like 10.6 / save 0.8 / repost 0.4; Masjid se nikaala: 4.3 / 14.4 / 1.1 / 0.5; comments 0.0).
+Both are 0:49 long. % of starters still watching:
+
+| | ~5 s | ~8-15 s | ~25 s | ~37 s | ~46 s | 0:49 |
+|---|---|---|---|---|---|---|
+| 99 register (402K) | ~57% | ~54 -> 49% | ~42% | ~38% | ~25% | ~6% |
+| Masjid se nikaala (87K) | ~65% | ~56 -> 49% | ~46% | ~44% | ~25% | ~10% |
+| kabhi-khaali (37 s, ~1 h) | ~50% | ~35 -> 20% (6-12 s) | ~17% | ~14% (end) | | |
+
+Shape of a hit: a drop in the first ~5 s, then FLAT (only ~15 points lost between 8 s and 40 s), then the end drop. kabhi-khaali
+lost ~30 points between 5 s and 12 s, exactly where the story left the man at the door for the 15 s information block (6.4-21.5 s):
+supports the "long abstract block after a person-hook loses the viewer" hypothesis (now 3 reels: samundar-aur-sui, kabhi-khaali vs
+the two hits). Still a hypothesis: different stories, kabhi-khaali read at ~1 h. End drop of both hits: ~38-44% -> ~6-10% in the last
+~8 s (story end + the spoken CTA): normal swipe-away after the payoff; no reel without a CTA at the same length to compare.
+
+### Profile grid, 15 Dec (owner's screenshot): "will a new visitor feel everything is the same?"
+Account: 678 followers, 535.8K views in 30 days. What repeats: the same face type (round face, thick beard, white turban) on at
+least 4 covers (Ek jumla, Maango, Chhat par oont nahi milta, Baadal se awaaz) although every film has its own `makeFace` seed;
+about half the tiles are brown / orange / red. What does not: 3D worlds (night mosque, hall, sea, cave, skyscrapers), the gold
+Arabic cards. Inconsistent, not same: 5+ cover text styles. One off-brand tile (the CareMasjid app promo, row 2). LOOKS-LOG already
+says the white-beard buzurg is overused. No data yet on whether this costs follows: need Insights "Profile visits" + "Follows".
