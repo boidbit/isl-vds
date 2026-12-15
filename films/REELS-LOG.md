@@ -62,13 +62,17 @@ What it shows (read 2026-12-15, n = 18 reels, one account):
 3. **Shares are the engine, but one reel breaks it:** share rate >= 3.5% on 3 reels; two went huge (402K, 87K), "Imam der
    se aaye" (5.0%, skip 25%) stayed at 2.7K. Shares ~= likes there (134 vs 139): a "use it in an argument" reel. Open
    question: why no reach (retention curve? first-hour batch? posted the day before the hits?).
-4. **Send-CTA: no usable experiment yet.** Owner, 2026-12-15: "baaki sab me CTA tha" (every reel except
-   kabhi-khaali, which he cut at upload). So "Imam der se aaye" (5.0%) HAD the CTA, and the earlier reading "5% without a
-   CTA" was wrong. Open: the 10 reels of 29 Nov-6 Dec (their film.json has no `endings`); if they had a CTA too, CTA is
-   a constant and nothing can be said about it until kabhi-khaali's numbers (the first reel without one).
-   Share % of the reels with the CTA: 0.2% to 5.7% (a 25x spread), so the story, not the CTA, moves the number.
-5. **Follows come from the hits, not from "follow karein":** 442 + 247 follows on the two hits (0.11% / 0.28% of views);
-   the 16 other reels with or without the ask: 0-9 follows each.
+4. **Send-CTA before/after (owner confirmed 2026-12-15: the first 10 reels, 29 Nov-6 Dec, had NO CTA; it was added from 7 Dec;
+   every reel from 7 Dec had it except kabhi-khaali).** Share % of views: without CTA n=10, median 0.09% (pooled 0.54%,
+   only 1 of 10 reached 1%); with CTA n=8, median 1.4% (4 of 8 reached 1%). Exact permutation test on the share rates: one-sided
+   p = 0.003 (reaching >= 1%: Fisher p = 0.09). Only the small reels (<= 2.7K views, same scale): 0.09% (n=9) vs 1.2% (n=4).
+   **Not proof of the CTA:** 7 Dec also brought the IG-specific caption + 5 hashtags, and the story choice moved on; "Aadhi
+   raat" (CTA, 0.4%) and "Sui ki nok" (CTA, 0.23%) look like the old reels. My read: the CTA is a plausible helper (~60-65%,
+   below the 80% bar). kabhi-khaali (no CTA, first line cut) is the first clean data point since.
+5. **Follows come from the hits, not from the ask alone:** 442 + 247 follows on the two hits (0.11% / 0.28% of views); the
+   16 other reels got 0-9 follows each. Follow % of views: 0.07% before the ask existed (n=10, 20 follows), 0.13% after
+   (the 6 smaller CTA reels, 24 follows). Same direction as the share numbers, tiny counts, same confounds. The earlier
+   line "follows 0.1-0.3% with or without the ask" was wrong; CLAUDE.md rule 4 (no "follow karein" in the voice) is under review.
 6. Pending films that open on a place, not a person (check frame 0 against the new gate BEFORE render): `raat-ko-suraj-kahan`
    (sun going down on a hill), `maa-se-zyada-meharbaan` (high shot of the camp). Live test: `kabhi-khaali-na-hone-wala-haath`
    (first line "Aasmaan aur zameen bane...") was posted 15 Dec: read its skip rate after 2-3 h and log it.

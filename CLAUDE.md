@@ -41,7 +41,7 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Two videos per film: `film-<id>` (Urdu/Hindi channel) and `film-<id>-en` (English channel).
 - **6 accounts (owner, 2026-12-07):** YouTube / Instagram / Facebook × ur / en. `film.json` `endings` = 3 story-specific
   last lines (YT subscribe, IG send to a friend, FB share with family), voiced in the same call, **ONE ask each, ~2-2.5 s, never
-  "follow karein" in the voice (owner, 2026-12-15: follows ran 0.1-0.3% of views with or without it); the follow line lives in the caption**; render makes
+  "follow karein" in the voice (owner, 2026-12-15; UNDER REVIEW: follows were 0.07% of views before the ask existed and 0.13% after, small counts and confounded, `films/REELS-LOG.md` finding 5); the follow line lives in the caption**; render makes
   `-ig` / `-fb` mp4s by re-rendering only the ending; `publish.instagram|facebook.{ur,en}` with 5 hashtags each. Ask
   "short ya lamba?" with the style question. Details: skill `new-film` 3b2.
 - **Captions (owner, 2026-12-04, replaces the 2026-11-29 "no Urdu subtitles" rule):** both videos may carry the bold
