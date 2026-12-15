@@ -1,0 +1,287 @@
+{
+  "id": "daaku-jo-deewar-par-ruk-gaya",
+  "title": "Daaku jo Deewar par Ruk Gaya",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith",
+      "Quran 57:16 https://quran.com/57/16"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic: deep, heavy, gripping voice, natural unhurried pace; a hushed suspense at night on the wall, a soft awed whisper when someone inside is reciting, tense and quick when he quotes the frightened travellers (low, afraid), a slow held breath before the name at the end. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic: deep, heavy, gripping voice, natural unhurried pace; a hushed suspense at night on the wall, a soft awed whisper when someone inside is reciting, tense and quick when he quotes the frightened travellers (low, afraid), a slow held breath before the name at the end. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "fuzail": {
+        "voice": "Orus",
+        "style": "Hindi-Urdu speaking a hard, rough highway robber in his thirties whose heart has just broken: low, hoarse, trembling; first a stunned whisper of surrender, then shame and disbelief, then a broken, tearful prayer of repentance. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking a hard, rough highway robber in his thirties whose heart has just broken: low, hoarse, trembling; first a stunned whisper of surrender, then shame and disbelief, then a broken, tearful prayer of repentance. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.1
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "",
+      "en": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Tauba ki aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "तौबा की ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more stories of tauba."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Us dost ko bhejiye jo sochta hai, der ho gayi.",
+      "voiceText": "उस दोस्त को भेजिए जो सोचता है, देर हो गई।",
+      "en": {
+        "text": "Send this to a friend who thinks it's too late."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath ye kahani share karein.",
+      "voiceText": "घर वालों के साथ ये कहानी शेयर करें।",
+      "en": {
+        "text": "Share this story with your family."
+      },
+      "style": "warm"
+    }
+  },
+  "scenes": [
+    {
+      "id": "deewar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ye raaste ka sabse khatarnaak daaku tha… aaj raat woh gunah ke liye ek deewar par chadh raha tha.",
+          "voiceText": "ये रास्ते का सबसे ख़तरनाक डाकू था… आज रात वो गुनाह के लिए एक दीवार पर चढ़ रहा था।",
+          "en": {
+            "text": "He was the most feared bandit on the road… and tonight he was climbing a wall, to sin."
+          },
+          "style": "hushed suspense, gripping"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Andar koi Quran padh raha tha.",
+          "voiceText": "अंदर कोई क़ुरान पढ़ रहा था।",
+          "en": {
+            "text": "Inside, someone was reciting the Quran."
+          },
+          "style": "a soft awed whisper"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Kya imaan walon ka waqt nahi aaya… ki unke dil Allah ki yaad se jhuk jaayein?",
+          "en": {
+            "text": "Has the time not come for the believers… that their hearts humble at the remembrance of Allah?"
+          },
+          "tilawat": {
+            "ref": "57:16",
+            "reciter": "ar.alafasy",
+            "arabic": "أَلَمۡ يَأۡنِ لِلَّذِينَ ءَامَنُوٓاْ أَن تَخۡشَعَ قُلُوبُهُمۡ لِذِكۡرِ ٱللَّهِ"
+          }
+        },
+        {
+          "speaker": "fuzail",
+          "text": "Haan, mere Rab… waqt aa gaya.",
+          "voiceText": "हाँ, मेरे रब… वक़्त आ गया।",
+          "en": {
+            "text": "Yes, my Lord… the time has come."
+          },
+          "style": "a stunned, trembling whisper of surrender"
+        }
+      ]
+    },
+    {
+      "id": "khandar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh laut kar ek khandar mein ruka. Wahan musafir keh rahe the:",
+          "voiceText": "वो लौट कर एक खंडहर में रुका। वहाँ मुसाफ़िर कह रहे थे:",
+          "en": {
+            "text": "He turned back and stopped at a ruin. Travellers there were saying:"
+          },
+          "style": "calm storytelling, then tense"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Subah tak ruko… raaste mein Fuzail hai!",
+          "voiceText": "सुबह तक रुको… रास्ते में फ़ुज़ैल है!",
+          "en": {
+            "text": "Wait till morning… Fuzail is on the road!"
+          },
+          "style": "the frightened travellers quoted, low and afraid"
+        },
+        {
+          "speaker": "fuzail",
+          "text": "Main raat bhar gunah karta hoon… aur Musalmaan mujhse dar rahe hain?",
+          "voiceText": "मैं रात भर गुनाह करता हूँ… और मुसलमान मुझसे डर रहे हैं?",
+          "en": {
+            "text": "I chase sin all night… and Muslims are hiding in fear of me?"
+          },
+          "style": "shame and disbelief, hoarse"
+        }
+      ]
+    },
+    {
+      "id": "tauba",
+      "lines": [
+        {
+          "speaker": "fuzail",
+          "text": "Ya Allah, maine tauba ki… ab tere Ghar ke paas rahunga.",
+          "voiceText": "या अल्लाह, मैंने तौबा की… अब तेरे घर के पास रहूँगा।",
+          "en": {
+            "text": "O Allah, I repent… I will live beside Your House."
+          },
+          "style": "a broken, tearful prayer"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Wahi daaku… Fuzail bin Iyaz bana.",
+          "voiceText": "वही डाकू… फ़ुज़ैल बिन इयाज़ बना।",
+          "en": {
+            "text": "That bandit… became Fuzail bin Iyaz."
+          },
+          "style": "a slow held breath before the name, awe"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Sabse khatarnaak daaku… ek ayat sun kar deewar par ruk gaya 🌙",
+      "alts": [
+        "Gunah ke liye deewar par chadha tha… andar se Quran ki awaaz aayi",
+        "Poora kaafila is daaku se darta tha… phir ek raat sab badal gaya"
+      ],
+      "description": "Raat ko ek daaku gunah ke liye deewar par chadh raha tha. Andar koi Quran padh raha tha… aur ek ayat ne use wahin rok diya.\n\n📖 Riwayat: Imam Dhahabi, Siyar A'lam an-Nubala 8/423 (Fuzail bin Iyaz ki tauba; yeh Hadith nahi, buzurgon ki riwayat hai) · Quran 57:16: Kya imaan walon ka waqt nahi aaya ki unke dil Allah ki yaad se jhuk jaayein? https://quran.com/57/16\n🎙️ Tilawat: Mishary Rashid Alafasy\n🎨 Jagah aur log tasawwur (imagination) par mabni hain.\n\n🔔 Tauba ki aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Tauba",
+        "#FuzailBinIyaz",
+        "#QuranVerses",
+        "#IslamicShorts",
+        "#UrduStories",
+        "#Repentance",
+        "#AllahKiRehmat",
+        "#Awliya"
+      ]
+    },
+    "en": {
+      "title": "The most feared bandit… stopped on a wall by one verse 🌙",
+      "alts": [
+        "He climbed a wall to sin… then he heard the Quran",
+        "A whole caravan feared him… then one night changed everything"
+      ],
+      "description": "At night a bandit was climbing a wall to sin. Inside, someone was reciting the Quran… and one verse stopped him right there.\n\n📖 Source: Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (the repentance of Fudayl bin Iyad; a report about the pious, not a Hadith) · Quran 57:16: Has the time not come for the believers that their hearts humble at the remembrance of Allah? https://quran.com/57/16\n🎙️ Recitation: Mishary Rashid Alafasy\n🎨 The places and people are imagined.\n\n🔔 Subscribe for more stories of tauba.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Tawbah",
+        "#Repentance",
+        "#QuranVerses",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#FudaylIbnIyad",
+        "#NeverTooLate",
+        "#AllahsMercy"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Daaku jo deewar par ruk gaya 🌙",
+        "alts": [],
+        "description": "Gunah ke liye deewar par chadha tha… ek ayat ne rok diya.\n\n📩 Us dost ko bhejiye jo sochta hai, der ho gayi.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
+        "hashtags": [
+          "#IslamicReels",
+          "#Tauba",
+          "#UrduReels",
+          "#QuranReels",
+          "#FuzailBinIyaz"
+        ]
+      },
+      "en": {
+        "title": "The bandit who stopped on the wall 🌙",
+        "alts": [],
+        "description": "He climbed a wall to sin… one verse stopped him.\n\n📩 Send this to a friend who thinks it's too late.\n➕ Follow for more stories like this.\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
+        "hashtags": [
+          "#IslamicReels",
+          "#Tawbah",
+          "#MuslimReels",
+          "#QuranReels",
+          "#NeverTooLate"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek daaku ki tauba… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Poora kaafila jis daaku se darta tha… ek ayat ne uski zindagi badal di.\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Tauba",
+          "#Allah",
+          "#QuranKiAyat"
+        ]
+      },
+      "en": {
+        "title": "A bandit's repentance… share it with your family",
+        "alts": [],
+        "description": "A whole caravan feared him… one verse changed his life.\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Repentance",
+          "#Allah",
+          "#QuranVerses"
+        ]
+      }
+    }
+  }
+}

@@ -306,6 +306,16 @@
    }
   },
   {
+   "slug": "daaku-jo-deewar-par-ruk-gaya",
+   "title": "Daaku jo Deewar par Ruk Gaya (tauba of Fuzail bin Iyaz) — v3 (50 s cut), 2026-12-15",
+   "first_line": "Daaku jo Deewar par Ruk Gaya (tauba of Fuzail bin Iyaz) — v3 (50 s cut), 2026-12-15",
+   "refs": [],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [],
+   "release": null
+  },
+  {
    "slug": "daakuon-ke-saamne-bachcha",
    "title": "Daakuon Ke Saamne Bachcha",
    "first_line": "Daakuon Ke Saamne Bachcha (waqia: Bahjat-ul-Asrar; sabaq: Sahih al-Bukhari 6094)",
@@ -1553,6 +1563,21 @@
     "sfx/49210526623",
     "sfx/49457439728",
     "voice-test/natural-awaaz"
+   ],
+   "release": null
+  },
+  {
+   "slug": "mere-paas-kuch-nahi",
+   "title": "Mere paas kuch nahi, sirf mohabbat",
+   "first_line": "Mere paas kuch nahi, sirf mohabbat",
+   "refs": [
+    "Bukhari 3688",
+    "Muslim 2639"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/zealous-bohr-4ah2jo"
    ],
    "release": null
   },
