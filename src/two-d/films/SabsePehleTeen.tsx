@@ -846,7 +846,7 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => {
   useAmiriQuran();
   return (
     <AbsoluteFill style={{ background: "#171230" }}>
-      <HadithCard c={CARDS[3]} lang={lang} k={1} t={2} sweep={1} source={CARDS[3].source} arSize={104} trSize={76} />
+      <HadithCard c={CARDS[3]} lang={lang} k={1} t={2} sweep={1} source={CARDS[3].source} arSize={92} trSize={76} />
     </AbsoluteFill>
   );
 };

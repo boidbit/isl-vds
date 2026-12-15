@@ -684,7 +684,7 @@ export const Haveli: React.FC<{ t: number; open?: number }> = ({ t, open = 1 }) 
       {/* the warm lit court inside the gate */}
       <mesh position={[g[0], 3.15, g[2] - 0.82]}>
         <planeGeometry args={[3.2, 4.8]} />
-        <meshStandardMaterial color="#c88a4e" emissive="#7a4420" emissiveIntensity={1} roughness={0.9} />
+        <meshStandardMaterial color="#8a5a32" emissive="#3a200e" emissiveIntensity={1} roughness={0.9} />
       </mesh>
       {/* three steps up to the gate */}
       {[0, 1, 2].map((k) => (
