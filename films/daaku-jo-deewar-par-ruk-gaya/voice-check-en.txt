@@ -6,42 +6,20 @@ OK  deewar#3             100%  script: Yes, my Lord… the time has come.
                          heard:  Yes, my lord. The time has come.
 OK  khandar#0             98%  script: He turned back to a ruin. Travellers there said:
                          heard:  He turned back to a ruin. Travelers there said.
-OK  khandar#1             92%  script: Wait till morning… Fuzail is on the road!
-                         heard:  Wait till morning, for Xyle is on the road.
+OK  khandar#1             95%  script: Wait till morning… Fuzail is on the road!
+                         heard:  Wait till morning, Fusile is on the road.
 OK  khandar#2            100%  script: I chase sin all night… and Muslims are hiding in fear of me?
                          heard:  I chase sin all night, and Muslims are hiding in fear of me?
-BAD tauba#0               54%  script: O Allah, I repent… I will live beside Your House.
-                         heard:  Oh Allah, I repent.
-                         !! missing at end: 'wlllvbsdrhs'
-                         !! does not match the script (54%)
-BAD tauba#1               41%  script: That bandit… became Fuzail bin Iyaz.
-                         heard:  I will live beside your house, that bandit.
-                         !! extra at start: 'wlllvbsdrhs'
-                         !! missing at end: 'bcmfzlbnz'
-                         !! does not match the script (41%)
-BAD outro-youtube#0       15%  script: Subscribe for more stories of tauba.
-                         heard:  became Fusail bin Iyaz.
-                         !! does not match the script (15%)
-BAD outro-instagram#0     43%  script: Send this to a friend who thinks it's too late.
-                         heard:  Subscribe for more stories of Taube. Send this to a friend.
-                         !! extra at start: 'sbscrbfrmrstrsftb'
-                         !! missing at end: 'whthnkststlt'
-                         !! does not match the script (43%)
-BAD outro-facebook#0      73%  script: Share this story with your family.
-                         heard:  who thinks it's too late. Share this story with your family.
-                         !! extra at start: 'whthnkststlt'
-                         !! does not match the script (73%)
+OK  tauba#0               97%  script: O Allah, I repent… I will live beside Your House.
+                         heard:  Oh Allah, I repent. I will live beside your house.
+OK  tauba#1               94%  script: That bandit… became Fuzail bin Iyaz.
+                         heard:  That bandit became Fusail bin Iyaz.
+OK  outro-youtube#0      100%  script: Subscribe for more stories of tauba.
+                         heard:  Subscribe for more stories of Taube.
+OK  outro-instagram#0    100%  script: Send this to a friend who thinks it's too late.
+                         heard:  Send this to a friend who thinks it's too late.
+OK  outro-facebook#0     100%  script: Share this story with your family.
+                         heard:  Share this story with your family.
 
 salawat: script 0x, heard 0x
-RESULT: 11 problem(s):
-  tauba#0: missing at end: 'wlllvbsdrhs'
-  tauba#0: does not match the script (54%)
-  tauba#1: extra at start: 'wlllvbsdrhs'
-  tauba#1: missing at end: 'bcmfzlbnz'
-  tauba#1: does not match the script (41%)
-  outro-youtube#0: does not match the script (15%)
-  outro-instagram#0: extra at start: 'sbscrbfrmrstrsftb'
-  outro-instagram#0: missing at end: 'whthnkststlt'
-  outro-instagram#0: does not match the script (43%)
-  outro-facebook#0: extra at start: 'whthnkststlt'
-  outro-facebook#0: does not match the script (73%)
+RESULT: OK, every clip says exactly its line

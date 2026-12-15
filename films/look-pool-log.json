@@ -53,6 +53,36 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "daaku-jo-deewar-par-ruk-gaya",
+   "date": "2026-12-15",
+   "picks": [
+    {
+     "id": "pardesi",
+     "palette": 0,
+     "seed": 8301,
+     "role": "lead"
+    },
+    {
+     "id": "naujawan",
+     "palette": 0,
+     "seed": 8302,
+     "role": "side"
+    },
+    {
+     "id": "nani",
+     "palette": 0,
+     "seed": 8303,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 0,
+     "seed": 8304,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
