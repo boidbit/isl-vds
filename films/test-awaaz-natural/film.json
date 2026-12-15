@@ -1,0 +1,193 @@
+{
+ "id": "test-awaaz-natural",
+ "title": "Test: natural awaaz (not a film)",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "fitVoice": true,
+ "source": {
+  "references": [
+   "Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563",
+   "Sahih al-Bukhari 6406 https://sunnah.com/bukhari:6406"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "AUDIO PROFILE: an old dastango (storyteller) from Lucknow; deep, heavy chest voice; he is sitting close to one listener at night and telling a true story he loves. SCENE: a quiet room with one lamp; no audience, no microphone, no performance. DIRECTOR'S NOTES. Style: a real person talking, not reading a script: warm and low, a little rough at the edges, the breath audible before a longer thought, words that lean forward or trail off the way real speech does; no announcer polish, no sing-song rise and fall on every sentence. Pacing: conversational and moving forward, quicker through the plain facts and slowing only on the one word in each line that matters; the pauses differ in length, never the same gap twice. Accent: Hindustani Urdu as spoken in Lucknow and old Delhi, not news-reader Hindi. The words in square brackets are acting directions and are never spoken; a <long pause> tag is a silent pause. Speak the transcript exactly, word for word, nothing added."
+   }
+  }
+ },
+ "assets": [],
+ "captionColor": "#ffd25a",
+ "thumbnail": {
+  "at": 0,
+  "text": {
+   "ur": "Sabse bhaari… wazan zero?",
+   "en": "The heaviest… weighed nothing?"
+  },
+  "zoom": 1.2,
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ "languages": [
+  "ur"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "captionWords": 2,
+ "transitions": "none",
+ "handheld": 0.12,
+ "scenes": [
+  {
+   "id": "s1-bojh",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Hamid din bhar sau kilo ki boriyan uthata hai.",
+     "voiceText": "हामिद दिन भर सौ किलो की बोरियाँ उठाता है।",
+     "en": {
+      "text": "Hamid lifts hundred-kilo sacks all day."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Par jo sabse bhaari nikli… uska wazan kuch nahi tha.",
+     "voiceText": "[softly] पर जो सबसे भारी निकली… उसका वज़न कुछ नहीं था।",
+     "en": {
+      "text": "But the heaviest thing he carried… weighed nothing."
+     },
+     "pauseAfter": 0.1
+    }
+   ]
+  },
+  {
+   "id": "s2-masjid",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Masjid mein log ghanton zikr karte hain.",
+     "voiceText": "मस्जिद में लोग घंटों ज़िक्र करते हैं।",
+     "en": {
+      "text": "People sit in dhikr for hours."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Hamid ke paas waqt nahi.",
+     "voiceText": "हामिद के पास वक़्त नहीं।",
+     "en": {
+      "text": "Hamid has no time."
+     }
+    },
+    {
+     "speaker": "narrator",
+     "text": "Bas bori uthate waqt… uske honth hilte hain.",
+     "voiceText": "बस बोरी उठाते वक़्त… [whispers] उसके होंठ हिलते हैं।",
+     "en": {
+      "text": "Only, as he lifts each sack… his lips move."
+     },
+     "pauseAfter": 0.1
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "ur": {
+   "title": "100 kilo ki boriyan uthata hai… par sabse bhaari kya nikla? ⚖️",
+   "alts": [
+    "Mandi ka hammal aur do halke kalime | aakhir tak dekhiye",
+    "Jiska wazan kuch nahi… woh tarazu mein sabse bhaari"
+   ],
+   "description": "Hamid din bhar mandi mein boriyan uthata hai. Masjid mein baithne ka waqt nahi. Par har bori uthate waqt uske honth hilte hain… kya kehta hai?\n\n💬 Aur aap… aaj kitni baar kahenge?\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563 · Sahih al-Bukhari 6406 https://sunnah.com/bukhari:6406 · Rasoolullah ﷺ ne farmaya: do kalime Rahman ko pyare hain, zubaan par halke hain aur tarazu mein bhaari: SubhanAllahi wa bihamdihi, SubhanAllahil Azeem.\n🎨 Hamid aur mandi ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi aur kahaniyon ke liye subscribe karein.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Zikr",
+    "#SubhanAllah",
+    "#SahihBukhari",
+    "#UrduStories",
+    "#IslamicShorts",
+    "#Tasbeeh",
+    "#Mizan"
+   ]
+  },
+  "en": {
+   "title": "He lifts 100-kilo sacks… but what was the heaviest? ⚖️",
+   "alts": [
+    "A market porter and two light phrases | watch till the end",
+    "It weighs nothing… yet it is the heaviest on the scale"
+   ],
+   "description": "Hamid carries sacks in the grain market all day. He has no time to sit in the masjid. But with every sack, his lips move… what is he saying?\n\n💬 And you… how many times today?\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563 · Sahih al-Bukhari 6406 https://sunnah.com/bukhari:6406 · The Prophet ﷺ said: two phrases are beloved to the Most Merciful, light on the tongue and heavy on the scale: SubhanAllahi wa bihamdihi, SubhanAllahil Azeem.\n🎨 Hamid and the market are an example (imagination); the words of the Hadith are real.\n\n🔔 Subscribe for more stories like this.",
+   "hashtags": [
+    "#Shorts",
+    "#IslamicStories",
+    "#Hadith",
+    "#Dhikr",
+    "#SubhanAllah",
+    "#SahihBukhari",
+    "#IslamicShorts",
+    "#MuslimStories",
+    "#Tasbeeh",
+    "#Mizan"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "Sabse bhaari cheez… wazan zero? ⚖️",
+    "description": "100 kilo ki boriyan uthata hai… par sabse bhaari cheez ka wazan kuch nahi tha ⚖️\n\nJo dost kehta hai 'waqt nahi', use ye reel bhejiye.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
+    "hashtags": [
+     "#IslamicReels",
+     "#Hadith",
+     "#Zikr",
+     "#SubhanAllah",
+     "#ReelsIndia"
+    ]
+   },
+   "en": {
+    "title": "The heaviest thing… weighed nothing? ⚖️",
+    "description": "He lifts 100-kilo sacks… but the heaviest thing he carried weighed nothing ⚖️\n\nSend this to the friend who says 'I have no time.'\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
+    "hashtags": [
+     "#IslamicReels",
+     "#Hadith",
+     "#Dhikr",
+     "#SubhanAllah",
+     "#MuslimReels"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "Do halke kalime, tarazu mein bhaari ⚖️",
+    "description": "Mandi ka hammal, masjid ka waqt nahi… par uske honth hilte rehte hain.\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
+    "hashtags": [
+     "#IslamicStories",
+     "#Hadith",
+     "#Zikr",
+     "#FamilyReminder",
+     "#SahihBukhari"
+    ]
+   },
+   "en": {
+    "title": "Two light phrases, heavy on the scale ⚖️",
+    "description": "A market porter with no time for the masjid… but his lips keep moving.\n\nShare this with your family.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
+    "hashtags": [
+     "#IslamicStories",
+     "#Hadith",
+     "#Dhikr",
+     "#FamilyReminder",
+     "#SahihBukhari"
+    ]
+   }
+  }
+ }
+}
