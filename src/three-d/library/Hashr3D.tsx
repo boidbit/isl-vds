@@ -24,7 +24,7 @@ const H = (i: number, k = 0) => hash2(i * 1.37 + k * 7.13, k * 3.31 + i * 0.71);
 export const HASHR_LIGHT: Light = { top: "#8e98a8", mid: "#cfd4da", low: "#eeece6", sun: [0.15, 1, 0.25], sunCol: "#eef0f4", sunI: 1.6, amb: "#dde2ea", ambI: 1.25, fog: "#dcdfe3", near: 18, far: 170, stars: 0 };
 export const BATTLE_GOLD: Light = { top: "#4a6aa8", mid: "#e6b07a", low: "#ffd8a6", sun: [-0.75, 0.32, 0.55], sunCol: "#ffcc8a", sunI: 2.8, amb: "#d8b08e", ambI: 0.9, fog: "#e8c49a", near: 30, far: 320, stars: 0 };
 export const BATTLE_DUST: Light = { top: "#6a6458", mid: "#b8a283", low: "#d8c09a", sun: [-0.5, 0.45, 0.6], sunCol: "#ffe2b8", sunI: 2.2, amb: "#b8a48a", ambI: 0.95, fog: "#c8b08c", near: 10, far: 150, stars: 0 };
-export const YARD_NIGHT: Light = { top: "#04060e", mid: "#0c1224", low: "#1a1e30", sun: [0.4, 0.7, -0.5], sunCol: "#8ea0d8", sunI: 0.35, amb: "#2a3050", ambI: 0.35, fog: "#0a0e1a", near: 8, far: 60, stars: 1 };
+export const YARD_NIGHT: Light = { top: "#050814", mid: "#101a34", low: "#26304a", sun: [0.4, 0.7, -0.5], sunCol: "#a6b8ec", sunI: 0.95, amb: "#4a5680", ambI: 0.95, fog: "#0a0e1a", near: 8, far: 60, stars: 1 };
 export const MASJID_LIGHT: Light = { top: "#2a2218", mid: "#5a4630", low: "#7a6040", sun: [-0.6, 0.55, 0.4], sunCol: "#ffe0b0", sunI: 1.5, amb: "#b09070", ambI: 0.85, fog: "#3a2c1e", near: 14, far: 60, stars: 0 };
 export const HAVELI_LIGHT: Light = { top: "#3e5a96", mid: "#e2a670", low: "#ffd29a", sun: [-0.8, 0.38, 0.45], sunCol: "#ffc27a", sunI: 2.7, amb: "#caa088", ambI: 0.9, fog: "#d8a87e", near: 25, far: 200, stars: 0 };
 
@@ -244,6 +244,8 @@ export const KneelingRings: React.FC<{ t: number; rows?: number; skip?: (x: numb
   );
 };
 
+/** The aisle the men walk to the centre along +z, and the place the second man rises from: no kneeling bodies there. */
+const AISLE = (x: number, z: number) => (Math.abs(x) < 1.5 && z > 0) || Math.hypot(x - HASHR.RISE[0], z - HASHR.RISE[2]) < 1.1;
 /** The silver-white plain: ground, mist banks, the kneeling rings and (optional) the dark rising far away. */
 export const HashrPlain: React.FC<{ t: number; dark?: number; darkDir?: V3; rings?: boolean; mist?: number }> = ({ t, dark = 0, darkDir = HASHR.DARK_DIR, rings = true, mist = 1 }) => {
   const ground = useMemo(() => dustTex("#d6d6d2", "#8a8c90", "#ffffff", 3, 60), []);
@@ -268,7 +270,7 @@ export const HashrPlain: React.FC<{ t: number; dark?: number; darkDir?: V3; ring
           </mesh>
         );
       })}
-      {rings && <KneelingRings t={t} />}
+      {rings && <KneelingRings t={t} skip={AISLE} />}
       {/* the dark: a wall of black rising from the far horizon on one side (no fire, no flames) */}
       {dark > 0.001 && (
         <group position={[dx * 70, 0, dz * 70]} rotation={[0, Math.atan2(dx, dz), 0]}>
@@ -429,7 +431,7 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
     });
     return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 });
   }, []);
-  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a4a2a", roughness: 0.85 }), []);
+  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c07a4a", roughness: 0.8, side: THREE.DoubleSide }), []);
   const palm = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2a1a", roughness: 0.95 }), []);
   const frond = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1e2a18", roughness: 0.9, side: THREE.DoubleSide }), []);
   // the lamp breathes; on each sob (flicker 0..1 pulse) it dips
@@ -453,9 +455,9 @@ export const MadinahYard: React.FC<{ t: number; tremble?: number; flicker?: numb
       <mesh material={wall} position={[4.4, 1.6, -2.4]} receiveShadow castShadow>
         <boxGeometry args={[0.5, 3.2, 3.6]} />
       </mesh>
-      {/* a wall ledge for the lamp */}
-      <mesh material={wall} position={[YARD.LAMP[0], YARD.LAMP[1] - 0.06, YARD.LAMP[2] - 1.2]} castShadow receiveShadow>
-        <boxGeometry args={[0.7, 0.12, 2.6]} />
+      {/* a low mud stand for the lamp */}
+      <mesh material={wall} position={[YARD.LAMP[0], (YARD.LAMP[1] - 0.04) / 2, YARD.LAMP[2]]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.2, 0.26, YARD.LAMP[1] - 0.04, 12]} />
       </mesh>
       {/* the date palm in the corner */}
       <mesh material={palm} position={[3.2, 3.2, -3.4]} rotation={[0, 0, -0.06]} castShadow>

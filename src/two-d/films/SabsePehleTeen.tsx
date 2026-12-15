@@ -193,7 +193,7 @@ const Pouch: React.FC = () => (
 type Place = "field" | "plain" | "yard" | "masjid" | "haveli";
 type Seg = { a: number; b: number; place: Place; s0: Shot; s1: Shot; light?: Light; grey?: number; focus?: V3; range?: number; slow?: number; track?: (f: number) => Shot };
 /** The charge: where he is (s2 warm, s3 grey slow replay). */
-const chargeZ = (f: number) => (f >= T.bahadur - 6 && f < B("s3-jhooth-1") ? lerp(4.0, -1.0, ck(f, T.bahadur - 6, B("s3-jhooth-1"))) : lerp(6, -5.6, ck(f, T.kahega1, T.shaheed2 - 12)));
+const chargeZ = (f: number) => (f >= T.bahadur - 6 && f < T.hukm ? lerp(4.0, -1.0, ck(f, T.bahadur - 6, B("s3-jhooth-1"))) : lerp(6, -5.6, ck(f, T.kahega1, T.shaheed2 - 12)));
 const P0: V3 = [0, 0, 0];
 const SEGS: Seg[] = [
   // s1: the lone soldier in the dust of battle, sword lowered; slow push from behind his shoulder
@@ -205,17 +205,17 @@ const SEGS: Seg[] = [
   // s2: flashback, warm gold: the young soldier, strong, sword raised with his men (his blessings)
   { a: T.nemat, b: T.maan, place: "field", light: BATTLE_GOLD, s0: sh([3.4, 0.7, 4.0], [0, 1.6, 0], 40), s1: sh([2.2, 0.5, 3.0], [0, 1.9, 0], 44), focus: [0, 1.5, 0], range: 3 },
   // ... "aur woh sab maan lega": back on the plain, his head bows (side, low)
-  { a: T.maan, b: T.pooch, place: "plain", s0: sh([3.2, 1.2, 3.4], [0, 1.4, 0], 38), s1: sh([2.8, 1.1, 2.8], [0, 1.4, 0], 34), focus: [0, 1.4, 0], range: 2.5 },
+  { a: T.maan, b: T.pooch, place: "plain", s0: sh([4.0, 1.2, 4.2], [0, 1.2, 0], 38), s1: sh([3.6, 1.1, 3.7], [0, 1.2, 0], 36), focus: [0, 1.4, 0], range: 2.5 },
   // ... "Poochha jaayega": wide from high behind him, alone in the centre
   { a: T.pooch, b: T.kahega1, place: "plain", s0: sh([0, 9, 18], [0, 0.8, 0], 40), s1: sh([0, 7, 14], [0, 0.8, 0], 40), focus: [0, 1, 0], range: 10 },
   // ... "Tere liye lada…": the charge, warm, tracking beside him
-  { a: T.kahega1, b: T.shaheed2 - 12, place: "field", light: mixLight(BATTLE_GOLD, BATTLE_DUST, 0.6), s0: sh([3.6, 1.2, 7], [0, 1.4, 2], 44), s1: sh([3.6, 1.2, -1.5], [0, 1.4, -6], 44), focus: [0, 1.4, 0], range: 4, track: (f) => sh([3.4, 1.25, chargeZ(f) + 1.4], [0, 1.4, chargeZ(f) - 2.6], 44) },
+  { a: T.kahega1, b: T.shaheed2 - 12, place: "field", light: mixLight(BATTLE_GOLD, BATTLE_DUST, 0.6), s0: sh([3.6, 1.2, 7], [0, 1.4, 2], 44), s1: sh([3.6, 1.2, -1.5], [0, 1.4, -6], 44), focus: [0, 1.4, 0], range: 4, track: (f) => sh([3.6, 1.3, chargeZ(f) + 0.9], [0, 1.25, chargeZ(f) - 0.5], 44) },
   // ... "shaheed ho gaya": low, slow motion, he falls
-  { a: T.shaheed2 - 12, b: B("s2-nematein"), place: "field", light: BATTLE_DUST, s0: sh([2.6, 0.5, -2.6], [0, 0.9, -5.6], 42), s1: sh([2.3, 0.4, -3.2], [0, 0.6, -5.8], 40), focus: [0, 0.8, -5.6], range: 2, slow: 0.35 },
+  { a: T.shaheed2 - 12, b: B("s2-nematein"), place: "field", light: BATTLE_DUST, s0: sh([3.6, 0.7, -2.2], [0, 0.8, -5.6], 42), s1: sh([3.3, 0.6, -2.8], [0, 0.5, -5.8], 40), focus: [0, 0.8, -5.6], range: 2, slow: 0.35 },
   // s3: "Allah farmayega": the plain, slow push towards him from behind (the gold card covers "Jhooth!")
   { a: A("s3-jhooth-1"), b: T.bahadur - 6, place: "plain", grey: 0.4, s0: sh([0, 2.0, 9], [0, 1.4, 0], 40), s1: sh([0, 1.7, 5], [0, 1.4, 0], 40), focus: [0, 1.4, 0], range: 4 },
   // ... "kitna bahadur hai… aur kaha gaya": the charge again, drained, from just behind his head: his eyes on the hill
-  { a: T.bahadur - 6, b: B("s3-jhooth-1"), place: "field", light: BATTLE_DUST, grey: 1, s0: sh([0.65, 2.1, 5.6], [-14, 3.6, -24], 46), s1: sh([0.65, 2.1, 0.6], [-16, 3.6, -26], 42), focus: [-16, 3.4, -26], range: 6, slow: 0.4, track: (f) => sh([0.65, 2.1, chargeZ(f) + 1.6], [lerp(-14, -16, ck(f, T.bahadur - 6, B("s3-jhooth-1"))), 3.6, -25], 44) },
+  { a: T.bahadur - 6, b: B("s3-jhooth-1"), place: "field", light: BATTLE_DUST, grey: 1, s0: sh([0.65, 2.1, 5.6], [-14, 3.6, -24], 46), s1: sh([0.65, 2.1, 0.6], [-16, 3.6, -26], 42), focus: [-16, 3.4, -26], range: 6, slow: 0.4, track: (f) => sh([0.9, 1.85, chargeZ(f) + 2.4], [-13, 2.4, -25], 44) },
   // s4: "Hukm hoga…": low wide on the plain; he falls onto his face and slides into the rising dark
   { a: T.hukm, b: T.pehla, place: "plain", grey: 0.3, s0: sh([5.5, 1.1, 5.5], [0, 0.6, 0], 40), s1: sh([4.2, 1.0, 3.6], [1.2, 0.5, -8], 44), focus: [0, 0.6, -2], range: 8 },
   // ... "Ye pehla tha. Doosra…": the empty centre, then a man rises from the first ring, seen from behind
@@ -223,33 +223,34 @@ const SEGS: Seg[] = [
   { a: T.doosra, b: B("s4-ghaseet-1"), place: "plain", s0: sh([2.4, 1.0, 13.2], [1.2, 1.4, 6.0], 40), s1: sh([2.1, 1.6, 12.4], [0.8, 1.5, 4.0], 38), focus: add(HASHR.RISE, [0, 1.4, 0]), range: 2.4 },
   // s5: Madinah at night: the empty courtyard, the lamp, the cup (push in to the cup on the sobs)
   { a: T.yard, b: T.sob, place: "yard", light: YARD_NIGHT, s0: sh([1.4, 1.6, 3.4], [-0.4, 0.6, -2.4], 42), s1: sh([1.0, 1.1, 1.4], [-0.2, 0.4, -1.8], 40), focus: [-0.2, 0.4, -1.6], range: 2 },
-  { a: T.sob, b: T.abDoosra, place: "yard", light: YARD_NIGHT, s0: sh([0.75, 0.38, -0.45], YARD.CUP, 32), s1: sh([0.55, 0.3, -0.7], add(YARD.CUP, [0, 0.06, 0]), 28), focus: YARD.CUP, range: 0.4 },
+  { a: T.sob, b: T.abDoosra, place: "yard", light: YARD_NIGHT, s0: sh([1.1, 0.6, -0.1], add(YARD.CUP, [-0.3, 0.12, -0.3]), 36), s1: sh([0.85, 0.48, -0.4], add(YARD.CUP, [-0.2, 0.1, -0.2]), 32), focus: YARD.CUP, range: 0.4 },
   // ... "ab doosre ki baari": the plain, behind the second man walking to the centre
   { a: T.abDoosra, b: B("s5-abu-hurairah"), place: "plain", s0: sh([1.6, 1.4, 13], [0, 1.2, 2], 40), s1: sh([1.2, 1.5, 9], [0, 1.2, -1], 40), focus: [0, 1.2, 4], range: 5 },
   // s6: the halqa in the masjid: behind the students towards him; then the closed Quran on its rehal
-  { a: T.masjid, b: T.quran, place: "masjid", light: MASJID_LIGHT, s0: sh([0, 1.7, -0.6], [0, 0.9, -9.4], 44), s1: sh([0, 1.5, -2.4], [0, 0.9, -9.4], 44), focus: add(MASJID.TEACHER, [0, 1, 0]), range: 3 },
+  { a: T.masjid, b: T.quran, place: "masjid", light: MASJID_LIGHT, s0: sh([0, 1.45, -3.6], [0, 0.75, -9.2], 46), s1: sh([0, 1.3, -4.6], [0, 0.75, -9.2], 46), focus: add(MASJID.TEACHER, [0, 1, 0]), range: 3 },
   { a: T.quran, b: T.kahega2, place: "masjid", light: MASJID_LIGHT, s0: sh([0.7, 0.75, -7.1], add(MASJID.REHAL, [0, 0.36, 0]), 34), s1: sh([0.5, 0.7, -7.4], add(MASJID.REHAL, [0, 0.36, 0]), 30), focus: add(MASJID.REHAL, [0, 0.36, 0]), range: 0.6 },
   // ... "Woh kahega: Tere liye seekha…": the plain, the second man in the centre (side)
   { a: T.kahega2, b: T.aalim - 30, place: "plain", grey: 0.4, s0: sh([-3.2, 1.3, 3.0], [0, 1.4, 0], 38), s1: sh([-2.8, 1.25, 2.6], [0, 1.4, 0], 34), focus: [0, 1.4, 0], range: 2.5 },
   // ... "…aalim hai… qari hai… aur kaha gaya": the halqa again, drained, from behind his head: his eyes on the door
-  { a: T.aalim - 30, b: B("s6-aalim"), place: "masjid", light: MASJID_LIGHT, grey: 1, s0: sh([-0.15, 1.45, -10.8], [3.2, 1.3, 1.2], 44), s1: sh([-0.1, 1.4, -10.6], [3.4, 1.4, 1.6], 40), focus: add(MASJID.DOOR, [0, 1.4, 0]), range: 3 },
+  { a: T.aalim - 30, b: B("s6-aalim"), place: "masjid", light: MASJID_LIGHT, grey: 1, s0: sh([-0.5, 1.25, -11.4], [3.2, 1.3, 1.2], 44), s1: sh([-0.45, 1.22, -11.2], [3.4, 1.35, 1.6], 42), focus: add(MASJID.DOOR, [0, 1.4, 0]), range: 3 },
   // s7: his drag, a new angle: low from the side, the dark rising on the left
   { a: T.drag2, b: B("s7-ghaseet-2"), place: "plain", grey: 0.4, s0: sh([7.5, 0.55, 0.5], [0, 0.4, -0.4], 40), s1: sh([7.0, 0.5, -1.2], [-3, 0.4, -3], 44), focus: [0, 0.4, -1], range: 8 },
   // s8: the rich man at his gate: gold, a herald, a line of the poor
-  { a: T.sakhi, b: T.kahega3, place: "haveli", light: HAVELI_LIGHT, s0: sh([-0.6, 1.6, 6.5], add(HAVELI.TOP, [0, 1.2, 0]), 40), s1: sh([-0.1, 1.5, 5.0], add(HAVELI.TOP, [0, 1.3, 0]), 40), focus: add(HAVELI.TOP, [0, 1.2, 0]), range: 3 },
+  { a: T.sakhi, b: T.kahega3, place: "haveli", light: HAVELI_LIGHT, s0: sh([-2.2, 1.6, 5.8], add(HAVELI.TOP, [0.7, 1.2, 0]), 42), s1: sh([-1.8, 1.5, 4.6], add(HAVELI.TOP, [0.6, 1.3, 0]), 42), focus: add(HAVELI.TOP, [0, 1.2, 0]), range: 3 },
   // ... "Woh kahega…": the plain, the third man in the centre (behind, low)
   { a: T.kahega3, b: T.jhooth3, place: "plain", grey: 0.3, s0: sh([-1.4, 1.0, 5.2], [0, 1.5, 0], 38), s1: sh([-1.1, 0.9, 4.0], [0, 1.6, 0], 36), focus: [0, 1.5, 0], range: 3 },
   // ... "bada sakhi hai… aur kaha gaya": the gate again, drained, from behind his head: his eyes on the street crowd
-  { a: T.badaSakhi - 18, b: T.woBhi, place: "haveli", light: HAVELI_LIGHT, grey: 1, s0: sh([-0.3, 3.6, -7.6], [0.4, 1.2, 4.5], 42), s1: sh([-0.3, 3.5, -7.3], [0.1, 1.2, 5], 40), focus: [0, 1.4, 4.5], range: 3 },
+  { a: T.badaSakhi - 18, b: T.woBhi, place: "haveli", light: HAVELI_LIGHT, grey: 1, s0: sh([-0.35, 2.7, -7.4], [0.4, 1.3, 4.5], 44), s1: sh([-0.35, 2.68, -7.2], [0.1, 1.3, 5], 42), focus: [0, 1.4, 4.5], range: 3 },
   // ... "Aur woh bhi… aag mein": from straight above, the dark closing from the right
   { a: T.woBhi, b: B("s8-sakhi"), place: "plain", grey: 0.4, s0: sh([0.01, 12, 1.5], [0, 0, 0], 40), s1: sh([0.01, 16, 2.0], [0, 0, 0], 40), focus: [0, 0, 0], range: 20 },
   // s9: the empty centre: three things left on the ground; crane down to them
-  { a: T.niyyatS, b: T.innamal, place: "plain", s0: sh([0, 9, 9], [0, 0.2, 0], 40), s1: sh([0, 1.4, 3.6], [0, 0.1, 0], 38), focus: [0, 0.1, 0], range: 2 },
+  { a: T.niyyatS, b: T.innamal, place: "plain", s0: sh([0, 9, 9], [0, 0.2, 0], 40), s1: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), focus: [0, 0.1, 0], range: 2 },
   // ... the gold card (Bukhari 1) over the relics, then the last shot: night, two hands (2D) over the blurred courtyard
-  { a: T.innamal, b: T.aap, place: "plain", s0: sh([0, 1.4, 3.6], [0, 0.1, 0], 38), s1: sh([0, 1.2, 3.0], [0, 0.1, 0], 36), focus: [0, 0.1, 0], range: 2 },
+  { a: T.innamal, b: T.aap, place: "plain", s0: sh([0, 0.9, 1.9], [0, 0.1, 0], 36), s1: sh([0, 0.85, 1.7], [0, 0.1, 0], 34), focus: [0, 0.1, 0], range: 2 },
   { a: T.aap, b: T.end + 400, place: "yard", light: YARD_NIGHT, s0: sh([0.5, 0.6, 0.4], add(YARD.LAMP, [0, -0.2, 0]), 40), s1: sh([0.4, 0.55, 0.2], add(YARD.LAMP, [0, -0.2, 0]), 38), focus: [5, 1, 5], range: 0.1 },
 ];
-const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
+/** The segment playing at f; a gap between two segments keeps the earlier one. */
+const segAt = (f: number) => SEGS.reduce((cur, s) => (s.a <= f && s.a >= cur.a ? s : cur), SEGS[0]);
 const placeAt = (f: number): Place => segAt(f).place;
 const greyAt = (f: number) => segAt(f).grey ?? 0;
 const shotAt = (f: number): Shot => {
@@ -388,9 +389,9 @@ const masjidActors = (f: number): Actor[] => {
     { key: "aalim", at: MASJID.TEACHER, h: 1.15, face: [0, 0, 1], hero: !replay, dark: 0.3, draw: puppet(f, AALIM, { kneel: 1, lean: 4, headTilt: replay ? -6 : 4 + 4 * sn(f, 20), armF: [replay ? 30 : 50 + 12 * Math.max(0, sn(f, 9)), 60], armB: [10, 40], look: 0 }, 21) },
   ];
   // the students sit in an arc before him (gone in the replay: there it is only him and the praise at the door)
-  for (let i = 0; i < (replay ? 0 : 5); i++) {
-    const a = -0.6 + i * 0.3;
-    const at: V3 = [Math.sin(a) * 1.9, 0, MASJID.TEACHER[2] + Math.cos(a) * 1.9];
+  for (let i = 0; i < (replay ? 0 : 3); i++) {
+    const a = -0.36 + i * 0.36;
+    const at: V3 = [Math.sin(a) * 1.7, 0, MASJID.TEACHER[2] + Math.cos(a) * 1.7 + (i === 1 ? 0.35 : 0)];
     out.push({ key: `s${i}`, at, h: 1.15, face: [-Math.sin(a), 0, -Math.cos(a)], dark: 0.35, draw: puppet(f, extra(2 + i), kneelPose(f, 1), 50 + i, at[0] < 0 ? "l" : "r") });
   }
   for (let i = 0; i < 3; i++) {
@@ -409,8 +410,8 @@ const haveliActors = (f: number): Actor[] => {
     { key: "herald", at: [-2.8, 0, -3.0], h: 1.8, face: [0.6, 0, 1], dark: 0.2, draw: puppet(f, extra(20, { robe: "#e8b030", turban: "#c8322a" }), { lean: -6, headTilt: -10, armF: [150 + 10 * sn(f, 6), 20], armB: [-10, 20], look: 0 }, 70, "l") },
   ];
   // the line of the poor at the foot of the steps, the first one's hands up
-  for (let i = 0; i < 4; i++) {
-    const at: V3 = [-0.2 + 0.55 * i, 0, -3.4 + 1.35 * i];
+  for (let i = 0; i < (replay ? 0 : 4); i++) {
+    const at: V3 = [1.0 + 0.5 * i, 0, -3.5 + 1.1 * i];
     out.push({ key: `p${i}`, at, h: 1.7, face: [-0.1, 0, -1], dark: 0.3, draw: puppet(f, extra(21 + i, { robe: ["#7a6a5a", "#5a5048", "#8a7a62", "#6a5a4a"][i], vest: undefined }), { lean: 14, headTilt: 10, armF: [i === 0 ? 80 : 10, i === 0 ? 30 : 40], armB: [i === 0 ? 70 : -6, 30], look: 0 }, 80 + i, "r") });
   }
   // the street watching, both sides
@@ -546,10 +547,10 @@ const CutOuts: React.FC<{ f: number }> = ({ f }) => {
 const SecretHands: React.FC<{ f: number }> = ({ f }) => {
   if (!handsOn(f)) return null;
   const d = f - T.aap;
-  const inK = io(ck(d, 0, 26)); // the giver's hand comes in
-  const drop = ck(d, 30, 44); // the coin falls
-  const outK = io(ck(d, 56, 84)); // the giver's hand is gone
-  const close = io(ck(d, 48, 66)); // the open palm closes a little
+  const inK = io(ck(d, 0, 44)); // the giver's hand comes in
+  const drop = ck(d, 54, 74); // the coin falls
+  const outK = io(ck(d, 110, 160)); // the giver's hand is gone
+  const close = io(ck(d, 84, 120)); // the open palm closes a little
   const skin = "#8a5a3c";
   const rim = "#ffb468";
   const gx = lerp(-260, 380, inK) - 640 * outK;
@@ -557,6 +558,7 @@ const SecretHands: React.FC<{ f: number }> = ({ f }) => {
   return (
     <g>
       <rect width={VW} height={VH} fill="#04040a" opacity={0.35} />
+      <g transform={`translate(${VW / 2} ${VH * 0.58}) scale(1.4) translate(${-VW / 2} ${-VH * 0.58})`}>
       {/* the open palm from the right, up (the one who receives; we never see who) */}
       <g transform={`translate(${720} ${1260}) rotate(${-8})`}>
         <path d="M 420 140 L 120 60 Q 40 40 -10 60 L -30 120 Q 40 150 150 170 Z" fill="#3a3448" />
@@ -581,6 +583,7 @@ const SecretHands: React.FC<{ f: number }> = ({ f }) => {
       </g>
       {/* the falling coin */}
       {drop > 0 && drop < 1 && <ellipse cx={lerp(gx + 360, 690, drop)} cy={lerp(gy + 90, 1272, drop * drop)} rx={30} ry={12 + 10 * Math.sin(drop * 9)} fill="#e8bc48" stroke="#7a5410" strokeWidth={4} />}
+      </g>
     </g>
   );
 };
@@ -655,7 +658,7 @@ const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   if (!c) return null;
   const k = Math.min(interpolate(f, [c.from, c.from + 12], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [c.to - 10, c.to], [1, 0], { extrapolateLeft: "clamp" }));
   const sweep = interpolate(f, [c.from + 8, c.to - 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source={c.source} arSize={c.arabic.length > 1 ? 96 : 104} trSize={c.arabic.length > 1 ? 58 : 76} />;
+  return <HadithCard c={c} lang={lang} k={k} t={f / 30} sweep={sweep} source={c.source} arSize={c.arabic.length > 1 ? 72 : 104} trSize={c.arabic.length > 1 ? 56 : 76} />;
 };
 
 // ------------------------------------------------------------------ overlay
@@ -779,7 +782,7 @@ const SFX: FilmVisuals["sfx"] = [
   s("breeze.mp3", T.niyyatS, 0.12, T.aap),
   g("shimmer.wav", T.innamal, 0.3),
   s("crickets.mp3", T.aap, 0.16, T.end + 400),
-  s("coins.mp3", T.aap + 40, 0.22),
+  s("coins.mp3", T.aap + 70, 0.22),
 ];
 
 // ------------------------------------------------------------------ thumbnails
@@ -800,7 +803,7 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
 const GoldArabic: React.FC<{ text: string; source: string; top: number }> = ({ text, source, top }) => (
   <div style={{ position: "absolute", left: 140, right: 140, top, borderRadius: 30, background: "#d8a032", padding: 12, boxShadow: "0 24px 50px rgba(0,0,0,0.5), 0 0 70px rgba(255,200,120,0.4)" }}>
     <div style={{ borderRadius: 20, background: "radial-gradient(circle at 50% 50%, #fffaf0 0%, #fbefd4 70%, #f3dfb6 100%)", border: "4px solid #d8a032", padding: "18px 10px 14px", textAlign: "center" }}>
-      <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 120, lineHeight: 1.35, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>{text}</div>
+      <div style={{ fontFamily: "AmiriQuran, serif", fontSize: 110, lineHeight: 1.6, marginBottom: 10, direction: "rtl", color: "#8a5206", textShadow: "0 2px 0 #fff6dc, 0 0 18px rgba(255,190,90,0.5)" }}>{text}</div>
       <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 30, color: "#a87420", letterSpacing: 1 }}>{source}</div>
     </div>
   </div>
@@ -830,8 +833,8 @@ const ThumbPlain: React.FC<{ lang: Lang }> = ({ lang }) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 100%)" }} />
       <GoldArabic text="كَذَبْتَ" source="Sahih Muslim 1905" top={150} />
       <div style={{ position: "absolute", top: 1360, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
-        <div style={{ ...thumbText(lang === "en" ? 118 : 132, "#ffffff", 16), whiteSpace: "nowrap" }}>{lang === "en" ? "A martyr…" : "Shaheed…"}</div>
-        <div style={{ ...thumbText(lang === "en" ? 124 : 140, "#ffd83a", 20), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "yet the Fire?" : "phir bhi aag?"}</div>
+        <div style={{ ...thumbText(lang === "en" ? 112 : 118, "#ffffff", 16), whiteSpace: "nowrap" }}>{lang === "en" ? "A martyr…" : "Shaheed…"}</div>
+        <div style={{ ...thumbText(lang === "en" ? 112 : 116, "#ffd83a", 20), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "yet the Fire?" : "phir bhi aag?"}</div>
       </div>
     </AbsoluteFill>
   );
