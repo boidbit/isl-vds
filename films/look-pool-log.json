@@ -1,0 +1,28 @@
+{
+ "history": [
+  {
+   "film": "mere-paas-kuch-nahi",
+   "date": "2026-12-15",
+   "picks": [
+    {
+     "id": "buzurg-ganja",
+     "palette": 2,
+     "seed": 8101,
+     "role": "lead"
+    },
+    {
+     "id": "ladka",
+     "palette": 0,
+     "seed": 8102,
+     "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 1,
+     "seed": 8103,
+     "role": "side"
+    }
+   ]
+  }
+ ]
+}
