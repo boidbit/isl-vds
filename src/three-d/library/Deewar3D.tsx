@@ -101,7 +101,7 @@ const slabTex = () =>
   });
 const sandTex = () =>
   canvasTex(512, 512, (c) => {
-    c.fillStyle = "#d8a874";
+    c.fillStyle = "#e6d2b4";
     c.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 60; i++) {
       c.strokeStyle = `rgba(150,96,56,${0.08 + hash2(i, 51) * 0.1})`;
@@ -150,7 +150,7 @@ const Cyl: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; rot?:
 export const FROST: Light = { top: "#050a16", mid: "#182640", low: "#3a4a66", sun: [-0.35, 0.72, 0.6], sunCol: "#b8ccff", sunI: 1.5, amb: "#5a6c96", ambI: 0.7, fog: "#162034", near: 22, far: 210, stars: 1 };
 export const RUIN_NIGHT: Light = { top: "#08061a", mid: "#201838", low: "#3a2a44", sun: [0.4, 0.7, 0.5], sunCol: "#a8b0f0", sunI: 0.6, amb: "#4a4c78", ambI: 0.62, fog: "#140e20", near: 14, far: 120, stars: 1 };
 export const RUIN_DAWN: Light = { top: "#2a3466", mid: "#8a78a8", low: "#e6a890", sun: [0.6, 0.18, -0.7], sunCol: "#ffc8a0", sunI: 0.9, amb: "#8a82a4", ambI: 0.7, fog: "#6a5a78", near: 20, far: 160, stars: 0.2 };
-export const GOLD_DAWN: Light = { top: "#2c4280", mid: "#e89a6a", low: "#ffd8a0", sun: [0.04, 0.1, -1], sunCol: "#ffc882", sunI: 2.3, amb: "#c0a4a0", ambI: 0.85, fog: "#ecbc90", near: 40, far: 520, stars: 0 };
+export const GOLD_DAWN: Light = { top: "#2c4280", mid: "#e89a6a", low: "#ffd8a0", sun: [0.04, 0.1, -1], sunCol: "#ffdcb0", sunI: 2.1, amb: "#b8b0b4", ambI: 0.85, fog: "#ecbc90", near: 40, far: 520, stars: 0 };
 
 // ------------------------------------------------------------------ Qasba (the wall at night)
 export const QASBA = {
@@ -541,7 +541,7 @@ export const Raah: React.FC<{ t: number; sun?: number }> = ({ t, sun = 0.5 }) =>
       {/* the road: a trodden strip with stones along it */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -80]} receiveShadow>
         <planeGeometry args={[2.2, 180]} />
-        <meshStandardMaterial color="#c4a07a" roughness={1} />
+        <meshStandardMaterial color="#b8a48c" roughness={1} />
       </mesh>
       {Array.from({ length: 50 }, (_, i) => {
         const z = 6 - i * 3.4;
@@ -555,7 +555,7 @@ export const Raah: React.FC<{ t: number; sun?: number }> = ({ t, sun = 0.5 }) =>
         return (
           <mesh key={i} position={[side * (8 + H(i, 191) * 20), 0, 4 - i * 14 - H(i, 192) * 8]} scale={[10 + H(i, 193) * 10, 2 + H(i, 194) * 3.5, 8 + H(i, 195) * 6]} receiveShadow castShadow>
             <sphereGeometry args={[1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color="#e0aa74" roughness={1} map={tex("sand", [2, 2], sandTex)} />
+            <meshStandardMaterial color="#f2e2cc" roughness={1} map={tex("sand", [2, 2], sandTex)} />
           </mesh>
         );
       })}

@@ -175,8 +175,8 @@ const W_A = sh([2.2, 0.6, 5.2], [0.9, 2.2, 0], 44);
 const W_B = sh([1.7, 2.1, 4.0], [0.5, 2.8, -0.4], 42);
 const W_C = sh([0.3, 2.72, 1.3], [0.1, 2.5, -1.6], 40);
 // the ayah: from behind-right and below, the moon and the lit window, slowly closer (he stays in the upper half)
-const A_A = sh([3.3, 0.9, 4.6], [0.55, 1.6, 0], 44);
-const A_B = sh([2.9, 1.05, 4.1], [0.6, 1.8, 0], 44);
+const A_A = sh([3.6, 1.0, 5.5], [0.55, 1.75, 0], 44);
+const A_B = sh([3.2, 1.15, 5.0], [0.6, 1.95, 0], 44);
 // down from the wall
 const DN_B = sh([2.4, 1.1, 4.6], [0.9, 1.4, 0], 44);
 // the ruin
@@ -228,7 +228,7 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean }> = ({ f, so, sha
         .map((a) => (
           <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.24} opacity={p === "khandar" ? 0.4 : 0.28} />
         ))}
-      <PostFX focus={s.focus} range={sharp ? 80 : s.range} bloom={p === "raah" ? 0.55 : 0.7} saturation={p === "qasba" ? 0.02 : p === "khandar" ? 0.0 : 0.04} contrast={0.12} brightness={p === "qasba" ? 0.03 : 0.02} />
+      <PostFX focus={s.focus} range={sharp ? 80 : s.range} bloom={p === "raah" ? 0.55 : 0.7} saturation={p === "qasba" ? 0.02 : p === "khandar" ? 0.0 : -0.08} contrast={0.12} brightness={p === "qasba" ? 0.03 : 0.02} />
     </>
   );
 };
