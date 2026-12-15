@@ -1,0 +1,79 @@
+OK  s1-shaheed#0         100%  script: The Messenger of Allah, peace be upon him, said: the first whose case will be judged on the Day of Resurrection… will be a martyr.
+                         heard:  The Messenger of Allah, peace be upon him, said, The first whose case will be judged on the day of resurrection will be a martyr.
+BAD s1-shaheed#1          76%  script: That day every nation will be on its knees. And he will be brought forward.
+                         heard:  That day every nation will be on its knees and he
+                         !! missing at end: 'wllbbrghtfrwrd'
+BAD s2-nematein#0         66%  script: Allah will remind him of the blessings He gave him… and he will admit them all.
+                         heard:  will be brought forward. Allah will remind him of the blessings he gave him.
+                         !! extra at start: 'wllbbrghtfrwrd'
+                         !! missing at end: 'ndhwlldmtthmll'
+                         !! does not match the script (66%)
+BAD s2-nematein#1         85%  script: He will be asked: what did you do with them? He will say: I fought for You… until I was martyred.
+                         heard:  and he will admit them all. He will be asked, what did you do with them? He will say, I fought for you until I was martyred.
+                         !! extra at start: 'ndhwlldmtthmll'
+BAD s3-jhooth-1#0         90%  script: Allah will say: You lie! You fought so that people would say… how brave he is. And it was said.
+                         heard:  Allah will say, you lie. You fought so that people would say, how brave he is.
+                         !! missing at end: 'ndtwssd'
+BAD s4-ghaseet-1#0        74%  script: The order will be given… and he will be dragged on his face and thrown into the Fire.
+                         heard:  and it was said the order will be given and he will be dragged on his face
+                         !! extra at start: 'ndtwssd'
+                         !! missing at end: 'ndthrwnntthfr'
+                         !! does not match the script (74%)
+BAD s4-ghaseet-1#1        56%  script: That was the first. The second… was one who recited the Quran.
+                         heard:  and thrown into the fire. That was the first. The second.
+                         !! extra at start: 'ndthrwnntthfr'
+                         !! missing at end: 'wsnwhrctdthqrn'
+                         !! does not match the script (56%)
+BAD s5-abu-hurairah#0     91%  script: While telling this Hadith, Abu Hurairah, may Allah be pleased with him, broke down in tears three times. The martyr had been judged… now came the second.
+                         heard:  was one who recited the Qur 'an. While telling this hadith, Abu Huraira, may Allah be pleased with him, broke down in tears three times. The martyr had been judged. Now came the second.
+                         !! extra at start: 'wsnwhrctdthqrn'
+OK  s6-aalim#0            98%  script: The second… learned knowledge, taught it, and recited the Quran. He will say: I learned it for You… I recited for You.
+                         heard:  the second, learned knowledge, taught it, and recited the Qur 'an. He will say, I learned it for you. I recite it for you.
+OK  s6-aalim#1           100%  script: You lie! You learned so that people would say he is a scholar. You recited so they would say… he is a reciter. And it was said.
+                         heard:  You lie. You learned so that people would say he is a scholar. You recited so they would say he is a reciter. And it was said.
+OK  s7-ghaseet-2#0       100%  script: He too will be dragged on his face… towards the Fire.
+                         heard:  He too will be dragged on his face towards the fire.
+OK  s8-sakhi#0            99%  script: The third… whom Allah gave every kind of wealth. He will say: wherever You wanted it spent, I spent it… for You.
+                         heard:  The third, whom Allah gave every kind of wealth. He will say, wherever you wanted it spent, I spent it. For you, you lie.
+BAD s8-sakhi#1            84%  script: You lie! You gave so that it would be said… how generous he is. And it was said. And he too… into the Fire.
+                         heard:  You gave so that it would be said how generous he is. And it was said, and he too, into the fire. All three did great deeds.
+                         !! extra at end: 'llthrddgrtdds'
+BAD s9-niyyat#0           63%  script: All three did great deeds. Only one thing was missing… intention.
+                         heard:  Only one thing was missing. Intention. Innamal amalu biniyat.
+                         !! missing at start: 'llthrddgrtdds'
+                         !! extra at end: 'nnmlmlbnt'
+                         !! does not match the script (63%)
+BAD s9-niyyat#1           71%  script: Innamal a'maalu bin-niyyaat. Deeds are judged by intentions.
+                         heard:  Deeds are judged by intentions, and you.
+                         !! missing at start: 'nnmlmlbnnt'
+                         !! does not match the script (71%)
+OK  s9-niyyat#2           93%  script: And you… who was today's good deed for?
+                         heard:  Who was today's good deed for?
+OK  outro-youtube#0      100%  script: Send this to the friend who does good in secret.
+                         heard:  Send this to the friend who does good in secret.
+OK  outro-instagram#0    100%  script: Send this to the friend who does good in secret.
+                         heard:  Send this to the friend who does good in secret.
+OK  outro-facebook#0     100%  script: Send this to the friend who does good in secret.
+                         heard:  Send this to the friend who does good in secret.
+
+salawat: script 0x, heard 0x
+RESULT: 19 problem(s):
+  s1-shaheed#1: missing at end: 'wllbbrghtfrwrd'
+  s2-nematein#0: extra at start: 'wllbbrghtfrwrd'
+  s2-nematein#0: missing at end: 'ndhwlldmtthmll'
+  s2-nematein#0: does not match the script (66%)
+  s2-nematein#1: extra at start: 'ndhwlldmtthmll'
+  s3-jhooth-1#0: missing at end: 'ndtwssd'
+  s4-ghaseet-1#0: extra at start: 'ndtwssd'
+  s4-ghaseet-1#0: missing at end: 'ndthrwnntthfr'
+  s4-ghaseet-1#0: does not match the script (74%)
+  s4-ghaseet-1#1: extra at start: 'ndthrwnntthfr'
+  s4-ghaseet-1#1: missing at end: 'wsnwhrctdthqrn'
+  s4-ghaseet-1#1: does not match the script (56%)
+  s5-abu-hurairah#0: extra at start: 'wsnwhrctdthqrn'
+  s8-sakhi#1: extra at end: 'llthrddgrtdds'
+  s9-niyyat#0: missing at start: 'llthrddgrtdds'
+  s9-niyyat#0: extra at end: 'nnmlmlbnt'
+  s9-niyyat#0: does not match the script (63%)
+  s9-niyyat#1: missing at start: 'nnmlmlbnnt'
+  s9-niyyat#1: does not match the script (71%)
