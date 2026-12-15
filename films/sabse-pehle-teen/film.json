@@ -27,7 +27,11 @@
         "styleEn": "English storyteller, cinematic epic voice: deep, grave, heavy and majestic, natural unhurried pace (a 2-minute film: let the big moments breathe, never rushed, never dragging): awe and reverence for the words of the Messenger of Allah ﷺ, vast and slow for the kneeling nations, each man's own answer sounding proud and sincere, every 'You lie!' sudden and firm like a door shutting, 'And it was said' slow and cold, the dragging into the Fire dark and heavy, the cliffhanger a hushed whisper, Abu Hurairah's tears soft and moved, the Arabic of the Hadith clear classical Arabic (not sung), the end about niyyat warm and hopeful, the last question soft and personal. Finish each line fully before its pause. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own."
       }
     },
-    "endingsCall": "same"
+    "endingsCall": "same",
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.1
+    }
   },
   "assets": [],
   "captionColor": "#ffd25a",
