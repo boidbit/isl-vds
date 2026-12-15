@@ -1833,7 +1833,10 @@
     "sfx/49457439728",
     "voice-test/natural-awaaz"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-15",
+    "assets": 19
+   }
   },
   {
    "slug": "rabia-do-rotiyan",

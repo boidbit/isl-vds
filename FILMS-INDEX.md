@@ -52,7 +52,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | qarz-maaf-karne-wala-tajir | Qarz Maaf Karne Wala Tajir | Bukhari 2078; Bukhari 2077 | main archive/films; ccr-4e9c1153-m9pd8x, claude/films-index-check | film-qarz-maaf-karne-wala-tajir (2026-11-29) |
 | raah-chalta-aadmi | Raah Chalta Aadmi Bhi Maaf | Bukhari 6408 | main | film-raah-chalta-aadmi (2026-12-14) |
 | raaste-ka-musafir | Raaste Ka Musafir (Sahih Muslim 2567) - from issue #26 | Muslim 2567 | main | - |
-| raat-ko-suraj-kahan | Raat Ko Suraj Kahan Jaata Hai | Bukhari 3199; Muslim 158 | main | - |
+| raat-ko-suraj-kahan | Raat Ko Suraj Kahan Jaata Hai | Bukhari 3199; Muslim 158 | main | film-raat-ko-suraj-kahan (2026-12-15) |
 | rabia-do-rotiyan | Do Rotiyan | Fariduddin Attar, Tazkirat al-Awliya (Rabia Basri chapter; English: Arberry, Muslim Saints and Mystics) - folktale, not a Hadith; Quran 6:160 | main | film-rabia-do-rotiyan (2026-12-15) |
 | registan-ka-oont | Registan ka Oont | Muslim 2747 | main | film-registan-ka-oont (2026-12-09) |
 | register-aur-parchi | 99 Register aur ek Parchi | Tirmidhi 2639 | main | film-register-aur-parchi (2026-12-11) |
