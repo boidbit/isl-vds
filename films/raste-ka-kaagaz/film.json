@@ -1,0 +1,310 @@
+{
+  "id": "raste-ka-kaagaz",
+  "title": "Raste Ka Kaagaz",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter - story of the saints, not a Hadith",
+      "Kitab al-Tawwabin (Ibn Qudamah), Bishr al-Hafi - same story, different details"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": false,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: quiet, heavy pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, slow and grave on the words of the dream, soft and moved at the end, the last question slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: quiet, heavy pity at the start, a hushed reverent turn on the Bismillah, tender on the perfume, slow and grave on the words of the dream, soft and moved at the end, the last question slow and personal. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.0,
+      "en": 1.0
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-night-dogs",
+    "sfx-footsteps-stone",
+    "sfx-paper",
+    "sfx-coins",
+    "sfx-dishes",
+    "sfx-whisper",
+    "sfx-magic-shimmer",
+    "sfx-heartbeat-slow",
+    "sfx-birds",
+    "sfx-city-street",
+    "sfx-crowd-murmur",
+    "sfx-breeze"
+  ],
+  "captionColor": "#f5c64f",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Sharaabi ne kaagaz ka kya kiya?",
+      "en": "What did the drunk do with the paper?"
+    },
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi auliya ki kahaniyon ke liye… subscribe karein.",
+      "voiceText": "ऐसी औलिया की कहानियों के लिए… सब्सक्राइब करें।",
+      "en": {
+        "text": "For more stories of the saints… subscribe."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Gunah me kho gaye dost ko ye bhejiye.",
+      "voiceText": "गुनाह में खो गए दोस्त को ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend lost in sin."
+      },
+      "style": "warm, personal, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani apne ghar walon ko bhi sunaiye.",
+      "voiceText": "ये कहानी अपने घर वालों को भी सुनाइए।",
+      "en": {
+        "text": "Tell this story to your family too."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Raste me pada ek kaagaz… sharaabi ne uske saath kya kiya? 🤲",
+      "alts": [
+        "Ek kaagaz ne sharaabi ki raat badal di… kaise? 🤲",
+        "Allah ka naam zameen par pada tha… usne kya kiya?"
+      ],
+      "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek raat ka khwab uske liye paigham laya…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n\n📖 Reference: Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka mashhoor waqia hai; riwayaton me tafseel alag alag milti hai.\n🎨 Gali, bazaar aur khwab ka manzar tasawwur hai; waqia ka matlab asli hai.\n\n🔔 Aisi auliya ki kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#BishrAlHafi",
+        "#Auliya",
+        "#Tauba",
+        "#Bismillah",
+        "#UrduStories",
+        "#IslamicReminder",
+        "#Sufi",
+        "#Hidayat"
+      ]
+    },
+    "en": {
+      "title": "A drunk man found a paper on the road… what did he do? 🤲",
+      "alts": [
+        "One paper changed a drunkard's night… how? 🤲",
+        "Allah's name lay on the ground… what did he do?"
+      ],
+      "description": "A man lost in drink found a paper on the road. Then a dream that night carried a message for him…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n\n📖 Reference: Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). This is not a Hadith but a well-known story of the saints; the details differ between tellings.\n🎨 The lane, the market and the dream are imagined; the meaning of the story is real.\n\n🔔 Subscribe for more stories of the saints.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#BishrAlHafi",
+        "#Saints",
+        "#Repentance",
+        "#Bismillah",
+        "#Sufi",
+        "#IslamicReminder",
+        "#Faith",
+        "#Hope"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Raste ka kaagaz… ek sharaabi ki kahani 🤲",
+        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n📩 Gunah me kho gaye dost ko ye reel bhejiye.\n➕ Aisi auliya ki kahaniyon ke liye follow karein.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar tasawwur hai.",
+        "hashtags": [
+          "#IslamicReels",
+          "#BishrAlHafi",
+          "#Tauba",
+          "#UrduReels",
+          "#IslamicReminder"
+        ]
+      },
+      "en": {
+        "title": "The paper on the road… a drunkard's story 🤲",
+        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n📩 Send this reel to a friend who feels lost in sin.\n➕ Follow for more stories of the saints.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes are imagined.",
+        "hashtags": [
+          "#IslamicReels",
+          "#BishrAlHafi",
+          "#Repentance",
+          "#FaithReels",
+          "#IslamicReminder"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Raste ka kaagaz… ye kahani ghar walon ko sunaiye",
+        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n👨‍👩‍👧 Ye kahani apne ghar walon ke saath share kijiye.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar tasawwur hai.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Family",
+          "#Tauba",
+          "#Auliya",
+          "#Hidayat"
+        ]
+      },
+      "en": {
+        "title": "The paper on the road… share this story with your family",
+        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n👨‍👩‍👧 Share this story with your family.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes are imagined.",
+        "hashtags": [
+          "#IslamicVideo",
+          "#MuslimFamily",
+          "#Repentance",
+          "#Saints",
+          "#FaithReminder"
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-gali",
+      "place": {
+        "ur": "Baghdad ki raat",
+        "en": "Baghdad, night"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ye aadmi raat bhar sharaab me dooba rehta tha.",
+          "voiceText": "ये आदमी रात भर शराब में डूबा रहता था।",
+          "en": {
+            "text": "This man drowned in drink every night."
+          },
+          "style": "quiet, heavy and intimate; a pity in the voice"
+        }
+      ]
+    },
+    {
+      "id": "s2-kaagaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nashe me chalte hue, raaste me use ek kaagaz mila: Bismillahir Rahmanir Raheem.",
+          "voiceText": "नशे में चलते हुए, रास्ते में उसे एक काग़ज़ मिला: बिस्मिल्लाहिर्रहमानिर्रहीम।",
+          "en": {
+            "text": "Walking drunk, he found a paper on the road: Bismillahir Rahmanir Raheem."
+          },
+          "style": "curious, then a hushed reverent turn on the Bismillah"
+        }
+      ]
+    },
+    {
+      "id": "s3-itr",
+      "place": {
+        "ur": "Itr ki dukaan",
+        "en": "The perfume shop"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jeb ka sab kuch dekar usne itr khareeda… kaagaz mehkaya, aur oonchi jagah rakh diya.",
+          "voiceText": "जेब का सब कुछ देकर उसने इत्र ख़रीदा… काग़ज़ महकाया, और ऊँची जगह रख दिया।",
+          "en": {
+            "text": "He spent all he had on perfume… scented the paper, and set it up high."
+          },
+          "style": "gentle, tender, a little faster; warm"
+        }
+      ]
+    },
+    {
+      "id": "s4-khwab",
+      "place": {
+        "ur": "Ek nek aadmi ka khwab",
+        "en": "A pious man's dream"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Us raat ek nek aadmi ko khwab aaya: Bishr se kaho, tune Mera naam mehkaya… main tera naam mehkaunga.",
+          "voiceText": "उस रात एक नेक आदमी को ख़्वाब आया: बिशर से कहो, तूने मेरा नाम महकाया… मैं तेरा नाम महकाऊँगा।",
+          "en": {
+            "text": "That night a pious man dreamed: tell Bishr, you perfumed My name… I will perfume yours."
+          },
+          "style": "hushed night; slow, reverent and grave on the quoted words"
+        }
+      ]
+    },
+    {
+      "id": "s5-tauba",
+      "place": {
+        "ur": "Subah",
+        "en": "Next morning"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wo use dhoondhta pahuncha. Bishr ne sunte hi tauba kar li.",
+          "voiceText": "वो उसे ढूँढता पहुँचा। बिशर ने सुनते ही तौबा कर ली।",
+          "en": {
+            "text": "The man found him. Bishr heard it… and repented."
+          },
+          "style": "dawn, quick footsteps, then soft and still on the repentance"
+        }
+      ]
+    },
+    {
+      "id": "s6-naam",
+      "place": {
+        "ur": "Sadiyon baad",
+        "en": "Centuries later"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wahi sharaabi… Bishr al-Hafi bana. Sadiyon baad bhi uska naam izzat se liya jata hai.",
+          "voiceText": "वही शराबी… बिशर अल-हाफ़ी बना। सदियों बाद भी उसका नाम इज़्ज़त से लिया जाता है।",
+          "en": {
+            "text": "That drunkard became Bishr al-Hafi. Centuries on, his name is still honoured."
+          },
+          "style": "warm, rising, proud and moved"
+        }
+      ]
+    },
+    {
+      "id": "s7-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… zameen par Allah ka naam dikhe, to?",
+          "voiceText": "और आप… ज़मीन पर अल्लाह का नाम दिखे, तो?",
+          "en": {
+            "text": "And you… seeing Allah's name on the ground, what would you do?"
+          },
+          "style": "soft, slow, a personal question"
+        }
+      ]
+    }
+  ]
+}

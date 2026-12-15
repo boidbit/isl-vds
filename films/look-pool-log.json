@@ -23,6 +23,36 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "raste-ka-kaagaz",
+   "date": "2026-12-15",
+   "picks": [
+    {
+     "id": "mazdoor",
+     "palette": 0,
+     "seed": 8201,
+     "role": "lead"
+    },
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 8202,
+     "role": "side"
+    },
+    {
+     "id": "maa",
+     "palette": 2,
+     "seed": 8203,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 1,
+     "seed": 8204,
+     "role": "side"
+    }
+   ]
   }
  ]
 }

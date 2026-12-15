@@ -157,6 +157,7 @@ pardesi: different build, age, beard or none, headwear or bare head, skin range,
 `src/two-d/library/LookPool.ts`. Run `npm run looks -- <film-id> --lead man|woman|boy|young|mid|old|any --side N --need woman,boy`
 (not the lead of the last 5 films, nothing used by the last 2; logged in `films/look-pool-log.json`), then
 `poolLook(id, seed, palette)` + `poolScale(id)` with a NEW face seed per person. Sheets: `docs/turnarounds/look-pool-1..4.jpg`.
+**Ink style:** `inkPoolLook(id, seed, palette)` in `src/two-d/library/InkPool.ts` turns a pick into an Ink `ManLook` + body scale (colours, headwear, beard, skin, build, height; the Ink puppet has no moustache or nose variety).
 The long-white-beard buzurg in a white turban is NOT in the pool (it was on every cover); only if the story needs him and the owner says so.
 
 ## Islamic content rules (non-negotiable)

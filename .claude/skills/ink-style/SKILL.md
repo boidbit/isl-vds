@@ -16,6 +16,9 @@ anchor line 2) → scene file with the kit → ONE contact sheet → `render-fil
 - People: `ManFull` (front, full body, readable small face, `mood`, arm poses `ARMS.*`, `walk`, `sway`, `holdR`
   knife/sword, kinds qaatil/raahib/aalim/folk), `ManSide` (walk, `fall` 0-0.4 knees buckle then tips forward,
   `reach`, `hold`), `ManBack`, `Folk` (small crowds). Looks: `QAATIL`, `RAAHIB`, `AALIM`, `FOLK[]`.
+- **Look pool in Ink (owner, 2026-12-15):** people come from the random pool: `npm run looks -- <film-id> …`, then
+  `const { look, sx, sy } = inkPoolLook(id, seed, palette)` (`library/InkPool.ts`) and draw the puppet with `look` inside
+  `<g transform="scale(sx sy)">` about the feet (y=1000). Not the old fixed `QAATIL / AALIM / FOLK` set for leads.
 - `InkFace` = extreme close-up head. Use ONLY when the script needs a face (a line about a look, tears, a smile the
   story depends on). Not for the hook or the ending by default (owner, 2026-12-04).
 - Sea/ship (`library/InkSea.tsx`, jahaz-ka-suraakh): `Sea`, `ShipSide`, `ShipCutaway` (map/reveal shots only),
