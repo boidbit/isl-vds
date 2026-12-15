@@ -60,10 +60,11 @@ What it shows (read 2026-12-15, n = 18 reels, one account):
 3. **Shares are the engine, but one reel breaks it:** share rate >= 3.5% on 3 reels; two went huge (402K, 87K), "Imam der
    se aaye" (5.0%, skip 25%) stayed at 2.7K. Shares ~= likes there (134 vs 139): a "use it in an argument" reel. Open
    question: why no reach (retention curve? first-hour batch? posted the day before the hits?).
-4. **Send-CTA natural experiment (confounded, not proof):** before 7 Dec no reel had a spoken send-ask (median share
-   ~0.1%, n = 10); from 7 Dec the 7 reels with it: 0.2%-5.7%, median 0.75%; but "Imam der se aaye" got 5.0% WITHOUT one,
-   and 4 CTA reels stayed at 0.2-0.75%. The CTA is neither needed nor enough; story and time (audience, story choice)
-   changed at the same time. Test with `CTA: voice / text / none` per reel before deciding.
+4. **Send-CTA: no usable experiment yet.** Owner, 2026-12-15: "baaki sab me CTA tha" (every reel except
+   kabhi-khaali, which he cut at upload). So "Imam der se aaye" (5.0%) HAD the CTA, and the earlier reading "5% without a
+   CTA" was wrong. Open: the 10 reels of 29 Nov-6 Dec (their film.json has no `endings`); if they had a CTA too, CTA is
+   a constant and nothing can be said about it until kabhi-khaali's numbers (the first reel without one).
+   Share % of the reels with the CTA: 0.2% to 5.7% (a 25x spread), so the story, not the CTA, moves the number.
 5. **Follows come from the hits, not from "follow karein":** 442 + 247 follows on the two hits (0.11% / 0.28% of views);
    the 16 other reels with or without the ask: 0-9 follows each.
 6. Pending films that open on a place, not a person (check frame 0 against the new gate BEFORE render): `raat-ko-suraj-kahan`
