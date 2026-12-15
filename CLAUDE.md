@@ -10,7 +10,9 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - **Owner says "idea #N par kaam karo" → read issue #N (title `idea: …`, saved from the page's 💡 Ideas
   section) with GitHub MCP `issue_read`, then run `new-film` from it** (check the source first). Close it when the film is pushed.
 - **Owner says "suggest karo" / "agli kahani do" → skill `story-craft` step 0:** 3 picks (not made yet, varied),
-  then build the chosen one.
+  then build the chosen one. **"Not made yet" = `npm run films:check -- <hadith number>` exits 0 for every number of
+  the pick** (all branches + releases; `FILMS-INDEX.md` on main is the same list, kept fresh by `films-index.yml`).
+  Never judge from main's `films/` alone (owner, 2026-12-15).
 - **Share test on every pick and script (owner, 2026-12-14, from real Instagram numbers: share rate decides reach):**
   skill `story-craft` 0b. Claude fills the 4 answers itself (dard + kisko bhejenge, chaabi, aam aadmi hero, raaz →
   twist at the end); the owner only confirms. Insights screenshots the owner sends go into `films/REELS-LOG.md`.

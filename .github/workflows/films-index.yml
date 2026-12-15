@@ -1,0 +1,44 @@
+name: Films index
+
+# Keeps FILMS-INDEX.md + docs/films-index.json on main up to date with every film on EVERY branch and release
+# (owner, 2026-12-15: stories made on unmerged branches were suggested again as new).
+on:
+  push:
+    paths: ["films/**", "archive/films/**"]
+  release:
+    types: [published]
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: films-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/jolly-ramanujan-rxofi6
+          fetch-depth: 1
+      - name: Build index from all branches + releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/films-index.py
+      - name: Commit to main if changed
+        run: |
+          git add FILMS-INDEX.md docs/films-index.json
+          if git diff --cached --quiet; then echo "index unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "films-index: refresh (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            git pull --rebase origin claude/jolly-ramanujan-rxofi6 && git push origin HEAD:claude/jolly-ramanujan-rxofi6 && exit 0
+            sleep 5
+          done
+          exit 1

@@ -1,0 +1,328 @@
+{
+  "id": "qarz-maaf-karne-wala-tajir",
+  "title": "Qarz Maaf Karne Wala Tajir",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 5,
+  "look": "lantern-night",
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 2078",
+      "Sahih al-Bukhari 2077"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Fenrir",
+        "style": "natural, conversational Hindi storyteller like a gripping YouTube Short; curious and a little mysterious in the first lines, warm and easy while telling of the merchant and the bazaar, soft and sad in the poor man's empty house, gentle and kind with the merchant's words 'isse maaf kar do', quiet and solemn at his death and the angels' question, deeply warm and moved at the forgiveness, soft and personal in the last question; short pauses at the dots, never slow or robotic",
+        "styleEn": "natural, conversational English storyteller like a gripping YouTube Short; curious at the start, warm while telling of the merchant, soft and sad in the poor man's empty house, gentle and kind with the merchant's words, quiet and solemn at his death and the angels' question, deeply warm at the forgiveness, soft and personal in the last question"
+      }
+    }
+  },
+  "assets": [
+    "tajir",
+    "naukar",
+    "naukar-bada",
+    "gareeb",
+    "bachcha",
+    "bachchi",
+    "maa",
+    "malik",
+    "raahgir",
+    "musafir-front",
+    "merchant-shop",
+    "ledger",
+    "quill",
+    "dawat",
+    "grain-sack",
+    "tarazu",
+    "lamp-string",
+    "laalten",
+    "time-sky",
+    "far-houses",
+    "date-stall",
+    "stone-floor",
+    "mud-room",
+    "mud-house",
+    "chatai",
+    "chulha",
+    "diya",
+    "table-top",
+    "hand-reach",
+    "dust-motes",
+    "dry-leaf",
+    "light-rays",
+    "birds",
+    "perched-bird",
+    "fx-whip",
+    "fx-flash",
+    "fx-memory",
+    "fx-light-leak",
+    "fx-rewind",
+    "sfx-bazaar",
+    "sfx-quill",
+    "sfx-page-turn",
+    "sfx-crickets",
+    "sfx-steps-mud",
+    "sfx-knock",
+    "sfx-door",
+    "sfx-heartbeat",
+    "sfx-latch",
+    "sfx-scrape",
+    "sfx-wind",
+    "sfx-children-play",
+    "sfx-pigeon",
+    "sfx-birds",
+    "sfx-tak",
+    "sfx-whoosh",
+    "sfx-chime",
+    "sfx-shimmer",
+    "sfx-pad",
+    "sfx-slowmo",
+    "sfx-rewind"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Ek tajir ke paas sirf ek neki thi… kya woh kaafi thi? 😳",
+      "alts": [
+        "Gareeb ke ghar mein ek sikka bhi nahi tha… phir tajir ne kya kaha?",
+        "Udhaar, qarz aur ek jumla… aakhir tak dekhna"
+      ],
+      "description": "Ek tajir logon ko udhaar deta tha. Ek din uske naukar ek gareeb ke ghar pahunche… wahan ek sikka bhi nahi tha.\nTajir ne us din ek jumla kaha… aur zindagi ke aakhir mein wahi jumla laut kar aaya.\n\n💬 Kya kabhi kisi ne aapka qarz maaf kiya hai, ya aapne kisi ka? Comment mein batayein.\n\n📖 Reference: Sahih al-Bukhari 2078 https://sunnah.com/bukhari:2078 · Sahih al-Bukhari 2077 https://sunnah.com/bukhari:2077\nHadith ka matlab: Rasoolullah ﷺ ne pehle zamane ke ek tajir ka zikr kiya jo logon ko qarz deta tha, aur tangi wale qarzdaaron ke saath naram rehta tha. Poori Hadith link par padhein.\n(Kahani mein bazaar, ghar, log aur manzar tasawwur par mabni hain. Hadith ka hissa waisa hi bataya gaya hai.)\n🔔 Har hafte ek nayi Islamic kahani: subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#Qarz",
+        "#Maafi",
+        "#IslamicShorts",
+        "#IslamicCartoon",
+        "#UrduKahani",
+        "#IslamicKahani",
+        "#Udhaar"
+      ]
+    },
+    "en": {
+      "title": "He had only one good deed… was it enough? 😳",
+      "alts": [
+        "Not a single coin in the poor man's house… then the merchant said this",
+        "A loan, a debt and one sentence… watch till the end"
+      ],
+      "description": "A merchant used to lend to people. One day his servants reached a poor man's house… there was not a single coin.\nThat day the merchant said one sentence… and at the end of his life, that same sentence came back.\n\n💬 Has anyone ever forgiven your debt, or have you forgiven someone's? Tell us in the comments.\n\n📖 Reference: Sahih al-Bukhari 2078 https://sunnah.com/bukhari:2078 · Sahih al-Bukhari 2077 https://sunnah.com/bukhari:2077\nMeaning of the Hadith: the Prophet ﷺ told of a merchant of earlier times who lent to people and was lenient with debtors in hardship. Read the full Hadith at the link.\n(The bazaar, houses, people and settings are imagined. The Hadith part is told as it is.)\n🔔 A new Islamic story every week: subscribe.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Hadith",
+        "#Bukhari",
+        "#Debt",
+        "#Forgiveness",
+        "#IslamicShorts",
+        "#IslamicCartoon",
+        "#IslamicKidsStories",
+        "#Mercy"
+      ]
+    }
+  },
+  "thumbnail": {
+    "at": 740,
+    "text": {
+      "ur": "Ek sikka bhi nahi…",
+      "en": "Not one coin…"
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "circle": {
+      "at": [
+        0.19,
+        0.86
+      ],
+      "r": 0.15
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "text": "Ek tajir ki maut hui, aur us waqt uske paas dikhane ko sirf ek hi neki thi.",
+          "voiceText": "एक ताजिर की मौत हुई, और उस वक़्त उसके पास दिखाने को सिर्फ़ एक ही नेकी थी।",
+          "en": {
+            "text": "A merchant died… and at that moment, he had only one good deed to show."
+          }
+        },
+        {
+          "text": "Jaante ho woh kya thi?",
+          "voiceText": "जानते हो वो क्या थी?",
+          "en": {
+            "text": "Do you know what it was?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-tajir",
+      "lines": [
+        {
+          "text": "Bahut pehle ek tajir tha jo logon ko udhaar diya karta tha.",
+          "voiceText": "बहुत पहले एक ताजिर था जो लोगों को उधार दिया करता था।",
+          "en": {
+            "text": "Long ago, there was a merchant who used to lend to people."
+          }
+        },
+        {
+          "text": "Jab qarz lautane ka waqt aata, to uske naukar logon ke ghar jaakar paise maangte.",
+          "voiceText": "जब क़र्ज़ लौटाने का वक़्त आता, तो उसके नौकर लोगों के घर जाकर पैसे माँगते।",
+          "en": {
+            "text": "When it was time to repay, his servants went to people's homes to ask for the money."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-gareeb-ghar",
+      "lines": [
+        {
+          "text": "Ek din naukar ek gareeb aadmi ke ghar pahunche.",
+          "voiceText": "एक दिन नौकर एक ग़रीब आदमी के घर पहुँचे।",
+          "en": {
+            "text": "One day, the servants reached a poor man's house."
+          }
+        },
+        {
+          "text": "Ghar mein khaane ko kuch nahi tha, aur qarz chukane ke liye uske paas ek sikka bhi nahi tha.",
+          "voiceText": "घर में खाने को कुछ नहीं था, और क़र्ज़ चुकाने के लिए उसके पास एक सिक्का भी नहीं था।",
+          "en": {
+            "text": "There was nothing to eat in the house, and he did not have a single coin to repay the debt."
+          }
+        },
+        {
+          "text": "Naukar khaali haath tajir ke paas laut aaye.",
+          "voiceText": "नौकर ख़ाली हाथ ताजिर के पास लौट आए।",
+          "en": {
+            "text": "The servants came back to the merchant empty-handed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-maaf-kar-do",
+      "lines": [
+        {
+          "text": "Tajir ne poori baat suni, phir apne naukaron se kaha:",
+          "voiceText": "ताजिर ने पूरी बात सुनी, फिर अपने नौकरों से कहा:",
+          "en": {
+            "text": "The merchant heard the whole story, then said to his servants:"
+          }
+        },
+        {
+          "text": "\"Isse maaf kar do, shayad Allah humein bhi maaf kar de.\"",
+          "voiceText": "\"इसे माफ़ कर दो, शायद अल्लाह हमें भी माफ़ कर दे।\"",
+          "en": {
+            "text": "\"Forgive him… perhaps Allah will forgive us too.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5-aadat",
+      "lines": [
+        {
+          "text": "Phir yeh uski aadat ban gayi.",
+          "voiceText": "फिर यह उसकी आदत बन गई।",
+          "en": {
+            "text": "Then it became his habit."
+          }
+        },
+        {
+          "text": "Jo qarz chuka sakta tha, use woh mohlat de deta, aur jo bilkul nahi chuka sakta tha, uska qarz maaf kar deta.",
+          "voiceText": "जो क़र्ज़ चुका सकता था, उसे वो मोहलत दे देता, और जो बिल्कुल नहीं चुका सकता था, उसका क़र्ज़ माफ़ कर देता।",
+          "en": {
+            "text": "Whoever could pay, he gave more time… and whoever could not pay at all, he forgave the debt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6-maut",
+      "lines": [
+        {
+          "text": "Phir ek din us tajir ki maut aa gayi.",
+          "voiceText": "फिर एक दिन उस ताजिर की मौत आ गई।",
+          "en": {
+            "text": "Then one day, death came to the merchant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7-sawaal",
+      "lines": [
+        {
+          "text": "Farishton ne usse poocha: \"Kya tumne zindagi mein koi neki ki thi?\"",
+          "voiceText": "फ़रिश्तों ने उससे पूछा: \"क्या तुमने ज़िंदगी में कोई नेकी की थी?\"",
+          "en": {
+            "text": "The angels asked him: \"Did you do any good deed in your life?\""
+          }
+        },
+        {
+          "text": "Tajir ne kaha: \"Main apne naukaron se kehta tha ki amir ko mohlat do, aur gareeb ko maaf kar do.\"",
+          "voiceText": "ताजिर ने कहा: \"मैं अपने नौकरों से कहता था कि अमीर को मोहलत दो, और ग़रीब को माफ़ कर दो।\"",
+          "en": {
+            "text": "The merchant said: \"I used to tell my servants: give the rich more time, and forgive the poor.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8-hukm",
+      "lines": [
+        {
+          "text": "Tab Allah ne farishton se farmaaya: \"Isse maaf kar do.\"",
+          "voiceText": "तब अल्लाह ने फ़रिश्तों से फ़रमाया: \"इसे माफ़ कर दो।\"",
+          "en": {
+            "text": "Then Allah said to the angels: \"Forgive him.\""
+          }
+        },
+        {
+          "text": "Socho… jo baat woh saari zindagi doosron ke liye kehta raha, aakhir mein wahi baat uske liye kahi gayi.",
+          "voiceText": "सोचो… जो बात वो सारी ज़िंदगी दूसरों के लिए कहता रहा, आख़िर में वही बात उसके लिए कही गई।",
+          "en": {
+            "text": "Think about it… the words he said for others all his life were, in the end, said for him."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9-ant",
+      "lines": [
+        {
+          "text": "Rasoolullah ﷺ ne yeh kahani sunakar bataya ki Allah ne us tajir ko maaf kar diya.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने यह कहानी सुनाकर बताया कि अल्लाह ने उस ताजिर को माफ़ कर दिया।",
+          "en": {
+            "text": "The Prophet ﷺ told this story, and said that Allah forgave that merchant.",
+            "voiceText": "The Prophet, peace be upon him, told this story, and said that Allah forgave that merchant."
+          }
+        },
+        {
+          "text": "Kya kabhi aapne kisi ka qarz maaf kiya hai, ya kisi ne aapka?",
+          "voiceText": "क्या कभी आपने किसी का क़र्ज़ माफ़ किया है, या किसी ने आपका?",
+          "en": {
+            "text": "Have you ever forgiven someone's debt… or has someone forgiven yours?"
+          }
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "ur",
+    "en"
+  ]
+}
