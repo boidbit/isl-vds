@@ -90,6 +90,32 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
   is the 💬 line of both descriptions.
 - `assets`: every library name the film uses (characters, places, props, `sfx-*`).
 
+## 3a1. Natural voice: Gemini that does not sound like AI (owner, 2026-12-15: "ai voice ko hi aese use karna hai ki ai na lage")
+Tested on do-halke-kalime lines 1-5 (branch `voice-test/natural-awaaz`, 1 Gemini call): the old chain sounded machine-made
+because of (1) `tempo` 1.10-1.15 speed-up (atempo smears the voice), (2) `maxPause` 0.15-0.2 at -40 dB, which cut every
+breath and made every gap the same length, (3) one 38 ms echo (metallic ring), (4) hard 3:1 compression (every word the same
+loudness), (5) a long rule-list style prompt that reads like an announcer. New films use:
+- `voice.fx: "natural"` (scripts/voice.ts: breaths kept, small real room `public/sfx/room-ir-small.wav`, 2:1 slow
+  compression, LRA 9, faint room tone), `voice.tempo` 1.0 (max 1.05), `voice.maxPause` 0.45.
+- The style as **director's notes** (Google's TTS guide: profile, scene, style, pacing, accent; describe, don't list rules):
+  "AUDIO PROFILE: an old dastango (storyteller) from Lucknow; deep, heavy chest voice; he is sitting close to one listener
+  at night and telling a true story he loves. SCENE: a quiet room with one lamp; no audience, no microphone, no performance.
+  DIRECTOR'S NOTES. Style: a real person talking, not reading a script: warm and low, a little rough at the edges, the
+  breath audible before a longer thought, words that lean forward or trail off the way real speech does; no announcer
+  polish, no sing-song rise and fall on every sentence. Pacing: conversational and moving forward, quicker through the
+  plain facts and slowing only on the one word in each line that matters; the pauses differ in length, never the same gap
+  twice. Accent: Hindustani Urdu as spoken in Lucknow and old Delhi, not news-reader Hindi. The words in square brackets
+  are acting directions and are never spoken; a <long pause> tag is a silent pause. Speak the transcript exactly, word for
+  word, nothing added." Change only the profile/scene to fit the story; English track: same, "English storyteller".
+- No per-line `style` paragraphs. Instead 1-3 English **audio tags** inside `voiceText` where the line turns, e.g.
+  `[softly] पर जो सबसे भारी निकली…`, `… [whispers] उसके होंठ हिलते हैं।` (others: `[sighs]`, `[amazed]`, `[serious]`,
+  `[trembling]`). The tags were not spoken in the test; voice-check/caption-times/align-cuts ignore `[...]`.
+- **Length (hard 50 s limit stays):** this voice is slower: the 5 test lines took 24 s against 15.5 s in the old chain
+  (~1.35 words/s with pauses). Budget ~60-65 Urdu / ~60 English story words for a 50 s Short and cut words, never speed.
+- voice-check may flag "sound after the last word" when it is a breath: listen, a breath is fine.
+- Until the owner approves the A/B sample (2026-12-15) old films keep `fx` "classic" (default); switching an old film
+  re-cuts its saved take with `VOICE_RAW=1` (0 calls) but its timing changes, so its scenes must be re-checked.
+
 ## 3a2. Tilawat: every Quran ayat on screen is also recited (owner, 2026-12-08)
 Whenever a film shows a Quran ayat (in the middle, at the end, a Quranic story, anywhere), a qari recites it while the
 Arabic text is on screen: give that moment its own line with `tilawat: { ref: "18:39", reciter: "ar.alafasy",

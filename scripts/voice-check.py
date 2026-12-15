@@ -10,6 +10,7 @@ import difflib
 import json
 import os
 import sys
+import re
 import unicodedata
 import wave
 
@@ -31,9 +32,9 @@ def norm(s):
 
 
 def script_text(l):
-    if lang == "ur":
-        return l.get("voiceText", l["text"])
-    return l["en"].get("voiceText", l["en"]["text"])
+    t = l.get("voiceText", l["text"]) if lang == "ur" else l["en"].get("voiceText", l["en"]["text"])
+    # [whispers], [softly]: Gemini acting tags (voice.fx natural, 2026-12-15) are never spoken; <long pause> neither
+    return re.sub(r"\[[^\]]*\]|<[^>]*>", " ", t)
 
 
 lines = [(f"{sc['id']}#{i}", script_text(l)) for sc in film["scenes"] for i, l in enumerate(sc["lines"]) if not l.get("tilawat")]

@@ -71,6 +71,10 @@ ending. Count it BEFORE the voice: ~2.3 Urdu words/s and ~2.4 English words/s in
 (lead + tail); a 50 s Short = story ≤ 46 s ≈ 90 Urdu / 85 English words. Show the owner the estimate with the script;
 after voice.yml check both timing.json totals and fix the text (never a faster voice) before building scenes.
 
+## Natural voice (owner, 2026-12-15: "ai voice ko hi aese use karna hai ki ai na lage")
+New films: `voice.fx: "natural"`, tempo 1.0 (max 1.05), maxPause 0.45, director's-notes style prompt + 1-3 `[whispers]`-type
+tags in voiceText, ~60-65 Urdu story words for 50 s. Why and the exact prompt: skill `new-film` 3a1.
+
 ## Voice check + owner sees it first (owner, 2026-12-13)
 After every voice: word-times.yml runs `scripts/voice-check.py` (every clip word for word against the script: no
 split or doubled salawat, no stray word). Then show the owner the heard transcript and the 1 s frame sheet, and render

@@ -6,6 +6,7 @@
 # interpolates words Whisper missed, and writes [word, start second] into public/voice/<id>[-en]/timing.json -> lines[key].words.
 import difflib
 import json
+import re
 import sys
 import unicodedata
 
@@ -61,7 +62,7 @@ for sc in film["scenes"] + ends:
         if key not in timing["lines"] or key not in asr_all or line.get("tilawat"):
             continue
         shown = (line["text"] if lang == "ur" else line["en"]["text"]).split()
-        basis = (line.get("voiceText", line["text"]) if lang == "ur" else line["en"].get("voiceText", line["en"]["text"])).split()
+        basis = re.sub(r"\[[^\]]*\]", " ", line.get("voiceText", line["text"]) if lang == "ur" else line["en"].get("voiceText", line["en"]["text"])).split()  # [whispers] tags are never spoken
         asr = [(w, t, norm(w)) for w, t in asr_all[key]]
         asr = [a for a in asr if a[2]]
         sw = [norm(w) for w in basis]

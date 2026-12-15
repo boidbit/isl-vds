@@ -26,6 +26,8 @@ Why it was slow: shots are planned on the nominal timeline (~55 s) but the Urdu 
 stretches every shot by 1.3-1.5x; one long line = one long shot; "…" makes Gemini pause.
 - **Owner, 2026-12-07: "chota banane ke chakkar mein voice fast mat karo, story ki aatma mat khona".** Tempo follows
   the mood (motion-bar table), never a length target; if the story needs more time, choose the longer format.
+- **Owner, 2026-12-15 (natural voice, skill `new-film` 3a1): no speed-up for new films (tempo 1.0, max 1.05); the speed-up is
+  one of the things that made the voice sound like AI. Fit the length with fewer words.**
 - **Voice speed (older rule, capped by the line above):** Urdu (and English) narration is sped up 12-15% without changing pitch (ffmpeg `atempo`) when
   the timing is made, so the plan and the voice agree. Target film length 50-60 s. (Implement in `scripts/voice.ts`
   / `audio-split.ts` as a film.json `voice.tempo`, default 1.12 for ur, 1.06 for en, then check the timing.)

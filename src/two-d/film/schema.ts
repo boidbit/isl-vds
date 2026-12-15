@@ -123,6 +123,11 @@ export const FilmSchema = z.object({
       endingsCall: z.enum(["same", "separate"]).default("same"),
       /** Speed-up of every spoken line per language (ffmpeg atempo, pitch kept), e.g. {ur: 1.12, en: 1.06}. Skill fast-and-alive. */
       tempo: z.object({ ur: z.number().min(0.8).max(1.4).optional(), en: z.number().min(0.8).max(1.4).optional() }).optional(),
+      /** Voice treatment (owner, 2026-12-15: "ai voice ko aese use karna hai ki ai na lage"). "natural": no slapback echo,
+       * small real room (public/sfx/room-ir-small.wav), gentle 2:1 compression, more dynamics, breaths kept when pauses are
+       * capped (maxPause at -50 dB), faint room tone under the voice. Use it with tempo <= 1.05 and maxPause ~0.45.
+       * "classic" = the old chain (every film before 2026-12-15). Skill new-film "Natural voice". */
+      fx: z.enum(["classic", "natural"]).default("classic"),
     })
     .default({}),
   assets: z.array(z.string()).default([]),

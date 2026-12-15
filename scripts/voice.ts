@@ -164,13 +164,31 @@ const FX: Record<string, string> = {
 const TEMPO = film.voice.tempo?.[lang] ?? 1;
 /** film.json voice.maxPause: every silence inside a line is cut down to this many seconds (a slow, pause-heavy take). */
 const MAX_PAUSE = typeof film.voice.maxPause === "object" ? film.voice.maxPause[lang] : film.voice.maxPause;
-const SHORTEN = MAX_PAUSE ? `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE}:stop_threshold=-40dB:stop_silence=${MAX_PAUSE}:detection=rms,` : "";
+/** voice.fx "natural" (owner, 2026-12-15: "ai na lage"): see FX_NATURAL. */
+const NATURAL = film.voice.fx === "natural";
+// natural: -50 dB keeps the breaths between phrases (at -40 dB they were cut away, a strong "AI" tell)
+const SHORTEN = MAX_PAUSE ? `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE}:stop_threshold=${NATURAL ? -50 : -40}dB:stop_silence=${MAX_PAUSE}:detection=rms,` : "";
+if (NATURAL && TEMPO > 1.05) console.warn(`  voice.fx natural with tempo ${TEMPO}: above 1.05 the speed-up itself sounds machine-made; cut words instead`);
+/** Natural treatment (2026-12-15 A/B on do-halke-kalime): the old chain's single 38 ms echo (aecho) gave a metallic,
+ * comb-filtered "robot" ring and its 3:1 fast compression flattened every word to one level. Instead: cut the boxy
+ * 250 Hz, a gentler low lift, light de-essing, slow 2:1 compression, a small real room (convolution with
+ * public/sfx/room-ir-small.wav, 14% wet), loudness with more range (LRA 9), and a faint room tone so the gaps are
+ * never dead digital silence. */
+const FX_NATURAL = "highpass=f=70,equalizer=f=250:t=q:w=1:g=-1.5,bass=g=3:f=120,equalizer=f=2500:t=q:w=1:g=1,deesser=i=0.25,acompressor=threshold=-22dB:ratio=2:attack=15:release=200:makeup=1.5";
+const ROOM_IR = join(root, "public", "sfx", "room-ir-small.wav");
 
 const treat = (pcm: Pcm, speaker: string): Pcm => {
   const tmpIn = join(rawDir, "_in.wav");
   const tmpOut = join(rawDir, "_out.wav");
   writeFileSync(tmpIn, writeWav(pcm));
-  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", tmpIn, "-af", SHORTEN + (TEMPO !== 1 ? `atempo=${TEMPO},` : "") + (speaker === "narrator" ? FX.narrator : FX.character), "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
+  const pre = SHORTEN + (TEMPO !== 1 ? `atempo=${TEMPO},` : "");
+  const args = NATURAL && existsSync(ROOM_IR)
+    ? ["-i", tmpIn, "-i", ROOM_IR, "-filter_complex",
+       `[0:a]${pre}${FX_NATURAL},asplit[d][w];[w][1:a]afir=gtype=none[r];[d][r]amix=inputs=2:weights='1 0.14':normalize=0:duration=first,` +
+       `loudnorm=I=-16:TP=-1.5:LRA=9,aresample=${SR}[v];anoisesrc=c=brown:r=${SR}:a=0.0015:seed=3,lowpass=f=900[n];` +
+       `[v][n]amix=inputs=2:weights='1 1':normalize=0:duration=first`]
+    : ["-i", tmpIn, "-af", pre + (speaker === "narrator" ? FX.narrator : FX.character)];
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args, "-ar", String(SR), "-ac", "1", "-sample_fmt", "s16", tmpOut]);
   if (r.status !== 0) {
     console.warn(`  ffmpeg treatment failed, using dry voice: ${r.stderr?.toString().slice(0, 200)}`);
     return pcm;
@@ -235,7 +253,7 @@ if (SEPARATE_ENDINGS && endingEntries.length) batches.push({ group: ["narrator"]
 
 for (const { group, name, lines } of batches) {
   const hash = createHash("sha256")
-    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), ...(MAX_PAUSE ? [MAX_PAUSE] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
+    .update(JSON.stringify([film.voice.model, ...(TEMPO !== 1 ? [TEMPO] : []), ...(MAX_PAUSE ? [MAX_PAUSE] : []), ...(NATURAL ? ["natural"] : []), lines.map((l) => (l.style ? [l.speaker, l.text, l.style] : [l.speaker, l.text])), group.map((s) => speakerVoice(film, s, lang))]))
     .digest("hex")
     .slice(0, 16);
   const cached = process.env.VOICE_RAW !== "1" && lines.every((l) => previous?.lines[l.key]?.hash === hash && existsSync(join(root, "public", previous.lines[l.key].file)));
