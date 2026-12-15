@@ -136,7 +136,7 @@ const Box: React.FC<{ p: V3; s: V3; rot?: V3; m: M; shadow?: boolean }> = ({ p, 
   </mesh>
 );
 /** a box with the mud texture tiled at ~1 m per brick block (front face) */
-const Mud: React.FC<{ p: V3; s: V3; rot?: V3; tint?: string }> = ({ p, s, rot, tint = "#ffffff" }) => (
+const Mud: React.FC<{ p: V3; s: V3; rot?: V3; tint?: string }> = ({ p, s, rot, tint = "#c4cad8" }) => (
   <Box p={p} s={s} rot={rot} m={{ c: tint, map: tex("mud", [Math.max(0.3, s[0] / 1.2), Math.max(0.3, s[1] / 1.2)], mudTex) }} />
 );
 const Cyl: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; rot?: V3; seg?: number; map?: THREE.Texture }> = ({ p, r, r2, h, c, rot, seg = 12, map }) => (
@@ -147,8 +147,8 @@ const Cyl: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; rot?:
 );
 
 // ------------------------------------------------------------------ light presets (new: cold silver moon, fire ruin, gold dawn)
-export const FROST: Light = { top: "#050a16", mid: "#182640", low: "#3a4a66", sun: [-0.35, 0.72, 0.6], sunCol: "#c4d6ff", sunI: 1.05, amb: "#56688e", ambI: 0.62, fog: "#162034", near: 22, far: 210, stars: 1 };
-export const RUIN_NIGHT: Light = { top: "#08061a", mid: "#201838", low: "#3a2a44", sun: [0.4, 0.7, 0.5], sunCol: "#a8a8e8", sunI: 0.35, amb: "#40385a", ambI: 0.42, fog: "#140e20", near: 14, far: 120, stars: 1 };
+export const FROST: Light = { top: "#050a16", mid: "#182640", low: "#3a4a66", sun: [-0.35, 0.72, 0.6], sunCol: "#b8ccff", sunI: 1.5, amb: "#5a6c96", ambI: 0.7, fog: "#162034", near: 22, far: 210, stars: 1 };
+export const RUIN_NIGHT: Light = { top: "#08061a", mid: "#201838", low: "#3a2a44", sun: [0.4, 0.7, 0.5], sunCol: "#a8b0f0", sunI: 0.6, amb: "#4a4c78", ambI: 0.62, fog: "#140e20", near: 14, far: 120, stars: 1 };
 export const RUIN_DAWN: Light = { top: "#2a3466", mid: "#8a78a8", low: "#e6a890", sun: [0.6, 0.18, -0.7], sunCol: "#ffc8a0", sunI: 0.9, amb: "#8a82a4", ambI: 0.7, fog: "#6a5a78", near: 20, far: 160, stars: 0.2 };
 export const GOLD_DAWN: Light = { top: "#2c4280", mid: "#e89a6a", low: "#ffd8a0", sun: [0.04, 0.1, -1], sunCol: "#ffc882", sunI: 2.3, amb: "#c0a4a0", ambI: 0.85, fog: "#ecbc90", near: 40, far: 520, stars: 0 };
 
@@ -167,7 +167,7 @@ export const QASBA = {
   READER: [0.12, 1.75, -1.62] as V3,
   REHAL: [0.12, 1.75, -1.24] as V3,
   DIYA: [-0.58, 2.2, -1.32] as V3,
-  MOON: [-46, 92, -230] as V3,
+  MOON: [-20, 120, -200] as V3,
 };
 /** the window opening's corners (outer face) for clipping the reader cut-out */
 export const qasbaWindow = (): V3[] => [
@@ -306,7 +306,7 @@ export const Qasba: React.FC<{ t: number; lamp?: number }> = ({ t, lamp = 1 }) =
       </group>
       {/* window light spilling out on the frost and on him */}
       <Shafts3D beams={[{ from: [0, 2.65, -0.6], to: [0.5, 0.2, 3.2], r: 1.2 }]} color="#ffd49a" opacity={0.05 * lamp} />
-      <pointLight position={[0.2, 2.6, 0.9]} color="#ffc078" intensity={2.2 * flick} distance={4} decay={2} />
+      <pointLight position={[0.2, 2.6, 0.9]} color="#ffc078" intensity={0.9 * flick} distance={3} decay={2} />
       {/* the lane: neighbour walls, a far gate, the bare tree, far roofs */}
       <Mud p={[-7.5, 1.6, 4]} s={[0.45, 3.2, 8]} tint="#d8d0d0" />
       <Mud p={[8, 1.3, 3.5]} s={[0.45, 2.6, 7]} tint="#d8d0d0" />
@@ -342,14 +342,14 @@ const Arch: React.FC<{ x: number; z: number; w?: number; h?: number; broken?: bo
   const r = w / 2;
   return (
     <group position={[x, 0, z]} rotation={[0, rotY, 0]}>
-      <Mud p={[-r, h / 2, 0]} s={[0.42, h, 0.5]} tint="#c8b4a8" />
-      {!broken && <Mud p={[r, h / 2, 0]} s={[0.42, h, 0.5]} tint="#c8b4a8" />}
-      {broken && <Mud p={[r, h * 0.28, 0]} s={[0.42, h * 0.56, 0.5]} tint="#c8b4a8" />}
+      <Mud p={[-r, h / 2, 0]} s={[0.42, h, 0.5]} tint="#a8a4ac" />
+      {!broken && <Mud p={[r, h / 2, 0]} s={[0.42, h, 0.5]} tint="#a8a4ac" />}
+      {broken && <Mud p={[r, h * 0.28, 0]} s={[0.42, h * 0.56, 0.5]} tint="#a8a4ac" />}
       <mesh position={[0, h, 0]} castShadow receiveShadow>
         <torusGeometry args={[r, 0.21, 8, 20, broken ? Math.PI * 0.42 : Math.PI]} />
-        <meshStandardMaterial color="#9a8070" roughness={0.95} map={tex("mud", [1, 0.4], mudTex)} />
+        <meshStandardMaterial color="#8c8890" roughness={0.95} map={tex("mud", [1, 0.4], mudTex)} />
       </mesh>
-      {!broken && <Mud p={[0, h + r + 0.35, 0]} s={[w + 0.45, 0.5, 0.5]} tint="#bba496" />}
+      {!broken && <Mud p={[0, h + r + 0.35, 0]} s={[w + 0.45, 0.5, 0.5]} tint="#a09ca4" />}
     </group>
   );
 };
@@ -389,7 +389,7 @@ const Fire3D: React.FC<{ at: V3; t: number; level: number }> = ({ at, t, level }
         <circleGeometry args={[0.32, 16]} />
         <meshBasicMaterial color={new THREE.Color("#ff4a10").multiplyScalar(0.6 + 1.2 * (1 - level))} toneMapped={false} />
       </mesh>
-      <pointLight position={[0, 0.7, 0]} color="#ff8a3a" intensity={14 * fl + 1.5} distance={9} decay={2} castShadow={false} />
+      <pointLight position={[0, 0.7, 0]} color="#ffa458" intensity={5 * fl + 0.8} distance={8} decay={2} castShadow={false} />
       <Dust3D c={[0, 0.3, 0]} t={t * 3} r={0.5} n={60} color="#ffa040" size={0.03} />
     </group>
   );
@@ -421,13 +421,13 @@ export const Khandar: React.FC<{ t: number; fire?: number; dawn?: number }> = ({
       {[-3, -1, 1, 3].map((x, i) => (
         <Arch key={i} x={x * 1.05} z={-4.7} broken={i === 2} />
       ))}
-      <Mud p={[0, 1.1, -5.4]} s={[9.5, 2.2, 0.4]} tint="#b4a094" />
+      <Mud p={[0, 1.1, -5.4]} s={[9.5, 2.2, 0.4]} tint="#9c98a2" />
       {/* side walls, broken to uneven heights */}
       {Array.from({ length: 7 }, (_, i) => (
-        <Mud key={"l" + i} p={[-4.6, (1.2 + H(i, 131) * 1.8) / 2, -4.4 + i * 1.05]} s={[0.45, 1.2 + H(i, 131) * 1.8, 1.08]} tint="#beaa9c" />
+        <Mud key={"l" + i} p={[-4.6, (1.2 + H(i, 131) * 1.8) / 2, -4.4 + i * 1.05]} s={[0.45, 1.2 + H(i, 131) * 1.8, 1.08]} tint="#a4a0a8" />
       ))}
       {Array.from({ length: 7 }, (_, i) =>
-        i === 4 ? null : <Mud key={"r" + i} p={[4.6, (1.0 + H(i, 132) * 2.0) / 2, -4.4 + i * 1.05]} s={[0.45, 1.0 + H(i, 132) * 2.0, 1.08]} tint="#beaa9c" />,
+        i === 4 ? null : <Mud key={"r" + i} p={[4.6, (1.0 + H(i, 132) * 2.0) / 2, -4.4 + i * 1.05]} s={[0.45, 1.0 + H(i, 132) * 2.0, 1.08]} tint="#a4a0a8" />,
       )}
       {/* the gate gap onto the dark road */}
       <Arch x={4.6} z={K.GATE[2]} w={1.1} h={2.1} rotY={Math.PI / 2} />
@@ -441,7 +441,7 @@ export const Khandar: React.FC<{ t: number; fire?: number; dawn?: number }> = ({
         const z = -4.3 + H(i, 142) * 6.2;
         if (Math.hypot(x - K.FIRE[0], z - K.FIRE[2]) < 1.6) return null;
         const s = 0.12 + H(i, 143) * 0.3;
-        return <Mud key={"rb" + i} p={[x, s / 2, z]} s={[s * 1.4, s, s]} rot={[0, H(i, 144) * 3, H(i, 145) * 0.4]} tint="#a89484" />;
+        return <Mud key={"rb" + i} p={[x, s / 2, z]} s={[s * 1.4, s, s]} rot={[0, H(i, 144) * 3, H(i, 145) * 0.4]} tint="#94909a" />;
       })}
       <Cyl p={[-3.2, 0.14, -2.6]} r={0.12} h={2.6} c="#3a2a1c" rot={[0, 0.5, Math.PI / 2 - 0.1]} />
       <Cyl p={[2.9, 0.16, -3.6]} r={0.13} r2={0.17} h={0.3} c="#8a4a2a" />
@@ -484,9 +484,9 @@ const FarTown: React.FC<{ z: number }> = ({ z }) => (
   <group position={[0, 0, z]}>
     {/* hills round the town */}
     {Array.from({ length: 9 }, (_, i) => (
-      <mesh key={i} position={[(i - 4) * 34 + H(i, 161) * 12, 0, -20 - H(i, 162) * 40]} scale={[26 + H(i, 163) * 18, 18 + H(i, 164) * 26, 20]}>
-        <coneGeometry args={[1, 1.4, 7]} />
-        <meshStandardMaterial color="#7a5a4a" roughness={1} flatShading />
+      <mesh key={i} position={[(i - 4) * 34 + H(i, 161) * 12, 0, -20 - H(i, 162) * 40]} scale={[30 + H(i, 163) * 20, 16 + H(i, 164) * 18, 22]}>
+        <sphereGeometry args={[1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#6a5048" roughness={1} />
       </mesh>
     ))}
     {/* the town wall and houses */}
@@ -541,7 +541,7 @@ export const Raah: React.FC<{ t: number; sun?: number }> = ({ t, sun = 0.5 }) =>
       {/* the road: a trodden strip with stones along it */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -80]} receiveShadow>
         <planeGeometry args={[2.2, 180]} />
-        <meshStandardMaterial color="#b08058" roughness={1} />
+        <meshStandardMaterial color="#c4a07a" roughness={1} />
       </mesh>
       {Array.from({ length: 50 }, (_, i) => {
         const z = 6 - i * 3.4;

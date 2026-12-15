@@ -171,26 +171,26 @@ const actorsAt = (f: number): Act[] => {
 // ------------------------------------------------------------------ camera (one continuous move per shot, soft dips between)
 type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number };
 // wall: low behind him, rising with him, then over his shoulder into the window
-const W_A = sh([1.75, 0.5, 3.4], [1.0, 2.5, 0], 44);
-const W_B = sh([1.5, 2.25, 2.55], [0.55, 2.85, -0.4], 42);
-const W_C = sh([0.62, 2.75, 1.25], [0.1, 2.5, -1.6], 40);
+const W_A = sh([2.2, 0.6, 5.2], [0.9, 2.2, 0], 44);
+const W_B = sh([1.7, 2.1, 4.0], [0.5, 2.8, -0.4], 42);
+const W_C = sh([0.3, 2.72, 1.3], [0.1, 2.5, -1.6], 40);
 // the ayah: from behind-right and below, the moon and the lit window, slowly closer (he stays in the upper half)
 const A_A = sh([3.3, 0.9, 4.6], [0.55, 1.6, 0], 44);
 const A_B = sh([2.9, 1.05, 4.1], [0.6, 1.8, 0], 44);
 // down from the wall
 const DN_B = sh([2.4, 1.1, 4.6], [0.9, 1.4, 0], 44);
 // the ruin
-const R_A = sh([0.9, 1.9, 8.0], [-0.8, 1.0, 1.8], 44);
-const R_B = sh([-2.1, 1.9, 4.6], [-0.9, 0.95, -2.3], 50);
+const R_A = sh([1.2, 2.3, 9.6], [-0.8, 1.0, 1.8], 46);
+const R_B = sh([-2.4, 2.1, 5.7], [-0.9, 0.95, -2.3], 50);
 const F_A = sh([-0.4, 1.1, 0.6], [-0.55, 0.95, -2.9], 42);
 const F_B = sh([0.4, 1.1, 0.6], [0.6, 0.95, -2.9], 42);
-const O_A = sh([-2.95, 1.78, 2.25], [-0.15, 0.95, -2.95], 40);
-const O_B = sh([-2.78, 1.62, 1.7], [-0.05, 0.95, -2.95], 35);
-const P_A = sh([-2.15, 0.7, 2.75], [-2.4, 1.15, -0.8], 42);
-const P_B = sh([-2.25, 0.85, 1.95], [-2.4, 1.3, -0.8], 38);
+const O_A = sh([-3.2, 1.85, 2.8], [-0.15, 0.95, -2.95], 40);
+const O_B = sh([-3.05, 1.72, 2.3], [-0.05, 0.95, -2.95], 36);
+const P_A = sh([-1.0, 1.25, 3.7], [-2.3, 0.85, -0.5], 44);
+const P_B = sh([-1.35, 1.0, 3.0], [-2.35, 0.95, -0.6], 42);
 // the dawn road: behind him, rising and pulling back to the far town
-const G_A = sh([0.45, 1.25, 3.1], [0, 1.5, -12], 40);
-const G_B = sh([0.9, 3.1, 7.2], [0, 2.4, -80], 40);
+const G_A = sh([0.6, 1.6, 6.0], [0, 1.4, -14], 40);
+const G_B = sh([1.2, 3.6, 11], [0, 2.4, -80], 40);
 const SEGS: Seg[] = [
   { a: 0, b: D1 - 4, s0: W_A, s1: W_B, focus: [QASBA.CLIMB_X, 2.2, 0.4], range: 4 },
   { a: D1 - 4, b: TIL - 3, s0: W_B, s1: W_C, focus: [0.1, 2.6, -1.4], range: 3 },
@@ -228,7 +228,7 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean }> = ({ f, so, sha
         .map((a) => (
           <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.24} opacity={p === "khandar" ? 0.4 : 0.28} />
         ))}
-      <PostFX focus={s.focus} range={sharp ? 80 : s.range} bloom={p === "raah" ? 0.55 : 0.7} saturation={p === "qasba" ? 0.08 : 0.2} contrast={0.12} brightness={p === "qasba" ? 0.03 : 0.02} />
+      <PostFX focus={s.focus} range={sharp ? 80 : s.range} bloom={p === "raah" ? 0.55 : 0.7} saturation={p === "qasba" ? 0.02 : p === "khandar" ? 0.0 : 0.04} contrast={0.12} brightness={p === "qasba" ? 0.03 : 0.02} />
     </>
   );
 };
@@ -336,16 +336,17 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
   letterSpacing: -1,
 });
 export const THUMB_AT = TIL + 200;
+const THUMB_SHOT = sh([3.4, 1.0, 6.2], [0.6, 2.5, 0], 44);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => {
   useAmiriQuran();
   const frames = TIL_END - TIL;
   return (
     <AbsoluteFill style={{ background: "#05070e" }}>
       <World3D w={VW} h={VH}>
-        <World f={THUMB_AT} sharp />
+        <World f={THUMB_AT} so={THUMB_SHOT} sharp />
       </World3D>
       <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
-        <Picture f={THUMB_AT} />
+        <Picture f={THUMB_AT} so={THUMB_SHOT} />
       </svg>
       <TilawatCard
         arabic="أَلَمۡ يَأۡنِ لِلَّذِينَ ءَامَنُوٓاْ أَن تَخۡشَعَ قُلُوبُهُمۡ لِذِكۡرِ ٱللَّهِ"
