@@ -107,7 +107,7 @@
           "text": "Andar koi Quran padh raha tha.",
           "voiceText": "अंदर कोई क़ुरान पढ़ रहा था।",
           "en": {
-            "text": "Inside, someone was reciting the Quran."
+            "text": "Inside, someone recited the Quran."
           },
           "style": "a soft awed whisper"
         },
@@ -120,7 +120,9 @@
           "tilawat": {
             "ref": "57:16",
             "reciter": "ar.alafasy",
-            "arabic": "أَلَمۡ يَأۡنِ لِلَّذِينَ ءَامَنُوٓاْ أَن تَخۡشَعَ قُلُوبُهُمۡ لِذِكۡرِ ٱللَّهِ"
+            "arabic": "أَلَمۡ يَأۡنِ لِلَّذِينَ ءَامَنُوٓاْ أَن تَخۡشَعَ قُلُوبُهُمۡ لِذِكۡرِ ٱللَّهِ",
+            "from": 0,
+            "to": 9.35
           }
         },
         {
@@ -142,7 +144,7 @@
           "text": "Woh laut kar ek khandar mein ruka. Wahan musafir keh rahe the:",
           "voiceText": "वो लौट कर एक खंडहर में रुका। वहाँ मुसाफ़िर कह रहे थे:",
           "en": {
-            "text": "He turned back and stopped at a ruin. Travellers there were saying:"
+            "text": "He turned back to a ruin. Travellers there said:"
           },
           "style": "calm storytelling, then tense"
         },
