@@ -1,0 +1,236 @@
+{
+  "id": "tapakti-chhat",
+  "title": "Tapakti Chhat",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "source": {
+    "references": [
+      "Hasan Basri (rah) ka mashhoor waqia (Hilyat al-Awliya se mansoob batate hain, Arabic asl dekha nahi; Hadith nahi, sanad sabit nahi); Sahih Bukhari 6014 / Sahih Muslim 2625 (Jibreel padosi ki taakeed karte rahe)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, unhurried-but-not-slow pace; a tired, tense night at the start (a wife's anger at the door), a quiet steady passing of years, a hush when the neighbour sees the pot, his voice breaking when he weeps, warm relief at his Islam, awe on the name, the last question soft and personal. When a line is marked 'spoken as the wife' or 'spoken as the neighbour' shift into that person's voice and feeling. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word.",
+        "styleEn": "English storyteller, cinematic and intimate: natural, steady, unhurried-but-not-slow pace; a tired, tense night at the start (a wife's anger at the door), a quiet steady passing of years, a hush when the neighbour sees the pot, his voice breaking when he weeps, warm relief at his Islam, awe on the name, the last question soft and personal. When a line is marked 'spoken as the wife' or 'spoken as the neighbour' shift into that person's voice and feeling. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word."
+      },
+      "aadmi": {
+        "voice": "Enceladus",
+        "style": "Hindi-Urdu speaking a very old, gentle scholar, frail and ill in the last scenes: soft, slightly hoarse and breathy, humble, kind, calm and certain, never preachy, never comic. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given.",
+        "styleEn": "English speaking a very old, gentle scholar, frail and ill in the last scenes: soft, slightly hoarse and breathy, humble, kind, calm and certain, never preachy, never comic. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given."
+      }
+    },
+    "tempo": {
+      "ur": 1.05,
+      "en": 1.05
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "fitVoice": true,
+  "captionColor": "#ffd25a",
+  "captionWords": 2,
+  "assets": [],
+  "scenes": [
+    {
+      "id": "raat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bees saal! Aap shikayat kyun nahi karte?",
+          "voiceText": "बीस साल! आप शिकायत क्यों नहीं करते?",
+          "en": {
+            "text": "Twenty years! Why don't you complain?"
+          },
+          "style": "a tired wife at the end of her patience, furious but loving, voice cracking on 'twenty years'. Spoken as the wife, not the narrator"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Rasoolullah ﷺ ne farmaya: Jibreel padosi ki itni taakeed karte rahe, ke mujhe laga wo use waris bana denge.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जिब्रील पड़ोसी की इतनी ताकीद करते रहे, कि मुझे लगा वो उसे वारिस बना देंगे।",
+          "en": {
+            "text": "The Messenger of Allah ﷺ said: Jibreel kept urging me about the neighbour so much, I thought he would make him an heir."
+          },
+          "style": "a very old, gentle, humble man, soft and slightly hoarse, calm and certain, never preaching, quoting the Prophet with deep love"
+        }
+      ]
+    },
+    {
+      "id": "saal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wo roz chupchaap matka khaali karta… saal guzarte gaye.",
+          "voiceText": "वो रोज़ चुपचाप मटका ख़ाली करता… साल गुज़रते गए।",
+          "en": {
+            "text": "Every day he quietly emptied the pot… the years went by."
+          },
+          "style": "quiet, steady, time passing, a little ache"
+        }
+      ]
+    },
+    {
+      "id": "padosi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir wo bimaar pada. Padosi khabar lene aaya.",
+          "voiceText": "फिर वो बीमार पड़ा। पड़ोसी ख़बर लेने आया।",
+          "en": {
+            "text": "Then he fell ill. The neighbour came to ask after him."
+          },
+          "style": "soft, concerned, a hush before the reveal"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ye… kitne saal se?",
+          "voiceText": "ये… कितने साल से?",
+          "en": {
+            "text": "This… for how many years?"
+          },
+          "style": "spoken as the neighbour, stunned, quiet, voice going thin with dawning horror"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Bees saal.",
+          "voiceText": "बीस साल।",
+          "en": {
+            "text": "Twenty years."
+          },
+          "style": "very weak from illness, just a breath, no complaint at all"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aapne ek baar bhi nahi kaha?",
+          "voiceText": "और आपने एक बार भी नहीं कहा?",
+          "en": {
+            "text": "And you never said a word?"
+          },
+          "style": "spoken as the neighbour, shaken, close to tears, almost a whisper"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Padosi ka haq hai.",
+          "voiceText": "पड़ोसी का हक़ है।",
+          "en": {
+            "text": "It is a neighbour's right."
+          },
+          "style": "weak, gentle, a faint kind smile in the voice, as if it were nothing"
+        }
+      ]
+    },
+    {
+      "id": "toot",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Padosi wahin ro pada…",
+          "voiceText": "पड़ोसी वहीं रो पड़ा…",
+          "en": {
+            "text": "The neighbour broke down right there…"
+          },
+          "style": "moved, hushed, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Jis deen ne aapko ye banaya… mujhe bhi us mein le lijiye.",
+          "voiceText": "जिस दीन ने आपको ये बनाया… मुझे भी उसमें ले लीजिए।",
+          "en": {
+            "text": "The faith that made you like this… take me into it too."
+          },
+          "style": "spoken as the neighbour, sobbing, humble and sincere, voice breaking, then steadier at the end"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur usi din Musalman ho gaya.",
+          "voiceText": "और उसी दिन मुसलमान हो गया।",
+          "en": {
+            "text": "…and that very day he became a Muslim."
+          },
+          "style": "warm, relieved, a smile in the voice"
+        }
+      ]
+    },
+    {
+      "id": "naam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh aadmi the… Hasan Basri.",
+          "voiceText": "वो आदमी थे… हसन बसरी।",
+          "en": {
+            "text": "That man was… Hasan Basri."
+          },
+          "style": "a hush, then quiet awe and warmth on the name"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… apne padosi ko kya dete hain?",
+          "voiceText": "और आप… अपने पड़ोसी को क्या देते हैं?",
+          "en": {
+            "text": "And you… what do you give your neighbour?"
+          },
+          "style": "soft, slow and personal, the last question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe kijiye.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Subscribe for more stories like this."
+      },
+      "style": "warm, personal"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Pareshan padosi wale dost ko bhejiye.",
+      "voiceText": "परेशान पड़ोसी वाले दोस्त को भेजिए।",
+      "en": {
+        "text": "Send this to a friend with a difficult neighbour."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ise apne padosiyon ke saath share kijiye.",
+      "voiceText": "इसे अपने पड़ोसियों के साथ शेयर कीजिए।",
+      "en": {
+        "text": "Share this with your neighbours."
+      },
+      "style": "warm, personal"
+    }
+  },
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Bees saal… shikayat nahi?",
+      "en": "20 years… no complaint?"
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "publish": {}
+}

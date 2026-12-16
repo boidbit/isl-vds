@@ -226,6 +226,36 @@
      "note": "unused"
     }
    ]
+  },
+  {
+   "film": "tapakti-chhat",
+   "date": "2026-12-16",
+   "picks": [
+    {
+     "id": "buzurg-ganja",
+     "palette": 2,
+     "seed": 8701,
+     "role": "lead"
+    },
+    {
+     "id": "nani",
+     "palette": 0,
+     "seed": 8702,
+     "role": "side"
+    },
+    {
+     "id": "ladka",
+     "palette": 2,
+     "seed": 8703,
+     "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 1,
+     "seed": 8704,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
