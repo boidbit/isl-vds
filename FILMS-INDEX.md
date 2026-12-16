@@ -25,7 +25,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | ek-daana-zyada | Ek Daana Zyada | Quran 17:35 | main | film-ek-daana-zyada (2026-12-05) |
 | ek-dubki | Ek Dubki | Muslim 2807 | main | film-ek-dubki (2026-12-13) |
 | ek-khajoor-do-betiyan | Ek Khajoor, Do Betiyan | Muslim 2630 | main | film-ek-khajoor-do-betiyan (2026-11-30) |
-| garam-raakh | Garam Raakh (Sahih Muslim 2558), v3: modern Qahira (Cairo), confrontation se shuru | Muslim 2558 | main | - |
+| garam-raakh | Garam Raakh (Sahih Muslim 2558), v4: purana Hindustan (Awadh ka qasba, 1930s) | Muslim 2558 | main | - |
 | godi-ka-bachcha-bola | Godi Ka Bachcha Bola | Bukhari 3436; Muslim 2550b | main | film-godi-ka-bachcha-bola (2026-12-07) |
 | gufa-ke-teen | Gufa Mein Phanse 3 Insaan | Bukhari 2272; Bukhari 2215 | main | film-gufa-ke-teen (2026-11-27) |
 | gufa-wale-naujawan | Gufa Wale Naujawan | Quran 18:9 | main | film-gufa-wale-naujawan (2026-12-08) |
