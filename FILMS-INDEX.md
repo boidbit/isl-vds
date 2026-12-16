@@ -25,7 +25,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | ek-daana-zyada | Ek Daana Zyada | Quran 17:35 | main | film-ek-daana-zyada (2026-12-05) |
 | ek-dubki | Ek Dubki | Muslim 2807 | main | film-ek-dubki (2026-12-13) |
 | ek-khajoor-do-betiyan | Ek Khajoor, Do Betiyan | Muslim 2630 | main | film-ek-khajoor-do-betiyan (2026-11-30) |
-| garam-raakh | Garam Raakh (Sahih Muslim 2558) | Muslim 2558 | main | - |
+| garam-raakh | Garam Raakh (Sahih Muslim 2558), v2: Qahira (Cairo) ki kahani | Muslim 2558 | main | - |
 | godi-ka-bachcha-bola | Godi Ka Bachcha Bola | Bukhari 3436; Muslim 2550b | main | film-godi-ka-bachcha-bola (2026-12-07) |
 | gufa-ke-teen | Gufa Mein Phanse 3 Insaan | Bukhari 2272; Bukhari 2215 | main | film-gufa-ke-teen (2026-11-27) |
 | gufa-wale-naujawan | Gufa Wale Naujawan | Quran 18:9 | main | film-gufa-wale-naujawan (2026-12-08) |
@@ -44,7 +44,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | laal-mohar | Laal Mohar (ek misaal, Sahih al-Bukhari 6133) | Bukhari 6133 | main | - |
 | laal-patti-aur-cheel | Laal Patti aur Cheel | Bukhari 439 | main | film-laal-patti-aur-cheel (2026-11-29) |
 | ladka-jaadugar-badshah | Ladka, Jaadugar aur Badshah | Muslim 3005 | main | film-ladka-jaadugar-badshah (2026-12-01) |
-| langda-parinda | Langda Parinda | Tirmidhi 2344; Bukhari 1429 | main | - |
+| langda-parinda | Langda Parinda | Tirmidhi 2344; Bukhari 1429 | main | film-langda-parinda (2026-12-16) |
 | maa-se-zyada-meharbaan | Maa se zyada meharbaan | Bukhari 5999 | main | film-maa-se-zyada-meharbaan (2026-12-15) |
 | mahal-ki-chhat-par-oont | Mahal Ki Chhat Par Oont | Ibrahim bin Adham (rah) ka mashhoor waqia: Tazkiratul Auliya (Attar), Masnavi (Rumi); Bukhari 6416 | main | film-mahal-ki-chhat-par-oont (2026-12-06) |
 | main-bimaar-tha | Main Bimaar Tha | Muslim 2569 | main | film-main-bimaar-tha (2026-12-14) |

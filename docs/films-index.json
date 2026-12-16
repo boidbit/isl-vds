@@ -679,8 +679,8 @@
   },
   {
    "slug": "garam-raakh",
-   "title": "Garam Raakh (Sahih Muslim 2558)",
-   "first_line": "Garam Raakh (Sahih Muslim 2558)",
+   "title": "Garam Raakh (Sahih Muslim 2558), v2: Qahira (Cairo) ki kahani",
+   "first_line": "Garam Raakh (Sahih Muslim 2558), v2: Qahira (Cairo) ki kahani",
    "refs": [
     "Muslim 2558"
    ],
@@ -1580,7 +1580,10 @@
     "claude/festive-mccarthy-31d92g",
     "claude/zealous-bohr-4ah2jo"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-16",
+    "assets": 19
+   }
   },
   {
    "slug": "maa-se-zyada-meharbaan",
