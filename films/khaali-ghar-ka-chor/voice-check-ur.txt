@@ -25,11 +25,9 @@ OK  naam#0                85%  script: वो घर था… मालिक �
 OK  outro-youtube#0      100%  script: ऐसी कहानियों के लिए सब्सक्राइब करें।
                          heard:  ऐसी कहानियों के लिए सब्स्क्राइब करें
 OK  outro-instagram#0     86%  script: उस दोस्त को भेजिए जो दुनिया के पीछे भाग कर थक गया है।
-                         heard:  उस दोस्त को भीचे जो दुनिया के पीचे भागकर थड़ गया है।
-BAD outro-facebook#0      77%  script: घर वालों के साथ ये कहानी शेयर करें।
-                         heard:  साथ ये कहानी शेर करें।
-                         !! missing at start: 'घरवलक'
+                         heard:  उस दोस्त को भीचे जो दुनिया के पीचे भाग कर थड़ क्या है।
+OK  outro-facebook#0      84%  script: घर वालों के साथ ये कहानी शेयर करें।
+                         heard:  गर्वालों ले साथ ये कहानी शेर करें।
 
 salawat: script 0x, heard 0x
-RESULT: 1 problem(s):
-  outro-facebook#0: missing at start: 'घरवलक'
+RESULT: OK, every clip says exactly its line
