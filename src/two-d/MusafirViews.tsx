@@ -250,7 +250,7 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
   const cxF = turn * 14 * towards; // chest middle (placket / vest gap) moves with the turn
   const SW = 80 * tw; // shoulder half width
   const WW = 50 * tw; // waist half width
-  const HW = (74 + k * 36) * tw; // hem half width
+  const HW = (74 + k * 14) * tw; // hem half width (kneeling: the knees, not a wide disc)
   const lean = clamp((p.lean + (c.stoop ?? 0)) / 60, -0.5, 1);
   const torsoK = 1 - 0.18 * Math.max(0, lean); // leaning forward shortens the torso seen from the front
   const shY = hipY + (-298 - -165) * torsoK; // shoulder line
@@ -268,9 +268,17 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
   );
   const fold = towards > 0 ? c.robeShade : "#00000030";
   const body = towards > 0 ? c.robe : c.robeShade;
-  const skirtL = hem + zL * 5;
-  const skirtR = hem + zR * 5;
-  const skirtD = `M ${-WW} ${hipY + 6} C ${-WW - 8} ${hipY + 70} ${-HW + 2} ${skirtL - 40} ${-HW} ${skirtL} Q 0 ${hem + 9} ${HW} ${skirtR} C ${HW - 2} ${skirtR - 40} ${WW + 8} ${hipY + 70} ${WW} ${hipY + 6} Z`;
+  const skirtL = hem + zL * 5 - k * 16;
+  const skirtR = hem + zR * 5 - k * 16;
+  // kneeling (k -> 1): the cloth over the thighs ends in two round knees on the ground with a dip between them,
+  // and the side curves never bulge below the knees (that read as a round disc under the body)
+  const cpA = hipY + 70 * (1 - k) + 18 * k;
+  const cpB = (sy: number) => sy - 40 * (1 - k) - 6 * k;
+  const bottom =
+    k > 0.3
+      ? `Q ${-HW} ${hem + 6} ${-HW * 0.5} ${hem + 6} Q ${-12} ${hem + 6} 0 ${hem - 12} Q 12 ${hem + 6} ${HW * 0.5} ${hem + 6} Q ${HW} ${hem + 6} ${HW} ${skirtR}`
+      : `Q 0 ${hem + 9} ${HW} ${skirtR}`;
+  const skirtD = `M ${-WW} ${hipY + 6} C ${-WW - 8} ${cpA} ${-HW + 2} ${cpB(skirtL)} ${-HW} ${skirtL} ${bottom} C ${HW - 2} ${cpB(skirtR)} ${WW + 8} ${cpA} ${WW} ${hipY + 6} Z`;
   const torsoD = `M ${-WW} ${hipY + 10} C ${-WW - 6} ${hipY - 40} ${-SW - 4} ${shY + 40} ${-SW + 6} ${shY + 8} Q 0 ${shY - 12} ${SW - 6} ${shY + 8} C ${SW + 4} ${shY + 40} ${WW + 6} ${hipY - 40} ${WW} ${hipY + 10} Z`;
 
   const foot = (x: number, z: number, lift: number, sd: number) => {
@@ -320,8 +328,25 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
             <path d={`M ${shade * 30} ${hipY} L ${shade * (HW + 20)} ${hipY} L ${shade * (HW + 20)} ${hem + 20} L ${shade * 46} ${hem + 20} Q ${shade * 40} ${(hipY + hem) / 2} ${shade * 30} ${hipY} Z`} fill={towards > 0 ? c.robeShade : "#00000028"} opacity={0.75} />
             {[zL, zR].map((z, i) => (z > 0.2 ? <ellipse key={i} cx={(i ? 26 : -26) + cxF * 0.5} cy={(hipY + hem) / 2 + 8} rx={16} ry={32} fill="#ffffff" opacity={0.16 * z} /> : null))}
             {/* hem trim */}
-            <path d={`M ${-HW} ${skirtL - 12} Q 0 ${hem - 3} ${HW} ${skirtR - 12}`} fill="none" stroke={towards > 0 ? c.sash : "#00000030"} strokeWidth={5} opacity={0.8} />
+            {k <= 0.3 && <path d={`M ${-HW} ${skirtL - 12} Q 0 ${hem - 3} ${HW} ${skirtR - 12}`} fill="none" stroke={towards > 0 ? c.sash : "#00000030"} strokeWidth={5} opacity={0.8} />}
+            {k > 0.3 && (
+              <g opacity={Math.min(1, (k - 0.3) * 2)}>
+                {[-1, 1].map((sd) => (
+                  <ellipse key={sd} cx={sd * HW * 0.5} cy={hem - 14} rx={HW * 0.36} ry={14} fill="#ffffff" opacity={towards > 0 ? 0.16 : 0.08} />
+                ))}
+                <path d={`M 0 ${hem - 12} Q -2 ${(hipY + hem) / 2} ${cxF * 0.5} ${hipY + 18}`} fill="none" stroke={fold} strokeWidth={4} strokeLinecap="round" />
+              </g>
+            )}
           </g>
+          {/* kneeling seen from behind: the soles of both feet show under the hem, heels up */}
+          {towards < 0 && k > 0.5 &&
+            [-1, 1].map((sd) => (
+              <g key={`sole${sd}`} opacity={Math.min(1, (k - 0.5) * 3)}>
+                <path d={`M ${sd * 30 - 14} ${hem - 2} L ${sd * 30 - 12} ${hem - 30} L ${sd * 30 + 12} ${hem - 30} L ${sd * 30 + 14} ${hem - 2} Z`} fill={c.robeShade} {...st} strokeWidth={LINE * 0.7} />
+                <ellipse cx={sd * 34} cy={hem - 8} rx={13} ry={19} fill={c.skinShade} {...st} strokeWidth={2.5} />
+                <ellipse cx={sd * 34} cy={hem} rx={9} ry={8} fill={c.sandal} opacity={0.85} />
+              </g>
+            ))}
           {/* folds: from the knees and the hips down to the hem */}
           {[-1, 1].map((sd) => {
             const z = sd < 0 ? zL : zR;
