@@ -42,9 +42,9 @@ const plasterTex = () =>
       c.ellipse(hash2(i, 3) * 256, hash2(i, 4) * 256, 20 + hash2(i, 5) * 50, 6 + hash2(i, 6) * 14, hash2(i, 7) * 0.8 - 0.4, 0, Math.PI * 2);
       c.fill();
     }
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 3; i++) {
       const x = hash2(i, 8) * 256, y = hash2(i, 9) * 256;
-      c.fillStyle = "rgba(120,86,60,0.55)";
+      c.fillStyle = "rgba(120,86,60,0.22)";
       for (let b = 0; b < 3; b++) c.fillRect(x + (b % 2) * 22, y + b * 13, 20, 11);
     }
     c.strokeStyle = "rgba(60,44,30,0.35)";
@@ -160,8 +160,8 @@ const Matka: React.FC<{ at: V3; s?: number; lid?: number }> = ({ at, s = 1, lid 
 );
 
 // ------------------------------------------------------------------ light presets (new: moon-milk palm night, pearl Fajr)
-export const MOON_MILK: Light = { top: "#030d0c", mid: "#0c2420", low: "#1f3a33", sun: [0.3, 0.85, -0.42], sunCol: "#eef6ec", sunI: 1.25, amb: "#2c4a42", ambI: 0.46, fog: "#081816", near: 14, far: 140, stars: 1 };
-export const PRE_DAWN: Light = { top: "#1c2448", mid: "#5a5880", low: "#a88aa0", sun: [0.3, 0.85, -0.42], sunCol: "#d8d0ec", sunI: 0.9, amb: "#6a6688", ambI: 0.62, fog: "#3a3a58", near: 14, far: 140, stars: 0.3 };
+export const MOON_MILK: Light = { top: "#030d0c", mid: "#0c2420", low: "#1f3a33", sun: [0.25, 0.8, 0.55], sunCol: "#eef6ec", sunI: 1.25, amb: "#2c4a42", ambI: 0.46, fog: "#081816", near: 14, far: 140, stars: 1 };
+export const PRE_DAWN: Light = { top: "#1c2448", mid: "#5a5880", low: "#a88aa0", sun: [0.25, 0.8, 0.55], sunCol: "#d8d0ec", sunI: 0.9, amb: "#6a6688", ambI: 0.62, fog: "#3a3a58", near: 14, far: 140, stars: 0.3 };
 export const PEARL_FAJR: Light = { top: "#4a5a8a", mid: "#b4a8c4", low: "#f2dcd2", sun: [0.45, 0.22, 0.85], sunCol: "#ffe4d4", sunI: 1.3, amb: "#a8a2bc", ambI: 0.9, fog: "#c4b8cc", near: 24, far: 220, stars: 0 };
 
 // ------------------------------------------------------------------ Ghar (the poor compound at night)
@@ -179,12 +179,12 @@ export const GHAR = {
   MATKA: [1.95, 0, -2.1] as V3,
   NICHE: [-0.5, 1.25, -4.28] as V3,
   BASIN: [-0.55, 0, -1.95] as V3,
-  MALIK: [-2.05, 0, -3.35] as V3,
+  MALIK: [-1.5, 0, -2.85] as V3,
   // yard: z 0..4.6, front wall 4.6..5.0 (height 2.3), side walls at x = ±4.2
   YARD_WALL_Z: 4.6,
   YARD_WALL_H: 2.3,
   OVEN: [-2.9, 0, 2.6] as V3,
-  MOON: [-37, 79, -182] as V3, // placed so the frame-0 camera sees it right behind the thief on the wall
+  MOON: [46, 103, 165] as V3, // placed so the frame-0 camera (low in the yard) sees it right behind the thief on the wall
 };
 const ROOM_T = 0.3;
 
@@ -195,7 +195,7 @@ const Basin: React.FC<{ at: V3; t: number; ripple: number; moon: number }> = ({ 
     <Cyl p={[0, 0.005, 0]} r={0.26} h={0.01} c="#7a4628" />
     <mesh position={[0, 0.2, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <circleGeometry args={[0.33, 32]} />
-      <meshStandardMaterial color="#20403c" roughness={0.08} metalness={0.3} emissive="#cfe8e0" emissiveIntensity={0.05 + moon * 0.12} />
+      <meshStandardMaterial color="#0e2420" roughness={0.1} metalness={0.2} emissive="#9ec8bc" emissiveIntensity={0.02 + moon * 0.05} />
     </mesh>
     {[0, 1, 2].map((i) => {
       const ph = (t * 0.9 + i / 3) % 1;
@@ -207,7 +207,7 @@ const Basin: React.FC<{ at: V3; t: number; ripple: number; moon: number }> = ({ 
       );
     })}
     {/* a small clay lota beside it */}
-    <group position={[0.42, 0, 0.12]} scale={0.42}>
+    <group position={[-0.44, 0, 0.1]} scale={0.42}>
       <mesh geometry={potGeo} castShadow>
         <meshStandardMaterial color="#a8643c" roughness={0.8} side={THREE.DoubleSide} />
       </mesh>
@@ -367,10 +367,12 @@ const Lamp: React.FC<{ at: V3; t: number; i: number; level: number }> = ({ at, t
 export const Masjid: React.FC<{ t: number; light?: number }> = ({ t, light = 0 }) => {
   const M = MASJID;
   const L = mixLight(PRE_DAWN, PEARL_FAJR, 0.55 + light * 0.45);
-  const wall = { c: "#fff8f0", map: tex("plaster", [4, 1.2], plasterTex) };
+  const wall = { c: "#fffdf8", map: tex("plaster", [4, 1.2], plasterTex) };
   return (
     <group>
       <Atmosphere L={L} at={[0, 0, -3]} shadow={14} />
+      <hemisphereLight args={["#fbeef4", "#9a8a7c", 1.1 + light * 0.4]} />
+      <pointLight position={[0, 2.2, 1.5]} color="#ffe8e0" intensity={6 + light * 4} distance={14} decay={1.5} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial color="#d8ccc0" roughness={0.95} map={tex("earth", [36, 36], earthTex)} />

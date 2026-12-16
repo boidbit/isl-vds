@@ -213,13 +213,13 @@ const masjidActors = (f: number): Act[] => {
 };
 
 // ------------------------------------------------------------------ camera (one move per shot)
-type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number; close?: boolean };
-// frame 0: outside the back wall, low, the thief crouched on the wall top against the milk-white moon
-const W_A = sh([2.3, 0.8, 9.6], [1.4, 2.62, 4.8], 34);
-const W_B = sh([2.05, 1.05, 8.7], [1.4, 2.7, 4.8], 32);
-// in the yard: he drops in, creeps to the doorway
-const Y_A = sh([-1.6, 0.9, 1.7], [1.25, 2.0, 4.3], 46);
-const Y_B = sh([-1.9, 1.45, 3.1], [0.2, 1.05, 0.1], 44);
+type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number; close?: boolean; track?: number };
+// frame 0: low in the yard, looking up at the thief crouched on the wall top, his tense face against the milk-white moon
+const W_A = sh([0.55, 0.5, 1.4], [1.4, 2.55, 4.8], 30);
+const W_B = sh([0.62, 0.58, 1.75], [1.4, 2.5, 4.75], 32);
+// he lands in the yard and creeps to the doorway
+const Y_A = sh([-2.2, 1.3, 3.2], [1.3, 0.9, 3.95], 42);
+const Y_B = sh([-2.0, 1.4, 2.6], [0.3, 1.05, 0.7], 44);
 // the mat in the moon shaft (from the left side of the room)
 const M_A = sh([-2.25, 1.25, -0.55], [0.3, 0.5, -0.55], 40);
 const M_B = sh([-1.95, 1.0, -0.6], [0.4, 0.5, -0.7], 36);
@@ -227,8 +227,8 @@ const M_B = sh([-1.95, 1.0, -0.6], [0.4, 0.5, -0.7], 36);
 const P_A = sh([-0.6, 1.2, -3.3], [1.55, 0.75, -1.85], 42);
 const P_B = sh([-0.35, 1.1, -3.35], [1.6, 0.8, -1.9], 37);
 // the doorway: he walks back towards us and freezes
-const D_A = sh([0.15, 1.35, 1.3], [1.2, 1.1, -1.6], 36);
-const D_B = sh([0.1, 1.4, 1.0], [0.8, 1.3, -1.1], 36);
+const D_A = sh([0.15, 1.4, 1.7], [1.1, 1.05, -1.6], 40);
+const D_B = sh([0.1, 1.45, 1.55], [0.75, 1.15, -1.1], 40);
 // over Malik's shoulder from his dark corner (he is between the camera and the thief, seen only from behind)
 const O_A = sh([-2.55, 1.45, -4.05], [0.6, 1.05, -1.0], 50);
 const O_B = sh([-2.45, 1.4, -3.95], [0.65, 1.1, -1.0], 46);
@@ -245,20 +245,20 @@ const C_B = sh(camFront(2.6, 1.5, 0.2), C_HEAD, 17);
 const B_A = sh([2.3, 0.9, -1.6], [-0.55, 0.5, -1.62], 34);
 const B_B = sh([2.15, 0.85, -1.65], [-0.55, 0.5, -1.62], 31);
 // sajda: from the side, craning up above him while the shaft turns from moon-milk to lilac
-const J_A = sh([2.1, 0.95, -0.7], [0.35, 0.4, -0.6], 38);
-const J_B = sh([2.0, 2.3, -0.75], [0.35, 0.15, -0.6], 46);
+const J_A = sh([2.45, 1.0, -0.55], [0.35, 0.35, -0.75], 40);
+const J_B = sh([2.35, 2.25, -0.9], [0.4, 0.2, -0.8], 44);
 // the masjid: behind the two walking in; the people turning; behind them while Malik speaks; the saff crane
 const Q_A = sh([0.0, 1.55, 8.2], [0, 1.1, -3], 46);
-const Q_B = sh([0.0, 1.5, 3.9], [0, 1.15, -5], 44);
-const X_A = sh([-4.2, 1.0, -3.6], [1.4, 0.75, -6.0], 32);
-const X_B = sh([-4.0, 1.0, -3.9], [1.5, 0.75, -6.0], 29);
-const Z_A = sh([-0.6, 1.55, 1.3], [0.15, 1.15, -5.0], 38);
-const Z_B = sh([-0.45, 1.5, 0.5], [0.25, 1.15, -5.0], 35);
+const Q_B = sh([0.0, 1.55, 4.7], [0, 1.15, -5], 44);
+const X_A = sh([4.2, 1.0, -3.4], [-0.6, 0.75, -6.0], 32);
+const X_B = sh([4.0, 1.0, -3.6], [-0.6, 0.75, -6.0], 29);
+const Z_A = sh([-0.6, 1.6, 2.6], [0.15, 1.15, -5.0], 38);
+const Z_B = sh([-0.45, 1.55, 1.8], [0.25, 1.15, -5.0], 36);
 const U_A = sh([0.0, 1.5, -0.2], [0, 1.2, -8], 48);
 const U_B = sh([0.0, 3.25, 1.2], [0, 0.6, -7], 48);
 const SEGS: Seg[] = [
-  { a: 0, b: DROP - 2, s0: W_A, s1: W_B, focus: WALL_TOP, range: 5 },
-  { a: DROP - 2, b: R.kooda[1], s0: Y_A, s1: Y_B, focus: [0.6, 1, 2], range: 5 },
+  { a: 0, b: DROP + 8, s0: W_A, s1: W_B, focus: WALL_TOP, range: 5 },
+  { a: DROP + 8, b: R.kooda[1], s0: Y_A, s1: Y_B, focus: [0.6, 1, 2], range: 5, track: 1.0 },
   { a: R.kooda[1], b: GO0, s0: M_A, s1: M_B, focus: [0.35, 0.5, -0.8], range: 3 },
   { a: GO0, b: R.talaash[1], s0: P_A, s1: P_B, focus: MATKA_SPOT, range: 3 },
   { a: R.talaash[1], b: A1 - 2, s0: D_A, s1: D_B, focus: STOP, range: 3 },
@@ -278,13 +278,20 @@ const segAt = (f: number): Seg => SEGS.find((s) => f < s.b) ?? SEGS[SEGS.length 
 const breathe = (s: Shot, f: number): Shot => ({ ...s, pos: [s.pos[0] + Math.sin(f / 41) * 0.012, s.pos[1] + Math.sin(f / 33) * 0.01, s.pos[2]] });
 const shotAt = (f: number) => {
   const s = segAt(f);
-  return { shot: breathe(moveShot(f, s.a, s.b, s.s0, s.s1), f), focus: s.focus, range: s.range, close: !!s.close };
+  let shot = moveShot(f, s.a, s.b, s.s0, s.s1);
+  // a hand-held follow: the camera keeps the thief centred while he moves
+  if (s.track !== undefined) {
+    const c = chorGhar(f).at;
+    shot = { ...shot, at: [c[0], s.track, c[2]] };
+  }
+  return { shot: breathe(shot, f), focus: s.track !== undefined ? chorGhar(f).at : s.focus, range: s.range, close: !!s.close };
 };
 
 /** Never show Malik's face: drop him whenever the camera is on his front side. */
 const behindHim = (shot: Shot, a: Act) => (shot.pos[0] - a.at[0]) * a.face[0] + (shot.pos[2] - a.at[2]) * a.face[2] < -0.05;
 const actorsAt = (f: number, shot: Shot): Act[] => {
-  const list = placeAt(f) === "ghar" ? [chorGhar(f), malikGhar(f)] : masjidActors(f);
+  // Malik is drawn only when the camera is inside his room (the cut-outs are not hidden by the 3D walls)
+  const list = placeAt(f) === "ghar" ? (shot.pos[2] < GHAR.Z_FRONT ? [chorGhar(f), malikGhar(f)] : [chorGhar(f)]) : masjidActors(f);
   return list.filter((a) => a.key !== "malik" || behindHim(shot, a));
 };
 
@@ -324,7 +331,7 @@ const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
   const moonlit = (m: { a: Act }) => {
     if (p === "masjid") return m.a.key === "malik" ? "brightness(0.9) saturate(0.85)" : "saturate(0.92) brightness(1.02)";
     // Malik sits in the dark corner: only his outline
-    if (m.a.key === "malik") return "brightness(0.32) saturate(0.45) hue-rotate(40deg)";
+    if (m.a.key === "malik") return "brightness(0.5) saturate(0.5) hue-rotate(40deg)";
     const dawn = ik(f, J0 + 70, R.sajda[1]);
     return `saturate(${(0.82 + dawn * 0.1).toFixed(2)}) brightness(${(0.9 + dawn * 0.06).toFixed(2)}) hue-rotate(${Math.round(18 - dawn * 30)}deg)`;
   };
@@ -407,7 +414,7 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
   letterSpacing: -1,
 });
 export const THUMB_AT = 24;
-const THUMB_SHOT = sh([2.25, 0.85, 9.2], [1.4, 2.4, 4.8], 30);
+const THUMB_SHOT = sh([0.6, 0.55, 1.9], [1.4, 2.35, 4.8], 30);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#030a08" }}>
     <World3D w={1080} h={1920}>
@@ -417,8 +424,8 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
       <Picture f={THUMB_AT} so={THUMB_SHOT} />
     </svg>
     <div style={{ position: "absolute", top: 1240, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
-      <div style={{ ...thumbText(lang === "en" ? 96 : 104, "#ffffff", 14), whiteSpace: "nowrap" }}>{lang === "en" ? "Who sat in" : "Khaali ghar mein"}</div>
-      <div style={{ ...thumbText(lang === "en" ? 104 : 112, "#ffd83a", 18), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "the dark house?" : "kaun baitha tha?"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 92 : 86, "#ffffff", 13), whiteSpace: "nowrap" }}>{lang === "en" ? "Who sat in" : "Khaali ghar mein"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 92 : 98, "#ffd83a", 16), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "the dark house?" : "kaun baitha tha?"}</div>
     </div>
   </AbsoluteFill>
 );
