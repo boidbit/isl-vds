@@ -224,9 +224,9 @@ const SEGS: Seg[] = [
   // "Junaid haar gaya!": high from the west behind Junaid, the old man going with the bag, the crowd roaring
   { a: H1 - 3, b: H2 - 3, s0: sh([-6.0, 3.4, 5.6], [3.4, 0.8, -0.6], 44), s1: sh([-5.8, 3.5, 5.5], [4.6, 0.9, -0.7], 44), focus: [2, 0.9, 0.3], range: 12 },
   // his line: alone in the pit from behind as the dust settles
-  { a: H2 - 3, b: R.haar[1], s0: sh([-1.9, 1.5, 6.2], [0.4, 1.0, -0.4], 40), s1: sh([-1.6, 1.4, 5.5], [0.3, 1.05, -0.3], 40), focus: [-0.3, 1.2, 0.8], range: 3 },
+  { a: H2 - 3, b: R.haar[1], s0: sh([-1.5, 1.45, 4.95], [0.35, 1.0, -0.4], 42), s1: sh([-1.25, 1.38, 4.6], [0.3, 1.05, -0.3], 42), focus: [-0.3, 1.2, 0.8], range: 3 },
   // the crane up over the akhaada to the Tigris and the domes in gold evening
-  { a: R.naam[0], b: R.naam[1] + 120, s0: sh([-1.6, 1.4, 5.5], [0.3, 1.05, -0.3], 40), s1: sh([0.5, 17, 15], [0, 5, -62], 46), focus: [0, 1, -10], range: 60 },
+  { a: R.naam[0], b: R.naam[1] + 120, s0: sh([-1.25, 1.38, 4.6], [0.3, 1.05, -0.3], 42), s1: sh([0.5, 17, 15], [0, 5, -62], 46), focus: [0, 1, -10], range: 60 },
 ];
 const segAt = (f: number): Seg => SEGS.find((s) => f < s.b) ?? SEGS[SEGS.length - 1];
 const breathe = (s: Shot, f: number): Shot => ({ ...s, pos: [s.pos[0] + Math.sin(f / 41) * 0.012, s.pos[1] + Math.sin(f / 33) * 0.01, s.pos[2]] });
