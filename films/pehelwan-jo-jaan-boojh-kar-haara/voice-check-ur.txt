@@ -1,31 +1,19 @@
 OK  akhaada#0             93%  script: बग़दाद का सबसे बड़ा पहलवान… आज तक उसे कोई गिरा नहीं सका था।
                          heard:  बगडाद का सबसे बढ़ा पहल्वान। आज तक उसे कोई गिरा नहीं सका था।
-BAD akhaada#1             75%  script: फिर एक दुबला-पतला आदमी, फटा कुर्ता पहने, अखाड़े में उतर आया।
-                         heard:  फिर एक दूबला पतला आदमी पटा कृटा पहने अकहाडे में उतराया ये जुनैद से लड़ेगा
-                         !! extra at end: 'ययजनदसलडग'
-BAD akhaada#2              9%  script: ये? जुनैद से लड़ेगा?
+OK  akhaada#1             95%  script: फिर एक दुबला-पतला आदमी, फटा कुर्ता पहने, अखाड़े में उतर आया।
+                         heard:  फिर एक दुबला पतला आदमी पटा कुर्ता पहने अखाडे में उतराया।
+OK  akhaada#2            100%  script: ये? जुनैद से लड़ेगा?
+                         heard:  ये जुनैद से लड़ेगा
+OK  sargoshi#0            90%  script: हाथ मिलाते ही उस आदमी ने कान में कहा:
                          heard:  हाथ मिलाते ही उसने कान में कहा
-                         !! does not match the script (9%)
-BAD sargoshi#0            31%  script: हाथ मिलाते ही उस आदमी ने कान में कहा:
-                         heard:  मैं सही हद हूँ, मेरे बच्चे भूके हैं, इनाम मुझे चाहिये।
-                         !! extra at start: 'मसहहदहमरबचचभकहइ'
-                         !! missing at start: 'हथमलतहउसआदमनक'
-                         !! extra at end: 'मझचहय'
-                         !! does not match the script (31%)
-BAD sargoshi#1            11%  script: मैं सय्यद हूँ… मेरे बच्चे भूखे हैं… इनाम मुझे चाहिए।
-                         heard:  एक पल के लिए जुनहद रुक गया और पूरे शहर के सामने वो जमीन पर था।
-                         !! does not match the script (11%)
-BAD haar#0                31%  script: एक पल के लिए जुनैद रुक गया… और पूरे शहर के सामने वो ज़मीन पर था।
-                         heard:  जुनेद हार गया।
-                         !! missing at start: 'एकपलकलए'
-                         !! missing at end: 'औरपरशहरकसमनवजमनपरथ'
-                         !! does not match the script (31%)
-BAD haar#1                43%  script: जुनैद हार गया!
-                         heard:  आज मैं हारा नहीं।
-                         !! does not match the script (43%)
-BAD haar#2                59%  script: आज मैं हारा नहीं… आज मैं जीता।
-                         heard:  आज मैं जीता।
-                         !! missing at start: 'आजमहरनह'
+OK  sargoshi#1            84%  script: मैं सय्यद हूँ… मेरे बच्चे भूखे हैं… इनाम मुझे चाहिए।
+                         heard:  मैं सी हद हूं, मेरे बच्चे भूके हैं, इनाम मुझे चाहिये।
+OK  haar#0                97%  script: एक पल के लिए जुनैद रुक गया… और पूरे शहर के सामने वो ज़मीन पर था।
+                         heard:  एक पल के लिये जुनैद रुक गया और पूरे शहर के सामने वो जमीन पर था।
+OK  haar#1               100%  script: जुनैद हार गया!
+                         heard:  जुनेद हार गया!
+OK  haar#2               100%  script: आज मैं हारा नहीं… आज मैं जीता।
+                         heard:  आज मैं हारा नहीं। आज मैं जीता।
 OK  naam#0                90%  script: वही पहलवान आगे चल कर जुनैद बग़दादी बना… औलिया का सरदार।
                          heard:  वही पहल्वान आगे चलकर जुनेद बगडादी बना पौलिया का सर्धार।
 OK  outro-youtube#0      100%  script: ऐसी कहानियों के लिए सब्सक्राइब करें।
@@ -33,19 +21,7 @@ OK  outro-youtube#0      100%  script: ऐसी कहानियों के
 OK  outro-instagram#0     93%  script: उस दोस्त को भेजिए जो हर बात में जीतना चाहता है।
                          heard:  उस दोस्त को भेजिये जो हर बात में जीतना चाता है।
 OK  outro-facebook#0      97%  script: घर वालों के साथ ये कहानी शेयर करें।
-                         heard:  घार्वालों के साथ ये कहानी शैर करें।
+                         heard:  घर्वालों के साथ ये कहानी शेर करें।
 
 salawat: script 0x, heard 0x
-RESULT: 12 problem(s):
-  akhaada#1: extra at end: 'ययजनदसलडग'
-  akhaada#2: does not match the script (9%)
-  sargoshi#0: extra at start: 'मसहहदहमरबचचभकहइ'
-  sargoshi#0: missing at start: 'हथमलतहउसआदमनक'
-  sargoshi#0: extra at end: 'मझचहय'
-  sargoshi#0: does not match the script (31%)
-  sargoshi#1: does not match the script (11%)
-  haar#0: missing at start: 'एकपलकलए'
-  haar#0: missing at end: 'औरपरशहरकसमनवजमनपरथ'
-  haar#0: does not match the script (31%)
-  haar#1: does not match the script (43%)
-  haar#2: missing at start: 'आजमहरनह'
+RESULT: OK, every clip says exactly its line
