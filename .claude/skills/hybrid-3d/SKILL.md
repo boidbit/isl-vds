@@ -59,6 +59,16 @@ people walk TOWARDS and AWAY from the camera, and circle the camera round them; 
 default any more. Test: composition `test-walk-views`
 (`npx tsx scripts/frame-sheets.ts x --comp test-walk-views`).
 
+## 5c. Close range + held things (owner, 2026-12-16, aadha-seb)
+- `Puppets3D` scales by `pxPerM` at the FEET distance: a puppet closer than ~2.5 m (or with a big vertical angle) lands with its
+  head far from the aim point. For close/low/high shots hand-place a 2D card (`profile` / `fg` in the film's `Plan`) with
+  `MusafirAny s v look pose light noShadow`, `v={{...SIDE_VIEW, view, next: view, flip}}`, instead of fighting the 3D placement.
+- Pick-up, carry and eating follow `lively-motion` "Holding things": prop attached to the fist (forearm-aware offset in side
+  view), crouch to the ground prop, fist all the way to the lips on a bite. Force `view: "side"` / `"front"` on the actor for
+  such a shot so the arm geometry the prop was tuned for is the one drawn.
+- Quran recitation (`tilawat`) recordings are the reciter's copyright: YouTube Content ID may claim the video (claim, not strike).
+  See CLAUDE.md "Tilawat" and the owner's 2026-12-16 question; prefer a CC0 / CC BY recording or the owner's own voice when found.
+
 ## 6. Voice, sound, captions, ending
 Same pipeline as the 2D films (Gemini voice, CC0 sfx cues with `until`, ducking + audio master + QA in the render,
 English captions only). The film ends with the signature

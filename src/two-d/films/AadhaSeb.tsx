@@ -37,6 +37,12 @@ const ck = (f: number, a: number, b: number) => cl((f - a) / Math.max(1, b - a))
 const io = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const ik = (f: number, a: number, b: number) => io(ck(f, a, b));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+/** key-framed value: eased between [frame, value] points */
+const kf = (f: number, pts: [number, number][]): number => {
+  if (f <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (f <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], io(ck(f, pts[i - 1][0], pts[i][0])));
+  return pts[pts.length - 1][1];
+};
 const sn = (f: number, p: number, ph = 0) => Math.sin(f / p + ph);
 const sh = (pos: V3, at: V3, fov = 40, roll = 0): Shot => ({ pos, at, fov, roll });
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -57,6 +63,7 @@ const K = {
   FALL: 72, // the apple leaves the limb
   LAND: 93,
   BITE_CU: 110,
+  GRAB: 122, // his hand closes on the apple that lies at his feet
   MACRO: 160,
   FREEZE: 188,
   SHOCK: 207,
@@ -123,23 +130,32 @@ const TONE = {
 };
 
 // ------------------------------------------------------------------ the falling apple
+const REST: V3 = [0.98, 0.09, -1.62];
 const appleDrop = (f: number): { at: V3; rot: number } | null => {
-  if (f < K.FALL || f >= 106) return null;
+  if (f < K.FALL || f >= K.GRAB) return null;
   const e = (f - K.FALL) / 30;
   if (f < K.LAND) {
     const g = 0.5 * 9.8 * e * e;
     return { at: [lerp(-0.05, 0.6, ck(f, K.FALL, K.LAND)), Math.max(0.09, 2.5 - g), lerp(-1.95, -1.55, ck(f, K.FALL, K.LAND))], rot: e * 4 };
   }
   const b = (f - K.LAND) / 30;
-  return { at: [0.6 + b * 0.9, 0.09 + 0.2 * Math.abs(Math.sin(b * 11)) * Math.exp(-b * 6), -1.55 + b * 0.25], rot: 3 + b * 10 };
+  const roll = 1 - Math.exp(-b * 7);
+  return { at: [lerp(0.6, REST[0], roll), 0.09 + 0.2 * Math.abs(Math.sin(b * 11)) * Math.exp(-b * 6), lerp(-1.55, REST[2], roll)], rot: 3 + 10 * roll };
 };
 
 // ------------------------------------------------------------------ the apple in his hand (forearm space) + faces
-const holdApple = (bite: boolean): React.ReactNode => (
-  <g transform="translate(0 34)">
-    <AppleSvg r={17} bite={bite ? 1 : 0} id={bite ? "hb" : "hw"} />
-  </g>
-);
+/** The apple in his fist. Side view: the held node is drawn in body space at the wrist, so the apple sits along the
+ * forearm (`arm` = armF) in the fist; front/back view (no `arm`): on top of the hanging fist. */
+const holdApple = (bite: boolean, arm?: [number, number]): React.ReactNode => {
+  const t2 = arm ? ((arm[0] + arm[1]) * Math.PI) / 180 : 0;
+  const tx = arm ? 17 * Math.sin(t2) : 0;
+  const ty = arm ? 17 * Math.cos(t2) - 6 : 0;
+  return (
+    <g transform={`translate(${tx} ${ty})`}>
+      <AppleSvg r={19} bite={bite ? 1 : 0} id={bite ? "hb" : "hw"} />
+    </g>
+  );
+};
 
 const appleRed = (id: string) => (
   <defs>
@@ -227,48 +243,62 @@ const HandApple: React.FC<{ look: Partial<Look>; bite: number; browning?: number
 // ------------------------------------------------------------------ plans: every shot of the film
 const empty: Puppet3DActor[] = [];
 
-/** Thabit at the wall, hungry, looking up; the apple falls; he bends for it. */
-const thabitWall = (f: number): Puppet3DActor => {
-  const up = ck(f, 63, 90);
-  const bend = ik(f, 98, 108);
+/** Thabit at the wall, hungry, looking up; the apple falls; he looks down at it. */
+const thabitWall = (f: number): Puppet3DActor => ({
+  key: "thabit",
+  at: SEB.SPOT,
+  face: [0.9, 0, 0.45],
+  h: H_T,
+  look: THABIT,
+  pose: { ...base(f, 5), lean: 2 + 3 * ck(f, 94, 108), headTilt: lerp(-14, 12, ck(f, 86, 100)), armF: [8, 10], armB: [-6, 8], brow: -0.5, mouth: "neutral", look: 0.3, sweat: 0.3 } as Partial<MusafirPose>,
+  hero: true,
+  light: "l",
+});
+
+const runner = (f: number, x: number, z: number, dir: V3, side = false): Puppet3DActor => {
+  const arm: [number, number] = [26, 70];
   return {
     key: "thabit",
-    at: SEB.SPOT,
-    face: [0.05, 0, 1],
+    at: [x, 0, z],
+    face: dir,
     h: H_T,
     look: THABIT,
-    pose: { ...base(f, 5), lean: 2 + bend * 18, headTilt: lerp(-14, 10, ck(f, 88, 100)) * (1 - up * 0) , armF: [lerp(8, 56, bend), lerp(10, 30, bend)], armB: [-6, 8], kneel: bend * 0.45, brow: -0.5, mouth: "neutral", look: 0.3, sweat: 0.3 } as Partial<MusafirPose>,
+    pose: { ...base(f, 5), walk: 1, step: f / 4.2, lean: 9, headTilt: 3, armF: arm, armB: [-20, 60], brow: -0.4, mouth: "neutral", look: 0.1, sweat: 0.7 } as Partial<MusafirPose>,
     hero: true,
     light: "l",
+    holdF: holdApple(true, side ? arm : undefined),
   };
 };
 
-const runner = (f: number, x: number, z: number, dir: V3): Puppet3DActor => ({
-  key: "thabit",
-  at: [x, 0, z],
-  face: dir,
-  h: H_T,
-  look: THABIT,
-  pose: { ...base(f, 5), walk: 1, step: f / 4.2, lean: 9, headTilt: 3, armF: [26, 70], armB: [-20, 60], brow: -0.4, mouth: "neutral", look: 0.1, sweat: 0.7 } as Partial<MusafirPose>,
-  hero: true,
-  light: "l",
-  holdF: holdApple(true),
-});
-
-/** s1 C: profile close-up, he lifts the apple to his mouth and bites. */
+/** s1 C: profile; he crouches, his hand closes on the apple at his feet, he stands, lifts it to his mouth and bites. */
 const thabitBite = (f: number): Puppet3DActor => {
-  const lift = ik(f, K.BITE_CU + 2, 134);
-  const chew = f > 141 ? 0.25 + 0.4 * Math.abs(Math.sin(f / 2.2)) : 0;
+  const arm: [number, number] = [
+    kf(f, [[110, 10], [114, 18], [121, 62], [124, 62], [131, 36], [137, 74], [142, 72], [156, 40], [160, 36]]),
+    kf(f, [[110, 10], [114, 12], [121, 14], [124, 14], [131, 60], [137, 128], [142, 126], [156, 76], [160, 70]]),
+  ];
+  const chew = f > 142 ? 0.25 + 0.4 * Math.abs(Math.sin(f / 2.2)) : 0;
   return {
     key: "thabit",
     at: SEB.SPOT,
     face: [1, 0, 0.1],
     h: H_T,
     look: THABIT,
-    pose: { ...base(f, 5), lean: lerp(10, 3, lift), headTilt: lerp(8, -3, lift) + (f >= 134 && f < 140 ? 7 : 0), armF: [lerp(30, 68, lift), lerp(40, 128, lift)], armB: [-6, 12], brow: -0.25, mouth: f >= 133 && f < 140 ? "open" : "neutral", talk: chew, look: 0.1 } as Partial<MusafirPose>,
+    pose: {
+      ...base(f, 5),
+      lean: kf(f, [[110, 6], [114, 8], [121, 48], [124, 48], [131, 10], [160, 4]]),
+      kneel: kf(f, [[110, 0], [114, 0.1], [121, 0.85], [124, 0.85], [131, 0], [160, 0]]),
+      headTilt: kf(f, [[110, 16], [121, 22], [124, 22], [131, 2], [137, -4], [141, 6], [160, 4]]),
+      armF: arm,
+      armB: [kf(f, [[110, -6], [121, 24], [124, 24], [131, -6]]), 12],
+      brow: -0.25,
+      mouth: f >= 135 && f < 141 ? "open" : "neutral",
+      talk: chew,
+      look: 0.1,
+    } as Partial<MusafirPose>,
     hero: true,
     light: "l",
-    holdF: holdApple(f >= 138),
+    view: "side",
+    holdF: f >= K.GRAB ? holdApple(f >= 140, arm) : undefined,
   };
 };
 /** s1 E: low 3/4 shock, the apple stopped half-way. */
@@ -281,6 +311,7 @@ const thabitShock = (f: number): Puppet3DActor => ({
   pose: { ...base(f, 5), lean: -2, headTilt: -4, armF: [46, 84], armB: [-6, 12], brow: 0.8, mouth: "open", eyeOpen: 1, look: 0 } as Partial<MusafirPose>,
   hero: true,
   light: "l",
+  view: "front",
   holdF: holdApple(true),
 });
 /** s2 A: he stands with the bitten apple, head down; the camera orbits round him. */
@@ -318,8 +349,9 @@ const planAt = (f: number, tk = 0, tkD = 0): Plan => {
     return { kind: "world", u: 0.012, shot: drift(f, s, 0.02), focus: [0.5, 1.4, -2.2], range: 3.4, actors: [thabitWall(f)], apple: appleDrop(f), tone: TONE.gold };
   }
   if (f < K.MACRO) {
-    const s = moveShot(f, K.BITE_CU, K.MACRO, sh([0.9, 1.45, 1.9], [0.4, 1.68, -1.7], 38), sh([0.55, 1.5, 0.9], [0.4, 1.68, -1.7], 35));
-    return { kind: "world", u: 0.02, shot: drift(f, s, 0.012), focus: [0.4, 1.6, -1.7], range: 1.6, actors: [thabitBite(f)], tone: TONE.gold, bloom: 0.5 };
+    const s = moveShot(f, K.BITE_CU, 128, sh([1.0, 1.1, 2.7], [0.7, 1.05, -1.7], 40), sh([0.9, 1.3, 2.1], [0.55, 1.35, -1.7], 38));
+    const s2 = moveShot(f, 128, K.MACRO, s.pos ? { pos: [0.9, 1.3, 2.1], at: [0.55, 1.35, -1.7], fov: 38, roll: 0 } : s, sh([0.62, 1.5, 1.0], [0.45, 1.66, -1.7], 34));
+    return { kind: "world", u: 0.02, shot: drift(f, f < 128 ? s : s2, 0.01), focus: [0.6, 1.3, -1.7], range: 2.2, actors: [thabitBite(f)], apple: appleDrop(f), tone: TONE.gold, bloom: 0.5 };
   }
   if (f < K.SHOCK) return orchardBack(f, 0.03, { kind: "macro", macro: { mode: "bite", a: K.MACRO, b: K.SHOCK }, tone: TONE.gold });
   if (f < K.REACT) {
@@ -340,7 +372,7 @@ const planAt = (f: number, tk = 0, tkD = 0): Plan => {
   if (f < K.RUN2) {
     const k = ck(f, K.RUN, K.RUN2);
     const x = lerp(2, 15, k);
-    return { kind: "world", u: lerp(0.02, 0.16, k), shot: drift(f, sh([x + 0.05, 1.15, 5.0], [x + 0.55, 1.15, -0.8], 42), 0.02), focus: [x, 1.2, -0.8], range: 5, actors: [runner(f, x, -0.8, [1, 0, 0.05])], tone: TONE.dusk, birds: false };
+    return { kind: "world", u: lerp(0.02, 0.16, k), shot: drift(f, sh([x + 0.05, 1.15, 5.0], [x + 0.55, 1.15, -0.8], 42), 0.02), focus: [x, 1.2, -0.8], range: 5, actors: [runner(f, x, -0.8, [1, 0, 0.05], true)], tone: TONE.dusk, birds: false };
   }
   if (f < K.RUN3) {
     const k = ck(f, K.RUN2, K.RUN3);
@@ -380,7 +412,7 @@ const planAt = (f: number, tk = 0, tkD = 0): Plan => {
   }
   if (f < K.YES) {
     const s = moveShot(f, K.THINK, K.YES, sh([75.2, 1.45, -1.0], [74.9, 1.45, -3.6], 38), sh([75.0, 1.5, -1.6], [74.8, 1.45, -3.6], 35));
-    const th: Puppet3DActor = { key: "thabit", at: [75.0, 0, -3.6], face: [-1, 0, 0.06], h: H_T, look: THABIT, pose: { ...base(f, 5), lean: 3, headTilt: 16, armF: [66, 70], armB: [-6, 10], brow: -0.45, mouth: "neutral", look: 0.4 } as Partial<MusafirPose>, hero: true, light: "r", holdF: holdApple(true) };
+    const th: Puppet3DActor = { key: "thabit", at: [75.0, 0, -3.6], face: [-1, 0, 0.06], h: H_T, look: THABIT, pose: { ...base(f, 5), lean: 3, headTilt: 16, armF: [66, 70], armB: [-6, 10], brow: -0.45, mouth: "neutral", look: 0.4 } as Partial<MusafirPose>, hero: true, light: "r", view: "side", holdF: holdApple(true, [66, 70]) };
     return { kind: "world", u: 1.0, shot: drift(f, s, 0.01), focus: [75, 1.4, -3.6], range: 1.6, actors: [th], lit: 1, tone: TONE.dusk, bloom: 0.5 };
   }
   if (f < K.TAKE) {

@@ -114,6 +114,17 @@ kills the shock. Plan the cuts while writing film.json and list them in a commen
 - Never draw a prop separately "near" a hand; use `handPos(...)` only to aim or to hand it over to a free prop
   (e.g. the moment a thrown log leaves the hands).
 - Inserts: `HandReach` (flat = touch/push, grip = take/carry, point) moves with the prop it touches.
+- **Pick up / carry / eat (owner, 2026-12-16, aadha-seb: "uthate hue hath se attach, khate hue proper moonh tak jana"):** every
+  pick-up and every bite is ONE continuous arc, never a prop that appears in the hand or a hand that stops short of the mouth.
+  (1) Pick-up from the ground = the body goes down first (`kneel` ~0.85, `lean` ~48: the arm is only ~116 units long), the hand
+  closes ON the prop (prop rests on the ground exactly where the fist arrives, from the same frame the 3D/2D prop is dropped),
+  then stand + lift with the prop inside the fist. (2) Eating = the forearm lifts until the fist is AT the lips (`armF` ~[74,128],
+  `mouth: "open"` for 4-6 frames), bitten prop from that frame on, then chew with the hand lowering. (3) A held prop is placed
+  from the FOREARM direction, not in body space: side view `translate(17 sin t2, 17 cos t2 - 6)` with `t2 = armF[0]+armF[1]`
+  (an unrotated `translate(0 34)` hangs the apple under the fist in profile shots: the owner caught it at 8 s / 9 s); front/back
+  views keep the prop on top of the hanging fist. (4) Key-frame the whole sequence (crouch -> grab -> lift -> mouth -> chew) with
+  an eased `kf()` helper and look at those frames every 3-4 frames at full size, in side AND front views, before showing the owner.
+  (5) Hand-over: the receiver's `holdF` appears only when the giver's reach >= 0.9 and the giver's prop disappears the same frame.
 
 ## Cuts land on the words
 `FilmVisuals.scenes[id].beats = [null, <nominal frame>]`: line 2 (index 1) of the scene starts exactly on that
