@@ -82,7 +82,7 @@ const chorGhar = (f: number): Act => {
   // 1. crouched on the wall top against the moon, looking round, then dropping into the yard
   if (f < DROP) {
     const peek = Math.sin(f / 9) * 0.5;
-    return chor(f, WALL_TOP, [peek * 0.4, 0, -1], { kneel: 1, lean: 22, headTilt: f < 30 ? -4 : 12, look: f < 30 ? 0.8 : 0.1, brow: -0.5, sweat: 0.5, eyeOpen: 1.1, armF: [52, 40], armB: [40, 46], grip: true });
+    return chor(f, WALL_TOP, [peek * 0.4, 0, -1], { kneel: 1, lean: 22, headTilt: f < 30 ? -4 : 12, look: f < 30 ? 0.8 : 0.1, brow: -0.5, sweat: 0.5, eyeOpen: 1.1, armF: [14, 8], armB: [12, 10] }); // hands pressed on his knees, fingers spread (not fists glued to the chest)
   }
   if (f < DROP + 12) {
     const k = ik(f, DROP, DROP + 12);

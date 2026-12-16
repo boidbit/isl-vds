@@ -8,6 +8,7 @@
 import React from "react";
 import { LINE, OUT } from "./kit";
 import type { Look, MusafirPose } from "./Musafir";
+import { Hand } from "./Hand";
 
 // adult proportions for looks with `tall` (owner, 2026-12-16): legs +20 %, torso +10 %, an 18 px neck, same total height
 export const TALL_LEG = 0.2;
@@ -274,24 +275,14 @@ const SideArm: React.FC<{ x: number; y: number; a: [number, number]; c: Look; fa
       <path d={d} fill="none" stroke={robe} strokeWidth={W} strokeLinecap="round" strokeLinejoin="round" />
       {!far && <path d={`M ${x - 6} ${y + 4} L ${ex - 6} ${ey}`} fill="none" stroke={c.robeShade} strokeWidth={9} strokeLinecap="round" opacity={0.7} />}
       <path d={`M ${ex - 8} ${ey - 6} q 8 6 16 2 M ${ex - 6} ${ey + 3} q 6 4 12 1`} fill="none" stroke={far ? "#00000035" : c.robeShade} strokeWidth={3} strokeLinecap="round" />
+      {held && <g transform={`translate(${hx} ${hy + 6})`}>{held}</g>}
+      <g transform={`translate(${hx} ${hy - 4}) rotate(${ang})`}>
+        {/* profile: thumb towards the front (+x before the rotation), one jointed hand with fingers (Hand.tsx) */}
+        <Hand mode={grip || held ? "fist" : "open"} skin={skin} shade={c.skinShade} thumb={1} curl={0.3} />
+      </g>
+      {/* bell cuff over the wrist */}
       <g transform={`translate(${hx - 8 * Math.sin(t2)} ${hy - 8 * Math.cos(t2)}) rotate(${ang})`}>
         <path d="M -15 -6 L -21 10 Q 0 16 21 10 L 15 -6 Z" fill={robe} {...st} strokeWidth={LINE * 0.8} />
-      </g>
-      {held && <g transform={`translate(${hx} ${hy + 6})`}>{held}</g>}
-      <g transform={`translate(${hx} ${hy}) rotate(${ang})`}>
-        {grip || held ? (
-          <>
-            <ellipse cx={0} cy={12} rx={13} ry={12} fill={skin} {...st} />
-            <path d="M -8 10 Q 0 14 8 10" fill="none" stroke={OUT} strokeWidth={2} />
-            <ellipse cx={10} cy={6} rx={5} ry={7} fill={skin} {...st} strokeWidth={2.5} />
-          </>
-        ) : (
-          <>
-            <path d="M -9 2 Q -12 22 -2 30 Q 8 32 10 20 L 10 2 Z" fill={skin} {...st} />
-            <ellipse cx={11} cy={10} rx={4.5} ry={8} fill={skin} {...st} strokeWidth={2.5} transform="rotate(-20 11 10)" />
-            <path d="M -4 22 l 0 7 M 1 23 l 0 7 M 6 22 l 0 6" stroke={OUT} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
-          </>
-        )}
       </g>
     </g>
   );

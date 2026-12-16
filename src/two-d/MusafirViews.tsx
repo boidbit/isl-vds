@@ -12,6 +12,7 @@ import { LINE, OUT } from "./kit";
 import { MusafirFront } from "./FrontFace";
 import { BASE_POSE, Musafir, type Look, type MusafirPose } from "./Musafir";
 import { SideBody, TALL_LEG, TALL_NECK, TALL_TORSO } from "./MusafirSide";
+import { Hand } from "./Hand";
 
 export type PuppetView = "side" | "front" | "back" | "top";
 export type ViewInfo = {
@@ -128,29 +129,19 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
       {/* elbow creases + a fold on the upper arm */}
       <path d={`M ${ex - 9} ${ey - 4} q 9 6 18 0 M ${ex - 7} ${ey + 4} q 7 4 14 0`} fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} strokeLinecap="round" />
       <path d={`M ${(sx + ex) / 2 + side * 6} ${(sy + ey) / 2 - 10} q ${-side * 4} 10 0 20`} fill="none" stroke={towards > 0 ? c.robeShade : "#00000030"} strokeWidth={3} strokeLinecap="round" />
-      {/* bell cuff */}
+      {held && <g transform={`translate(${hx} ${hy + 10})`}>{held}</g>}
+      {showHand && (
+        // one jointed hand (Hand.tsx): wrist, palm/knuckles, four fingers and a thumb, aimed along the forearm; a forearm
+        // seen end-on (pointing at the camera) shows the fist from its knuckles, never a blank disc
+        <g transform={`translate(${hx} ${hy - 4}) rotate(${fl > 18 && !held ? ang : 0})`}>
+          <Hand mode={grip || held ? "fist" : "open"} endOn={fl <= 18 && !held && towards > 0} skin={towards > 0 ? c.skin : c.skinShade} shade={c.skinShade} thumb={-side} k={near} />
+        </g>
+      )}
+      {/* bell cuff over the wrist */}
       <g transform={`translate(${hx - (fx / fl) * 8} ${hy - (fy / fl) * 8}) rotate(${ang})`}>
         <path d={`M -15 -6 L -21 10 Q 0 16 21 10 L 15 -6 Z`} fill={robe} {...st} strokeWidth={LINE * 0.8} />
         <path d="M -18 6 Q 0 11 18 6" fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} />
       </g>
-      {held && <g transform={`translate(${hx} ${hy + 10})`}>{held}</g>}
-      {showHand && (
-        // the hand follows the forearm (fingers up when the forearm points up); a forearm seen end-on keeps it hanging
-        <g transform={fl > 18 && !held ? `rotate(${ang < -180 ? ang + 360 : ang} ${hx} ${hy})` : undefined}>
-        {grip || held ? (
-          <g>
-            <ellipse cx={hx} cy={hy + 12} rx={13 * near} ry={12 * near} fill={c.skin} {...st} />
-            <path d={`M ${hx - 8 * near} ${hy + 9 * near} q ${8 * near} 4 ${16 * near} 0`} fill="none" stroke={OUT} strokeWidth={2} strokeLinecap="round" />
-          </g>
-        ) : (
-          <g>
-            <path d={`M ${hx - 10 * near} ${hy + 4} Q ${hx - 12 * near} ${hy + 24 * near} ${hx} ${hy + 28 * near} Q ${hx + 12 * near} ${hy + 24 * near} ${hx + 10 * near} ${hy + 4} Z`} fill={towards > 0 ? c.skin : c.skinShade} {...st} />
-            <ellipse cx={hx - side * 11 * near} cy={hy + 12 * near} rx={4.5 * near} ry={8 * near} fill={towards > 0 ? c.skin : c.skinShade} {...st} strokeWidth={2.5} transform={`rotate(${side * 22} ${hx - side * 11 * near} ${hy + 12 * near})`} />
-            <path d={`M ${hx - 5 * near} ${hy + 19 * near} l 0 7 M ${hx} ${hy + 20 * near} l 0 7 M ${hx + 5 * near} ${hy + 19 * near} l 0 7`} stroke={OUT} strokeWidth={1.8} strokeLinecap="round" opacity={0.7} />
-          </g>
-        )}
-        </g>
-      )}
     </g>
   );
 };

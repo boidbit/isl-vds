@@ -2,6 +2,7 @@
 // rotated around its joint, like Adobe Animate / Toon Boom rigs.
 // Local coordinates: feet at (0,0), facing right (+x), y grows downward.
 
+import { Hand } from "./Hand";
 import React from "react";
 import { LINE, OUT } from "./kit";
 
@@ -1071,42 +1072,10 @@ const Arm: React.FC<{
         )}
         {/* held prop: drawn in the hand (forearm space), the fist closes over it */}
         {held && <g transform="translate(0 66)">{held}</g>}
-        {grip || held ? (
-          <g>
-            <ellipse
-              cx={0}
-              cy={66}
-              rx={13}
-              ry={12}
-              fill={back ? C.skinShade : C.skin}
-              {...stroke}
-            />
-            <path
-              d="M -9 62 Q 0 66 9 62 M -9 69 Q 0 73 9 69"
-              fill="none"
-              stroke={OUT}
-              strokeWidth={2}
-              strokeLinecap="round"
-            />
-            <ellipse
-              cx={11}
-              cy={60}
-              rx={5}
-              ry={7}
-              fill={back ? C.skinShade : C.skin}
-              {...stroke}
-              strokeWidth={2.5}
-            />
-          </g>
-        ) : (
-          <circle
-            cx={0}
-            cy={66}
-            r={12}
-            fill={back ? C.skinShade : C.skin}
-            {...stroke}
-          />
-        )}
+        {/* one jointed hand with fingers and thumb (Hand.tsx), never a plain disc */}
+        <g transform="translate(0 60)">
+          <Hand mode={grip || held ? "fist" : "open"} skin={back ? C.skinShade : C.skin} shade={C.skinShade} thumb={1} curl={0.3} />
+        </g>
         {khuff && (
           <g transform={`translate(0 70) rotate(${pour ? 115 : 0})`}>
             {/* leather sock: the man's only vessel */}
