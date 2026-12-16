@@ -68,6 +68,36 @@ moving INSIDE a world with depth:
 - **Check:** in the contact sheet, crop each main character once at full size and look: face readable, ratio right,
   detailed, acting. Fix before sending.
 
+## Limbs, hands, held things, sleepers: ONE connected drawing, never glued parts (owner, 2026-12-16, raste-ka-kaagaz: "hand alag se chipka hua, baccha bhi sharma jaye")
+What the owner saw in the finished film, so it is never repeated: (1) a sleeve drawn as a plain rectangle with the hand as a
+separate blob stuck on its end (`HandTop`: sleeve wider than the wrist, a white cuff line, the thumb a detached pill);
+(2) arms as straight rods (`ArmL` / `ArmR` / `ArmDua` in RasteKaKaagaz.tsx: do NOT copy them) that start in the middle of the
+cloak instead of at a shoulder, with no elbow, sticking out over another person; (3) a paper "held" by a hand that is hidden
+behind it or floats under it, no grip; (4) a hand "on the wall" that hangs in the air; (5) coins falling from nowhere;
+(6) a sleeper drawn as a ball head next to a blanket, no body, no pillow.
+- **A limb is one shape.** Shoulder → upper arm → elbow (a round joint cap, real bend) → forearm → wrist → hand, tapering
+  (upper arm widest, wrist narrowest). Upper arm ≈ forearm ≈ 0.18-0.2 of body height, hand ≈ 0.1. Never a straight rod.
+- **The join is covered, not butted.** The arm starts AT the shoulder, with the cloak / sleeve cap drawn over the root. The
+  cuff overlaps the wrist, the wrist is as wide as the cuff opening, the hand is drawn inside it. The same outline weight
+  everywhere, so no seam shows. Colour of arm = colour of that sleeve, shaded like the body.
+- **A real hand:** palm + 4 fingers of different length with knuckle lines + a thumb whose base is INSIDE the palm outline
+  (not a pill beside it). Gripping = fingers curl over the front edge of the object and the thumb sits on top, the object
+  is partly hidden BY the fingers, never the other way round. Pressing / resting = a flat hand with fingers spread.
+- **Contact is computed, not guessed.** If a hand touches a wall, holds a jug, places a paper: derive the hand's screen
+  position from the same transform chain as the drawing (see `jugMouth` in `s5C` of RasteKaKaagaz.tsx) and put the object
+  / wall edge there. A hand near a wall that does not touch it, or a prop that floats, is a bug. Falling things (coins,
+  drops, liquid) need a visible source in the frame (hand, phial, jug mouth) and a landing (ripple, pile, splash).
+- **Lying / sleeping person:** the whole body under the blanket (shoulder and hip humps, a breathing rise), the head on a
+  pillow with a neck, a 3/4 face with closed-eye lines; never a ball beside a sleeping bag.
+- **Use kit poses first** (`ManFull` `ARMS.*`, `ManSide` `reach`/`hold`); a pose the kit lacks is added to
+  `src/two-d/library/Ink.tsx` as ONE reusable jointed `Arm` + `Hand` (tested at macro size), then reused, never inlined
+  per film as rods. `HandTop`'s plain rectangle sleeve must be given a tapered, folded sleeve + cuff before the next film
+  uses it in a macro.
+- **Check at 1:1, not on the contact sheet:** the 1 s sheet is far too small to see a join. For every shot with an arm, hand,
+  held object or lying person, render a full-size still (`frame-sheets.ts --frames N --scale 0.5` or `remotion still`) and
+  look at shoulder, elbow, wrist/cuff, fingers on the object. Ask: would a child's picture book show this as one arm?
+  If you can see two shapes, fix it before the owner sees anything.
+
 ## Checklist (do all of it the first time; the owner should never have to repeat these)
 0. **3D world, many angles** (section above): perspective places, foreground/background layers, 6+ angle kinds,
    no two neighbouring shots from the same kind of angle, at most 1-2 flat side-view shots.
@@ -88,3 +118,5 @@ moving INSIDE a world with depth:
 6. Frame 0 is a strong full picture, thumbnail frame is sharp (not mid-dissolve, not a blink).
 7. Check ~40 small stills across the whole film yourself (bundle once: `npx remotion bundle`, then `remotion still
    <bundle> …`) before the one contact sheet; fix framing (nobody cut off at the edge), transitions, timing.
+8. **Limb check** (section "Limbs, hands, held things, sleepers"): every arm, hand, held prop and lying person looked at in a
+   full-size still, joins hidden, grip real, contact computed, nothing floating. The 1 s contact sheet does not count.

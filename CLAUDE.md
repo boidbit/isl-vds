@@ -133,6 +133,7 @@ first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-kha
 skill `golsir-toon`, test `test-toon-kankar`). Skip the question
 only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
 the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
+- **Ink limbs (owner, 2026-12-16, raste-ka-kaagaz: "hand alag se chipka hua, baccha bhi sharma jaye"):** arms and hands are ONE jointed drawing from the shoulder (elbow, cuff over the wrist, thumb inside the palm, fingers over what they hold), contact points computed, sleepers have a body; check every such shot at full size, never only on the contact sheet. Skill `ink-style` "Limbs".
 - **Characters (owner, 2026-12-05):** right size ratio on screen (a boy ~0.7 of his father in the same frame), child
   proportions, detailed acting puppets, never basic: skill `ink-style` "Characters: right sizes, rich drawing".
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
