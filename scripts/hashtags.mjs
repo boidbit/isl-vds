@@ -48,7 +48,8 @@ const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
 const rot = (list, id, salt) => list[hash(id + salt) % list.length];
 const SOURCE = /^#(sahih|bukhari|muslim$|tirmidhi|abudawud|nasai|ibnmajah|muwatta)/i;
 function sourceTag(refs, own) {
-  const r = refs.join(" ").toLowerCase();
+  // only the story's own source counts: a Hadith named after "in harmony with" is the fundamentals check, not the source
+  const r = refs.map((x) => x.split(/in harmony with/i)[0]).join(" ").toLowerCase();
   if (/bukhari/.test(r)) return "#SahihBukhari";
   if (/muslim/.test(r)) return "#SahihMuslim";
   if (/tirmidhi/.test(r)) return "#Tirmidhi";
@@ -111,16 +112,15 @@ for (const id of ids) {
     (function walk(o, p) { if (Array.isArray(o)) return o.forEach((x, i) => walk(x, [...p, i])); if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === "hashtags") paths.push([...p]); else walk(v, [...p, k]); } })(film, []);
     const hits = [...raw.matchAll(/"hashtags"\s*:\s*\[[^\]]*\]/g)];
     if (hits.length !== paths.length) { console.log(`✗ ${id}: ${hits.length} hashtag arrays in text, ${paths.length} in data: not written`); continue; }
-    let out = raw, shift = 0;
-    for (const [want, tags] of jobs) {
-      const i = paths.findIndex((p) => p.join(".") === want.join("."));
-      if (i < 0) continue;
+    let out = raw;
+    // replace from the end of the file backwards, so the earlier offsets stay right whatever order the jobs come in
+    const todo = jobs.map(([want, tags]) => [paths.findIndex((p) => p.join(".") === want.join(".")), tags]).filter(([i]) => i >= 0).sort((a, b) => b[0] - a[0]);
+    for (const [i, tags] of todo) {
       const m = hits[i], text = m[0];
       const multi = text.includes("\n"), first = text.match(/\[\s*\n(\s*)"/);
       const body = multi ? "[\n" + tags.map((t) => `${first?.[1] ?? "  "}${JSON.stringify(t)}`).join(",\n") + "\n" + (text.match(/\n(\s*)\]$/)?.[1] ?? "") + "]" : "[" + tags.map((t) => JSON.stringify(t)).join(", ") + "]";
       const fresh = `"hashtags": ${body}`;
-      out = out.slice(0, m.index + shift) + fresh + out.slice(m.index + shift + text.length);
-      shift += fresh.length - text.length;
+      out = out.slice(0, m.index) + fresh + out.slice(m.index + text.length);
     }
     JSON.parse(out); // must stay valid
     writeFileSync(path, out);
