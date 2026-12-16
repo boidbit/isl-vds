@@ -64,7 +64,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
 - Videos page (GitHub Pages, `site/index.html` + `pages.yml`): https://boidbit.github.io/isl-vds/ shows every
   rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). **Page (owner, 2026-12-16):** each card shows the
   video with side buttons YT / IG / FB × Urdu / English (a tap loads that account's video + text); filters: search, Baaki / Post ho gayi,
-  one account, sort; ⚙ Tools hides the new-video panel, ideas and the prompt; ticks stay in the browser (`localStorage`) for now.
+  one account, sort; ⚙ Tools hides the new-video panel, ideas and the prompt. **Ticks = a real shared database (owner, 2026-12-16: "cache nahi chalega, db chahiye"):**
+  the body of GitHub issue #30 (`<!--isl-ticks:v1 {films:{id:{account:date}}} -->`, public, any device reads it with no login); writing needs a
+  fine-grained token (Issues: read+write, this repo only) saved once per device in Tools → ☁ Ticks database (or the `#sync=` link); every write is
+  read-modify-write; ticks without a token / offline wait in `localStorage` (`ticks:pending`) and are sent later; old `posted:*` keys migrate once. Never close or hand-edit #30.
   **Hashtags + TRENDING on every film, English AND Urdu/Hindi (owner, 2026-12-16: "jab video banate ho trending topic bhi dalna hai;
   na mile to apni samajh se; Friday jaise 1-din wale nahi"):** skill `new-film` 3b trend step: search both audiences, write the picks
   (source `search` or `judgement`) into `site/trends.json`, then `npm run hashtags -- <id> --write` composes the English sets (theme +

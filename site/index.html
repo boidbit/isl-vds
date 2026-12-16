@@ -99,6 +99,9 @@ video{width:165px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .ab{padding:7px 0;justify-content:center;border-radius:9px;font-size:13px}
 .ab.done{border-color:var(--ok);color:var(--ok);background:rgba(63,143,90,.14);font-weight:700}
 .tickbox{display:grid;gap:8px}
+.sync{font-size:13px;padding:8px 10px}
+.sync.ok{color:var(--ok);border-color:var(--ok)}
+.sync.warn{color:var(--warn);border-color:var(--warn)}
 .ab.na{opacity:.5;border-style:dashed}
 .ab.on{color:#fff;border-color:transparent}
 .ab.on.yt{background:#e0261e}.ab.on.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}.ab.on.fb{background:#1877f2}
@@ -110,7 +113,7 @@ video{width:165px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .card.done{opacity:.6}
 details.txt summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
 details.txt .block{margin-top:8px}
-@media (max-width:520px){.grid{grid-template-columns:1fr} video,.novid{width:130px} h1{font-size:22px} .logo{width:38px;height:38px}}
+@media (max-width:520px){.sync{padding:8px 9px}.grid{grid-template-columns:1fr} video,.novid{width:130px} h1{font-size:22px} .logo{width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -119,18 +122,32 @@ details.txt .block{margin-top:8px}
     <div class="logo">ق</div>
     <div><h1>ISL-VDS Studio</h1><div class="sub" id="sub">Islamic kahaniyan · Urdu + English Shorts</div></div>
     <div class="spacer"></div>
+    <button id="syncBtn" class="sync" title="Ticks sync">☁ …</button>
     <button id="toolsBtn" aria-expanded="false" title="Nayi video, ideas, script prompt">⚙ Tools</button>
     <button id="theme" title="Light / dark" aria-label="Light / dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
   </header>
 
   <!-- hidden by default (owner, 2026-12-16): script prompt, new video and ideas live behind the ⚙ Tools button -->
   <div id="tools" hidden>
-    <div class="panel tickbox">
-      <b>💾 Ticks backup</b>
-      <div class="hint" id="tickInfo" style="margin:0"></div>
-      <div class="row" style="margin:0"><button id="tickCopy">Backup copy karo</button></div>
-      <textarea id="tickText" style="min-height:70px" placeholder="Doosre device ka backup yahan paste karo, phir 'Wapas lao' dabao"></textarea>
-      <div class="row" style="margin:0"><button id="tickRestore">Wapas lao (jodta hai, kuch hatata nahi)</button></div>
+    <div class="panel tickbox" id="syncPanel">
+      <b>☁ Ticks database (sab device par same)</b>
+      <div class="hint" id="syncInfo" style="margin:0"></div>
+      <details><summary class="hint" style="cursor:pointer">Ek baar setup (har device par ek baar, 1 minute)</summary>
+        <ol class="hint" style="margin:8px 0 0;padding-left:18px">
+          <li>"1. Token banao" dabao (GitHub khulega). Naam aur Issues pehle se bhare honge, na ho to khud: <b>Repository access → Only select repositories → isl-vds</b>, <b>Permissions → Issues → Read and write</b>, kuch aur nahi.</li>
+          <li>Neeche "Generate token" dabao, <code>github_pat_…</code> copy karo.</li>
+          <li>Yahan paste karke "2. Token save karo".</li>
+          <li>Doosre device par: "Doosre device ke liye link copy karo", link wahan kholo (sirf apne aap ko bhejo, ye token hai).</li>
+        </ol>
+      </details>
+      <div class="row" style="margin:0"><a class="btn" id="mkToken" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=isl-vds-ticks&description=Videos%20page%20ticks%20(Issues%20only)&expires_in=365&issues=write">1. Token banao (GitHub)</a></div>
+      <input id="tokenIn" type="password" placeholder="github_pat_… yahan paste karo" autocomplete="off">
+      <div class="row" style="margin:0"><button id="tokenSave">2. Token save karo</button><button id="tokenLink">Doosre device ke liye link copy karo</button><button id="tokenClear">Is device se token hatao</button></div>
+      <details><summary class="hint" style="cursor:pointer">💾 Backup (extra)</summary>
+        <div class="row" style="margin:8px 0 0"><button id="tickCopy">Backup copy karo</button></div>
+        <textarea id="tickText" style="min-height:70px;margin-top:8px" placeholder="Backup yahan paste karo, phir 'Wapas lao' dabao"></textarea>
+        <div class="row" style="margin:8px 0 0"><button id="tickRestore">Wapas lao (jodta hai, kuch hatata nahi)</button></div>
+      </details>
     </div>
     <div class="row" style="margin:0"><button id="copyPrompt" title="ChatGPT / Gemini ke liye script prompt copy karo">🤖 Script prompt copy (ChatGPT / Gemini ke liye)</button></div>
   <details class="panel" id="newPanel">
@@ -237,9 +254,117 @@ const ACCOUNTS = [
 const SHORT = { youtube: "YT", instagram: "IG", facebook: "FB" };
 const A = (k) => ACCOUNTS.find((a) => a.k === k);
 const plain = (a) => a.name.replace(/^\S+\s/, "");
-// "post ho gaya" ticks stay in this browser (owner, 2026-12-16: keep as is for now)
-const postedKey = (id, k) => `posted:${id}:${k}`;
-const isPosted = (id, k) => { try { return localStorage.getItem(postedKey(id, k)) === "1"; } catch { return false; } };
+// ---- ticks database (owner, 2026-12-16: "cache nahi chalega, db chahiye") ----
+// The shared copy is the body of GitHub issue #30 (public, readable by every device with no login). Writing needs a
+// fine-grained token with "Issues: Read and write" on this repo only, saved once per device in Tools. Every change is
+// read-modify-write against a fresh copy, so two devices never overwrite each other's ticks. Ticks made without a token
+// (or offline) wait in `pending` on the device and are sent as soon as a token / the net is there.
+const TICKS_ISSUE = 30, REPO = "boidbit/isl-vds", API = "https://api.github.com";
+const LS = { get: (k, d = "") => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const jparse = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };
+const validKey = (k) => /^[a-z0-9-]+:(yt|ig|fb)-(ur|en)$/.test(k);
+let remote = jparse(LS.get("ticks:remote"), {});   // last copy of the database: "film:account" -> "YYYY-MM-DD"
+let pending = jparse(LS.get("ticks:pending"), []); // [{k, v: true|false, d}] changes the database does not have yet
+let token = LS.get("isl:token");
+let EFF = {}, lastErr = "", syncState = "loading", flushing = false, flushTimer, lastLoad = 0, nudged = false;
+const keyOf = (id, k) => `${id}:${k}`;
+const savePending = () => LS.set("ticks:pending", JSON.stringify(pending));
+const rebuildEff = () => { EFF = { ...remote }; for (const o of pending) { if (o.v) EFF[o.k] = o.d; else delete EFF[o.k]; } };
+const isPosted = (id, k) => !!EFF[keyOf(id, k)];
+const postedOn = (id, k) => EFF[keyOf(id, k)] || "";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayLabel = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${+s.slice(8, 10)} ${MON[+s.slice(5, 7) - 1]}` : "");
+// ticks the OLD page saved in this browser (posted:<film>:<account>) move into `pending` once, then the old keys go
+function migrateLegacy() {
+  try {
+    const olds = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("posted:")) olds.push(k); }
+    for (const lk of olds) {
+      const m = lk.match(/^posted:(.+):((?:yt|ig|fb)-(?:ur|en))$/), on = localStorage.getItem(lk) === "1";
+      localStorage.removeItem(lk);
+      if (m && on && validKey(`${m[1]}:${m[2]}`)) { const k = `${m[1]}:${m[2]}`; if (!remote[k] && !pending.some((o) => o.k === k)) pending.push({ k, v: true, d: "-" }); }
+    }
+    if (olds.length) savePending();
+  } catch {}
+}
+const parseTicks = (body) => {
+  const m = String(body || "").match(/<!--isl-ticks:v1\s*([\s\S]*?)-->/), films = jparse(m?.[1], {}).films || {}, out = {};
+  for (const [id, accs] of Object.entries(films)) for (const [a, d] of Object.entries(accs || {})) if (validKey(`${id}:${a}`) && /^[0-9-]{1,10}$/.test(String(d))) out[`${id}:${a}`] = String(d);
+  return out;
+};
+const buildBody = (map) => {
+  const films = {}; for (const k of Object.keys(map).sort()) { const i = k.lastIndexOf(":"); (films[k.slice(0, i)] ??= {})[k.slice(i + 1)] = map[k]; }
+  return `Ye issue videos page ke "post ho gaya" ticks ka database hai. Band mat karo, haath se edit mat karo: sirf page isse likhta hai.\n\n${Object.keys(map).length} ticks · ${new Date().toISOString()}\n\n<!--isl-ticks:v1\n${JSON.stringify({ films })}\n-->`;
+};
+async function gh(method, body) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token && lastErr !== "bad") headers.Authorization = `Bearer ${token}`;
+  if (body) headers["Content-Type"] = "application/json";
+  let r;
+  try { r = await fetch(`${API}/repos/${REPO}/issues/${TICKS_ISSUE}`, { method, headers, cache: "no-store", body: body && JSON.stringify(body) }); }
+  catch { throw Object.assign(new Error("net"), { kind: "net" }); }
+  if (r.status === 401 && method === "GET" && headers.Authorization) { lastErr = "bad"; return gh(method, body); } // bad token: still read, as a guest
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error("http " + r.status), { kind: r.status === 401 || (r.status === 403 && !/rate limit/i.test(j.message || "")) || r.status === 404 ? "bad" : "net", status: r.status }); }
+  return r.json();
+}
+function setSync(s) { syncState = s; paintSync(); }
+function settle() {
+  const n = pending.length;
+  setSync(n ? (!token ? "notoken" : lastErr === "bad" ? "bad" : lastErr === "net" ? "offline" : "saving") : token ? (lastErr === "bad" ? "bad" : "ok") : "readonly");
+}
+function paintSync() {
+  const n = pending.length;
+  const T = { loading: ["☁ …", "Ticks load ho rahe hain"], saving: ["☁ …", "Ticks save ho rahe hain"], ok: ["☁ ✓", "Ticks sync ✓: sab device par same dikhte hain"],
+    readonly: ["☁ ⚠", "Shared ticks dikh rahe hain. Naye tick save karne ke liye Tools mein ek baar token jodo"],
+    notoken: [`☁ ⚠ ${n}`, `${n} tick abhi sirf is device par hain: Tools mein token jodo, phir sab sync ho jayenge`],
+    bad: [`☁ ⚠ ${n || "!"}`, "Token galat ya expire ho gaya: Tools mein naya jodo"],
+    offline: [`☁ ⚠ ${n}`, `${n} tick baaki: net ya GitHub se baat nahi hui, apne aap dobara try karega`] }[syncState];
+  const b = $("#syncBtn"); if (b) { b.textContent = T[0]; b.title = T[1]; b.className = "sync " + (syncState === "ok" ? "ok" : syncState === "loading" || syncState === "saving" ? "" : "warn"); }
+  const i = $("#syncInfo"); if (i) i.textContent = `${T[1]}. Database mein ${Object.keys(remote).length} ticks, is device par ${n} baaki.`;
+}
+function changedCards(before) {
+  const ids = new Set();
+  for (const k of new Set([...Object.keys(before), ...Object.keys(EFF)])) if (before[k] !== EFF[k]) ids.add(k.slice(0, k.lastIndexOf(":")));
+  ids.forEach((id) => refreshCard(id)); renderBar();
+}
+async function loadTicks() {
+  const before = { ...EFF };
+  try { remote = parseTicks((await gh("GET")).body); LS.set("ticks:remote", JSON.stringify(remote)); lastLoad = Date.now(); if (lastErr === "net") lastErr = ""; }
+  catch (e) { if (e.kind === "net") lastErr = "net"; } // keep the cached copy
+  rebuildEff(); if (DATA.films.length) changedCards(before);
+  await flush(); settle();
+}
+async function flush() {
+  if (flushing || !pending.length || !token) return;
+  flushing = true; setSync("saving");
+  try {
+    const n = pending.length, cur = parseTicks((await gh("GET")).body);
+    for (const o of pending.slice(0, n)) { if (o.v) cur[o.k] = o.d; else delete cur[o.k]; }
+    await gh("PATCH", { body: buildBody(cur) });
+    remote = cur; LS.set("ticks:remote", JSON.stringify(remote)); pending = pending.slice(n); savePending(); lastErr = ""; rebuildEff();
+  } catch (e) { lastErr = e.kind === "bad" ? "bad" : "net"; }
+  flushing = false; settle();
+  if (pending.length && lastErr === "") queueFlush();
+}
+const queueFlush = () => { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 600); };
+function setTick(id, acc, on) {
+  const key = keyOf(id, acc);
+  pending = pending.filter((o) => o.k !== key);
+  if (on !== !!remote[key]) pending.push({ k: key, v: on, d: todayStr() }); // a change the database does not have yet
+  savePending(); rebuildEff(); settle();
+  if (!token && !nudged) { nudged = true; toast("Ye tick abhi sirf is device par: sab device par sync ke liye Tools mein token jodo"); }
+  queueFlush();
+}
+async function saveToken(raw) {
+  const t = raw.trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) return toast("Ye token jaisa nahi lagta: github_pat_ se shuru hona chahiye");
+  token = t; lastErr = ""; LS.set("isl:token", t);
+  try { const cur = parseTicks((await gh("GET")).body); await gh("PATCH", { body: buildBody(cur) }); toast("Token sahi ✓ likhna bhi chalta hai"); }
+  catch (e) { toast(e.kind === "bad" ? "Token se likh nahi sakte: Issues → Read and write do, repo isl-vds chuno" : "GitHub tak nahi pahunche: net check karo"); lastErr = e.kind === "bad" ? "bad" : "net"; }
+  await flush(); settle();
+}
+migrateLegacy(); rebuildEff();
+{ const m = location.hash.match(/^#sync=([\w-]+)$/); // "Doosre device ke liye link": the token rides in the #fragment, which is never sent to a server
+  if (m && /^(github_pat_|ghp_)/.test(m[1])) { token = m[1]; LS.set("isl:token", token); history.replaceState(null, "", location.pathname + location.search); setTimeout(() => toast("Sync token jud gaya ✓"), 800); } }
 
 // ---- filters (saved in this browser, except the search words) ----
 let flt = { st: "all", acc: "all", sort: "new", q: "" };
@@ -351,7 +476,7 @@ function card(f) {
       <div class="meta">${head}<div class="accs">${side}</div></div>
     </div>
     <div class="acts">
-      <label class="posted"><input type="checkbox" data-posted="${esc(f.id)}" data-k="${a.k}" ${done ? "checked" : ""}> ${esc(plain(a))} ${esc(a.sub.split(" ")[0])} par post ho gaya</label>
+      <label class="posted"><input type="checkbox" data-posted="${esc(f.id)}" data-k="${a.k}" ${done ? "checked" : ""}> ${esc(plain(a))} ${esc(a.sub.split(" ")[0])} par post ho gaya${done && dayLabel(postedOn(f.id, a.k)) ? ` · ${esc(dayLabel(postedOn(f.id, a.k)))}` : ""}</label>
       <div class="row">
         <button class="btn primary" data-fs="${esc(v.preview)}" data-fsposter="${esc(v.poster || "")}">⛶ Full screen</button>
         <a class="btn" href="${esc(v.full)}">⬇ MP4</a>
@@ -414,7 +539,7 @@ document.addEventListener("change", (e) => {
   const c = e.target.closest("[data-posted]");
   if (c) {
     const id = c.dataset.posted, k = c.dataset.k;
-    try { c.checked ? localStorage.setItem(postedKey(id, k), "1") : localStorage.removeItem(postedKey(id, k)); } catch {}
+    setTick(id, k, c.checked);
     sel[id] = k; setLast(k); toast(c.checked ? "Post ho gaya ✓" : "Wapas baaki");
     refreshCard(id); renderBar(); // the card stays where it is until the next filter change
   }
@@ -434,22 +559,28 @@ document.addEventListener("click", (e) => {
 });
 $("#q").addEventListener("input", (e) => { flt.q = e.target.value; renderBar(); renderGrid(); });
 document.addEventListener("play", (e) => document.querySelectorAll("video").forEach((v) => v !== e.target && v.pause()), true);
-// ticks backup: the "post ho gaya" ticks live only in this browser; copy them here, paste them in another browser / phone
-const tickKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("posted:") && localStorage.getItem(k) === "1") out.push(k); } } catch {} return out; };
-const tickInfo = () => { const n = tickKeys().length; $("#tickInfo").textContent = n ? `Is browser mein ${n} ticks save hain.` : "Is browser mein koi tick nahi mila. Ticks usi browser / phone mein dikhte hain jahan tick kiye the: wahan ye page kholo."; };
-$("#tickCopy").onclick = () => copy(JSON.stringify({ isl: "ticks", v: 1, posted: tickKeys() }), "Backup copy ho gaya ✓ (doosre device mein paste karo)");
+// token + backup panel
+$("#tokenSave").onclick = async () => { await saveToken($("#tokenIn").value); $("#tokenIn").value = ""; };
+$("#tokenClear").onclick = () => { token = ""; LS.del("isl:token"); lastErr = ""; settle(); toast("Token hat gaya. Ticks dekhna chalta rahega"); };
+$("#tokenLink").onclick = () => (token ? copy(`${location.origin}${location.pathname}#sync=${token}`, "Link copy ho gaya ✓ (doosre device par kholo, kisi aur ko mat bhejo)") : toast("Pehle is device par token save karo"));
+$("#syncBtn").onclick = () => {
+  if (["readonly", "notoken", "bad"].includes(syncState)) { const t = $("#tools"); if (t.hidden) $("#toolsBtn").click(); $("#syncPanel").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else { toast("Ticks dobara padh raha hu…"); loadTicks(); }
+};
+$("#tickCopy").onclick = () => copy(JSON.stringify({ isl: "ticks", v: 2, posted: EFF }), "Backup copy ho gaya ✓");
 $("#tickRestore").onclick = () => {
   try {
-    const d = JSON.parse($("#tickText").value.trim());
-    const ks = (d.posted || []).filter((k) => /^posted:[a-z0-9-]+:(yt|ig|fb)-(ur|en)$/.test(k));
-    ks.forEach((k) => localStorage.setItem(k, "1"));
-    $("#tickText").value = ""; toast(`${ks.length} ticks wapas aaye ✓`); tickInfo(); render();
+    const d = jparse($("#tickText").value.trim(), null), src = d && (d.v === 2 ? d.posted : Object.fromEntries((d.posted || []).map((k) => [String(k).replace(/^posted:/, ""), "-"])));
+    const ks = Object.keys(src || {}).filter(validKey);
+    if (!ks.length) throw 0;
+    ks.forEach((k) => { if (!EFF[k]) { pending = pending.filter((o) => o.k !== k); pending.push({ k, v: true, d: /^[0-9-]{1,10}$/.test(src[k]) ? src[k] : "-" }); } });
+    savePending(); rebuildEff(); $("#tickText").value = ""; toast(`${ks.length} ticks wapas aaye ✓`); settle(); render(); queueFlush();
   } catch { toast("Backup samajh nahi aaya: pura text paste karo"); }
 };
 let ideasLoaded = false;
 $("#toolsBtn").onclick = () => {
   const t = $("#tools"); t.hidden = !t.hidden; $("#toolsBtn").setAttribute("aria-expanded", String(!t.hidden));
-  if (!t.hidden) tickInfo();
+  if (!t.hidden) paintSync();
   if (!t.hidden && !ideasLoaded) { ideasLoaded = true; loadIdeas(); } // ideas are fetched only when Tools is opened
 };
 
@@ -509,8 +640,11 @@ try { const t = localStorage.getItem("theme"); if (t) document.documentElement.d
 fetch("trends.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   .then((t) => { TREND = t; return fetch("data.json", { cache: "no-store" }); })
   .then((r) => (r.ok ? r.json() : { films: [] }))
-  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; render(); })
-  .catch(() => { render(); });
+  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; })
+  .catch(() => {})
+  .then(() => { render(); settle(); return loadTicks(); });
+addEventListener("online", () => loadTicks()); // net is back: send what waited
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > 30000) loadTicks(); }); // a page left open picks up the other device's ticks
 </script>
 
 <div id="fs" role="dialog" aria-label="Full screen video"><button class="x" id="fsx">✕ Band</button><video id="fsv" controls playsinline autoplay loop></video></div>
