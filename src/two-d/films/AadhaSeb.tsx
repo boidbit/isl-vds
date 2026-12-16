@@ -605,10 +605,10 @@ const FilmCover: React.FC<{ lang: Lang }> = ({ lang }) => {
       <AbsoluteFill>
         <svg width={VW} height={VH}>
           <rect width={VW} height={VH} fill="#1a120a" opacity={0.22} />
-          <g transform={`translate(${VW / 2} 1700)`} style={{ filter: TONE.gold }}>
-            <MusafirFront x={0} y={0} s={1.8} look={THABIT} pose={{ t: 0, eyeOpen: 1, hands: "hold", handsUp: 0.55, holdW: 74, brow: -0.9, wide: 0.5, lookY: 0.6, mouth: "neutral" }} held={<AppleSvg r={66} bite={1} id="cov" />} light="r" />
+          <g transform={`translate(${VW / 2} 1560)`} style={{ filter: TONE.gold }}>
+            <MusafirFront x={0} y={0} s={2.0} look={THABIT} pose={{ t: 0, eyeOpen: 1, hands: "hold", handsUp: 1, holdW: 74, brow: -0.9, wide: 0.5, lookY: 0.6, mouth: "neutral" }} held={<AppleSvg r={66} bite={1} id="cov" />} light="r" />
           </g>
-          <circle cx={VW / 2 - 18} cy={1500} r={190} fill="none" stroke="#e5231a" strokeWidth={16} />
+          <circle cx={VW / 2 - 22} cy={1468} r={195} fill="none" stroke="#e5231a" strokeWidth={16} />
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(rgba(16,10,4,0.75) 0%, rgba(16,10,4,0) 30%, rgba(16,10,4,0) 78%, rgba(16,10,4,0.5) 100%)" }} />
