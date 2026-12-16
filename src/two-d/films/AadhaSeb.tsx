@@ -739,7 +739,7 @@ const sfxList = (): FilmVisuals["sfx"] => [
   sfx("night-dogs.mp3", K.RUN2 + 2, 0.12, K.RUN3),
   sfx("birds.mp3", K.RUN3 + 4, 0.2, K.ARRIVE),
   sfx("steps-mud.mp3", K.ARRIVE, 0.3, K.OWNER_CU),
-  sfx("village-ambience.mp3", K.ARRIVE, 0.14, K.EXT),
+  { file: "sfx/village-ambience.mp3", at: K.ARRIVE, volume: 0.14, until: K.EXT },
   sfx("crickets.mp3", K.ARRIVE, 0.12, K.EXT),
   sfx("latch.mp3", K.DOOR + 14, 0.2),
   sfx("heartbeat-slow.mp3", K.THINK, 0.3, K.YES),
