@@ -1520,9 +1520,12 @@
   },
   {
    "slug": "langda-parinda",
-   "title": "Langda Parinda (Tazkirat al-Awliya, Shaqiq Balkhi) — script v1, OK'd by owner 2026-12-16",
+   "title": "Langda Parinda",
    "first_line": "Langda Parinda (Tazkirat al-Awliya, Shaqiq Balkhi) — script v1, OK'd by owner 2026-12-16",
-   "refs": [],
+   "refs": [
+    "Tirmidhi 2344",
+    "Bukhari 1429"
+   ],
    "on_main": true,
    "archived_on_main": false,
    "branches": [],
