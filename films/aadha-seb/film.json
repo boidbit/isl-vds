@@ -1,0 +1,307 @@
+{
+  "id": "aadha-seb",
+  "title": "Aadha Seb, Poori Zindagi",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376)",
+      "Jami at-Tirmidhi 614 (sirf Nabi ﷺ ka farmaan, quote)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, a touch brisk, never slow; weak and hungry at the start with a sharp hush when the hand stops, hurried and shaken on the Prophet's words, grave and firm on the owner's condition, calm and humble on 'Manzoor hai', a held breath before the answer to the salam, soft wonder at the end, the last question soft and personal. When he quotes the owner he is firm and deep; when he quotes Thabit he is quiet and sincere. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: natural, steady, a touch brisk, never slow; weak and hungry at the start with a sharp hush when the hand stops, hurried and shaken on the Prophet's words, grave and firm on the owner's condition, calm and humble on 'I accept', a held breath before the answer to the salam, soft wonder at the end, the last question soft and personal. When he quotes the owner he is firm and deep; when he quotes Thabit he is quiet and sincere. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "dulhan": {
+        "voice": "Leda",
+        "style": "Hindi-Urdu speaking a young woman in her twenties: calm, gentle, composed and quietly dignified, a faint smile in her voice, every word clear; she answers her husband's astonishment with grace. NOT shy, NOT comic, never mocking. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word",
+        "styleEn": "English speaking a young woman in her twenties: calm, gentle, composed and quietly dignified, a faint smile in her voice, every word clear; she answers her husband's astonishment with grace. NOT shy, NOT comic, never mocking. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-vineyard",
+    "sfx-birds",
+    "sfx-breeze",
+    "sfx-pebbles",
+    "sfx-footsteps-stone",
+    "sfx-crickets",
+    "sfx-night-dogs",
+    "sfx-door",
+    "sfx-heartbeat-slow",
+    "sfx-magic-shimmer",
+    "sfx-whisper",
+    "sfx-cloth",
+    "sfx-village-ambience"
+  ],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Aadhe seb ki keemat?",
+      "en": "The price of half an apple?"
+    },
+    "zoom": 1.15,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-seb",
+      "place": {
+        "ur": "Ek baagh ki deewar",
+        "en": "An orchard wall"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bhookh se behaal Thabit ko baagh se girta seb mila. Usne aadha kha liya… aur haath ruk gaya.",
+          "voiceText": "भूख से बेहाल साबित को बाग़ से गिरता सेब मिला। उसने आधा खा लिया… और हाथ रुक गया।",
+          "en": {
+            "text": "Starving, Thabit found an apple that had fallen from a garden. He ate half of it… and his hand stopped."
+          },
+          "style": "weak, hushed and hungry; then a sharp stop on 'haath ruk gaya'"
+        }
+      ]
+    },
+    {
+      "id": "s2-yaad",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Use Nabi ﷺ ki baat yaad aayi: haram se paala jism aag ke laayak hai. Wo maalik ko dhoondhne nikal pada.",
+          "voiceText": "उसे नबी सल्लल्लाहु अलैहि वसल्लम की बात याद आई: हराम से पला जिस्म आग के लायक़ है। वो मालिक को ढूँढने निकल पड़ा।",
+          "en": {
+            "text": "He remembered the Prophet's ﷺ words: a body raised on the unlawful is fit for the Fire. He set out to find the owner.",
+            "voiceText": "He remembered the words of the Prophet, peace be upon him: a body raised on the unlawful is fit for the Fire. He set out to find the owner."
+          },
+          "style": "shaken and hurried on the Prophet's words, then resolved"
+        }
+      ]
+    },
+    {
+      "id": "s3-shart",
+      "place": {
+        "ur": "Baagh ke maalik ka ghar",
+        "en": "The garden owner's house"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Maalik ne kaha: \"Main tabhi maaf karunga, jab tum meri beti se shaadi karo. Wo andhi, behri, goongi aur langdi hai.\" Thabit bola: \"Manzoor hai. Allah ke liye uski khidmat karunga.\"",
+          "voiceText": "मालिक ने कहा: \"मैं तभी माफ़ करूँगा, जब तुम मेरी बेटी से शादी करो। वो अंधी है, बहरी है, गूँगी और लंगड़ी है।\" साबित बोला: \"मंज़ूर है। अल्लाह के लिए उसकी ख़िदमत करूँगा।\"",
+          "en": {
+            "text": "The owner said: \"I will forgive you only if you marry my daughter. She is blind, deaf, mute and lame.\" Thabit said: \"I accept. I will serve her for Allah's sake.\""
+          },
+          "style": "the owner firm and deep; then Thabit quiet, sincere, humble"
+        }
+      ]
+    },
+    {
+      "id": "s4-raat",
+      "place": {
+        "ur": "Nikaah ki raat",
+        "en": "The wedding night"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nikaah ki raat Thabit ne salam kiya… aur jawab aaya!",
+          "voiceText": "निकाह की रात साबित ने सलाम किया… और जवाब आया!",
+          "en": {
+            "text": "On the wedding night Thabit said salam… and an answer came!"
+          },
+          "style": "a hushed held breath, then a rising wonder on 'jawab aaya'"
+        }
+      ]
+    },
+    {
+      "id": "s5-dulhan",
+      "lines": [
+        {
+          "speaker": "dulhan",
+          "text": "Abbu ne kaha main andhi, behri, goongi, langdi hoon. Haan: haram se andhi hoon, buri baat se behri. Meri zubaan sirf Allah ko yaad karti hai, aur mere qadam gunah ki taraf nahi chalte.",
+          "voiceText": "अब्बू ने कहा मैं अंधी, बहरी, गूँगी, लंगड़ी हूँ। हाँ: हराम से अंधी हूँ, बुरी बात से बहरी। मेरी ज़ुबान सिर्फ़ अल्लाह को याद करती है, और मेरे क़दम गुनाह की तरफ़ नहीं चलते।",
+          "en": {
+            "text": "My father said I am blind, deaf, mute and lame. Yes: I am blind to the unlawful, deaf to evil words. My tongue remembers only Allah, and my feet do not walk towards sin."
+          },
+          "style": "gentle, composed and dignified; a faint smile; each of the four answers clear"
+        }
+      ]
+    },
+    {
+      "id": "s6-beta",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kehte hain, inhi ke ghar Imam Abu Hanifa paida hue.",
+          "voiceText": "कहते हैं, इन्हीं के घर इमाम अबू हनीफ़ा पैदा हुए।",
+          "en": {
+            "text": "They say, in this very house Imam Abu Hanifa was born."
+          },
+          "style": "warm, soft pride, a little slower"
+        }
+      ]
+    },
+    {
+      "id": "s7-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kahin kisi ka haq aapke paas to nahi?",
+          "voiceText": "और आप… कहीं किसी का हक़ आपके पास तो नहीं?",
+          "en": {
+            "text": "And you… is someone's right sitting in your hands?"
+          },
+          "style": "soft, slow and personal; the last question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "For more stories like this, subscribe."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Nek aulad ki dua karne wale dost ko ye bhejiye.",
+      "voiceText": "नेक औलाद की दुआ करने वाले दोस्त को ये भेजिए।",
+      "en": {
+        "text": "Send this to a friend who prays for good children."
+      },
+      "style": "warm, personal, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye kahani ghar walon ko sunaiye.",
+      "voiceText": "ये कहानी घर वालों को सुनाइए।",
+      "en": {
+        "text": "Tell this to your family."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Aadha seb khaya… phir maalik ne kaisi shart rakhi? 🍎",
+      "alts": [
+        "Ek aadhe seb ki maafi… aur poori zindagi ka sauda? 🍎",
+        "Bhookh me aadha seb kha liya… aage jo hua, kisi ne socha na tha"
+      ],
+      "description": "Bhookh se behaal ek jawan ne baagh se girta seb uthaya aur aadha kha liya… tab use ek farmaan yaad aaya. Maalik ke paas pahuncha to ek ajeeb shart saamne thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Halal",
+        "#Imandari",
+        "#ImamAbuHanifa",
+        "#UrduStories",
+        "#IslamicReminder",
+        "#Barkat",
+        "#Hidayat",
+        "#Nikah"
+      ]
+    },
+    "en": {
+      "title": "He ate half an apple… then the owner named a condition 🍎",
+      "alts": [
+        "Half an apple… and a lifetime? 🍎",
+        "He was starving and ate half an apple… what happened next?"
+      ],
+      "description": "A starving young man picked up an apple that had fallen from a garden and ate half… then a saying came back to him. When he reached the owner, a strange condition waited…\n\n💬 And you… is someone's right sitting in your hands?\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#Halal",
+        "#Honesty",
+        "#ImamAbuHanifa",
+        "#IslamicReminder",
+        "#Barakah",
+        "#Faith",
+        "#Marriage",
+        "#Hope"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Aadha seb… aur maalik ki ajeeb shart 🍎",
+        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n📩 Nek aulad ki dua karne wale dost ko ye reel bhejiye.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Halal",
+          "#ImamAbuHanifa",
+          "#UrduReels",
+          "#IslamicReminder"
+        ]
+      },
+      "en": {
+        "title": "Half an apple… and the owner's strange condition 🍎",
+        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n💬 And you… is someone's right sitting in your hands?\n📩 Send this reel to a friend who prays for good children.\n➕ Follow for more stories like this.\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
+        "hashtags": [
+          "#IslamicReels",
+          "#Halal",
+          "#ImamAbuHanifa",
+          "#FaithReels",
+          "#IslamicReminder"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Aadha seb… ye kahani ghar walon ko sunaiye",
+        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n👨‍👩‍👧 Ye kahani apne ghar walon ke saath share kijiye.\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
+        "hashtags": [
+          "#IslamicStories",
+          "#Family",
+          "#Halal",
+          "#ImamAbuHanifa",
+          "#Hidayat"
+        ]
+      },
+      "en": {
+        "title": "Half an apple… share this story with your family",
+        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n💬 And you… is someone's right sitting in your hands?\n👨‍👩‍👧 Share this story with your family.\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
+        "hashtags": [
+          "#IslamicVideo",
+          "#MuslimFamily",
+          "#Halal",
+          "#ImamAbuHanifa",
+          "#FaithReminder"
+        ]
+      }
+    }
+  }
+}
