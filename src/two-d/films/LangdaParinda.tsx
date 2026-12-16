@@ -387,7 +387,7 @@ const customers = (f: number): Act[] => {
     act(
       "nani",
       f,
-      [605.7, 0, -1.45],
+      [605.7, 0, -1.34],
       [1, 0, 0.2],
       1.66 * poolScale("nani"),
       NANI,
@@ -404,7 +404,7 @@ const customers = (f: number): Act[] => {
     act(
       "ladka",
       f,
-      [605.6, 0, -0.72],
+      [605.6, 0, -0.6],
       [1, 0, -0.15],
       1.75 * poolScale("ladka"),
       LADKA,
@@ -524,8 +524,9 @@ const SEGS: Seg[] = [
   {
     a: F1 - 4,
     b: R.fikr[1],
-    s0: sh([0.2, 1.0, 0.55], [-0.36, 1.08, -0.55], 32),
-    s1: sh([0.15, 1.02, 0.42], [-0.36, 1.12, -0.55], 30),
+    // from far back on a long lens: a close camera above his feet drops a cut-out's head out of the frame
+    s0: sh([0.05, 1.24, 2.3], [-0.35, 1.2, -0.55], 17),
+    s1: sh([0.0, 1.26, 2.05], [-0.35, 1.22, -0.55], 15),
     focus: [K[0], 1.1, K[2]],
     range: 0.8,
   },
@@ -542,10 +543,10 @@ const SEGS: Seg[] = [
   {
     a: SEES - 2,
     b: V1 - 2,
-    s0: sh([300.42, 0.46, 0.38], [299.98, 0.33, -0.38], 34),
-    s1: sh([300.3, 0.42, 0.22], [299.99, 0.32, -0.4], 32),
+    s0: sh([299.02, 0.38, -0.08], [300.0, 0.34, -0.4], 30),
+    s1: sh([299.12, 0.37, -0.12], [300.0, 0.33, -0.4], 27),
     focus: B,
-    range: 0.6,
+    range: 0.9,
   },
   // "Ye khayega kaise?": his face, over the bird's back
   {
@@ -560,26 +561,27 @@ const SEGS: Seg[] = [
   {
     a: V2 + 10,
     b: LAND + 8,
-    s0: sh([300.22, 0.38, 0.62], [300.5, 0.5, -0.9], 40),
-    s1: sh([300.12, 0.35, 0.42], [300.12, 0.34, -0.5], 36),
+    // two-shot from his left: birds low on the left, he kneels on the right (puppets draw over the 3D birds, so they must not overlap on screen)
+    s0: sh([297.8, 0.75, -0.9], [300.5, 1.0, -0.2], 52),
+    s1: sh([297.95, 0.74, -0.86], [300.5, 1.0, -0.15], 50),
     focus: [B[0] + 0.1, 0.32, B[2]],
-    range: 1,
+    range: 1.6,
   },
   // the seed goes into the beak, very close, then the bird flies off
   {
     a: LAND + 8,
     b: FLY_OFF + 6,
-    s0: sh([300.09, 0.34, 0.2], [300.06, 0.32, -0.42], 32),
-    s1: sh([300.07, 0.33, 0.12], [300.06, 0.32, -0.42], 28),
+    s0: sh([298.0, 0.7, -0.8], [300.5, 1.0, 0.0], 48),
+    s1: sh([298.2, 0.7, -0.75], [300.5, 0.98, 0.0], 46),
     focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 0.25,
+    range: 1.6,
   },
   // he gets up and looks after the bird into the sky (low in front of him)
   {
     a: FLY_OFF + 6,
     b: V3_ + 60,
-    s0: sh([299.7, 0.6, -0.9], [300.55, 1.2, 0.35], 40),
-    s1: sh([299.75, 0.7, -0.7], [300.55, 1.5, 0.35], 38),
+    s0: sh([299.85, 0.85, -2.1], [300.55, 1.15, 0.35], 30),
+    s1: sh([299.8, 1.05, -2.35], [300.55, 1.55, 0.35], 28),
     focus: [300.55, 1.4, 0.35],
     range: 2,
   },
@@ -587,8 +589,8 @@ const SEGS: Seg[] = [
   {
     a: V3_ + 60,
     b: R.veerana[1],
-    s0: sh([300.12, 1.66, -0.4], [300.55, 1.62, 0.35], 32),
-    s1: sh([300.2, 1.66, -0.26], [300.55, 1.64, 0.35], 30),
+    s0: sh([299.8, 1.62, -2.3], [300.55, 1.6, 0.35], 16),
+    s1: sh([299.84, 1.63, -2.1], [300.55, 1.62, 0.35], 14),
     focus: [300.55, 1.65, 0.35],
     range: 0.8,
   },
@@ -632,10 +634,10 @@ const SEGS: Seg[] = [
   {
     a: GLIMPSE0,
     b: GLIMPSE1,
-    s0: sh([300.07, 0.34, 0.16], [300.06, 0.32, -0.42], 30),
-    s1: sh([300.07, 0.33, 0.1], [300.06, 0.32, -0.42], 27),
+    s0: sh([300.45, 0.95, 0.2], [300.03, 0.3, -0.42], 32),
+    s1: sh([300.42, 0.9, 0.12], [300.03, 0.3, -0.42], 28),
     focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 0.25,
+    range: 0.6,
   },
   // back on Shaqiq: he understands, his head goes down (over Ibrahim's shoulder)
   {
@@ -659,9 +661,10 @@ const SEGS: Seg[] = [
   {
     a: OPEN0 - 10,
     b: D1 - 2,
-    s0: sh([602.1, 1.55, -2.9], [606.2, 1.25, -0.9], 40),
-    s1: sh([602.4, 1.5, -2.8], [606.3, 1.2, -0.85], 42),
-    focus: [606.2, 1.2, -1.0],
+    // over the customers' heads onto his face behind the counter
+    s0: sh([603.4, 2.25, -0.98], [606.9, 1.5, -0.98], 42),
+    s1: sh([603.7, 2.15, -0.98], [606.9, 1.48, -0.98], 40),
+    focus: [606.9, 1.5, -1.0],
     range: 4,
   },
   // "Aur aap... kaunsa parinda hain?": low by the pigeons, then up as he scatters the grain
@@ -920,12 +923,21 @@ const thumbText = (
   letterSpacing: -1,
 });
 export const THUMB_AT = GIVE + 2;
-const THUMB_SHOT = sh([300.08, 0.335, 0.1], [300.06, 0.315, -0.42], 30);
+// both birds low on the left, he kneels on the right watching (no overlap: his cut-out would hide them)
+const THUMB_SHOT = sh([298.0, 0.7, -0.8], [300.5, 1.0, 0.0], 48);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#2a241c" }}>
     <World3D w={VW} h={VH}>
       <World f={THUMB_AT} so={THUMB_SHOT} sharp />
     </World3D>
+    <svg
+      width={VW}
+      height={VH}
+      viewBox={`0 0 ${VW} ${VH}`}
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <Picture f={THUMB_AT} so={THUMB_SHOT} />
+    </svg>
     <div
       style={{
         position: "absolute",
