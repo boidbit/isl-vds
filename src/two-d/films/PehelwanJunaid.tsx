@@ -96,8 +96,8 @@ const sayyid = (f: number): Act | null => {
     const lean = ik(f, S1 - 6, S1 + 14) * (1 - ik(f, GHAR1 + 6, R.sargoshi[1] - 10));
     const talking = f >= S1 && f < GHAR1;
     return mk(NEAR, [-1, 0, 0.12], {
-      armF: shake ? [lerp(10, 74, ik(f, S0 - 9, S0 + 14)), 18] : [lerp(74, 20, ik(f, S1, S1 + 16)), 24],
-      armB: [-6, 12],
+      armB: shake ? [lerp(8, 72, ik(f, S0 - 9, S0 + 14)), 16] : [lerp(72, 14, ik(f, S1, S1 + 16)), 20],
+      armF: [10, 16],
       lean: 6 + lean * 12,
       headTilt: 4 + lean * 10,
       talk: talking ? 0.12 + 0.12 * Math.abs(Math.sin(f / 2.6)) : 0,
@@ -109,7 +109,7 @@ const sayyid = (f: number): Act | null => {
   if (f < H1) {
     // the clinch; after the fall he stands still in the dust, stunned
     const clinch = f < FALL;
-    return mk(NEAR, [-1, 0, 0.12], clinch ? { armF: [72, 34], armB: [64, 34], lean: 14, headTilt: 4, brow: -0.5, eyeOpen: 0.9 } : { armF: [24, 30], armB: [10, 20], lean: 4, brow: 0.2, eyeOpen: 1.15, mouth: "open", look: -0.6 });
+    return mk(NEAR, [-1, 0, 0.12], clinch ? { armF: [30, 40], armB: [76, 30], lean: 14, headTilt: 4, brow: -0.5, eyeOpen: 0.9 } : { armF: [24, 30], armB: [10, 20], lean: 4, brow: 0.2, eyeOpen: 1.15, mouth: "open", look: -0.6 });
   }
   // he goes, the bag in his hand, looks back once, and climbs out
   const k = ck(f, H1, H2 + 40);
@@ -126,7 +126,7 @@ const junaidAt = (f: number): Act | null => {
   }
   if (f < H0 - 9) {
     const shake = f >= S0 - 9 && f < S1 + 4;
-    return junaid(f, J_AT, EAST, { armF: shake ? [lerp(10, 74, ik(f, S0 - 9, S0 + 14)), 18] : [12, 18], armB: [-6, 14], headTilt: f >= S1 ? 6 + ik(f, GHAR1, R.sargoshi[1]) * 8 : 0 });
+    return junaid(f, J_AT, EAST, { armB: shake ? [lerp(10, 70, ik(f, S0 - 9, S0 + 14)), 18] : [-6, 14], armF: [12, 18], headTilt: f >= S1 ? 6 + ik(f, GHAR1, R.sargoshi[1]) * 8 : 0 });
   }
   if (f < FALL - 2) return junaid(f, J_AT, EAST, { armF: [72, 34], armB: [64, 34], lean: 12, headTilt: 6 }); // the clinch, frozen
   if (f < H1) return null; // in the dust: never shown
@@ -196,7 +196,7 @@ const dustAt = (f: number): { k: number; at: V3 } => (f < 200 ? { k: ck(f, 14, 1
 type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number };
 const SEGS: Seg[] = [
   // the beaten challenger on his knees in front of Junaid's back, the crowd jumping up behind
-  { a: 0, b: 100, s0: sh([-0.55, 0.85, 3.7], [0.1, 1.1, -0.6], 42), s1: sh([-0.42, 0.95, 3.2], [0.1, 1.15, -0.8], 40), focus: [0.1, 0.7, -0.5], range: 4 },
+  { a: 0, b: 100, s0: sh([1.05, 0.95, 3.9], [-0.2, 1.0, -0.7], 40), s1: sh([0.9, 1.0, 3.4], [-0.2, 1.05, -0.8], 38), focus: [0.1, 0.7, -0.5], range: 4 },
   // the whole akhaada from behind him as he salutes the canopy
   { a: 100, b: A1 - 3, s0: sh([1.6, 3.2, 8.4], [0, 1.2, -3.2], 46), s1: sh([2.4, 4.8, 8.9], [0, 1.4, -4.2], 46), focus: [0, 1, 0.9], range: 12 },
   // the old man coming down the stair: from his feet up to his face
@@ -208,11 +208,11 @@ const SEGS: Seg[] = [
   // the handshake, over Junaid's shoulder, slowly in on the hands and the old man's face
   { a: S0 - 6, b: S1 - 3, s0: sh([-1.6, 1.8, 2.6], [1.15, 1.3, -0.05], 40), s1: sh([-1.35, 1.72, 2.35], [1.05, 1.32, 0.0], 38), focus: [0.8, 1.3, 0.45], range: 2 },
   // the whisper, very close
-  { a: S1 - 3, b: GHAR0, s0: sh([-0.95, 1.72, 1.65], [1.2, 1.5, 0.1], 30), s1: sh([-0.85, 1.7, 1.55], [1.2, 1.52, 0.12], 28), focus: [1.25, 1.5, 0.45], range: 1.2 },
+  { a: S1 - 3, b: GHAR0, s0: sh([-1.2, 1.62, 2.1], [1.35, 1.32, 0.2], 32), s1: sh([-1.05, 1.6, 1.95], [1.35, 1.34, 0.22], 30), focus: [1.25, 1.5, 0.45], range: 1.2 },
   // the glimpse: the empty pot and the children
   { a: GHAR0, b: GHAR1, s0: sh([80.15, 1.35, 2.9], [80.2, 0.6, -1.0], 46), s1: sh([80.15, 1.15, 2.4], [80.2, 0.55, -1.0], 44), focus: [80, 0.5, -1], range: 2 },
   // back to the whisper: he pulls away, Junaid stays still
-  { a: GHAR1, b: R.sargoshi[1], s0: sh([-0.85, 1.7, 1.55], [1.2, 1.52, 0.12], 28), s1: sh([-1.1, 1.7, 1.85], [1.2, 1.45, 0.05], 32), focus: [1.25, 1.5, 0.45], range: 1.4 },
+  { a: GHAR1, b: R.sargoshi[1], s0: sh([-1.05, 1.6, 1.95], [1.35, 1.34, 0.22], 30), s1: sh([-1.3, 1.65, 2.25], [1.3, 1.3, 0.1], 34), focus: [1.25, 1.5, 0.45], range: 1.4 },
   // "Ek pal ke liye Junaid ruk gaya": low behind him in the clinch, pushing in
   { a: R.sargoshi[1], b: FALL - 2, s0: sh([-1.7, 1.1, 2.7], [1.05, 1.35, -0.1], 40), s1: sh([-1.45, 1.18, 2.45], [1.0, 1.38, -0.05], 38), focus: [0.6, 1.3, 0.5], range: 2 },
   // the dust going up in the sun, slowly (he is inside it, never seen)
@@ -220,13 +220,13 @@ const SEGS: Seg[] = [
   // the gasping front row, up to the khalifa rising from his seat
   { a: FALL + 30, b: FALL + 58, s0: sh([0.8, 1.15, 0.0], [-4.9, 1.05, -2.9], 36), s1: sh([0.6, 1.1, -0.2], [-5.0, 1.05, -2.6], 34), focus: [-5, 1, -2.6], range: 3 },
   // the khalifa getting up from his seat, from below in the pit
-  { a: FALL + 58, b: H1 - 3, s0: sh([0.5, 0.9, -3.0], [0, 2.95, -9.4], 32), s1: sh([0.4, 1.0, -3.4], [0, 3.05, -9.4], 30), focus: [0, 3, -9.4], range: 3 },
+  { a: FALL + 58, b: H1 - 3, s0: sh([0.4, 2.2, -4.9], [0, 3.0, -9.4], 38), s1: sh([0.3, 2.3, -5.2], [0, 3.1, -9.4], 36), focus: [0, 3, -9.4], range: 3 },
   // "Junaid haar gaya!": high from the west behind Junaid, the old man going with the bag, the crowd roaring
   { a: H1 - 3, b: H2 - 3, s0: sh([-6.0, 3.4, 5.6], [3.4, 0.8, -0.6], 44), s1: sh([-5.8, 3.5, 5.5], [4.6, 0.9, -0.7], 44), focus: [2, 0.9, 0.3], range: 12 },
   // his line: alone in the pit from behind as the dust settles
-  { a: H2 - 3, b: R.haar[1], s0: sh([-1.2, 0.8, 4.1], [-0.05, 1.2, 0.5], 38), s1: sh([-1.0, 0.95, 3.5], [0.0, 1.3, 0.4], 36), focus: [-0.3, 1.2, 0.8], range: 3 },
+  { a: H2 - 3, b: R.haar[1], s0: sh([-1.9, 1.5, 6.2], [0.4, 1.0, -0.4], 40), s1: sh([-1.6, 1.4, 5.5], [0.3, 1.05, -0.3], 40), focus: [-0.3, 1.2, 0.8], range: 3 },
   // the crane up over the akhaada to the Tigris and the domes in gold evening
-  { a: R.naam[0], b: R.naam[1] + 120, s0: sh([-0.9, 1.4, 4.0], [-0.1, 1.3, -1.8], 40), s1: sh([0, 30, 24], [0, 3, -55], 44), focus: [0, 1, -10], range: 60 },
+  { a: R.naam[0], b: R.naam[1] + 120, s0: sh([-1.6, 1.4, 5.5], [0.3, 1.05, -0.3], 40), s1: sh([0.5, 17, 15], [0, 5, -62], 46), focus: [0, 1, -10], range: 60 },
 ];
 const segAt = (f: number): Seg => SEGS.find((s) => f < s.b) ?? SEGS[SEGS.length - 1];
 const breathe = (s: Shot, f: number): Shot => ({ ...s, pos: [s.pos[0] + Math.sin(f / 41) * 0.012, s.pos[1] + Math.sin(f / 33) * 0.01, s.pos[2]] });
@@ -246,7 +246,7 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean }> = ({ f, so, sha
   return (
     <>
       <CameraRig shot={shot} />
-      {p === "akhaada" && <Akhaada t={t} up={crowdUp(f)} cheer={crowdCheer(f)} dust={d.k} dustAt={d.at} bag={f < H1 ? 1 : 0} eve={ik(f, R.naam[0] + 10, R.naam[0] + 150)} />}
+      {p === "akhaada" && <Akhaada t={t} up={crowdUp(f)} cheer={crowdCheer(f)} dust={d.k} dustAt={d.at} bag={f < H1 ? 1 : 0} eve={0.75 * ik(f, R.naam[0] + 10, R.naam[0] + 150)} />}
       {p === "ghar" && <Ghar t={t} />}
       {actors
         .filter((a) => a.at[1] < 0.05)
@@ -261,7 +261,7 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean }> = ({ f, so, sha
 const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
   const s = so ?? shotAt(f).shot;
   const p = placeAt(f);
-  const warm = p === "ghar" ? () => "sepia(0.22) saturate(0.95) brightness(0.92)" : ik(f, R.naam[0] + 10, R.naam[0] + 150) > 0.3 ? () => "sepia(0.18) saturate(1.1)" : undefined;
+  const warm = p === "ghar" ? () => "sepia(0.18) saturate(0.95) brightness(1.02)" : ik(f, R.naam[0] + 10, R.naam[0] + 150) > 0.3 ? () => "sepia(0.1) saturate(1.05)" : undefined;
   return <Puppets3D shot={s} actors={actorsAt(f)} filter={warm} />;
 };
 
@@ -358,8 +358,9 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
       <Picture f={THUMB_AT} so={THUMB_SHOT} />
     </svg>
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
-      <div style={{ ...thumbText(lang === "en" ? 104 : 108, "#ffffff", 14), whiteSpace: "nowrap" }}>{lang === "en" ? "The champion" : "Champion"}</div>
-      <div style={{ ...thumbText(lang === "en" ? 96 : 100, "#ffd83a", 18), marginTop: 10, whiteSpace: "nowrap" }}>{lang === "en" ? "lost on purpose?" : "jaan boojh kar haara?"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 104 : 112, "#ffffff", 14), whiteSpace: "nowrap" }}>{lang === "en" ? "The champion" : "Champion"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 112 : 112, "#ffd83a", 18), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "lost" : "jaan boojh kar"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 112 : 124, "#ffd83a", 18), marginTop: 8, whiteSpace: "nowrap" }}>{lang === "en" ? "on purpose?" : "haara?"}</div>
     </div>
   </AbsoluteFill>
 );

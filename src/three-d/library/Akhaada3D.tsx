@@ -134,7 +134,7 @@ const Dome: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => (
 
 // ------------------------------------------------------------------ light presets (new: hot turquoise midday, gold evening)
 export const MIDDAY: Light = { top: "#1a64c8", mid: "#78c2ee", low: "#f6e4c0", sun: [0.42, 0.86, 0.3], sunCol: "#fff2d8", sunI: 3.1, amb: "#d6dcea", ambI: 0.95, fog: "#ecdab8", near: 70, far: 760, stars: 0 };
-export const EVENING: Light = { top: "#34449a", mid: "#f09a5c", low: "#ffd498", sun: [-0.15, 0.14, -1], sunCol: "#ffbc6c", sunI: 2.5, amb: "#c89c86", ambI: 0.85, fog: "#f2b47c", near: 70, far: 820, stars: 0 };
+export const EVENING: Light = { top: "#3a56a8", mid: "#f2a86a", low: "#ffdca8", sun: [-0.85, 0.24, 0.35], sunCol: "#ffc884", sunI: 2.6, amb: "#d0b09c", ambI: 0.95, fog: "#f2c08c", near: 90, far: 900, stars: 0 };
 
 // ------------------------------------------------------------------ the ground's layout
 export const AKHAADA = {
@@ -258,16 +258,16 @@ const DustCloud: React.FC<{ c: V3; k: number; t: number }> = ({ c, k, t }) => {
   if (k <= 0.001) return null;
   return (
     <>
-      {Array.from({ length: 34 }, (_, i) => {
+      {Array.from({ length: 60 }, (_, i) => {
         const a = H(i, 61) * Math.PI * 2;
         const spread = (0.3 + H(i, 62) * 1.6) * ss(0, 0.6, k) + k * 0.5;
         const rise = (0.2 + H(i, 63) * 1.5) * ss(0, 0.8, k);
         const r = (0.35 + H(i, 64) * 0.55) * (0.5 + k * 1.3);
-        const op = (0.32 - H(i, 65) * 0.12) * ss(0, 0.15, k) * (1 - ss(0.55, 1, k));
+        const op = (0.3 - H(i, 65) * 0.12) * ss(0, 0.12, k) * (1 - ss(0.6, 1, k));
         return (
           <mesh key={i} position={[c[0] + Math.cos(a) * spread + Math.sin(t * 0.4 + i) * 0.05, c[1] + 0.25 + rise, c[2] + Math.sin(a) * spread * 0.8]}>
             <sphereGeometry args={[r, 14, 10]} />
-            <meshStandardMaterial color={i % 3 ? "#e0a078" : "#f2c49a"} transparent opacity={op} depthWrite={false} roughness={1} />
+            <meshBasicMaterial color={i % 3 ? "#e8b088" : "#f6d0a8"} transparent opacity={op} depthWrite={false} />
           </mesh>
         );
       })}
@@ -396,7 +396,7 @@ export const Akhaada: React.FC<{ t: number; up?: number; cheer?: number; dust?: 
       <Atmosphere L={L} at={[0, 0, -1]} shadow={14} />
       {/* the sun disc for the evening crane */}
       {eve > 0.02 && (
-        <mesh position={[-60, 60 - eve * 30, -520]}>
+        <mesh position={[-520, 120 - eve * 60, 200]}>
           <sphereGeometry args={[18, 24, 16]} />
           <meshBasicMaterial color={new THREE.Color("#ffd08a").multiplyScalar(1.4 + eve)} fog={false} toneMapped={false} transparent opacity={eve} />
         </mesh>
@@ -447,9 +447,8 @@ export const Akhaada: React.FC<{ t: number; up?: number; cheer?: number; dust?: 
         return <Box key={"st" + i} p={[x0 + A.STEP / 2, h / 2, 0]} s={[A.STEP, h, 2.0]} m={{ c: "#ffffff", map: tex("brick", [1, 1], brickTex) }} />;
       })}
       <Box p={[A.BACK_R + 0.4, 1.6, 0]} s={[0.8, 3.2, 2.6]} m={{ c: "#ffffff", map: tex("brick", [1, 3], brickTex) }} />
-      {[-1.15, 1.15].map((z, i) => (
-        <Box key={"sw" + i} p={[(A.PIT_R + A.BACK_R) / 2 + 0.3, 1.05, z]} s={[A.BACK_R - A.PIT_R + 0.4, 2.1, 0.28]} m={{ c: "#e8d4b4" }} />
-      ))}
+      {/* a low parapet on the north side of the stair only (the south side stays open for the camera) */}
+      <Box p={[(A.PIT_R + A.BACK_R) / 2 + 0.3, 0.55, -1.15]} s={[A.BACK_R - A.PIT_R + 0.4, 1.1, 0.24]} m={{ c: "#e8d4b4" }} />
       {/* the prize table: coin bag and a folded robe of honour */}
       <group position={A.TABLE}>
         <Box p={[0, 0.3, 0]} s={[1.3, 0.06, 0.7]} m={{ c: "#6a3a1e" }} />
@@ -506,7 +505,7 @@ export const GHAR = {
 export const Ghar: React.FC<{ t: number }> = ({ t }) => {
   const O = GHAR.ORIGIN;
   const mud = { c: "#ffffff", map: tex("mud", [2, 1], mudTex) };
-  const L: Light = { top: "#2a2420", mid: "#4a3a2c", low: "#6a5440", sun: [0.6, 0.5, 0.6], sunCol: "#ffe0b0", sunI: 1.4, amb: "#6a5a4a", ambI: 0.55, fog: "#2a2018", near: 10, far: 60, stars: 0 };
+  const L: Light = { top: "#2a2420", mid: "#4a3a2c", low: "#6a5440", sun: [0.6, 0.5, 0.6], sunCol: "#ffe0b0", sunI: 1.6, amb: "#9a8a76", ambI: 0.9, fog: "#2a2018", near: 10, far: 60, stars: 0 };
   return (
     <group>
       <Atmosphere L={L} at={O} shadow={6} />
@@ -543,7 +542,8 @@ export const Ghar: React.FC<{ t: number }> = ({ t }) => {
         <Cyl p={[1.8, 2.2, -2.3]} r={0.22} r2={0.16} h={0.26} c="#8a6a3a" />
         <Cyl p={[1.8, 2.55, -2.3]} r={0.006} h={0.5} c="#4a3a2a" />
         {/* the door light */}
-        <pointLight position={[2.4, 1.8, 1.0]} color="#ffd8a0" intensity={4 + Math.sin(t * 0.5) * 0.2} distance={9} decay={2} />
+        <pointLight position={[2.4, 1.8, 1.0]} color="#ffd8a0" intensity={9 + Math.sin(t * 0.5) * 0.3} distance={10} decay={2} />
+        <pointLight position={[0, 1.2, 0.8]} color="#ffcf98" intensity={3} distance={5} decay={2} />
         <Shafts3D beams={[{ from: [4.2, 2.2, 1.0], to: [0.2, 0, -0.6], r: 1.2 }]} color="#ffe0b0" opacity={0.07} />
         <Dust3D c={[1, 0.4, -0.2]} t={t} r={1.6} n={90} color="#ffe2b0" size={0.016} />
       </group>
