@@ -226,6 +226,42 @@
      "note": "unused"
     }
    ]
+  },
+  {
+   "film": "khaali-ghar-ka-chor",
+   "date": "2026-12-16",
+   "picks": [
+    {
+     "id": "naujawan",
+     "palette": 1,
+     "seed": 8701,
+     "role": "lead"
+    },
+    {
+     "id": "pardesi",
+     "palette": 0,
+     "seed": 8702,
+     "role": "side"
+    },
+    {
+     "id": "kisan",
+     "palette": 2,
+     "seed": 8703,
+     "role": "side"
+    },
+    {
+     "id": "mazdoor",
+     "palette": 1,
+     "seed": 8704,
+     "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 2,
+     "seed": 8705,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
