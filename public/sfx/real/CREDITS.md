@@ -104,3 +104,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `baby-cry-hard.mp3` | [01 baby crying hard.wav](https://freesound.org/people/PickleJones/sounds/151085/) | PickleJones | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `child-cry.mp3` | [R15-57-Child Crying.wav](https://freesound.org/people/craigsmith/sounds/479836/) | craigsmith | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `breath-sigh.mp3` | [Long Sigh 1.wav](https://freesound.org/people/EverydayEldritch/sounds/615223/) | EverydayEldritch | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `drip-pot.mp3` | [AAD WATER DRIPPING INTO WATER](https://freesound.org/people/AwenAudio/sounds/815419/) | AwenAudio | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `water-pour.mp3` | [pouring_water.mp3](https://freesound.org/people/Mullnet/sounds/164050/) | Mullnet | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `old-cough.mp3` | [old man cough](https://freesound.org/people/riippumattog/sounds/848383/) | riippumattog | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `rooster-dawn.mp3` | [Rooster Crowing_27112016 [Processed]](https://freesound.org/people/cabled_mess/sounds/391313/) | cabled_mess | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
