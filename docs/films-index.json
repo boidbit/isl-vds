@@ -1519,6 +1519,16 @@
    }
   },
   {
+   "slug": "langda-parinda",
+   "title": "Langda Parinda (Tazkirat al-Awliya, Shaqiq Balkhi) — script v1, OK'd by owner 2026-12-16",
+   "first_line": "Langda Parinda (Tazkirat al-Awliya, Shaqiq Balkhi) — script v1, OK'd by owner 2026-12-16",
+   "refs": [],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [],
+   "release": null
+  },
+  {
    "slug": "maa-se-zyada-meharbaan",
    "title": "Maa se zyada meharbaan",
    "first_line": "Maa se zyada meharbaan (khamosh film, miniature look)",
