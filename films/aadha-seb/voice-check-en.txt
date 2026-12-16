@@ -1,24 +1,17 @@
 OK  s1-seb#0              97%  script: Starving, Thabit found an apple that had fallen from a garden. He ate half of it… and his hand stopped.
                          heard:  Starving, Fabit found an apple that had fallen from a garden. He ate half of it, and his hand stopped.
-BAD s2-yaad#0             95%  script: He remembered the words of the Prophet, peace be upon him: a body raised on the unlawful is fit for the Fire. He set out to find the owner.
-                         heard:  He remembered the words of the prophet, peace be upon him. A body raised on the unlawful is fit for the fire. He set out to find the owner. The owner said,
-                         !! extra at end: 'thwnrsd'
-BAD s3-shart#0            81%  script: The owner said: "I will forgive you only if you marry my daughter. She is blind, deaf, mute and lame." Thabit said: "I accept. I will serve her for Allah's sake."
-                         heard:  I will forgive you only if you marry my daughter. She is blind, deaf, mute, and lame." Thabit said, I accept. I will serve her for Allah's sake. On the wedding night, Thabit said, Salaam.
-                         !! missing at start: 'thwnrsd'
-                         !! extra at end: 'nthwddngnghtthbtsdslm'
-BAD s4-raat#0             35%  script: On the wedding night Thabit said salam… and an answer came!
-                         heard:  and an answer came. My father said I am blind.
-                         !! missing at start: 'nthwddngnghtthbtsdslm'
-                         !! extra at end: 'mfthrsdmblnd'
-                         !! does not match the script (35%)
-BAD s5-dulhan#0           91%  script: My father said I am blind, deaf, mute and lame. Yes: I am blind to the unlawful, deaf to evil words. My tongue remembers only Allah, and my feet do not walk towards sin.
-                         heard:  to F, mute and lame. Yes, I am blind to the unlawful, deaf to evil words. My tongue remembers only Allah, and my feet do not walk towards sin.
-                         !! missing at start: 'mfthrsdmblndd'
+OK  s2-yaad#0            100%  script: He remembered the words of the Prophet, peace be upon him: a body raised on the unlawful is fit for the Fire. He set out to find the owner.
+                         heard:  He remembered the words of the prophet. Peace be upon him. A body raised on the unlawful is fit for the fire. He set out to find the owner.
+OK  s3-shart#0           100%  script: The owner said: "I will forgive you only if you marry my daughter. She is blind, deaf, mute and lame." Thabit said: "I accept. I will serve her for Allah's sake."
+                         heard:  The owner said, I will forgive you only if you marry my daughter. She is blind, deaf, mute, and lame. Thabit said, I accept. I will serve her for Allah's sake.
+OK  s4-raat#0             97%  script: On the wedding night Thabit said salam… and an answer came!
+                         heard:  On the wedding night, Hobbit said, Salam, and an answer came.
+OK  s5-dulhan#0          100%  script: My father said I am blind, deaf, mute and lame. Yes: I am blind to the unlawful, deaf to evil words. My tongue remembers only Allah, and my feet do not walk towards sin.
+                         heard:  My father said, I am blind, deaf, mute, and lame. Yes, I am blind to the unlawful, deaf to evil words. My tongue remembers only Allah, and my feet do not walk towards sin.
 OK  s6-beta#0            100%  script: They say, in this very house Imam Abu Hanifa was born.
                          heard:  They say, in this very house, Imam Abu Hanifa was born.
 OK  s7-sawal#0           100%  script: And you… is someone's right sitting in your hands?
-                         heard:  And you, is someone's right, sitting in your hands.
+                         heard:  And you is someone's right sitting in your hands.
 OK  outro-youtube#0      100%  script: For more stories like this, subscribe.
                          heard:  For more stories like this, subscribe.
 OK  outro-instagram#0    100%  script: Send this to a friend who prays for good children.
@@ -27,11 +20,4 @@ OK  outro-facebook#0     100%  script: Tell this to your family.
                          heard:  Tell this to your family.
 
 salawat: script 0x, heard 0x
-RESULT: 7 problem(s):
-  s2-yaad#0: extra at end: 'thwnrsd'
-  s3-shart#0: missing at start: 'thwnrsd'
-  s3-shart#0: extra at end: 'nthwddngnghtthbtsdslm'
-  s4-raat#0: missing at start: 'nthwddngnghtthbtsdslm'
-  s4-raat#0: extra at end: 'mfthrsdmblnd'
-  s4-raat#0: does not match the script (35%)
-  s5-dulhan#0: missing at start: 'mfthrsdmblndd'
+RESULT: OK, every clip says exactly its line
