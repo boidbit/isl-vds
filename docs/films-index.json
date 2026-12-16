@@ -1352,9 +1352,11 @@
   },
   {
    "slug": "khaali-ghar-ka-chor",
-   "title": "Khaali Ghar ka Chor (Malik bin Dinar aur chor), v1, 2026-12-16",
+   "title": "Khaali Ghar ka Chor",
    "first_line": "Khaali Ghar ka Chor (Malik bin Dinar aur chor), v1, 2026-12-16",
-   "refs": [],
+   "refs": [
+    "A well-known waqia of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis; also told in Arabic collections of the salaf's sayings): a thief found nothing in his house; Malik asked whether he wanted something of the Hereafter, told him to make wudu and pray two rak'ahs, took him to the mosque and said 'he came to rob us, and we robbed him'. Not a Hadith."
+   ],
    "on_main": true,
    "archived_on_main": false,
    "branches": [],
