@@ -2547,6 +2547,21 @@
    }
   },
   {
+   "slug": "tapakti-chhat",
+   "title": "Tapakti Chhat (Hasan Basri ka mashhoor waqia + Bukhari 6014 / Muslim 2625), v1: owner ki script se, ~50 s",
+   "first_line": "Tapakti Chhat (Hasan Basri ka mashhoor waqia + Bukhari 6014 / Muslim 2625), v1: owner ki script se, ~50 s",
+   "refs": [
+    "Bukhari 6014",
+    "Muslim 2625"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/festive-mccarthy-31d92g"
+   ],
+   "release": null
+  },
+  {
    "slug": "teen-aadmi-ek-imtihaan",
    "title": "Teen Aadmi, Ek Imtihaan",
    "first_line": "Teen Aadmi, Ek Imtihaan (script written with story-craft, confirmed by the owner)",
