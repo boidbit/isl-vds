@@ -89,6 +89,30 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "aadha-seb",
+   "date": "2026-12-16",
+   "picks": [
+    {
+     "id": "naujawan",
+     "palette": 0,
+     "seed": 8401,
+     "role": "lead"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 0,
+     "seed": 8403,
+     "role": "side"
+    },
+    {
+     "id": "maa",
+     "palette": 0,
+     "seed": 8402,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
