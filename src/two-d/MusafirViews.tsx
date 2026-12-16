@@ -12,7 +12,7 @@ import { LINE, OUT } from "./kit";
 import { MusafirFront } from "./FrontFace";
 import { BASE_POSE, Musafir, type Look, type MusafirPose } from "./Musafir";
 import { SideBody, TALL_LEG, TALL_NECK, TALL_TORSO } from "./MusafirSide";
-import { Hand } from "./Hand";
+import { Hand, armScale } from "./Hand";
 
 export type PuppetView = "side" | "front" | "back" | "top";
 export type ViewInfo = {
@@ -106,10 +106,11 @@ const swingArms = (p: MusafirPose): MusafirPose => {
 const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: number; towards: number; c: Look; grip?: boolean; held?: React.ReactNode; shade: number }> = ({ sx, sy, a, side, towards, c, grip, held, shade }) => {
   const t1 = rad(a[0]);
   const t2 = rad(a[0] + a[1]);
-  const ex = sx + side * 6 - side * 20 * Math.sin(t1);
-  const ey = sy + 62 * Math.cos(t1);
-  const hx = ex - side * 14 * Math.sin(t2);
-  const hy = ey + 54 * Math.cos(t2);
+  const L = armScale(c); // a tall (adult) look: the wrist hangs at the hip, not at the belt
+  const ex = sx + side * 6 - side * 20 * L * Math.sin(t1);
+  const ey = sy + 62 * L * Math.cos(t1);
+  const hx = ex - side * 14 * L * Math.sin(t2);
+  const hy = ey + 54 * L * Math.cos(t2);
   const near = 1 + 0.2 * Math.sin(t2) * towards; // a hand reaching to the camera looks bigger
   const W = 29;
   const d = `M ${sx} ${sy} L ${ex} ${ey} L ${hx} ${hy}`;
@@ -121,6 +122,7 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
   const fl = Math.hypot(fx, fy) || 1;
   const ang = (Math.atan2(fy, fx) * 180) / Math.PI - 90;
   const showHand = towards > 0 || Math.sin(t2) < 0.6;
+  const endOn = fl <= 18 && towards > 0 && !held;
   return (
     <g>
       <path d={d} fill="none" stroke={OUT} strokeWidth={W + LINE * 2} strokeLinecap="round" strokeLinejoin="round" />
@@ -130,18 +132,31 @@ const FrontArm: React.FC<{ sx: number; sy: number; a: [number, number]; side: nu
       <path d={`M ${ex - 9} ${ey - 4} q 9 6 18 0 M ${ex - 7} ${ey + 4} q 7 4 14 0`} fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} strokeLinecap="round" />
       <path d={`M ${(sx + ex) / 2 + side * 6} ${(sy + ey) / 2 - 10} q ${-side * 4} 10 0 20`} fill="none" stroke={towards > 0 ? c.robeShade : "#00000030"} strokeWidth={3} strokeLinecap="round" />
       {held && <g transform={`translate(${hx} ${hy + 10})`}>{held}</g>}
-      {showHand && (
-        // one jointed hand (Hand.tsx): wrist, palm/knuckles, four fingers and a thumb, aimed along the forearm; a forearm
-        // seen end-on (pointing at the camera) shows the fist from its knuckles, never a blank disc
-        <g transform={`translate(${hx} ${hy - 4}) rotate(${fl > 18 && !held ? ang : 0})`}>
-          <Hand mode={grip || held ? "fist" : "open"} endOn={fl <= 18 && !held && towards > 0} skin={towards > 0 ? c.skin : c.skinShade} shade={c.skinShade} thumb={-side} k={near} />
+      {endOn ? (
+        // forearm pointing at the camera: the round sleeve opening, the wrist inside it, the fist in front showing its
+        // knuckles and the thumb (never a disc with a cuff stuck over it)
+        <g>
+          <ellipse cx={hx} cy={hy} rx={22} ry={18} fill={robe} {...st} strokeWidth={LINE * 0.8} />
+          <ellipse cx={hx} cy={hy + 2} rx={14} ry={11} fill="#00000055" />
+          <g transform={`translate(${hx} ${hy - 6})`}>
+            <Hand mode="fist" endOn skin={c.skin} shade={c.skinShade} thumb={-side} k={near} />
+          </g>
         </g>
+      ) : (
+        <>
+          {showHand && (
+            // one jointed hand (Hand.tsx): wrist, palm/knuckles, four fingers and a thumb, aimed along the forearm
+            <g transform={`translate(${hx} ${hy - 4}) rotate(${fl > 18 && !held ? ang : 0})`}>
+              <Hand mode={grip || held ? "fist" : "open"} skin={towards > 0 ? c.skin : c.skinShade} shade={c.skinShade} thumb={-side} k={near} />
+            </g>
+          )}
+          {/* bell cuff over the wrist */}
+          <g transform={`translate(${hx - (fx / fl) * 8} ${hy - (fy / fl) * 8}) rotate(${ang})`}>
+            <path d={`M -15 -6 L -21 10 Q 0 16 21 10 L 15 -6 Z`} fill={robe} {...st} strokeWidth={LINE * 0.8} />
+            <path d="M -18 6 Q 0 11 18 6" fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} />
+          </g>
+        </>
       )}
-      {/* bell cuff over the wrist */}
-      <g transform={`translate(${hx - (fx / fl) * 8} ${hy - (fy / fl) * 8}) rotate(${ang})`}>
-        <path d={`M -15 -6 L -21 10 Q 0 16 21 10 L 15 -6 Z`} fill={robe} {...st} strokeWidth={LINE * 0.8} />
-        <path d="M -18 6 Q 0 11 18 6" fill="none" stroke={towards > 0 ? c.robeShade : "#00000040"} strokeWidth={3} />
-      </g>
     </g>
   );
 };

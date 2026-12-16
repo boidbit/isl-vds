@@ -12,6 +12,11 @@ import { LINE, OUT } from "./kit";
  * - `endOn`: the forearm points at (or away from) the camera, so the hand is seen from its fingertips/knuckles:
  *   a fist shows its four knuckles in a row with the thumb on top, never a blank disc.
  */
+/** Arm length factor: a `tall` (adult proportions) look gets arms that reach the hip (owner 2026-12-16). */
+export const armScale = (c: { tall?: number }) => 1 + 0.28 * Math.max(0, Math.min(1, c.tall ?? 0));
+/** Hands were drawn too small next to the big heads; every hand is drawn at this size. */
+const HAND = 1.22;
+
 export const Hand: React.FC<{
   mode: "open" | "fist";
   skin: string;
@@ -31,7 +36,7 @@ export const Hand: React.FC<{
   if (mode === "fist" && endOn) {
     // seen from the front of the fist: four knuckles in a row, the thumb across the top, wrist behind
     return (
-      <g transform={`scale(${k})`}>
+      <g transform={`scale(${k * HAND})`}>
         <path d="M -16 -2 Q -18 14 -14 22 Q 0 28 14 22 Q 18 14 16 -2 Q 0 -8 -16 -2 Z" fill={skin} {...fine} />
         {[-9.5, -3.2, 3.2, 9.5].map((x) => (
           <path key={x} d={`M ${x - 3.4} 21 Q ${x} 25 ${x + 3.4} 21`} {...crease} />
@@ -50,7 +55,7 @@ export const Hand: React.FC<{
     // side/back of a closed fist hanging from the wrist: back of the hand, a row of knuckles, the folded fingers under
     // them and the thumb along the thumb side
     return (
-      <g transform={`scale(${k})`}>
+      <g transform={`scale(${k * HAND})`}>
         {/* wrist */}
         <path d="M -8 -4 L -9 8 L 9 8 L 8 -4 Z" fill={skin} {...fine} />
         {/* back of the hand + folded fingers */}
@@ -76,7 +81,7 @@ export const Hand: React.FC<{
     { x: 7.8, len: 13, w: 5.2 },
   ].map((f) => ({ ...f, x: f.x * -t })); // index finger next to the thumb
   return (
-    <g transform={`scale(${k})`}>
+    <g transform={`scale(${k * HAND})`}>
       {/* wrist */}
       <path d="M -8 -4 L -9 8 L 9 8 L 8 -4 Z" fill={skin} {...fine} />
       {fingers.map((f) => {

@@ -284,6 +284,13 @@ other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub 
    (`--frames a,b,c,… --scale 0.5` in side AND front/3-4 view): the prop is inside the fist in every frame, a ground pick-up shows
    the crouch and the hand closing on it, a bite brings the fist to the lips (mouth open on those frames) and the bite mark shows
    after it, a hand-over hands the prop on the same frame. Fix before the render (`lively-motion` "Holding things").
+5. **Hands gate (owner, 2026-12-16, khaali-ghar-ka-chor cover: "ye hath kaise dikh rahe hai kitni baar bolu"):** on EVERY frame of
+   the 1 s sheets, the first-3 s sheet AND every cover, look at each visible hand: wrist out of the cuff, palm, four
+   fingers and a thumb (or a fist with its knuckles), aimed along the forearm. A round disc, a stub, a hand stuck flat on
+   the chest or face, or a forearm pointing straight at the camera in a cover = fix before showing the owner. Hands are
+   one component (`src/two-d/Hand.tsx`, used by every puppet view); a film never draws its own. Covers: arms down,
+   on the knees, or holding something, never fists to the camera. When the rig changes, check the hands sheet
+   (`thumb-khaali-ghar-ka-chor-hands`, rendered by preview.yml with that film's covers).
 Always show the owner the 1 s sheet (one picture) and the voice-check transcript BEFORE the render (owner, 2026-12-13: "pehle contact sheet kyon nahi dikhai"), and render only after the OK.
 Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop), not a bug.
 

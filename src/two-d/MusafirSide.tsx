@@ -8,7 +8,7 @@
 import React from "react";
 import { LINE, OUT } from "./kit";
 import type { Look, MusafirPose } from "./Musafir";
-import { Hand } from "./Hand";
+import { Hand, armScale } from "./Hand";
 
 // adult proportions for looks with `tall` (owner, 2026-12-16): legs +20 %, torso +10 %, an 18 px neck, same total height
 export const TALL_LEG = 0.2;
@@ -260,10 +260,11 @@ const SideFoot: React.FC<{ x: number; y: number; c: Look; far?: boolean; tilt?: 
 const SideArm: React.FC<{ x: number; y: number; a: [number, number]; c: Look; far?: boolean; grip?: boolean; held?: React.ReactNode }> = ({ x, y, a, c, far, grip, held }) => {
   const t1 = rad(a[0]);
   const t2 = rad(a[0] + a[1]);
-  const ex = x + 62 * Math.sin(t1);
-  const ey = y + 62 * Math.cos(t1);
-  const hx = ex + 54 * Math.sin(t2);
-  const hy = ey + 54 * Math.cos(t2);
+  const L = armScale(c); // a tall (adult) look: the wrist hangs at the hip, not at the belt
+  const ex = x + 62 * L * Math.sin(t1);
+  const ey = y + 62 * L * Math.cos(t1);
+  const hx = ex + 54 * L * Math.sin(t2);
+  const hy = ey + 54 * L * Math.cos(t2);
   const W = 30;
   const d = `M ${x} ${y} L ${ex} ${ey} L ${hx} ${hy}`;
   const robe = far ? c.robeShade : c.robe;

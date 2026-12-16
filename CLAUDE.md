@@ -143,6 +143,7 @@ skill `golsir-toon`, test `test-toon-kankar`). Skip the question
 only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
 the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
 - **Ink limbs (owner, 2026-12-16, raste-ka-kaagaz: "hand alag se chipka hua, baccha bhi sharma jaye"):** arms and hands are ONE jointed drawing from the shoulder (elbow, cuff over the wrist, thumb inside the palm, fingers over what they hold), contact points computed, sleepers have a body; check every such shot at full size, never only on the contact sheet. Skill `ink-style` "Limbs".
+- **Hands on every sheet (owner, 2026-12-16, khaali-ghar-ka-chor cover: "ye hath kaise dikh rahe hai kitni baar bolu"):** every hand in every 1 s sheet, first-3 s sheet and cover shows a wrist, fingers and a thumb (or a fist with knuckles), never a disc or stub glued to the chest; one shared `src/two-d/Hand.tsx` for all puppet views. Skill `new-film` step 8.5 "Hands gate".
 - **Characters (owner, 2026-12-05):** right size ratio on screen (a boy ~0.7 of his father in the same frame), child
   proportions, detailed acting puppets, never basic: skill `ink-style` "Characters: right sizes, rich drawing".
 - **Ink** (skill `ink-style`, kit `src/two-d/library/Ink.tsx`, first film `sau-qatl-ki-tauba`): everything SVG, voice
