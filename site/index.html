@@ -97,7 +97,8 @@ video{width:165px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .accs .lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
 .accs .r{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .ab{padding:7px 0;justify-content:center;border-radius:9px;font-size:13px}
-.ab.done{border-color:var(--ok);color:var(--ok)}
+.ab.done{border-color:var(--ok);color:var(--ok);background:rgba(63,143,90,.14);font-weight:700}
+.tickbox{display:grid;gap:8px}
 .ab.na{opacity:.5;border-style:dashed}
 .ab.on{color:#fff;border-color:transparent}
 .ab.on.yt{background:#e0261e}.ab.on.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}.ab.on.fb{background:#1877f2}
@@ -124,6 +125,13 @@ details.txt .block{margin-top:8px}
 
   <!-- hidden by default (owner, 2026-12-16): script prompt, new video and ideas live behind the ⚙ Tools button -->
   <div id="tools" hidden>
+    <div class="panel tickbox">
+      <b>💾 Ticks backup</b>
+      <div class="hint" id="tickInfo" style="margin:0"></div>
+      <div class="row" style="margin:0"><button id="tickCopy">Backup copy karo</button></div>
+      <textarea id="tickText" style="min-height:70px" placeholder="Doosre device ka backup yahan paste karo, phir 'Wapas lao' dabao"></textarea>
+      <div class="row" style="margin:0"><button id="tickRestore">Wapas lao (jodta hai, kuch hatata nahi)</button></div>
+    </div>
     <div class="row" style="margin:0"><button id="copyPrompt" title="ChatGPT / Gemini ke liye script prompt copy karo">🤖 Script prompt copy (ChatGPT / Gemini ke liye)</button></div>
   <details class="panel" id="newPanel">
     <summary>✍️ Nayi video banao</summary>
@@ -241,6 +249,9 @@ if (flt.acc !== "all" && !A(flt.acc)) flt.acc = "all";
 if (!["new", "old", "az"].includes(flt.sort)) flt.sort = "new";
 const saveFlt = () => { try { localStorage.setItem("flt", JSON.stringify({ st: flt.st, acc: flt.acc, sort: flt.sort })); } catch {} };
 const sel = {}; // film id -> account key picked on the card
+let lastAcc = ""; // the account you used last (kept in this browser, like the old page's tab): cards open on it, so its ticks are what you see
+try { lastAcc = localStorage.getItem("acc") || ""; } catch {}
+const setLast = (k) => { lastAcc = k; try { localStorage.setItem("acc", k); } catch {} };
 // ---- trend tags (site/trends.json): hot (per language) > season window, chosen by TODAY's date, added when you copy ----
 let TREND = null;
 let trendOn = true;
@@ -282,7 +293,7 @@ const selOf = (f) => {
   if (sel[f.id] && shown(f).some((a) => a.k === sel[f.id])) return A(sel[f.id]);
   if (flt.acc !== "all" && shown(f).some((a) => a.k === flt.acc)) return A(flt.acc);
   const l = live(f);
-  return l.find((a) => !isPosted(f.id, a.k)) || l[0] || shown(f)[0]; // default: the next account still to post
+  return l.find((a) => a.k === lastAcc) || l.find((a) => !isPosted(f.id, a.k)) || l[0] || shown(f)[0]; // last used, else the next account still to post
 };
 const scope = (f) => (flt.acc === "all" ? live(f) : live(f).filter((a) => a.k === flt.acc));
 const status = (f) => { const sc = scope(f); return !sc.length ? "none" : sc.every((a) => isPosted(f.id, a.k)) ? "done" : "todo"; };
@@ -316,7 +327,7 @@ function card(f) {
   const head = `<div class="fid">${esc(f.id)}${f.renderedAt ? ` · ${esc(dShort(f.renderedAt))}` : ""}</div>
     <h3 class="ttl">${esc(p?.title || v?.fallback?.title || f.title)}</h3>
     <div class="badges">
-      ${fresh ? `<span class="badge ok">🆕 naya</span>` : ""}<span class="badge">${esc(refs)}</span>
+      ${fresh ? `<span class="badge ok">🆕 naya</span>` : ""}<span class="badge ${allDone ? "ok" : ""}">✓ ${lv.filter((x) => isPosted(f.id, x.k)).length}/${lv.length} post</span><span class="badge">${esc(refs)}</span>
       <span class="badge ${f.verified ? "ok" : "warn"}">${f.verified ? "✓ reference checked" : "⚠ reference check baaki"}</span>
     </div>`;
   // the side buttons: tap one and the video + title + caption + hashtags switch to that account
@@ -404,7 +415,7 @@ document.addEventListener("change", (e) => {
   if (c) {
     const id = c.dataset.posted, k = c.dataset.k;
     try { c.checked ? localStorage.setItem(postedKey(id, k), "1") : localStorage.removeItem(postedKey(id, k)); } catch {}
-    sel[id] = k; toast(c.checked ? "Post ho gaya ✓" : "Wapas baaki");
+    sel[id] = k; setLast(k); toast(c.checked ? "Post ho gaya ✓" : "Wapas baaki");
     refreshCard(id); renderBar(); // the card stays where it is until the next filter change
   }
   if (e.target.id === "sortSel") { flt.sort = e.target.value; saveFlt(); render(); }
@@ -414,18 +425,31 @@ document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-copy]");
   if (c) copy(c.dataset.copy);
   const p = e.target.closest("[data-pick]");
-  if (p) { sel[p.dataset.pick] = p.dataset.k; refreshCard(p.dataset.pick, true); }
+  if (p) { sel[p.dataset.pick] = p.dataset.k; setLast(p.dataset.k); refreshCard(p.dataset.pick, true); }
   const fa = e.target.closest("[data-facc]");
-  if (fa) { flt.acc = fa.dataset.facc; Object.keys(sel).forEach((k) => delete sel[k]); saveFlt(); render(); }
+  if (fa) { flt.acc = fa.dataset.facc; if (flt.acc !== "all") setLast(flt.acc); Object.keys(sel).forEach((k) => delete sel[k]); saveFlt(); render(); }
   const fs = e.target.closest("[data-fst]");
   if (fs) { flt.st = fs.dataset.fst; saveFlt(); render(); }
   if (e.target.closest("#reset, [data-reset]")) resetFilters();
 });
 $("#q").addEventListener("input", (e) => { flt.q = e.target.value; renderBar(); renderGrid(); });
 document.addEventListener("play", (e) => document.querySelectorAll("video").forEach((v) => v !== e.target && v.pause()), true);
+// ticks backup: the "post ho gaya" ticks live only in this browser; copy them here, paste them in another browser / phone
+const tickKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("posted:") && localStorage.getItem(k) === "1") out.push(k); } } catch {} return out; };
+const tickInfo = () => { const n = tickKeys().length; $("#tickInfo").textContent = n ? `Is browser mein ${n} ticks save hain.` : "Is browser mein koi tick nahi mila. Ticks usi browser / phone mein dikhte hain jahan tick kiye the: wahan ye page kholo."; };
+$("#tickCopy").onclick = () => copy(JSON.stringify({ isl: "ticks", v: 1, posted: tickKeys() }), "Backup copy ho gaya ✓ (doosre device mein paste karo)");
+$("#tickRestore").onclick = () => {
+  try {
+    const d = JSON.parse($("#tickText").value.trim());
+    const ks = (d.posted || []).filter((k) => /^posted:[a-z0-9-]+:(yt|ig|fb)-(ur|en)$/.test(k));
+    ks.forEach((k) => localStorage.setItem(k, "1"));
+    $("#tickText").value = ""; toast(`${ks.length} ticks wapas aaye ✓`); tickInfo(); render();
+  } catch { toast("Backup samajh nahi aaya: pura text paste karo"); }
+};
 let ideasLoaded = false;
 $("#toolsBtn").onclick = () => {
   const t = $("#tools"); t.hidden = !t.hidden; $("#toolsBtn").setAttribute("aria-expanded", String(!t.hidden));
+  if (!t.hidden) tickInfo();
   if (!t.hidden && !ideasLoaded) { ideasLoaded = true; loadIdeas(); } // ideas are fetched only when Tools is opened
 };
 
