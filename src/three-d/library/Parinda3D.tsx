@@ -423,7 +423,7 @@ export const Sparrow3D: React.FC<{
               p={[0, -0.003, -0.045]}
               r={0.0065 * seed}
               s={[1, 0.8, 1.5]}
-              m={{ c: "#f2d070", r: 0.4, e: "#ffd860", ei: 0.25 }}
+              m={{ c: "#f2d070", r: 0.4, e: "#ffd860", ei: 0.45 }}
             />
           )}
         </group>

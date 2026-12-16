@@ -455,7 +455,7 @@ const crippled = (f: number): Bird => {
         : f >= GIVE + 30 && f < GIVE + 60
           ? 0.3 * Math.abs(Math.sin(f / 3))
           : 0,
-      seed: f >= GIVE && f < GIVE + 26 ? 1 : 0,
+      seed: f >= GIVE && f < GIVE + 26 ? 1.8 : 0,
       head: gets ? -0.25 : 0,
       look: f >= FLY_IN && f < LAND ? 0.4 : 0,
     },
@@ -471,7 +471,7 @@ const feeder = (f: number): Bird | null => {
     return {
       p,
       rot: yaw([FEED_AT[0] - FEED_FROM[0], 0, FEED_AT[2] - FEED_FROM[2]]),
-      pose: { flap: 1 - ik(f, LAND - 6, LAND), seed: 1, beak: 0.15 },
+      pose: { flap: 1 - ik(f, LAND - 6, LAND), seed: 1.8, beak: 0.15 },
     };
   }
   if (f < FLY_OFF) {
@@ -481,7 +481,7 @@ const feeder = (f: number): Bird | null => {
       p: FEED_AT,
       rot: Math.PI / 2,
       pose: {
-        seed: f < GIVE ? 1 : 0,
+        seed: f < GIVE ? 1.8 : 0,
         peck: lean * 0.45,
         beak: lean > 0.5 && f < GIVE + 4 ? 0.5 : 0,
         hop,
@@ -570,11 +570,20 @@ const SEGS: Seg[] = [
   // the seed goes into the beak, very close, then the bird flies off
   {
     a: LAND + 8,
-    b: FLY_OFF + 6,
+    b: GIVE - 16,
     s0: sh([298.0, 0.7, -0.8], [300.5, 1.0, 0.0], 48),
     s1: sh([298.2, 0.7, -0.75], [300.5, 0.98, 0.0], 46),
     focus: [B[0] + 0.06, 0.32, B[2]],
     range: 1.6,
+  },
+  // the seed goes into the beak: side-on and close at beak height, the two heads facing each other (he is behind the camera)
+  {
+    a: GIVE - 16,
+    b: FLY_OFF + 6,
+    s0: sh([300.065, 0.38, 0.25], [300.065, 0.35, -0.405], 44),
+    s1: sh([300.065, 0.37, 0.13], [300.065, 0.355, -0.405], 38),
+    focus: [300.065, 0.35, -0.405],
+    range: 0.5,
   },
   // he gets up and looks after the bird into the sky (low in front of him)
   {
@@ -634,10 +643,10 @@ const SEGS: Seg[] = [
   {
     a: GLIMPSE0,
     b: GLIMPSE1,
-    s0: sh([300.45, 0.95, 0.2], [300.03, 0.3, -0.42], 32),
-    s1: sh([300.42, 0.9, 0.12], [300.03, 0.3, -0.42], 28),
-    focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 0.6,
+    s0: sh([300.065, 0.37, 0.2], [300.065, 0.355, -0.405], 40),
+    s1: sh([300.065, 0.365, 0.12], [300.065, 0.355, -0.405], 36),
+    focus: [300.065, 0.35, -0.405],
+    range: 0.5,
   },
   // back on Shaqiq: he understands, his head goes down (over Ibrahim's shoulder)
   {
@@ -812,6 +821,7 @@ const DIPS: { at: number; col: string; w: number }[] = [
   { at: V1 - 2, col: "#2a241c", w: 4 },
   { at: V2 + 10, col: "#2a241c", w: 4 },
   { at: LAND + 8, col: "#2a241c", w: 4 },
+  { at: GIVE - 16, col: "#2a241c", w: 4 },
   { at: FLY_OFF + 6, col: "#f4f0e4", w: 5 },
   { at: V3_ + 60, col: "#2a241c", w: 4 },
   { at: R.veerana[1], col: "#fff0d4", w: 7 },
