@@ -196,11 +196,11 @@ const dustAt = (f: number): { k: number; at: V3 } => (f < 200 ? { k: ck(f, 14, 1
 type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number };
 const SEGS: Seg[] = [
   // the beaten challenger on his knees in front of Junaid's back, the crowd jumping up behind
-  { a: 0, b: 100, s0: sh([1.05, 0.95, 3.9], [-0.2, 1.0, -0.7], 40), s1: sh([0.9, 1.0, 3.4], [-0.2, 1.05, -0.8], 38), focus: [0.1, 0.7, -0.5], range: 4 },
+  { a: 0, b: 100, s0: sh([2.4, 1.3, 5.3], [-0.4, 0.85, -0.4], 40), s1: sh([2.1, 1.25, 4.6], [-0.4, 0.9, -0.5], 40), focus: [0.1, 0.7, -0.5], range: 4 },
   // the whole akhaada from behind him as he salutes the canopy
   { a: 100, b: A1 - 3, s0: sh([1.6, 3.2, 8.4], [0, 1.2, -3.2], 46), s1: sh([2.4, 4.8, 8.9], [0, 1.4, -4.2], 46), focus: [0, 1, 0.9], range: 12 },
   // the old man coming down the stair: from his feet up to his face
-  { a: A1 - 3, b: STEPS + 2, s0: sh([4.9, 0.7, 3.4], [7.6, 1.55, 0.05], 38), s1: sh([3.9, 1.3, 2.6], [5.6, 1.4, 0.1], 36), focus: [6.4, 1, 0.1], range: 3 },
+  { a: A1 - 3, b: STEPS + 2, s0: sh([3.6, 1.3, 1.1], [7.6, 2.0, 0.05], 34), s1: sh([2.6, 1.4, 1.9], [5.2, 1.0, 0.1], 38), focus: [6.4, 1, 0.1], range: 3 },
   // over Junaid's shoulder: the frail man walking up to him
   { a: STEPS + 2, b: A2 - 3, s0: sh([-2.4, 1.9, 1.9], [3.26, 1.2, -0.1], 34), s1: sh([-2.2, 1.85, 1.8], [3.2, 1.15, -0.2], 34), focus: [3.6, 1, 0.3], range: 4 },
   // the front row laughing: "Ye? Junaid se ladega?"
@@ -359,7 +359,7 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
     </svg>
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
       <div style={{ ...thumbText(lang === "en" ? 104 : 112, "#ffffff", 14), whiteSpace: "nowrap" }}>{lang === "en" ? "The champion" : "Champion"}</div>
-      <div style={{ ...thumbText(lang === "en" ? 112 : 112, "#ffd83a", 18), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "lost" : "jaan boojh kar"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 112 : 100, "#ffd83a", 18), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "lost" : "jaan boojh kar"}</div>
       <div style={{ ...thumbText(lang === "en" ? 112 : 124, "#ffd83a", 18), marginTop: 8, whiteSpace: "nowrap" }}>{lang === "en" ? "on purpose?" : "haara?"}</div>
     </div>
   </AbsoluteFill>
