@@ -18,7 +18,8 @@
     "hadith": "tsx scripts/hadith.ts",
     "films:index": "python3 scripts/films-index.py",
     "films:check": "python3 scripts/films-index.py check",
-    "looks": "tsx scripts/pick-looks.ts"
+    "looks": "tsx scripts/pick-looks.ts",
+    "hashtags": "node scripts/hashtags.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

@@ -1,0 +1,13 @@
+{
+  "checked": "2026-12-16",
+  "note": "The videos page adds these tags at copy time, by TODAY's date in the viewer's browser: hot (hand-picked, newest first) > season window > weekly. YouTube gets up to 2, Instagram / Facebook 1 (it replaces their last tag, Instagram stays at its 5-tag cap). Season dates are expected dates (Ramadan 2027 ~7-8 Feb, Eid al-Fitr ~9-10 Mar, Eid al-Adha ~16-17 May; moon sighting can move them by a day), windows start early because Ramadan / Hajj content gets searched before the date. Add next year's windows by April 2027. 'hot' is refreshed by Claude (web search + in-app check, skill new-film 3b) and by hand: [{\"tag\": \"#Example\", \"why\": \"trend\", \"added\": \"YYYY-MM-DD\"}]; remove stale ones.",
+  "hot": [],
+  "weekly": {
+    "5": { "label": "Juma", "tags": ["#JumuahMubarak", "#FridayReminder"] }
+  },
+  "seasonal": [
+    { "label": "Ramadan 2027", "from": "2027-01-25", "to": "2027-03-09", "tags": ["#Ramadan2027", "#RamadanKareem", "#Ramadan"] },
+    { "label": "Eid al-Fitr 2027", "from": "2027-03-08", "to": "2027-03-21", "tags": ["#EidMubarak", "#EidAlFitr"] },
+    { "label": "Hajj / Eid al-Adha 2027", "from": "2027-05-06", "to": "2027-05-24", "tags": ["#Hajj2027", "#EidAlAdha", "#DhulHijjah"] }
+  ]
+}

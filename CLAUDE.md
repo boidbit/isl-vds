@@ -62,7 +62,11 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   Gemini, so the Urdu track speaks Devanagari text with Urdu words.
 - `.github/workflows/render-film.yml`: inputs film id + lang (ur/en/both); publishes to release `film-<id>`.
 - Videos page (GitHub Pages, `site/index.html` + `pages.yml`): https://boidbit.github.io/isl-vds/ shows every
-  rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). Issues titled
+  rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). **Page (owner, 2026-12-16):** each card shows the
+  video with side buttons YT / IG / FB × Urdu / English (a tap loads that account's video + text); filters: search, Baaki / Post ho gayi,
+  one account, sort; ⚙ Tools hides the new-video panel, ideas and the prompt; ticks stay in the browser (`localStorage`) for now.
+  **English hashtags (owner, 2026-12-16: "generic nahi chalega, global audience + trending"):** skill `new-film` 3b: `npm run hashtags`
+  composes them (theme + source + global storytelling + `#Islam`, `#Shorts` last); trend tags (season, Friday, hot) come from `site/trends.json` at copy time. Issues titled
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
