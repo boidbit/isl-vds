@@ -55,6 +55,9 @@ export const placePuppets = (shot: Shot, actors: Puppet3DActor[], heroMinPx = 23
       s *= up;
       sTop *= up;
     }
+    // a body that stands outside the frame is not drawn at all: otherwise only its hand or sleeve pokes in at the edge,
+    // a floating hand (owner 2026-12-16 hands gate; khaali-ghar-ka-chor 33 s)
+    if (v.topMix < 0.5 && (p.x < -0.2 * s || p.x > w + 0.2 * s)) continue;
     out.push({ a, x: p.x, y: p.y, s, dist: p.dist, v, topDx: ps.x - p.x, topDy: ps.y - p.y, sTop });
   }
   return out.sort((m, n) => n.dist - m.dist);
