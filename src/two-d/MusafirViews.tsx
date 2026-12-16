@@ -190,7 +190,7 @@ const BackHeadBig: React.FC<{ c: Look; t: number }> = ({ c, t }) => {
         <g>
           {/* hair below the headwear, strands down to a clean nape line; skin of the nape under it */}
           <path d="M -24 36 Q 0 30 24 36 Q 16 48 0 49 Q -16 48 -24 36 Z" fill={c.skinShade} />
-          <path d="M -34 -10 Q -32 14 -30 30 M -20 -14 Q -18 12 -16 34 M -6 -16 L -6 32 M 8 -16 L 8 32 M 22 -14 Q 20 12 18 34 M 34 -10 Q 32 14 30 30" fill="none" stroke="#00000044" strokeWidth={2.5} strokeLinecap="round" />
+          {(c.hair ?? 1) >= 0.1 && <path d="M -34 -10 Q -32 14 -30 30 M -20 -14 Q -18 12 -16 34 M -6 -16 L -6 32 M 8 -16 L 8 32 M 22 -14 Q 20 12 18 34 M 34 -10 Q 32 14 30 30" fill="none" stroke="#00000044" strokeWidth={2.5} strokeLinecap="round" />}
           <path d="M -26 34 Q 0 26 26 34" fill="none" stroke="#00000055" strokeWidth={2} />
         </g>
       ) : (
