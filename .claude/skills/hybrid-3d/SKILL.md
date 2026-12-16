@@ -66,8 +66,7 @@ default any more. Test: composition `test-walk-views`
 - Pick-up, carry and eating follow `lively-motion` "Holding things": prop attached to the fist (forearm-aware offset in side
   view), crouch to the ground prop, fist all the way to the lips on a bite. Force `view: "side"` / `"front"` on the actor for
   such a shot so the arm geometry the prop was tuned for is the one drawn.
-- Quran recitation (`tilawat`) recordings are the reciter's copyright: YouTube Content ID may claim the video (claim, not strike).
-  See CLAUDE.md "Tilawat" and the owner's 2026-12-16 question; prefer a CC0 / CC BY recording or the owner's own voice when found.
+- No qari recordings (Content ID claims, owner 2026-12-16): an ayat is a text card + our own tarjuma (new-film 3a2).
 
 ## 6. Voice, sound, captions, ending
 Same pipeline as the 2D films (Gemini voice, CC0 sfx cues with `until`, ducking + audio master + QA in the render,

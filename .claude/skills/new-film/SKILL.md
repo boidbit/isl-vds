@@ -91,15 +91,16 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
   is the 💬 line of both descriptions.
 - `assets`: every library name the film uses (characters, places, props, `sfx-*`).
 
-## 3a2. Tilawat: every Quran ayat on screen is also recited (owner, 2026-12-08)
-Whenever a film shows a Quran ayat (in the middle, at the end, a Quranic story, anywhere), a qari recites it while the
-Arabic text is on screen: give that moment its own line with `tilawat: { ref: "18:39", reciter: "ar.alafasy",
-from?, to? }` (caption `text` = transliteration, `en.text` = translation; the visuals show the Arabic). voice.ts fetches
-the real recitation (scripts/tilawat.ts, alquran.cloud, 0 Gemini calls, same audio in ur + en); the player silences
-sound effects + ambience under it and the narrator never speaks over it. A long ayah: use one complete phrase with
-from/to (find the times with `npx tsx scripts/tilawat.ts 18:39` + Whisper), never cut mid-word. Never TTS for Quran.
-Put the reciter in both descriptions ("Tilawat: Mishary Rashid Alafasy"). The recording is not CC0: the owner accepted
-the Content ID risk (2026-12-08). Other reciters: `npx tsx scripts/tilawat.ts --reciters`.
+## 3a2. Quran ayat on screen: NO qari recording, our own tarjuma (owner, 2026-12-16, replaces the 2026-12-08 tilawat rule)
+A qari's recording is the reciter's copyright; YouTube Content ID claimed it on the fish video. So new films never use a
+`tilawat` line, `scripts/tilawat.ts` or any recorded recitation. When the story needs an ayat: the Arabic (exact text from the
+Quran source, harakat included, never from memory) appears on the illuminated gold page (`TilawatCard`, `src/two-d/film/Tilawat.tsx`:
+`arabic`, `tarjuma`, `refText` e.g. "Surah Al-Kahf 18:39", `local`, `frames`; the film's visuals render it over the shot during the
+narrator's line, as RabiaDoRotiyan / DaakuDeewar do for their tilawat lines, minus the audio); the narrator (our own voice, one call)
+says OUR tarjuma of it, written by us in plain Urdu/Hindi + English, and that tarjuma is also the caption. The narrator never reads
+the Arabic (no TTS for Quran). Sound effects and ambience may stay under it (nothing recorded to protect), but keep it quiet. Show
+the owner the tarjuma in the script ("tarjuma khud ka hai, kisi tafseer ka copy nahi"). Old films with a tilawat line stay unless
+the owner asks to re-render them without the recitation.
 
 ## 3b. Publish text (shown on the videos page with copy buttons)
 `film.json` → `publish.ur` and `publish.en`, each `{ title, alts, description, hashtags }`. **Never reveal the
@@ -183,7 +184,7 @@ The owner's best video (340k views) had a gold-framed cream card on a purple, ra
 text (the kalima) in big naskh, the transliteration as the bold yellow word caption under it, and a frame cut from
 that moment as the thumbnail (no extra text). So with the style question ALWAYS ask, in one short line each:
 1. "Video mein Arabic card daalun?" Offer what fits THIS film: the Hadith's key Arabic words, a kalima / dua /
-   tasbeeh the story mentions, or an ayat (an ayat = tilawat rules 3a2: real qari, never TTS). Arabic only from the
+   tasbeeh the story mentions, or an ayat (an ayat = rules 3a2: Arabic text card + our own tarjuma, NO qari recording, never TTS). Arabic only from the
    source text (`npm run hadith`, the Quran text), never typed from memory; harakat as in the source.
 2. "Thumbnail usi card ka frame rakhun, ya design wala?" If the card: `thumbnail.at` = a frame where the whole card
    and its caption are on screen, no extra text, keep the design thumbnail as `-v2`.
@@ -278,6 +279,11 @@ other, a head cut off, a badge over a text line). Two stages, BEFORE the GitHub 
    person (face or body, acting) must be in EVERY frame, with his problem on screen or in the first sentence. A glass
    drop, water, bokeh, sky, map, glow, black or text-only frame in 0-3 s = fix before the render (CLAUDE.md "First 3
    seconds"; the two reels that broke it had skip 48.6% and ~55%). Say "gate passed" or what you fixed when you show the sheets.
+4. **Held things gate (owner, 2026-12-16, aadha-seb: apple hanging under the fist in profile, never lifted, never reaching the mouth):** for every
+   shot where someone picks up, carries, gives or eats something, list its frames and look at them every 3-4 frames at full size
+   (`--frames a,b,c,… --scale 0.5` in side AND front/3-4 view): the prop is inside the fist in every frame, a ground pick-up shows
+   the crouch and the hand closing on it, a bite brings the fist to the lips (mouth open on those frames) and the bite mark shows
+   after it, a hand-over hands the prop on the same frame. Fix before the render (`lively-motion` "Holding things").
 Always show the owner the 1 s sheet (one picture) and the voice-check transcript BEFORE the render (owner, 2026-12-13: "pehle contact sheet kyon nahi dikhai"), and render only after the OK.
 Note: the last 14 frames of a Short blend into frame 0 on purpose (seamless loop), not a bug.
 

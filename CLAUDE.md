@@ -178,11 +178,17 @@ The long-white-beard buzurg in a white turban is NOT in the pool (it was on ever
 - Dialogue only from the source; animals do not speak. Point out where a script drifts from the Hadith.
 - Show the reference on screen; `source.verified` stays false until the owner checks it (the sunnah.com link).
 - Source text from `npm run hadith -- <collection> <number>` (Bukhari/Muslim, or Sahih/Hasan graded only).
-- **Tilawat (owner, 2026-12-08):** every Quran ayat shown on screen is also recited by a real qari (line with
-  `tilawat`, `scripts/tilawat.ts`, never TTS); no sound effects or narration under it; reciter named in the description.
-  On screen it is the illuminated gold page (`src/two-d/film/Tilawat.tsx`, owner 2026-12-08 "creative way me dikhao"): unrolls,
-  words light up with the qari, ayah rosette, light rays; never a plain box.
-  Details: skill `new-film` 3a2.
+- **Quran ayat on screen: NO qari recording (owner, 2026-12-16, replaces the 2026-12-08 tilawat rule):** a qari's recording is
+  the reciter's copyright and YouTube Content ID claims it (the owner got claims on the fish video). New films do NOT use
+  `tilawat` lines / `scripts/tilawat.ts`. If a story needs an ayat: show the Arabic on the illuminated gold page
+  (`TilawatCard` in `src/two-d/film/Tilawat.tsx`, drawn by the film's visuals, no audio needed) with OUR OWN tarjuma as text, and the
+  narrator (our own voice) says the tarjuma, never the Arabic (no TTS for Quran). Arabic only from the Quran text source, never from
+  memory; reference on screen (surah:ayah). Old films that already carry a tilawat line stay as they are
+  unless the owner asks to re-render them without it. Details: skill `new-film` 3a2.
+- **Held things (owner, 2026-12-16, aadha-seb: "uthate hue hath se attach, khate hue proper moonh tak jana"):** whatever a character picks up, carries or eats
+  stays attached to the fist in EVERY view (side view: placed from the forearm direction, not body space), a pick-up from the ground shows
+  the crouch + the hand closing on it, and a bite brings the fist all the way to the lips. Check those frames at full size (side AND
+  front) before showing the owner. Skills `lively-motion` "Holding things" + `new-film` step 8.
 
 ## Sounds
 Real recordings only via the `fetch-sfx.yml` workflow / `npm run fetch:sfx` (CC0 Freesound, secret FREESOUND_API_KEY; licences that allow monetised YouTube). Never BBC

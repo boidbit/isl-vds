@@ -58,7 +58,7 @@ It is one of the styles asked before every new film (CLAUDE.md "Styles"); keep `
 - Drawn faces: scholars differ on drawing faces of living beings (Sahih al-Bukhari 5950, 3225). The owner decides;
   `faceless` is ready for a faceless version (body acting + sounds carry the emotion). Ask once per film only if the
   owner has asked for faceless before; otherwise faces stay.
-- Quran ayat on screen = qari tilawat line, no sound effects or narration under it.
+- Quran ayat on screen = gold text card + our own tarjuma by the narrator, NO qari recording (new-film 3a2, owner 2026-12-16).
 
 ## 6. Captions
 - One word at a time, white, ~104 px heavy font, 16 px black stroke, pop-in over 4 frames, from the real word times
