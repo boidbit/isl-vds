@@ -21,6 +21,8 @@ The owner does not give Hadith numbers. You choose:
    words>"`), each different in feeling (e.g. mystery / mercy / courage) and in place/look from the last films:
    `**Title**` (Roman Urdu) - hook line for the first 3 s - one-line story - reference - place + look - **the 4
    share-test answers, filled in by you, + score /8** (section 0b; the owner only confirms, never fills them).
+   **Timing (owner, 2026-12-16, trending topics):** when a season is near (Ramadan countdown, Eid, Hajj, Rajab) say which pick
+   fits it; one of the 3 may lean on it, never all, and a low season fit never kills a pick.
    Mark your favourite with "(meri pasand)": the best share score, a tie goes to the stronger first frame. Ask one
    question: "Kaunsi banayein? 1, 2 ya 3".
 3. If the owner says "tum hi chuno" / "koi bhi", take your favourite and start `new-film` at once.

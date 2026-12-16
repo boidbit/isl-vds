@@ -1,0 +1,31 @@
+OK  fikr#0                93%  script: A merchant in Balkh… one worry, all night.
+                         heard:  A merchant in Bach, one worry, all night.
+OK  fikr#1               100%  script: Where will tomorrow's food come from?
+                         heard:  Where will tomorrow's food come from?
+OK  veerana#0            100%  script: On a trip he saw a bird… wings broken, it couldn't fly or walk.
+                         heard:  On a trip, he saw a bird, wings broken, it couldn't fly or walk.
+OK  veerana#1            100%  script: How will it eat?
+                         heard:  How will it eat?
+OK  veerana#2            100%  script: Then another bird came… and put a seed in its beak.
+                         heard:  Then another bird came and put a seed in its beak.
+OK  veerana#3            100%  script: The Lord who feeds it… will feed me too. No more work.
+                         heard:  The Lord who feeds it will feed me too. No more work.
+OK  masjid#0             100%  script: He shut his shop… and sat in the mosque.
+                         heard:  He shut his shop and sat in the mosque.
+OK  masjid#1             100%  script: His friend Ibrahim bin Adham asked:
+                         heard:  His friend, Ibrahim bin Adham, asked.
+OK  masjid#2             100%  script: Shaqiq… why be the crippled bird? Why not the one that feeds?
+                         heard:  Shaquique, why be the crippled bird? Why not the one that feeds?
+OK  dukaan#0             100%  script: Shaqiq kissed his hand… and reopened his shop, to feed others.
+                         heard:  Shaquique kissed his hand and reopened his shop to feed others.
+OK  dukaan#1             100%  script: And you… which bird are you?
+                         heard:  And you, which bird are you?
+OK  outro-youtube#0      100%  script: Subscribe for more stories like this.
+                         heard:  Subscribe for more stories like this.
+OK  outro-instagram#0    100%  script: Send this to a friend who says it's all written in fate.
+                         heard:  Send this to a friend who says it's all written in fate.
+OK  outro-facebook#0     100%  script: Share this story with your family.
+                         heard:  Share this story with your family.
+
+salawat: script 0x, heard 0x
+RESULT: OK, every clip says exactly its line

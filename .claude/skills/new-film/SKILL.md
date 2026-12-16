@@ -110,7 +110,32 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
 - `description`: line 1-2 = cinematic setup + cliffhanger (first ~100 chars show in the feed), then a comment
   question ("Aap hote to kya karte?"), then `📖 Reference: <refs>` + one-line Hadith meaning (the video has no
   Hadith text card), then `🔔` subscribe line (IG/FB captions: the follow / share line instead: the follow ask lives here, not in the voice).
-- `hashtags`: 8-12, `#Shorts` first, broad (`#IslamicStories #Hadith`) + story-specific; English channel uses English.
+- `hashtags` **(owner, 2026-12-16: "bahut generic hashtag, global audience + trending chahiye")**: Urdu channel 8-12 as before.
+  **English (YouTube 7, Instagram 5, Facebook 5) is never the Islamic-only generic set** (`#IslamicStories #IslamicShorts
+  #IslamicCartoon #MuslimStories` were on all 51 films): run `npm run hashtags -- <film-id>` (`--write` to save; pool +
+  rules in `scripts/hashtag-pool.json`). Recipe: 1 THEME word (`#Charity`) + the SOURCE tag (`#SahihMuslim`) + 1 GLOBAL
+  storytelling tag (`#StoryTime #AnimatedStory #LifeLessons`: reaches viewers who never search "Islamic") + `#Islam` + 1 name /
+  story word + 1 rotating reminder tag, `#Shorts` LAST (the first 3 tags show above a YouTube title, so a prop like `#Cat`
+  must not lead). Instagram's cap is 5 in total (a first comment counts too). Every film gets a different set.
+  **TREND STEP, every film, BOTH channels (owner, 2026-12-16: "jab video banate ho trending topic bhi dalna hai, english aur
+  urdu/hindi dono; trending na mile to apni samajh se; Friday jaise 1 din wale nahi"):**
+  1. WebSearch (standard), 2 queries: English/global ("<theme> islamic shorts trending hashtags <month year>") and
+     Urdu/Hindi ("urdu islamic reels trending hashtags <month year>" for Pakistan / India), plus what the next ~4 weeks
+     bring (Rajab, Ramadan countdown, Eid, Hajj...). Tag tools only list volume, not momentum: never quote invented counts.
+  2. Pick 1-2 tags PER LANGUAGE that fit THIS story and last weeks (Urdu spells it `#Ramzan`, `#EidUlAdha`, `#BakraEid`).
+     Put them into `site/trends.json` → `hot` with `lang`, `label`, `why`, `source` (`search` + the URL, or `judgement` when
+     the search shows no real trend: then YOUR judgement decides, fine), `added`, `expires` (≤ 6 weeks). Drop expired ones.
+  3. `npm run hashtags -- <film-id> --write` composes the English sets and bakes today's trend tags into ALL 6 sets (YT / IG /
+     FB × en / ur): YouTube after the first 3 tags, Instagram / Facebook replace the last tag (IG stays 5). Idempotent. The
+     videos page adds anything newer at copy time (it skips tags the film already has).
+  4. No one-day tags (Friday...). An event tag for ONE event (Isra Mi'raj, Ashura, Mawlid) only if the story is about it;
+     never a tag that does not fit the video (YouTube counts it as misleading).
+  5. If a trend topic truly fits the story, say its plain words once in the title or first description line ("Ramadan se
+     pehle…"); never force it, never reveal the ending.
+  6. Tell the owner in the report: which trend tags, `search` or `judgement`. Season dates end 2027-05: add the next
+     windows to `trends.json` by April 2027.
+- English title/description: plain English a non-Muslim can follow (say "charity", not only "sadaqah"), the searchable noun
+  ("Hadith", "Islamic story") in the first line, no ending revealed.
 - Urdu = Roman Urdu; English = natural English, same no-spoiler rules.
 - Never call the series "sachchi kahani": some films will add fictional parts. If a film adds fiction to a Hadith
   story, say so in the description ("kahani mein kuch hisse tasawwur par mabni hain") and keep the Hadith part exact.
@@ -129,8 +154,8 @@ the render job re-renders only that tail (`film-<id>[-en]-ig|-fb`), never the wh
 - The last story scene ends on the story's own end line; the endings come after it (scene `outro`, player adds the
   CTA badge). No Follow/Subscribe button inside the scenes.
 - `publish.instagram.{ur,en}` and `publish.facebook.{ur,en}`: `{ title, description, hashtags }` with **exactly 5
-  hashtags each, different per platform** (IG: reel/discovery tags, FB: family/share tags; YouTube keeps 8-12 with
-  `#Shorts`). Validate warns on a missing set or ≠ 5.
+  hashtags each, different per platform** (IG: reel/discovery tags, FB: family/share tags). Validate warns on a missing
+  set or ≠ 5. English sets: see 3b `hashtags` (`npm run hashtags`).
 - The videos page has one tab per account with a "post ho gaya" tick.
 
 ## 3c. Thumbnail (`film.json` → `thumbnail`, rendered as `thumb-<id>` / `thumb-<id>-en`)

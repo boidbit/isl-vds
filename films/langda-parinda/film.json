@@ -1,0 +1,302 @@
+{
+  "id": "langda-parinda",
+  "title": "Langda Parinda",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Tazkirat al-Awliya (Fariduddin Attar), chapter on Shaqiq Balkhi: the crippled bird fed by another bird, and Ibrahim bin Adham's question; a well-known waqia, not a Hadith. In harmony with Tirmidhi 2344 (birds go out hungry and return full) and Bukhari 1429 (the upper hand is better than the lower hand)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, unhurried-but-not-slow pace; a heavy, worried night at the start, wonder and a hush when the second bird brings the grain, a firm, warm, gently challenging friend's voice when he quotes Ibrahim bin Adham's question, moved and warm at the end, the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: natural, steady pace, not slow; a heavy, worried night at the start, wonder and a hush when the second bird brings the seed, a firm, warm, gently challenging friend's voice when he quotes Ibrahim bin Adham's question, moved and warm at the end, the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "shaqiq": {
+        "voice": "Iapetus",
+        "style": "Hindi-Urdu speaking a merchant in his late thirties: tired and anxious at night, then soft pity for the bird, then a sudden glad, certain resolve, almost relieved. Human and quiet, never comic. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking a merchant in his late thirties: tired and anxious at night, then soft pity for the bird, then a sudden glad, certain resolve, almost relieved. Human and quiet, never comic. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.05,
+      "en": 1.05
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "",
+      "en": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more stories like this."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Us dost ko bhejiye jo kehta hai, sab qismat mein likha hai.",
+      "voiceText": "उस दोस्त को भेजिए जो कहता है, सब क़िस्मत में लिखा है।",
+      "en": {
+        "text": "Send this to a friend who says it's all written in fate."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath ye kahani share karein.",
+      "voiceText": "घर वालों के साथ ये कहानी शेयर करें।",
+      "en": {
+        "text": "Share this story with your family."
+      },
+      "style": "warm"
+    }
+  },
+  "scenes": [
+    {
+      "id": "fikr",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Balkh ka ek tajir… raat bhar ek hi fikr.",
+          "voiceText": "बल्ख़ का एक ताजिर… रात भर एक ही फ़िक्र।",
+          "en": {
+            "text": "A merchant in Balkh… one worry, all night."
+          },
+          "style": "heavy, worried, intimate"
+        },
+        {
+          "speaker": "shaqiq",
+          "text": "Kal ka rizq kahan se aayega?",
+          "voiceText": "कल का रिज़्क़ कहाँ से आएगा?",
+          "en": {
+            "text": "Where will tomorrow's food come from?"
+          },
+          "style": "tired, anxious, to himself"
+        }
+      ]
+    },
+    {
+      "id": "veerana",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Safar mein usne ek parinda dekha… toote par, na ud sakta, na chal sakta.",
+          "voiceText": "सफ़र में उसने एक परिंदा देखा… टूटे पर, न उड़ सकता, न चल सकता।",
+          "en": {
+            "text": "On a trip he saw a bird… wings broken, it couldn't fly or walk."
+          },
+          "style": "curious, then pity"
+        },
+        {
+          "speaker": "shaqiq",
+          "text": "Ye khayega kaise?",
+          "voiceText": "ये खाएगा कैसे?",
+          "en": {
+            "text": "How will it eat?"
+          },
+          "style": "soft pity"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Tabhi doosra parinda aaya… aur daana uski chonch mein rakh diya.",
+          "voiceText": "तभी दूसरा परिंदा आया… और दाना उसकी चोंच में रख दिया।",
+          "en": {
+            "text": "Then another bird came… and put a seed in its beak."
+          },
+          "style": "wonder, a hush"
+        },
+        {
+          "speaker": "shaqiq",
+          "text": "Jo Rab ise khilata hai… mujhe bhi khilayega. Ab main kamaunga nahi.",
+          "voiceText": "जो रब इसे खिलाता है… मुझे भी खिलाएगा। अब मैं कमाऊँगा नहीं।",
+          "en": {
+            "text": "The Lord who feeds it… will feed me too. No more work."
+          },
+          "style": "a glad, certain resolve, relieved"
+        }
+      ]
+    },
+    {
+      "id": "masjid",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Dukaan band… aur woh masjid mein baith gaya.",
+          "voiceText": "दुकान बंद… और वो मस्जिद में बैठ गया।",
+          "en": {
+            "text": "He shut his shop… and sat in the mosque."
+          },
+          "style": "calm, a little ominous"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Dost Ibrahim bin Adham ne poochha:",
+          "voiceText": "दोस्त इब्राहीम बिन अदहम ने पूछा:",
+          "en": {
+            "text": "His friend Ibrahim bin Adham asked:"
+          },
+          "style": "slowing down"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Shaqiq… langda parinda kyun bane? Khilane wala kyun nahi?",
+          "voiceText": "शक़ीक़… लंगड़ा परिंदा क्यों बने? खिलाने वाला क्यों नहीं?",
+          "en": {
+            "text": "Shaqiq… why be the crippled bird? Why not the one that feeds?"
+          },
+          "style": "Ibrahim bin Adham quoted: firm, warm, gently challenging friend"
+        }
+      ]
+    },
+    {
+      "id": "dukaan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Shaqiq ne unka haath choom liya… aur dukaan phir khol di, doosron ko khilane ke liye.",
+          "voiceText": "शक़ीक़ ने उनका हाथ चूम लिया… और दुकान फिर खोल दी, दूसरों को खिलाने के लिए।",
+          "en": {
+            "text": "Shaqiq kissed his hand… and reopened his shop, to feed others."
+          },
+          "style": "moved, warm"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kaunsa parinda hain?",
+          "voiceText": "और आप… कौन सा परिंदा हैं?",
+          "en": {
+            "text": "And you… which bird are you?"
+          },
+          "style": "soft, slow, personal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Ek langda parinda… aur tajir ne kamaana hi chhod diya? 🤯",
+      "alts": [
+        "Veerane mein ek parinda dekha… aur dukaan band kar di",
+        "Rizq ki fikr mein jaagne wala tajir… ek parinde ne sab badal diya"
+      ],
+      "description": "Balkh ka ek tajir raat bhar kal ke rizq ki fikr mein jaagta tha. Phir safar mein usne ek parinda dekha jo na ud sakta tha, na chal sakta tha… aur jo hua, usne uski zindagi badal di.\n\nAap hote to kya karte?\n\n📖 Hazrat Shaqiq Balkhi ka mashhoor waqia (Tazkirat al-Awliya, Fariduddin Attar). Yeh Hadith nahi. Tirmidhi 2344: parinde subah bhookhe nikalte hain aur shaam ko pet bhar kar lautte hain.\n🎨 Jagah aur log tasawwur (imagination) par mabni hain.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Rizq",
+        "#ShaqiqBalkhi",
+        "#UrduKahani",
+        "#Rajab",
+        "#Islam",
+        "#Sunnah",
+        "#Tawakkul",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "A crippled bird… and a merchant quit working? 🤯",
+      "alts": [
+        "He saw one bird in the desert… and shut his shop",
+        "A merchant lost sleep over money… one bird changed everything"
+      ],
+      "description": "A merchant in Balkh lay awake every night worrying about tomorrow's money. Then on a journey he saw a bird that could neither fly nor walk… and what happened next changed his life.\n\nWhat would you have done?\n\n📖 A well-known story of Shaqiq Balkhi (Tazkirat al-Awliya by Fariduddin Attar). Not a Hadith. Tirmidhi 2344: birds go out hungry in the morning and return full.\n🎨 The places and people are imagined.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Trust",
+        "#ShaqiqBalkhi",
+        "#Wisdom",
+        "#Rajab",
+        "#Islam",
+        "#Sunnah",
+        "#AnimatedStory",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Langda parinda 🕊️",
+        "alts": [],
+        "description": "Ek parinde ne tajir ko dukaan band karne par majboor kar diya… phir ek sawaal.\n\n📩 Us dost ko bhejiye jo kehta hai, sab qismat mein likha hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#Rizq",
+          "#ShaqiqBalkhi",
+          "#Islam",
+          "#HindiKahani",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "The crippled bird 🕊️",
+        "alts": [],
+        "description": "One bird made a merchant shut his shop… then one question.\n\n📩 Send this to a friend who says it's all written in fate.\n➕ Follow for more stories like this.\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
+        "hashtags": [
+          "#Trust",
+          "#ShaqiqBalkhi",
+          "#Islam",
+          "#AnimatedStory",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Kaunsa parinda banna hai… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Ek tajir ne parinda dekh kar kamaana chhod diya… phir kya hua?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#Rizq",
+          "#ShaqiqBalkhi",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "Which bird will you be… share it with your family",
+        "alts": [],
+        "description": "A merchant saw a bird and quit working… then what?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
+        "hashtags": [
+          "#Trust",
+          "#ShaqiqBalkhi",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}

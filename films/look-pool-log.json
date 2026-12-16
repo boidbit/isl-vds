@@ -185,6 +185,47 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "langda-parinda",
+   "date": "2026-12-16",
+   "picks": [
+    {
+     "id": "kisan",
+     "palette": 0,
+     "seed": 8601,
+     "role": "side",
+     "note": "Ibrahim bin Adham (full beard, turban, wool robe added)"
+    },
+    {
+     "id": "ladka",
+     "palette": 0,
+     "seed": 8602,
+     "role": "side",
+     "note": "boy at the counter"
+    },
+    {
+     "id": "nani",
+     "palette": 0,
+     "seed": 8603,
+     "role": "side",
+     "note": "grandmother at the counter"
+    },
+    {
+     "id": "ameer",
+     "palette": 0,
+     "seed": 8604,
+     "role": "lead",
+     "note": "Shaqiq, the lead (younger, palette 1 in the film)"
+    },
+    {
+     "id": "maa",
+     "palette": 1,
+     "seed": 8605,
+     "role": "side",
+     "note": "unused"
+    }
+   ]
   }
  ]
 }

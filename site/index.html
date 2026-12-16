@@ -21,12 +21,14 @@
   --accent:#e07f45; --accent-ink:#1b120b; --gold:#e8b04f; --ok:#6cc08a; --warn:#e0a052; --chip:#2e2319;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:24px 0 6px;display:flex;align-items:center;gap:12px}
+header>div:nth-child(2){min-width:0}
 .logo{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font:800 22px 'Baloo 2'}
-h1{font:800 28px/1 'Baloo 2',sans-serif;margin:0}
-.sub{color:var(--muted);font-size:14px}
+h1{font:800 28px/1 'Baloo 2',sans-serif;margin:0;white-space:nowrap}
+.sub{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spacer{flex:1}
 button,.btn{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 button:hover,.btn:hover{border-color:var(--accent)}
@@ -41,15 +43,13 @@ input,textarea,select{width:100%;font:14px Inter,sans-serif;color:var(--ink);bac
 textarea{min-height:170px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .hint{color:var(--muted);font-size:13px;margin-top:10px}
-.toolbar{display:flex;gap:10px;align-items:center;margin:26px 0 14px;flex-wrap:wrap}
-.toolbar h2{font:800 22px 'Baloo 2';margin:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;border-radius:0;padding:8px 14px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:18px;padding-bottom:40px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .media{display:flex;gap:12px;padding:14px 14px 0}
-video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fit:cover;flex:none}
+video{width:165px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fit:cover;flex:none}
 .meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
 .fid{font:600 12px ui-monospace,monospace;color:var(--muted);word-break:break-all}
 .ttl{font:800 19px/1.2 'Baloo 2',sans-serif;margin:0}
@@ -75,18 +75,51 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 #fs.open{display:flex}
 #fs video{width:auto;height:100%;max-width:100%;aspect-ratio:9/16;border-radius:0;object-fit:contain;background:#000}
 #fs .x{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px;font:700 15px system-ui}
-.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
-.acc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-align:left;white-space:normal}
-.acc b{font:800 15px 'Baloo 2',sans-serif}.acc small{color:var(--muted);font-size:12px}
-.acc[aria-pressed="true"]{border-color:transparent;color:#fff}
-.acc[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
-.acc.yt[aria-pressed="true"]{background:#e0261e}.acc.ig[aria-pressed="true"]{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}.acc.fb[aria-pressed="true"]{background:#1877f2}
+.filters{display:grid;gap:10px;margin:18px 0 16px}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frow input[type=search]{flex:1;min-width:0;width:auto}
+.frow select{width:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{border-radius:99px;padding:7px 12px;font-size:13px;flex:none}
+.chip small{opacity:.75;font-weight:600;margin-left:2px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.yt[aria-pressed="true"]{background:#e0261e;border-color:#e0261e;color:#fff}
+.chip.ig[aria-pressed="true"]{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);border-color:transparent;color:#fff}
+.chip.fb[aria-pressed="true"]{background:#1877f2;border-color:#1877f2;color:#fff}
+.count{color:var(--muted);font-size:13px}
+.trend{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.trend input{width:auto}
+.tag.hot{background:var(--gold);color:#2b1d12;font-weight:600}
+.hotnote{font-size:12px;color:var(--muted);margin-top:6px}
+#tools{display:grid;gap:12px;margin:8px 0 16px}
+#tools[hidden]{display:none}
+.accs{display:grid;gap:4px;margin-top:auto}
+.accs .lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.accs .r{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ab{padding:7px 0;justify-content:center;border-radius:9px;font-size:13px}
+.ab.done{border-color:var(--ok);color:var(--ok);background:rgba(63,143,90,.14);font-weight:700}
+.tickbox{display:grid;gap:8px}
+#dlg{position:fixed;inset:0;z-index:300;background:rgba(20,12,6,.6);display:grid;place-items:center;padding:18px}
+.dlgbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;width:min(380px,100%)}
+.dlgbox h3{font:800 20px/1.2 'Baloo 2',sans-serif;margin:0 0 8px}
+.dlgbox p{margin:0 0 16px;white-space:pre-line;color:var(--muted)}
+.dlgbox .row{margin:0;flex-wrap:nowrap}.dlgbox button{flex:1;justify-content:center;min-height:46px;font-size:15px;white-space:normal}
+button.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.sync{font-size:13px;padding:8px 10px}
+.sync.ok{color:var(--ok);border-color:var(--ok)}
+.sync.warn{color:var(--warn);border-color:var(--warn)}
+.ab.na{opacity:.5;border-style:dashed}
+.ab.on{color:#fff;border-color:transparent}
+.ab.on.yt{background:#e0261e}.ab.on.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}.ab.on.fb{background:#1877f2}
+.novid{width:165px;aspect-ratio:9/16;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:10px;color:var(--muted);font-size:13px;flex:none}
+.acts{padding:10px 14px 0;display:flex;flex-direction:column;gap:6px}
+.acts .row{margin:2px 0 0}
 .posted{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}
 .posted input{width:20px;height:20px;accent-color:var(--ok)}
 .card.done{opacity:.6}
-.filter{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.filter input{width:auto}
-@media (max-width:520px){.grid{grid-template-columns:1fr} video{width:120px} h1{font-size:24px}.accounts{grid-template-columns:repeat(2,1fr)}}
+details.txt summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+details.txt .block{margin-top:8px}
+@media (max-width:520px){.sync{padding:8px 9px}.grid{grid-template-columns:1fr} video,.novid{width:130px} h1{font-size:22px} .logo{width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -95,11 +128,35 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
     <div class="logo">ق</div>
     <div><h1>ISL-VDS Studio</h1><div class="sub" id="sub">Islamic kahaniyan · Urdu + English Shorts</div></div>
     <div class="spacer"></div>
-    <button id="copyPrompt" title="ChatGPT / Gemini ke liye script prompt copy karo" aria-label="Script prompt copy karo">🤖 📋</button>
+    <button id="syncBtn" class="sync" title="Ticks sync">☁ …</button>
+    <button id="toolsBtn" aria-expanded="false" title="Nayi video, ideas, script prompt">⚙ Tools</button>
     <button id="theme" title="Light / dark" aria-label="Light / dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
   </header>
 
-
+  <!-- hidden by default (owner, 2026-12-16): script prompt, new video and ideas live behind the ⚙ Tools button -->
+  <div id="tools" hidden>
+    <div class="panel tickbox" id="syncPanel">
+      <b>☁ Ticks database (sab device par same)</b>
+      <div class="hint" id="syncInfo" style="margin:0"></div>
+      <details><summary class="hint" style="cursor:pointer">Ek baar setup (har device par ek baar, 1 minute)</summary>
+        <ol class="hint" style="margin:8px 0 0;padding-left:18px">
+          <li>"1. Token banao" dabao (GitHub khulega). Naam aur Issues pehle se bhare honge, na ho to khud: <b>Repository access → Only select repositories → isl-vds</b>, <b>Permissions → Issues → Read and write</b>, kuch aur nahi.</li>
+          <li>Neeche "Generate token" dabao, <code>github_pat_…</code> copy karo.</li>
+          <li>Yahan paste karke "2. Token save karo".</li>
+          <li>Doosre device par: "Doosre device ke liye link copy karo", link wahan kholo (sirf apne aap ko bhejo, ye token hai).</li>
+        </ol>
+      </details>
+      <div class="row" style="margin:0"><button id="oldSend">📥 Purane ticks abhi database mein bhejo</button></div>
+      <div class="row" style="margin:0"><a class="btn" id="mkToken" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=isl-vds-ticks&description=Videos%20page%20ticks%20(Issues%20only)&expires_in=365&issues=write">1. Token banao (GitHub)</a></div>
+      <input id="tokenIn" type="password" placeholder="github_pat_… yahan paste karo" autocomplete="off">
+      <div class="row" style="margin:0"><button id="tokenSave">2. Token save karo</button><button id="tokenLink">Doosre device ke liye link copy karo</button><button id="tokenClear">Is device se token hatao</button></div>
+      <details><summary class="hint" style="cursor:pointer">💾 Backup (extra)</summary>
+        <div class="row" style="margin:8px 0 0"><button id="tickCopy">Backup copy karo</button></div>
+        <textarea id="tickText" style="min-height:70px;margin-top:8px" placeholder="Backup yahan paste karo, phir 'Wapas lao' dabao"></textarea>
+        <div class="row" style="margin:8px 0 0"><button id="tickRestore">Wapas lao (jodta hai, kuch hatata nahi)</button></div>
+      </details>
+    </div>
+    <div class="row" style="margin:0"><button id="copyPrompt" title="ChatGPT / Gemini ke liye script prompt copy karo">🤖 Script prompt copy (ChatGPT / Gemini ke liye)</button></div>
   <details class="panel" id="newPanel">
     <summary>✍️ Nayi video banao</summary>
     <label for="fid">Film id (chhote akshar, dash se: <code>neki-ka-badla</code>)</label>
@@ -123,16 +180,20 @@ video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
     <div class="hint">Idea GitHub issue <code>idea: …</code> ban kar save hota hai. Baad mein idea ke paas <b>"Claude ko do"</b> dabao, ya chat mein likho <b>"idea #N par kaam karo"</b>.</div>
     <ul class="ideas" id="ideaList"><li class="hint">Load ho raha hai…</li></ul>
   </details>
-
-  <div class="toolbar">
-    <h2>Videos</h2>
-    <div class="spacer"></div>
-    <label class="filter"><input type="checkbox" id="onlyTodo"> Sirf post karni baaki</label>
   </div>
-  <div class="accounts" id="accounts" role="group" aria-label="Account"></div>
+
+  <div class="filters">
+    <div class="frow">
+      <input id="q" type="search" placeholder="🔎 Naam, hashtag, reference…" autocomplete="off" aria-label="Video dhundo">
+      <select id="sortSel" aria-label="Sort"><option value="new">Naya pehle</option><option value="old">Purana pehle</option><option value="az">Naam A-Z</option></select>
+    </div>
+    <div class="frow"><div class="seg" id="stSeg" role="group" aria-label="Status"></div><span class="count" id="count"></span><label class="trend" id="trendBox" hidden><input type="checkbox" id="trendOn"><span id="trendTxt"></span></label><button id="reset" hidden>✕ Filter hatao</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Account"></div>
+  </div>
   <div class="grid" id="grid"><div class="empty">Load ho raha hai…</div></div>
 </div>
 <div class="toast" id="toast"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" hidden><div class="dlgbox"><h3 id="dlgT"></h3><p id="dlgM"></p><div class="row"><button id="dlgNo"></button><button id="dlgYes"></button></div></div></div>
 <script type="text/plain" id="aiPrompt">
 Tum ek Islamic kahani ke 2D cartoon YouTube Short (9:16, 45-60 second) ki script likhoge. Script Roman Urdu/Hindi mein do. Ye script ek animation system mein jayegi, isliye neeche diya FORMAT aur RULES bilkul follow karo.
 
@@ -189,7 +250,7 @@ HADITH SE FARQ: script mein jo cheezein source se alag ya zyada hain, unki list.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let DATA = { films: [], repo: "boidbit/isl-vds" };
-// one tab per account (owner, 2026-12-07: own YouTube / Instagram / Facebook account for Urdu and for English)
+// one button per account (owner, 2026-12-07: own YouTube / Instagram / Facebook account for Urdu and for English)
 const ACCOUNTS = [
   { k: "yt-ur", p: "youtube", l: "ur", cls: "yt", name: "▶ YouTube", sub: "Urdu channel", open: "https://studio.youtube.com/" },
   { k: "ig-ur", p: "instagram", l: "ur", cls: "ig", name: "📸 Instagram", sub: "Urdu account", open: "https://www.instagram.com/" },
@@ -198,12 +259,178 @@ const ACCOUNTS = [
   { k: "ig-en", p: "instagram", l: "en", cls: "ig", name: "📸 Instagram", sub: "English account", open: "https://www.instagram.com/" },
   { k: "fb-en", p: "facebook", l: "en", cls: "fb", name: "f Facebook", sub: "English page", open: "https://www.facebook.com/" },
 ];
-let acc = "yt-ur";
-try { acc = localStorage.getItem("acc") || "yt-ur"; } catch {}
-let onlyTodo = false;
-const A = () => ACCOUNTS.find((a) => a.k === acc) || ACCOUNTS[0];
-const postedKey = (id, k) => `posted:${id}:${k}`;
-const isPosted = (id, k) => { try { return localStorage.getItem(postedKey(id, k)) === "1"; } catch { return false; } };
+const SHORT = { youtube: "YT", instagram: "IG", facebook: "FB" };
+const A = (k) => ACCOUNTS.find((a) => a.k === k);
+const plain = (a) => a.name.replace(/^\S+\s/, "");
+// ---- ticks database (owner, 2026-12-16: "cache nahi chalega, db chahiye") ----
+// The shared copy is the body of GitHub issue #30 (public, readable by every device with no login). Writing needs a
+// fine-grained token with "Issues: Read and write" on this repo only, saved once per device in Tools. Every change is
+// read-modify-write against a fresh copy, so two devices never overwrite each other's ticks. Ticks made without a token
+// (or offline) wait in `pending` on the device and are sent as soon as a token / the net is there.
+const TICKS_ISSUE = 30, REPO = "boidbit/isl-vds", API = "https://api.github.com";
+const LS = { get: (k, d = "") => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const jparse = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };
+const validKey = (k) => /^[a-z0-9-]+:(yt|ig|fb)-(ur|en)$/.test(k);
+let remote = jparse(LS.get("ticks:remote"), {});   // last copy of the database: "film:account" -> "YYYY-MM-DD"
+let pending = jparse(LS.get("ticks:pending"), []); // [{k, v: true|false, d}] changes the database does not have yet
+let token = LS.get("isl:token");
+let EFF = {}, lastErr = "", syncState = "loading", flushing = false, flushTimer, lastLoad = 0, nudged = false;
+const keyOf = (id, k) => `${id}:${k}`;
+const savePending = () => LS.set("ticks:pending", JSON.stringify(pending));
+const rebuildEff = () => { EFF = { ...remote }; for (const o of pending) { if (o.v) EFF[o.k] = o.d; else delete EFF[o.k]; } };
+const isPosted = (id, k) => !!EFF[keyOf(id, k)];
+const postedOn = (id, k) => EFF[keyOf(id, k)] || "";
+function ask({ title, text, yes = "Haan", no = "Nahi", danger = false }) {
+  return new Promise((res) => {
+    const dlg = $("#dlg"), y = $("#dlgYes"), n = $("#dlgNo");
+    if (!dlg.hidden) return res(false); // one box at a time
+    $("#dlgT").textContent = title; $("#dlgM").textContent = text; y.textContent = yes; n.textContent = no;
+    y.className = danger ? "danger" : "primary"; dlg.hidden = false; (danger ? n : y).focus(); // for a removal "Nahi" is the default
+    const done = (v) => { dlg.hidden = true; y.onclick = n.onclick = dlg.onclick = null; document.removeEventListener("keydown", key); res(v); };
+    const key = (e) => { if (e.key === "Escape") done(false); };
+    document.addEventListener("keydown", key); y.onclick = () => done(true); n.onclick = () => done(false);
+    dlg.onclick = (e) => { if (e.target === dlg) done(false); };
+  });
+}
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayLabel = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${+s.slice(8, 10)} ${MON[+s.slice(5, 7) - 1]}` : "");
+// ticks the OLD page saved in this browser (posted:<film>:<account>): they stay in the browser until the database really has them
+// (queued in `pending` meanwhile), so a tick is never lost on the way; only then is the old key removed
+const LEGACY = /^posted:(.+):((?:yt|ig|fb)-(?:ur|en))$/;
+function legacyKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const lk = localStorage.key(i) || ""; if (lk.startsWith("posted:")) out.push(lk); } } catch {} return out; }
+function migrateLegacy() { // returns how many old ticks were newly queued
+  let queued = 0;
+  try {
+    for (const lk of legacyKeys()) {
+      const m = lk.match(LEGACY), on = localStorage.getItem(lk) === "1", k = m && `${m[1]}:${m[2]}`;
+      if (!m || !on || !validKey(k) || remote[k]) { localStorage.removeItem(lk); continue; } // junk, unticked, or the database already has it
+      if (!pending.some((o) => o.k === k)) { pending.push({ k, v: true, d: "-" }); queued++; }
+    }
+    if (queued) savePending();
+  } catch {}
+  return queued;
+}
+const legacyCount = () => legacyKeys().filter((lk) => LEGACY.test(lk) && localStorage.getItem(lk) === "1").length;
+const parseTicks = (body) => {
+  const m = String(body || "").match(/<!--isl-ticks:v1\s*([\s\S]*?)-->/), films = jparse(m?.[1], {}).films || {}, out = {};
+  for (const [id, accs] of Object.entries(films)) for (const [a, d] of Object.entries(accs || {})) if (validKey(`${id}:${a}`) && /^[0-9-]{1,10}$/.test(String(d))) out[`${id}:${a}`] = String(d);
+  return out;
+};
+const buildBody = (map) => {
+  const films = {}; for (const k of Object.keys(map).sort()) { const i = k.lastIndexOf(":"); (films[k.slice(0, i)] ??= {})[k.slice(i + 1)] = map[k]; }
+  return `Ye issue videos page ke "post ho gaya" ticks ka database hai. Band mat karo, haath se edit mat karo: sirf page isse likhta hai.\n\n${Object.keys(map).length} ticks · ${new Date().toISOString()}\n\n<!--isl-ticks:v1\n${JSON.stringify({ films })}\n-->`;
+};
+async function gh(method, body) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token && lastErr !== "bad") headers.Authorization = `Bearer ${token}`;
+  if (body) headers["Content-Type"] = "application/json";
+  let r;
+  try { r = await fetch(`${API}/repos/${REPO}/issues/${TICKS_ISSUE}`, { method, headers, cache: "no-store", body: body && JSON.stringify(body) }); }
+  catch { throw Object.assign(new Error("net"), { kind: "net" }); }
+  if (r.status === 401 && method === "GET" && headers.Authorization) { lastErr = "bad"; return gh(method, body); } // bad token: still read, as a guest
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error("http " + r.status), { kind: r.status === 401 || (r.status === 403 && !/rate limit/i.test(j.message || "")) || r.status === 404 ? "bad" : "net", status: r.status }); }
+  return r.json();
+}
+function setSync(s) { syncState = s; paintSync(); }
+function settle() {
+  const n = pending.length;
+  setSync(n ? (!token ? "notoken" : lastErr === "bad" ? "bad" : lastErr === "net" ? "offline" : "saving") : token ? (lastErr === "bad" ? "bad" : "ok") : "readonly");
+}
+function paintSync() {
+  const n = pending.length;
+  const T = { loading: ["☁ …", "Ticks load ho rahe hain"], saving: ["☁ …", "Ticks save ho rahe hain"], ok: ["☁ ✓", "Ticks sync ✓: sab device par same dikhte hain"],
+    readonly: ["☁ ⚠", "Shared ticks dikh rahe hain. Naye tick save karne ke liye Tools mein ek baar token jodo"],
+    notoken: [`☁ ⚠ ${n}`, `${n} tick abhi sirf is device par hain: Tools mein token jodo, phir sab sync ho jayenge`],
+    bad: [`☁ ⚠ ${n || "!"}`, "Token galat ya expire ho gaya: Tools mein naya jodo"],
+    offline: [`☁ ⚠ ${n}`, `${n} tick baaki: net ya GitHub se baat nahi hui, apne aap dobara try karega`] }[syncState];
+  const b = $("#syncBtn"); if (b) { b.textContent = T[0]; b.title = T[1]; b.className = "sync " + (syncState === "ok" ? "ok" : syncState === "loading" || syncState === "saving" ? "" : "warn"); }
+  const i = $("#syncInfo"); if (i) i.textContent = `${T[1]}. Database mein ${Object.keys(remote).length} ticks, is device par ${n} baaki, purane cache ke ${legacyCount()} ticks abhi bhejne baaki.`;
+}
+function changedCards(before) {
+  const ids = new Set();
+  for (const k of new Set([...Object.keys(before), ...Object.keys(EFF)])) if (before[k] !== EFF[k]) ids.add(k.slice(0, k.lastIndexOf(":")));
+  ids.forEach((id) => refreshCard(id)); renderBar();
+}
+async function loadTicks() {
+  const before = { ...EFF };
+  if (migrateLegacy()) rebuildEff(); // ticks an older tab of this browser wrote meanwhile
+  try { remote = parseTicks((await gh("GET")).body); LS.set("ticks:remote", JSON.stringify(remote)); lastLoad = Date.now(); if (lastErr === "net") lastErr = ""; }
+  catch (e) { if (e.kind === "net") lastErr = "net"; } // keep the cached copy
+  rebuildEff(); if (DATA.films.length) changedCards(before);
+  await flush(); settle();
+}
+async function flush() {
+  if (flushing || !pending.length || !token) return;
+  flushing = true; setSync("saving");
+  try {
+    const n = pending.length, cur = parseTicks((await gh("GET")).body);
+    for (const o of pending.slice(0, n)) { if (o.v) { if (!(o.d === "-" && cur[o.k])) cur[o.k] = o.d; } else delete cur[o.k]; } // an old tick (date "-") keeps a real date the database already has
+    await gh("PATCH", { body: buildBody(cur) });
+    for (const o of pending.slice(0, n)) { try { localStorage.removeItem("posted:" + o.k); } catch {} } // old cache key is no longer needed once the database has it
+    remote = cur; LS.set("ticks:remote", JSON.stringify(remote)); pending = pending.slice(n); savePending(); lastErr = ""; rebuildEff();
+  } catch (e) { lastErr = e.kind === "bad" ? "bad" : "net"; }
+  flushing = false; settle();
+  if (pending.length && lastErr === "") queueFlush();
+}
+const queueFlush = () => { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 600); };
+function setTick(id, acc, on) {
+  const key = keyOf(id, acc);
+  try { localStorage.removeItem("posted:" + key); } catch {} // a stale old key must not bring a removed tick back
+  pending = pending.filter((o) => o.k !== key);
+  if (on !== !!remote[key]) pending.push({ k: key, v: on, d: todayStr() }); // a change the database does not have yet
+  savePending(); rebuildEff(); settle();
+  if (!token && !nudged) { nudged = true; toast("Ye tick abhi sirf is device par: sab device par sync ke liye Tools mein token jodo"); }
+  queueFlush();
+}
+async function saveToken(raw) {
+  const t = raw.trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) return toast("Ye token jaisa nahi lagta: github_pat_ se shuru hona chahiye");
+  token = t; lastErr = ""; LS.set("isl:token", t);
+  try { const cur = parseTicks((await gh("GET")).body); await gh("PATCH", { body: buildBody(cur) }); toast("Token sahi ✓ likhna bhi chalta hai"); }
+  catch (e) { toast(e.kind === "bad" ? "Token se likh nahi sakte: Issues → Read and write do, repo isl-vds chuno" : "GitHub tak nahi pahunche: net check karo"); lastErr = e.kind === "bad" ? "bad" : "net"; }
+  await flush(); settle();
+}
+const migrated = migrateLegacy(); rebuildEff();
+if (migrated) setTimeout(() => toast(token || /^#sync=/.test(location.hash) ? `${migrated} purane ticks mile: database mein bhej raha hu` : `${migrated} purane ticks mile: Tools mein token jodo, tab database mein jayenge`), 1200);
+{ const m = location.hash.match(/^#sync=([\w-]+)$/); // "Doosre device ke liye link": the token rides in the #fragment, which is never sent to a server
+  if (m && /^(github_pat_|ghp_)/.test(m[1])) { token = m[1]; LS.set("isl:token", token); history.replaceState(null, "", location.pathname + location.search); setTimeout(() => toast("Sync token jud gaya ✓"), 800); } }
+
+// ---- filters (saved in this browser, except the search words) ----
+let flt = { st: "all", acc: "all", sort: "new", q: "" };
+try { Object.assign(flt, JSON.parse(localStorage.getItem("flt") || "{}"), { q: "" }); } catch {}
+if (!["all", "todo", "done"].includes(flt.st)) flt.st = "all";
+if (flt.acc !== "all" && !A(flt.acc)) flt.acc = "all";
+if (!["new", "old", "az"].includes(flt.sort)) flt.sort = "new";
+const saveFlt = () => { try { localStorage.setItem("flt", JSON.stringify({ st: flt.st, acc: flt.acc, sort: flt.sort })); } catch {} };
+const sel = {}; // film id -> account key picked on the card
+let lastAcc = ""; // the account you used last (kept in this browser, like the old page's tab): cards open on it, so its ticks are what you see
+try { lastAcc = localStorage.getItem("acc") || ""; } catch {}
+const setLast = (k) => { lastAcc = k; try { localStorage.setItem("acc", k); } catch {} };
+// ---- trend tags (site/trends.json): hot (per language) > season window, chosen by TODAY's date, added when you copy ----
+let TREND = null;
+let trendOn = true;
+try { trendOn = localStorage.getItem("trendOn") !== "0"; } catch {}
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const hashed = (t) => (String(t).startsWith("#") ? String(t) : "#" + t);
+function activeTrends(lang) {
+  if (!TREND) return [];
+  const t = todayStr(), out = [];
+  (TREND.hot || []).filter((h) => [].concat(h.lang || ["en", "ur"]).includes(lang) && (!h.expires || t <= h.expires))
+    .forEach((h) => out.push({ tag: hashed(h.tag), why: h.label || "trend" }));
+  (TREND.seasonal || []).filter((w) => t >= w.from && t <= w.to).forEach((w) => (w[lang] || []).forEach((tag) => out.push({ tag: hashed(tag), why: w.label })));
+  return out; // multi-week tags only (owner, 2026-12-16: a Friday-type one-day tag is not worth it)
+}
+/** The tags to show and copy for one account: the film's own + today's trend tags (Instagram keeps its 5-tag cap). */
+function finalTags(base, a) {
+  const own = (base || []).map(hashed);
+  if (!trendOn) return { tags: own, hot: [], why: "" };
+  const have = new Set(own.map((x) => x.toLowerCase()));
+  const add = activeTrends(a.l).filter((x) => !have.has(x.tag.toLowerCase())).slice(0, a.p === "youtube" ? 2 : 1);
+  if (!add.length) return { tags: own, hot: [], why: "" };
+  const keep = a.p === "youtube" ? own : own.slice(0, Math.max(0, 5 - add.length));
+  return { tags: [...keep, ...add.map((x) => x.tag)], hot: add.map((x) => x.tag), why: [...new Set(add.map((x) => x.why))].join(" + ") };
+}
+
 /** The video + text for one account: the platform version if the film has one, else the main video. */
 const pick = (f, a) => {
   const v = f.videos?.[a.l];
@@ -211,9 +438,31 @@ const pick = (f, a) => {
   const pv = a.p !== "youtube" ? v.platforms?.[a.p] : null;
   return { full: pv?.full || v.full, preview: pv?.preview || v.preview, poster: v.thumb || v.poster, thumb: v.thumb, publish: (a.p === "youtube" ? v.publish : pv?.publish) || null, own: a.p === "youtube" || !!pv, fallback: v.publish };
 };
-/** Instagram / Facebook tabs list only films rendered with that platform's own ending (2026-12-07 onwards);
- * every older film lives in the YouTube tabs only. */
+/** Instagram / Facebook buttons exist only for films rendered with that platform's own ending (2026-12-07 onwards);
+ * every older film has the YouTube buttons only. */
 const inAcc = (f, a) => a.p === "youtube" || !!f.videos?.[a.l]?.platforms?.[a.p];
+const shown = (f) => ACCOUNTS.filter((a) => inAcc(f, a));          // buttons on the card
+const live = (f) => shown(f).filter((a) => f.videos?.[a.l]);       // accounts with a video to post now
+const selOf = (f) => {
+  if (sel[f.id] && shown(f).some((a) => a.k === sel[f.id])) return A(sel[f.id]);
+  if (flt.acc !== "all" && shown(f).some((a) => a.k === flt.acc)) return A(flt.acc);
+  const l = live(f);
+  return l.find((a) => a.k === lastAcc) || l.find((a) => !isPosted(f.id, a.k)) || l[0] || shown(f)[0]; // last used, else the next account still to post
+};
+const scope = (f) => (flt.acc === "all" ? live(f) : live(f).filter((a) => a.k === flt.acc));
+const status = (f) => { const sc = scope(f); return !sc.length ? "none" : sc.every((a) => isPosted(f.id, a.k)) ? "done" : "todo"; };
+const hay = (f) => (f._h ??= [f.id, f.title, ...(f.references || []), ...Object.values(f.videos || {}).flatMap((v) => [v.publish?.title, ...(v.publish?.hashtags || []), ...Object.values(v.platforms || {}).map((pv) => pv.publish?.title)])].filter(Boolean).join(" ").toLowerCase());
+function visible(f, withStatus = true) {
+  const words = flt.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length && !words.every((w) => hay(f).includes(w))) return false;
+  if (flt.acc !== "all" && !inAcc(f, A(flt.acc))) return false;
+  return !withStatus || flt.st === "all" || status(f) === flt.st;
+}
+const sortFilms = (arr) => [...arr].sort((x, y) => flt.sort === "az" ? String(x.title).localeCompare(String(y.title))
+  : (flt.sort === "old" ? 1 : -1) * String(x.renderedAt || "").localeCompare(String(y.renderedAt || "")));
+const todoOf = (f, a) => (f.videos?.[a.l] && inAcc(f, a) && !isPosted(f.id, a.k) ? 1 : 0);
+const dShort = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+
 const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1600); };
 const copy = async (text, msg = "Copy ho gaya ✓") => {
   try { await navigator.clipboard.writeText(text); }
@@ -224,84 +473,165 @@ const issueUrl = (title, body = "") => `https://github.com/${DATA.repo}/issues/n
 const tagText = (tags) => (tags || []).map((t) => (t.startsWith("#") ? t : "#" + t)).join(" ");
 
 function card(f) {
-  const a = A();
-  const v = pick(f, a);
-  const p = v?.publish;
+  const a = selOf(f), v = pick(f, a), p = v?.publish;
   const refs = (f.references || []).join(" · ");
   const done = isPosted(f.id, a.k);
-  const head = `<div class="fid">${esc(f.id)}</div>
+  const lv = live(f), allDone = lv.length > 0 && lv.every((x) => isPosted(f.id, x.k));
+  const fresh = f.renderedAt && Date.now() - Date.parse(f.renderedAt) < 3 * 864e5;
+  const head = `<div class="fid">${esc(f.id)}${f.renderedAt ? ` · ${esc(dShort(f.renderedAt))}` : ""}</div>
     <h3 class="ttl">${esc(p?.title || v?.fallback?.title || f.title)}</h3>
     <div class="badges">
-      <span class="badge">${esc(refs)}</span>
+      ${fresh ? `<span class="badge ok">🆕 naya</span>` : ""}<span class="badge ${allDone ? "ok" : ""}">✓ ${lv.filter((x) => isPosted(f.id, x.k)).length}/${lv.length} post</span><span class="badge">${esc(refs)}</span>
       <span class="badge ${f.verified ? "ok" : "warn"}">${f.verified ? "✓ reference checked" : "⚠ reference check baaki"}</span>
-          </div>`;
+    </div>`;
+  // the side buttons: tap one and the video + title + caption + hashtags switch to that account
+  const side = ["ur", "en"].map((l) => `<div class="lbl">${l === "ur" ? "Urdu" : "English"}</div><div class="r">${shown(f).filter((x) => x.l === l).map((x) => {
+    const ok = isPosted(f.id, x.k);
+    return `<button class="ab ${x.cls}${x.k === a.k ? " on" : ""}${ok ? " done" : ""}${f.videos?.[x.l] ? "" : " na"}" data-pick="${esc(f.id)}" data-k="${x.k}" aria-pressed="${x.k === a.k}" title="${esc(plain(x) + " " + x.sub)}">${SHORT[x.p]}${ok ? " ✓" : ""}</button>`;
+  }).join("")}</div>`).join("");
+  const lang = a.l === "en" ? "English" : "Urdu";
   if (!v) {
-    return `<article class="card"><div class="body">${head}
-      <div class="hint">${a.l === "en" ? "English" : "Urdu"} video abhi nahi bani.</div>
-      <div class="row"><a class="btn primary" target="_blank" rel="noopener" href="${issueUrl(`render: ${f.id} ${a.l}`, "Videos page se render command.")}">▶ ${a.l === "en" ? "English" : "Urdu"} render karo</a></div>
-    </div></article>`;
+    return `<article class="card" data-film="${esc(f.id)}"><div class="media"><div class="novid">${lang} video abhi nahi bani</div>
+      <div class="meta">${head}<div class="accs">${side}</div></div></div>
+      <div class="acts"><div class="row"><a class="btn primary" target="_blank" rel="noopener" href="${issueUrl(`render: ${f.id} ${a.l}`, "Videos page se render command.")}">▶ ${lang} render karo</a></div></div>
+      <div class="body"></div></article>`;
   }
-  const tags = p?.hashtags || [];
+  const ft = finalTags(p?.hashtags, a), tags = ft.tags;
   const caption = p ? (a.p === "youtube" ? p.description : `${p.title}\n\n${p.description}`) : "";
   const all = p ? (a.p === "youtube" ? `${p.title}\n\n${p.description}\n\n${tagText(tags)}` : `${caption}\n\n${tagText(tags)}`) : "";
-  return `<article class="card ${done ? "done" : ""}">
+  return `<article class="card ${allDone ? "done" : ""}" data-film="${esc(f.id)}">
     <div class="media">
-      <video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} src="${esc(v.preview)}"></video>
-      <div class="meta">${head}
-        <label class="posted"><input type="checkbox" data-posted="${esc(f.id)}" ${done ? "checked" : ""}> ${esc(a.name.replace(/^\S+\s/, ""))} par post ho gaya</label>
-        <div class="row" style="margin-top:auto">
-          <button class="btn primary" data-fs="${esc(v.preview)}" data-fsposter="${esc(v.poster || "")}">⛶ Full screen</button>
-          <a class="btn" href="${esc(v.full)}">⬇ MP4</a>
-          ${v.thumb && a.p === "youtube" ? `<a class="btn" href="${esc(v.thumb)}" download>🖼 Thumbnail</a>` : ""}
-          <a class="btn" target="_blank" rel="noopener" href="${a.open}">${esc(a.name.replace(/^\S+\s/, ""))} kholo</a>
-        </div>
+      <video controls playsinline preload="${v.poster ? "none" : "metadata"}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} src="${esc(v.preview)}"></video>
+      <div class="meta">${head}<div class="accs">${side}</div></div>
+    </div>
+    <div class="acts">
+      <label class="posted"><input type="checkbox" data-posted="${esc(f.id)}" data-k="${a.k}" ${done ? "checked" : ""}> ${esc(plain(a))} ${esc(a.sub.split(" ")[0])} par post ho gaya${done && dayLabel(postedOn(f.id, a.k)) ? ` · ${esc(dayLabel(postedOn(f.id, a.k)))}` : ""}</label>
+      <div class="row">
+        <button class="btn primary" data-fs="${esc(v.preview)}" data-fsposter="${esc(v.poster || "")}">⛶ Full screen</button>
+        <a class="btn" href="${esc(v.full)}">⬇ MP4</a>
+        ${v.thumb && a.p === "youtube" ? `<a class="btn" href="${esc(v.thumb)}" download>🖼 Thumbnail</a>` : ""}
+        <a class="btn" target="_blank" rel="noopener" href="${a.open}">${esc(plain(a))} kholo</a>
       </div>
     </div>
     <div class="body">
       ${p ? `
       ${a.p === "youtube" ? `<div class="block"><h4>Title</h4><p>${esc(p.title)}</p><button class="copy" data-copy="${esc(p.title)}">Copy</button>
         ${p.alts?.length ? `<ul class="alts">${p.alts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}
-      <div class="block"><h4>${a.p === "youtube" ? "Description" : "Caption"}</h4><p>${esc(caption)}</p><button class="copy" data-copy="${esc(caption)}">Copy</button></div>
-      <div class="block"><h4>Hashtags (${tags.length})</h4><div class="tags">${tags.map((t) => `<span class="tag">${esc(t.startsWith("#") ? t : "#" + t)}</span>`).join("")}</div>
+      <div class="block"><h4>Hashtags (${tags.length})</h4><div class="tags">${tags.map((t) => `<span class="tag${ft.hot.includes(t) ? " hot" : ""}">${ft.hot.includes(t) ? "🔥 " : ""}${esc(t)}</span>`).join("")}</div>
+        ${ft.hot.length ? `<div class="hotnote">🔥 ${esc(ft.why)}: aaj ke trend ka tag jud gaya${a.p === "youtube" ? "" : " (aakhri tag ki jagah)"}</div>` : ""}
         <button class="copy" data-copy="${esc(tagText(tags))}">Copy</button></div>
-      <div class="row"><button class="primary" data-copy="${esc(all)}">Sab copy</button>
+      <details class="txt"><summary>${a.p === "youtube" ? "Description" : "Caption"} dekho</summary>
+        <div class="block"><h4>${a.p === "youtube" ? "Description" : "Caption"}</h4><p>${esc(caption)}</p><button class="copy" data-copy="${esc(caption)}">Copy</button></div></details>
+      <div class="row" style="margin:0"><button class="primary" data-copy="${esc(all)}">Sab copy</button>
         <a class="btn" target="_blank" rel="noopener" href="${issueUrl(`render: ${f.id} ${a.l}`, "Videos page se dobara render.")}">↻ Dobara render</a></div>`
-      : `<div class="hint">${esc(a.name.replace(/^\S+\s/, ""))} ka caption abhi film.json mein nahi hai. Claude se bolo: "${esc(f.id)} ka ${esc(a.p)} caption bana do".</div>`}
+      : `<div class="hint">${esc(plain(a))} ka caption abhi film.json mein nahi hai. Claude se bolo: "${esc(f.id)} ka ${esc(a.p)} caption bana do".</div>`}
     </div>
   </article>`;
 }
 
-function render() {
-  $("#accounts").innerHTML = ACCOUNTS.map((a) => {
-    const todo = DATA.films.filter((f) => inAcc(f, a) && f.videos?.[a.l] && !isPosted(f.id, a.k)).length;
-    return `<button class="acc ${a.cls}" data-acc="${a.k}" aria-pressed="${a.k === acc}"><b>${esc(a.name)}</b><small>${esc(a.sub)} · ${todo ? `${todo} post karni hai` : "sab post ✓"}</small></button>`;
-  }).join("");
+function renderBar() {
+  const accTodo = (a) => DATA.films.reduce((n, f) => n + todoOf(f, a), 0);
+  const tot = ACCOUNTS.reduce((n, a) => n + accTodo(a), 0);
+  $("#sub").textContent = DATA.films.length ? `${DATA.films.length} films · ${tot ? `${tot} post baaki` : "sab post ✓"}` : "Islamic kahaniyan · Urdu + English Shorts";
+  $("#chips").innerHTML = `<button class="chip" data-facc="all" aria-pressed="${flt.acc === "all"}">Sab accounts <small>${tot ? tot + " baaki" : "✓"}</small></button>`
+    + ACCOUNTS.map((a) => { const n = accTodo(a); return `<button class="chip ${a.cls}" data-facc="${a.k}" aria-pressed="${flt.acc === a.k}">${SHORT[a.p]} ${a.l === "ur" ? "Urdu" : "English"} <small>${n ? n + " baaki" : "✓"}</small></button>`; }).join("");
+  const base = DATA.films.filter((f) => visible(f, false));
+  const n = { all: base.length, todo: base.filter((f) => status(f) === "todo").length, done: base.filter((f) => status(f) === "done").length };
+  $("#stSeg").innerHTML = [["all", "Sab"], ["todo", "⏳ Baaki"], ["done", "✓ Post ho gayi"]].map(([k, l]) => `<button data-fst="${k}" aria-pressed="${flt.st === k}">${l} ${n[k]}</button>`).join("");
+  $("#sortSel").value = flt.sort;
+  const en = activeTrends("en"), ur = activeTrends("ur");
+  $("#trendBox").hidden = !(en.length || ur.length);
+  $("#trendOn").checked = trendOn;
+  $("#trendTxt").textContent = `🔥 Trend tags jodo: English ${en.slice(0, 2).map((x) => x.tag).join(" ") || "-"} · Urdu ${ur.slice(0, 2).map((x) => x.tag).join(" ") || "-"}`;
+  $("#reset").hidden = flt.st === "all" && flt.acc === "all" && !flt.q.trim() && flt.sort === "new";
+}
+function renderGrid() {
   const g = $("#grid");
-  if (!DATA.films.length) {
-    g.innerHTML = `<div class="empty">Abhi koi video nahi.<br>Film render karo: issue ka title <code>render: &lt;film-id&gt; both</code></div>`;
+  document.querySelectorAll(".grid video").forEach((v) => v.pause());
+  if (!DATA.films.length) { g.innerHTML = `<div class="empty">Abhi koi video nahi.<br>Film render karo: issue ka title <code>render: &lt;film-id&gt; both</code></div>`; $("#count").textContent = ""; return; }
+  const list = sortFilms(DATA.films.filter((f) => visible(f)));
+  $("#count").textContent = `${list.length} video dikh rahi hain`;
+  g.innerHTML = list.length ? list.map(card).join("")
+    : `<div class="empty">Is filter mein koi video nahi.<br><br><button data-reset>✕ Filter hatao</button></div>`;
+}
+const render = () => { renderBar(); renderGrid(); };
+function refreshCard(id, play) {
+  const f = DATA.films.find((x) => x.id === id), old = document.querySelector(`[data-film="${CSS.escape(id)}"]`);
+  if (!f || !old) return;
+  const t = document.createElement("template"); t.innerHTML = card(f).trim();
+  const n = t.content.firstElementChild; old.replaceWith(n);
+  if (play) { const v = n.querySelector("video"); if (v) v.play().catch(() => {}); } // a tap on a button = "show me this one"
+}
+const resetFilters = () => { flt = { st: "all", acc: "all", sort: "new", q: "" }; $("#q").value = ""; saveFlt(); render(); };
+
+document.addEventListener("change", async (e) => {
+  const c = e.target.closest("[data-posted]");
+  if (c) {
+    const id = c.dataset.posted, k = c.dataset.k, want = c.checked, a = A(k);
+    c.checked = !want; // the box keeps showing the real state until you confirm (owner, 2026-12-16: no wrong taps)
+    const what = `${c.closest(".card")?.querySelector(".ttl")?.textContent || id}\n\n${plain(a)} ${a.l === "ur" ? "Urdu" : "English"}`;
+    const ok = await ask(want
+      ? { title: "Post ho gaya mark karein?", text: `${what}\n\nAaj ki tarikh (${dayLabel(todayStr())}) save hogi.`, yes: "✓ Haan, ho gaya", no: "Nahi, wapas" }
+      : { title: "Tick hata dein?", text: `${what}\n\nYe wapas "post karna baaki" ho jayega aur post ki tarikh hat jayegi. Sab device par.`, yes: "Haan, hatao", no: "Nahi, rehne do", danger: true });
+    if (!ok) return;
+    setTick(id, k, want);
+    sel[id] = k; setLast(k); toast(want ? "Post ho gaya ✓" : "Wapas baaki");
+    refreshCard(id); renderBar(); // the card stays where it is until the next filter change
     return;
   }
-  const a = A();
-  const mine = DATA.films.filter((f) => inAcc(f, a));
-  const list = mine.filter((f) => !onlyTodo || (f.videos?.[a.l] && !isPosted(f.id, a.k)));
-  g.innerHTML = list.length ? list.map(card).join("")
-    : `<div class="empty">${mine.length ? "Is account par sab post ho gaya ✓" : `${esc(a.name)} ke liye abhi koi video nahi. Nayi filmon se yahan apne aap aayengi.`}</div>`;
-  const n = mine.filter((f) => f.videos?.[a.l]).length;
-  $("#sub").textContent = `${a.name} ${a.sub}: ${n} video`;
-}
-
-document.addEventListener("change", (e) => {
-  const c = e.target.closest("[data-posted]");
-  if (c) { try { c.checked ? localStorage.setItem(postedKey(c.dataset.posted, acc), "1") : localStorage.removeItem(postedKey(c.dataset.posted, acc)); } catch {} toast(c.checked ? "Post ho gaya ✓" : "Wapas baaki"); render(); }
-  if (e.target.id === "onlyTodo") { onlyTodo = e.target.checked; render(); }
+  if (e.target.id === "sortSel") { flt.sort = e.target.value; saveFlt(); render(); }
+  if (e.target.id === "trendOn") { trendOn = e.target.checked; try { localStorage.setItem("trendOn", trendOn ? "1" : "0"); } catch {} render(); }
 });
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-copy]");
   if (c) copy(c.dataset.copy);
-  const t = e.target.closest("[data-acc]");
-  if (t) { acc = t.dataset.acc; try { localStorage.setItem("acc", acc); } catch {} document.querySelectorAll("video").forEach((v) => v.pause()); render(); }
+  const p = e.target.closest("[data-pick]");
+  if (p) { sel[p.dataset.pick] = p.dataset.k; setLast(p.dataset.k); refreshCard(p.dataset.pick, true); }
+  const fa = e.target.closest("[data-facc]");
+  if (fa) { flt.acc = fa.dataset.facc; if (flt.acc !== "all") setLast(flt.acc); Object.keys(sel).forEach((k) => delete sel[k]); saveFlt(); render(); }
+  const fs = e.target.closest("[data-fst]");
+  if (fs) { flt.st = fs.dataset.fst; saveFlt(); render(); }
+  if (e.target.closest("#reset, [data-reset]")) resetFilters();
 });
+$("#q").addEventListener("input", (e) => { flt.q = e.target.value; renderBar(); renderGrid(); });
 document.addEventListener("play", (e) => document.querySelectorAll("video").forEach((v) => v !== e.target && v.pause()), true);
+// token + backup panel
+$("#oldSend").onclick = async () => {
+  migrateLegacy(); rebuildEff();
+  const waiting = pending.filter((o) => o.v && o.d === "-").length; // old ticks have no date
+  if (!waiting) { paintSync(); return toast(`Is browser mein koi purana tick baaki nahi. Database mein ${Object.keys(remote).length} ticks hain ✓`); }
+  if (!token) return toast(`${waiting} purane ticks taiyaar hain: pehle neeche token jodo, phir ye apne aap chale jayenge`);
+  if (!(await ask({ title: "Purane ticks bhejein?", text: `${waiting} ticks is browser ke database mein jayenge (jo pehle se wahan hain unki tarikh nahi badlegi).`, yes: "Haan, bhejo", no: "Nahi" }))) return;
+  await flush(); toast(pending.length ? "Abhi nahi gaye: ☁ button dekho" : "Purane ticks database mein pahunch gaye ✓");
+};
+$("#tokenSave").onclick = async () => { await saveToken($("#tokenIn").value); $("#tokenIn").value = ""; };
+$("#tokenClear").onclick = async () => {
+  if (!(await ask({ title: "Token hata dein?", text: "Is device par naye ticks save nahi honge jab tak token dobara na jodo. Dekhna chalta rahega.", yes: "Haan, hatao", no: "Nahi", danger: true }))) return;
+  token = ""; LS.del("isl:token"); lastErr = ""; settle(); toast("Token hat gaya. Ticks dekhna chalta rahega");
+};
+$("#tokenLink").onclick = () => (token ? copy(`${location.origin}${location.pathname}#sync=${token}`, "Link copy ho gaya ✓ (doosre device par kholo, kisi aur ko mat bhejo)") : toast("Pehle is device par token save karo"));
+$("#syncBtn").onclick = () => {
+  if (["readonly", "notoken", "bad"].includes(syncState)) { const t = $("#tools"); if (t.hidden) $("#toolsBtn").click(); $("#syncPanel").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else { toast("Ticks dobara padh raha hu…"); loadTicks(); }
+};
+$("#tickCopy").onclick = () => copy(JSON.stringify({ isl: "ticks", v: 2, posted: EFF }), "Backup copy ho gaya ✓");
+$("#tickRestore").onclick = async () => {
+  try {
+    const d = jparse($("#tickText").value.trim(), null), src = d && (d.v === 2 ? d.posted : Object.fromEntries((d.posted || []).map((k) => [String(k).replace(/^posted:/, ""), "-"])));
+    const ks = Object.keys(src || {}).filter(validKey);
+    if (!ks.length) throw 0;
+    const fresh = ks.filter((k) => !EFF[k]).length;
+    if (!(await ask({ title: "Backup wapas laayein?", text: `${fresh} naye ticks jur jayenge (jo pehle se hain wo waise hi rahenge).`, yes: "Haan, jodo", no: "Nahi" }))) return;
+    ks.forEach((k) => { if (!EFF[k]) { pending = pending.filter((o) => o.k !== k); pending.push({ k, v: true, d: /^[0-9-]{1,10}$/.test(src[k]) ? src[k] : "-" }); } });
+    savePending(); rebuildEff(); $("#tickText").value = ""; toast(`${ks.length} ticks wapas aaye ✓`); settle(); render(); queueFlush();
+  } catch { toast("Backup samajh nahi aaya: pura text paste karo"); }
+};
+let ideasLoaded = false;
+$("#toolsBtn").onclick = () => {
+  const t = $("#tools"); t.hidden = !t.hidden; $("#toolsBtn").setAttribute("aria-expanded", String(!t.hidden));
+  if (!t.hidden) paintSync();
+  if (!t.hidden && !ideasLoaded) { ideasLoaded = true; loadIdeas(); } // ideas are fetched only when Tools is opened
+};
 
 const scriptBody = () => {
   const id = $("#fid").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -356,10 +686,14 @@ $("#theme").onclick = () => {
 };
 try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
 
-fetch("data.json", { cache: "no-store" })
+fetch("trends.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  .then((t) => { TREND = t; return fetch("data.json", { cache: "no-store" }); })
   .then((r) => (r.ok ? r.json() : { films: [] }))
-  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; render(); loadIdeas(); })
-  .catch(() => { render(); loadIdeas(); });
+  .then((d) => { DATA = { repo: d.repo || DATA.repo, films: d.films || [] }; })
+  .catch(() => {})
+  .then(() => { render(); settle(); return loadTicks(); });
+addEventListener("online", () => loadTicks()); // net is back: send what waited
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > 30000) loadTicks(); }); // a page left open picks up the other device's ticks
 </script>
 
 <div id="fs" role="dialog" aria-label="Full screen video"><button class="x" id="fsx">✕ Band</button><video id="fsv" controls playsinline autoplay loop></video></div>
