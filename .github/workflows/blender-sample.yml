@@ -1,0 +1,85 @@
+# Blender look sample (owner asks "sample banao" for a look, e.g. the toon studio look): samples/<name>/<name>.py with a
+# top-level line `FRAMES = <n>` (30 fps). Frames are split over up to 20 machines, joined into MP4 with a soft ambient
+# bed, and published with stills to the release "sample-<name>". Nothing is posted anywhere.
+name: Blender sample
+
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: "Sample id (samples/<name>/<name>.py)", required: true }
+      chunks: { description: "Machines (max 20)", default: "20" }
+      w: { description: "Width in px (height = 9:16 portrait)", default: "1080" }
+      samples: { description: "Cycles samples", default: "64" }
+      sfx: { description: "Ambient bed from public/sfx/real (comma list, empty = silent)", default: "birds,breeze" }
+
+permissions:
+  contents: write
+
+env:
+  BLENDER: blender-4.2.23-linux-x64
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          N=$(grep -oP '^FRAMES\s*=\s*\K[0-9]+' "samples/${{ inputs.name }}/${{ inputs.name }}.py")
+          C=${{ inputs.chunks }}; [ "$C" -gt 20 ] && C=20
+          echo "matrix=$(python3 -c "import json;n=$N;c=$C;s=-(-n//c);print(json.dumps([f'{a}-{min(n,a+s-1)}' for a in range(1,n+1,s)]))")" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with: { path: "~/${{ env.BLENDER }}", key: "${{ env.BLENDER }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - name: Render frames ${{ matrix.range }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null || true
+          ~/${BLENDER}/blender -b -P samples/${{ inputs.name }}/${{ inputs.name }}.py -- --out "$PWD/frames" --w ${{ inputs.w }} --samples ${{ inputs.samples }} --frames ${{ matrix.range }} 2>&1 | grep -E "Error|Traceback|Fra:.*Finished|Saved" | tail -20
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "sample-${{ inputs.name }}-${{ matrix.range }}", path: frames/, retention-days: 3 }
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "sample-${{ inputs.name }}-*", path: frames, merge-multiple: true }
+      - name: Join, add ambient bed, publish to release sample-<name>
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.name }}
+          SFX: ${{ inputs.sfx }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          N=$(ls frames/*.png | wc -l); echo "frames: $N"
+          ffmpeg -loglevel error -y -framerate 30 -i frames/f%04d.png -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart silent.mp4
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 silent.mp4)
+          if [ -n "$SFX" ]; then
+            IN=""; MIX=""; i=0
+            for s in ${SFX//,/ }; do IN="$IN -stream_loop -1 -i public/sfx/real/$s.mp3"; MIX="$MIX[$((i+1)):a]volume=0.35[a$i];"; i=$((i+1)); done
+            L=""; for j in $(seq 0 $((i-1))); do L="$L[a$j]"; done
+            ffmpeg -loglevel error -y -i silent.mp4 $IN -filter_complex "${MIX}${L}amix=inputs=$i:normalize=0,atrim=0:$D,afade=t=in:d=0.6,afade=t=out:st=$(python3 -c "print(max(0,$D-0.8))"):d=0.8[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest "$NAME.mp4"
+          else
+            cp silent.mp4 "$NAME.mp4"
+          fi
+          for f in 1 75 150; do p=$(printf "frames/f%04d.png" $f); [ -f "$p" ] && cp "$p" "$NAME-still-$f.png"; done
+          gh release view "sample-$NAME" >/dev/null 2>&1 || gh release create "sample-$NAME" --title "Sample: $NAME" --notes "Look sample from samples/$NAME/$NAME.py (Blender Cycles). Not posted anywhere." --target "$GITHUB_SHA"
+          gh release upload "sample-$NAME" "$NAME.mp4" "$NAME"-still-*.png --clobber
+          gh release view "sample-$NAME" --json url -q .url
