@@ -22,6 +22,8 @@ import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
 import { foreAngle, type MusafirPose } from "../Musafir";
 import { poolLook, poolScale } from "../library/LookPool";
 import { VH, VW } from "../kit";
+import { useAmiriQuran } from "../film/Tilawat";
+import { HadithCard, type CardDef } from "./EkDubki";
 import { L, R } from "./TapaktiChhatClock";
 
 // ------------------------------------------------------------------ clock
@@ -40,6 +42,9 @@ const N0 = L["naam#0"],
   N1 = L["naam#1"];
 const HAD_END = R.raat[1] - 10; // the Hadith line ends about here
 const hq = (k: number) => Math.round(A1 + (HAD_END - A1) * k);
+// the gold Arabic card (owner, 2026-12-16): up on "Jibreel…" (3.0 s into the Hadith line), down when the line ends
+const CARD_FROM = A1 + 85;
+const CARD_TO = R.raat[1] - 4;
 const SAAL_MID = Math.round((R.saal[0] + R.saal[1]) / 2);
 const T_MID = Math.round(T1 + (T2 - T1) * 0.55);
 const END_TXT = N1 + 28;
@@ -301,6 +306,7 @@ const padosiAt = (f: number): Act | null => {
 };
 
 const actorsAt = (f: number): Act[] => {
+  if (cardOn(f) && f < CARD_TO - 12) return []; // the gold card covers the whole frame
   if (placeAt(f) === "gali" && !(f >= R.saal[0] && f < R.saal[1])) return [];
   const a = [aadmiAt(f), biwiAt(f), betaAt(f), padosiAt(f)].filter((x): x is Act => x !== null);
   const sg = segAt(f);
@@ -330,13 +336,9 @@ const SEGS: Seg[] = [
   // macro from above: the dirty drop swells, falls and rings the water
   { a: Math.round(A0 + (A1 - A0) * 0.55), b: A1 - 4, s0: sh([0.95, 1.5, 0.15], [0.4, 0.95, -0.7], 40), s1: sh([0.72, 1.2, -0.2], [0.5, 0.5, -0.9], 30), focus: [0.5, 0.55, -0.9], range: 0.7 },
   // the Hadith begins: low past his back to his wife in the doorway, listening
-  { a: A1 - 4, b: hq(0.3), s0: sh([-0.1, 0.8, 1.1], [-0.5, 1.0, -1.8], 46), s1: sh([0.05, 0.85, 0.9], [-0.5, 1.0, -1.7], 42), focus: [-0.5, 1.0, -1.7], range: 3 },
-  // up from behind his head to the hole and the stain
-  { a: hq(0.3), b: hq(0.58), s0: sh([0.6, 0.7, 1.0], [0.5, 1.9, -0.9], 60), s1: sh([0.55, 0.8, 0.9], [0.5, 2.3, -0.9], 56), focus: [0.5, 2.2, -0.9], range: 2.5 },
-  // her face softens (lamp-lit close-up)
-  { a: hq(0.58), b: hq(0.82), s0: sh([0.0, 1.08, -0.1], [-0.5, 1.0, -1.55], 32), s1: sh([-0.2, 1.1, -0.6], [-0.5, 1.0, -1.55], 30), focus: [-0.5, 1.0, -1.55], range: 1.2 },
-  // pull back and up: the whole room, small man, lamp, the dripping ceiling
-  { a: hq(0.82), b: R.raat[1], s0: sh([1.35, 1.9, 1.85], [-0.1, 0.9, -1.0], 62), s1: sh([1.45, 2.0, 1.8], [-0.1, 0.9, -1.0], 60), focus: [0.2, 0.9, -0.5], range: 8 },
+  { a: A1 - 4, b: CARD_FROM, s0: sh([-0.1, 0.85, 1.0], [-0.5, 1.0, -1.75], 44), s1: sh([-0.1, 1.08, -0.15], [-0.5, 1.0, -1.55], 31), focus: [-0.5, 1.0, -1.6], range: 1.2 },
+  // behind the gold card: up at the hole and the stain, then pulling back and up to the whole room (seen as the card fades)
+  { a: CARD_FROM, b: R.raat[1], s0: sh([0.55, 0.8, 0.9], [0.5, 2.3, -0.9], 56), s1: sh([1.45, 2.0, 1.8], [-0.1, 0.9, -1.0], 60), focus: [0.2, 0.9, -0.5], range: 8 },
   // dawn: behind him, out of the door and down the lane with the pot
   { a: R.saal[0], b: SAAL_MID, s0: sh([199.7, 1.4, 0.9], [201.0, 1.1, -6.5], 58), s1: sh([199.8, 1.5, -1.8], [200.5, 1.0, -7.5], 54), focus: [200.5, 1.0, -5.0], range: 8 },
   // the neighbour's spout over his roof: years of dirty water on one black patch
@@ -458,10 +460,40 @@ const DIPS: { at: number; col: string; w: number }[] = [
   { at: T2 - 4, col: "#fff0c8", w: 7 },
   { at: N1 - 4, col: "#fff0c8", w: 6 },
 ];
+// ------------------------------------------------------------------ the gold Arabic card (Sahih al-Bukhari 6014)
+// Arabic exactly as in the source text (films/tapakti-chhat/source.md, harakat as there); a Hadith, so no qari recording.
+const CARD: CardDef = {
+  from: CARD_FROM,
+  to: CARD_TO,
+  arabic: ["مَا زَالَ يُوصِينِي جِبْرِيلُ بِالْجَارِ", "حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ"],
+  translit: "Maa zaala yoosinee Jibreelu bil-jaar, hattaa zanantu annahu sayuwarrithuhu.",
+  tarjuma: {
+    ur: "Jibreel mujhe padosi ki itni taakeed karte rahe, ke mujhe laga wo use waris bana denge.",
+    en: "Jibreel kept urging me about the neighbour so much, I thought he would make him an heir.",
+  },
+};
+const cardOn = (f: number) => f >= CARD_FROM && f < CARD_TO;
+const CardLayer: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
+  useAmiriQuran();
+  if (!cardOn(f)) return null;
+  const k = Math.min(interpolate(f, [CARD_FROM, CARD_FROM + 12], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [CARD_TO - 12, CARD_TO], [1, 0], { extrapolateLeft: "clamp" }));
+  const sweep = interpolate(f, [CARD_FROM + 8, CARD_TO - 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <HadithCard c={CARD} lang={lang} k={k} t={f / 30} sweep={sweep} source="Sahih al-Bukhari 6014" arSize={96} trSize={50} />;
+};
+/** Second cover (owner's 340k-video style): the card frame itself, no extra text. */
+const CardThumb: React.FC<{ lang: Lang }> = ({ lang }) => {
+  useAmiriQuran();
+  return (
+    <AbsoluteFill style={{ background: "#171230" }}>
+      <HadithCard c={CARD} lang={lang} k={1} t={2} sweep={0.55} source="Sahih al-Bukhari 6014" arSize={96} trSize={50} />
+    </AbsoluteFill>
+  );
+};
+
 const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   const dipD = DIPS.reduce((b, d) => (Math.abs(f - d.at) < Math.abs(f - b.at) ? d : b));
   const dip = Math.max(0, 1 - Math.abs(f - dipD.at) / dipD.w);
-  const rib = interpolate(f, [A1 + 6, A1 + 22, HAD_END - 12, HAD_END], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const rib = interpolate(f, [A1 + 6, A1 + 22, CARD_FROM - 14, CARD_FROM - 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const nm = interpolate(f, [NAME_AT, NAME_AT + 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const nmOut = 1 - interpolate(f, [N1 - 10, N1 + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const o = interpolate(f, [END_TXT, END_TXT + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -488,6 +520,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
           <div style={{ ...textStyle(32, "#fff2d0"), WebkitTextStroke: "4px #0e0a10", marginTop: 20 }}>Sahih Bukhari 6014</div>
         </AbsoluteFill>
       )}
+      <CardLayer f={f} lang={lang} />
       {dip > 0 && <AbsoluteFill style={{ background: dipD.col, opacity: io(dip) * 0.8 }} />}
     </AbsoluteFill>
   );
@@ -574,7 +607,8 @@ export const tapaktiChhatVisuals: FilmVisuals = {
     naam: scene("naam", [N0, N1]),
   },
   sfx: SFX,
-  thumbnails: [ThumbCard],
+  thumbnails: [ThumbCard, CardThumb],
+  noCaptions: cardOn,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   inspect: (f: number, _ctx: SceneCtx) => {
     const s = shotAt(f);
