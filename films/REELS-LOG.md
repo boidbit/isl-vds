@@ -9,7 +9,7 @@ not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-on
 
 ### raste-ka-kaagaz (Bishr al-Hafi), read at ~13 h (16 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-14 h)
 Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the jug-pouring frame, the owner's pick, not the
-film.json design thumbnail). Length on the retention graph **0:41**; our IG file is 44.6 s, so ~3.5 s were cut at upload (probably the ending).
+film.json design thumbnail). Length on the retention graph **0:41** = our IG file (44.6 s) uploaded at **1.1x speed** (owner, 16 Dec: "isko 1.1x speed par upload kiya tha"), nothing cut; the speed-up may have helped the flat curve (faster pace), n=1. Owner's hypothesis (16 Dec): with a ~6% share rate this reel would also have gone to lakhs, shares were what held it back; next reel is therefore built strictly on the hit formula (pain -> 5 s key -> ordinary man -> twist at the end) to test exactly that.
 Numbers: views **28,794** (3rd of 20 reels: only 402K and 87K are higher; ~14x the 2K typical), viewers 23,791 (1.21 views per viewer),
 avg watch **23 s of 41 s (56%)**, **skip 25.6%** (5th lowest of 20; the person-first range), share 124 = **0.43% of views** (IG tile 0.5%, per
 viewers; "lower" than the account typical), like ~2K (7.0% of views, 8.4% of viewers), save 103 (0.36%), repost 32 (0.11%), comments 6, follows 25
