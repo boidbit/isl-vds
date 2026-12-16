@@ -360,4 +360,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-baby-cry-hard": { description: "01 baby crying hard.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-child-cry": { description: "R15-57-Child Crying.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-breath-sigh": { description: "Long Sigh 1.wav (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-drip-pot": { description: "AAD WATER DRIPPING INTO WATER (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-water-pour": { description: "pouring_water.mp3 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-old-cough": { description: "old man cough (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-rooster-dawn": { description: "Rooster Crowing_27112016 [Processed] (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };
