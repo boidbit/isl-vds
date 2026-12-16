@@ -561,19 +561,20 @@ const SEGS: Seg[] = [
   {
     a: V2 + 10,
     b: LAND + 8,
-    s0: sh([300.5, 1.0, 0.3], [300.7, 0.7, -1.4], 44),
-    s1: sh([300.46, 0.96, 0.18], [300.1, 0.4, -0.55], 38),
+    // two-shot from his left: birds low on the left, he kneels on the right (puppets draw over the 3D birds, so they must not overlap on screen)
+    s0: sh([297.8, 0.75, -0.9], [300.5, 1.0, -0.2], 52),
+    s1: sh([297.95, 0.74, -0.86], [300.5, 1.0, -0.15], 50),
     focus: [B[0] + 0.1, 0.32, B[2]],
-    range: 1.2,
+    range: 1.6,
   },
   // the seed goes into the beak, very close, then the bird flies off
   {
     a: LAND + 8,
     b: FLY_OFF + 6,
-    s0: sh([299.5, 0.4, -1.5], [300.45, 0.88, 0.05], 48),
-    s1: sh([299.62, 0.4, -1.32], [300.4, 0.84, 0.05], 42),
+    s0: sh([298.0, 0.7, -0.8], [300.5, 1.0, 0.0], 48),
+    s1: sh([298.2, 0.7, -0.75], [300.5, 0.98, 0.0], 46),
     focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 1.2,
+    range: 1.6,
   },
   // he gets up and looks after the bird into the sky (low in front of him)
   {
@@ -922,8 +923,8 @@ const thumbText = (
   letterSpacing: -1,
 });
 export const THUMB_AT = GIVE + 2;
-// both birds low in front, his kneeling face above them, watching
-const THUMB_SHOT = sh([299.5, 0.4, -1.5], [300.45, 0.88, 0.05], 48);
+// both birds low on the left, he kneels on the right watching (no overlap: his cut-out would hide them)
+const THUMB_SHOT = sh([298.0, 0.7, -0.8], [300.5, 1.0, 0.0], 48);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#2a241c" }}>
     <World3D w={VW} h={VH}>
