@@ -1,0 +1,35 @@
+OK  kooda#0              100%  script: Midnight. This thief broke into a house… and by dawn, he was robbed.
+                         heard:  Midnight this thief broke into a house and by dawn he was robbed
+OK  talaash#0            100%  script: He flipped the mat, opened the pot… not a single coin.
+                         heard:  He flipped the mat, opened the pot, not a single coin.
+OK  awaaz#0               98%  script: He turned to leave… then a voice came from the dark:
+                         heard:  He turned to leave, then a voice came from the dark, a su -
+OK  awaaz#1              100%  script: Assalamu alaikum.
+                         heard:  As -salamu alaykum.
+OK  awaaz#2              100%  script: The thief stopped breathing.
+                         heard:  The thief stopped breathing.
+OK  sawaal#0             100%  script: You came for the world… found none. Take the Hereafter?
+                         heard:  You came for the world. Found none. Take the hereafter.
+OK  sawaal#1             100%  script: How?
+                         heard:  How?
+OK  sawaal#2              92%  script: Make wudu… and pray two rak'ahs.
+                         heard:  Make wudu and pray to rakas.
+BAD sajda#0               90%  script: Shaking hands, wudu… then sajdah… tears till dawn.
+                         heard:  Shaking hands, Wudu, then Sajda, tears tilt on.
+                         !! missing at end: 'ldwn'
+OK  fajr#0               100%  script: At Fajr, people stared: "Who is this?"
+                         heard:  At Fajr, people stared. Who is this?
+OK  fajr#1               100%  script: He came to rob us… we robbed him.
+                         heard:  He came to rob us. We robbed him.
+OK  naam#0               100%  script: That house… was Malik bin Dinar's.
+                         heard:  That house was Malik bin Dinar's.
+OK  outro-youtube#0      100%  script: Subscribe for more stories like this.
+                         heard:  Subscribe for more stories like this.
+OK  outro-instagram#0    100%  script: Send this to a friend tired of chasing the world.
+                         heard:  Send this to a friend tired of chasing the world.
+OK  outro-facebook#0     100%  script: Share this story with your family.
+                         heard:  Share this story with your family.
+
+salawat: script 0x, heard 0x
+RESULT: 1 problem(s):
+  sajda#0: missing at end: 'ldwn'
