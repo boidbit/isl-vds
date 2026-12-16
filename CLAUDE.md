@@ -67,7 +67,7 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   one account, sort; ⚙ Tools hides the new-video panel, ideas and the prompt. **Ticks = a real shared database (owner, 2026-12-16: "cache nahi chalega, db chahiye"):**
   the body of GitHub issue #30 (`<!--isl-ticks:v1 {films:{id:{account:date}}} -->`, public, any device reads it with no login); writing needs a
   fine-grained token (Issues: read+write, this repo only) saved once per device in Tools → ☁ Ticks database (or the `#sync=` link); every write is
-  read-modify-write; ticks without a token / offline wait in `localStorage` (`ticks:pending`) and are sent later; old `posted:*` keys migrate once. Never close or hand-edit #30.
+  read-modify-write; ticks without a token / offline wait in `localStorage` (`ticks:pending`) and are sent later; old `posted:*` browser-cache keys are queued into `ticks:pending` (date `-`, never overwriting a real date) and removed only after the database has them (Tools → 📥 Purane ticks bhejo shows/sends them); **every tick and untick asks a confirmation box first (owner, 2026-12-16: no wrong taps)**, as do token removal and backup restore. Never close or hand-edit #30.
   **Hashtags + TRENDING on every film, English AND Urdu/Hindi (owner, 2026-12-16: "jab video banate ho trending topic bhi dalna hai;
   na mile to apni samajh se; Friday jaise 1-din wale nahi"):** skill `new-film` 3b trend step: search both audiences, write the picks
   (source `search` or `judgement`) into `site/trends.json`, then `npm run hashtags -- <id> --write` composes the English sets (theme +

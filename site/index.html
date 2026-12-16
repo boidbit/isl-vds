@@ -99,6 +99,12 @@ video{width:165px;aspect-ratio:9/16;border-radius:12px;background:#000;object-fi
 .ab{padding:7px 0;justify-content:center;border-radius:9px;font-size:13px}
 .ab.done{border-color:var(--ok);color:var(--ok);background:rgba(63,143,90,.14);font-weight:700}
 .tickbox{display:grid;gap:8px}
+#dlg{position:fixed;inset:0;z-index:300;background:rgba(20,12,6,.6);display:grid;place-items:center;padding:18px}
+.dlgbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;width:min(380px,100%)}
+.dlgbox h3{font:800 20px/1.2 'Baloo 2',sans-serif;margin:0 0 8px}
+.dlgbox p{margin:0 0 16px;white-space:pre-line;color:var(--muted)}
+.dlgbox .row{margin:0;flex-wrap:nowrap}.dlgbox button{flex:1;justify-content:center;min-height:46px;font-size:15px;white-space:normal}
+button.danger{background:#b3261e;border-color:#b3261e;color:#fff}
 .sync{font-size:13px;padding:8px 10px}
 .sync.ok{color:var(--ok);border-color:var(--ok)}
 .sync.warn{color:var(--warn);border-color:var(--warn)}
@@ -140,6 +146,7 @@ details.txt .block{margin-top:8px}
           <li>Doosre device par: "Doosre device ke liye link copy karo", link wahan kholo (sirf apne aap ko bhejo, ye token hai).</li>
         </ol>
       </details>
+      <div class="row" style="margin:0"><button id="oldSend">📥 Purane ticks abhi database mein bhejo</button></div>
       <div class="row" style="margin:0"><a class="btn" id="mkToken" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=isl-vds-ticks&description=Videos%20page%20ticks%20(Issues%20only)&expires_in=365&issues=write">1. Token banao (GitHub)</a></div>
       <input id="tokenIn" type="password" placeholder="github_pat_… yahan paste karo" autocomplete="off">
       <div class="row" style="margin:0"><button id="tokenSave">2. Token save karo</button><button id="tokenLink">Doosre device ke liye link copy karo</button><button id="tokenClear">Is device se token hatao</button></div>
@@ -186,6 +193,7 @@ details.txt .block{margin-top:8px}
   <div class="grid" id="grid"><div class="empty">Load ho raha hai…</div></div>
 </div>
 <div class="toast" id="toast"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" hidden><div class="dlgbox"><h3 id="dlgT"></h3><p id="dlgM"></p><div class="row"><button id="dlgNo"></button><button id="dlgYes"></button></div></div></div>
 <script type="text/plain" id="aiPrompt">
 Tum ek Islamic kahani ke 2D cartoon YouTube Short (9:16, 45-60 second) ki script likhoge. Script Roman Urdu/Hindi mein do. Ye script ek animation system mein jayegi, isliye neeche diya FORMAT aur RULES bilkul follow karo.
 
@@ -272,20 +280,37 @@ const savePending = () => LS.set("ticks:pending", JSON.stringify(pending));
 const rebuildEff = () => { EFF = { ...remote }; for (const o of pending) { if (o.v) EFF[o.k] = o.d; else delete EFF[o.k]; } };
 const isPosted = (id, k) => !!EFF[keyOf(id, k)];
 const postedOn = (id, k) => EFF[keyOf(id, k)] || "";
+function ask({ title, text, yes = "Haan", no = "Nahi", danger = false }) {
+  return new Promise((res) => {
+    const dlg = $("#dlg"), y = $("#dlgYes"), n = $("#dlgNo");
+    if (!dlg.hidden) return res(false); // one box at a time
+    $("#dlgT").textContent = title; $("#dlgM").textContent = text; y.textContent = yes; n.textContent = no;
+    y.className = danger ? "danger" : "primary"; dlg.hidden = false; (danger ? n : y).focus(); // for a removal "Nahi" is the default
+    const done = (v) => { dlg.hidden = true; y.onclick = n.onclick = dlg.onclick = null; document.removeEventListener("keydown", key); res(v); };
+    const key = (e) => { if (e.key === "Escape") done(false); };
+    document.addEventListener("keydown", key); y.onclick = () => done(true); n.onclick = () => done(false);
+    dlg.onclick = (e) => { if (e.target === dlg) done(false); };
+  });
+}
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dayLabel = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${+s.slice(8, 10)} ${MON[+s.slice(5, 7) - 1]}` : "");
-// ticks the OLD page saved in this browser (posted:<film>:<account>) move into `pending` once, then the old keys go
-function migrateLegacy() {
+// ticks the OLD page saved in this browser (posted:<film>:<account>): they stay in the browser until the database really has them
+// (queued in `pending` meanwhile), so a tick is never lost on the way; only then is the old key removed
+const LEGACY = /^posted:(.+):((?:yt|ig|fb)-(?:ur|en))$/;
+function legacyKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const lk = localStorage.key(i) || ""; if (lk.startsWith("posted:")) out.push(lk); } } catch {} return out; }
+function migrateLegacy() { // returns how many old ticks were newly queued
+  let queued = 0;
   try {
-    const olds = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("posted:")) olds.push(k); }
-    for (const lk of olds) {
-      const m = lk.match(/^posted:(.+):((?:yt|ig|fb)-(?:ur|en))$/), on = localStorage.getItem(lk) === "1";
-      localStorage.removeItem(lk);
-      if (m && on && validKey(`${m[1]}:${m[2]}`)) { const k = `${m[1]}:${m[2]}`; if (!remote[k] && !pending.some((o) => o.k === k)) pending.push({ k, v: true, d: "-" }); }
+    for (const lk of legacyKeys()) {
+      const m = lk.match(LEGACY), on = localStorage.getItem(lk) === "1", k = m && `${m[1]}:${m[2]}`;
+      if (!m || !on || !validKey(k) || remote[k]) { localStorage.removeItem(lk); continue; } // junk, unticked, or the database already has it
+      if (!pending.some((o) => o.k === k)) { pending.push({ k, v: true, d: "-" }); queued++; }
     }
-    if (olds.length) savePending();
+    if (queued) savePending();
   } catch {}
+  return queued;
 }
+const legacyCount = () => legacyKeys().filter((lk) => LEGACY.test(lk) && localStorage.getItem(lk) === "1").length;
 const parseTicks = (body) => {
   const m = String(body || "").match(/<!--isl-ticks:v1\s*([\s\S]*?)-->/), films = jparse(m?.[1], {}).films || {}, out = {};
   for (const [id, accs] of Object.entries(films)) for (const [a, d] of Object.entries(accs || {})) if (validKey(`${id}:${a}`) && /^[0-9-]{1,10}$/.test(String(d))) out[`${id}:${a}`] = String(d);
@@ -319,7 +344,7 @@ function paintSync() {
     bad: [`☁ ⚠ ${n || "!"}`, "Token galat ya expire ho gaya: Tools mein naya jodo"],
     offline: [`☁ ⚠ ${n}`, `${n} tick baaki: net ya GitHub se baat nahi hui, apne aap dobara try karega`] }[syncState];
   const b = $("#syncBtn"); if (b) { b.textContent = T[0]; b.title = T[1]; b.className = "sync " + (syncState === "ok" ? "ok" : syncState === "loading" || syncState === "saving" ? "" : "warn"); }
-  const i = $("#syncInfo"); if (i) i.textContent = `${T[1]}. Database mein ${Object.keys(remote).length} ticks, is device par ${n} baaki.`;
+  const i = $("#syncInfo"); if (i) i.textContent = `${T[1]}. Database mein ${Object.keys(remote).length} ticks, is device par ${n} baaki, purane cache ke ${legacyCount()} ticks abhi bhejne baaki.`;
 }
 function changedCards(before) {
   const ids = new Set();
@@ -328,6 +353,7 @@ function changedCards(before) {
 }
 async function loadTicks() {
   const before = { ...EFF };
+  if (migrateLegacy()) rebuildEff(); // ticks an older tab of this browser wrote meanwhile
   try { remote = parseTicks((await gh("GET")).body); LS.set("ticks:remote", JSON.stringify(remote)); lastLoad = Date.now(); if (lastErr === "net") lastErr = ""; }
   catch (e) { if (e.kind === "net") lastErr = "net"; } // keep the cached copy
   rebuildEff(); if (DATA.films.length) changedCards(before);
@@ -338,8 +364,9 @@ async function flush() {
   flushing = true; setSync("saving");
   try {
     const n = pending.length, cur = parseTicks((await gh("GET")).body);
-    for (const o of pending.slice(0, n)) { if (o.v) cur[o.k] = o.d; else delete cur[o.k]; }
+    for (const o of pending.slice(0, n)) { if (o.v) { if (!(o.d === "-" && cur[o.k])) cur[o.k] = o.d; } else delete cur[o.k]; } // an old tick (date "-") keeps a real date the database already has
     await gh("PATCH", { body: buildBody(cur) });
+    for (const o of pending.slice(0, n)) { try { localStorage.removeItem("posted:" + o.k); } catch {} } // old cache key is no longer needed once the database has it
     remote = cur; LS.set("ticks:remote", JSON.stringify(remote)); pending = pending.slice(n); savePending(); lastErr = ""; rebuildEff();
   } catch (e) { lastErr = e.kind === "bad" ? "bad" : "net"; }
   flushing = false; settle();
@@ -348,6 +375,7 @@ async function flush() {
 const queueFlush = () => { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 600); };
 function setTick(id, acc, on) {
   const key = keyOf(id, acc);
+  try { localStorage.removeItem("posted:" + key); } catch {} // a stale old key must not bring a removed tick back
   pending = pending.filter((o) => o.k !== key);
   if (on !== !!remote[key]) pending.push({ k: key, v: on, d: todayStr() }); // a change the database does not have yet
   savePending(); rebuildEff(); settle();
@@ -362,7 +390,8 @@ async function saveToken(raw) {
   catch (e) { toast(e.kind === "bad" ? "Token se likh nahi sakte: Issues → Read and write do, repo isl-vds chuno" : "GitHub tak nahi pahunche: net check karo"); lastErr = e.kind === "bad" ? "bad" : "net"; }
   await flush(); settle();
 }
-migrateLegacy(); rebuildEff();
+const migrated = migrateLegacy(); rebuildEff();
+if (migrated) setTimeout(() => toast(token || /^#sync=/.test(location.hash) ? `${migrated} purane ticks mile: database mein bhej raha hu` : `${migrated} purane ticks mile: Tools mein token jodo, tab database mein jayenge`), 1200);
 { const m = location.hash.match(/^#sync=([\w-]+)$/); // "Doosre device ke liye link": the token rides in the #fragment, which is never sent to a server
   if (m && /^(github_pat_|ghp_)/.test(m[1])) { token = m[1]; LS.set("isl:token", token); history.replaceState(null, "", location.pathname + location.search); setTimeout(() => toast("Sync token jud gaya ✓"), 800); } }
 
@@ -535,13 +564,20 @@ function refreshCard(id, play) {
 }
 const resetFilters = () => { flt = { st: "all", acc: "all", sort: "new", q: "" }; $("#q").value = ""; saveFlt(); render(); };
 
-document.addEventListener("change", (e) => {
+document.addEventListener("change", async (e) => {
   const c = e.target.closest("[data-posted]");
   if (c) {
-    const id = c.dataset.posted, k = c.dataset.k;
-    setTick(id, k, c.checked);
-    sel[id] = k; setLast(k); toast(c.checked ? "Post ho gaya ✓" : "Wapas baaki");
+    const id = c.dataset.posted, k = c.dataset.k, want = c.checked, a = A(k);
+    c.checked = !want; // the box keeps showing the real state until you confirm (owner, 2026-12-16: no wrong taps)
+    const what = `${c.closest(".card")?.querySelector(".ttl")?.textContent || id}\n\n${plain(a)} ${a.l === "ur" ? "Urdu" : "English"}`;
+    const ok = await ask(want
+      ? { title: "Post ho gaya mark karein?", text: `${what}\n\nAaj ki tarikh (${dayLabel(todayStr())}) save hogi.`, yes: "✓ Haan, ho gaya", no: "Nahi, wapas" }
+      : { title: "Tick hata dein?", text: `${what}\n\nYe wapas "post karna baaki" ho jayega aur post ki tarikh hat jayegi. Sab device par.`, yes: "Haan, hatao", no: "Nahi, rehne do", danger: true });
+    if (!ok) return;
+    setTick(id, k, want);
+    sel[id] = k; setLast(k); toast(want ? "Post ho gaya ✓" : "Wapas baaki");
     refreshCard(id); renderBar(); // the card stays where it is until the next filter change
+    return;
   }
   if (e.target.id === "sortSel") { flt.sort = e.target.value; saveFlt(); render(); }
   if (e.target.id === "trendOn") { trendOn = e.target.checked; try { localStorage.setItem("trendOn", trendOn ? "1" : "0"); } catch {} render(); }
@@ -560,19 +596,32 @@ document.addEventListener("click", (e) => {
 $("#q").addEventListener("input", (e) => { flt.q = e.target.value; renderBar(); renderGrid(); });
 document.addEventListener("play", (e) => document.querySelectorAll("video").forEach((v) => v !== e.target && v.pause()), true);
 // token + backup panel
+$("#oldSend").onclick = async () => {
+  migrateLegacy(); rebuildEff();
+  const waiting = pending.filter((o) => o.v && o.d === "-").length; // old ticks have no date
+  if (!waiting) { paintSync(); return toast(`Is browser mein koi purana tick baaki nahi. Database mein ${Object.keys(remote).length} ticks hain ✓`); }
+  if (!token) return toast(`${waiting} purane ticks taiyaar hain: pehle neeche token jodo, phir ye apne aap chale jayenge`);
+  if (!(await ask({ title: "Purane ticks bhejein?", text: `${waiting} ticks is browser ke database mein jayenge (jo pehle se wahan hain unki tarikh nahi badlegi).`, yes: "Haan, bhejo", no: "Nahi" }))) return;
+  await flush(); toast(pending.length ? "Abhi nahi gaye: ☁ button dekho" : "Purane ticks database mein pahunch gaye ✓");
+};
 $("#tokenSave").onclick = async () => { await saveToken($("#tokenIn").value); $("#tokenIn").value = ""; };
-$("#tokenClear").onclick = () => { token = ""; LS.del("isl:token"); lastErr = ""; settle(); toast("Token hat gaya. Ticks dekhna chalta rahega"); };
+$("#tokenClear").onclick = async () => {
+  if (!(await ask({ title: "Token hata dein?", text: "Is device par naye ticks save nahi honge jab tak token dobara na jodo. Dekhna chalta rahega.", yes: "Haan, hatao", no: "Nahi", danger: true }))) return;
+  token = ""; LS.del("isl:token"); lastErr = ""; settle(); toast("Token hat gaya. Ticks dekhna chalta rahega");
+};
 $("#tokenLink").onclick = () => (token ? copy(`${location.origin}${location.pathname}#sync=${token}`, "Link copy ho gaya ✓ (doosre device par kholo, kisi aur ko mat bhejo)") : toast("Pehle is device par token save karo"));
 $("#syncBtn").onclick = () => {
   if (["readonly", "notoken", "bad"].includes(syncState)) { const t = $("#tools"); if (t.hidden) $("#toolsBtn").click(); $("#syncPanel").scrollIntoView({ behavior: "smooth", block: "center" }); }
   else { toast("Ticks dobara padh raha hu…"); loadTicks(); }
 };
 $("#tickCopy").onclick = () => copy(JSON.stringify({ isl: "ticks", v: 2, posted: EFF }), "Backup copy ho gaya ✓");
-$("#tickRestore").onclick = () => {
+$("#tickRestore").onclick = async () => {
   try {
     const d = jparse($("#tickText").value.trim(), null), src = d && (d.v === 2 ? d.posted : Object.fromEntries((d.posted || []).map((k) => [String(k).replace(/^posted:/, ""), "-"])));
     const ks = Object.keys(src || {}).filter(validKey);
     if (!ks.length) throw 0;
+    const fresh = ks.filter((k) => !EFF[k]).length;
+    if (!(await ask({ title: "Backup wapas laayein?", text: `${fresh} naye ticks jur jayenge (jo pehle se hain wo waise hi rahenge).`, yes: "Haan, jodo", no: "Nahi" }))) return;
     ks.forEach((k) => { if (!EFF[k]) { pending = pending.filter((o) => o.k !== k); pending.push({ k, v: true, d: /^[0-9-]{1,10}$/.test(src[k]) ? src[k] : "-" }); } });
     savePending(); rebuildEff(); $("#tickText").value = ""; toast(`${ks.length} ticks wapas aaye ✓`); settle(); render(); queueFlush();
   } catch { toast("Backup samajh nahi aaya: pura text paste karo"); }
