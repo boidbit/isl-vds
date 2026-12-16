@@ -1,0 +1,325 @@
+{
+  "id": "khaali-ghar-ka-chor",
+  "title": "Khaali Ghar ka Chor",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "A well-known waqia of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis; also told in Arabic collections of the salaf's sayings): a thief found nothing in his house; Malik asked whether he wanted something of the Hereafter, told him to make wudu and pray two rak'ahs, took him to the mosque and said 'he came to rob us, and we robbed him'. Not a Hadith."
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and tense: a held-breath midnight hush at the start, quick and nervous while the thief searches, frozen fear when the voice comes from the dark, then the fear melting into tears and wonder, a quiet stunned murmur for the people at the mosque, warm and slow for the last name. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and tense: a held-breath midnight hush at the start, quick and nervous while the thief searches, frozen fear when the voice comes from the dark, then the fear melting into tears and wonder, a quiet stunned murmur for the people at the mosque, warm and slow for the last name. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "malik": {
+        "voice": "Enceladus",
+        "style": "Hindi-Urdu speaking an old, poor, gentle man in the dark of his bare home: calm, unafraid, soft and kind, a faint smile in the voice, never angry or preachy; at the mosque a quiet, almost playful warmth. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking an old, poor, gentle man in the dark of his bare home: calm, unafraid, soft and kind, a faint smile in the voice, never angry or preachy; at the mosque a quiet, almost playful warmth. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.05,
+      "en": 1.05
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "",
+      "en": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more stories like this."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Us dost ko bhejiye jo duniya ke peeche bhaag kar thak gaya hai.",
+      "voiceText": "उस दोस्त को भेजिए जो दुनिया के पीछे भाग कर थक गया है।",
+      "en": {
+        "text": "Send this to a friend tired of chasing the world."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath ye kahani share karein.",
+      "voiceText": "घर वालों के साथ ये कहानी शेयर करें।",
+      "en": {
+        "text": "Share this story with your family."
+      },
+      "style": "warm"
+    }
+  },
+  "scenes": [
+    {
+      "id": "kooda",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aadhi raat… ye chor ek ghar lootne ghusa. Subah… khud lut gaya.",
+          "voiceText": "आधी रात… ये चोर एक घर लूटने घुसा। सुबह… ख़ुद लुट गया।",
+          "en": {
+            "text": "Midnight. This thief broke into a house… and by dawn, he was robbed."
+          },
+          "style": "a held-breath midnight hush, then a quiet twist"
+        }
+      ]
+    },
+    {
+      "id": "talaash",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chatai uthaayi, matka khola… ek sikka bhi nahi.",
+          "voiceText": "चटाई उठाई, मटका खोला… एक सिक्का भी नहीं।",
+          "en": {
+            "text": "He flipped the mat, opened the pot… not a single coin."
+          },
+          "style": "quick, nervous, then flat disbelief"
+        }
+      ]
+    },
+    {
+      "id": "awaaz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lautne laga… tabhi andhere se awaaz aayi:",
+          "voiceText": "लौटने लगा… तभी अँधेरे से आवाज़ आई:",
+          "en": {
+            "text": "He turned to leave… then a voice came from the dark:"
+          },
+          "style": "tense, slowing"
+        },
+        {
+          "speaker": "malik",
+          "text": "Assalamu alaikum.",
+          "voiceText": "अस्सलामु अलैकुम।",
+          "en": {
+            "text": "Assalamu alaikum."
+          },
+          "style": "calm, soft, unafraid"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Chor ki saans ruk gayi.",
+          "voiceText": "चोर की साँस रुक गई।",
+          "en": {
+            "text": "The thief stopped breathing."
+          },
+          "style": "frozen fear, a whisper"
+        }
+      ]
+    },
+    {
+      "id": "sawaal",
+      "lines": [
+        {
+          "speaker": "malik",
+          "text": "Duniya lene aaye the, nahi mili… aakhirat le jaoge?",
+          "voiceText": "दुनिया लेने आए थे, नहीं मिली… आख़िरत ले जाओगे?",
+          "en": {
+            "text": "You came for the world… found none. Take the Hereafter?"
+          },
+          "style": "gentle, a faint smile, kind"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Kaise?",
+          "voiceText": "कैसे?",
+          "en": {
+            "text": "How?"
+          },
+          "style": "the thief quoted: a trembling whisper"
+        },
+        {
+          "speaker": "malik",
+          "text": "Wuzu karo… do rakat padh lo.",
+          "voiceText": "वुज़ू करो… दो रकअत पढ़ लो।",
+          "en": {
+            "text": "Make wudu… and pray two rak'ahs."
+          },
+          "style": "soft, simple, kind"
+        }
+      ]
+    },
+    {
+      "id": "sajda",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kaanpte haathon se wuzu… phir sajda… aur subah tak aansu.",
+          "voiceText": "काँपते हाथों से वुज़ू… फिर सजदा… और सुबह तक आँसू।",
+          "en": {
+            "text": "Shaking hands, wudu… then sajdah… tears till dawn."
+          },
+          "style": "fear melting into tears, slow, moved"
+        }
+      ]
+    },
+    {
+      "id": "fajr",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Fajr mein masjid ke log hairaan the: \"Ye kaun hai?\"",
+          "voiceText": "फ़ज्र में मस्जिद के लोग हैरान थे: \"ये कौन है?\"",
+          "en": {
+            "text": "At Fajr, people stared: \"Who is this?\""
+          },
+          "style": "a quiet stunned murmur"
+        },
+        {
+          "speaker": "malik",
+          "text": "Hamein lootne aaya tha… humne ise loot liya.",
+          "voiceText": "हमें लूटने आया था… हमने इसे लूट लिया।",
+          "en": {
+            "text": "He came to rob us… we robbed him."
+          },
+          "style": "quiet, almost playful warmth"
+        }
+      ]
+    },
+    {
+      "id": "naam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh ghar tha… Malik bin Dinar ka.",
+          "voiceText": "वो घर था… मालिक बिन दीनार का।",
+          "en": {
+            "text": "That house… was Malik bin Dinar's."
+          },
+          "style": "warm, slow, the reveal"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Chor ko khaali ghar mein kuch nahi mila… phir andhere se awaaz aayi 😨",
+      "alts": [
+        "Ek chor ghar lootne aaya… subah khud lut gaya, kaise?",
+        "Aadhi raat, khaali ghar, ek chor… aur ek salaam"
+      ],
+      "description": "Aadhi raat ek chor ek ghar mein ghusa. Poora ghar chhaan mara, ek sikka tak nahi mila… aur jab woh lautne laga, andhere kone se kisi ne usse baat ki.\n\nAap us chor ki jagah hote to kya karte?\n\n📖 Hazrat Malik bin Dinar ka mashhoor waqia (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Yeh Hadith nahi.\n🎨 Kahani mein kuch hisse tasawwur par mabni hain.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#MalikBinDinar",
+        "#Tauba",
+        "#UrduKahani",
+        "#Islam",
+        "#Sunnah",
+        "#IslamicStory",
+        "#Namaz",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "A thief found nothing in the house… then a voice spoke from the dark 😨",
+      "alts": [
+        "He broke in to rob a house… by dawn he was robbed, how?",
+        "Midnight, an empty house, a thief… and one greeting"
+      ],
+      "description": "At midnight a thief broke into a house. He searched everything and found not a single coin… and as he turned to leave, someone spoke to him from the dark corner. An Islamic story.\n\nWhat would you have done in his place?\n\n📖 A well-known story of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Not a Hadith.\n🎨 Some parts of the telling are imagined.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Repentance",
+        "#MalikBinDinar",
+        "#StoryTime",
+        "#Islam",
+        "#Prayer",
+        "#Reminder",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Khaali ghar ka chor 🌙",
+        "alts": [],
+        "description": "Chor ko ghar mein kuch nahi mila… phir andhere se ek awaaz.\n\n📩 Us dost ko bhejiye jo duniya ke peeche bhaag kar thak gaya hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Malik bin Dinar ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#MalikBinDinar",
+          "#Tauba",
+          "#Islam",
+          "#HindiKahani",
+          "#Namaz"
+        ]
+      },
+      "en": {
+        "title": "The thief in the empty house 🌙",
+        "alts": [],
+        "description": "The thief found nothing… then a voice from the dark.\n\n📩 Send this to a friend tired of chasing the world.\n➕ Follow for more stories like this.\n\n📖 A well-known story of Malik bin Dinar (not a Hadith)",
+        "hashtags": [
+          "#Repentance",
+          "#MalikBinDinar",
+          "#Islam",
+          "#AnimatedStory",
+          "#Prayer"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Chor lootne aaya tha… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Ek chor khaali ghar mein ghusa… subah kya hua?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Malik bin Dinar ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#MalikBinDinar",
+          "#Tauba",
+          "#Sunnah",
+          "#Family",
+          "#Namaz"
+        ]
+      },
+      "en": {
+        "title": "He came to rob a house… share it with your family",
+        "alts": [],
+        "description": "A thief broke into an empty house… what happened by dawn?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story of Malik bin Dinar (not a Hadith)",
+        "hashtags": [
+          "#Repentance",
+          "#MalikBinDinar",
+          "#Sunnah",
+          "#Family",
+          "#Prayer"
+        ]
+      }
+    }
+  }
+}
