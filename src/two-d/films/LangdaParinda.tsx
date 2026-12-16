@@ -543,10 +543,10 @@ const SEGS: Seg[] = [
   {
     a: SEES - 2,
     b: V1 - 2,
-    s0: sh([300.62, 0.5, 0.78], [299.98, 0.33, -0.38], 26),
-    s1: sh([300.5, 0.47, 0.6], [299.99, 0.32, -0.4], 24),
+    s0: sh([299.02, 0.38, -0.08], [300.0, 0.34, -0.4], 30),
+    s1: sh([299.12, 0.37, -0.12], [300.0, 0.33, -0.4], 27),
     focus: B,
-    range: 0.6,
+    range: 0.9,
   },
   // "Ye khayega kaise?": his face, over the bird's back
   {
@@ -561,19 +561,19 @@ const SEGS: Seg[] = [
   {
     a: V2 + 10,
     b: LAND + 8,
-    s0: sh([300.22, 0.38, 0.62], [300.5, 0.5, -0.9], 40),
-    s1: sh([300.12, 0.35, 0.42], [300.12, 0.34, -0.5], 36),
+    s0: sh([300.5, 1.0, 0.3], [300.7, 0.7, -1.4], 44),
+    s1: sh([300.46, 0.96, 0.18], [300.1, 0.4, -0.55], 38),
     focus: [B[0] + 0.1, 0.32, B[2]],
-    range: 1,
+    range: 1.2,
   },
   // the seed goes into the beak, very close, then the bird flies off
   {
     a: LAND + 8,
     b: FLY_OFF + 6,
-    s0: sh([300.26, 0.44, 0.86], [300.06, 0.31, -0.42], 22),
-    s1: sh([300.22, 0.42, 0.7], [300.06, 0.31, -0.42], 20),
+    s0: sh([299.5, 0.4, -1.5], [300.45, 0.88, 0.05], 48),
+    s1: sh([299.62, 0.4, -1.32], [300.4, 0.84, 0.05], 42),
     focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 0.25,
+    range: 1.2,
   },
   // he gets up and looks after the bird into the sky (low in front of him)
   {
@@ -633,10 +633,10 @@ const SEGS: Seg[] = [
   {
     a: GLIMPSE0,
     b: GLIMPSE1,
-    s0: sh([300.24, 0.43, 0.8], [300.06, 0.31, -0.42], 21),
-    s1: sh([300.22, 0.42, 0.7], [300.06, 0.31, -0.42], 19),
+    s0: sh([300.45, 0.95, 0.2], [300.03, 0.3, -0.42], 32),
+    s1: sh([300.42, 0.9, 0.12], [300.03, 0.3, -0.42], 28),
     focus: [B[0] + 0.06, 0.32, B[2]],
-    range: 0.25,
+    range: 0.6,
   },
   // back on Shaqiq: he understands, his head goes down (over Ibrahim's shoulder)
   {
@@ -923,12 +923,20 @@ const thumbText = (
 });
 export const THUMB_AT = GIVE + 2;
 // both birds low in front, his kneeling face above them, watching
-const THUMB_SHOT = sh([299.72, 0.42, -1.35], [300.3, 0.78, 0.05], 40);
+const THUMB_SHOT = sh([299.5, 0.4, -1.5], [300.45, 0.88, 0.05], 48);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#2a241c" }}>
     <World3D w={VW} h={VH}>
       <World f={THUMB_AT} so={THUMB_SHOT} sharp />
     </World3D>
+    <svg
+      width={VW}
+      height={VH}
+      viewBox={`0 0 ${VW} ${VH}`}
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <Picture f={THUMB_AT} so={THUMB_SHOT} />
+    </svg>
     <div
       style={{
         position: "absolute",
