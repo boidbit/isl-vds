@@ -51,7 +51,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Make sure ffmpeg is available (voice treatment)
-        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        run: which ffmpeg || ((sudo apt-get update || true) && sudo apt-get install -y ffmpeg)
       - name: Check film (missing assets / scenes)
         run: npm run validate:films -- "$FILM"
       - name: Narration (Gemini TTS; 0 calls when the committed voice is still valid)
@@ -145,7 +145,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Make sure ffmpeg is available
-        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        run: which ffmpeg || ((sudo apt-get update || true) && sudo apt-get install -y ffmpeg)
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.film }}-voice-${{ matrix.lang }}

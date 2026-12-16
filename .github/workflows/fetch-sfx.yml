@@ -33,7 +33,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: which ffmpeg || ((sudo apt-get update || true) && sudo apt-get install -y ffmpeg)
       - name: Fetch
         run: |
           [ -n "$FREESOUND_API_KEY" ] || { echo "::error title=Freesound key nahi mili::Settings > Secrets and variables > Actions > New repository secret: FREESOUND_API_KEY"; exit 1; }
