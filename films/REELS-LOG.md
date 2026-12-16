@@ -7,6 +7,24 @@ Newest first. Urdu Instagram account unless noted.
 From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
 not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
+### raste-ka-kaagaz (Bishr al-Hafi), read at ~13 h (16 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-14 h)
+Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the jug-pouring frame, the owner's pick, not the
+film.json design thumbnail). Length on the retention graph **0:41**; our IG file is 44.6 s, so ~3.5 s were cut at upload (probably the ending).
+Numbers: views **28,794** (3rd of 20 reels: only 402K and 87K are higher; ~14x the 2K typical), viewers 23,791 (1.21 views per viewer),
+avg watch **23 s of 41 s (56%)**, **skip 25.6%** (5th lowest of 20; the person-first range), share 124 = **0.43% of views** (IG tile 0.5%, per
+viewers; "lower" than the account typical), like ~2K (7.0% of views, 8.4% of viewers), save 103 (0.36%), repost 32 (0.11%), comments 6, follows 25
+(**0.087% of views**, about the pre-ask level of 0.07%). Sources: Reels tab 92.6%, Explore 6.7%, Feed 0.2%. Views over time: ~19K by ~3 h, ~28K by ~10 h,
+then flat; the typical reel is a flat line near zero (the Reels tab picked it up after the first batch).
+Retention (read off the graph, +-5 points): ~62% at ~5 s, ~52% at 10-20 s, ~50% at ~20 s, ~46% at ~36 s, ~20% at 0:41. Same shape as the hits
+(drop in the first ~5 s, then FLAT) but higher in the middle and a much softer end (hits: 38-44% at ~37 s and 6-10% at the end).
+Reading: (1) the hook gate holds again (a person from frame 0, skin 25.6%). (2) Reach here came from WATCH TIME, not from shares: 0.43% share
+is 8-13x below the two hits (3.5-5.7%) yet the reel got 28.8K views. So "shares are the engine" is not the only engine; a flat curve with ~56%
+average watch also gets pushed. (3) The structure that gave the flat curve: one person on screen all the time, a new action every 3-5 s,
+no information block after the hook, 41 s, one question at the end (supports the kabhi-khaali hypothesis: now 4 reels, n still small).
+(4) Follows stayed at the no-ask level: views alone do not follow. (5) Caveats: ONE reel, read at ~13 h not 24 h, the story is outside
+the hits' "pain -> key -> ordinary man" pattern (it is a wali's tauba), the drawing had the glued-hand mistakes (ink-style "Limbs"), so the
+drawing was NOT what held the viewer; the story and pacing were. Read again at 24 h and ask how it was posted.
+
 ## Nichod after 18 reels + the owner's checks (15 Dec): what changes in the next films
 1. Frame 0 + first 3 s = a person with a problem; line 1 = his problem (never cosmic / general). Hook target skip <= ~37%.
 2. After the hook, NO long abstract/information block: keep a person acting in every beat (kabhi-khaali lost 30 points of
