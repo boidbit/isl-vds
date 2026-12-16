@@ -16,7 +16,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | charwaha-aur-iman | Charwaha Se Sky Scraper? | Muslim 1a | main archive/films; claude/films-index-check, claude/gifted-cerf-quh892 | - |
 | chinti-aur-lashkar | Chinti aur Lashkar | Quran 27:17 | main | film-chinti-aur-lashkar (2026-11-30) |
 | chori-ki-chadar | Chori ki Chadar | Bukhari 4234 | main | film-chori-ki-chadar (2026-12-12) |
-| daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya | Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith; Quran 57:16 | main | - |
+| daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya | Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith; Quran 57:16 | main | film-daaku-jo-deewar-par-ruk-gaya (2026-12-15) |
 | daakuon-ke-saamne-bachcha | Daakuon Ke Saamne Bachcha | Bahjat-ul-Asrar (waqia); Bukhari 6094 | main | film-daakuon-ke-saamne-bachcha (2026-12-06) |
 | do-baagh-wala | Do Baagh Wala | Quran 18:32 | main | film-do-baagh-wala (2026-12-07) |
 | do-halke-kalime | Do Halke Kalime | Bukhari 7563; Bukhari 6406 | main | film-do-halke-kalime (2026-12-14) |
@@ -56,7 +56,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | raaste-ka-musafir | Raaste Ka Musafir (Sahih Muslim 2567) - from issue #26 | Muslim 2567 | main | - |
 | raat-ko-suraj-kahan | Raat Ko Suraj Kahan Jaata Hai | Bukhari 3199; Muslim 158 | main | film-raat-ko-suraj-kahan (2026-12-15) |
 | rabia-do-rotiyan | Do Rotiyan | Fariduddin Attar, Tazkirat al-Awliya (Rabia Basri chapter; English: Arberry, Muslim Saints and Mystics) - folktale, not a Hadith; Quran 6:160 | main | film-rabia-do-rotiyan (2026-12-15) |
-| raste-ka-kaagaz | Raste Ka Kaagaz | Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter - story of the saints, not a Hadith; Kitab al-Tawwabin (Ibn Qudamah), Bishr al-Hafi - same story, different details | main | - |
+| raste-ka-kaagaz | Raste Ka Kaagaz | Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter - story of the saints, not a Hadith; Kitab al-Tawwabin (Ibn Qudamah), Bishr al-Hafi - same story, different details | main | film-raste-ka-kaagaz (2026-12-15) |
 | registan-ka-oont | Registan ka Oont | Muslim 2747 | main | film-registan-ka-oont (2026-12-09) |
 | register-aur-parchi | 99 Register aur ek Parchi | Tirmidhi 2639 | main | film-register-aur-parchi (2026-12-11) |
 | sabse-pehle-teen | Sabse Pehle Teen | Muslim 1905; Tirmidhi 2382; Bukhari 1 | claude/sabse-pehle-teen | film-sabse-pehle-teen (2026-12-15) |

@@ -318,7 +318,10 @@
    "branches": [
     "claude/zealous-bohr-4ah2jo"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-15",
+    "assets": 19
+   }
   },
   {
    "slug": "daakuon-ke-saamne-bachcha",
@@ -1954,7 +1957,10 @@
    "branches": [
     "claude/zealous-bohr-4ah2jo"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-15",
+    "assets": 19
+   }
   },
   {
    "slug": "registan-ka-oont",
