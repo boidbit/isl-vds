@@ -1,0 +1,43 @@
+OK  akhaada#0             95%  script: He was the greatest wrestler in Baghdad… no one had ever brought him down.
+                         heard:  He was the greatest wrestler in Baghdad. No one had ever blot him down.
+OK  akhaada#1            100%  script: Then a thin, frail man in a torn shirt stepped into the ring.
+                         heard:  Then a thin frail man in a torn shirt stepped into the ring.
+OK  akhaada#2            100%  script: Him? Against Junaid?
+                         heard:  Him against Junaid?
+OK  sargoshi#0           100%  script: As they shook hands, the man whispered in his ear:
+                         heard:  As they shook hands, the man whispered in his ear.
+OK  sargoshi#1           100%  script: I am a Sayyid… my children are hungry… I need the prize.
+                         heard:  I am a Sayyid. My children are hungry. I need the prize.
+OK  haar#0               100%  script: For a moment Junaid froze… and before the whole city, he was on the ground.
+                         heard:  For a moment, Junaid froze, and before the whole city, he was on the ground.
+BAD haar#1                50%  script: Junaid has lost!
+                         heard:  JUNIORED!
+                         !! missing at end: 'dhslst'
+                         !! does not match the script (50%)
+BAD haar#2                64%  script: Today I did not lose… today I won.
+                         heard:  has lost. Today, I did not lose.
+                         !! extra at start: 'hslst'
+                         !! missing at end: 'tdwn'
+                         !! does not match the script (64%)
+BAD naam#0                85%  script: That same wrestler later became Junaid Baghdadi… the leader of the saints.
+                         heard:  Today, I won. That same wrestler later became Junaid Baghdadi, the leader.
+                         !! extra at start: 'tdwn'
+                         !! missing at end: 'fthsnts'
+BAD outro-youtube#0       84%  script: Subscribe for more stories like this.
+                         heard:  of the Saints. Subscribe for more stories like this.
+                         !! extra at start: 'fthsnts'
+OK  outro-instagram#0    100%  script: Send this to a friend who always has to win.
+                         heard:  Send this to a friend who always has to win.
+OK  outro-facebook#0     100%  script: Share this story with your family.
+                         heard:  Share this story with your family.
+
+salawat: script 0x, heard 0x
+RESULT: 8 problem(s):
+  haar#1: missing at end: 'dhslst'
+  haar#1: does not match the script (50%)
+  haar#2: extra at start: 'hslst'
+  haar#2: missing at end: 'tdwn'
+  haar#2: does not match the script (64%)
+  naam#0: extra at start: 'tdwn'
+  naam#0: missing at end: 'fthsnts'
+  outro-youtube#0: extra at start: 'fthsnts'
