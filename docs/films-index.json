@@ -81,7 +81,10 @@
     "claude/eloquent-cerf-8prtlq",
     "claude/zealous-bohr-4ah2jo"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-16",
+    "assets": 19
+   }
   },
   {
    "slug": "baadal-aur-baagh-ka-raaz",
