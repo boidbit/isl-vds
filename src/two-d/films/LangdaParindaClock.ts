@@ -6,28 +6,28 @@ export const R = {
  ],
  "veerana": [
   190,
-  712
+  690
  ],
  "masjid": [
-  712,
-  1046
+  690,
+  984
  ],
  "dukaan": [
-  1046,
-  1280
+  984,
+  1264
  ]
 } as const;
 export const L: Record<string, number> = {
  "fikr#0": 9,
  "fikr#1": 112,
  "veerana#0": 199,
- "veerana#1": 332,
- "veerana#2": 367,
- "veerana#3": 492,
- "masjid#0": 721,
- "masjid#1": 817,
- "masjid#2": 894,
- "dukaan#0": 1055,
- "dukaan#1": 1206
+ "veerana#1": 353,
+ "veerana#2": 409,
+ "veerana#3": 546,
+ "masjid#0": 699,
+ "masjid#1": 782,
+ "masjid#2": 859,
+ "dukaan#0": 993,
+ "dukaan#1": 1173
 };
-export const TOTAL = 1280;
+export const TOTAL = 1264;

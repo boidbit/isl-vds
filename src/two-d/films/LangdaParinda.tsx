@@ -61,20 +61,20 @@ const D0 = L["dukaan#0"],
   D1 = L["dukaan#1"];
 const SEES = V0 + 74; // he kneels by the stone and sees the bird
 const FLY_IN = V2 + 22; // the second bird comes into the picture
-const LAND = V2 + 62;
-const GIVE = V2 + 86; // the seed goes into the crippled bird's beak
-const FLY_OFF = V2 + 112;
+const LAND = V2 + 66;
+const GIVE = V2 + 96; // the seed goes into the crippled bird's beak
+const FLY_OFF = V2 + 120;
 const RISE = V3_ + 10; // he gets up
 const SHUT0 = M0 + 8;
 const SHUT1 = M0 + 42;
 const SIT = M0 + 52; // dissolve: sitting in the iwan
 const IB_IN = M1; // Ibrahim walks in
 const IB_STOP = M1 + 66;
-const GLIMPSE0 = M2 + 80; // "Khilane wala kyun nahi?": a glimpse of the feeding bird
-const GLIMPSE1 = M2 + 112;
+const GLIMPSE0 = M2 + 60; // "Khilane wala kyun nahi?": a glimpse of the feeding bird
+const GLIMPSE1 = M2 + 92;
 const KISS = D0 + 18;
-const OPEN0 = D0 + 78; // the shutter goes up again
-const OPEN1 = D0 + 104;
+const OPEN0 = D0 + 84; // the shutter goes up again
+const OPEN1 = D0 + 110;
 const GRAIN = D1 + 4;
 const END_TXT = D1 + 54;
 const cl = (v: number) => Math.max(0, Math.min(1, v));
@@ -226,7 +226,7 @@ const shaqiqVeerana = (f: number): Act => {
   const kneel = ik(f, SEES - 6, SEES + 12) * (1 - ik(f, RISE, RISE + 34));
   const watching = f < RISE;
   const sky = f > FLY_OFF && f < RISE + 40 ? ik(f, FLY_OFF, FLY_OFF + 14) : 0; // he follows the bird up with his eyes
-  const decided = ik(f, V3_ + 120, V3_ + 140);
+  const decided = ik(f, V3_ + 70, V3_ + 90);
   return act(
     "shaqiq",
     f,
@@ -242,16 +242,12 @@ const shaqiqVeerana = (f: number): Act => {
         ? [30, 50]
         : [lerp(20, 34, decided), lerp(30, 70, decided)],
       armB: watching ? [24, 50] : [12, 30],
-      brow: f < V1 + 40 ? -0.7 : f < GIVE ? -0.3 : f < V3_ + 120 ? 0.5 : 0.2,
+      brow: f < V1 + 40 ? -0.7 : f < GIVE ? -0.3 : f < V3_ + 70 ? 0.5 : 0.2,
       eyeOpen: f >= GIVE && f < V3_ + 40 ? 1.15 : 1,
       mouth:
-        f >= GIVE + 4 && f < V3_
-          ? "open"
-          : f >= V3_ + 140
-            ? "smile"
-            : "neutral",
+        f >= GIVE + 4 && f < V3_ ? "open" : f >= V3_ + 90 ? "smile" : "neutral",
       look: watching ? -0.4 : 0.2,
-      talk: talkAt(f, V1, V1 + 28) || talkAt(f, V3_, V3_ + 204),
+      talk: talkAt(f, V1, V1 + 46) || talkAt(f, V3_, V3_ + 126),
     },
   );
 };
@@ -379,7 +375,7 @@ const ibrahimAt = (f: number): Act | null => {
     mouth: f >= D0 ? "smile" : "neutral",
     eyeOpen: 1,
     look: -0.3,
-    talk: talkAt(f, M2 + 4, M2 + 134),
+    talk: talkAt(f, M2 + 4, M2 + 108),
   });
 };
 
@@ -581,7 +577,7 @@ const SEGS: Seg[] = [
   // he gets up and looks after the bird into the sky (low in front of him)
   {
     a: FLY_OFF + 6,
-    b: V3_ + 110,
+    b: V3_ + 60,
     s0: sh([299.7, 0.6, -0.9], [300.55, 1.2, 0.35], 40),
     s1: sh([299.75, 0.7, -0.7], [300.55, 1.5, 0.35], 38),
     focus: [300.55, 1.4, 0.35],
@@ -589,7 +585,7 @@ const SEGS: Seg[] = [
   },
   // "Jo Rab ise khilata hai... ab main kamaunga nahi": close on his face as he decides
   {
-    a: V3_ + 110,
+    a: V3_ + 60,
     b: R.veerana[1],
     s0: sh([300.12, 1.66, -0.4], [300.55, 1.62, 0.35], 32),
     s1: sh([300.2, 1.66, -0.26], [300.55, 1.64, 0.35], 30),
@@ -814,7 +810,7 @@ const DIPS: { at: number; col: string; w: number }[] = [
   { at: V2 + 10, col: "#2a241c", w: 4 },
   { at: LAND + 8, col: "#2a241c", w: 4 },
   { at: FLY_OFF + 6, col: "#f4f0e4", w: 5 },
-  { at: V3_ + 110, col: "#2a241c", w: 4 },
+  { at: V3_ + 60, col: "#2a241c", w: 4 },
   { at: R.veerana[1], col: "#fff0d4", w: 7 },
   { at: SIT, col: "#2a1a12", w: 5 },
   { at: IB_IN - 2, col: "#2a1a12", w: 4 },
