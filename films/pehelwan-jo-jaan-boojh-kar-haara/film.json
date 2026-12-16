@@ -1,0 +1,288 @@
+{
+  "id": "pehelwan-jo-jaan-boojh-kar-haara",
+  "title": "Pehelwan jo Jaan Boojh kar Haara",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Popular waqia about Junaid Baghdadi (told in modern Urdu books and bayans, e.g. Makhzan-e-Akhlaq p. 441); no proven sanad, not in early biographies, not a Hadith"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic: deep, warm, gripping voice, natural unhurried pace; proud and big for the champion at the start, a mocking laugh in his voice when he quotes the crowd (loud, scornful), a hushed, shaky, ashamed whisper when he quotes the poor old man's plea in the ear, a held breath at the fall, then slow awe at the name at the end. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic: deep, warm, gripping voice, natural unhurried pace; proud and big for the champion at the start, a mocking laugh in his voice when he quotes the crowd (loud, scornful), a hushed, shaky, ashamed whisper when he quotes the poor old man's plea in the ear, a held breath at the fall, then slow awe at the name at the end. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "junaid": {
+        "voice": "Alnilam",
+        "style": "Hindi-Urdu speaking a strong young champion wrestler in his twenties, calm and deep, speaking softly to himself after losing on purpose: no shame, a quiet inner joy and peace, almost a smile. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking a strong young champion wrestler in his twenties, calm and deep, speaking softly to himself after losing on purpose: no shame, a quiet inner joy and peace, almost a smile. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.05,
+      "en": 1.05
+    },
+    "maxPause": 0.12,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 300,
+    "text": {
+      "ur": "",
+      "en": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "Subscribe for more stories like this."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Us dost ko bhejiye jo har baat mein jeetna chahta hai.",
+      "voiceText": "उस दोस्त को भेजिए जो हर बात में जीतना चाहता है।",
+      "en": {
+        "text": "Send this to a friend who always has to win."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon ke saath ye kahani share karein.",
+      "voiceText": "घर वालों के साथ ये कहानी शेयर करें।",
+      "en": {
+        "text": "Share this story with your family."
+      },
+      "style": "warm"
+    }
+  },
+  "scenes": [
+    {
+      "id": "akhaada",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Baghdad ka sabse bada pehelwan… aaj tak use koi gira nahi saka tha.",
+          "voiceText": "बग़दाद का सबसे बड़ा पहलवान… आज तक उसे कोई गिरा नहीं सका था।",
+          "en": {
+            "text": "He was the greatest wrestler in Baghdad… no one had ever brought him down."
+          },
+          "style": "proud, big, gripping"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir ek dubla-patla aadmi, phata kurta pehne, akhaade mein utar aaya.",
+          "voiceText": "फिर एक दुबला-पतला आदमी, फटा कुर्ता पहने, अखाड़े में उतर आया।",
+          "en": {
+            "text": "Then a thin, frail man in a torn shirt stepped into the ring."
+          },
+          "style": "curious, a little surprised"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ye? Junaid se ladega?",
+          "voiceText": "ये? जुनैद से लड़ेगा?",
+          "en": {
+            "text": "Him? Against Junaid?"
+          },
+          "style": "the crowd quoted: loud, laughing, scornful"
+        }
+      ]
+    },
+    {
+      "id": "sargoshi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Haath milate hi us aadmi ne kaan mein kaha:",
+          "voiceText": "हाथ मिलाते ही उस आदमी ने कान में कहा:",
+          "en": {
+            "text": "As they shook hands, the man whispered in his ear:"
+          },
+          "style": "low, slowing down"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Main Sayyid hoon… mere bachche bhookhe hain… inaam mujhe chahiye.",
+          "voiceText": "मैं सय्यद हूँ… मेरे बच्चे भूखे हैं… इनाम मुझे चाहिए।",
+          "en": {
+            "text": "I am a Sayyid… my children are hungry… I need the prize."
+          },
+          "style": "the poor old man quoted: a hushed, shaky, ashamed whisper"
+        }
+      ]
+    },
+    {
+      "id": "haar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek pal ke liye Junaid ruk gaya… aur poore shehar ke saamne woh zameen par tha.",
+          "voiceText": "एक पल के लिए जुनैद रुक गया… और पूरे शहर के सामने वो ज़मीन पर था।",
+          "en": {
+            "text": "For a moment Junaid froze… and before the whole city, he was on the ground."
+          },
+          "style": "a held breath, then heavy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Junaid haar gaya!",
+          "voiceText": "जुनैद हार गया!",
+          "en": {
+            "text": "Junaid has lost!"
+          },
+          "style": "the crowd quoted: shocked shout"
+        },
+        {
+          "speaker": "junaid",
+          "text": "Aaj main haara nahi… aaj main jeeta.",
+          "voiceText": "आज मैं हारा नहीं… आज मैं जीता।",
+          "en": {
+            "text": "Today I did not lose… today I won."
+          },
+          "style": "soft, at peace, a quiet smile"
+        }
+      ]
+    },
+    {
+      "id": "naam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Wahi pehelwan aage chal kar Junaid Baghdadi bana… auliya ka sardar.",
+          "voiceText": "वही पहलवान आगे चल कर जुनैद बग़दादी बना… औलिया का सरदार।",
+          "en": {
+            "text": "That same wrestler later became Junaid Baghdadi… the leader of the saints."
+          },
+          "style": "slow awe, a held breath before the name"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Baghdad ka sabse bada pehelwan… ek kamzor aadmi se haar gaya? 🤯",
+      "alts": [
+        "Use koi gira nahi saka tha… phir ek phate kurte wala akhaade mein utra",
+        "Kaan mein kahi ek baat… aur poore shehar ke saamne champion zameen par"
+      ],
+      "description": "Baghdad ke pehelwan ko aaj tak koi gira nahi saka tha. Phir ek dubla-patla aadmi akhaade mein utra… aur haath milate hi uske kaan mein kuch kaha.\n\nAap hote to kya karte?\n\n📖 Hazrat Junaid Baghdadi ka mashhoor waqia (Urdu kutub aur bayanon mein; iski sanad sabit nahi, yeh Hadith nahi).\n🎨 Jagah aur log tasawwur (imagination) par mabni hain.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#JunaidBaghdadi",
+        "#Awliya",
+        "#IslamicShorts",
+        "#UrduStories",
+        "#Insaniyat",
+        "#Sayyid",
+        "#Baghdad",
+        "#SachchiJeet"
+      ]
+    },
+    "en": {
+      "title": "Baghdad's greatest wrestler… lost to a frail man? 🤯",
+      "alts": [
+        "No one could bring him down… then a man in a torn shirt stepped in",
+        "One whisper in his ear… and the champion was on the ground"
+      ],
+      "description": "No one had ever brought down Baghdad's champion wrestler. Then a thin, frail man stepped into the ring… and whispered something as they shook hands.\n\nWhat would you have done?\n\n📖 A well-known story about Junaid Baghdadi (told in Urdu books and talks; its chain is not proven, and it is not a Hadith).\n🎨 The places and people are imagined.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Shorts",
+        "#IslamicStories",
+        "#JunaidBaghdadi",
+        "#Sufi",
+        "#IslamicShorts",
+        "#MuslimStories",
+        "#Kindness",
+        "#Humility",
+        "#Baghdad",
+        "#TrueVictory"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Pehelwan jo jaan boojh kar haara 🤍",
+        "alts": [],
+        "description": "Use koi gira nahi saka tha… phir kaan mein ek baat.\n\n📩 Us dost ko bhejiye jo har baat mein jeetna chahta hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#IslamicReels",
+          "#UrduReels",
+          "#JunaidBaghdadi",
+          "#Insaniyat",
+          "#IslamicStory"
+        ]
+      },
+      "en": {
+        "title": "The wrestler who lost on purpose 🤍",
+        "alts": [],
+        "description": "No one could bring him down… then one whisper.\n\n📩 Send this to a friend who always has to win.\n➕ Follow for more stories like this.\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
+        "hashtags": [
+          "#IslamicReels",
+          "#MuslimReels",
+          "#JunaidBaghdadi",
+          "#Kindness",
+          "#IslamicStory"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Asli jeet kya hai… ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Baghdad ka champion ek kamzor aadmi se haar gaya… kyun?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#JunaidBaghdadi",
+          "#Insaniyat",
+          "#Allah"
+        ]
+      },
+      "en": {
+        "title": "What is a real victory… share it with your family",
+        "alts": [],
+        "description": "Baghdad's champion lost to a frail man… why?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
+        "hashtags": [
+          "#IslamicVideos",
+          "#FamilyReminder",
+          "#Kindness",
+          "#Allah",
+          "#Humility"
+        ]
+      }
+    }
+  }
+}
