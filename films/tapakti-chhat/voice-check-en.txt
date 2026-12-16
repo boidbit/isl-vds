@@ -1,0 +1,103 @@
+BAD raat#0                86%  script: Twenty years! Why don't you complain?
+                         heard:  20 years. Why don't you complain?
+                         !! missing at start: 'twnt'
+OK  raat#1               100%  script: The Messenger of Allah ﷺ said: Jibreel kept urging me about the neighbour so much, I thought he would make him an heir.
+                         heard:  The messenger of Allah sallallahu alayhi wa sallam said, Jibril kept urging me about the neighbor, so much I thought he would make him an heir.
+OK  saal#0                96%  script: Every day he quietly emptied the pot… the years went by.
+                         heard:  Every day, he quietly emptied the pod. The years went by.
+OK  padosi#0             100%  script: Then he fell ill. The neighbour came to ask after him.
+                         heard:  Then he fell ill. The neighbor came to ask after him.
+BAD padosi#1              43%  script: This… for how many years?
+                         heard:  This.
+                         !! missing at end: 'frhwmnrs'
+                         !! does not match the script (43%)
+                         !! 0.45s of sound after the last word (stray half word?)
+BAD padosi#2              25%  script: Twenty years.
+                         heard:  For -
+                         !! does not match the script (25%)
+BAD padosi#3              38%  script: And you never said a word?
+                         heard:  How many years?
+                         !! extra at start: 'hwmn'
+                         !! missing at start: 'ndnv'
+                         !! missing at end: 'dwrd'
+                         !! does not match the script (38%)
+BAD padosi#4              29%  script: It is a neighbour's right.
+                         heard:  20 years.
+                         !! missing at start: 'tsnghb'
+                         !! missing at end: 'rght'
+                         !! does not match the script (29%)
+BAD toot#0                33%  script: The neighbour broke down right there…
+                         heard:  And you never said a word?
+                         !! extra at start: 'ndnvrs'
+                         !! missing at start: 'thnghbrbrk'
+                         !! missing at end: 'nrghtthr'
+                         !! does not match the script (33%)
+BAD toot#1                15%  script: The faith that made you like this… take me into it too.
+                         heard:  It is a neighbor's right. The neighbor broke down right there.
+                         !! extra at start: 'tsnghbrsrght'
+                         !! missing at end: 'thtmdlkthstkmnttt'
+                         !! does not match the script (15%)
+BAD toot#2                39%  script: …and that very day he became a Muslim.
+                         heard:  The faith that made you like this.
+                         !! extra at end: 'htmdlkths'
+                         !! missing at end: 'vrdhbcmmslm'
+                         !! does not match the script (39%)
+BAD naam#0                30%  script: That man was… Hasan Basri.
+                         heard:  take me into it too.
+                         !! missing at end: 'wshsnbsr'
+                         !! does not match the script (30%)
+BAD naam#1                53%  script: And you… what do you give your neighbour?
+                         heard:  And that very day, he became a Muslim.
+                         !! extra at end: 'cmmslm'
+                         !! does not match the script (53%)
+BAD outro-youtube#0       24%  script: Subscribe for more stories like this.
+                         heard:  That man was Hassan Basri.
+                         !! extra at start: 'thtmnwshssn'
+                         !! missing at end: 'crbfrmrstrslkths'
+                         !! does not match the script (24%)
+BAD outro-instagram#0     34%  script: Send this to a friend with a difficult neighbour.
+                         heard:  And you, what do you give your neighbor? Subscribe for more stories like this.
+                         !! missing at start: 'sndthstfr'
+                         !! extra at end: 'sbscrbfrmrstrslkths'
+                         !! does not match the script (34%)
+BAD outro-facebook#0      56%  script: Share this with your neighbours.
+                         heard:  send this to a friend with a difficult neighbor. Share this with your neighbors.
+                         !! extra at start: 'sndthstfrndwthdffcltnghbr'
+                         !! does not match the script (56%)
+
+salawat: script 1x, heard 1x
+RESULT: 34 problem(s):
+  raat#0: missing at start: 'twnt'
+  padosi#1: missing at end: 'frhwmnrs'
+  padosi#1: does not match the script (43%)
+  padosi#1: 0.45s of sound after the last word (stray half word?)
+  padosi#2: does not match the script (25%)
+  padosi#3: extra at start: 'hwmn'
+  padosi#3: missing at start: 'ndnv'
+  padosi#3: missing at end: 'dwrd'
+  padosi#3: does not match the script (38%)
+  padosi#4: missing at start: 'tsnghb'
+  padosi#4: missing at end: 'rght'
+  padosi#4: does not match the script (29%)
+  toot#0: extra at start: 'ndnvrs'
+  toot#0: missing at start: 'thnghbrbrk'
+  toot#0: missing at end: 'nrghtthr'
+  toot#0: does not match the script (33%)
+  toot#1: extra at start: 'tsnghbrsrght'
+  toot#1: missing at end: 'thtmdlkthstkmnttt'
+  toot#1: does not match the script (15%)
+  toot#2: extra at end: 'htmdlkths'
+  toot#2: missing at end: 'vrdhbcmmslm'
+  toot#2: does not match the script (39%)
+  naam#0: missing at end: 'wshsnbsr'
+  naam#0: does not match the script (30%)
+  naam#1: extra at end: 'cmmslm'
+  naam#1: does not match the script (53%)
+  outro-youtube#0: extra at start: 'thtmnwshssn'
+  outro-youtube#0: missing at end: 'crbfrmrstrslkths'
+  outro-youtube#0: does not match the script (24%)
+  outro-instagram#0: missing at start: 'sndthstfr'
+  outro-instagram#0: extra at end: 'sbscrbfrmrstrslkths'
+  outro-instagram#0: does not match the script (34%)
+  outro-facebook#0: extra at start: 'sndthstfrndwthdffcltnghbr'
+  outro-facebook#0: does not match the script (56%)
