@@ -433,7 +433,7 @@ const actorsAt = (f: number): Act[] => {
 // ------------------------------------------------------------------ the two sparrows
 const B = veeranaBird();
 const FEED_FROM: V3 = [B[0] + 1.6, 1.15, B[2] - 1.9];
-const FEED_AT: V3 = [B[0] + 0.13, B[1], B[2] - 0.01];
+const FEED_AT: V3 = [B[0] + 0.17, B[1], B[2] - 0.01]; // far enough that the two heads don't merge; beaks meet when it leans in
 const FEED_OUT: V3 = [B[0] - 1.4, 1.9, B[2] - 2.6];
 const yaw = (d: V3) => Math.atan2(-d[0], -d[2]);
 type Bird = { p: V3; rot: number; pose: SparrowPose };
@@ -482,7 +482,7 @@ const feeder = (f: number): Bird | null => {
       rot: Math.PI / 2,
       pose: {
         seed: f < GIVE ? 1.8 : 0,
-        peck: lean * 0.45,
+        peck: lean * 0.7,
         beak: lean > 0.5 && f < GIVE + 4 ? 0.5 : 0,
         hop,
       },
@@ -580,9 +580,9 @@ const SEGS: Seg[] = [
   {
     a: GIVE - 16,
     b: FLY_OFF + 6,
-    s0: sh([300.065, 0.38, 0.25], [300.065, 0.35, -0.405], 44),
-    s1: sh([300.065, 0.37, 0.13], [300.065, 0.355, -0.405], 38),
-    focus: [300.065, 0.35, -0.405],
+    s0: sh([300.085, 0.52, 0.1], [300.085, 0.35, -0.405], 40),
+    s1: sh([300.085, 0.5, 0.02], [300.085, 0.355, -0.405], 35),
+    focus: [300.085, 0.35, -0.405],
     range: 0.5,
   },
   // he gets up and looks after the bird into the sky (low in front of him)
@@ -643,9 +643,9 @@ const SEGS: Seg[] = [
   {
     a: GLIMPSE0,
     b: GLIMPSE1,
-    s0: sh([300.065, 0.37, 0.2], [300.065, 0.355, -0.405], 40),
-    s1: sh([300.065, 0.365, 0.12], [300.065, 0.355, -0.405], 36),
-    focus: [300.065, 0.35, -0.405],
+    s0: sh([300.085, 0.5, 0.05], [300.085, 0.355, -0.405], 37),
+    s1: sh([300.085, 0.49, 0.0], [300.085, 0.355, -0.405], 34),
+    focus: [300.085, 0.35, -0.405],
     range: 0.5,
   },
   // back on Shaqiq: he understands, his head goes down (over Ibrahim's shoulder)
