@@ -215,8 +215,8 @@ const masjidActors = (f: number): Act[] => {
 // ------------------------------------------------------------------ camera (one move per shot)
 type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number; close?: boolean; track?: number };
 // frame 0: low in the yard, looking up at the thief crouched on the wall top, his tense face against the milk-white moon
-const W_A = sh([0.55, 0.5, 1.4], [1.4, 2.55, 4.8], 30);
-const W_B = sh([0.62, 0.58, 1.75], [1.4, 2.5, 4.75], 32);
+const W_A = sh([0.4, 0.6, 0.2], [1.4, 3.05, 4.8], 32);
+const W_B = sh([0.45, 0.65, 0.55], [1.4, 3.0, 4.78], 33);
 // he lands in the yard and creeps to the doorway
 const Y_A = sh([-2.2, 1.3, 3.2], [1.3, 0.9, 3.95], 42);
 const Y_B = sh([-2.0, 1.4, 2.6], [0.3, 1.05, 0.7], 44);
@@ -250,8 +250,8 @@ const J_B = sh([2.35, 2.25, -0.9], [0.4, 0.2, -0.8], 44);
 // the masjid: behind the two walking in; the people turning; behind them while Malik speaks; the saff crane
 const Q_A = sh([0.0, 1.55, 8.2], [0, 1.1, -3], 46);
 const Q_B = sh([0.0, 1.55, 4.7], [0, 1.15, -5], 44);
-const X_A = sh([4.2, 1.0, -3.4], [-0.6, 0.75, -6.0], 32);
-const X_B = sh([4.0, 1.0, -3.6], [-0.6, 0.75, -6.0], 29);
+const X_A = sh([4.2, 1.0, -3.4], [-0.95, 0.75, -6.0], 33);
+const X_B = sh([4.0, 1.0, -3.6], [-0.95, 0.75, -6.0], 30);
 const Z_A = sh([-0.6, 1.6, 2.6], [0.15, 1.15, -5.0], 38);
 const Z_B = sh([-0.45, 1.55, 1.8], [0.25, 1.15, -5.0], 36);
 const U_A = sh([0.0, 1.5, -0.2], [0, 1.2, -8], 48);
@@ -414,7 +414,7 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
   letterSpacing: -1,
 });
 export const THUMB_AT = 24;
-const THUMB_SHOT = sh([0.6, 0.55, 1.9], [1.4, 2.35, 4.8], 30);
+const THUMB_SHOT = sh([0.4, 0.6, 0.2], [1.4, 2.65, 4.8], 30);
 const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#030a08" }}>
     <World3D w={1080} h={1920}>
