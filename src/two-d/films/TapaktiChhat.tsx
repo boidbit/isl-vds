@@ -71,7 +71,7 @@ const dawnAt = (f: number) => {
   if (f < T2 - 4) return 0.3;
   return lerp(0.3, 1, ik(f, T2 - 4, T2 + 50));
 };
-const glowAt = (f: number) => ik(f, T2 - 2, T2 + 40);
+const glowAt = (f: number) => ik(f, T2 - 2, T2 + 40) * 0.8;
 const galiDawn = (f: number) => lerp(1, 0.25, ik(f, R.saal[0], R.saal[1]));
 const leakAt = (f: number) => f < N1 - 4; // the neighbour has fixed the spout when the story is told
 
@@ -79,9 +79,13 @@ const leakAt = (f: number) => f < N1 - 4; // the neighbour has fixed the spout w
 // the revered man: thin, bent old man, grey moustache, a white wool cap and a shawl; ONLY seen from behind
 const AADMI = {
   ...poolLook("buzurg-ganja", 8701, 2),
-  headwear: "cap" as const,
-  turban: "#e8e2d0",
-  turbanShade: "#cdc6b0",
+  // a charcoal turban with its tail down his back: from behind it reads at once as a man's back (a bare cap on a bald
+  // head looked like a blank face, grey strands like a barred mask); not the white turban of the old covers
+  headwear: "turban" as const,
+  hair: 0.6,
+  hairColor: "#7d7a72",
+  turban: "#3e3c44",
+  turbanShade: "#2a2830",
 };
 // the wife: an elderly woman with a pale headscarf
 const BIWI = poolLook("nani", 8702, 0);
@@ -229,9 +233,10 @@ const biwiAt = (f: number): Act | null => {
 };
 /** the son (older now), half hidden behind his mother in the doorway when the neighbour weeps */
 const betaAt = (f: number): Act | null => {
-  if (f < R.toot[0] || f >= R.toot[1]) return null;
+  // the boy has followed his mother to the doorway by the time the camera pulls back to the two of them
+  if (f < T_MID + 28 || f >= R.toot[1]) return null;
   const p: Partial<MusafirPose> = { armF: [10, 20], armB: [-4, 14], headTilt: 6, brow: -0.7, eyeOpen: 1.15, mouth: "neutral", look: 0.2 };
-  return act("beta", f, [KAMRA.WIFE[0] - 0.42, 0, KAMRA.WIFE[2] + 0.1], [0.2, 0, 1], H_BETA * 1.2, BETA, p);
+  return act("beta", f, [KAMRA.WIFE[0] - 0.62, 0, KAMRA.WIFE[2] + 0.28], [0.35, 0, 1], H_BETA * 1.2, BETA, p);
 };
 
 // ------------------------------------------------------------------ the neighbour
@@ -323,7 +328,7 @@ const SEGS: Seg[] = [
   // frame 0: his back at the matka, the hole and the drop above it, his wife's lit face in the doorway (the first-3-s gate)
   { a: 0, b: Math.round(A0 + (A1 - A0) * 0.55), s0: sh([1.05, 1.45, 1.85], [0.05, 1.3, -1.3], 52), s1: sh([0.9, 1.38, 1.55], [0.05, 1.25, -1.3], 50), focus: [-0.1, 1.2, -1.4], range: 6 },
   // macro from above: the dirty drop swells, falls and rings the water
-  { a: Math.round(A0 + (A1 - A0) * 0.55), b: A1 - 4, s0: sh([0.85, 1.55, 0.05], [0.5, 0.95, -0.9], 38), s1: sh([0.72, 1.2, -0.2], [0.5, 0.5, -0.9], 30), focus: [0.5, 0.55, -0.9], range: 0.7 },
+  { a: Math.round(A0 + (A1 - A0) * 0.55), b: A1 - 4, s0: sh([0.95, 1.5, 0.15], [0.4, 0.95, -0.7], 40), s1: sh([0.72, 1.2, -0.2], [0.5, 0.5, -0.9], 30), focus: [0.5, 0.55, -0.9], range: 0.7 },
   // the Hadith begins: low past his back to his wife in the doorway, listening
   { a: A1 - 4, b: hq(0.3), s0: sh([-0.1, 0.8, 1.1], [-0.5, 1.0, -1.8], 46), s1: sh([0.05, 0.85, 0.9], [-0.5, 1.0, -1.7], 42), focus: [-0.5, 1.0, -1.7], range: 3 },
   // up from behind his head to the hole and the stain
@@ -333,27 +338,27 @@ const SEGS: Seg[] = [
   // pull back and up: the whole room, small man, lamp, the dripping ceiling
   { a: hq(0.82), b: R.raat[1], s0: sh([1.35, 1.9, 1.85], [-0.1, 0.9, -1.0], 62), s1: sh([1.45, 2.0, 1.8], [-0.1, 0.9, -1.0], 60), focus: [0.2, 0.9, -0.5], range: 8 },
   // dawn: behind him, out of the door and down the lane with the pot
-  { a: R.saal[0], b: SAAL_MID, s0: sh([199.4, 1.35, 0.9], [200.5, 1.1, -6.5], 56), s1: sh([199.7, 1.5, -1.8], [200.5, 1.0, -7.5], 54), focus: [200.5, 1.0, -5.0], range: 8 },
+  { a: R.saal[0], b: SAAL_MID, s0: sh([199.7, 1.4, 0.9], [201.0, 1.1, -6.5], 58), s1: sh([199.8, 1.5, -1.8], [200.5, 1.0, -7.5], 54), focus: [200.5, 1.0, -5.0], range: 8 },
   // the neighbour's spout over his roof: years of dirty water on one black patch
   { a: SAAL_MID, b: R.saal[1], s0: sh([199.4, 3.5, 3.2], [202.0, 3.1, -3.0], 44), s1: sh([199.8, 3.3, 1.8], [202.0, 3.1, -3.0], 40), focus: [202.0, 3.0, -3.0], range: 6 },
   // the sickroom: the sleeper's cap and quilt breathing, pulling back to the door where the neighbour comes in
-  { a: R.padosi[0], b: P1 - 3, s0: sh([-0.05, 0.75, 1.8], [-0.35, 0.3, 1.05], 38), s1: sh([-0.35, 1.25, 1.88], [-0.4, 0.8, -1.0], 60), focus: [-0.3, 0.9, -0.5], range: 6 },
+  { a: R.padosi[0], b: P1 - 3, s0: sh([-0.05, 0.95, 1.85], [-0.35, 0.65, 0.2], 50), s1: sh([-0.35, 1.25, 1.88], [-0.4, 0.8, -1.0], 60), focus: [-0.3, 0.9, -0.5], range: 6 },
   // the neighbour sees the full matka, looks up at the stained ceiling
   { a: P1 - 3, b: P2 - 3, s0: sh([0.3, 1.25, 0.9], [-0.1, 1.1, -0.55], 34), s1: sh([0.25, 1.25, 0.6], [-0.1, 1.15, -0.55], 30), focus: [-0.1, 1.15, -0.55], range: 1.5 },
   // "Bees saal": the roof of his own house: the spout, the black patch, the dirty stream
   { a: BRIDGE0, b: BRIDGE1, s0: sh([199.6, 3.4, 0.6], [202.0, 2.8, -3.0], 42), s1: sh([200.2, 3.4, -0.6], [202.0, 3.2, -3.0], 34), focus: [202.0, 3.0, -3.0], range: 3 },
   // "Aur aapne ek baar bhi nahi kaha?": his face, from his left
-  { a: BRIDGE1, b: P4 - 3, s0: sh([-0.65, 1.2, 0.6], [-0.1, 1.15, -0.55], 32), s1: sh([-0.5, 1.25, 0.35], [-0.1, 1.15, -0.55], 28), focus: [-0.1, 1.15, -0.55], range: 1.2 },
+  { a: BRIDGE1, b: P4 - 3, s0: sh([-0.8, 1.25, 0.95], [-0.1, 1.2, -0.55], 40), s1: sh([-0.62, 1.25, 0.7], [-0.1, 1.2, -0.55], 36), focus: [-0.1, 1.15, -0.55], range: 1.2 },
   // "Padosi ka haq hai": only his hand moves under the quilt
   { a: P4 - 3, b: R.padosi[1], s0: sh([0.95, 0.95, 1.7], [-0.15, 0.3, 0.45], 36), s1: sh([0.75, 0.8, 1.45], [-0.15, 0.3, 0.45], 32), focus: [-0.15, 0.3, 0.45], range: 0.8 },
   // the neighbour on his knees by the bed, weeping; wife and son in the doorway behind
-  { a: R.toot[0], b: T1 - 4, s0: sh([-0.2, 1.15, 1.88], [0.15, 0.7, 0.4], 58), s1: sh([-0.05, 1.05, 1.7], [0.15, 0.7, 0.4], 54), focus: [0.2, 0.8, 0.5], range: 3 },
+  { a: R.toot[0], b: T1 - 4, s0: sh([-0.45, 1.15, 1.88], [-0.15, 0.75, 0.0], 58), s1: sh([0.0, 1.05, 1.75], [0.0, 0.7, 0.1], 58), focus: [-0.1, 0.8, 0.0], range: 4 },
   // his hand goes down to the sick man's hand: from the right, the neighbour in profile
-  { a: T1 - 4, b: T_MID + 30, s0: sh([1.55, 0.95, 1.95], [0.1, 0.6, 0.5], 50), s1: sh([1.3, 0.9, 1.8], [0.05, 0.55, 0.52], 46), focus: [0.1, 0.5, 0.5], range: 2.5 },
+  { a: T1 - 4, b: T_MID + 30, s0: sh([1.55, 0.95, 1.95], [-0.05, 0.6, 0.68], 50), s1: sh([1.3, 0.9, 1.8], [-0.12, 0.55, 0.7], 46), focus: [0.1, 0.5, 0.5], range: 0.9 },
   // a long pull back to the doorway: wife and son watching
-  { a: T_MID + 30, b: T2 - 4, s0: sh([1.3, 0.9, 1.8], [0.05, 0.55, 0.52], 46), s1: sh([0.5, 1.3, 1.86], [-0.3, 0.9, -0.8], 58), focus: [-0.3, 1.0, -0.6], range: 6 },
+  { a: T_MID + 30, b: T2 - 4, s0: sh([0.75, 1.3, 1.88], [-0.3, 0.9, -0.8], 60), s1: sh([0.35, 1.25, 1.7], [-0.3, 0.95, -0.9], 52), focus: [-0.3, 1.0, -0.6], range: 6 },
   // "usi din Musalman ho gaya": the drop turns gold, the shaft widens; up to the hole
-  { a: T2 - 4, b: R.toot[1], s0: sh([1.15, 1.0, 0.3], [0.5, 0.6, -0.9], 36), s1: sh([0.8, 0.8, 0.2], [0.5, 2.3, -0.9], 56), focus: [0.5, 1.2, -0.9], range: 3 },
+  { a: T2 - 4, b: R.toot[1], s0: sh([1.15, 1.0, 0.3], [0.5, 0.6, -0.9], 36), s1: sh([0.8, 0.8, 0.2], [0.5, 2.3, -0.9], 56), focus: [0.5, 1.2, -0.9], range: 0.3 },
   // "Woh aadmi the…": he stands in the doorway of his room, from behind, in the morning light
   { a: R.naam[0], b: N1 - 4, s0: sh([-0.1, 1.35, 1.8], [-0.5, 1.3, -2.3], 56), s1: sh([-0.3, 1.4, 1.2], [-0.5, 1.3, -2.3], 52), focus: [-0.5, 1.2, -1.2], range: 5 },
   // the pot in gold light, nothing dripping now

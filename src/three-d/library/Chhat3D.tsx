@@ -538,12 +538,12 @@ export const Kamra: React.FC<{
           <meshBasicMaterial map={tex("mould", [1, 1], mouldTex)} transparent opacity={0.85 * Math.min(1, years * 1.4)} depthWrite={false} side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[hole[0], KAMRA.CEIL - 0.01, hole[2]]} rotation={[Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[0.085, 18]} />
-          <meshBasicMaterial color="#0a0603" side={THREE.DoubleSide} />
+          <circleGeometry args={[0.12, 20]} />
+          <meshBasicMaterial color={night > 0.5 ? "#0b1230" : "#1a1208"} side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[hole[0], KAMRA.CEIL - 0.008, hole[2]]} rotation={[Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.085, 0.15, 24]} />
-          <meshStandardMaterial color="#3a2c18" roughness={0.2} metalness={0.15} side={THREE.DoubleSide} />
+          <ringGeometry args={[0.12, 0.21, 24]} />
+          <meshStandardMaterial color="#2c2010" roughness={0.2} metalness={0.15} emissive="#4a3414" emissiveIntensity={0.5} side={THREE.DoubleSide} />
         </mesh>
         <pointLight position={[hole[0] + 0.2, 1.9, hole[2] + 0.5]} color="#ffd0a0" intensity={0.9 + 0.5 * night} distance={3.2} decay={2} />
         <mesh position={[hole[0], KAMRA.CEIL - 0.045, hole[2]]} scale={[1, 1.6, 1]}>
@@ -554,7 +554,7 @@ export const Kamra: React.FC<{
         {leak && (
           <mesh position={[hole[0], dropY - dropR * 0.4, hole[2]]} scale={[1, stretch, 1]}>
             <sphereGeometry args={[dropR, 12, 10]} />
-            <meshStandardMaterial color={glow > 0.01 ? "#ffd27a" : "#7a6a42"} roughness={0.1} metalness={0.15} transparent opacity={0.92} emissive="#ffb640" emissiveIntensity={glow * 0.9} />
+            <meshStandardMaterial color={glow > 0.01 ? "#ffd27a" : "#7a6a42"} roughness={0.1} metalness={0.15} transparent opacity={0.92} emissive="#ffb640" emissiveIntensity={0.35 + glow * 0.9} />
           </mesh>
         )}
         {/* a damp patch and running streaks on the wall under the window */}
@@ -635,7 +635,7 @@ export const Kamra: React.FC<{
         {glow > 0.01 && (
           <>
             <Shafts3D beams={[{ from: [hole[0], KAMRA.CEIL, hole[2]], to: [pot[0], 0.45, pot[2]], r: 0.3 }]} color="#ffd27a" opacity={0.1 * glow} />
-            <pointLight position={[hole[0], 1.9, hole[2]]} color="#ffd890" intensity={2.6 * glow} distance={4.0} decay={2} />
+            <pointLight position={[hole[0], 1.9, hole[2]]} color="#ffd890" intensity={1.9 * glow} distance={4.0} decay={2} />
           </>
         )}
         {/* rays through the window onto the floor (dawn / day) and drifting dust in them */}
@@ -838,6 +838,8 @@ export const Gali: React.FC<{
           <Cyl p={[0.06, 0.05, 0]} r={0.075} h={0.42} m={{ c: "#b8643a", r: 0.8 }} rot={[0, 0, Math.PI / 2 + 0.45]} seg={12} />
           <Cyl p={[-0.12, -0.02, 0]} r={0.082} h={0.08} m={{ c: "#8a4222", r: 0.8 }} rot={[0, 0, 0.35]} seg={12} />
         </group>
+        {/* his roof is in the neighbour's shade: a warm fill so the black patch, the spout and the stream read */}
+        <pointLight position={[GALI.ROOF_PATCH[0] - x0 - 0.7, GALI.ROOF_PATCH[1] + 1.2, GALI.ROOF_PATCH[2] + 0.9]} color="#fff0d0" intensity={7} distance={6} decay={2} />
         {roofLeak && (
           <>
             <Stream3D a={[GALI.PIPE[0] - x0 - 0.1, GALI.PIPE[1] - 0.05, GALI.PIPE[2]]} b={[GALI.ROOF_PATCH[0] - x0 - 0.05, GALI.ROOF_PATCH[1] + 0.1, GALI.ROOF_PATCH[2]]} t={t} r={0.02} n={16} color="#4a3a1e" />
@@ -848,7 +850,6 @@ export const Gali: React.FC<{
           </>
         )}
         {/* the dark stain down the wall under the spout */}
-        <Box p={[2.0, 2.95, -3.0]} s={[0.02, 0.8, 0.7]} m={{ c: "#4a3e28", r: 1 }} shadow={false} />
         {/* cloth line across the lane, clothes swaying; pigeons on the parapet */}
         <mesh position={[0, 3.2, -6.4]} rotation={[0, 0, 0.02]}>
           <boxGeometry args={[2.7, 0.012, 0.012]} />
