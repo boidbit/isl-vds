@@ -11,7 +11,7 @@ import React from "react";
 import { LINE, OUT } from "./kit";
 import { MusafirFront } from "./FrontFace";
 import { BASE_POSE, Musafir, type Look, type MusafirPose } from "./Musafir";
-import { SideBody } from "./MusafirSide";
+import { SideBody, TALL_LEG, TALL_NECK, TALL_TORSO } from "./MusafirSide";
 
 export type PuppetView = "side" | "front" | "back" | "top";
 export type ViewInfo = {
@@ -51,6 +51,7 @@ const zig = (x0: number, x1: number, y: number, n: number, h: number) =>
   `M ${x0} ${y} ` + Array.from({ length: n }, (_, i) => `L ${x0 + ((i + 0.5) * (x1 - x0)) / n} ${y - h} L ${x0 + ((i + 1) * (x1 - x0)) / n} ${y}`).join(" ");
 
 const BAND = 7; // degrees either side of a view change
+const TALL_EXTRA = 165 * TALL_LEG + 133 * TALL_TORSO + TALL_NECK;
 /**
  * Which drawing to use. camPos = camera position, at = feet, face = horizontal direction he faces,
  * screenDx = screen x of (at + face) minus screen x of at (which way he faces on screen), topAngle = screen angle of face.
@@ -237,7 +238,9 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const bw = c.build ?? 1;
   const k = p.kneel;
-  const hipY = -165 + k * 92;
+  const tall = clamp(c.tall ?? 0);
+  const neckN = TALL_NECK * tall; // extra neck between the shoulders and the head
+  const hipY = -165 * (1 + TALL_LEG * tall * (1 - k)) + k * 92;
   const hem = -14 + k * 4;
   const bob = -Math.abs(Math.sin(p.step)) * 6 * p.walk;
   const shift = Math.sin(p.step) * 3 * p.walk;
@@ -253,7 +256,7 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
   const HW = (74 + k * 14) * tw; // hem half width (kneeling: the knees, not a wide disc)
   const lean = clamp((p.lean + (c.stoop ?? 0)) / 60, -0.5, 1);
   const torsoK = 1 - 0.18 * Math.max(0, lean); // leaning forward shortens the torso seen from the front
-  const shY = hipY + (-298 - -165) * torsoK; // shoulder line
+  const shY = hipY + (-298 - -165) * torsoK * (1 + TALL_TORSO * tall); // shoulder line
   const nod = p.headTilt * 0.35 * towards;
   const farSide = turn > 0.35 ? 1 : turn < -0.35 ? -1 : 0; // screen side of the far arm in a 3/4 view
   // light from the screen right ("r") puts the shade on the screen left, and the other way round
@@ -430,18 +433,26 @@ const Upright: React.FC<{ p: MusafirPose; c: Look; towards: 1 | -1; turn: number
           <path d={`M ${-WW + 4} ${hipY + 1} Q 0 ${hipY + 5} ${WW - 4} ${hipY + 1} M ${-WW + 8} ${hipY + 8} Q 0 ${hipY + 11} ${WW - 8} ${hipY + 8}`} fill="none" stroke="#00000035" strokeWidth={2.5} />
           <ellipse cx={cxF + (towards > 0 ? 16 : -8)} cy={hipY + 4} rx={9} ry={8} fill={c.sash} {...st} strokeWidth={LINE * 0.8} />
           <path d={`M ${cxF + (towards > 0 ? 12 : -12)} ${hipY + 10} L ${cxF + (towards > 0 ? 6 : -18)} ${hipY + 50} L ${cxF + (towards > 0 ? 18 : -6)} ${hipY + 48} Z M ${cxF + (towards > 0 ? 20 : -4)} ${hipY + 10} L ${cxF + (towards > 0 ? 28 : 6)} ${hipY + 42} L ${cxF + (towards > 0 ? 34 : 12)} ${hipY + 38} Z`} fill={c.sash} {...st} strokeWidth={LINE * 0.8} />
+          {/* ---- a longer neck for adult proportions (tall), the collar line over its foot */}
+          {neckN > 0 && (
+            <g>
+              <path d={`M ${-17 + turn * 3} ${shY - 32 - neckN} L ${-19 + turn * 2} ${shY + 4} Q ${turn * 2} ${shY + 10} ${19 + turn * 2} ${shY + 4} L ${17 + turn * 3} ${shY - 32 - neckN} Z`} fill={c.skinShade} {...st} />
+              {towards < 0 && <path d={`M -7 ${shY - 24 - neckN} Q -5 ${shY - 10} -8 ${shY} M 7 ${shY - 24 - neckN} Q 5 ${shY - 10} 8 ${shY}`} fill="none" stroke="#00000030" strokeWidth={3} strokeLinecap="round" />}
+              <path d={`M ${-26 + turn * 2} ${shY + 2} Q ${turn * 2} ${shY + 14} ${26 + turn * 2} ${shY + 2}`} fill="none" stroke={OUT} strokeWidth={LINE * 0.8} strokeLinecap="round" />
+            </g>
+          )}
           {/* ---- head: front = the detailed front face (FrontFace), back = back of the head */}
           {towards > 0 ? (
             <MusafirFront
               x={turn * 6}
-              y={shY + 85 + nod}
+              y={shY + 85 + nod - neckN}
               s={0.4}
               headOnly
               look={c}
               pose={{ t: p.time, eyeOpen: p.eyeOpen, mouth: p.mouth, talk: p.talk ?? 0, brow: p.brow, lookX: clamp(turn * 0.6 + p.look * 0.2, -1, 1), lookY: clamp(p.headTilt / 40, -0.6, 0.6), turn: turn * 0.9, tilt: roll * 2 }}
             />
           ) : (
-            <g transform={`translate(${-turn * 4} ${shY - 45 + nod * 0.5})`}>
+            <g transform={`translate(${-turn * 4} ${shY - 45 + nod * 0.5 - neckN})`}>
               <BackHeadBig c={c} t={p.time} />
             </g>
           )}
@@ -533,7 +544,7 @@ export const MusafirAny: React.FC<{
   const c: Look = { ...DEF_LOOK, ...look };
   const p0: MusafirPose = { ...BASE_POSE, ...pose };
   const p = swing ? swingArms(p0) : p0;
-  const k = s / 370;
+  const k = s / (370 + TALL_EXTRA * clamp(c.tall ?? 0)); // a tall look keeps the same total height: the head gets relatively smaller
   const up = v.topMix < 0.999;
   const top = v.topMix > 0.001;
   const cel = light ? `url(#cel${light === "l" ? "R" : "L"})` : undefined;

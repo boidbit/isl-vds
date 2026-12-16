@@ -77,6 +77,7 @@ export type Look = typeof C & {
   brows?: number; // eyebrow thickness scale (1 = default)
   build?: number; // body width scale (0.85 thin .. 1.2 broad)
   height?: number; // body height scale (0.9 short .. 1.1 tall)
+  tall?: number; // 0..1 adult proportions for the front/back/side puppets: longer legs + torso and a visible neck, same total height (owner, 2026-12-16: "characters bone se lagte hai")
   age?: number; // 0..1 wrinkles (forehead, eyes)
   beardStyle?: "full" | "goatee" | "short" | "long" | "chinstrap" | "boxed"; // goatee = chin only, short = trimmed close, long = sufi point, chinstrap = thin strip on the jaw, boxed = square
   // ---- face variety (owner, 2026-12-08: "hazaron face type hain"): every new character gets his own mix (makeFace in looks/faces.ts)

@@ -9,6 +9,11 @@ import React from "react";
 import { LINE, OUT } from "./kit";
 import type { Look, MusafirPose } from "./Musafir";
 
+// adult proportions for looks with `tall` (owner, 2026-12-16): legs +20 %, torso +10 %, an 18 px neck, same total height
+export const TALL_LEG = 0.2;
+export const TALL_TORSO = 0.1;
+export const TALL_NECK = 18;
+
 const st = { stroke: OUT, strokeWidth: LINE, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 const sth = { stroke: OUT, strokeWidth: LINE + 1, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 const GOLD = "#d9b25a";
@@ -297,7 +302,9 @@ export const SideBody: React.FC<{ p: MusafirPose; c: Look; shadeBack: boolean; n
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const bw = c.build ?? 1;
   const k = p.kneel;
-  const hipY = -165 + k * 92;
+  const tall = Math.max(0, Math.min(1, c.tall ?? 0));
+  const neckN = TALL_NECK * tall;
+  const hipY = -165 * (1 + TALL_LEG * tall * (1 - k)) + k * 92;
   const hem = -14 + k * 4;
   const bob = -Math.abs(Math.sin(p.step)) * 6 * p.walk;
   const sway = Math.sin(p.step) * 10 * p.walk;
@@ -307,7 +314,7 @@ export const SideBody: React.FC<{ p: MusafirPose; c: Look; shadeBack: boolean; n
   const liftB = Math.max(0, -Math.cos(p.step)) * 9 * p.walk;
   const knee = k * 60; // kneeling pushes the cloth forward
   const lean = p.lean + (c.stoop ?? 0);
-  const shY = -133; // shoulder line, relative to the torso pivot at the hips
+  const shY = -133 * (1 + TALL_TORSO * tall); // shoulder line, relative to the torso pivot at the hips
   const sh = shadeBack ? -1 : 1; // which half carries the shade (-1 = back half)
   const skirt = `M -44 ${hipY + 6} C -56 ${hipY + 60} ${-72 + sway * 0.4} ${hem - 50} ${-80 + sway} ${hem} Q 0 ${hem + 10} ${82 + sway + knee} ${hem} C ${76 + sway * 0.4 + knee} ${hem - 50} 56 ${hipY + 60} 44 ${hipY + 6} Z`;
   const torso = "M -44 10 C -52 -40 -50 -100 -36 -124 Q 0 -138 34 -126 C 50 -108 52 -50 44 10 Z";
@@ -384,8 +391,9 @@ export const SideBody: React.FC<{ p: MusafirPose; c: Look; shadeBack: boolean; n
             <path d="M -44 -4 Q 0 0 44 -4 M -42 3 Q 0 6 42 3" fill="none" stroke="#00000035" strokeWidth={2.5} />
             <ellipse cx={40} cy={-2} rx={9} ry={8} fill={c.sash} {...st} strokeWidth={LINE * 0.8} />
             <path d="M 36 4 L 30 42 L 42 40 Z M 44 4 L 50 36 L 56 32 Z" fill={c.sash} {...st} strokeWidth={LINE * 0.8} />
-            {/* head */}
-            <g transform={`translate(10 ${shY - 50}) rotate(${p.headTilt}) scale(0.4)`}>
+            {/* head (a tall look: a longer neck under it) */}
+            {neckN > 0 && <path d={`M -6 ${shY - 30 - neckN} L -8 ${shY + 6} L 24 ${shY + 6} L 22 ${shY - 30 - neckN} Z`} fill={c.skinShade} {...st} />}
+            <g transform={`translate(10 ${shY - 50 - neckN}) rotate(${p.headTilt}) scale(0.4)`}>
               <ProfileHead c={c} p={p} uid={uid} shadeBack={shadeBack} />
             </g>
             {/* near arm */}
