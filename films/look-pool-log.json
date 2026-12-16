@@ -113,6 +113,78 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "pehelwan-jo-jaan-boojh-kar-haara",
+   "date": "2026-12-16",
+   "picks": [
+    {
+     "id": "mazdoor",
+     "palette": 0,
+     "seed": 8405,
+     "role": "lead"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 0,
+     "seed": 8402,
+     "role": "side"
+    },
+    {
+     "id": "ladka",
+     "palette": 1,
+     "seed": 8401,
+     "role": "side"
+    },
+    {
+     "id": "maa",
+     "palette": 1,
+     "seed": 8404,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 2,
+     "seed": 8403,
+     "role": "side"
+    },
+    {
+     "id": "naujawan",
+     "palette": 0,
+     "seed": 8406,
+     "role": "side"
+    },
+    {
+     "id": "pardesi",
+     "palette": 0,
+     "seed": 8407,
+     "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 0,
+     "seed": 8408,
+     "role": "side"
+    },
+    {
+     "id": "ladka",
+     "palette": 2,
+     "seed": 8409,
+     "role": "side"
+    },
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 8410,
+     "role": "side"
+    },
+    {
+     "id": "naujawan",
+     "palette": 1,
+     "seed": 8411,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
