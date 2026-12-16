@@ -174,7 +174,7 @@ const buildFolk = (): Folk[] => {
       if (Math.abs(gapA) < AKHAADA.GAP + 0.12) continue; // the stair
       const north = Math.abs(gapA - Math.PI / 2);
       if (i >= 2 && north < 0.38) continue; // the canopy
-      if (i === 0 && Math.abs(gapA - (Math.PI / 2 + 0.62)) < 0.22) continue; // the prize table's gap (front row)
+      if (i === 0 && gapA > 1.97 && gapA < 3.16) continue; // the prize table's gap and the 2D front row (seats 2.45..3.08)
       if (H(n, 41) < 0.06) continue; // a few empty places
       const rr = r + (H(n, 42) - 0.5) * 0.18;
       out.push({
@@ -191,56 +191,120 @@ const buildFolk = (): Folk[] => {
   }
   return out;
 };
+const BEARDS = ["#2a1c14", "#3a2a1e", "#6a6058", "#e8e4dc", "#4a3424"];
+const SHAWLS = ["#f2ead8", "#c9b48a", "#8a3a2a", "#3a5a7a", "#6a7a4a", "#b88a3a", "#5a3a5a"];
+const SASHES = ["#b5643c", "#7a2a2a", "#d9b25a", "#2a4a5a", "#4a3a2a"];
+/** The crowd on the tiers, instanced but dressed (owner, 2026-12-16: "baaki ke darshak itne basic kyo hai, unko bhi detailing do"):
+ *  neck, face (eyes, nose, beard), headwear by type (cap, wrapped turban, bare hair), shawl over the shoulders, sash, sleeves and hands. */
 const Crowd3D: React.FC<{ t: number; up: number; cheer: number }> = ({ t, up, cheer }) => {
   const folk = useMemo(buildFolk, []);
   const meshes = useMemo(() => {
-    const body = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.22, 1, 10), new THREE.MeshStandardMaterial({ roughness: 0.95 }), folk.length);
-    const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 12, 8), new THREE.MeshStandardMaterial({ roughness: 0.8 }), folk.length);
-    const cap = new THREE.InstancedMesh(new THREE.SphereGeometry(0.115, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ roughness: 0.9 }), folk.length);
-    const arm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.46, 6), new THREE.MeshStandardMaterial({ roughness: 0.95 }), folk.length * 2);
+    const n = folk.length;
+    const mk = (g: THREE.BufferGeometry, count = n, rough = 0.9) => new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: rough }), count);
+    const m = {
+      body: mk(new THREE.CylinderGeometry(0.12, 0.23, 1, 12), n, 0.95),
+      hem: mk(new THREE.CylinderGeometry(0.235, 0.24, 0.05, 12)),
+      sash: mk(new THREE.CylinderGeometry(0.165, 0.175, 0.06, 12)),
+      shawl: mk(new THREE.CylinderGeometry(0.1, 0.2, 0.2, 12)),
+      neck: mk(new THREE.CylinderGeometry(0.045, 0.05, 0.09, 8), n, 0.8),
+      head: mk(new THREE.SphereGeometry(0.1, 14, 10), n, 0.8),
+      cap: mk(new THREE.SphereGeometry(0.108, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2)),
+      wrap: mk(new THREE.TorusGeometry(0.095, 0.035, 8, 16)),
+      beard: mk(new THREE.SphereGeometry(0.065, 10, 8, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55)),
+      eye: mk(new THREE.SphereGeometry(0.014, 6, 5), n * 2, 0.4),
+      nose: mk(new THREE.SphereGeometry(0.018, 6, 5), n, 0.8),
+      arm: mk(new THREE.CylinderGeometry(0.038, 0.048, 0.44, 8), n * 2, 0.95),
+      hand: mk(new THREE.SphereGeometry(0.035, 8, 6), n * 2, 0.8),
+    };
+    const dark = new THREE.Color("#1a120c");
     folk.forEach((f, i) => {
-      body.setColorAt(i, f.robe);
-      head.setColorAt(i, f.skin);
-      cap.setColorAt(i, f.capOn ? f.cap : f.skin.clone().multiplyScalar(0.4));
-      arm.setColorAt(i * 2, f.robe);
-      arm.setColorAt(i * 2 + 1, f.robe);
+      const shawl = new THREE.Color(SHAWLS[Math.floor(H(i, 71) * SHAWLS.length)]);
+      const sash = new THREE.Color(SASHES[Math.floor(H(i, 72) * SASHES.length)]);
+      const beard = new THREE.Color(BEARDS[Math.floor(H(i, 73) * BEARDS.length)]);
+      m.body.setColorAt(i, f.robe);
+      m.hem.setColorAt(i, f.robe.clone().multiplyScalar(0.78));
+      m.sash.setColorAt(i, sash);
+      m.shawl.setColorAt(i, H(i, 74) < 0.55 ? shawl : f.robe.clone().multiplyScalar(0.88));
+      m.neck.setColorAt(i, f.skin.clone().multiplyScalar(0.86));
+      m.head.setColorAt(i, f.skin);
+      m.nose.setColorAt(i, f.skin.clone().multiplyScalar(0.82));
+      m.cap.setColorAt(i, f.capOn ? f.cap : beard.clone().multiplyScalar(0.7));
+      m.wrap.setColorAt(i, f.cap.clone().lerp(new THREE.Color("#ffffff"), 0.3));
+      m.beard.setColorAt(i, beard);
+      for (const k of [0, 1]) {
+        m.eye.setColorAt(i * 2 + k, dark);
+        m.arm.setColorAt(i * 2 + k, f.robe.clone().multiplyScalar(0.92));
+        m.hand.setColorAt(i * 2 + k, f.skin);
+      }
     });
-    for (const m of [body, head, cap, arm]) {
-      m.castShadow = true;
-      m.receiveShadow = true;
-      m.frustumCulled = false;
+    for (const x of Object.values(m)) {
+      x.castShadow = true;
+      x.receiveShadow = true;
+      x.frustumCulled = false;
     }
-    return { body, head, cap, arm };
+    return m;
   }, [folk]);
   const o = useMemo(() => new THREE.Object3D(), []);
+  const v = useMemo(() => new THREE.Vector3(), []);
+  const hide = useMemo(() => new THREE.Matrix4().makeScale(0, 0, 0), []);
   folk.forEach((f, i) => {
     const myUp = ss(H(i, 51) * 0.4, H(i, 51) * 0.4 + 0.6, up);
     const bob = cheer * Math.max(0, Math.sin(t * (7 + H(i, 52) * 4) + f.ph)) * 0.09;
     const sway = Math.sin(t * 0.9 + f.ph) * 0.03;
-    const bh = (0.55 + myUp * 0.55) * f.h;
-    const by = f.p[1] + bh / 2 + bob;
+    const bh = (0.58 + myUp * 0.6) * f.h;
+    const y0 = f.p[1] + bob;
     const rotY = Math.PI / 2 - f.a + Math.PI; // face the pit centre
-    o.position.set(f.p[0], by, f.p[2]);
-    o.rotation.set(0, rotY, sway);
-    o.scale.set(1, bh, 1);
-    o.updateMatrix();
-    meshes.body.setMatrixAt(i, o.matrix);
-    o.scale.set(1, 1, 1);
-    o.position.set(f.p[0], f.p[1] + bh + 0.1 + bob, f.p[2]);
-    o.updateMatrix();
-    meshes.head.setMatrixAt(i, o.matrix);
-    o.position.set(f.p[0], f.p[1] + bh + 0.14 + bob, f.p[2]);
-    o.updateMatrix();
-    meshes.cap.setMatrixAt(i, o.matrix);
-    // arms: down at the sides, thrown up on a cheer
-    const raise = cheer * ss(0.2, 0.9, H(i, 53)) * (0.7 + 0.3 * Math.sin(t * 6 + f.ph));
-    for (const sd of [-1, 1]) {
-      const ox = Math.cos(f.a + Math.PI / 2) * 0.17 * sd, oz = -Math.sin(f.a + Math.PI / 2) * 0.17 * sd;
-      const ang = raise * 2.6;
-      o.position.set(f.p[0] + ox, f.p[1] + bh * 0.8 - 0.2 * Math.cos(ang) + bob, f.p[2] + oz);
-      o.rotation.set(0, rotY, sd * ang * 0.85);
+    const fw: V3 = [-Math.cos(f.a), 0, Math.sin(f.a)]; // towards the pit
+    const sd: V3 = [Math.sin(f.a), 0, Math.cos(f.a)];
+    const at = (mesh: THREE.InstancedMesh, idx: number, x: number, y: number, z: number, sx = 1, sy = 1, sz = 1, rx = 0) => {
+      o.position.set(x, y, z);
+      o.rotation.set(rx, rotY, sway);
+      o.scale.set(sx, sy, sz);
       o.updateMatrix();
-      meshes.arm.setMatrixAt(i * 2 + (sd > 0 ? 1 : 0), o.matrix);
+      mesh.setMatrixAt(idx, o.matrix);
+    };
+    const [px, , pz] = f.p;
+    at(meshes.body, i, px, y0 + bh / 2, pz, 1, bh, 1);
+    at(meshes.hem, i, px, y0 + 0.03, pz);
+    at(meshes.sash, i, px, y0 + bh * 0.52, pz);
+    at(meshes.shawl, i, px, y0 + bh - 0.07, pz);
+    at(meshes.neck, i, px, y0 + bh + 0.03, pz);
+    const hy = y0 + bh + 0.15;
+    at(meshes.head, i, px, hy, pz, 1, 1.08, 1);
+    const kind = H(i, 75); // headwear: cap / wrapped turban / bare
+    if (kind < 0.45 && f.capOn) at(meshes.cap, i, px, hy + 0.035, pz);
+    else if (kind < 0.8 && f.capOn) {
+      at(meshes.cap, i, px, hy + 0.05, pz, 1.02, 1.1, 1.02);
+      o.position.set(px, hy + 0.045, pz);
+      o.rotation.set(Math.PI / 2, 0, 0);
+      o.scale.set(1.05, 1.05, 1.15);
+      o.updateMatrix();
+      meshes.wrap.setMatrixAt(i, o.matrix);
+    } else at(meshes.cap, i, px, hy + 0.025, pz, 0.98, 0.7, 0.98); // hair
+    if (!(kind >= 0.45 && kind < 0.8 && f.capOn)) meshes.wrap.setMatrixAt(i, hide);
+    // face, towards the pit
+    for (const k of [0, 1]) {
+      const s = k ? 1 : -1;
+      at(meshes.eye, i * 2 + k, px + fw[0] * 0.088 + sd[0] * 0.036 * s, hy + 0.018, pz + fw[2] * 0.088 + sd[2] * 0.036 * s);
+    }
+    at(meshes.nose, i, px + fw[0] * 0.1, hy - 0.01, pz + fw[2] * 0.1);
+    if (H(i, 76) < 0.55) at(meshes.beard, i, px + fw[0] * 0.045, hy - 0.035, pz + fw[2] * 0.045, 1.1, 1, 1.1);
+    else meshes.beard.setMatrixAt(i, hide);
+    // arms: down at the sides, thrown up on a cheer; a hand at the end of each sleeve
+    const raise = cheer * ss(0.2, 0.9, H(i, 53)) * (0.7 + 0.3 * Math.sin(t * 6 + f.ph));
+    for (const s of [-1, 1]) {
+      const ox = sd[0] * 0.19 * s, oz = sd[2] * 0.19 * s;
+      const ang = raise * 2.6;
+      o.position.set(px + ox, y0 + bh * 0.82 - 0.2 * Math.cos(ang), pz + oz);
+      o.rotation.set(0, rotY, s * ang * 0.85 + s * 0.08);
+      o.scale.set(1, 1, 1);
+      o.updateMatrix();
+      const j = i * 2 + (s > 0 ? 1 : 0);
+      meshes.arm.setMatrixAt(j, o.matrix);
+      v.set(0, -0.25, 0).applyMatrix4(o.matrix);
+      o.position.copy(v);
+      o.updateMatrix();
+      meshes.hand.setMatrixAt(j, o.matrix);
     }
   });
   for (const m of Object.values(meshes)) m.instanceMatrix.needsUpdate = true;

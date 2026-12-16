@@ -262,7 +262,7 @@ const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
   const s = so ?? shotAt(f).shot;
   const p = placeAt(f);
   const warm = p === "ghar" ? () => "sepia(0.18) saturate(0.95) brightness(1.02)" : ik(f, R.naam[0] + 10, R.naam[0] + 150) > 0.3 ? () => "sepia(0.1) saturate(1.05)" : undefined;
-  return <Puppets3D shot={s} actors={actorsAt(f)} filter={warm} />;
+  return <Puppets3D shot={s} actors={actorsAt(f).map((a) => ({ ...a, look: { ...a.look, tall: 1 } }))} filter={warm} />;
 };
 
 // ------------------------------------------------------------------ overlay
