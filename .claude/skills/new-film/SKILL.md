@@ -117,11 +117,23 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
   storytelling tag (`#StoryTime #AnimatedStory #LifeLessons`: reaches viewers who never search "Islamic") + `#Islam` + 1 name /
   story word + 1 rotating reminder tag, `#Shorts` LAST (the first 3 tags show above a YouTube title, so a prop like `#Cat`
   must not lead). Instagram's cap is 5 in total (a first comment counts too). Every film gets a different set.
-  **Trending is not baked into film.json** (it is stale by posting day): `site/trends.json` (Ramadan / Eid / Hajj windows,
-  Friday, hand-picked `hot`) is added by the videos page at copy time by the day. Per new film: WebSearch (standard)
-  "<theme> islamic shorts trending hashtags <month year>", ask the owner to type the tag in the app search, and put only a
-  tag that is really rising into `hot` (with `added` date); drop stale ones. Sources show tool-estimated volume, not
-  momentum: never invent post counts. Season dates end 2027-05: add the next windows by April 2027.
+  **TREND STEP, every film, BOTH channels (owner, 2026-12-16: "jab video banate ho trending topic bhi dalna hai, english aur
+  urdu/hindi dono; trending na mile to apni samajh se; Friday jaise 1 din wale nahi"):**
+  1. WebSearch (standard), 2 queries: English/global ("<theme> islamic shorts trending hashtags <month year>") and
+     Urdu/Hindi ("urdu islamic reels trending hashtags <month year>" for Pakistan / India), plus what the next ~4 weeks
+     bring (Rajab, Ramadan countdown, Eid, Hajj...). Tag tools only list volume, not momentum: never quote invented counts.
+  2. Pick 1-2 tags PER LANGUAGE that fit THIS story and last weeks (Urdu spells it `#Ramzan`, `#EidUlAdha`, `#BakraEid`).
+     Put them into `site/trends.json` → `hot` with `lang`, `label`, `why`, `source` (`search` + the URL, or `judgement` when
+     the search shows no real trend: then YOUR judgement decides, fine), `added`, `expires` (≤ 6 weeks). Drop expired ones.
+  3. `npm run hashtags -- <film-id> --write` composes the English sets and bakes today's trend tags into ALL 6 sets (YT / IG /
+     FB × en / ur): YouTube after the first 3 tags, Instagram / Facebook replace the last tag (IG stays 5). Idempotent. The
+     videos page adds anything newer at copy time (it skips tags the film already has).
+  4. No one-day tags (Friday...). An event tag for ONE event (Isra Mi'raj, Ashura, Mawlid) only if the story is about it;
+     never a tag that does not fit the video (YouTube counts it as misleading).
+  5. If a trend topic truly fits the story, say its plain words once in the title or first description line ("Ramadan se
+     pehle…"); never force it, never reveal the ending.
+  6. Tell the owner in the report: which trend tags, `search` or `judgement`. Season dates end 2027-05: add the next
+     windows to `trends.json` by April 2027.
 - English title/description: plain English a non-Muslim can follow (say "charity", not only "sadaqah"), the searchable noun
   ("Hadith", "Islamic story") in the first line, no ending revealed.
 - Urdu = Roman Urdu; English = natural English, same no-spoiler rules.

@@ -241,27 +241,26 @@ if (flt.acc !== "all" && !A(flt.acc)) flt.acc = "all";
 if (!["new", "old", "az"].includes(flt.sort)) flt.sort = "new";
 const saveFlt = () => { try { localStorage.setItem("flt", JSON.stringify({ st: flt.st, acc: flt.acc, sort: flt.sort })); } catch {} };
 const sel = {}; // film id -> account key picked on the card
-// ---- trend tags (site/trends.json): hot > season window > weekly, chosen by TODAY's date, added when you copy ----
+// ---- trend tags (site/trends.json): hot (per language) > season window, chosen by TODAY's date, added when you copy ----
 let TREND = null;
 let trendOn = true;
 try { trendOn = localStorage.getItem("trendOn") !== "0"; } catch {}
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const hashed = (t) => (String(t).startsWith("#") ? String(t) : "#" + t);
-function activeTrends() {
+function activeTrends(lang) {
   if (!TREND) return [];
   const t = todayStr(), out = [];
-  (TREND.hot || []).forEach((h) => out.push({ tag: hashed(h.tag || h), why: h.why || "trending" }));
-  (TREND.seasonal || []).filter((s) => t >= s.from && t <= s.to).forEach((s) => s.tags.forEach((tag) => out.push({ tag: hashed(tag), why: s.label })));
-  const w = TREND.weekly?.[new Date().getDay()];
-  if (w) w.tags.forEach((tag) => out.push({ tag: hashed(tag), why: w.label }));
-  return out;
+  (TREND.hot || []).filter((h) => [].concat(h.lang || ["en", "ur"]).includes(lang) && (!h.expires || t <= h.expires))
+    .forEach((h) => out.push({ tag: hashed(h.tag), why: h.label || "trend" }));
+  (TREND.seasonal || []).filter((w) => t >= w.from && t <= w.to).forEach((w) => (w[lang] || []).forEach((tag) => out.push({ tag: hashed(tag), why: w.label })));
+  return out; // multi-week tags only (owner, 2026-12-16: a Friday-type one-day tag is not worth it)
 }
 /** The tags to show and copy for one account: the film's own + today's trend tags (Instagram keeps its 5-tag cap). */
 function finalTags(base, a) {
   const own = (base || []).map(hashed);
   if (!trendOn) return { tags: own, hot: [], why: "" };
   const have = new Set(own.map((x) => x.toLowerCase()));
-  const add = activeTrends().filter((x) => !have.has(x.tag.toLowerCase())).slice(0, a.p === "youtube" ? 2 : 1);
+  const add = activeTrends(a.l).filter((x) => !have.has(x.tag.toLowerCase())).slice(0, a.p === "youtube" ? 2 : 1);
   if (!add.length) return { tags: own, hot: [], why: "" };
   const keep = a.p === "youtube" ? own : own.slice(0, Math.max(0, 5 - add.length));
   return { tags: [...keep, ...add.map((x) => x.tag)], hot: add.map((x) => x.tag), why: [...new Set(add.map((x) => x.why))].join(" + ") };
@@ -375,10 +374,10 @@ function renderBar() {
   const n = { all: base.length, todo: base.filter((f) => status(f) === "todo").length, done: base.filter((f) => status(f) === "done").length };
   $("#stSeg").innerHTML = [["all", "Sab"], ["todo", "⏳ Baaki"], ["done", "✓ Post ho gayi"]].map(([k, l]) => `<button data-fst="${k}" aria-pressed="${flt.st === k}">${l} ${n[k]}</button>`).join("");
   $("#sortSel").value = flt.sort;
-  const act = activeTrends();
-  $("#trendBox").hidden = !act.length;
+  const en = activeTrends("en"), ur = activeTrends("ur");
+  $("#trendBox").hidden = !(en.length || ur.length);
   $("#trendOn").checked = trendOn;
-  $("#trendTxt").textContent = act.length ? `🔥 Trend tags jodo: ${act.slice(0, 2).map((x) => x.tag).join(" ")} (${[...new Set(act.slice(0, 2).map((x) => x.why))].join(" + ")})` : "";
+  $("#trendTxt").textContent = `🔥 Trend tags jodo: English ${en.slice(0, 2).map((x) => x.tag).join(" ") || "-"} · Urdu ${ur.slice(0, 2).map((x) => x.tag).join(" ") || "-"}`;
   $("#reset").hidden = flt.st === "all" && flt.acc === "all" && !flt.q.trim() && flt.sort === "new";
 }
 function renderGrid() {

@@ -1,24 +1,48 @@
-// English hashtags for YouTube / Instagram / Facebook (owner, 2026-12-16: "bahut generic hashtag aate hain, global audience chahiye").
-//   npm run hashtags -- <film-id>            show the proposed sets next to the current ones
-//   npm run hashtags -- --all                the same for every film that has publish.en
-//   npm run hashtags -- <film-id|--all> --write   write them into film.json (publish.en, publish.instagram.en, publish.facebook.en)
-// Recipe (pool: scripts/hashtag-pool.json): the film's own story-specific tags + its source tag + one global storytelling tag
-// + broad #Islam + a rotating reminder tag, so two films never carry the same generic set. YouTube 7 (the first 3 show above the
-// title), Instagram 5 (its cap), Facebook 5. Trend tags (Ramadan, Eid, Friday, hot) are added by the videos page at copy time.
+// Hashtags for YouTube / Instagram / Facebook, English AND Urdu/Hindi (owner, 2026-12-16: "global audience + trending, har video mein").
+//   npm run hashtags -- <film-id|--all> [--lang en|ur|both] [--date YYYY-MM-DD] [--write]
+// en: composes the set from scripts/hashtag-pool.json (theme + source + global storytelling + #Islam + a rotating reminder tag,
+//     YouTube 7 with #Shorts last, Instagram 5, Facebook 5), then adds today's trend tags.
+// ur: keeps the film's own Urdu/Hindi tags and only adds today's trend tags (YouTube: after the first 3, max 12 tags;
+//     Instagram / Facebook: replaces the last tag, stays at 5).
+// Trend tags = site/trends.json (hot, hand-picked with an expiry; seasonal windows) active on --date (default today).
+// A set that already holds a trend tag is left alone, so running it twice changes nothing. Nothing is written without --write.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
 const pool = JSON.parse(readFileSync(join(root, "scripts", "hashtag-pool.json"), "utf8"));
-const args = process.argv.slice(2);
-const write = args.includes("--write");
-const ids = args.includes("--all")
+const trends = JSON.parse(readFileSync(join(root, "site", "trends.json"), "utf8"));
+const argv = process.argv.slice(2);
+const opt = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);
+const write = argv.includes("--write");
+const langs = opt("--lang", "both") === "both" ? ["en", "ur"] : [opt("--lang", "both")];
+const now = new Date();
+const date = opt("--date", `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`);
+const skip = new Set(["--lang", "--date"].filter((n) => argv.includes(n)).map((n) => argv[argv.indexOf(n) + 1]));
+const ids = argv.includes("--all")
   ? readdirSync(join(root, "films")).filter((d) => existsSync(join(root, "films", d, "film.json")))
-  : args.filter((a) => !a.startsWith("--"));
-if (!ids.length) { console.log("usage: npm run hashtags -- <film-id|--all> [--write]"); process.exit(1); }
+  : argv.filter((a) => !a.startsWith("--") && !skip.has(a));
+if (!ids.length) { console.log("usage: npm run hashtags -- <film-id|--all> [--lang en|ur|both] [--date YYYY-MM-DD] [--write]"); process.exit(1); }
 
-const STOP = new Set(pool.stop);
 const low = (t) => t.toLowerCase();
+const hashed = (t) => (t.startsWith("#") ? t : "#" + t);
+// trend tags active on `date` for a channel language: hot (hand-picked, with an expiry), then season windows
+function active(lang) {
+  const out = [];
+  for (const h of trends.hot || []) if ([].concat(h.lang || ["en", "ur"]).includes(lang) && (!h.expires || date <= h.expires)) out.push(hashed(h.tag));
+  for (const w of trends.seasonal || []) if (date >= w.from && date <= w.to) out.push(...(w[lang] || []).map(hashed));
+  return [...new Set(out)];
+}
+const ALLTREND = new Set([...(trends.hot || []).map((h) => low(hashed(h.tag))), ...(trends.seasonal || []).flatMap((w) => [...(w.en || []), ...(w.ur || [])].map((t) => low(hashed(t))))]);
+/** Add today's trend tags to one set. YouTube: after the first 3 (max 2 tags, ur capped at 12); Instagram / Facebook: replaces the last tag (stays 5). */
+function withTrend(tags, kind, lang) {
+  if (tags.some((t) => ALLTREND.has(low(t)))) return tags; // already has one: leave it
+  const add = active(lang).filter((t) => !tags.some((x) => low(x) === low(t)));
+  if (!add.length) return tags;
+  if (kind === "yt") { const out = [...tags]; out.splice(3, 0, ...add.slice(0, 2)); return out.slice(0, lang === "ur" ? 12 : 9); }
+  return [...tags.slice(0, 4), add[0]];
+}
+const STOP = new Set([...pool.stop, ...ALLTREND]); // baked trend tags are not story tags: strip them before re-composing
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rot = (list, id, salt) => list[hash(id + salt) % list.length];
 const SOURCE = /^#(sahih|bukhari|muslim$|tirmidhi|abudawud|nasai|ibnmajah|muwatta)/i;
@@ -54,23 +78,36 @@ function build(film) {
   };
 }
 
-let changed = 0;
+const KINDS = { yt: [], ig: ["instagram"], fb: ["facebook"] };
+const pathOf = (lang, kind) => (kind === "yt" ? ["publish", lang] : ["publish", KINDS[kind][0], lang]);
+const get = (film, lang, kind) => pathOf(lang, kind).reduce((o, k) => o?.[k], film)?.hashtags;
+let changed = 0, unchanged = 0;
 for (const id of ids) {
   const path = join(root, "films", id, "film.json");
   if (!existsSync(path)) { console.log(`✗ ${id}: not found`); continue; }
   const film = JSON.parse(readFileSync(path, "utf8"));
-  if (!film.publish?.en) continue;
-  const next = build(film);
-  const ig = film.publish.instagram?.en, fb = film.publish.facebook?.en;
-  console.log(`${id}\n  YT  ${film.publish.en.hashtags.join(" ")}\n   →  ${next.yt.join(" ")}${ig ? `\n  IG  ${ig.hashtags.join(" ")}\n   →  ${next.ig.join(" ")}` : ""}${fb ? `\n  FB  ${fb.hashtags.join(" ")}\n   →  ${next.fb.join(" ")}` : ""}`);
+  if (!film.publish) continue;
+  const jobs = [], lines = [];
+  for (const lang of langs) {
+    if (!film.publish[lang]) continue;
+    const base = lang === "en" ? build(film) : null; // ur keeps its own tags and only gets trend tags
+    for (const kind of ["yt", "ig", "fb"]) {
+      const old = get(film, lang, kind);
+      if (!old) continue;
+      const next = withTrend(base ? base[kind] : old, kind, lang);
+      if (next.join(" ") === old.join(" ")) continue;
+      jobs.push([pathOf(lang, kind), next]);
+      lines.push(`  ${lang.toUpperCase()} ${kind.toUpperCase()}  ${old.join(" ")}\n      →  ${next.join(" ")}`);
+    }
+  }
+  if (!jobs.length) { unchanged++; continue; }
+  console.log(`${id}\n${lines.join("\n")}`);
   if (write) {
     const raw = readFileSync(path, "utf8");
-    const jobs = [[["publish", "en"], next.yt], [["publish", "instagram", "en"], next.ig], [["publish", "facebook", "en"], next.fb]];
     // every "hashtags" array in document order = the order of a walk over the parsed object (keys keep insertion order)
     const paths = [];
     (function walk(o, p) { if (Array.isArray(o)) return o.forEach((x, i) => walk(x, [...p, i])); if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === "hashtags") paths.push([...p]); else walk(v, [...p, k]); } })(film, []);
-    const re = /"hashtags"\s*:\s*\[[^\]]*\]/g;
-    const hits = [...raw.matchAll(re)];
+    const hits = [...raw.matchAll(/"hashtags"\s*:\s*\[[^\]]*\]/g)];
     if (hits.length !== paths.length) { console.log(`✗ ${id}: ${hits.length} hashtag arrays in text, ${paths.length} in data: not written`); continue; }
     let out = raw, shift = 0;
     for (const [want, tags] of jobs) {
@@ -88,4 +125,4 @@ for (const id of ids) {
     changed++;
   }
 }
-if (write) console.log(`\nwritten: ${changed} film(s)`);
+console.log(`\n${write ? `written: ${changed}` : `would change: ${ids.length - unchanged}`} film(s), ${unchanged} already fine (date ${date}, ${langs.join("+")}, trend now: en ${active("en").join(" ") || "none"} | ur ${active("ur").join(" ") || "none"})`);

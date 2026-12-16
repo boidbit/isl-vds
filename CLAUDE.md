@@ -65,8 +65,10 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   rendered film in Urdu/English with title, description, hashtags (`film.json` → `publish`). **Page (owner, 2026-12-16):** each card shows the
   video with side buttons YT / IG / FB × Urdu / English (a tap loads that account's video + text); filters: search, Baaki / Post ho gayi,
   one account, sort; ⚙ Tools hides the new-video panel, ideas and the prompt; ticks stay in the browser (`localStorage`) for now.
-  **English hashtags (owner, 2026-12-16: "generic nahi chalega, global audience + trending"):** skill `new-film` 3b: `npm run hashtags`
-  composes them (theme + source + global storytelling + `#Islam`, `#Shorts` last); trend tags (season, Friday, hot) come from `site/trends.json` at copy time. Issues titled
+  **Hashtags + TRENDING on every film, English AND Urdu/Hindi (owner, 2026-12-16: "jab video banate ho trending topic bhi dalna hai;
+  na mile to apni samajh se; Friday jaise 1-din wale nahi"):** skill `new-film` 3b trend step: search both audiences, write the picks
+  (source `search` or `judgement`) into `site/trends.json`, then `npm run hashtags -- <id> --write` composes the English sets (theme +
+  source + global storytelling + `#Islam`, `#Shorts` last) and bakes the trend tags into all 6 sets; the page adds newer ones at copy time. Issues titled
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
