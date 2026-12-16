@@ -1,80 +1,42 @@
 BAD raat#0                72%  script: बीस साल! आप शिकायत क्यों नहीं करते?
-                         heard:  बीस साल आप शिकायत क्यों नहीं करते हैं? रसूल उल्लाह सल्लालाह।
+                         heard:  बीस साल। आप शिकायत क्यों नहीं करते हैं? रसूल। उल्लाह। सल्लालाह।
                          !! extra at end: 'हरसलउललहसलललह'
-BAD raat#1                58%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जिब्रील पड़ोसी की इतनी ताकीद करते रहे, कि मुझे लगा वो उसे वारिस बना देंगे।
-                         heard:  जिब्रील पढौसी की इतनी ताकीद करते रहे, कि मुझे लगा वो उसे वारिस बना देंगे। वो रोज चुपचाप मथका खाली करता, साल गुजरता।
+BAD raat#1                70%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जिब्रील पड़ोसी की इतनी ताकीद करते रहे, कि मुझे लगा वो उसे वारिस बना देंगे।
+                         heard:  जिब्रील पढौसी की इतनी ताकीद करते रहे, कि मुझे लगा वो से वारिस बना देंगे।
                          !! missing at start: 'रसलललहसललललहअलहवसललमनफरमय'
-                         !! extra at end: 'वरजचपचपमथकखलकरतसलगजरत'
-BAD saal#0                29%  script: वो रोज़ चुपचाप मटका ख़ाली करता… साल गुज़रते गए।
-                         heard:  फिर वो भीमार पड़ा पडोसी खाबर लेने आया.
-                         !! does not match the script (29%)
-BAD padosi#0              21%  script: फिर वो बीमार पड़ा। पड़ोसी ख़बर लेने आया।
-                         heard:  ये कितने साल से? बीस साल
-                         !! does not match the script (21%)
-BAD padosi#1              17%  script: ये… कितने साल से?
-                         heard:  और अपनी
-                         !! does not match the script (17%)
-BAD padosi#2               0%  script: बीस साल।
-                         heard:  
-                         !! does not match the script (0%)
-BAD padosi#3              55%  script: और आपने एक बार भी नहीं कहा?
-                         heard:  एक पर भी नहीं कहा, पढोसी का हक।
-                         !! missing at start: 'औरआपन'
-                         !! extra at end: 'पढसकहक'
-BAD padosi#4               0%  script: पड़ोसी का हक़ है।
-                         heard:  खे
-                         !! does not match the script (0%)
-OK  toot#0                94%  script: पड़ोसी वहीं रो पड़ा…
-                         heard:  पडोस ही वही रो पडा।
+OK  saal#0                96%  script: वो रोज़ चुपचाप मटका ख़ाली करता… साल गुज़रते गए।
+                         heard:  वो रोज चुपचाप मथका खाली करता, साल गुजरते गाए।
+OK  padosi#0              94%  script: फिर वो बीमार पड़ा। पड़ोसी ख़बर लेने आया।
+                         heard:  फिर वो भीमार पड़ा पडोसी खबर लेने आया।
+OK  padosi#1             100%  script: ये… कितने साल से?
+                         heard:  ये कितने साल से?
+OK  padosi#2              57%  script: बीस साल।
+                         heard:  भी साल।
+OK  padosi#3              93%  script: और आपने एक बार भी नहीं कहा?
+                         heard:  और आपने ईक बार भी नहीं कहा.
+OK  padosi#4             100%  script: पड़ोसी का हक़ है।
+                         heard:  पडोसी का हक है।
+OK  toot#0               100%  script: पड़ोसी वहीं रो पड़ा…
+                         heard:  पडोसी वहीं रोपडा
 OK  toot#1                98%  script: जिस दीन ने आपको ये बनाया… मुझे भी उसमें ले लीजिए।
                          heard:  जिस दीन ने आपको ये बनाया, मुझे भी उसमे ले लिए जिए।
 OK  toot#2               100%  script: और उसी दिन मुसलमान हो गया।
                          heard:  और उसी दिन मुसल्मान हो गया।
-BAD naam#0                62%  script: वो आदमी थे… हसन बसरी।
-                         heard:  वो आदमी थे।
-                         !! missing at end: 'हसनबसर'
-BAD naam#1                26%  script: और आप… अपने पड़ोसी को क्या देते हैं?
-                         heard:  हसन बस्री आप ही की एक साथी थे।
-                         !! extra at start: 'हसनबस'
-                         !! extra at end: 'हकएकसथथ'
-                         !! missing at end: 'अपनपडसककयदतह'
-                         !! does not match the script (26%)
-BAD outro-youtube#0       17%  script: ऐसी कहानियों के लिए सब्सक्राइब कीजिए।
-                         heard:  और आप अपने पढोसी को क्या देते हैं?
-                         !! extra at start: 'औरआपअपनपढ'
-                         !! extra at end: 'कयदतह'
-                         !! missing at end: 'हनयकलएसबसकरइबकजए'
-                         !! does not match the script (17%)
-BAD outro-instagram#0     43%  script: परेशान पड़ोसी वाले दोस्त को भेजिए।
-                         heard:  ऐसी कहानियों के लिए सब्स्क्राइब कीजिए परिशान पढोसी वाले दोस्ट
-                         !! extra at start: 'ऐसकहनयकलएसबसकरइबकजए'
-                         !! missing at end: 'तकभजए'
-                         !! does not match the script (43%)
+BAD naam#0                21%  script: वो आदमी थे… हसन बसरी।
+                         heard:  आपी की एक साथी थे।
+                         !! does not match the script (21%)
+OK  naam#1                94%  script: और आप… अपने पड़ोसी को क्या देते हैं?
+                         heard:  और आप अपने पढ़ोसी को क्या देते हैं?
+OK  outro-youtube#0      100%  script: ऐसी कहानियों के लिए सब्सक्राइब कीजिए।
+                         heard:  ऐसी कहानियों के लिए सब्स्क्राइब कीजिए।
+OK  outro-instagram#0     88%  script: परेशान पड़ोसी वाले दोस्त को भेजिए।
+                         heard:  परिशान पढोसी वाले दोस्त को भिजिये।
 OK  outro-facebook#0      78%  script: इसे अपने पड़ोसियों के साथ शेयर कीजिए।
                          heard:  इसे अपने पढोस्कियों के साज शेर कीजिये।
 
 salawat: script 1x, heard 0x
-RESULT: 23 problem(s):
+RESULT: 4 problem(s):
   raat#0: extra at end: 'हरसलउललहसलललह'
   raat#1: missing at start: 'रसलललहसललललहअलहवसललमनफरमय'
-  raat#1: extra at end: 'वरजचपचपमथकखलकरतसलगजरत'
-  saal#0: does not match the script (29%)
-  padosi#0: does not match the script (21%)
-  padosi#1: does not match the script (17%)
-  padosi#2: does not match the script (0%)
-  padosi#3: missing at start: 'औरआपन'
-  padosi#3: extra at end: 'पढसकहक'
-  padosi#4: does not match the script (0%)
-  naam#0: missing at end: 'हसनबसर'
-  naam#1: extra at start: 'हसनबस'
-  naam#1: extra at end: 'हकएकसथथ'
-  naam#1: missing at end: 'अपनपडसककयदतह'
-  naam#1: does not match the script (26%)
-  outro-youtube#0: extra at start: 'औरआपअपनपढ'
-  outro-youtube#0: extra at end: 'कयदतह'
-  outro-youtube#0: missing at end: 'हनयकलएसबसकरइबकजए'
-  outro-youtube#0: does not match the script (17%)
-  outro-instagram#0: extra at start: 'ऐसकहनयकलएसबसकरइबकजए'
-  outro-instagram#0: missing at end: 'तकभजए'
-  outro-instagram#0: does not match the script (43%)
+  naam#0: does not match the script (21%)
   salawat said 0x in the clips, script has it 1x (split over two clips or repeated?)
