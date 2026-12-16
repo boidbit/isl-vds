@@ -62,7 +62,10 @@ export const MORNING_PALE: Light = {
 /** 1 = night, 0 = day; `dawn` pulls toward the gold of sunrise */
 export const kamraLight = (night: number, dawn: number): Light => {
   const base = mixLight(MORNING_PALE, NIGHT_MOON, Math.max(0, Math.min(1, night)));
-  return mixLight(base, DAWN_GOLD, Math.max(0, Math.min(1, dawn)) * (1 - night * 0.5));
+  const L = mixLight(base, DAWN_GOLD, Math.max(0, Math.min(1, dawn)) * (1 - night * 0.5));
+  // indoors by day: the mud room is shaded, so less ambient and sun than the open lane (no washed-out frames)
+  const day = 1 - Math.max(0, Math.min(1, night));
+  return { ...L, ambI: L.ambI * (1 - 0.35 * day), sunI: L.sunI * (1 - 0.3 * day) };
 };
 
 // ------------------------------------------------------------------ textures
@@ -124,10 +127,10 @@ const earthTex = () =>
   });
 const reedTex = () =>
   canvasTex(256, 256, (c) => {
-    c.fillStyle = "#8a6a3a";
+    c.fillStyle = "#6a5230";
     c.fillRect(0, 0, 256, 256);
     for (let x = 0; x < 256; x += 5) {
-      c.fillStyle = `rgb(${120 + H(x, 1) * 40},${88 + H(x, 2) * 30},${44 + H(x, 3) * 16})`;
+      c.fillStyle = `rgb(${92 + H(x, 1) * 22},${70 + H(x, 2) * 16},${42 + H(x, 3) * 10})`;
       c.fillRect(x, 0, 4, 256);
     }
     c.fillStyle = "rgba(40,26,12,0.5)";
@@ -210,8 +213,8 @@ const stainTex = () =>
     for (let i = 0; i < 9; i++) {
       const x = 128 + (H(i, 1) - 0.5) * 70, y = 128 + (H(i, 2) - 0.5) * 70, r = 55 + H(i, 3) * 50;
       const g = c.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, "rgba(34,24,12,0.55)");
-      g.addColorStop(0.6, "rgba(50,36,18,0.28)");
+      g.addColorStop(0, "rgba(22,15,7,0.85)");
+      g.addColorStop(0.6, "rgba(40,28,13,0.5)");
       g.addColorStop(1, "rgba(60,44,24,0)");
       c.fillStyle = g;
       c.fillRect(0, 0, 256, 256);
@@ -391,8 +394,8 @@ export const Sleeper3D: React.FC<{ at: V3; yaw?: number; t: number; hand?: numbe
       <Box p={[0, 0.28, -0.12]} s={[0.46, 0.08, 0.12]} m={quilt} rot={[0.2, 0, 0]} />
       {/* his arm: lies on the quilt, the hand lifts a little (hand 0..1) toward the lane side */}
       <group position={[0.26, 0.33 + hand * 0.07, -0.18]} rotation={[0, -0.3 - hand * 0.5, -hand * 0.25]}>
-        <Cyl p={[0, 0, -0.11]} r={0.034} h={0.26} m={{ c: "#e8e0cc", r: 0.95 }} rot={[Math.PI / 2, 0, 0]} seg={10} />
-        <Cyl p={[0, 0, -0.24]} r={0.038} h={0.05} m={{ c: "#d8cfb4", r: 0.95 }} rot={[Math.PI / 2, 0, 0]} seg={10} />
+        <Cyl p={[0, 0, -0.11]} r={0.037} h={0.26} m={{ c: "#b99f72", r: 0.95 }} rot={[Math.PI / 2, 0, 0]} seg={10} />
+        <Cyl p={[0, 0, -0.245]} r={0.039} h={0.045} m={{ c: "#7a6644", r: 0.95 }} rot={[Math.PI / 2, 0, 0]} seg={10} />
         <Box p={[0, -0.004, -0.31]} s={[0.075, 0.03, 0.09]} m={skin} />
         {[-0.028, -0.009, 0.009, 0.028].map((x, i) => (
           <Cyl
@@ -551,7 +554,7 @@ export const Kamra: React.FC<{
         {leak && (
           <mesh position={[hole[0], dropY - dropR * 0.4, hole[2]]} scale={[1, stretch, 1]}>
             <sphereGeometry args={[dropR, 12, 10]} />
-            <meshStandardMaterial color={glow > 0.01 ? "#ffd27a" : "#7a6a42"} roughness={0.1} metalness={0.15} transparent opacity={0.92} emissive="#ffb640" emissiveIntensity={glow * 1.6} />
+            <meshStandardMaterial color={glow > 0.01 ? "#ffd27a" : "#7a6a42"} roughness={0.1} metalness={0.15} transparent opacity={0.92} emissive="#ffb640" emissiveIntensity={glow * 0.9} />
           </mesh>
         )}
         {/* a damp patch and running streaks on the wall under the window */}
@@ -625,11 +628,14 @@ export const Kamra: React.FC<{
         {/* the matka under the hole, and the sick man when it is the sickroom */}
         <Matka at={pot} t={t} fill={fill} ripples={leak} />
         {sleeper && <Sleeper3D at={KAMRA.BED} yaw={0} t={t} hand={sleeper.hand} cough={sleeper.cough} />}
+        {night > 0.3 && (
+          <Shafts3D beams={[{ from: [1.74, 1.7, -0.4], to: [0.2, 0.05, 0.3], r: 0.4 }]} color="#9ab4f0" opacity={0.07 * night * winOpen} />
+        )}
         {/* the golden moment: a shaft of light through the hole in the ceiling, the drop glows */}
         {glow > 0.01 && (
           <>
-            <Shafts3D beams={[{ from: [hole[0], KAMRA.CEIL, hole[2]], to: [pot[0], 0.45, pot[2]], r: 0.3 }]} color="#ffd27a" opacity={0.2 * glow} />
-            <pointLight position={[hole[0], 1.9, hole[2]]} color="#ffd890" intensity={5 * glow} distance={4.5} decay={2} />
+            <Shafts3D beams={[{ from: [hole[0], KAMRA.CEIL, hole[2]], to: [pot[0], 0.45, pot[2]], r: 0.3 }]} color="#ffd27a" opacity={0.1 * glow} />
+            <pointLight position={[hole[0], 1.9, hole[2]]} color="#ffd890" intensity={2.6 * glow} distance={4.0} decay={2} />
           </>
         )}
         {/* rays through the window onto the floor (dawn / day) and drifting dust in them */}
@@ -639,7 +645,7 @@ export const Kamra: React.FC<{
             { from: [1.74, 1.55, -0.15], to: [-0.2, 0.05, 0.4], r: 0.3 },
           ]}
           color={dawn > 0.1 ? "#ffd49a" : "#fff0d4"}
-          opacity={(0.05 + 0.04 * dawn) * (1 - night) * winOpen}
+          opacity={(0.035 + 0.025 * dawn) * (1 - night) * winOpen}
         />
         <Dust3D c={[0.3, 1.0, -0.2]} t={t} r={1.5} n={80} color={night > 0.5 ? "#9ab0e0" : "#ffe4b0"} size={0.012} />
       </group>
@@ -811,7 +817,7 @@ export const Gali: React.FC<{
         <Box p={[1.22, 1.98, -3.0]} s={[0.2, 0.1, 1.2]} m={darkWood} />
         <Box p={[1.28, 0.03, -3.0]} s={[0.3, 0.06, 0.9]} m={{ c: "#8a7a62", r: 1 }} />
         <Box p={[1.15, 2.7, 0.2]} s={[0.12, 0.34, 11]} m={wallR} />
-        <Box p={[3.0, 2.62, -3.0]} s={[1.8, 0.1, 3.4]} m={{ c: "#9a8260", r: 1 }} />
+        <Box p={[3.0, 2.6, -3.0]} s={[1.8, 0.06, 3.4]} m={wallM([2, 3], "#c8b08a")} />
         {/* the roof patch where the neighbour's dirty water lands, darker every year */}
         <mesh rotation={[-Math.PI / 2, 0, 0.3]} position={[GALI.ROOF_PATCH[0] - x0, GALI.ROOF_PATCH[1] + 0.07, GALI.ROOF_PATCH[2]]}>
           <circleGeometry args={[0.35 + 0.45 * years, 26]} />
@@ -829,13 +835,12 @@ export const Gali: React.FC<{
         ))}
         <Box p={[2.1, 3.3, -3.0]} s={[0.06, 0.24, 0.5]} m={{ c: "#4a3a2a", r: 0.8 }} />
         <group position={[GALI.PIPE[0] - x0, GALI.PIPE[1], GALI.PIPE[2]]}>
-          <Cyl p={[0.05, 0.06, 0]} r={0.05} h={0.3} m={{ c: "#b8643a", r: 0.8 }} rot={[0, 0, Math.PI / 2 + 0.5]} seg={10} />
-          <Cyl p={[-0.08, 0.0, 0]} r={0.052} h={0.1} m={{ c: "#9a4a2a", r: 0.8 }} rot={[0, 0, 0.3]} seg={10} />
+          <Cyl p={[0.06, 0.05, 0]} r={0.075} h={0.42} m={{ c: "#b8643a", r: 0.8 }} rot={[0, 0, Math.PI / 2 + 0.45]} seg={12} />
+          <Cyl p={[-0.12, -0.02, 0]} r={0.082} h={0.08} m={{ c: "#8a4222", r: 0.8 }} rot={[0, 0, 0.35]} seg={12} />
         </group>
-        <Box p={[2.55, 4.4, -3.0]} s={[0.05, 1.4, 0.18]} m={{ c: "#2a2216", r: 1 }} shadow={false} />
         {roofLeak && (
           <>
-            <Stream3D a={[GALI.PIPE[0] - x0 - 0.1, GALI.PIPE[1] - 0.05, GALI.PIPE[2]]} b={[GALI.ROOF_PATCH[0] - x0 - 0.05, GALI.ROOF_PATCH[1] + 0.1, GALI.ROOF_PATCH[2]]} t={t} r={0.011} n={14} />
+            <Stream3D a={[GALI.PIPE[0] - x0 - 0.1, GALI.PIPE[1] - 0.05, GALI.PIPE[2]]} b={[GALI.ROOF_PATCH[0] - x0 - 0.05, GALI.ROOF_PATCH[1] + 0.1, GALI.ROOF_PATCH[2]]} t={t} r={0.02} n={16} color="#4a3a1e" />
             <mesh position={[GALI.ROOF_PATCH[0] - x0 - 0.05, GALI.ROOF_PATCH[1] + 0.09, GALI.ROOF_PATCH[2]]} rotation={[-Math.PI / 2, 0, 0]}>
               <ringGeometry args={[0.04 + ((t * 2) % 1) * 0.13, 0.046 + ((t * 2) % 1) * 0.13, 24]} />
               <meshBasicMaterial color="#c8c090" transparent opacity={0.5 * (1 - ((t * 2) % 1))} depthWrite={false} />
@@ -843,7 +848,7 @@ export const Gali: React.FC<{
           </>
         )}
         {/* the dark stain down the wall under the spout */}
-        <Box p={[2.0, 3.0, -2.5]} s={[0.02, 0.9, 0.12]} m={{ c: "#3a3220", r: 1 }} shadow={false} />
+        <Box p={[2.0, 2.95, -3.0]} s={[0.02, 0.8, 0.7]} m={{ c: "#4a3e28", r: 1 }} shadow={false} />
         {/* cloth line across the lane, clothes swaying; pigeons on the parapet */}
         <mesh position={[0, 3.2, -6.4]} rotation={[0, 0, 0.02]}>
           <boxGeometry args={[2.7, 0.012, 0.012]} />
