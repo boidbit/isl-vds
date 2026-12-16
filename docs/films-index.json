@@ -67,6 +67,21 @@
    }
   },
   {
+   "slug": "aadha-seb",
+   "title": "Aadha Seb, Poori Zindagi",
+   "first_line": "Aadha Seb, Poori Zindagi",
+   "refs": [
+    "Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376)",
+    "Tirmidhi 614"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/zealous-bohr-4ah2jo"
+   ],
+   "release": null
+  },
+  {
    "slug": "baadal-aur-baagh-ka-raaz",
    "title": "Baadal Aur Baagh Ka Raaz",
    "first_line": "Baadal Aur Baagh Ka Raaz (owner's script)",
@@ -1722,7 +1737,8 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
-    "claude/pehelwan-junaid"
+    "claude/pehelwan-junaid",
+    "claude/zealous-bohr-4ah2jo"
    ],
    "release": null
   },
