@@ -520,7 +520,7 @@ export const OwnerHouse: React.FC<{ t: number; lit: number; dawn?: number }> = (
     for (let i = 0; i < 9; i++) p.push(Cy(0.09, 0.09, 0.5, hx - 4 + i * 1, 3.1, hz + 2.55, wood, { rx: Math.PI / 2, seg: 6 }));
     // verandah platform (raised) + posts + beam
     p.push(B(8.4, 0.42, 1.9, hx, 0.21, hz + 3.0, "#a88a5e", { j: 0.14 }));
-    for (const dx of [-3.6, -1.2, 1.2, 3.6]) p.push(Cy(0.09, 0.11, 2.45, hx + dx, 1.62, hz + 3.75, wood, { seg: 6 }));
+    for (const dx of [-3.6, 3.6]) p.push(Cy(0.09, 0.11, 2.45, hx + dx, 1.62, hz + 3.75, wood, { seg: 6 }));
     p.push(B(8.2, 0.24, 0.26, hx, 2.9, hz + 3.75, "#4a2e1a", { j: 0.12 }));
     p.push(B(8.4, 0.2, 2.1, hx, 3.0, hz + 3.0, "#8a6a48", { j: 0.12 }));
     // door (carved panels + studs + lintel)

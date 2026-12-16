@@ -22,6 +22,7 @@ import { CameraRig, moveShot, PostFX, Blob, World3D, type Shot, type V3 } from "
 import { Birds } from "../../three-d/library/Baagh3D";
 import { Apple3D, FarHills, Hujra, Leaves, Orchard, OwnerHouse, RoadSide, SEB, SebGround, SebLights, SebSky, StoneWall } from "../../three-d/library/Orchard3D";
 import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
+import { MusafirAny, SIDE_VIEW } from "../MusafirViews";
 import type { Look, MusafirPose } from "../Musafir";
 import { MusafirFront, type FrontPose } from "../FrontFace";
 import { poolLook } from "../library/LookPool";
@@ -102,6 +103,12 @@ type Plan = {
   face?: FaceSpec;
   macro?: MacroSpec;
   tone?: string;
+  fgBlur?: boolean;
+  /** a big 2D side-view close-up (3D cut-outs drift at 1.5 m: place the card by hand) */
+  /** foreground cut-outs placed by hand (over-the-shoulder), drawn dark + soft */
+  fg?: { actor: Puppet3DActor; s: number; x: number; y: number; view: "back" | "side"; flip?: boolean }[];
+  profile?: { actor: Puppet3DActor; s: number; x: number; y: number; flip: boolean };
+  fx?: { kind: "glint" | "whisper" | "motes"; a: number };
   apple?: { at: V3; rot: number } | null;
   birds?: boolean;
 };
@@ -248,6 +255,47 @@ const runner = (f: number, x: number, z: number, dir: V3): Puppet3DActor => ({
   holdF: holdApple(true),
 });
 
+/** s1 C: profile close-up, he lifts the apple to his mouth and bites. */
+const thabitBite = (f: number): Puppet3DActor => {
+  const lift = ik(f, K.BITE_CU + 2, 134);
+  const chew = f > 141 ? 0.25 + 0.4 * Math.abs(Math.sin(f / 2.2)) : 0;
+  return {
+    key: "thabit",
+    at: SEB.SPOT,
+    face: [1, 0, 0.1],
+    h: H_T,
+    look: THABIT,
+    pose: { ...base(f, 5), lean: lerp(10, 3, lift), headTilt: lerp(8, -3, lift) + (f >= 134 && f < 140 ? 7 : 0), armF: [lerp(30, 68, lift), lerp(40, 128, lift)], armB: [-6, 12], brow: -0.25, mouth: f >= 133 && f < 140 ? "open" : "neutral", talk: chew, look: 0.1 } as Partial<MusafirPose>,
+    hero: true,
+    light: "l",
+    holdF: holdApple(f >= 138),
+  };
+};
+/** s1 E: low 3/4 shock, the apple stopped half-way. */
+const thabitShock = (f: number): Puppet3DActor => ({
+  key: "thabit",
+  at: SEB.SPOT,
+  face: [0.35, 0, 1],
+  h: H_T,
+  look: THABIT,
+  pose: { ...base(f, 5), lean: -2, headTilt: -4, armF: [46, 84], armB: [-6, 12], brow: 0.8, mouth: "open", eyeOpen: 1, look: 0 } as Partial<MusafirPose>,
+  hero: true,
+  light: "l",
+  holdF: holdApple(true),
+});
+/** s2 A: he stands with the bitten apple, head down; the camera orbits round him. */
+const thabitMourn = (f: number): Puppet3DActor => ({
+  key: "thabit",
+  at: SEB.SPOT,
+  face: [0, 0, 1],
+  h: H_T,
+  look: THABIT,
+  pose: { ...base(f, 5), lean: 5 + 1.5 * sn(f, 9), headTilt: 12, armF: [28, 50], armB: [-6, 10], brow: -0.9, mouth: "sad", look: 0.4, sweat: 0.4 } as Partial<MusafirPose>,
+  hero: true,
+  light: "l",
+  holdF: holdApple(true),
+});
+
 const orchardBack = (f: number, u: number, extra: Partial<Plan> = {}): Plan => ({
   kind: "face",
   u,
@@ -258,31 +306,35 @@ const orchardBack = (f: number, u: number, extra: Partial<Plan> = {}): Plan => (
   ...extra,
 });
 
-const planAt = (f: number): Plan => {
+const planAt = (f: number, tk = 0, tkD = 0): Plan => {
   // ---------------------------------------------------------------- s1: the apple
   if (f < K.FALL - 9) {
-    return orchardBack(f, 0.01, { face: { who: "thabit", a: 0, b: 63, s0: 1.7, push: 0.3, y: 1650, light: "r", pose: { brow: -0.55, lookX: 0.05, lookY: -0.85, mouth: "neutral", talk: f > 36 && f < 46 ? 0.25 : 0, tilt: -3, turn: -0.05, eyeOpen: 0.82 } }, tone: TONE.gold });
+    const k = ik(f, 0, 63);
+    const s = moveShot(f, 0, 63, sh([3.2, 1.2, 2.2], [0.3, 2.1, -3.2], 40), sh([1.4, 1.3, 2.7], [0.2, 2.1, -3.2], 40));
+    return orchardBack(f, 0.01, { shot: drift(f, s, 0.02), face: { who: "thabit", a: 0, b: 63, s0: 1.7, push: 0.3, y: 1650, light: "r", pose: { brow: -0.55, lookX: lerp(-0.5, -0.05, k), lookY: -0.85, mouth: "neutral", talk: f > 36 && f < 46 ? 0.25 : 0, tilt: lerp(-7, -2, k), turn: lerp(-0.6, -0.05, k), eyeOpen: 0.82 } }, tone: TONE.gold });
   }
   if (f < K.BITE_CU) {
     const s = moveShot(f, 63, K.BITE_CU, sh([3.6, 0.55, 1.6], [0.5, 2.3, -2.4], 46), sh([2.6, 0.9, 0.5], [0.5, 1.2, -2.3], 42));
     return { kind: "world", u: 0.012, shot: drift(f, s, 0.02), focus: [0.5, 1.4, -2.2], range: 3.4, actors: [thabitWall(f)], apple: appleDrop(f), tone: TONE.gold };
   }
   if (f < K.MACRO) {
-    const bite = f >= 138;
-    const k = ik(f, K.BITE_CU, 134);
-    return orchardBack(f, 0.02, {
-      face: { who: "thabit", a: K.BITE_CU, b: K.MACRO, s0: 1.75, push: 0.25, y: 1640, held: bite ? "bite" : "whole", light: "r", pose: { hands: "hold", handsUp: lerp(0.15, 1, k), holdW: 74, brow: -0.2, lookX: 0, lookY: 0.55, mouth: bite ? "neutral" : f > 126 ? "open" : "neutral", talk: bite ? 0.18 + 0.2 * Math.abs(Math.sin(f / 2.3)) : f > 126 ? 0.5 : 0, tilt: 2, eyeOpen: f > 138 && f < 142 ? 0.2 : 0.9 } },
-      tone: TONE.gold,
-    });
+    const s = moveShot(f, K.BITE_CU, K.MACRO, sh([0.9, 1.45, 1.9], [0.4, 1.68, -1.7], 38), sh([0.55, 1.5, 0.9], [0.4, 1.68, -1.7], 35));
+    return { kind: "world", u: 0.02, shot: drift(f, s, 0.012), focus: [0.4, 1.6, -1.7], range: 1.6, actors: [thabitBite(f)], tone: TONE.gold, bloom: 0.5 };
   }
   if (f < K.SHOCK) return orchardBack(f, 0.03, { kind: "macro", macro: { mode: "bite", a: K.MACRO, b: K.SHOCK }, tone: TONE.gold });
   if (f < K.REACT) {
-    return orchardBack(f, 0.04, { face: { who: "thabit", a: K.SHOCK, b: K.REACT, s0: 1.8, push: 0.2, y: 1650, held: "bite", light: "r", pose: { hands: "hold", handsUp: 0.55, holdW: 74, brow: -0.9, wide: 0.55, lookX: 0, lookY: 0.7, mouth: "neutral", tilt: 0, eyeOpen: 1 } }, tone: TONE.gold });
+    const s = moveShot(f, K.SHOCK, K.REACT, sh([2.1, 0.55, 0.4], [0.4, 1.45, -1.7], 40), sh([1.5, 0.7, 0.0], [0.4, 1.55, -1.7], 36));
+    return { kind: "world", u: 0.04, shot: drift(f, s, 0.012), focus: [0.4, 1.5, -1.7], range: 1.6, actors: [thabitShock(f)], tone: TONE.gold, bloom: 0.5 };
   }
   // ---------------------------------------------------------------- s2: the saying, the run
   if (f < K.BROWN) {
     const k = ck(f, K.REACT, K.BROWN);
-    return orchardBack(f, lerp(0.04, 0.1, k), { shot: drift(f, sh([-1.4, 1.2, 2.8], [3.4, 1.8, -3.4], 40), 0.02), face: { who: "thabit", a: K.REACT, b: K.BROWN, s0: 1.8, push: 0.25, y: 1650, held: "bite", light: "r", pose: { hands: "hold", handsUp: 0.5, holdW: 74, brow: -0.95, wide: 0.2, lookX: 0.5 * sn(f, 14), lookY: 0.5, mouth: "sad", tilt: -2 * sn(f, 19), eyeOpen: 0.95, turn: 0.1 * sn(f, 23) } }, tone: lerp(0, 1, k) > 0.5 ? TONE.dusk : TONE.gold });
+    const e = io(k);
+    const a = lerp(1.85, 0.3, e);
+    const r = lerp(2.7, 1.9, e);
+    const c: V3 = [0.4, 1.3, -1.7];
+    const s = sh([c[0] + r * Math.sin(a), lerp(1.15, 1.5, e), c[2] + r * Math.cos(a)], [c[0], lerp(1.3, 1.45, e), c[2]], lerp(42, 34, e));
+    return { kind: "world", u: lerp(0.04, 0.1, k), shot: drift(f, s, 0.01), focus: c, range: 2.2, actors: [thabitMourn(f)], tone: k > 0.5 ? TONE.dusk : TONE.gold, bloom: 0.5 };
   }
   if (f < K.RUN) return orchardBack(f, lerp(0.1, 0.18, ck(f, K.BROWN, K.RUN)), { kind: "macro", macro: { mode: "brown", a: K.BROWN, b: K.RUN }, tone: TONE.dusk });
   if (f < K.RUN2) {
@@ -302,13 +354,13 @@ const planAt = (f: number): Plan => {
   }
   // ---------------------------------------------------------------- s3: the owner's yard at dusk
   const HZ = SEB.HOUSE[2];
-  const owner = (f2: number, stand = 0): Puppet3DActor => ({
+  const owner = (f2: number, stand = 0, tk2 = 0): Puppet3DActor => ({
     key: "owner",
     at: stand > 0 ? [lerp(SEB.OWNER_SEAT[0], 73.6, stand), lerp(0.84, 0.42, stand), lerp(SEB.OWNER_SEAT[2], HZ + 3.3, stand)] : SEB.OWNER_SEAT,
     face: [0.25, 0, 1],
     h: H_O,
     look: OWNER,
-    pose: { ...base(f2, 9), kneel: 0.92 * (1 - stand), lean: 3 * (1 - stand), headTilt: 4, armF: [24, 40], armB: [16, 34], brow: 0.0, mouth: "neutral", talk: 0, look: 0.2 } as Partial<MusafirPose>,
+    pose: { ...base(f2, 9), kneel: 0.92 * (1 - stand), lean: 3 * (1 - stand), headTilt: 4, armF: [24, 40], armB: [16, 34], brow: 0.0, mouth: "neutral", talk: tk2, look: 0.2 } as Partial<MusafirPose>,
     light: "r",
   });
   if (f < K.OWNER_CU) {
@@ -319,24 +371,28 @@ const planAt = (f: number): Plan => {
     return { kind: "world", u: 1.0, shot: drift(f, s, 0.02), focus: [75, 1.3, -2], range: 6, actors: [th, owner(f)], lit: 1, tone: TONE.dusk };
   }
   if (f < K.DOOR) {
-    return { kind: "face", u: 1.0, shot: drift(f, sh([74.0, 1.45, -4.6], [73.0, 1.4, -6.5], 40), 0.02), focus: [74, 1.4, -4.6], range: 0.3, actors: empty, lit: 1, face: { who: "owner", a: K.OWNER_CU, b: K.DOOR, s0: 1.7, push: 0.2, y: 1640, light: "l", pose: { brow: 0.1, lookX: 0.15, lookY: 0.05, mouth: "neutral", tilt: 2, turn: 0.05 } }, tone: TONE.dusk };
+    const s = moveShot(f, K.OWNER_CU, K.DOOR, sh([76.6, 1.15, -4.3], [73.4, 1.58, -6.4], 36), sh([75.3, 1.2, -3.8], [73.3, 1.6, -6.4], 34));
+    return { kind: "world", u: 1.0, shot: drift(f, s, 0.015), focus: [73.2, 1.15, -6.5], range: 1.6, actors: [owner(f, 0, tk)], lit: 1, tone: TONE.dusk, bloom: 0.5 };
   }
   if (f < K.THINK) {
-    const s = moveShot(f, K.DOOR, K.THINK, sh([76.2, 1.5, -0.6], [73.2, 1.5, -6.9], 40), sh([74.9, 1.38, -3.3], [73.1, 1.4, -6.9], 36));
-    return { kind: "world", u: 1.0, shot: drift(f, s, 0.012), focus: [73.2, 1.2, -6.5], range: 3.2, actors: [owner(f)], lit: 1, tone: TONE.dusk, bloom: 0.6 };
+    const s = moveShot(f, K.DOOR, K.THINK, sh([76.4, 2.7, -3.0], [73.6, 2.3, -6.9], 40), sh([75.2, 1.3, -3.8], [73.2, 1.4, -6.5], 36));
+    return { kind: "world", u: 1.0, shot: drift(f, s, 0.012), focus: [73.2, 1.2, -6.5], range: 3.2, actors: [owner(f, 0, tk)], lit: 1, tone: TONE.dusk, bloom: 0.6 };
   }
   if (f < K.YES) {
-    return { kind: "face", u: 1.0, shot: drift(f, sh([75.2, 1.4, -2.6], [74.4, 1.4, -5.8], 40), 0.02), focus: [75.2, 1.4, -2.6], range: 0.3, actors: empty, lit: 1, face: { who: "thabit", a: K.THINK, b: K.YES, s0: 1.75, push: 0.2, y: 1640, held: "bite", light: "r", pose: { hands: "hold", handsUp: 0.35, holdW: 74, brow: -0.5, lookX: 0.1, lookY: 0.7, mouth: "neutral", tilt: 2, eyeOpen: f > 655 && f < 660 ? 0.15 : 0.9 } }, tone: TONE.dusk };
+    const s = moveShot(f, K.THINK, K.YES, sh([75.2, 1.45, -1.0], [74.9, 1.45, -3.6], 38), sh([75.0, 1.5, -1.6], [74.8, 1.45, -3.6], 35));
+    const th: Puppet3DActor = { key: "thabit", at: [75.0, 0, -3.6], face: [-1, 0, 0.06], h: H_T, look: THABIT, pose: { ...base(f, 5), lean: 3, headTilt: 16, armF: [66, 70], armB: [-6, 10], brow: -0.45, mouth: "neutral", look: 0.4 } as Partial<MusafirPose>, hero: true, light: "r", holdF: holdApple(true) };
+    return { kind: "world", u: 1.0, shot: drift(f, s, 0.01), focus: [75, 1.4, -3.6], range: 1.6, actors: [th], lit: 1, tone: TONE.dusk, bloom: 0.5 };
   }
   if (f < K.TAKE) {
     const k = ck(f, K.YES, K.TAKE);
-    return { kind: "face", u: 1.0, shot: drift(f, sh([75.2, 1.4, -2.6], [74.4, 1.4, -5.8], 40), 0.02), focus: [75.2, 1.4, -2.6], range: 0.3, actors: empty, lit: 1, face: { who: "thabit", a: K.YES, b: K.TAKE, s0: 1.75, push: 0.25, y: 1640, held: "bite", light: "r", pose: { hands: "hold", handsUp: 0.35, holdW: 74, brow: lerp(-0.1, 0.35, k), lookX: 0, lookY: 0.05, mouth: "neutral", tilt: 0, eyeOpen: 0.95 } }, tone: TONE.dusk };
+    const s = moveShot(f, K.YES, K.TAKE, sh([76.2, 1.45, -2.4], [74.2, 1.4, -5.8], 40), sh([75.0, 1.4, -2.8], [74.4, 1.4, -5.8], 38));
+    return { kind: "face", u: 1.0, shot: drift(f, s, 0.01), focus: [75.2, 1.4, -2.6], range: 0.3, actors: empty, lit: 1, face: { who: "thabit", a: K.YES, b: K.TAKE, s0: 1.75, push: 0.25, y: 1640, held: "bite", light: "r", pose: { hands: "hold", handsUp: 0.35, holdW: 74, brow: lerp(-0.1, 0.35, k), lookX: 0, lookY: 0.05, mouth: "neutral", tilt: 2 + 2.5 * Math.sin((f - K.YES) / 5) * (1 - k), turn: lerp(-0.5, -0.05, ik(f, K.YES, K.TAKE)), eyeOpen: 0.95 } }, tone: TONE.dusk };
   }
   if (f < K.EXT) {
     const k = ck(f, K.TAKE, K.EXT);
     const s = moveShot(f, K.TAKE, K.EXT, sh([79.6, 1.5, -0.2], [74.0, 1.2, -5.4], 44), sh([77.7, 1.4, -1.0], [74.0, 1.2, -5.4], 42));
     const reach = ik(f, K.TAKE + 10, K.TAKE + 30);
-    const th: Puppet3DActor = { key: "thabit", at: [74.3, 0.42, -4.5], face: [0, 0, -1], h: H_T, look: THABIT, pose: { ...base(f, 5), lean: 3, headTilt: 3, armF: [lerp(58, 80, reach), 14], armB: [-6, 10], brow: 0.2, mouth: "neutral" } as Partial<MusafirPose>, hero: true, light: "l", holdF: reach < 0.9 ? holdApple(true) : undefined };
+    const th: Puppet3DActor = { key: "thabit", at: [74.3, 0, -4.5], face: [0, 0, -1], h: H_T, look: THABIT, pose: { ...base(f, 5), lean: 3, headTilt: 3, armF: [lerp(58, 80, reach), 14], armB: [-6, 10], brow: 0.2, mouth: "neutral" } as Partial<MusafirPose>, hero: true, light: "l", holdF: reach < 0.9 ? holdApple(true) : undefined };
     const ow: Puppet3DActor = { ...owner(f), at: [73.6, 0.84, -6.3], face: [0.1, 0, 1], pose: { ...owner(f).pose, armF: [lerp(24, 84, reach), 20], brow: 0.15 } };
     return { kind: "world", u: 1.0, shot: drift(f, s, 0.015), focus: [74, 1.2, -5.4], range: 5, actors: [th, ow], lit: 1, tone: TONE.dusk };
   }
@@ -355,36 +411,49 @@ const planAt = (f: number): Plan => {
     return { kind: "face", u: 0.4, shot: drift(f, sh([hx, 1.35, 1.4], [hx, 1.3, hz - 1.7], 40), 0.01), focus: [hx, 1.35, hz + 1.4], range: 0.3, actors: empty, face: { who: "thabit", a: K.WIDE, b: K.CURT, s0: 1.8, push: 0.3, y: 1650, light: "l", pose: { brow: 0.85, wide: 0.9, lookX: 0.1, lookY: -0.05, mouth: "open", talk: 0.12, tilt: 0, eyeOpen: 1 } }, tone: TONE.lamp, bloom: 0.5 };
   }
   const part = ik(f, K.CURT + 3, K.OTS + 8) * 0.95;
-  const bride = (f2: number, step = 0, talk = 0): Puppet3DActor => ({ key: "dulhan", at: [hx + 0.05, 0, hz - 1.55 + step], face: [0, 0, 1], h: H_D, look: DULHAN, pose: { ...base(f2, 13), lean: 0, headTilt: 1, armF: [6, 12], armB: [-4, 10], brow: 0.15, mouth: talk > 0.05 ? "open" : "neutral", talk, look: 0 } as Partial<MusafirPose>, light: "l" });
+  const bride = (f2: number, step = 0, talk = 0, over: Partial<MusafirPose> = {}): Puppet3DActor => ({ key: "dulhan", at: [hx + 0.05, 0, hz - 1.55 + step], face: [0, 0, 1], h: H_D, look: DULHAN, pose: { ...base(f2, 13), lean: 0, headTilt: 1, armF: [6, 12], armB: [-4, 10], brow: 0.15, mouth: talk > 0.05 ? "open" : "neutral", talk, look: 0, ...over } as Partial<MusafirPose>, light: "l" });
   if (f < K.OTS) {
     const s = moveShot(f, K.CURT, K.OTS, sh([hx + 0.05, 1.3, 1.0], [hx, 1.35, hz - 1.7], 38), sh([hx + 0.05, 1.3, 0.2], [hx, 1.35, hz - 1.7], 34));
     return { kind: "world", u: 0.4, shot: drift(f, s, 0.008), focus: [hx, 1.3, hz - 1.7], range: 3, actors: f > K.OTS - 8 ? [bride(f)] : empty, part, tone: TONE.lamp, bloom: 0.6 };
   }
   // ---------------------------------------------------------------- s5: the bride's own words
-  const thSeat = (f2: number, up = 0): Puppet3DActor => ({ key: "thabit", at: [hx - 0.45, 0, hz + 0.8], face: [0.1, 0, -1], h: H_T, look: THABIT, pose: { ...base(f2, 5), kneel: 0.92 * (1 - up), lean: 2, headTilt: 2, armF: [lerp(14, 36, up), lerp(60, 120, up)], armB: [8, lerp(56, 20, up)], brow: 0.25, mouth: "neutral" } as Partial<MusafirPose>, hero: true, light: "r" });
+  const thSeat = (f2: number, up = 0): Puppet3DActor => ({ key: "thabit", at: [hx - 0.4, 0, hz + 0.25], face: [0.1, 0, -1], h: H_T, look: THABIT, pose: { ...base(f2, 5), kneel: 0.92 * (1 - up), lean: 2, headTilt: 2, armF: [lerp(14, 36, up), lerp(60, 120, up)], armB: [8, lerp(56, 20, up)], brow: 0.25, mouth: "neutral" } as Partial<MusafirPose>, hero: true, light: "r" });
   const back = { u: 0.4, part: 0.95, tone: TONE.lamp, bloom: 0.55 };
   if (f < K.HER_CU) {
-    const s = moveShot(f, K.OTS, K.HER_CU, sh([hx + 0.7, 1.28, 2.3], [hx, 1.25, hz - 1.5], 38), sh([hx + 0.35, 1.34, 1.5], [hx, 1.3, hz - 1.5], 34));
-    return { kind: "world", ...back, shot: drift(f, s, 0.008), focus: [hx, 1.3, hz - 1.5], range: 2.4, actors: [thSeat(f), bride(f, 0, 0)] };
+    // over Thabit's shoulder (he is big and dark in front), her in the doorway, slow push
+    const s = moveShot(f, K.OTS, K.HER_CU, sh([hx - 0.2, 1.36, hz + 1.62], [hx + 0.1, 1.4, hz - 1.55], 36), sh([hx - 0.1, 1.38, hz + 1.4], [hx + 0.08, 1.42, hz - 1.55], 32));
+    const grow = ik(f, K.OTS, K.HER_CU);
+    return { kind: "world", ...back, shot: drift(f, s, 0.008), focus: [hx, 1.3, hz - 1.5], range: 2.4, actors: [bride(f, 0, tkD)], fg: [{ actor: thSeat(f), s: lerp(2250, 2420, grow), x: lerp(250, 215, grow) + 8 * sn(f, 40), y: lerp(2780, 2830, grow), view: "back" }] };
   }
   if (f < K.EYES) {
-    return { kind: "face", ...back, shot: drift(f, sh([hx - 0.4, 1.3, 0.8], [hx - 2.4, 1.0, hz - 1.2], 40), 0.01), focus: [hx - 0.4, 1.3, 0.8], range: 0.3, actors: empty, face: { who: "dulhan", a: K.HER_CU, b: K.EYES, s0: 1.7, push: 0.18, y: 1650, light: "l", pose: { brow: 0.1, lookX: -0.1, lookY: 0, mouth: "smile", tilt: 1, turn: -0.04, eyeOpen: 1 } } };
+    // 3/4 medium from her right, she says "langdi hoon"
+    const s = moveShot(f, K.HER_CU, K.EYES, sh([hx + 1.9, 1.4, hz + 0.3], [hx, 1.4, hz - 1.55], 34), sh([hx + 1.25, 1.4, hz - 0.1], [hx, 1.4, hz - 1.55], 30));
+    return { kind: "world", ...back, shot: drift(f, s, 0.008), focus: [hx, 1.4, hz - 1.55], range: 1.8, actors: [bride(f, 0, tkD)] };
   }
   if (f < K.EAR) {
-    return { kind: "face", ...back, shot: drift(f, sh([hx - 0.4, 1.3, 0.8], [hx - 2.4, 1.0, hz - 1.2], 40), 0.01), focus: [hx - 0.4, 1.3, 0.8], range: 0.3, actors: empty, face: { who: "dulhan", a: K.EYES, b: K.EAR, s0: 2.5, push: 0.25, y: 2100, light: "l", extra: "glint", pose: { brow: 0.05, lookX: lerp(-0.1, 0.85, ik(f, K.EYES + 14, K.EYES + 30)), lookY: lerp(0, 0.5, ik(f, K.EYES + 14, K.EYES + 30)), mouth: "neutral", tilt: 0, eyeOpen: lerp(1, 0.38, ik(f, K.EYES + 16, K.EYES + 34)) } } };
+    // profile close-up: she lowers her gaze, a gold glint where she looks ("haram se andhi")
+    const lowk = ik(f, K.EYES + 14, K.EYES + 38);
+    const s = moveShot(f, K.EYES, K.EAR, sh([hx + 1.55, 1.45, hz - 0.75], [hx, 1.42, hz - 1.55], 30), sh([hx + 1.3, 1.46, hz - 0.95], [hx, 1.42, hz - 1.55], 26));
+    const over: Partial<MusafirPose> = { headTilt: lerp(1, 16, lowk), eyeOpen: Math.min(blink(f, 13), lerp(1, 0.38, lowk)), brow: 0.05 };
+    const sway = 22 * sn(f, 31);
+    return { kind: "world", ...back, shot: drift(f, s, 0.006), focus: [hx, 1.42, hz - 1.55], range: 1.0, actors: empty, profile: { actor: bride(f, 0, tkD, over), s: lerp(3100, 3500, ik(f, K.EYES, K.EAR)), x: VW / 2 + 280 + sway, y: lerp(3780, 3980, ik(f, K.EYES, K.EAR)), flip: true }, fx: { kind: "glint", a: K.EYES } };
   }
   if (f < K.LIPS) {
-    return { kind: "face", ...back, shot: drift(f, sh([hx - 0.4, 1.3, 0.8], [hx - 2.4, 1.0, hz - 1.2], 40), 0.01), focus: [hx - 0.4, 1.3, 0.8], range: 0.3, actors: empty, face: { who: "dulhan", a: K.EAR, b: K.LIPS, s0: 2.1, push: 0.25, y: 1900, light: "l", extra: "whisper", pose: { brow: 0.05, lookX: -0.1, lookY: 0.05, mouth: "neutral", tilt: 2, turn: lerp(0.05, 0.45, ik(f, K.EAR + 10, K.EAR + 30)), eyeOpen: 0.9 } } };
+    // her ear: the room's whisper never reaches it (3/4 turned away, arcs fade before the ear)
+    const s = moveShot(f, K.EAR, K.LIPS, sh([hx + 1.6, 1.35, hz + 0.4], [hx - 1.5, 1.1, hz - 1.2], 40), sh([hx + 1.1, 1.35, hz + 0.9], [hx - 1.5, 1.1, hz - 1.2], 40));
+    return { kind: "face", ...back, shot: drift(f, s, 0.01), focus: [hx - 0.4, 1.3, 0.8], range: 0.3, actors: empty, face: { who: "dulhan", a: K.EAR, b: K.LIPS, s0: 2.1, push: 0.25, y: 1900, light: "l", extra: "whisper", pose: { brow: 0.05, lookX: -0.1, lookY: 0.05, mouth: "neutral", tilt: 2, turn: lerp(0.3, 0.78, ik(f, K.EAR + 6, K.EAR + 30)), eyeOpen: 0.9 } } };
   }
   if (f < K.FEET) {
     return { kind: "face", ...back, shot: drift(f, sh([hx - 0.4, 1.3, 0.8], [hx - 2.4, 1.0, hz - 1.2], 40), 0.01), focus: [hx - 0.4, 1.3, 0.8], range: 0.3, actors: empty, face: { who: "dulhan", a: K.LIPS, b: K.FEET, s0: 3.0, push: 0.25, y: 2250, light: "l", extra: "motes", pose: { brow: 0.1, lookX: 0, lookY: 0.05, mouth: "smile", tilt: 0, eyeOpen: 0.9 } } };
   }
   if (f < K.DAWN) {
-    // low at her feet on the doorway line; a small step towards the lamp; then up into a wide of both
-    const k = ck(f, K.FEET, K.DAWN);
-    const s = moveShot(f, K.FEET + 26, K.DAWN - 6, sh([hx + 0.15, 0.22, 0.5], [hx, 0.25, hz - 1.5], 38), sh([hx + 1.3, 1.25, 2.4], [hx - 0.1, 1.05, hz - 0.4], 44));
-    const step = ik(f, K.FEET + 14, K.FEET + 34) * 0.22;
-    return { kind: "world", ...back, shot: drift(f, s, 0.006), focus: [hx, 0.6, hz - 1.4], range: 3.5, actors: [thSeat(f, ik(f, K.FEET + 44, K.FEET + 70)), bride(f, step, 0)] };
+    // low at her feet on the doorway line, then she turns and walks out through the curtain: we see her back
+    const ang = Math.PI * ik(f, K.FEET + 24, K.FEET + 42);
+    const go = ik(f, K.FEET + 50, K.DAWN - 4);
+    const b0 = bride(f, -0.75 * go, 0);
+    const br: Puppet3DActor = { ...b0, face: [Math.sin(ang), 0, Math.cos(ang)], pose: { ...b0.pose, walk: go > 0.02 && go < 0.98 ? 1 : 0, step: f / 6 } };
+    const s = moveShot(f, K.FEET + 26, K.DAWN - 6, sh([hx + 0.15, 0.22, 0.5], [hx, 0.25, hz - 1.5], 38), sh([hx + 0.5, 1.3, hz + 0.9], [hx, 1.15, hz - 1.9], 42));
+    return { kind: "world", ...back, shot: drift(f, s, 0.006), focus: [hx, 0.6, hz - 1.4], range: 3.5, actors: [br] };
   }
   // ---------------------------------------------------------------- s6: dawn over the house
   if (f < K.DAWN2) {
@@ -398,7 +467,8 @@ const planAt = (f: number): Plan => {
     return { kind: "world", u: lerp(0.74, 0.84, k), shot: drift(f, s, 0.01), focus: [75, 2.4, -8], range: 40, actors: empty, lit: lerp(0.55, 0.25, k), tone: TONE.dawn, bloom: 0.5, birds: true };
   }
   // ---------------------------------------------------------------- s7: the question
-  return { kind: "face", u: 0.84, shot: drift(f, sh([75.2, 1.5, 3.6], [75, 1.7, -7], 34), 0.01), focus: [75.2, 1.5, 3.6], range: 0.3, actors: empty, lit: 0.2, face: { who: "thabit", a: K.END_FACE, b: B("s7-sawal"), s0: 1.7, push: 0.2, y: 1650, held: "bite", light: "r", pose: { hands: "hold", handsUp: 1, holdW: 74, brow: 0.3, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, eyeOpen: 0.95 } }, tone: TONE.dawn };
+  const s7 = moveShot(f, K.END_FACE, B("s7-sawal"), sh([78.4, 1.55, 3.4], [75, 1.7, -7], 36), sh([75.4, 1.5, 3.6], [75, 1.7, -7], 34));
+  return { kind: "face", u: 0.84, shot: drift(f, s7, 0.01), focus: [75.2, 1.5, 3.6], range: 0.3, actors: empty, lit: 0.2, face: { who: "thabit", a: K.END_FACE, b: B("s7-sawal"), s0: 1.7, push: 0.2, y: 1650, held: "bite", light: "r", pose: { hands: "hold", handsUp: 1, holdW: 74, brow: 0.3, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, turn: lerp(-0.45, 0, ik(f, K.END_FACE, K.END_FACE + 45)), eyeOpen: 0.95 } }, tone: TONE.dawn };
 };
 
 // ------------------------------------------------------------------ 3D world
@@ -519,12 +589,45 @@ const Macro: React.FC<{ f: number; spec: MacroSpec }> = ({ f, spec }) => {
 };
 
 const Picture: React.FC<{ f: number; ctx?: SceneCtx }> = ({ f, ctx }) => {
-  const p = planAt(f);
+  const tk = ctx ? ctx.talk("narrator") : 0;
+  const tkD = ctx ? ctx.talk("dulhan") : 0;
+  const p = planAt(f, tk, tkD);
   const filt = p.tone;
   if (p.kind === "macro" && p.macro) return <Macro f={f} spec={p.macro} />;
   if (p.kind === "face" && p.face) return <FaceCU f={f} spec={p.face} tone={filt} ctx={ctx} />;
+  if (p.profile) {
+    const a = p.profile.actor;
+    return (
+      <>
+        <g transform={`translate(${p.profile.x} ${p.profile.y})`} style={filt ? { filter: filt } : undefined}>
+          <MusafirAny s={p.profile.s} v={{ ...SIDE_VIEW, flip: p.profile.flip }} look={a.look} pose={a.pose} light={a.light} noShadow />
+        </g>
+        {p.fx && (
+          <svg width={VW} height={VH} style={{ position: "absolute", left: 0, top: 0 }}>
+            {p.fx.kind === "glint" && <GlintLayer f={f} a={p.fx.a} />}
+          </svg>
+        )}
+      </>
+    );
+  }
   if (!p.actors.length) return null;
-  return <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => filt} />;
+  return (
+    <>
+      <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => filt} />
+      {p.fg?.map((c) => (
+        <g key={c.actor.key} transform={`translate(${c.x} ${c.y})`} style={{ filter: `${filt ?? ""} blur(3px) brightness(0.55)` }}>
+          <MusafirAny s={c.s} v={{ ...SIDE_VIEW, view: c.view, next: c.view, flip: c.flip ?? false }} look={c.actor.look} pose={c.actor.pose} light={c.actor.light} noShadow />
+        </g>
+      ))}
+      {p.fx && (
+        <svg width={VW} height={VH} style={{ position: "absolute", left: 0, top: 0 }}>
+          {p.fx.kind === "glint" && <GlintLayer f={f} a={p.fx.a} />}
+          {p.fx.kind === "whisper" && <WhisperLayer f={f} a={p.fx.a} />}
+          {p.fx.kind === "motes" && <MotesLayer f={f} a={p.fx.a} />}
+        </svg>
+      )}
+    </>
+  );
 };
 
 // ------------------------------------------------------------------ overlay: hook, cuts, end card
