@@ -11,6 +11,7 @@ on:
       chunks: { description: "Machines (max 20)", default: "20" }
       w: { description: "Width in px (height = 16:9 portrait)", default: "720" }
       samples: { description: "Cycles samples", default: "20" }
+      list: { description: "Optional Blender frame list (e.g. 1,61,thumb) instead of all frames (look checks)", default: "" }
 
 permissions:
   contents: write
@@ -26,10 +27,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
+        env:
+          LIST: ${{ inputs.list }}
         run: |
           N=$(grep -oP '^FRAMES\s*=\s*\K[0-9]+' "blender/anim/${{ inputs.film }}.py")
           C=${{ inputs.chunks }}; [ "$C" -gt 20 ] && C=20
-          echo "matrix=$(python3 -c "import json;n=$N;c=$C;s=-(-n//c);print(json.dumps([f'{a}-{min(n,a+s-1)}' for a in range(1,n+1,s)]))")" >> "$GITHUB_OUTPUT"
+          if [ -n "$LIST" ]; then
+            echo "matrix=$(python3 -c "import json,os;l=[x.strip() for x in os.environ['LIST'].split(',') if x.strip()];c=min($C,len(l));print(json.dumps(['L:'+','.join(l[i::c]) for i in range(c)]))")" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrix=$(python3 -c "import json;n=$N;c=$C;s=-(-n//c);print(json.dumps([f'{a}-{min(n,a+s-1)}' for a in range(1,n+1,s)]))")" >> "$GITHUB_OUTPUT"
+          fi
+      # Films that re-use a hybrid-3D film's camera (blender/anim/<film>.cams.ts): export the per-frame camera once.
+      - if: hashFiles(format('blender/anim/{0}.cams.ts', inputs.film)) != ''
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - if: hashFiles(format('blender/anim/{0}.cams.ts', inputs.film)) != ''
+        run: |
+          npm ci
+          mkdir -p cams
+          npx tsx "blender/anim/${{ inputs.film }}.cams.ts" "cams/${{ inputs.film }}.cams.json"
+      - if: hashFiles(format('blender/anim/{0}.cams.ts', inputs.film)) != ''
+        uses: actions/upload-artifact@v4
+        with: { name: "cams-${{ inputs.film }}", path: cams/, retention-days: 3 }
 
   render:
     needs: plan
@@ -46,6 +65,9 @@ jobs:
         with: { path: "~/${{ env.BLENDER }}", key: "${{ env.BLENDER }}" }
       - if: steps.cache.outputs.cache-hit != 'true'
         run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
+      - if: hashFiles(format('blender/anim/{0}.cams.ts', inputs.film)) != ''
+        uses: actions/download-artifact@v4
+        with: { name: "cams-${{ inputs.film }}", path: blender/anim/ }
       - name: Render frames ${{ matrix.range }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 ffmpeg >/dev/null || true
@@ -54,7 +76,7 @@ jobs:
           for p in frames/*.png; do ffmpeg -loglevel error -y -i "$p" -q:v 3 "jpg/$(basename "$p" .png).jpg"; done
           ls jpg | wc -l
       - uses: actions/upload-artifact@v4
-        with: { name: "anim-${{ inputs.film }}-${{ matrix.range }}", path: jpg/, retention-days: 3 }
+        with: { name: "anim-${{ inputs.film }}-${{ strategy.job-index }}", path: jpg/, retention-days: 3 }
 
   pack:
     needs: render
@@ -68,6 +90,9 @@ jobs:
         run: curl -sL https://download.blender.org/release/Blender4.2/${BLENDER}.tar.xz | tar xJ -C ~
       - uses: actions/download-artifact@v4
         with: { pattern: "anim-${{ inputs.film }}-*", path: dl, merge-multiple: true }
+      - if: hashFiles(format('blender/anim/{0}.cams.ts', inputs.film)) != ''
+        uses: actions/download-artifact@v4
+        with: { name: "cams-${{ inputs.film }}", path: blender/anim/ }
       - name: Pack frames, upload to the release anim-<film>, commit anchors
         env:
           GH_TOKEN: ${{ github.token }}
@@ -79,6 +104,7 @@ jobs:
           (cd dl && tar cf ../frames.tar *.jpg)
           gh release view "anim-$FILM" >/dev/null 2>&1 || gh release create "anim-$FILM" --title "Blender world: $FILM" --notes "Animated Blender frames for film $FILM (blender/anim/$FILM.py). Used by render-film.yml." --target "$GITHUB_SHA"
           gh release upload "anim-$FILM" frames.tar --clobber
+          [ -f "blender/anim/$FILM.cams.json" ] && gh release upload "anim-$FILM" "blender/anim/$FILM.cams.json" --clobber || true
           mkdir -p "public/anim/$FILM"
           ~/${BLENDER}/blender -b -P "blender/anim/$FILM.py" -- --anchors "public/anim/$FILM/anchors.json" --frames "1-$N" 2>&1 | grep -E "ANCHORS|Error|Traceback"
           git config user.name "github-actions[bot]"
