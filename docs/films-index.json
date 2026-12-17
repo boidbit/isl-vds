@@ -1,5 +1,5 @@
 {
- "generated_from": "76 branches + releases",
+ "generated_from": "77 branches + releases",
  "films": [
   {
    "slug": "aabid-ki-kasam",
@@ -52,6 +52,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -69,7 +70,7 @@
    ],
    "release": {
     "date": "2026-11-30",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -88,12 +89,13 @@
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
    "release": {
     "date": "2026-12-16",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -108,11 +110,12 @@
    "archived_on_main": false,
    "branches": [
     "claude/fervent-pasteur-i33tx3",
-    "claude/youthful-clarke-gy25gv"
+    "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv"
    ],
    "release": {
     "date": "2026-12-17",
-    "assets": 10
+    "assets": 12
    }
   },
   {
@@ -126,7 +129,8 @@
    "archived_on_main": false,
    "branches": [
     "claude/fervent-pasteur-i33tx3",
-    "claude/youthful-clarke-gy25gv"
+    "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv"
    ],
    "release": null
   },
@@ -151,6 +155,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49457439728",
     "sfx/49781535437"
@@ -185,6 +190,7 @@
     "claude/sharp-hypatia-g8lrmj",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -196,7 +202,7 @@
    ],
    "release": {
     "date": "2026-12-13",
-    "assets": 21
+    "assets": 23
    }
   },
   {
@@ -255,6 +261,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -272,7 +279,7 @@
    ],
    "release": {
     "date": "2026-11-27",
-    "assets": 9
+    "assets": 11
    }
   },
   {
@@ -295,6 +302,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "sample/charwaha-sketch",
@@ -352,6 +360,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -369,7 +378,7 @@
    ],
    "release": {
     "date": "2026-11-30",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -398,6 +407,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -409,7 +419,7 @@
    ],
    "release": {
     "date": "2026-12-12",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -429,12 +439,13 @@
     "claude/pehelwan-junaid",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
    "release": {
     "date": "2026-12-15",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -477,6 +488,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -491,7 +503,7 @@
    ],
    "release": {
     "date": "2026-12-06",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -530,6 +542,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -542,7 +555,7 @@
    ],
    "release": {
     "date": "2026-12-07",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -568,6 +581,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -576,7 +590,7 @@
    ],
    "release": {
     "date": "2026-12-14",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -600,6 +614,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49457439728",
     "sfx/49781535437"
@@ -622,7 +637,8 @@
    "archived_on_main": false,
    "branches": [
     "claude/fervent-pasteur-i33tx3",
-    "claude/youthful-clarke-gy25gv"
+    "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv"
    ],
    "release": null
   },
@@ -668,6 +684,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -682,7 +699,7 @@
    ],
    "release": {
     "date": "2026-12-05",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -711,6 +728,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -722,7 +740,7 @@
    ],
    "release": {
     "date": "2026-12-13",
-    "assets": 23
+    "assets": 25
    }
   },
   {
@@ -773,6 +791,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -789,7 +808,7 @@
    ],
    "release": {
     "date": "2026-11-30",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -806,6 +825,7 @@
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "sfx/49781535437"
    ],
    "release": null
@@ -847,6 +867,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -859,7 +880,7 @@
    ],
    "release": {
     "date": "2026-12-07",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -921,6 +942,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -938,7 +960,7 @@
    ],
    "release": {
     "date": "2026-11-27",
-    "assets": 9
+    "assets": 11
    }
   },
   {
@@ -975,6 +997,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -987,7 +1010,7 @@
    ],
    "release": {
     "date": "2026-12-08",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -1024,6 +1047,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1036,7 +1060,7 @@
    ],
    "release": {
     "date": "2026-12-08",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -1071,6 +1095,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1082,7 +1107,7 @@
    ],
    "release": {
     "date": "2026-12-08",
-    "assets": 19
+    "assets": 21
    }
   },
   {
@@ -1129,6 +1154,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1143,7 +1169,7 @@
    ],
    "release": {
     "date": "2026-12-04",
-    "assets": 11
+    "assets": 13
    }
   },
   {
@@ -1181,6 +1207,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1234,6 +1261,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1293,6 +1321,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1338,6 +1367,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1375,6 +1405,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49457439728",
     "sfx/49781535437"
@@ -1432,6 +1463,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -1477,6 +1509,7 @@
     "claude/sharp-hypatia-g8lrmj",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1514,6 +1547,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -1537,7 +1571,8 @@
    "branches": [
     "claude/fervent-pasteur-i33tx3",
     "claude/toon-mahal-sample",
-    "claude/youthful-clarke-gy25gv"
+    "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv"
    ],
    "release": {
     "date": "2026-12-16",
@@ -1555,7 +1590,8 @@
    "archived_on_main": false,
    "branches": [
     "claude/fervent-pasteur-i33tx3",
-    "claude/youthful-clarke-gy25gv"
+    "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv"
    ],
    "release": {
     "date": "2026-12-17",
@@ -1609,6 +1645,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -1648,6 +1685,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -1709,6 +1747,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -1775,6 +1814,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -1809,6 +1849,7 @@
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
@@ -1835,6 +1876,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49457439728",
     "sfx/49781535437"
@@ -1882,6 +1924,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -1923,6 +1966,7 @@
     "claude/sharp-hypatia-g8lrmj",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49210526623",
@@ -1974,6 +2018,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2003,6 +2048,7 @@
     "claude/pehelwan-junaid",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
@@ -2036,6 +2082,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2088,6 +2135,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2121,6 +2169,7 @@
     "claude/pehelwan-junaid",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
@@ -2170,6 +2219,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2245,6 +2295,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -2287,6 +2338,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49457439728",
     "sfx/49781535437"
@@ -2319,6 +2371,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -2370,6 +2423,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2406,6 +2460,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -2439,6 +2494,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -2467,6 +2523,7 @@
     "claude/pehelwan-junaid",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "sfx/49781535437"
    ],
@@ -2505,6 +2562,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2546,6 +2604,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2601,6 +2660,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -2666,6 +2726,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -2731,6 +2792,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2777,6 +2839,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
@@ -2850,6 +2913,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -2885,6 +2949,7 @@
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "sfx/49781535437"
    ],
    "release": {
@@ -2945,6 +3010,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -3014,6 +3080,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "copilot/skyline-hadith-short",
     "film/badshah-kahan-hain",
@@ -3056,6 +3123,7 @@
     "claude/sabse-pehle-teen",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/rabia-do-rotiyan",
     "sfx/49457439728",
@@ -3107,6 +3175,7 @@
     "claude/toon-mahal-sample",
     "claude/youthful-allen-27tite",
     "claude/youthful-clarke-gy25gv",
+    "claude/youthful-dirac-kf11pv",
     "claude/zealous-bohr-4ah2jo",
     "film/badshah-kahan-hain",
     "film/rabia-do-rotiyan",
