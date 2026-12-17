@@ -35,6 +35,30 @@ const loadImg = (path: string, srgb: boolean) => {
   return p;
 };
 
+
+// One shared "draw again" for ALL textures that arrive together. Every usePBR used to run 4 full-scene advance() calls of its own;
+// with ~15 sets in a heavy scene (orchard, full size, software GL) that is 60 slow draws before frame 0 and the first-frame
+// delayRender timeout was hit (GitHub part 0 of aadha-seb-real, 2026-12-17). Now: wait a moment for the others, draw twice, release all.
+const waiting: number[] = [];
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let lastAdvance: ((t: number) => void) | null = null;
+const flushLater = (advance: (t: number) => void, handle: number) => {
+  waiting.push(handle);
+  lastAdvance = advance;
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = setTimeout(() => {
+    flushTimer = null;
+    const handles = waiting.splice(0);
+    let n = 0;
+    const tick = () => {
+      lastAdvance?.(performance.now());
+      if (++n < 2) requestAnimationFrame(tick);
+      else handles.forEach((hd) => continueRender(hd));
+    };
+    requestAnimationFrame(tick);
+  }, 400);
+};
+
 /** One Poly Haven set (colour + normal + roughness) with its own repeat; holds the render until it is loaded. */
 export const usePBR = (id: string, repeat: [number, number], rot = 0): PBR | null => {
   const [h] = useState(() => delayRender(`pbr ${id}`));
@@ -72,13 +96,7 @@ export const usePBR = (id: string, repeat: [number, number], rot = 0): PBR | nul
   const advance = useThree((st) => st.advance);
   useEffect(() => {
     if (!t) return;
-    let n = 0;
-    const tick = () => {
-      advance(performance.now());
-      if (++n < 4) requestAnimationFrame(tick);
-      else continueRender(h);
-    };
-    requestAnimationFrame(tick);
+    flushLater(advance, h);
   }, [t]);
   return t;
 };
