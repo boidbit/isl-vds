@@ -2225,6 +2225,21 @@
    }
   },
   {
+   "slug": "nazar-se-hifazat",
+   "title": "Nazar Se Hifazat (Sahih al-Bukhari 3371 + Sahih Muslim 2708) — dua reel",
+   "first_line": "Nazar Se Hifazat (Sahih al-Bukhari 3371 + Sahih Muslim 2708) — dua reel",
+   "refs": [
+    "Bukhari 3371",
+    "Muslim 2708"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/bold-thompson-2qbtf0"
+   ],
+   "release": null
+  },
+  {
    "slug": "pehelwan-jo-jaan-boojh-kar-haara",
    "title": "Pehelwan jo Jaan Boojh kar Haara",
    "first_line": "Pehelwan jo Jaan Boojh kar Haara (Junaid Baghdadi) — script OK'd by the owner 2026-12-16 (hybrid 3D, 50 s)",
