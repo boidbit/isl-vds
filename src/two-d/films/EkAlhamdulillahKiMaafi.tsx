@@ -137,7 +137,7 @@ const fireActors = (f: number): Act[] => {
       h: HN,
       look: CRIER,
       pose: there
-        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 84, point), lerp(30, 8, point)], armB: [-8, 20], lean: 6 }
+        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 50, point), lerp(30, 12, point)], armB: [-8, 20], lean: 6 }
         : { ...base(f), ...walkPose(f, k, 2.6), lean: 14, brow: 0.6, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [40, 40], armB: [-30, 40] },
     });
   }
