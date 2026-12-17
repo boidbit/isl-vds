@@ -18,7 +18,7 @@ model = sys.argv[5] if len(sys.argv) > 5 else "small"
 film = json.load(open(film_path))
 # platform endings (film.json "endings") are spoken at the end of the same take unless voice.endingsCall = "separate"
 # (then pass a take of the endings only with ENDINGS_ONLY=1)
-ENDS = [film["endings"][p] for p in ("youtube", "instagram", "facebook")] if film.get("endings") else []
+ENDS = [film["endings"][p] for p in ("youtube", "instagram", "facebook") if p in film.get("endings", {})] if film.get("endings") else []
 SEPARATE = film.get("voice", {}).get("endingsCall") == "separate"
 if os.environ.get("ENDINGS_ONLY") == "1":
     all_lines = ENDS

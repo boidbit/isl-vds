@@ -54,7 +54,7 @@ def align(script, asr):
 
 
 changed = 0
-ends = [{"id": f"outro-{p}", "lines": [film["endings"][p]]} for p in ("youtube", "instagram", "facebook")] if film.get("endings") else []
+ends = [{"id": f"outro-{p}", "lines": [film["endings"][p]]} for p in ("youtube", "instagram", "facebook") if p in film.get("endings", {})] if film.get("endings") else []
 for sc in film["scenes"] + ends:
     for idx, line in enumerate(sc["lines"]):
         key = f"{sc['id']}#{idx}"
