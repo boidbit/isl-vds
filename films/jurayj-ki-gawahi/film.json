@@ -123,6 +123,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 675, "zoom": 1.4, "focus": [0.5, 0.4]}, "bottom": {"at": 1375, "zoom": 1.4, "focus": [0.5, 0.4]}, "label": {"ur": "NAMAZ MEIN THE…", "en": "HE WAS PRAYING…"}, "lines": {"ur": ["MAA NE", "PUKAARA?!"], "en": ["HIS MOTHER", "CALLED?!"]}, "ribbon": {"ur": "Sahih Bukhari 3436", "en": "Sahih Bukhari 3436"}},
   "thumbnail": {
     "at": 1480,
     "text": {

@@ -1,4 +1,5 @@
 {
+  "cover": {"top": {"at": 120, "zoom": 1.5, "focus": [0.5, 0.4]}, "bottom": {"at": 1360, "zoom": 1.4, "focus": [0.5, 0.35]}, "label": {"ur": "DOODH PEETA BACHCHA", "en": "A NURSING BABY…"}, "lines": {"ur": ["MAA KI DUA…", "BACHCHA BOLA?!"], "en": ["MOTHER’S PRAYER…", "BABY SPOKE?!"]}, "ribbon": {"ur": "Sahih Bukhari 3436", "en": "Sahih Bukhari 3436"}},
  "id": "godi-ka-bachcha-bola",
  "title": "Godi Ka Bachcha Bola",
  "fps": 30,

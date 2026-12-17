@@ -97,6 +97,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 880, "zoom": 1.5, "focus": [0.4, 0.35]}, "bottom": {"at": 1250, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "RAAT BHAR TALASH…", "en": "A NIGHT-LONG SEARCH…"}, "lines": {"ur": ["WOH KAHAN", "GAYE THE?!"], "en": ["WHERE HAD", "HE BEEN?!"]}, "ribbon": {"ur": "Sahih Muslim 450", "en": "Sahih Muslim 450"}},
   "thumbnail": {
     "at": 0,
     "text": {

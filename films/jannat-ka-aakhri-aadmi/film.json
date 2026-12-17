@@ -1,4 +1,5 @@
 {
+  "cover": {"top": {"at": 959, "zoom": 1.4, "focus": [0.5, 0.35]}, "bottom": {"at": 413, "zoom": 1.2, "focus": [0.5, 0.5]}, "label": {"ur": "JAHANNAM SE NIKLA", "en": "OUT OF THE FIRE"}, "lines": {"ur": ["AAKHRI AADMI…", "PHIR?!"], "en": ["THE LAST MAN…", "THEN?!"]}, "ribbon": {"ur": "Sahih Bukhari 6571", "en": "Sahih Bukhari 6571"}},
  "id": "jannat-ka-aakhri-aadmi",
  "title": "Jannat ka Aakhri Aadmi",
  "fps": 30,

@@ -92,6 +92,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 615, "zoom": 1.5, "focus": [0.5, 0.4]}, "bottom": {"at": 375, "zoom": 1.4, "focus": [0.45, 0.5]}, "label": {"ur": "EK HI GUNAH…", "en": "THE SAME SIN…"}, "lines": {"ur": ["TEESRI BAAR", "BHI?!"], "en": ["A THIRD TIME", "TOO?!"]}, "ribbon": {"ur": "Sahih Muslim 2758", "en": "Sahih Muslim 2758"}},
   "thumbnail": {
     "at": 1240,
     "text": {

@@ -103,6 +103,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 2435, "zoom": 1.2, "focus": [0.5, 0.45]}, "bottom": {"at": 24, "zoom": 1.3, "focus": [0.5, 0.4]}, "label": {"ur": "TEEN AADMI, EK SAWAAL", "en": "THREE MEN, ONE QUESTION"}, "lines": {"ur": ["SIRF EK", "PAAS HUA?!"], "en": ["ONLY ONE…", "PASSED?!"]}, "ribbon": {"ur": "Sahih Bukhari 3464", "en": "Sahih Bukhari 3464"}},
   "thumbnail": {
     "at": 24,
     "text": {

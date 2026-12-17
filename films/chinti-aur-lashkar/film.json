@@ -95,6 +95,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 40, "zoom": 1.2, "focus": [0.5, 0.55]}, "bottom": {"at": 195, "zoom": 1.3, "focus": [0.45, 0.65]}, "label": {"ur": "LASHKAR AA RAHA HAI…", "en": "AN ARMY IS COMING…"}, "lines": {"ur": ["EK CHINTI…", "AUR LASHKAR?!"], "en": ["ONE ANT…", "VS AN ARMY?!"]}, "ribbon": {"ur": "Quran 27:17-19", "en": "Quran 27:17-19"}},
   "thumbnail": {
     "at": 40,
     "text": {

@@ -292,6 +292,7 @@
       }
     }
   },
+  "cover": {"top": {"at": 67, "zoom": 1.2, "focus": [0.5, 0.5]}, "bottom": {"at": 982, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "AADHI RAAT, SHAHI CHHAT", "en": "MIDNIGHT ON THE ROOF"}, "lines": {"ur": ["CHHAT PAR", "KAUN?!"], "en": ["WHO’S ON", "THE ROOF?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
   "thumbnail": {
     "at": 280,
     "text": {

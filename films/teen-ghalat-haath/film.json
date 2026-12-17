@@ -98,6 +98,7 @@
       "hashtags": ["#Charity", "#SahihBukhari", "#Wisdom", "#Islam", "#Sadaqah", "#IslamicReminder", "#Shorts"]
     }
   },
+  "cover": {"top": {"at": 1615, "zoom": 1.2, "focus": [0.5, 0.42]}, "bottom": {"at": 75, "zoom": 1.5, "focus": [0.45, 0.55]}, "label": {"ur": "RAAT KO CHHUP KE SADQA", "en": "CHARITY IN SECRET AT NIGHT"}, "lines": {"ur": ["SUBAH PATA…", "WOH CHOR THA?!"], "en": ["IT WAS…", "A THIEF?!"]}, "ribbon": {"ur": "Sahih Bukhari 1421", "en": "Sahih Bukhari 1421"}},
   "thumbnail": {
     "at": 470,
     "text": { "ur": "Chor ko sadqa?!", "en": "Charity to a THIEF?!" },

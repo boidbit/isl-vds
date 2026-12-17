@@ -1,4 +1,5 @@
 {
+  "cover": {"top": {"at": 1529, "zoom": 1.7, "focus": [0.8, 0.4]}, "bottom": {"at": 75, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "KURTE MEIN 40 SIKKE", "en": "40 COINS IN HIS SHIRT"}, "lines": {"ur": ["DAAKU AAYE…", "SACH BOLA?!"], "en": ["BANDITS CAME…", "TRUTH OR LIE?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
  "id": "daakuon-ke-saamne-bachcha",
  "title": "Daakuon Ke Saamne Bachcha",
  "fps": 30,

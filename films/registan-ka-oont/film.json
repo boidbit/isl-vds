@@ -57,6 +57,7 @@
     "ur": true,
     "en": true
   },
+  "cover": {"top": {"at": 588, "zoom": 2.0, "focus": [0.55, 0.42]}, "bottom": {"at": 1830, "zoom": 1.6, "focus": [0.55, 0.4]}, "label": {"ur": "OONT KHO GAYA…", "en": "HIS CAMEL VANISHED…"}, "lines": {"ur": ["ALLAH SE", "ULTA JUMLA?!"], "en": ["HE SAID THAT", "TO ALLAH?!"]}, "ribbon": {"ur": "Sahih Muslim 2747", "en": "Sahih Muslim 2747"}},
   "thumbnail": {
     "at": 600,
     "text": {

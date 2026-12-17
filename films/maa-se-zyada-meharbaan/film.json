@@ -31,6 +31,7 @@
       "en": { "text": "Share it with your mother and family. Follow us." }
     }
   },
+  "cover": {"top": {"at": 560, "zoom": 1.2, "focus": [0.5, 0.45]}, "bottom": {"at": 75, "zoom": 1.8, "focus": [0.3, 0.72]}, "label": {"ur": "QAIDIYON KE BEECH EK MAA", "en": "A MOTHER AMONG CAPTIVES"}, "lines": {"ur": ["WO KISE", "DHOONDH RAHI?!"], "en": ["WHO WAS SHE", "LOOKING FOR?!"]}, "ribbon": {"ur": "Sahih Bukhari 5999", "en": "Sahih Bukhari 5999"}},
   "thumbnail": {
     "at": 560,
     "text": { "ur": "Wo kise dhoondh rahi thi?", "en": "Who was she looking for?" },

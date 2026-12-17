@@ -39,6 +39,7 @@
   "fitVoice": true,
   "transitions": "none",
   "handheld": 0.15,
+  "cover": {"top": {"at": 30, "zoom": 1.3, "focus": [0.5, 0.6]}, "bottom": {"at": 922, "zoom": 1.2, "focus": [0.55, 0.72]}, "label": {"ur": "SAB BOLE: SHAHEED!", "en": "EVERYONE SAID: MARTYR!"}, "lines": {"ur": ["EK CHADAR…", "SAB ULTA?!"], "en": ["ONE SHEET…", "CHANGED ALL?!"]}, "ribbon": {"ur": "Sahih Bukhari 4234", "en": "Sahih Bukhari 4234"}},
   "thumbnail": {
     "at": 30,
     "text": {
