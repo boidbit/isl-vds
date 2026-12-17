@@ -1,0 +1,203 @@
+{
+ "id": "jannati-kisan",
+ "title": "Jannati Kisan",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Sahih al-Bukhari 7519 https://sunnah.com/bukhari:7519"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algenib",
+    "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, a touch brisk, never slow; a puzzled hush at the start ('sab kuch tha… phir bhi'), warm and curious on Allah's question, bright and quick on the hurry and the sowing, a gasp of wonder on 'palak jhapakte hi', awe on the heaps like mountains, warm and amused on Allah's words, easy and friendly on the bedouin, a gentle smile on 'muskura diye', the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+    "styleEn": "English storyteller, cinematic and intimate: natural, steady, a touch brisk, never slow; a puzzled hush at the start, warm and curious on Allah's question, bright and quick on the hurry and the sowing, a gasp of wonder on 'in the blink of an eye', awe on the heaps like mountains, warm and amused on Allah's words, easy and friendly on the bedouin, a gentle smile on 'smiled', the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+   },
+   "kisan": {
+    "voice": "Orus",
+    "style": "Hindi-Urdu speaking a middle-aged village farmer: warm, a little shy and earnest, a faint smile in the voice, quiet and sincere, like a man admitting his one weakness",
+    "styleEn": "English speaking a middle-aged village farmer: warm, a little shy and earnest, a faint smile in the voice, quiet and sincere, like a man admitting his one weakness"
+   }
+  },
+  "tempo": {
+   "ur": 1.1,
+   "en": 1.08
+  },
+  "maxPause": 0.15,
+  "endingsCall": "same"
+ },
+ "assets": [
+  "sfx-breeze",
+  "sfx-birds",
+  "sfx-meadow",
+  "sfx-river",
+  "sfx-grain-pour",
+  "sfx-dig-sand",
+  "sfx-step-sand",
+  "sfx-wings",
+  "sfx-cloth",
+  "sfx-magic-shimmer",
+  "sfx-crowd-murmur",
+  "sfx-pigeon",
+  "sfx-crowd-laugh",
+  "sfx-chime"
+ ],
+ "captionColor": "#ffd25a",
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "transitions": "none",
+ "handheld": 0.12,
+ "scenes": [
+  {
+   "id": "s1-chahat",
+   "place": {
+    "ur": "Jannat ka khet",
+    "en": "A farm in Paradise"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Jannat mein ek aadmi ko sab kuch mil chuka tha… phir bhi woh Allah se ek cheez maang raha tha.",
+     "voiceText": "जन्नत में एक आदमी को सब कुछ मिल चुका था… फिर भी वो अल्लाह से एक चीज़ माँग रहा था।",
+     "en": {
+      "text": "In Paradise, one man already had everything… yet he was asking Allah for one more thing."
+     },
+     "style": "a puzzled hush, curious, then the last words lift"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Allah ne poocha: \"Kya tujhe woh sab nahi mila jo tu chahta tha?\"",
+     "voiceText": "अल्लाह ने पूछा: \"क्या तुझे वो सब नहीं मिला जो तू चाहता था?\"",
+     "en": {
+      "text": "Allah asked: \"Haven't you been given all that you desire?\""
+     },
+     "style": "warm, gentle, a little amused (the question is kind)"
+    },
+    {
+     "speaker": "kisan",
+     "text": "Mila, ya Rab… lekin mujhe kheti karna pasand hai.",
+     "voiceText": "मिला, या रब… लेकिन मुझे खेती करना पसंद है।",
+     "en": {
+      "text": "Yes, my Lord… but I love to farm."
+     },
+     "style": "shy and earnest, a faint smile, a little hopeful"
+    }
+   ]
+  },
+  {
+   "id": "s2-kheti",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ijazat mili. Usne jaldi se zameen khodi aur beej daal diye…",
+     "voiceText": "इजाज़त मिली। उसने जल्दी से ज़मीन खोदी और बीज डाल दिए…",
+     "en": {
+      "text": "Permission was given. He hurried, dug the earth and sowed the seeds…"
+     },
+     "style": "quick and bright, an eager hurry"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Aur palak jhapakte hi paudhe ugey, pake, aur kat bhi gaye!",
+     "voiceText": "और पलक झपकते ही पौधे उगे, पके, और कट भी गए!",
+     "en": {
+      "text": "And in the blink of an eye the plants grew, ripened, and were harvested!"
+     },
+     "style": "a gasp of wonder, fast and joyful"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Anaaj ke dher lag gaye… pahaadon jaise.",
+     "voiceText": "अनाज के ढेर लग गए… पहाड़ों जैसे।",
+     "en": {
+      "text": "The grain was piled in heaps… like mountains."
+     },
+     "style": "awe, a slow wide breath"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Allah ne farmaya: \"Le, ae Adam ke bete… tujhe to kuch bharta hi nahi!\"",
+     "voiceText": "अल्लाह ने फ़रमाया: \"ले, ऐ आदम के बेटे… तुझे तो कुछ भरता ही नहीं!\"",
+     "en": {
+      "text": "Allah said: \"Take it, son of Adam… for nothing ever satisfies you!\""
+     },
+     "style": "warm and amused, a smile in it, never stern"
+    }
+   ]
+  },
+  {
+   "id": "s3-dehaati",
+   "place": {
+    "ur": "Madina ka masjid",
+    "en": "The mosque of Madinah"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ye baat Rasoolullah ﷺ bata rahe the. Paas baitha ek dehaati bola:",
+     "voiceText": "ये बात रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम बता रहे थे। पास बैठा एक देहाती बोला:",
+     "en": {
+      "text": "The Prophet ﷺ was telling this. A bedouin sitting near him said:"
+     },
+     "style": "calm, a gentle turn, the last words lead into a quote"
+    },
+    {
+     "speaker": "narrator",
+     "text": "\"Ye Quraish ya Ansar ka hoga… wahi kisan hain, hum to nahi!\"",
+     "voiceText": "\"ये क़ुरैश या अंसार का होगा… वही किसान हैं, हम तो नहीं!\"",
+     "en": {
+      "text": "\"This must be a man of Quraysh or the Ansar… they are the farmers, we are not!\""
+     },
+     "style": "easy, friendly, a plain villager quick to speak"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Ye sunkar Rasoolullah ﷺ muskura diye.",
+     "voiceText": "ये सुनकर रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम मुस्कुरा दिए।",
+     "en": {
+      "text": "The Messenger of Allah ﷺ smiled."
+     },
+     "style": "a gentle smile in the voice, slower and warm"
+    }
+   ]
+  },
+  {
+   "id": "s4-sawal",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… Jannat mein sabse pehle kya maangenge?",
+     "voiceText": "और आप… जन्नत में सबसे पहले क्या माँगेंगे?",
+     "en": {
+      "text": "And you… what would you ask for first in Paradise?"
+     },
+     "style": "soft, slow and personal; the last question"
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Thake hue dost ko ye kahani bhej do.",
+   "voiceText": "थके हुए दोस्त को ये कहानी भेज दो।",
+   "en": {
+    "text": "Send this story to a tired friend."
+   },
+   "style": "warm, brisk"
+  }
+ }
+}

@@ -292,6 +292,54 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "jannati-kisan",
+   "date": "2026-12-17",
+   "picks": [
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 8901,
+     "role": "lead"
+    },
+    {
+     "id": "nani",
+     "palette": 2,
+     "seed": 8902,
+     "role": "side"
+    },
+    {
+     "id": "ladka",
+     "palette": 0,
+     "seed": 8903,
+     "role": "side"
+    },
+    {
+     "id": "maa",
+     "palette": 0,
+     "seed": 8904,
+     "role": "side"
+    },
+    {
+     "id": "pardesi",
+     "palette": 0,
+     "seed": 8905,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 0,
+     "seed": 8906,
+     "role": "side"
+    },
+    {
+     "id": "mazdoor",
+     "palette": 2,
+     "seed": 8907,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
