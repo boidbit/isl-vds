@@ -10,6 +10,7 @@
 // Islamic rules: no Prophet or Companion is drawn; Sari Saqati is not on the back-only list (face shown, owner told).
 // Nominal frames = the Urdu voice (EkAlhamdulillahKiMaafiClock.ts).
 
+import { HighCtrThumb } from "../film/HighCtrThumb";
 import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import type { Lang } from "../film/schema";
@@ -137,7 +138,7 @@ const fireActors = (f: number): Act[] => {
       h: HN,
       look: CRIER,
       pose: there
-        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 84, point), lerp(30, 8, point)], armB: [-8, 20], lean: 6 }
+        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 50, point), lerp(30, 12, point)], armB: [-8, 20], lean: 6 }
         : { ...base(f), ...walkPose(f, k, 2.6), lean: 14, brow: 0.6, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [40, 40], armB: [-30, 40] },
     });
   }
@@ -405,6 +406,40 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
   </AbsoluteFill>
 );
 
+// The split cover (skill new-film 3c3): top, cold = the young man who asks; bottom, warm = the bazaar on fire.
+// No face of Sari on the cover (a revered wali): the other side of the story carries it.
+const COVER_Q = R.sawaal[0] + 46; // the young man's face, asking
+const COVER_FIRE = 360; // over Sari's back to the burning shops
+const CoverPic: React.FC<{ f: number; filter: string }> = ({ f, filter }) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, filter }}>
+    <PlateImage src={plateSrc(f)} w={1080} h={1920} />
+    <Picture f={f} />
+  </svg>
+);
+type CoverText = { label: [string, string]; lines: [string[], string[]] };
+const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
+  const i = lang === "en" ? 1 : 0;
+  return (
+    <HighCtrThumb
+      top={<CoverPic f={COVER_Q} filter="brightness(1.18) saturate(1.12) hue-rotate(12deg)" />}
+      bottom={<CoverPic f={COVER_FIRE} filter="brightness(1.08) saturate(1.2)" />}
+      topShift={-400}
+      bottomShift={-470}
+      label={t.label[i]}
+      lines={t.lines[i]}
+      colors={["#ffd83a", "#ffffff"]}
+      ribbon={i ? "Famous story" : "Mashhoor waqia"}
+      charW={0.7}
+    />
+  );
+};
+/** [0] chosen: the stake (one word) and the shock (30 years); [1] the reversal; [2] the same stake, said plainer. */
+const COVERS = [
+  mkCover({ label: ["BAGHDAD MEIN AAG LAGI\u2026", "BAGHDAD'S BAZAAR ON FIRE\u2026"], lines: [["1 ALHAMDULILLAH,", "30 SAAL MAAFI?!"], ["ONE ALHAMDULILLAH,", "30 YEARS SORRY?!"]] }),
+  mkCover({ label: ["SIRF USKI DUKAAN BACHI", "ONLY HIS SHOP SURVIVED"], lines: [["DUKAAN BACH GAYI\u2026", "PHIR ROYE?!"], ["HIS SHOP WAS SAVED\u2026", "THEN HE WEPT?!"]] }),
+  mkCover({ label: ["30 SAAL BAAD EK SAWAAL", "A QUESTION, 30 YEARS ON"], lines: [["EK LAFZ KI", "30 SAAL TAUBA?!"], ["ONE WORD,", "30 YEARS OF TAUBA?!"]] }),
+];
+
 type SceneId = "aag" | "khabar" | "mudkar" | "tees" | "sawaal" | "hadith";
 const scene = (id: SceneId, beats: number[]): SceneVisual => ({
   nominal: [R[id][0], R[id][1]],
@@ -434,7 +469,8 @@ export const ekAlhamdulillahVisuals: FilmVisuals = {
     hadith: scene("hadith", [H0, DAWN_WIDE]),
   },
   sfx: SFX,
-  thumbnails: [ThumbCard],
+  // thumbnails[0] = thumb-<id> (the split cover); the old frame cover stays as a later variant
+  thumbnails: [...COVERS, ThumbCard],
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   inspect: (f: number, _ctx: SceneCtx) => {
     const s = shotAt(f);
