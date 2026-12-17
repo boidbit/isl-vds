@@ -560,7 +560,7 @@ function refreshCard(id, play) {
   if (!f || !old) return;
   const t = document.createElement("template"); t.innerHTML = card(f).trim();
   const n = t.content.firstElementChild; old.replaceWith(n);
-  if (play) { const v = n.querySelector("video"); if (v) v.play().catch(() => {}); } // a tap on a button = "show me this one"
+  // no autoplay (owner, 2026-12-17): switching account only loads that video + text, the owner presses play himself
 }
 const resetFilters = () => { flt = { st: "all", acc: "all", sort: "new", q: "" }; $("#q").value = ""; saveFlt(); render(); };
 
@@ -696,7 +696,7 @@ addEventListener("online", () => loadTicks()); // net is back: send what waited
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > 30000) loadTicks(); }); // a page left open picks up the other device's ticks
 </script>
 
-<div id="fs" role="dialog" aria-label="Full screen video"><button class="x" id="fsx">✕ Band</button><video id="fsv" controls playsinline autoplay loop></video></div>
+<div id="fs" role="dialog" aria-label="Full screen video"><button class="x" id="fsx">✕ Band</button><video id="fsv" controls playsinline loop></video></div>
 <script>
 (function(){
   const box=document.getElementById("fs"), vid=document.getElementById("fsv");

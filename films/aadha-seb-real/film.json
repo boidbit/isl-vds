@@ -50,7 +50,42 @@
     "sfx-village-ambience"
   ],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 304, "zoom": 1.5, "focus": [0.5, 0.45]}, "bottom": {"at": 1485, "zoom": 1.4, "focus": [0.5, 0.5]}, "label": {"ur": "AADHA SEB KHAYA…", "en": "HE ATE HALF AN APPLE…"}, "lines": {"ur": ["MAALIK KI", "SHART?!"], "en": ["THE OWNER'S", "CONDITION?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 304,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "bottom": {
+      "at": 1485,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "label": {
+      "ur": "AADHA SEB KHAYA…",
+      "en": "HE ATE HALF AN APPLE…"
+    },
+    "lines": {
+      "ur": [
+        "MAALIK KI",
+        "SHART?!"
+      ],
+      "en": [
+        "THE OWNER'S",
+        "CONDITION?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -253,7 +288,7 @@
     "instagram": {
       "ur": {
         "title": "Aadha seb… aur maalik ki ajeeb shart 🍎",
-        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n📩 Nek aulad ki dua karne wale dost ko ye reel bhejiye.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
+        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
         "hashtags": [
           "#Halal",
           "#Tirmidhi",
@@ -264,7 +299,7 @@
       },
       "en": {
         "title": "Half an apple… and the owner's strange condition 🍎",
-        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n💬 And you… is someone's right sitting in your hands?\n📩 Send this reel to a friend who prays for good children.\n➕ Follow for more stories like this.\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
+        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
         "hashtags": [
           "#Halal",
           "#Tirmidhi",
@@ -276,8 +311,8 @@
     },
     "facebook": {
       "ur": {
-        "title": "Aadha seb… ye kahani ghar walon ko sunaiye",
-        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n👨‍👩‍👧 Ye kahani apne ghar walon ke saath share kijiye.\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
+        "title": "Aadha seb khaya… phir maalik ki ajeeb shart 🍎",
+        "description": "Bhookh me ek aadha seb kha liya… phir ek farmaan yaad aaya. Aage ek ajeeb shart thi…\n\n💬 Aur aap… kahin kisi ka haq aapke paas to nahi?\n\n📖 Reference: mashhoor waqia, Thabit (Imam Abu Hanifa ke walid) se mansoob; ye Hadith nahi hai aur iski sanad sabit nahi (Islamweb fatwa 228376). Nabi ﷺ ka farmaan: Jami at-Tirmidhi 614 (Sahih/Hasan): koi gosht jo haram se uga ho, aag uske zyada laayak hai.\n🎨 Baagh, safar aur ghar ka manzar tasawwur par mabni hain; waqia ke alag-alag riwayaton me tafseel alag milti hai.",
         "hashtags": [
           "#Halal",
           "#Tirmidhi",
@@ -287,8 +322,8 @@
         ]
       },
       "en": {
-        "title": "Half an apple… share this story with your family",
-        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n💬 And you… is someone's right sitting in your hands?\n👨‍👩‍👧 Share this story with your family.\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
+        "title": "He ate half an apple… then the owner named a condition 🍎",
+        "description": "He ate half a fallen apple while starving… then a saying came back to him. A strange condition waited ahead…\n\n💬 And you… is someone's right sitting in your hands?\n\n📖 Reference: a well-known story attributed to Thabit (father of Imam Abu Hanifa); it is not a Hadith and its chain is not established (Islamweb fatwa 228376). The Prophet's ﷺ saying: Jami at-Tirmidhi 614 (Sahih/Hasan): no flesh that grows from the unlawful, except that the Fire is more fitting for it.\n🎨 The orchard, the journey and the house are imagined; tellings differ in detail.",
         "hashtags": [
           "#Halal",
           "#Tirmidhi",

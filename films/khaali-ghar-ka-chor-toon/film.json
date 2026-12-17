@@ -36,7 +36,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 366, "zoom": 1.9, "focus": [0.5, 0.3]}, "bottom": {"at": 846, "zoom": 1.5, "focus": [0.5, 0.55]}, "label": {"ur": "KHAALI GHAR, ANDHERA", "en": "AN EMPTY HOUSE, THE DARK"}, "lines": {"ur": ["CHOR KO", "AWAAZ AAYI?!"], "en": ["A VOICE", "IN THE DARK?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 366,
+      "zoom": 1.9,
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "bottom": {
+      "at": 846,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "KHAALI GHAR, ANDHERA",
+      "en": "AN EMPTY HOUSE, THE DARK"
+    },
+    "lines": {
+      "ur": [
+        "CHOR KO",
+        "AWAAZ AAYI?!"
+      ],
+      "en": [
+        "A VOICE",
+        "IN THE DARK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -275,7 +310,7 @@
       "ur": {
         "title": "Khaali ghar ka chor 🌙",
         "alts": [],
-        "description": "Chor ko ghar mein kuch nahi mila… phir andhere se ek awaaz.\n\n📩 Us dost ko bhejiye jo duniya ke peeche bhaag kar thak gaya hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Malik bin Dinar ka mashhoor waqia (Hadith nahi)",
+        "description": "Chor ko khaali ghar mein kuch nahi mila… phir andhere se ek awaaz. Kya kaha usne?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Malik bin Dinar ka mashhoor waqia (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Ye Hadith nahi hai.",
         "hashtags": [
           "#Tauba",
           "#Chor",
@@ -287,7 +322,7 @@
       "en": {
         "title": "The thief in the empty house 🌙",
         "alts": [],
-        "description": "The thief found nothing… then a voice from the dark.\n\n📩 Send this to a friend tired of chasing the world.\n➕ Follow for more stories like this.\n\n📖 A well-known story of Malik bin Dinar (not a Hadith)",
+        "description": "The thief found nothing in the house… then a voice spoke from the dark. What did it say?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 A well-known story of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Not a Hadith.",
         "hashtags": [
           "#Repentance",
           "#Thief",
@@ -299,9 +334,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "Chor lootne aaya tha… ghar walon ko zaroor sunayein",
+        "title": "Chor lootne aaya tha… phir andhere se awaaz aayi 😨",
         "alts": [],
-        "description": "Ek chor khaali ghar mein ghusa… subah kya hua?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Malik bin Dinar ka mashhoor waqia (Hadith nahi)",
+        "description": "Ek chor khaali ghar mein ghusa, kuch nahi mila… phir andhere se ek awaaz aayi.\n\n💬 Aap hote to kya karte? Comment mein batayein 👇\n\n📖 Malik bin Dinar ka mashhoor waqia (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Ye Hadith nahi hai.",
         "hashtags": [
           "#Tauba",
           "#Chor",
@@ -311,9 +346,9 @@
         ]
       },
       "en": {
-        "title": "He came to rob a house… share it with your family",
+        "title": "He came to rob a house… then a voice spoke from the dark 😨",
         "alts": [],
-        "description": "A thief broke into an empty house… what happened by dawn?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story of Malik bin Dinar (not a Hadith)",
+        "description": "A thief broke into an empty house and found nothing… then a voice spoke from the dark.\n\n💬 What would you have done? Tell us in the comments 👇\n\n📖 A well-known story of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis). Not a Hadith.",
         "hashtags": [
           "#Repentance",
           "#Thief",
