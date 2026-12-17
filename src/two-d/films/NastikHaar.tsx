@@ -21,12 +21,13 @@ import { blink, VH, VW } from "../kit";
 import { DustMotes } from "../library/Courtyard";
 import { BASE_POSE, LOOKS, Musafir, type Look, type MusafirPose } from "../Musafir";
 import { MusafirFront, type FrontPose } from "../FrontFace";
-import { Blob, CameraRig, moveShot, PostFX, project, shotCamera, type Shot, type V3 } from "../../three-d/library/World3D";
+import { Blob, CameraRig, World3D, moveShot, PostFX, project, shotCamera, type Shot, type V3 } from "../../three-d/library/World3D";
 import { NightClouds, NightSky } from "../../three-d/library/NightTown";
 import { DAIS_Z, DarbarHall, Spear3D } from "../../three-d/library/Darbar3D";
 import { MagicBoat, MagicTree, RiverSet } from "../../three-d/library/River3D";
 import { Palm3D } from "../../three-d/QabeelaTest3D";
 import { L, R } from "./NastikHaarClock";
+import { HighCtrThumb } from "../film/HighCtrThumb";
 
 type Sid = keyof typeof R;
 const SIDS = Object.keys(R) as Sid[];
@@ -701,8 +702,107 @@ const scene = (id: Sid): SceneVisual => ({
   render: (f, ctx) => <Picture f={f} ctx={ctx} />,
 });
 
+// ------------------------------------------------------------------ cover (creative suspense cover, skill new-film 3c)
+// "KASHTI KHUD BAN GAYI?": top (cold) = the man who laughs, bottom (warm gold) = the planks snapping into a boat.
+// Both halves use the film's OWN world + people (same look). No Imam face anywhere (he is not shown at all).
+const THUMB_F = { top: W.paagal + 70, bottom: W.jud + 10 };
+const ThumbTop: React.FC = () => {
+  const f = THUMB_F.top;
+  const shot: Shot = { pos: [-0.5, 2.1, -1.2], at: [1.4, 1.6, -6.2], fov: 46 };
+  return (
+    <AbsoluteFill style={{ background: "#0a0a14" }}>
+      <World3D w={VW} h={VH}>
+        <fog attach="fog" args={["#2a1a14", 26, 90]} />
+        <NightSky dawn={0} moon={[-50, 90, -240]} />
+        <CameraRig shot={shot} />
+        <DarbarWorld f={f} t={f / 30} />
+        <PostFX focus={[0, 0, -40]} range={2} bloom={0.7} saturation={0.2} contrast={0.14} brightness={0.03} />
+      </World3D>
+      <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <radialGradient id="nt-blue" cx="0.5" cy="0.45" r="0.6">
+            <stop offset="0" stopColor="#7a98ff" stopOpacity={0.5} />
+            <stop offset="1" stopColor="#7a98ff" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <rect width={VW} height={VH} fill="#16286e" opacity={0.5} style={{ mixBlendMode: "multiply" }} />
+        <rect width={VW} height={VH} fill="url(#nt-blue)" style={{ mixBlendMode: "screen" }} />
+        <g transform="translate(540 1190)" style={{ filter: "brightness(1.22) saturate(1.18) contrast(1.05)" }}>
+          <MusafirFront
+            x={0}
+            y={0}
+            s={1.95}
+            look={GHAMANDI}
+            pose={{ t: f / 30, eyeOpen: 0.28, brow: 0.5, wide: 0, lookX: 0, lookY: 0, tilt: -10, turn: -0.1, mouth: "laugh", talk: 0 }}
+            light="r"
+          />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+const ThumbBottom: React.FC = () => {
+  const f = THUMB_F.bottom;
+  const shot: Shot = { pos: [2.0, 1.4, -3.2], at: [0.5, 0.7, 0.2], fov: 50 };
+  return (
+    <AbsoluteFill style={{ background: "#c08850" }}>
+      <World3D w={VW} h={VH}>
+        <fog attach="fog" args={["#e8b898", 30, 220]} />
+        <NightSky dawn={0.88} moon={[60, 40, -300]} />
+        <CameraRig shot={shot} />
+        <RiverWorld f={f} t={f / 30} />
+        <PostFX focus={[0.5, 0.8, 0.2]} range={9} bloom={0.6} saturation={0.26} contrast={0.12} brightness={0.03} />
+      </World3D>
+      <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <radialGradient id="nt-gold" cx="0.5" cy="0.5" r="0.55">
+            <stop offset="0" stopColor="#ffc050" stopOpacity={0.3} />
+            <stop offset="1" stopColor="#ffd070" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <rect width={VW} height={VH} fill="#ff9a2a" opacity={0.3} style={{ mixBlendMode: "overlay" }} />
+        <rect width={VW} height={VH} fill="url(#nt-gold)" style={{ mixBlendMode: "screen" }} />
+        {/* golden light rays from the boat */}
+        <g style={{ mixBlendMode: "screen" }} opacity={0.4}>
+          {Array.from({ length: 9 }, (_, i) => {
+            const a = ((i - 4) * 17 - 90) * (Math.PI / 180);
+            const a2 = a + 0.07;
+            return <path key={i} d={`M 420 1050 L ${420 + Math.cos(a) * 1700} ${1050 + Math.sin(a) * 1700} L ${420 + Math.cos(a2) * 1700} ${1050 + Math.sin(a2) * 1700} Z`} fill="#ffe08a" opacity={0.35} />;
+          })}
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+type CoverText = { label: [string, string]; lines: [string[], string[]]; ribbon: [string, string] };
+const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
+  const i = lang === "en" ? 1 : 0;
+  return (
+    <HighCtrThumb
+      top={<ThumbTop />}
+      bottom={<ThumbBottom />}
+      topShift={0}
+      bottomShift={-470}
+      label={t.label[i]}
+      lines={t.lines[i]}
+      colors={["#ffd83a", "#ffffff"]}
+      ribbon={t.ribbon[i]}
+      charW={0.7}
+    />
+  );
+};
+const RIB: [string, string] = ["Mashhoor waqia", "Famous story"];
+/** Cover texts (owner, 2026-12-17: Claude picks): [0] = chosen (quote + one word), [1] stake + shock, [2] the debate question. */
+const COVERS = [
+  mkCover({ label: ["KASHTI KHUD BAN GAYI?", "THE BOAT BUILT ITSELF?"], lines: [["NASTIK BOLA:", "NAMUMKIN!"], ["THE ATHEIST:", "IMPOSSIBLE!"]], ribbon: RIB }),
+  mkCover({ label: ["IMAM DER SE AAYE\u2026", "THE IMAM WAS LATE\u2026"], lines: [["EK KASHTI\u2026", "NASTIK CHUP?!"], ["ONE BOAT\u2026", "ATHEIST SILENT?!"]], ribbon: RIB }),
+  mkCover({ label: ["IMAM KA 1 SAWAAL", "THE IMAM'S 1 QUESTION"], lines: [["DUNIYA KHUD", "BAN GAYI?!"], ["THE WORLD BUILT", "ITSELF?!"]], ribbon: RIB }),
+];
+
 export const nastikHaarVisuals: FilmVisuals = {
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: SFX,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
+  // thumbnails[0] replaces the default frame cover (thumb-<id>)
+  thumbnails: COVERS,
 };

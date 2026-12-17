@@ -20,7 +20,9 @@ export const HighCtrThumb: React.FC<{
   split?: number;
   /** average letter width in em; wide capitals (W, D, O, M) need ~0.74 */
   charW?: number;
-}> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960, charW = 0.64 }) => {
+  /** fill colour per line (default gold-yellow); "#ffffff" gets a red glow, like the owner's examples (white 2nd line) */
+  colors?: string[];
+}> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960, charW = 0.64, colors }) => {
   const sizes = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
   const block = sizes.reduce((a, s) => a + s * 1.02, 0);
   return (
@@ -75,13 +77,13 @@ export const HighCtrThumb: React.FC<{
               fontWeight: 900,
               fontSize: sizes[i],
               lineHeight: 1.02,
-              color: "#ffd83a",
+              color: colors?.[i] ?? "#ffd83a",
               textAlign: "center",
               whiteSpace: "nowrap",
               letterSpacing: -2,
               WebkitTextStroke: `${Math.round(sizes[i] / 7)}px #0c0608`,
               paintOrder: "stroke fill",
-              textShadow: "0 0 34px rgba(255,190,50,0.75), 0 12px 26px rgba(0,0,0,0.8)",
+              textShadow: (colors?.[i] ?? "").toLowerCase() === "#ffffff" ? "0 0 34px rgba(255,50,30,0.9), 0 12px 26px rgba(0,0,0,0.8)" : "0 0 34px rgba(255,190,50,0.75), 0 12px 26px rgba(0,0,0,0.8)",
             }}
           >
             {l}

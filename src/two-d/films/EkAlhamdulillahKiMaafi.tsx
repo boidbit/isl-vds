@@ -109,7 +109,7 @@ const fireActors = (f: number): Act[] => {
   } else if (f < M0 + 2) {
     // "Alhamdulillah!": relief, both hands come up, palms open, eyes close
     const up = ik(f, K1 - 2, K1 + 12);
-    list.push(sari(f, SARI_FRONT, toCrier, { brow: 0.9, eyeOpen: lerp(1, 0.25, up), mouth: "smile", talk: talkAt(f, K1, K1 + 40, 0.5), armF: [lerp(22, 72, up), lerp(34, 62, up)], armB: [lerp(18, 66, up), lerp(30, 64, up)], headTilt: -6 * up }));
+    list.push(sari(f, SARI_FRONT, toCrier, { brow: 0.9, eyeOpen: lerp(1, 0.25, up), mouth: "smile", talk: talkAt(f, K1, K1 + 40, 0.5), armF: [lerp(22, 62, up), lerp(34, 28, up)], armB: [lerp(18, 56, up), lerp(30, 30, up)], headTilt: -6 * up }));
   } else {
     // he turns and sees the neighbours' shops burning; the smile goes
     const turn = ik(f, TURN0, TURN1);
@@ -118,8 +118,8 @@ const fireActors = (f: number): Act[] => {
       brow: lerp(0.9, -0.95, ik(f, TURN0, TURN1 + 14)),
       eyeOpen: lerp(0.9, 1.12, turn) - fall * 0.35,
       mouth: f < TURN1 + 6 ? "smile" : "sad",
-      armF: [lerp(70, 18, ik(f, M0 + 2, M0 + 20)), lerp(60, 30, ik(f, M0 + 2, M0 + 20))],
-      armB: [lerp(64, 14, ik(f, M0 + 2, M0 + 20)), lerp(62, 28, ik(f, M0 + 2, M0 + 20))],
+      armF: [lerp(62, 18, ik(f, M0 + 2, M0 + 20)), lerp(28, 30, ik(f, M0 + 2, M0 + 20))],
+      armB: [lerp(56, 14, ik(f, M0 + 2, M0 + 20)), lerp(30, 28, ik(f, M0 + 2, M0 + 20))],
       headTilt: fall * 14,
       look: 0,
     }));
@@ -137,7 +137,7 @@ const fireActors = (f: number): Act[] => {
       h: HN,
       look: CRIER,
       pose: there
-        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 84, point), lerp(30, 8, point)], armB: [-8, 20], lean: 6 }
+        ? { ...base(f), brow: 0.6, eyeOpen: 1.15, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [lerp(20, 50, point), lerp(30, 12, point)], armB: [-8, 20], lean: 6 }
         : { ...base(f), ...walkPose(f, k, 2.6), lean: 14, brow: 0.6, mouth: "open", talk: talkAt(f, K0, K1 - 4, 0.55), armF: [40, 40], armB: [-30, 40] },
     });
   }
@@ -158,7 +158,7 @@ const lampActors = (f: number): Act[] => {
   if (f < R.sawaal[0]) {
     // thirty years: alone in his shop at night, kneeling by the lamp, hands raised in dua
     const up = ik(f, T0 + 6, T0 + 30);
-    return [sari(f, SARI_IN, SARI_IN_FACE, { kneel: 1, lean: 8, headTilt: 12, brow: -0.9, eyeOpen: 0.35, mouth: "sad", armF: [lerp(26, 70, up), lerp(40, 66, up)], armB: [lerp(24, 66, up), lerp(42, 68, up)], look: 0 }, true)];
+    return [sari(f, SARI_IN, SARI_IN_FACE, { kneel: 1, lean: 8, headTilt: 12, brow: -0.9, eyeOpen: 0.35, mouth: "sad", armF: [lerp(26, 36, up), lerp(40, 88, up)], armB: [lerp(24, 32, up), lerp(42, 90, up)], look: 0 }, true)];
   }
   // the young man asks; Sari answers
   const listen = f < S1 - 4;
@@ -170,15 +170,15 @@ const lampActors = (f: number): Act[] => {
 };
 
 const dawnActors = (f: number): Act[] => {
-  // the rebuilt bazaar at dawn: old Sari crosses the lane to his neighbour and helps him put up his shop's awning pole
+  // the rebuilt bazaar at dawn: old Sari crosses the lane to his neighbour and greets him, both smiling
   const k = ik(f, H0 - 4, H0 + 80);
   const there = k >= 0.99;
   const help = ik(f, H0 + 86, H0 + 104);
   const sariAt = mix3(SARI_DAWN0, SARI_DAWN1, k);
   const toDost = norm(sub(DOST_AT, sariAt));
   return [
-    sari(f, sariAt, there ? toDost : norm(sub(SARI_DAWN1, SARI_DAWN0)), there ? { armF: [lerp(16, 96, help), lerp(18, 20, help)], armB: [lerp(-8, 92, help), lerp(14, 22, help)], brow: 0.5, mouth: "smile", headTilt: -4, lean: 4 } : { ...walkPose(f, k, 5.4), brow: 0.4, mouth: "smile", lean: 6 }, true),
-    { key: "dost", at: DOST_AT, face: norm(sub(sariAt, DOST_AT)), h: HM, look: DOST, pose: { ...base(f), armF: [lerp(30, 100, help), 18], armB: [lerp(24, 94, help), 20], brow: f > H0 + 100 ? 0.8 : 0.2, mouth: f > H0 + 100 ? "smile" : "neutral", eyeOpen: 1.05 } },
+    sari(f, sariAt, there ? toDost : norm(sub(SARI_DAWN1, SARI_DAWN0)), there ? { armF: [lerp(16, 44, help), lerp(18, 34, help)], armB: [lerp(-8, 14, help), lerp(14, 22, help)], brow: 0.5, mouth: "smile", headTilt: -4, lean: 4 } : { ...walkPose(f, k, 5.4), brow: 0.4, mouth: "smile", lean: 6 }, true),
+    { key: "dost", at: DOST_AT, face: norm(sub(sariAt, DOST_AT)), h: HM, look: DOST, pose: { ...base(f), armF: [lerp(20, 40, help), lerp(28, 36, help)], armB: [18, 30], brow: f > H0 + 100 ? 0.8 : 0.2, mouth: f > H0 + 100 ? "smile" : "neutral", eyeOpen: 1.05 } },
   ];
 };
 
@@ -198,37 +198,41 @@ const C_A = sh([-0.95, 1.55, 2.0], [0.2, 1.45, -3.0], 36);
 const C_B = sh([-0.9, 1.55, 1.85], [-0.3, 1.45, -1.6], 38);
 // Sari's face: "Alhamdulillah!"
 // (from across the lane, so his own shop stands whole behind him)
-const R_A = sh([0.45, 1.55, 0.0], SH, 21);
-const R_B = sh([0.3, 1.54, 0.05], SH, 19);
+const SH_C = head(SARI_FRONT, 1.34); // where the cut-out head sits in a close shot
+const R_A = sh([0.6, 1.38, -0.05], SH_C, 22);
+const R_B = sh([0.45, 1.37, 0.0], SH_C, 20);
 // over his back towards the burning shops, the neighbour on his knees
 const B_A = sh([-1.8, 1.9, 4.2], [-0.22, 1.25, -1.58], 50);
 const B_B = sh([-1.72, 1.8, 3.75], [-0.2, 1.22, -1.6], 47);
 // his face falls (3/4, fire light on it)
-const D_A = sh([0.55, 1.56, -0.25], SH, 22);
-const D_B = sh([0.42, 1.54, -0.2], SH, 19);
+const D_A = sh([0.7, 1.38, -0.3], SH_C, 23);
+const D_B = sh([0.55, 1.37, -0.25], SH_C, 20);
 // thirty years later: his shop at night from the lane, the lamp, old Sari kneeling
 const SI_H: V3 = head(SARI_IN, FL + 1.0);
 const T_A = sh([-1.05, 1.55, -0.85], [-3.45, FL + 0.8, 0.05], 40);
 const T_B = sh([-1.4, 1.45, -0.7], [-3.5, FL + 0.82, 0.0], 36);
-const TC_A = sh(front(SARI_IN, SARI_IN_FACE, 1.95, FL + 1.06, -0.2), SI_H, 22);
-const TC_B = sh(front(SARI_IN, SARI_IN_FACE, 1.8, FL + 1.04, -0.18), SI_H, 20);
+const SI_C: V3 = head(SARI_IN, FL + 0.88);
+const TC_A = sh(front(SARI_IN, SARI_IN_FACE, 2.05, FL + 0.94, -0.2), SI_C, 24);
+const TC_B = sh(front(SARI_IN, SARI_IN_FACE, 1.9, FL + 0.93, -0.18), SI_C, 22);
 // the question: over Sari's shoulder to the young man
 const QS_H: V3 = head(SAAIL_AT, FL + 1.06);
-const Q_A = sh([-4.3, FL + 1.2, -0.6], [-2.6, FL + 0.98, 0.62], 34);
-const Q_B = sh([-4.2, FL + 1.18, -0.55], [-2.6, FL + 1.0, 0.62], 31);
+// (from where Sari kneels, so he himself is not in the picture)
+const Q_A = sh([-3.62, FL + 0.98, -0.2], [-2.6, FL + 0.9, 0.62], 38);
+const Q_B = sh([-3.56, FL + 0.97, -0.16], [-2.6, FL + 0.9, 0.62], 34);
 // the answer: his face, from the young man's side
-const AN_A = sh([-2.15, FL + 1.06, 0.2], SI_H, 21);
-const AN_B = sh([-2.25, FL + 1.04, 0.15], SI_H, 19);
+const AN_A = sh([-1.45, FL + 0.94, 0.3], SI_C, 22);
+const AN_B = sh([-1.6, FL + 0.93, 0.26], SI_C, 20);
 // "…mera dil sirf apne liye khush hua": both in profile, the shelves behind
 const MID = mix3(SARI_IN, SAAIL_AT, 0.5);
-const P_A = sh(front(MID, [-toSaail[2], 0, toSaail[0]], -1.55, FL + 1.03), head(MID, FL + 0.86), 34);
-const P_B = sh(front(MID, [-toSaail[2], 0, toSaail[0]], -1.4, FL + 1.0), head(MID, FL + 0.88), 31);
+// (from the lane into the shop: both of them, the shelves behind)
+const P_A = sh([-0.4, 1.3, -0.7], head(MID, FL + 0.72), 48);
+const P_B = sh([-0.6, 1.28, -0.62], head(MID, FL + 0.74), 45);
 // dawn: the rebuilt lane, Sari crossing to his neighbour
 const N_A = sh([-0.9, 1.5, 3.6], [0.7, 1.2, -1.4], 40);
 const N_B = sh([-0.55, 1.48, 2.7], [0.95, 1.2, -1.45], 36);
 // the crane up over the bazaar at dawn (end text)
 const U_A = sh([-0.2, 2.0, 3.6], [0.6, 1.2, -2.6], 44);
-const U_B = sh([-0.1, 5.2, 6.4], [0.2, 0.6, -5.2], 48);
+const U_B = sh([0.4, 4.6, 5.6], [0.2, 0.6, -5.2], 48);
 const SEGS: Seg[] = [
   { a: 0, b: AAG_CUT, s0: F_A, s1: F_B, focus: SH, range: 2.5 },
   { a: AAG_CUT, b: R.aag[1], s0: W_A, s1: W_B, focus: [-0.8, 1, -2], range: 10 },

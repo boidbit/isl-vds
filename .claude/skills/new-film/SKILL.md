@@ -177,7 +177,44 @@ on top ("QAYAMAT KA SAWAAL"), a gold ribbon with the reference. Our rules on top
 - The cover is seen only on the profile, Explore and search (~10-15% of Instagram views); the Reels tab plays from
   frame 0, so frame 0 needs the same hook (story-craft 0b, "First frame").
 The kit (`Thumbnail.tsx`) today: one frame + zoom + text top/bottom + circle/arrow; the split, middle text, label and
-ribbon are added with the first film that uses them (main-bimaar-tha).
+ribbon are `src/two-d/film/HighCtrThumb.tsx` (first used by main-bimaar-tha, then nastik-jo-khud-haar-gaya).
+
+### 3c3. Creative suspense cover for EVERY film (owner, 2026-12-17: "idea 1 jaise creative aur suspenseful thumbnail har story ke liye")
+Owner: "tum bahut basic thumbnail banate ho". A single zoomed frame + 3 words is the BASIC cover; it is not enough any more.
+Every film gets the split cover (`HighCtrThumb`, as `visuals.thumbnails[0]`, so it IS `thumb-<id>` / `thumb-<id>-en`; the old frame
+cover can stay as a later variant). Recipe, in this order (write the 6 answers in the camera plan before building):
+1. **The impossible claim = the question.** From the story pick the ONE thing a viewer cannot believe (a boat that builds
+   itself, a drop that outweighs a mountain, a dog that saves a sinner) and write it as 2-4 words + "?" in the viewer's
+   voice ("KASHTI KHUD BAN GAYI?", "SIRF 1 BOOND?"). Curiosity gap: it names the puzzle, NEVER the answer or the ending.
+   **Text feel (owner, 2026-12-17: "maja nahi aaya, text aisa ho ki CTR high ho"; the plain question alone was too flat):** copy the owner's own
+   covers ("SIRF 1 SECOND... SAB KHATAM?!"): TWO lines, line 1 gold-yellow = the small setup / cost / quote, line 2 white with a red glow
+   (`colors` of `HighCtrThumb`) = the one-word shock, ending in "?!" or "!"; short punchy words so the letters get huge ("NAMUMKIN!" fills the width);
+   the puzzle goes into the red label when the big text is a quote. **Claude CHOOSES the text itself (owner, 2026-12-17: "apni pasand se aage har story ka creative aur suspense wala thumbnail banana,
+skill me daal do"): no question, no waiting.** Write 3 candidates (stake+shock "EK KASHTI… / NASTIK CHUP?!", quote+one word
+"NASTIK BOLA: / NAMUMKIN!", debate question "DUNIYA KHUD / BAN GAYI?!"), pick the one that matches the picture and has the
+biggest short word, make it `thumbnails[0]` (= `thumb-<id>`), keep the other two as `-v2` / `-v3` (free alternatives, rendered only
+if the owner asks). Show the owner the FINAL cover (ur + en) with ONE line on why this text; he may change it, you never ask first. Words stay inside the source's meaning (a quote must be in the story).
+2. **Two moments, two temperatures.** Top, cold blue/dark: the doubt, problem or the sneering side (a face, laughing,
+   afraid, shocked: eyes + mouth readable at thumb size, `mouth: "laugh"` exists in `FrontFace.tsx` for a real laugh, talk 0).
+   Bottom, warm gold: the impossible thing itself (planks flying into a boat, the light, the door), no person needed.
+3. **One face, big.** The face is the hook (cover seen at ~200 px): chin about y 780, text lines below it, face
+   `filter: brightness(1.2) saturate(1.15)`, background darkened + a cold glow behind it (gradient BEHIND the face, never over it).
+4. **Small red label = the reel's hook words** ("IMAM DER SE AAYE…"), so cover and first line say the same thing.
+5. **Honest gold ribbon:** the exact reference for a Hadith ("Sahih Muslim 2569"); a famous story that is not a Hadith says
+   "Mashhoor waqia" / "Famous story", never the word Hadith. No false claim on the cover.
+6. **Rules that never bend:** built from the film's own world + people (same look); key text inside the middle 3:4 band
+   (label y 262+, lines centred on y 960, ribbon y 1548); Islamic rules (a revered Imam / Prophet / Companion has NO face on
+   the cover: use the other side of the story: his opponent, the crowd, the miracle); hands shown only with wrist, fingers,
+   thumb (hands gate); no line that mocks the religion; ur AND en text (`lang` prop, wider caps `charW` 0.7 for W/M/D).
+Build: `ThumbTop` / `ThumbBottom` = `World3D` + the film's own world component at ONE chosen frame with a hand-set `Shot`
+(a low, close camera; try 3-4 `Shot`s as temporary `thumbnails[]` probes at `--scale=0.5`, ~20 s each, then delete the probes) +
+`MusafirFront` for the face; `topShift` / `bottomShift` slide the picture inside its half. Render with
+`REMOTION_BROWSER=... npx remotion still src/index.ts thumb-<id>[-en] out.png --gl=swangle`. LOOK at it at full size
+before showing the owner: face readable? text not on the face? no Imam face? no stub hands? Save the result as
+`docs/thumb-examples/<id>-ur.jpg` / `-en.jpg`; first examples: `nastik-cover-1..3-ur.jpg` (nastik-jo-khud-haar-gaya: `thumbnails` = 3 text options via `mkCover`).
+Honest expectation: the cover is seen on profile / Explore /
+search only (~10-15% of Instagram views), so it is a hope for clicks and for a grid that looks like one channel, not a proven
+lever; the first 3 s of the video and the share design stay the main work.
 
 ## 3c2. Arabic card + frame thumbnail: ASK every new film (owner, 2026-12-13)
 The owner's best video (340k views) had a gold-framed cream card on a purple, rayed background with the Arabic
