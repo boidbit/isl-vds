@@ -107,7 +107,10 @@
    "branches": [
     "claude/youthful-clarke-gy25gv"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-17",
+    "assets": 10
+   }
   },
   {
    "slug": "baadal-aur-baagh-ka-raaz",

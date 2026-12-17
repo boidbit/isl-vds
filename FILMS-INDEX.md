@@ -11,7 +11,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 |---|---|---|---|---|
 | aabid-ki-kasam | Aabid ki Kasam | Muslim 2621; Abu Dawud 4901 | main | film-aabid-ki-kasam (2026-11-30) |
 | aadha-seb | Aadha Seb, Poori Zindagi | Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376); Tirmidhi 614 | main | film-aadha-seb (2026-12-16) |
-| aadha-seb-real | Aadha Seb, Poori Zindagi (real world) | Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376); Tirmidhi 614 | main | - |
+| aadha-seb-real | Aadha Seb, Poori Zindagi (real world) | Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376); Tirmidhi 614 | main | film-aadha-seb-real (2026-12-17) |
 | baadal-aur-baagh-ka-raaz | Baadal Aur Baagh Ka Raaz | Muslim 2984a | main archive/films; claude/adoring-newton-hixrxk, claude/eloquent-cerf-8prtlq | film-baadal-aur-baagh-ka-raaz (2026-11-27) |
 | badshah-kahan-hain | Badshah Kahan Hain? | Bukhari 7382 | main | film-badshah-kahan-hain (2026-12-13) |
 | billi-aur-aurat | Billi aur Aurat | Bukhari 2365 | main | film-billi-aur-aurat (2026-11-27) |
