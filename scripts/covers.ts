@@ -37,7 +37,6 @@ const serveUrl = await bundle({ entryPoint: join(root, "src/index.ts"), publicDi
 
 if (mode === "probe" || mode === "frames") {
   const ids = mode === "probe" ? rest : [rest[0]];
-  const comp = await selectComposition({ serveUrl, id: "probe-frame", inputProps: { filmId: ids[0], at: 0 }, browserExecutable, chromiumOptions });
   for (const id of ids) {
     const f = film(id);
     let frames: number[];
@@ -49,7 +48,10 @@ if (mode === "probe" || mode === "frames") {
     }
     for (const fr of frames) {
       const file = join(out, `${id}__${fr}.png`);
-      await renderStill({ serveUrl, composition: comp, frame: 0, output: file, inputProps: { filmId: id, at: fr }, scale: Number(values.scale), browserExecutable, chromiumOptions });
+      const inputProps = { filmId: id, at: fr };
+      // the props must be given to selectComposition too, or the composition keeps its default `at`
+      const comp = await selectComposition({ serveUrl, id: "probe-frame", inputProps, browserExecutable, chromiumOptions });
+      await renderStill({ serveUrl, composition: comp, frame: 0, output: file, inputProps, scale: Number(values.scale), browserExecutable, chromiumOptions });
     }
     console.log(`${id}: ${frames.length} frames (${f.scenes.length} scenes)`);
   }
