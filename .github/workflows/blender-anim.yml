@@ -76,7 +76,7 @@ jobs:
           for p in frames/*.png; do ffmpeg -loglevel error -y -i "$p" -q:v 3 "jpg/$(basename "$p" .png).jpg"; done
           ls jpg | wc -l
       - uses: actions/upload-artifact@v4
-        with: { name: "anim-${{ inputs.film }}-${{ matrix.range }}", path: jpg/, retention-days: 3 }
+        with: { name: "anim-${{ inputs.film }}-${{ strategy.job-index }}", path: jpg/, retention-days: 3 }
 
   pack:
     needs: render
