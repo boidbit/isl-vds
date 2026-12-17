@@ -453,11 +453,11 @@ def lathe3(name, prof, m, at, s=1.0, segs=28, sub=1, cap=False):
     return put(o)
 
 
-def cyl3(name, p, r, h, m, r2=None, axis="y", segs=16, bevel=0.0):
+def cyl3(name, p, r, h, m, r2=None, axis="y", segs=16, bevel=0.0, smooth=True):
     """Cylinder centred at three.js p along three axis x/y/z."""
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, segments=segs, radius1=r, radius2=r if r2 is None else r2, depth=h)
-    o = new_obj(name, bm, [m], smooth=True, sub=0)
+    o = new_obj(name, bm, [m], smooth=smooth, sub=0)
     o.location = V(*p)
     if axis == "x":
         o.rotation_euler = (0, R(90), 0)
@@ -603,7 +603,7 @@ CURTAIN.location = Vector((0, 0, -(DOOR_H - 0.12) / 2 + 0.03))
 cyl3("c_rope", (0, DOOR_H - 0.02, ZF + T + 0.07), 0.012, 2 * DOOR_X + 0.1, M["rope"], axis="x", segs=6)
 # the empty niche (taaq) with a small arched top, and its little shelf
 box3("niche", (NICHE[0], NICHE[1], ZB + 0.02), (0.5, 0.55, 0.06), M["niche"], bevel=0)
-cyl3("niche_arch", (NICHE[0], NICHE[1] + 0.27, ZB + 0.02), 0.25, 0.06, M["niche"], axis="z", segs=20)
+cyl3("niche_arch", (NICHE[0], NICHE[1] + 0.27, ZB + 0.015), 0.25, 0.05, M["niche"], axis="z", segs=32, smooth=False)
 box3("niche_shelf", (NICHE[0], NICHE[1] - 0.3, ZB + 0.08), (0.62, 0.05, 0.16), M["beam"], bevel=0.01)
 # a peg with the old shawl: the only other thing in the room
 cyl3("peg", (X0 + 0.08, 1.75, -3.0), 0.025, 0.2, M["wood"], axis="x", segs=8)
@@ -653,7 +653,7 @@ for o in bpy.data.objects:
 box3("matka_ring", (MATKA[0], 0.03, MATKA[2]), (0.5, 0.06, 0.5), M["stone"], bevel=0.02)
 # wudu basin + water + ripple rings + a lota
 lathe3("basin", [(0.24, 0.0), (0.27, 0.02), (0.34, 0.2), (0.36, 0.24)], M["clay2"], BASIN, segs=32, sub=1)
-WATER = cyl3("water", (BASIN[0], 0.2, BASIN[2]), 0.32, 0.01, M["water"], segs=32)
+WATER = cyl3("water", (BASIN[0], 0.2, BASIN[2]), 0.32, 0.01, M["water"], segs=32, smooth=False)
 RINGS = []
 for i in range(3):
     rm = mat_simple("ring%d" % i, "#e8fff6", rough=0.2, emit="#e8fff6", es=0.0)
@@ -681,7 +681,7 @@ for i, (x, z, h) in enumerate(((1.6, 4.25, 0.32), (2.2, 4.3, 0.22), (1.1, 4.32, 
     box3("rubble%d" % i, (x, h / 2, z), (0.5, h, 0.4), M["stone"], bevel=0.02, roty=0.4 * i, wob=0.07, cuts=4)
 # tandoor oven: clay cone, sooty mouth, a few dead sticks
 lathe3("oven", [(0.56, 0.0), (0.52, 0.3), (0.4, 0.7), (0.24, 0.86), (0.2, 0.88)], M["clay2"], OVEN, segs=28)
-cyl3("oven_mouth", (OVEN[0], 0.875, OVEN[2]), 0.2, 0.02, M["soot"], segs=24)
+cyl3("oven_mouth", (OVEN[0], 0.875, OVEN[2]), 0.2, 0.02, M["soot"], segs=24, smooth=False)
 for i in range(5):
     o = cyl3("stick%d" % i, (OVEN[0] + 0.7 + 0.05 * i, 0.03, OVEN[2] - 0.2 + 0.08 * i), 0.018, 0.7 + 0.1 * (i % 2), M["wood"], axis="x", segs=5)
     o.rotation_euler = (0, R(90), R(18 * i - 30))
@@ -807,7 +807,7 @@ for r in range(5):
     box3("m_mat%d" % r, (0, 0.03, -1 - r * 1.4), (2 * MX - 0.4, 0.016, 1.2), M["mats"], bevel=0.004)
 box3("m_qibla", (0, MH / 2, QZ - 0.2), (2 * MX + 0.8, MH, 0.4), M["bricks"], bevel=0.04, wob=0.02, cuts=6)
 box3("m_mihrab", (0, 1.15, QZ + 0.03), (1.0, 2.3, 0.06), M["mihrab"], bevel=0)
-cyl3("m_mihrab_arch", (0, 2.3, QZ + 0.03), 0.5, 0.06, M["mihrab"], axis="z", segs=28)
+cyl3("m_mihrab_arch", (0, 2.3, QZ + 0.025), 0.5, 0.05, M["mihrab"], axis="z", segs=40, smooth=False)
 for sx in (-1, 1):  # carved plaster frame round the mihrab
     box3("m_band_s", (sx * 0.68, 1.4, QZ + 0.06), (0.26, 2.8, 0.06), M["carved"], bevel=0.01)
 box3("m_band_t", (0, 2.95, QZ + 0.06), (1.62, 0.3, 0.06), M["carved"], bevel=0.01)
