@@ -90,6 +90,8 @@ const FX = -90;
 const PLOT: [number, number, number, number] = [FX - 3.6, FX + 3.6, -9.5, -1.5];
 const WHEAT = wheatPoints(PLOT, 0.5, 0.12, 1.05);
 const MX = MDN.MASJID[0];
+/** the listeners sit in the sunlit courtyard in front of the hall (open sightlines: the pillar rows stand behind them) */
+const SZ = -1.8;
 const KISAN_AT: V3 = [FX - 0.6, 0, 0.7];
 const HEAPS: { x: number; z: number; r: number; h: number; seed: number }[] = [
   { x: FX - 7.5, z: -14, r: 5.2, h: 4.6, seed: 1 },
@@ -294,14 +296,16 @@ const kisanBody = (f: number): Puppet3DActor => {
 };
 
 // ------------------------------------------------------------------ the masjid scene: the listeners
-const hall = (f: number, kind: "wide" | "smile"): Puppet3DActor[] => {
+const hall = (f: number, kind: "wide" | "smile" | "gesture"): Puppet3DActor[] => {
   const sm = kind === "smile" ? ik(f, K.SMILE, K.SMILE + 26) : 0;
   const pose = (seed: number, tilt: number): Partial<MusafirPose> => ({ ...base(f, seed), kneel: 1, lean: 6, headTilt: tilt + 2 * sn(f, 23, seed), armF: [14, 30], armB: [10, 26], brow: 0.1 + 0.4 * sm, mouth: sm > 0.4 ? "smile" : "neutral", look: -0.4 });
+  const speak = f >= L9 && f < L10;
+  const gest = kind === "gesture" ? 1 : 0;
   return [
-    P("ameer", AMEER, H_A, [MX - 1.9, 0, MDN.HALL_Z], [-0.8, 0, 0.6], pose(3, -2)),
-    P("mazdoor", MAZDOOR, H_M, [MX - 0.5, 0, MDN.HALL_Z + 0.1], [-0.8, 0, 0.6], pose(5, -4)),
-    P("ladka", LADKA, H_L, [MX + 0.85, 0, MDN.HALL_Z], [-0.8, 0, 0.6], pose(9, -2)),
-    P("dehaati", DEHAATI, H_D, [MX + 2.3, 0, MDN.HALL_Z + 0.2], [-0.8, 0, 0.5], { ...pose(11, 0), headTilt: 2, armF: [24 + 8 * sn(f, 9), 34], brow: 0.3, talk: f >= L9 && f < L10 ? 0.4 + 0.4 * Math.abs(Math.sin(f / 3)) : 0, mouth: "neutral" }, { hero: true }),
+    P("ameer", AMEER, H_A, [MX - 1.6, 0, SZ], [-0.8, 0, 0.6], pose(3, -2)),
+    P("mazdoor", MAZDOOR, H_M, [MX - 0.55, 0, SZ + 0.1], [-0.8, 0, 0.6], pose(5, -4)),
+    P("ladka", LADKA, H_L, [MX + 0.5, 0, SZ], [-0.8, 0, 0.6], pose(9, -2)),
+    P("dehaati", DEHAATI, H_D, [MX + 1.55, 0, SZ + 0.2], [-0.8, 0, 0.5], { ...pose(11, 0), headTilt: 2, armF: [lerp(24, 58, gest) + 8 * sn(f, 9), lerp(34, 20, gest)], armB: [lerp(10, 44, gest) + 6 * sn(f, 7), 26], brow: 0.3 + 0.2 * sm, talk: speak ? 0.4 + 0.4 * Math.abs(Math.sin(f / 3)) : 0, mouth: sm > 0.4 ? "smile" : "neutral" }, { hero: true }),
   ];
 };
 
@@ -336,7 +340,7 @@ const planAt = (f: number): Plan => {
   if (f < L3) {
     // Allah asks: the whole man in his garden, hoe planted, he looks up (the question is told, never shown)
     const k = ck(f, K.UP, L3);
-    const s = moveShot(f, K.UP, L3, sh([FX - 3.4, 0.95, 3.4], [FX - 0.7, 1.45, 0.7], 46), sh([FX - 2.5, 1.05, 2.4], [FX - 0.6, 1.55, 0.7], 40));
+    const s = moveShot(f, K.UP, L3, sh([FX - 3.0, 0.85, 3.0], [FX - 0.7, 1.4, 0.7], 44), sh([FX - 2.3, 1.0, 2.3], [FX - 0.6, 1.5, 0.7], 38));
     const a = P("kisan", KISAN, H_K, KISAN_AT, [-0.5, 0, 1], kisanPose(f, { headTilt: lerp(-6, -12, k), brow: lerp(0.3, 0.6, k), look: 0.8, armF: [10, 22] }), { hero: true, light: "r" });
     return { kind: "world", shot: drift(f, s, 0.012), focus: [FX - 0.6, 1.3, 0.7], range: 6, actors: [a], tone: TONE.sun, dust: true };
   }
@@ -383,39 +387,58 @@ const planAt = (f: number): Plan => {
   // ---------------------------------------------------------------- "pahaadon jaise": the camera rises from the man to the heaps
   if (f < L7) {
     const k = ck(f, L6, L7);
-    const s = moveShot(f, L6, L7, sh([FX - 1.2, 0.9, 5.2], [FX - 1.4, 1.1, -0.4], 46), sh([FX - 2.0, 7.2, 12.0], [FX - 0.2, 3.0, -16], 52));
+    const s = moveShot(f, L6, L7, sh([FX - 1.2, 0.9, 5.2], [FX - 1.4, 1.1, -0.4], 46), sh([FX - 1.8, 3.4, 9.4], [FX - 0.6, 2.3, -12], 50));
     const a = P("kisan", KISAN, H_K, [FX - 1.4, 0, -0.4], [0, 0, 1], { ...base(f, 5), hold: null, grip: false, lean: -2, headTilt: lerp(-12, -4, k), armF: [6, 12], armB: [4, 12], brow: 0.9, mouth: "smile", look: 0 }, { hero: true, light: "r" });
-    return { kind: "world", shot: drift(f, s, 0.012), focus: [lerp(FX - 1.4, FX - 0.5, k), lerp(1.1, 2.6, k), lerp(-0.4, -14, k)], range: lerp(4, 24, k), actors: [a], tone: TONE.sun, dust: true };
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [lerp(FX - 1.4, FX - 0.8, k), lerp(1.1, 1.8, k), lerp(-0.4, -6, k)], range: lerp(4, 16, k), actors: [a], tone: TONE.sun, dust: true };
+  }
+  if (f < L7 + 70) {
+    // Allah's words, warm: the whole man among his heaps, a shy smile
+    const k = ck(f, L7, L7 + 70);
+    const s = moveShot(f, L7, L7 + 70, sh([FX + 1.6, 1.0, 3.2], [FX - 1.2, 1.4, -0.4], 46), sh([FX + 0.6, 1.1, 2.4], [FX - 1.2, 1.5, -0.4], 40));
+    const a = P("kisan", KISAN, H_K, [FX - 1.2, 0, -0.4], [0.5, 0, 1], { ...base(f, 5), hold: null, grip: false, lean: 2, headTilt: lerp(2, 10, k), armF: [8, 16], armB: [6, 14], brow: 0.55, mouth: "smile", look: -0.3 }, { hero: true, light: "r" });
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [FX - 1.2, 1.4, -0.4], range: 6, actors: [a], tone: TONE.warm, dust: true };
   }
   if (f < L8)
-    // Allah's words, warm: he smiles, shy, a hand on his cap
     return faceBg(f, [FX + 1.6, 1.5, 3.4], [FX - 5, 3.4, -16], {
       range: 14,
-      face: { who: "kisan", a: L7, b: L8, s0: 1.7, push: 0.2, y: 1450, light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.55, brow: 0.55, lookX: 0.1, lookY: 0.1, mouth: "smile", tilt: 3, turn: 0.1 } },
+      face: { who: "kisan", a: L7 + 70, b: L8, s0: 1.7, push: 0.2, y: 1450, light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, brow: 0.55, lookX: 0.1, lookY: 0.1, mouth: "smile", tilt: 3, turn: 0.1 } },
       tone: TONE.warm,
     });
   // ---------------------------------------------------------------- s3: the masjid of Madinah, the listeners
-  if (f < L9) {
-    const k = ck(f, L8, L9);
-    const s = moveShot(f, L8, L9, sh([MX - 3.2, 1.0, MDN.HALL_Z + 5.4], [MX + 0.4, 0.95, MDN.HALL_Z], 42), sh([MX + 1.8, 1.0, MDN.HALL_Z + 3.6], [MX + 0.6, 0.9, MDN.HALL_Z], 36));
-    return { kind: "world", shot: drift(f, s, 0.012), focus: [lerp(MX - 0.5, MX + 1.8, k), 0.9, MDN.HALL_Z], range: 3, actors: hall(f, "wide"), tone: TONE.shade, shafts: true, bloom: 0.5 };
+  if (f < L8 + 100) {
+    const s = moveShot(f, L8, L8 + 100, sh([MX - 0.1, 1.35, SZ + 7.0], [MX, 0.8, SZ], 58), sh([MX, 1.2, SZ + 5.6], [MX, 0.8, SZ], 52));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [MX, 0.9, SZ], range: 3.4, actors: hall(f, "wide"), tone: TONE.shade, shafts: true, bloom: 0.5 };
   }
-  if (f < L10)
-    return faceBg(f, [MX + 4.6, 1.0, MDN.HALL_Z + 1.6], [MX - 2, 1.2, MDN.HALL_Z - 1.5], {
-      face: { who: "dehaati", a: L9, b: L10, s0: 1.7, push: 0.2, y: 1450, light: "r", talkWho: "narrator", pose: { brow: 0.45, lookX: -0.35, lookY: 0.05, mouth: "neutral", tilt: -2, turn: -0.1 } },
+  if (f < L9) {
+    const s = moveShot(f, L8 + 100, L9, sh([MX + 0.3, 1.1, SZ + 4.6], [MX + 0.9, 0.85, SZ], 44), sh([MX + 1.3, 1.0, SZ + 2.4], [MX + 1.55, 0.95, SZ], 32));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [MX + 1.5, 0.9, SZ], range: 2.6, actors: hall(f, "wide"), tone: TONE.shade, shafts: true, bloom: 0.5 };
+  }
+  if (f < L9 + 66)
+    return faceBg(f, [MX + 4.6, 1.0, SZ + 1.6], [MX - 2, 1.2, SZ - 1.5], {
+      face: { who: "dehaati", a: L9, b: L9 + 66, s0: 1.7, push: 0.2, y: 1450, light: "r", talkWho: "narrator", pose: { brow: 0.45, lookX: -0.35, lookY: 0.05, mouth: "neutral", tilt: -2, turn: -0.1 } },
       tone: TONE.shade,
       shafts: true,
     });
-  if (f < L11) {
-    // "muskura diye": the listeners' faces warm up (the Prophet ﷺ is only felt in their faces, never shown)
-    const k = ck(f, L10, L11);
-    const s = moveShot(f, L10, L11, sh([MX + 3.0, 1.0, MDN.HALL_Z + 3.4], [MX + 0.2, 0.95, MDN.HALL_Z], 36), sh([MX - 0.6, 0.95, MDN.HALL_Z + 2.6], [MX - 1.0, 0.9, MDN.HALL_Z], 32));
-    return { kind: "world", shot: drift(f, s, 0.01), focus: [lerp(MX + 1.2, MX - 1.0, k), 0.9, MDN.HALL_Z], range: 2.6, actors: hall(f, "smile"), tone: TONE.warm, shafts: true, bloom: 0.55 };
+  if (f < L10) {
+    // "hum to nahi!": he opens his hands, medium shot from his side
+    const s = moveShot(f, L9 + 66, L10, sh([MX + 3.6, 1.1, SZ + 2.8], [MX + 1.55, 0.9, SZ], 36), sh([MX + 3.0, 1.1, SZ + 2.4], [MX + 1.55, 0.95, SZ], 32));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [MX + 1.55, 0.9, SZ], range: 2.4, actors: hall(f, "gesture"), tone: TONE.shade, shafts: true, bloom: 0.5 };
   }
+  if (f < L10 + 80) {
+    // "muskura diye": the listeners' faces warm up (the Prophet ﷺ is only felt in their faces, never shown)
+    const s = moveShot(f, L10, L10 + 80, sh([MX - 1.4, 1.1, SZ + 5.0], [MX - 0.6, 0.9, SZ], 46), sh([MX + 0.8, 1.1, SZ + 4.4], [MX + 0.4, 0.9, SZ], 44));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [MX, 0.9, SZ], range: 3, actors: hall(f, "smile"), tone: TONE.warm, shafts: true, bloom: 0.55 };
+  }
+  if (f < L11)
+    return faceBg(f, [MX + 4.6, 1.0, SZ + 1.6], [MX - 2, 1.2, SZ - 1.5], {
+      face: { who: "dehaati", a: L10 + 80, b: L11, s0: 1.7, push: 0.15, y: 1450, light: "r", pose: { brow: 0.6, lookX: -0.4, lookY: 0.1, mouth: "smile", tilt: 2, turn: -0.1 } },
+      tone: TONE.warm,
+      shafts: true,
+    });
   // ---------------------------------------------------------------- s4: the question: back on the farm, the farmer smiling with an ear of wheat
   return faceBg(f, [FX + 1.8, 1.5, 3.2], [FX - 5, 3.2, -16], {
     range: 14,
-    face: { who: "kisan", a: L11, b: B("s4-sawal"), s0: 1.65, push: 0.15, y: 1160 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.6, brow: 0.5, lookX: 0, lookY: 0, mouth: "smile", tilt: 2, turn: 0.05 } },
+    face: { who: "kisan", a: L11, b: B("s4-sawal"), s0: 1.65, push: 0.15, y: 1160 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, brow: 0.5, lookX: 0, lookY: 0, mouth: "smile", tilt: 2, turn: 0.05 } },
     tone: TONE.warm,
   });
 };
