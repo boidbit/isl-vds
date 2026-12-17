@@ -13,6 +13,7 @@ import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
 import { FeelTest3D, FEEL_TEST_FRAMES } from "./three-d/FeelTest3D";
 import { WalkViewsTest, WALK_TEST_FRAMES } from "./three-d/WalkViewsTest";
 import { GolSirSheet, ToonKankarTest, TOON_TEST_FRAMES } from "./three-d/ToonKankarTest";
+import { ENV_TEST_FRAMES, EnvRealTest } from "./three-d/EnvRealTest";
 import { EPIC_SAMPLE_FRAMES, EpicCrownSample } from "./three-d/EpicCrownSample";
 import { RegistanSheet } from "./two-d/films/RegistanOont";
 import { KaantonSheet } from "./two-d/films/KaantonDaali";
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="test-feel-3d" component={FeelTest3D} durationInFrames={FEEL_TEST_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="test-walk-views" component={WalkViewsTest} durationInFrames={WALK_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-toon-kankar" component={ToonKankarTest} durationInFrames={TOON_TEST_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="test-env-real" component={EnvRealTest} durationInFrames={ENV_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="test-golsir-sheet" component={GolSirSheet} durationInFrames={2} fps={30} width={1920} height={1080} />
     <Composition id="sheet-registan-ka-oont" component={RegistanSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="sheet-kaanton-wali-daali" component={KaantonSheet} durationInFrames={1} fps={30} width={1920} height={1080} />

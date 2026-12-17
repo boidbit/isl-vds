@@ -81,3 +81,14 @@ question "Aur aap…?" (skill `story-craft` §5).
 
 ## 8. Islamic rules
 Exactly as CLAUDE.md: never show Allah, Prophets, angels or named Companions, not even as a 3D shape, shadow or light.
+
+## 9. Real-world kit (TEST only, owner 2026-12-17: "environment lena hai, puppet hamare hi"; not yet the default)
+The reference Shorts' worlds beat our boxes + 64-256 px canvas textures. `src/three-d/library/RealWorld.tsx` adds real CC0 photo
+textures (`python3 scripts/fetch-env.py <polyhaven-id>` -> `public/env/<id>/diff|nor|rough.jpg`, credits in `public/env/CREDITS.md`;
+polyhaven.com + ambientcg.com are reachable from the container), instanced wheat rows with wind, real palms, stones, plank fence,
+soft BLUE cast shadows (multiply blend) under cut-outs, warm low sun + cool ambient + haze (`GOLDEN_FARM`). Test: composition
+`test-env-real` (`src/three-d/EnvRealTest.tsx`), stills in `docs/env-test/`. Gotchas learned: in Remotion R3F only draws on `advance()`
+once per frame, so anything loaded async (textures) needs an `advance()` after it mounts (`usePBR` does it) or it is invisible;
+a texture-photo ground needs a colour multiplier above 1 (`new THREE.Color(1.6, 1.5, 1.3)`), photos of wood are dark; cut-outs are
+an SVG layer ABOVE the canvas, so keep 3D foreground (fence, trunk) off the cut-outs on screen. Render cost at 0.5 scale ~8-10 s/frame
+(4 cores), so test at 0.5 and render finals on GitHub.
