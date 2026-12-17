@@ -6,7 +6,7 @@ import { STORIES } from "./stories";
 import { DEMO_2D_FRAMES, Demo2D } from "./two-d/Demo2D";
 import { FilmPlayer, loadFilmMetadata, type FilmPlayerProps } from "./two-d/film/FilmPlayer";
 import { FILMS } from "./two-d/films";
-import { compositionId, PLATFORMS, thumbnailId } from "./two-d/film/schema";
+import { compositionId, endingPlatforms, thumbnailId } from "./two-d/film/schema";
 import { ProbeFrame, Thumbnail, thumbnailSize } from "./two-d/film/Thumbnail";
 import { DesertGallery } from "./two-d/library/DesertGallery";
 import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
@@ -31,7 +31,7 @@ import { INK_TEST_FRAMES, InkStyleTest } from "./two-d/samples/InkStyleTest";
 export const RemotionRoot: React.FC = () => (
   <>
     {Object.entries(FILMS).flatMap(([id, { film }]) =>
-      film.languages.flatMap((lang) => (film.endings ? PLATFORMS : (["youtube"] as const)).map((platform) => (
+      film.languages.flatMap((lang) => endingPlatforms(film).map((platform) => (
       <Composition
         key={`${id}-${lang}-${platform}`}
         id={compositionId(id, lang, platform)}

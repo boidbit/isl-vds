@@ -9,7 +9,7 @@ import { FILMS } from "../src/two-d/films";
 const [id, lang = "ur"] = process.argv.slice(2) as [string, Lang];
 const entry = FILMS[id];
 if (!entry) throw new Error(`unknown film ${id}`);
-if (entry.film.endings) {
+if (entry.film.endings && (entry.film.endings.instagram || entry.film.endings.facebook)) {
   const tp = join(import.meta.dirname, "..", "public", voiceDir(id, lang), "timing.json");
   const timing = existsSync(tp) ? TimingSchema.parse(JSON.parse(readFileSync(tp, "utf8"))) : null;
   const outro = planFilm(entry.film, entry.visuals, timing, lang).scenes.find((s) => s.id === OUTRO_ID);
