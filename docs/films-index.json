@@ -1,5 +1,5 @@
 {
- "generated_from": "77 branches + releases",
+ "generated_from": "78 branches + releases",
  "films": [
   {
    "slug": "aabid-ki-kasam",
@@ -28,6 +28,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -84,6 +85,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -109,6 +111,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/youthful-clarke-gy25gv",
     "claude/youthful-dirac-kf11pv"
@@ -128,6 +131,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/youthful-clarke-gy25gv",
     "claude/youthful-dirac-kf11pv"
@@ -148,6 +152,7 @@
    "archived_on_main": true,
    "branches": [
     "claude/adoring-newton-hixrxk",
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -179,6 +184,7 @@
    "archived_on_main": false,
    "branches": [
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -240,6 +246,7 @@
     "ccr-e86e68de-kc5jkb",
     "claude/adoring-newton-hixrxk",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -295,6 +302,7 @@
    "on_main": false,
    "archived_on_main": true,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -339,6 +347,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -395,6 +404,7 @@
    "archived_on_main": false,
    "branches": [
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -436,6 +446,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -472,6 +483,7 @@
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -526,6 +538,7 @@
     "ccr-2d1ebadd-z465r8",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -572,6 +585,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -607,6 +621,7 @@
    "archived_on_main": true,
    "branches": [
     "ccr-58acd966-bbqci1",
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -639,6 +654,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/youthful-clarke-gy25gv",
     "claude/youthful-dirac-kf11pv"
@@ -670,6 +686,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -719,6 +736,7 @@
    "archived_on_main": false,
    "branches": [
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -774,6 +792,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -827,6 +846,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
@@ -854,6 +874,7 @@
     "ccr-2d1ebadd-z465r8",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -924,6 +945,7 @@
     "claude/adoring-newton-hixrxk",
     "claude/blissful-noether-u0evkn",
     "claude/bold-ride-11otpu",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -984,6 +1006,7 @@
     "ccr-2d1ebadd-z465r8",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1035,6 +1058,7 @@
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1083,6 +1107,7 @@
     "ccr-03856897-o1l4rq",
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1139,6 +1164,7 @@
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1194,6 +1220,7 @@
     "ccr-2d1ebadd-z465r8",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1248,6 +1275,7 @@
     "ccr-8a14ad03-u75qrc",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1306,6 +1334,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1358,6 +1387,7 @@
    "branches": [
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -1389,6 +1419,20 @@
    }
   },
   {
+   "slug": "jannati-kisan",
+   "title": "Jannati Kisan (Sahih al-Bukhari 7519)",
+   "first_line": "Jannati Kisan (Sahih al-Bukhari 7519)",
+   "refs": [
+    "Bukhari 7519"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/bold-thompson-2qbtf0"
+   ],
+   "release": null
+  },
+  {
    "slug": "jo-aaj-bhi-dhans-raha-hai",
    "title": "Jo Aaj Bhi Dhans Raha Hai",
    "first_line": "Jo Aaj Bhi Dhans Raha Hai (Sahih al-Bukhari 5789)",
@@ -1401,6 +1445,7 @@
    "archived_on_main": true,
    "branches": [
     "ccr-2aa8b50a-p4venp",
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -1447,6 +1492,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1501,6 +1547,7 @@
    "archived_on_main": false,
    "branches": [
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -1541,6 +1588,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -1575,6 +1623,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/toon-mahal-sample",
     "claude/youthful-clarke-gy25gv",
@@ -1595,6 +1644,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/youthful-clarke-gy25gv",
     "claude/youthful-dirac-kf11pv"
@@ -1629,6 +1679,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1679,6 +1730,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -1729,6 +1781,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1798,6 +1851,7 @@
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1851,6 +1905,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
@@ -1874,6 +1929,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -1911,6 +1967,7 @@
     "ccr-8a14ad03-u75qrc",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -1958,6 +2015,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -2005,6 +2063,7 @@
     "ccr-2d1ebadd-z465r8",
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2048,6 +2107,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2072,6 +2132,7 @@
    "branches": [
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -2122,6 +2183,7 @@
     "ccr-ad45dc74-mvv95c",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2169,6 +2231,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2206,6 +2269,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2277,6 +2341,7 @@
     "claude/adoring-newton-hixrxk",
     "claude/blissful-noether-u0evkn",
     "claude/bold-ride-11otpu",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2334,6 +2399,7 @@
    "archived_on_main": true,
    "branches": [
     "ccr-4e9c1153-m9pd8x",
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2364,6 +2430,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -2410,6 +2477,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2455,6 +2523,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2489,6 +2558,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2523,6 +2593,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
@@ -2551,6 +2622,7 @@
     "ccr-03856897-o1l4rq",
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2595,6 +2667,7 @@
    "branches": [
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -2654,6 +2727,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -2708,6 +2782,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2776,6 +2851,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2828,6 +2904,7 @@
    "branches": [
     "ccr-06b408e8-xihzkr",
     "ccr-2d1ebadd-z465r8",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2895,6 +2972,7 @@
     "claude/adoring-newton-hixrxk",
     "claude/blissful-noether-u0evkn",
     "claude/bold-ride-11otpu",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -2951,6 +3029,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/fervent-pasteur-i33tx3",
     "claude/festive-mccarthy-31d92g",
     "claude/toon-mahal-sample",
@@ -2992,6 +3071,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -3063,6 +3143,7 @@
     "ccr-dd744275-wuw1hc",
     "ccr-e86e68de-kc5jkb",
     "claude/blissful-noether-u0evkn",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
@@ -3117,6 +3198,7 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eloquent-cerf-8prtlq",
     "claude/fervent-pasteur-i33tx3",
@@ -3162,6 +3244,7 @@
     "ccr-c5184189-56klqx",
     "ccr-d67ff0a9-gugnl8",
     "ccr-e86e68de-kc5jkb",
+    "claude/bold-thompson-2qbtf0",
     "claude/do-halke-kalime",
     "claude/eager-albattani-celr9b",
     "claude/eloquent-cerf-8prtlq",
