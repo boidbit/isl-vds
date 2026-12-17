@@ -1,0 +1,39 @@
+BAD aag#0                 79%  script: बग़दाद के बाज़ार में आग लगी… सरी सक़ती की दुकान भी वहीं थी।
+                         heard:  बग्डाद के बजार में आग लगी। सरी सक्ती की दुकान भी वहीं थी। एक आपनी शिल आया, सरी।
+                         !! extra at end: 'एकआपनशलआयसर'
+BAD khabar#0              41%  script: एक आदमी चिल्लाया: "सरी! आपकी दुकान बच गई!"
+                         heard:  आपकी दुगान बचकाई अल्हामदुलिल्ला
+                         !! missing at start: 'एकआदमचललयसर'
+                         !! extra at end: 'कईअलहमदललल'
+                         !! does not match the script (41%)
+BAD khabar#1              20%  script: अल्हम्दुलिल्लाह!
+                         heard:  फिर उनू ने मुड़कर दिखा।
+                         !! does not match the script (20%)
+BAD mudkar#0              70%  script: फिर उन्होंने मुड़ कर देखा… पड़ोसियों की दुकानें राख हो रही थीं।
+                         heard:  पडोसियों की दुकाने राख हो रही थी।
+                         !! missing at start: 'फरउनहनमडकरदख'
+OK  tees#0                89%  script: तीस साल तक वो उस एक अल्हम्दुलिल्लाह की माफ़ी माँगते रहे।
+                         heard:  बीस साल तक वो उस एक अल्हमदुलिल्लह की माभी मांग दे रहे।
+OK  sawaal#0              90%  script: किसी ने पूछा: "अल्हम्दुलिल्लाह कहना गुनाह था?"
+                         heard:  किसीने पुछा, अलहमदुलिल्ला कहना गुणा था?
+OK  sawaal#1              92%  script: नहीं। गुनाह ये था कि भाई जल रहे थे… और मेरा दिल सिर्फ़ अपने लिए ख़ुश हुआ।
+                         heard:  नहीं। गुना ये था कि भाई जल रहे थे पर मेरा दिल सिर्व अपनी लिए खुश हुआ।
+OK  hadith#0              95%  script: नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: तुम में कोई मोमिन नहीं… जब तक भाई के लिए वही न चाहो, जो अपने लिए चाहते हो।
+                         heard:  नभी सल्लाल्ला हु अलेही वसल्लम ने फरमाया, तुम्मे कोई मुमिन नहीं, जब तक भाई के लिए वही ना जाहो, जो अपने लिए जाहते हो।
+OK  outro-youtube#0       86%  script: सवाब के लिए शेयर करो।
+                         heard:  सबाब के लिए शेर करो।
+BAD outro-instagram#0     82%  script: सवाब के लिए शेयर करो।
+                         heard:  सब आप के लिए शेर करो।
+                         !! extra at start: 'सबआप'
+OK  outro-facebook#0      95%  script: सवाब के लिए शेयर करो।
+                         heard:  सवाब के लिए शैर करो।
+
+salawat: script 1x, heard 1x
+RESULT: 7 problem(s):
+  aag#0: extra at end: 'एकआपनशलआयसर'
+  khabar#0: missing at start: 'एकआदमचललयसर'
+  khabar#0: extra at end: 'कईअलहमदललल'
+  khabar#0: does not match the script (41%)
+  khabar#1: does not match the script (20%)
+  mudkar#0: missing at start: 'फरउनहनमडकरदख'
+  outro-instagram#0: extra at start: 'सबआप'
