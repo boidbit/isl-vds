@@ -1,0 +1,38 @@
+OK  s1-bazaar#0           96%  script: अमीर सोना बाँट रहे थे… और इस मज़दूर के हाथ ख़ाली थे।
+                         heard:  अमीर सुना बाट रहे थे और इस मसदूर के हाथ खाली थे।
+OK  s1-bazaar#1           92%  script: फिर भी, ये अमीरों से आगे निकलने वाला था। कैसे?
+                         heard:  फिर भी यह अमीरो से आगे निकलने वाला था।
+BAD s2-shikayat#0         72%  script: नमाज़ बराबर… बस सदक़ा नहीं।
+                         heard:  कैसे नमाज बराबर बस
+                         !! missing at end: 'सदकनह'
+BAD s2-shikayat#1         82%  script: नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "एक चीज़ सिखाऊँ, जिससे आगे वालों को पकड़ लो?"
+                         heard:  सथका नहीं नवीज सललालाहु अलही वसल्लम ने फरमाया एक चीज़ शिकाउं जिससे आगे वालो को पकड लो
+                         !! extra at start: 'सथकनहनवजस'
+                         !! missing at start: 'नबसल'
+OK  s3-ungliyan#0        100%  script: न पैसा, न मेहनत… सिर्फ़ उँगलियाँ।
+                         heard:  ना पैसा ना महनत, सिर्फ उंग्लियां
+OK  s3-ungliyan#1         81%  script: हर नमाज़ के बाद: सुब्हानअल्लाह तैंतीस, अल्हम्दुलिल्लाह तैंतीस, अल्लाहु अकबर तैंतीस।
+                         heard:  हर नमास के बाद सुपान ल्ला तेठीस अल्हांदु लिल्ला तेठीस अल्लाहु अक्बर तेठीस
+OK  s4-twist#0            95%  script: लेकिन… अमीरों ने भी सुन लिया, और पढ़ने लगे।
+                         heard:  लेकिन अमीरों ने भी सुन लिया और पड़ने लगे
+BAD s5-fazl#0             74%  script: आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "ये अल्लाह का फ़ज़्ल है, जिसे चाहे दे।"
+                         heard:  आपसलड़ सलना हुले वसलम ने फरमाया याँलाद का फजल हैं जिस से चाहे दे और आप
+                         !! extra at end: 'औरआप'
+BAD s6-sawal#0            71%  script: और आप… आज गिनेंगे?
+                         heard:  आज गिनेगे।
+                         !! missing at start: 'औरआप'
+OK  outro-youtube#0      100%  script: ऐसी कहानियों के लिए सब्सक्राइब करें।
+                         heard:  ऐसी कहानियों के लिए सब्सक्राइब करें।
+OK  outro-instagram#0     77%  script: ग़रीब दोस्त को ये राज़ भेजिए।
+                         heard:  घरीप दोस्त को ये राज भेजिये।
+OK  outro-facebook#0      75%  script: ये राज़ घर वालों को सुनाइए।
+                         heard:  कि राज घर्वालों को सुनाईये।
+
+salawat: script 2x, heard 1x
+RESULT: 6 problem(s):
+  s2-shikayat#0: missing at end: 'सदकनह'
+  s2-shikayat#1: extra at start: 'सथकनहनवजस'
+  s2-shikayat#1: missing at start: 'नबसल'
+  s5-fazl#0: extra at end: 'औरआप'
+  s6-sawal#0: missing at start: 'औरआप'
+  salawat said 1x in the clips, script has it 2x (split over two clips or repeated?)
