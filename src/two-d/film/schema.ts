@@ -91,6 +91,24 @@ const ThumbnailSchema = z.object({
   textAt: z.enum(["top", "bottom"]).default("top"),
 });
 
+/** Creative suspense cover (skill new-film 3c3): two frames of the film (cold top = the doubt / the face, warm bottom = the
+ * impossible thing) + label + two-line text + ribbon, 1080x1920. `at` = nominal frame; `focus` (0..1) lands on `y` px of its half. */
+const CoverSideSchema = z.object({
+  at: z.number(),
+  zoom: z.number().min(1).max(4).default(1.4),
+  focus: Pt.default([0.5, 0.5]),
+  /** where the focus point lands, in px inside its half (top: 560, bottom: 370 by default) */
+  y: z.number().optional(),
+});
+const CoverSchema = z.object({
+  top: CoverSideSchema,
+  bottom: CoverSideSchema,
+  label: z.object({ ur: z.string(), en: z.string().optional() }),
+  /** 1-2 lines: line 1 gold-yellow (setup / quote), line 2 white with a red glow (the shock), ending ?! or ! */
+  lines: z.object({ ur: z.array(z.string()).min(1).max(2), en: z.array(z.string()).min(1).max(2).optional() }),
+  ribbon: z.object({ ur: z.string(), en: z.string().optional() }),
+});
+
 /** `styleEn`: style prompt for the English track (else `style` is used). */
 const SpeakerSchema = z.object({ voice: z.string(), style: z.string().default(""), styleEn: z.string().optional() });
 
@@ -139,6 +157,8 @@ export const FilmSchema = z.object({
     })
     .default({}),
   thumbnail: ThumbnailSchema.optional(),
+  /** Creative suspense cover (skill new-film 3c3); when set it IS `thumb-<id>` (shorts only). */
+  cover: CoverSchema.optional(),
   /** Film look preset (colour grade, grain, thumbnail colours) from src/two-d/film/looks.ts. Each film picks a
    * different one so the channel's videos and thumbnails do not all look the same. */
   look: z.string().optional(),

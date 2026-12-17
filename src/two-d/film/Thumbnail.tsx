@@ -9,6 +9,7 @@ import type { Lang } from "./schema";
 import type { SceneCtx } from "./types";
 import { LookGrade, lookOf } from "./looks";
 import { World3D } from "../../three-d/library/World3D";
+import { HighCtrThumb } from "./HighCtrThumb";
 
 export type ThumbnailProps = { filmId: string; lang?: Lang; variant?: number };
 
@@ -17,8 +18,74 @@ export const thumbnailSize = (filmId: string) => (FILMS[filmId].film.format === 
 
 const RED = "#ff2b2b";
 
+/** One frame of a film's own world + people (1080x1920 shorts), zoomed so that `focus` (0..1) lands on (540, y). */
+export const FilmFrame: React.FC<{ filmId: string; at: number; zoom?: number; focus?: [number, number]; y?: number; tint?: "cold" | "warm" }> = ({
+  filmId,
+  at,
+  zoom = 1,
+  focus = [0.5, 0.5],
+  y = 960,
+  tint,
+}) => {
+  const { film, visuals } = FILMS[filmId];
+  const entry = Object.entries(visuals.scenes).find(([, v]) => at >= v.nominal[0] && at < v.nominal[1]) ?? Object.entries(visuals.scenes)[0];
+  const scene = entry[1];
+  const ctx: SceneCtx = { local: at - scene.nominal[0], duration: scene.nominal[1] - scene.nominal[0], speaking: () => false, talk: () => 0 };
+  const sw = VW;
+  const sh = VH;
+  const tx = Math.min(0, Math.max(sw - sw * zoom, sw / 2 - focus[0] * sw * zoom));
+  const ty = Math.min(0, Math.max(sh - sh * zoom, y - focus[1] * sh * zoom));
+  const look = lookOf(film.look);
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <LookGrade look={look} frame={0} w={sw} h={sh}>
+        {scene.world && (
+          <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${zoom})` }}>
+            <World3D w={sw} h={sh}>{scene.world(at, ctx)}</World3D>
+          </AbsoluteFill>
+        )}
+        <svg style={{ position: "absolute", inset: 0 }} width={sw} height={sh} viewBox={`0 0 ${sw} ${sh}`}>
+          <BlurDefs />
+          <g transform={`translate(${tx} ${ty}) scale(${zoom})`}>{scene.render(at, ctx)}</g>
+        </svg>
+      </LookGrade>
+      {tint === "cold" && <AbsoluteFill style={{ background: "#5b74d0", opacity: 0.32, mixBlendMode: "multiply" }} />}
+      {tint === "warm" && (
+        <>
+          <AbsoluteFill style={{ background: "#ffa23c", opacity: 0.26, mixBlendMode: "overlay" }} />
+          <svg style={{ position: "absolute", inset: 0, mixBlendMode: "screen" }} width={sw} height={sh} viewBox={`0 0 ${sw} ${sh}`} opacity={0.3}>
+            {Array.from({ length: 9 }, (_, i) => {
+              const a = ((i - 4) * 17 - 90) * (Math.PI / 180);
+              const a2 = a + 0.07;
+              return <path key={i} d={`M 540 ${y} L ${540 + Math.cos(a) * 1700} ${y + Math.sin(a) * 1700} L ${540 + Math.cos(a2) * 1700} ${y + Math.sin(a2) * 1700} Z`} fill="#ffe08a" opacity={0.4} />;
+            })}
+          </svg>
+        </>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/** Probe composition: any nominal frame of any short (scripts/covers.ts probe), to pick the cover frames. */
+export const ProbeFrame: React.FC<{ filmId: string; at: number }> = ({ filmId, at }) => <FilmFrame filmId={filmId} at={at} />;
+
 export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur", variant = 0 }) => {
   const { film, visuals } = FILMS[filmId];
+  const cv = film.cover;
+  if (cv && variant === 0 && film.format === "short") {
+    const en = lang === "en";
+    return (
+      <HighCtrThumb
+        top={<FilmFrame filmId={filmId} at={cv.top.at} zoom={cv.top.zoom} focus={cv.top.focus as [number, number]} y={cv.top.y ?? 560} tint="cold" />}
+        bottom={<FilmFrame filmId={filmId} at={cv.bottom.at} zoom={cv.bottom.zoom} focus={cv.bottom.focus as [number, number]} y={cv.bottom.y ?? 370} tint="warm" />}
+        label={(en && cv.label.en) || cv.label.ur}
+        lines={(en && cv.lines.en) || cv.lines.ur}
+        colors={["#ffd83a", "#ffffff"]}
+        ribbon={(en && cv.ribbon.en) || cv.ribbon.ur}
+        charW={0.7}
+      />
+    );
+  }
   const Custom = visuals.thumbnails?.[variant];
   if (Custom) return <Custom lang={lang} />;
   const t = film.thumbnail;

@@ -1,6 +1,6 @@
 // Build the videos page: merge every release's meta.json into _site/data.json.
 // Run by .github/workflows/pages.yml after the release files are downloaded into _site/videos/<id>/.
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const out = process.argv[2] ?? "_site";
@@ -25,7 +25,12 @@ for (const id of readdirSync(dir)) {
   for (const [lang, v] of Object.entries(meta.videos ?? {})) {
     v.preview = existsSync(join(dir, id, v.preview)) ? `videos/${id}/${v.preview}` : null;
     v.poster = existsSync(join(dir, id, v.poster)) ? `videos/${id}/${v.poster}` : null;
-    v.thumb = v.thumb && existsSync(join(dir, id, v.thumb)) ? `videos/${id}/${v.thumb}` : null;
+    // the cover is a JPEG <= 300 KB (owner, 2026-12-17); old releases only have the 3 MB PNG named in meta.json
+    const tj = v.thumb ? v.thumb.replace(/\.png$/, ".jpg") : null;
+    const tp = v.thumb ? v.thumb.replace(/\.jpg$/, ".png") : null;
+    const tf = [tj, tp].find((x) => x && existsSync(join(dir, id, x)));
+    if (tf && tf === tj && tp && existsSync(join(dir, id, tp))) rmSync(join(dir, id, tp)); // keep the site small
+    v.thumb = tf ? `videos/${id}/${tf}` : null;
     v.full = `https://github.com/${repo}/releases/download/film-${id}/${v.full}`;
     for (const [p, pv] of Object.entries(v.platforms ?? {})) {
       pv.preview = existsSync(join(dir, id, pv.preview)) ? `videos/${id}/${pv.preview}` : null;

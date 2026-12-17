@@ -167,12 +167,14 @@ jobs:
           ffmpeg -hide_banner -loglevel error -y -i "out/$N.mp4" -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow \
             -c:a aac -b:a 96k -movflags +faststart "out/$N-preview.mp4"
           ffmpeg -hide_banner -loglevel error -y -ss 1.2 -i "out/$N.mp4" -frames:v 1 -vf "scale=480:-2" "out/$N.jpg"
-          if node -e "process.exit(require('./films/$FILM/film.json').thumbnail ? 0 : 1)"; then
+          if node -e "const f=require('./films/$FILM/film.json');process.exit(f.thumbnail||f.cover ? 0 : 1)"; then
             T="thumb-$FILM"; [ "$L" = ur ] || T="thumb-$FILM-$L"
             npx remotion still src/index.ts "$T" "out/$N-thumb.png" --gl=swangle --timeout=900000
             # a second hand-made design, when the film has one (FilmVisuals.thumbnails)
             npx remotion still src/index.ts "$T-v2" "out/$N-thumb-v2.png" --gl=swangle --timeout=900000 2>/dev/null || true
             npx remotion still src/index.ts "$T-v3" "out/$N-thumb-v3.png" --gl=swangle --timeout=900000 2>/dev/null || true
+            # JPEG <= 300 KB instead of a ~3 MB PNG (owner, 2026-12-17)
+            bash scripts/jpeg300.sh out/$N-thumb.png out/$N-thumb-v2.png out/$N-thumb-v3.png
           fi
           # automatic QA: loudness, black/white/frozen frames, contact sheet (out/$N-qa.md, out/$N-sheet.jpg)
           npx tsx scripts/qa-video.ts "out/$N.mp4" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::QA failed"

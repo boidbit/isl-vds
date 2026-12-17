@@ -7,7 +7,7 @@ import { DEMO_2D_FRAMES, Demo2D } from "./two-d/Demo2D";
 import { FilmPlayer, loadFilmMetadata, type FilmPlayerProps } from "./two-d/film/FilmPlayer";
 import { FILMS } from "./two-d/films";
 import { compositionId, PLATFORMS, thumbnailId } from "./two-d/film/schema";
-import { Thumbnail, thumbnailSize } from "./two-d/film/Thumbnail";
+import { ProbeFrame, Thumbnail, thumbnailSize } from "./two-d/film/Thumbnail";
 import { DesertGallery } from "./two-d/library/DesertGallery";
 import { QabeelaTest3D, TEST3D_FRAMES } from "./three-d/QabeelaTest3D";
 import { FeelTest3D, FEEL_TEST_FRAMES } from "./three-d/FeelTest3D";
@@ -49,7 +49,7 @@ export const RemotionRoot: React.FC = () => (
       ))),
     )}
     {Object.entries(FILMS).flatMap(([id, { film, visuals }]) =>
-      film.thumbnail
+      film.thumbnail || film.cover
         ? film.languages.flatMap((lang) =>
             [0, ...(visuals.thumbnails ?? []).map((_, i) => i).slice(1)].map((v) => (
               <Composition
@@ -65,6 +65,7 @@ export const RemotionRoot: React.FC = () => (
           )
         : [],
     )}
+    <Composition id="probe-frame" component={ProbeFrame} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ filmId: "ek-dubki", at: 0 }} />
     <Composition id="library-village" component={VillageGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="library-mountain" component={MountainGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="library-desert" component={DesertGallery} durationInFrames={90} fps={30} width={1920} height={1080} />

@@ -1,0 +1,51 @@
+# One small frame per scene of every short (artifacts probe-<film>), to pick the two frames of its cover (skill new-film 3c3).
+name: Cover probe
+on:
+  workflow_dispatch:
+    inputs:
+      films:
+        description: "Film ids separated by spaces, or all (every released short)"
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      films: ${{ steps.l.outputs.films }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          IN: ${{ inputs.films }}
+        run: |
+          node -e '
+            const fs=require("fs");
+            const want=(process.env.IN||"all").trim();
+            const all=fs.readdirSync("films").filter(id=>fs.existsSync(`films/${id}/film.json`)&&JSON.parse(fs.readFileSync(`films/${id}/film.json`,"utf8")).format==="short");
+            const ids=want==="all"?all:want.split(/\s+/).filter(x=>all.includes(x));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,"films="+JSON.stringify(ids)+"\n");'
+  probe:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        film: ${{ fromJSON(needs.list.outputs.films) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/covers.ts probe "${{ matrix.film }}" --out out/probe --scale 0.25
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ matrix.film }}
+          path: out/probe/*.png
+          retention-days: 3

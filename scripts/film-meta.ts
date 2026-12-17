@@ -23,7 +23,7 @@ const meta = {
         full: `${file(l)}.mp4`,
         preview: `${file(l)}-preview.mp4`,
         poster: `${file(l)}.jpg`,
-        thumb: film.thumbnail ? `${file(l)}-thumb.png` : null,
+        thumb: film.thumbnail || film.cover ? `${file(l)}-thumb.jpg` : null, // JPEG <= 300 KB (scripts/jpeg300.sh)
         publish: film.publish[l as "ur" | "en"] ?? null,
         // Instagram / Facebook versions (own ending), when the render made them
         platforms: Object.fromEntries(

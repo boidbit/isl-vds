@@ -1,0 +1,70 @@
+# Creative suspense covers of EVERY rendered film (owner, 2026-12-17: "sari stories ke thumbnail, 300 KB tak, page ke
+# thumbnail button par"): renders thumb-<id>[-en] from film.json `cover`, squeezes each to a JPEG <= 300 KB and puts it in
+# the release film-<id> as <id>[-en]-thumb.jpg (the Videos page's "Thumbnail" button), then rebuilds the page.
+name: Covers (all films)
+on:
+  workflow_dispatch:
+    inputs:
+      films:
+        description: "Film ids separated by spaces, or all (= every film with a cover in film.json)"
+        default: all
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      films: ${{ steps.l.outputs.films }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          IN: ${{ inputs.films }}
+        run: |
+          node -e '
+            const fs=require("fs");
+            const want=(process.env.IN||"all").trim();
+            const all=fs.readdirSync("films").filter(id=>fs.existsSync(`films/${id}/film.json`)&&(c=>c.cover||c.thumbnail)(JSON.parse(fs.readFileSync(`films/${id}/film.json`,"utf8"))));
+            const ids=want==="all"?all:want.split(/\s+/).filter(x=>all.includes(x));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,"films="+JSON.stringify(ids)+"\n");
+            console.log(ids.length+" films");'
+  covers:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        film: ${{ fromJSON(needs.list.outputs.films) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Render (JPEG <= 300 KB)
+        run: |
+          npx tsx scripts/covers.ts render "${{ matrix.film }}" --out out/covers
+          ls -la out/covers
+      - name: Upload to the release (only when the film has been rendered)
+        run: |
+          if gh release view "film-${{ matrix.film }}" >/dev/null 2>&1; then
+            gh release upload "film-${{ matrix.film }}" out/covers/*-thumb.jpg --clobber
+          else
+            echo "no release film-${{ matrix.film }} yet: cover only checked"
+          fi
+  pages:
+    needs: covers
+    if: always() && needs.covers.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}"
