@@ -827,10 +827,14 @@ box3("end_door", (0.4, 1.1, 10.28), (1.1, 2.2, 0.04), M["plank"], bevel=0.01)
 for x in (-2.4, 2.6):
     box3("end_win", (x, 4.2, 10.28), (0.7, 1.0, 0.04), M["niche"], bevel=0)
 # washing lines and cloths across the lane where it is not burning
+# (the near line hangs right in front of the high wide of the fire, where its unlit cloths read as black boxes: not
+# in the fire mood)
 for z in (5.4, -12.8):
-    cyl3("line", (0, H + 1.9, z), 0.008, 4.4, M["rope"], axis="x", segs=4)
+    hl = [cyl3("line", (0, H + 1.9, z), 0.008, 4.4, M["rope"], axis="x", segs=4)]
     for i in range(4):
-        box3("hang", (-1.4 + i * 0.95, H + 1.55, z), (0.55, 0.7, 0.01), AWNS[i % 3], bevel=0)
+        hl.append(box3("hang", (-1.4 + i * 0.95, H + 1.55, z), (0.55, 0.7, 0.01), AWNS[i % 3], bevel=0))
+    if z > 0:
+        NOT_FIRE.extend(hl)
 # a handcart near the end
 box3("cart", (1.3, 0.55, 6.3), (1.0, 0.12, 1.6), M["plank"], bevel=0.02, roty=0.2)
 for dz in (-0.5, 0.5):

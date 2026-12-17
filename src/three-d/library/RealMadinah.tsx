@@ -20,7 +20,7 @@ export const MDN = {
   STALL: [0, 0, -3.4] as V3,
   AMEER: [0.2, 0, -2.2] as V3,
   /** the labourer stands across the street with his sack */
-  MAZDOOR: [1.9, 0, 0.9] as V3,
+  MAZDOOR: [2.6, 0, -0.3] as V3,
   /** masjid centre, the hall's sitting line and the saf line in the courtyard */
   MASJID: [40, 0, 0] as V3,
   HALL_Z: -5.2,
@@ -214,7 +214,7 @@ export const RealBazaar: React.FC<{ t: number; em?: number }> = ({ t, em = 0.2 }
       }
     });
     // the labourer's own sack + a rope coil beside him
-    sack.push(new THREE.SphereGeometry(0.34, 12, 10).scale(1, 1.2, 0.9).translate(MDN.MAZDOOR[0] + 0.75, 0.38, MDN.MAZDOOR[2] - 0.3));
+    sack.push(new THREE.SphereGeometry(0.34, 12, 10).scale(1, 1.2, 0.9).translate(MDN.MAZDOOR[0] + 0.8, 0.38, MDN.MAZDOOR[2] - 0.6));
     return {
       plaster: merge(plaster),
       base: merge(base),

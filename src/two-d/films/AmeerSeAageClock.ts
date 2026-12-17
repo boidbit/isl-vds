@@ -2,38 +2,38 @@
 export const R = {
  "s1-bazaar": [
   0,
-  228
+  243
  ],
  "s2-shikayat": [
-  228,
-  510
+  243,
+  506
  ],
  "s3-ungliyan": [
-  510,
-  848
+  506,
+  845
  ],
  "s4-twist": [
-  848,
-  960
+  845,
+  957
  ],
  "s5-fazl": [
-  960,
-  1115
+  957,
+  1096
  ],
  "s6-sawal": [
-  1115,
-  1181
+  1096,
+  1179
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-bazaar#0": 9,
  "s1-bazaar#1": 129,
- "s2-shikayat#0": 237,
- "s2-shikayat#1": 317,
- "s3-ungliyan#0": 519,
- "s3-ungliyan#1": 624,
- "s4-twist#0": 857,
- "s5-fazl#0": 969,
- "s6-sawal#0": 1124
+ "s2-shikayat#0": 252,
+ "s2-shikayat#1": 347,
+ "s3-ungliyan#0": 515,
+ "s3-ungliyan#1": 621,
+ "s4-twist#0": 854,
+ "s5-fazl#0": 966,
+ "s6-sawal#0": 1105
 };
-export const TOTAL = 1181;
+export const TOTAL = 1179;

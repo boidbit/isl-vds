@@ -271,7 +271,7 @@ const inView = (shot: Shot, a: Act) => {
 };
 const actorsAt = (f: number, shot: Shot): Act[] => actorsRaw(f).filter((a) => inView(shot, a));
 
-const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
+const Picture: React.FC<{ f: number; so?: Shot; hide?: string[] }> = ({ f, so, hide }) => {
   const s = so ?? shotAt(f).shot;
   const m = moodAt(f);
   const lit = (x: { a: Act }) => {
@@ -282,7 +282,7 @@ const Picture: React.FC<{ f: number; so?: Shot }> = ({ f, so }) => {
     if (m === "lamp") return "sepia(0.3) saturate(0.95) brightness(0.86)";
     return "saturate(0.96) brightness(1.03)";
   };
-  return <Puppets3D shot={s} actors={actorsAt(f, s)} filter={lit} />;
+  return <Puppets3D shot={s} actors={actorsAt(f, s).filter((a) => !hide?.includes(a.key))} filter={lit} />;
 };
 
 // ------------------------------------------------------------------ overlay (end text, the written ask, dips)
@@ -410,10 +410,14 @@ const ThumbCard: React.FC<{ lang: Lang }> = ({ lang }) => (
 // No face of Sari on the cover (a revered wali): the other side of the story carries it.
 const COVER_Q = R.sawaal[0] + 46; // the young man's face, asking
 const COVER_FIRE = 360; // over Sari's back to the burning shops
-const CoverPic: React.FC<{ f: number; filter: string }> = ({ f, filter }) => (
+// `fit` draws the people smaller than the plate (scale k about frame point [cx, cy], moved to [cx, ty]): the close
+// shot of the young man is too big for the top half, whose red label and question would sit on his face.
+const CoverPic: React.FC<{ f: number; filter: string; hide?: string[]; fit?: { k: number; cy: number; ty: number } }> = ({ f, filter, hide, fit }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, filter }}>
     <PlateImage src={plateSrc(f)} w={1080} h={1920} />
-    <Picture f={f} />
+    <g transform={fit ? `translate(540 ${fit.ty}) scale(${fit.k}) translate(-540 ${-fit.cy})` : undefined}>
+      <Picture f={f} hide={hide} />
+    </g>
   </svg>
 );
 type CoverText = { label: [string, string]; lines: [string[], string[]] };
@@ -421,8 +425,8 @@ const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
   const i = lang === "en" ? 1 : 0;
   return (
     <HighCtrThumb
-      top={<CoverPic f={COVER_Q} filter="brightness(1.18) saturate(1.12) hue-rotate(12deg)" />}
-      bottom={<CoverPic f={COVER_FIRE} filter="brightness(1.08) saturate(1.2)" />}
+      top={<CoverPic f={COVER_Q} filter="brightness(1.18) saturate(1.12) hue-rotate(12deg)" fit={{ k: 0.64, cy: 380, ty: 780 }} />}
+      bottom={<CoverPic f={COVER_FIRE} filter="brightness(1.08) saturate(1.2)" hide={["padosi"]} />}
       topShift={-400}
       bottomShift={-470}
       label={t.label[i]}

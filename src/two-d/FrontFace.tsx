@@ -7,6 +7,7 @@
 
 import React from "react";
 import { LINE, OUT } from "./kit";
+import { Hand } from "./Hand";
 import type { Look, Mouth } from "./Musafir";
 
 const st = {
@@ -169,31 +170,13 @@ const Eye: React.FC<{
   );
 };
 
-/** Open palm (dua). */
-const Palm: React.FC<{
-  x: number;
-  y: number;
-  rot: number;
-  skin: string;
-  shade: string;
-  flip?: boolean;
-}> = ({ x, y, rot, skin, shade, flip }) => (
-  <g
-    transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)`}
-  >
-    <path
-      d="M -34 30 Q -44 -10 -34 -54 Q -28 -74 -14 -70 L -6 -40 L -2 -78 Q 6 -92 16 -80 L 18 -40 L 26 -70 Q 36 -80 42 -64 L 38 -20 Q 46 -30 52 -22 Q 50 6 30 30 Z"
-      fill={skin}
-      {...st}
-      strokeWidth={4}
-    />
-    <path
-      d="M -20 10 Q 6 22 30 8"
-      fill="none"
-      stroke={shade}
-      strokeWidth={5}
-      strokeLinecap="round"
-    />
+/** Raised open hand for dua, wrist at (x, y) = the sleeve end, fingers up, a cuff over the wrist. */
+const DuaHand: React.FC<{ x: number; y: number; rot: number; side: number; skin: string; shade: string; robe: string }> = ({ x, y, rot, side, skin, shade, robe }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <g transform="translate(0 6) rotate(180)">
+      <Hand mode="open" k={2.9} thumb={side} skin={skin} shade={shade} curl={0.05} />
+    </g>
+    <rect x={-33} y={-6} width={66} height={26} rx={11} fill={robe} {...st} strokeWidth={4} />
   </g>
 );
 
@@ -1296,21 +1279,9 @@ export const MusafirFront: React.FC<{
                   robe={C.robe}
                   shade={C.robeShade}
                 />
-                <Palm
-                  x={-62}
-                  y={handY(-120)}
-                  rot={-12}
-                  skin={C.skin}
-                  shade={C.skinShade}
-                />
-                <Palm
-                  x={62}
-                  y={handY(-120)}
-                  rot={12}
-                  skin={C.skin}
-                  shade={C.skinShade}
-                  flip
-                />
+                {/* one jointed open hand per arm (Hand.tsx): the wrist sits in the cuff at the sleeve end, never a palm floating above it */}
+                <DuaHand x={-80} y={handY(-30)} rot={-12} side={-1} skin={C.skin} shade={C.skinShade} robe={C.robe} />
+                <DuaHand x={80} y={handY(-30)} rot={12} side={1} skin={C.skin} shade={C.skinShade} robe={C.robe} />
               </g>
             )}
             {holding && (
