@@ -164,7 +164,42 @@
     "ur": true,
     "en": true
   },
-  "cover": {"top": {"at": 1241, "zoom": 1.4, "focus": [0.5, 0.4]}, "bottom": {"at": 60, "zoom": 1.4, "focus": [0.5, 0.4]}, "label": {"ur": "NAMAZ, ROZA, ZAKAT SAB", "en": "PRAYER, FASTING, CHARITY"}, "lines": {"ur": ["PHIR BHI", "KANGAAL?!"], "en": ["YET…", "BANKRUPT?!"]}, "ribbon": {"ur": "Sahih Muslim 2581", "en": "Sahih Muslim 2581"}},
+  "cover": {
+    "top": {
+      "at": 1241,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "bottom": {
+      "at": 60,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "label": {
+      "ur": "NAMAZ, ROZA, ZAKAT SAB",
+      "en": "PRAYER, FASTING, CHARITY"
+    },
+    "lines": {
+      "ur": [
+        "PHIR BHI",
+        "KANGAAL?!"
+      ],
+      "en": [
+        "YET…",
+        "BANKRUPT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2581",
+      "en": "Sahih Muslim 2581"
+    }
+  },
   "thumbnail": {
     "at": 60,
     "text": {
@@ -244,7 +279,7 @@
     "instagram": {
       "ur": {
         "title": "Nekiyan thi… phir bhi kangaal? 😨",
-        "description": "Namaz, roze, zakat… sab le kar aaya, phir bhi khaali haath. Kyun?\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n📩 Us dost ko bhejiye jise ye Hadith sunni chahiye.\n\n📖 Sahih Muslim 2581",
+        "description": "Namaz, roze, zakat… sab le kar aaya, phir bhi khaali haath. Kyun?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih Muslim 2581",
         "hashtags": [
           "#Qiyamat",
           "#SahihMuslim",
@@ -255,7 +290,7 @@
       },
       "en": {
         "title": "Good deeds… yet bankrupt? 😨",
-        "description": "Prayers, fasts, charity… and still empty-handed. Why?\n\n💬 And you… whose heart did you hurt today?\n📩 Send this to a friend who needs this Hadith.\n\n📖 Sahih Muslim 2581",
+        "description": "Prayers, fasts, charity… and still empty-handed. Why?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih Muslim 2581",
         "hashtags": [
           "#JudgementDay",
           "#SahihMuslim",
@@ -268,7 +303,7 @@
     "facebook": {
       "ur": {
         "title": "Asli muflis kaun? 😨",
-        "description": "Namaz, roze, zakat sab tha… phir bhi kangaal. Rasoolullah ﷺ ka ek sawaal jo har ghar mein sunna chahiye.\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n👨‍👩‍👧 Apne ghar walon ke saath share karein.\n\n📖 Sahih Muslim 2581",
+        "description": "Namaz, roze, zakat sab tha… phir bhi kangaal. Rasoolullah ﷺ ka ek sawaal jo har ghar mein sunna chahiye.\n\n💬 Aur aap… aaj kiska dil dukha kar aaye?\n\n📖 Sahih Muslim 2581",
         "hashtags": [
           "#Qiyamat",
           "#SahihMuslim",
@@ -279,7 +314,7 @@
       },
       "en": {
         "title": "Who is truly bankrupt? 😨",
-        "description": "Prayers, fasts, charity… yet bankrupt. A question from the Prophet ﷺ every family should hear.\n\n💬 And you… whose heart did you hurt today?\n👨‍👩‍👧 Share this with your family.\n\n📖 Sahih Muslim 2581",
+        "description": "Prayers, fasts, charity… yet bankrupt. A question from the Prophet ﷺ every family should hear.\n\n💬 And you… whose heart did you hurt today?\n\n📖 Sahih Muslim 2581",
         "hashtags": [
           "#JudgementDay",
           "#SahihMuslim",

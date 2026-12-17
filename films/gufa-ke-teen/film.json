@@ -113,9 +113,96 @@
         "#Sunnah",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Gufa band… bahar nikalne ka koi raasta nahi 😱 phir teeno ne ye kiya",
+        "alts": [],
+        "description": "Toofani raat. Teen musafir ek gufa mein panah lete hain… aur ek bhari pathar unka raasta hamesha ke liye band kar deta hai.\nNa koi awaaz sunega, na koi madad aayegi. Phir unhone ek aakhri koshish ki…\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 2272",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#UrduKahani",
+          "#Islam",
+          "#Neki"
+        ]
+      },
+      "en": {
+        "title": "Trapped in a cave… no way out 😱 then all three did this",
+        "alts": [],
+        "description": "A stormy night. Three travellers take shelter in a cave… and a giant rock seals it shut.\nNo one will hear them. No help is coming. Then they tried one last thing…\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 2272",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#AnimatedStory",
+          "#Islam",
+          "#GoodDeeds"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Gufa band… bahar nikalne ka koi raasta nahi 😱 phir teeno ne ye kiya",
+        "alts": [],
+        "description": "Toofani raat. Teen musafir ek gufa mein panah lete hain… aur ek bhari pathar unka raasta hamesha ke liye band kar deta hai.\nNa koi awaaz sunega, na koi madad aayegi. Phir unhone ek aakhri koshish ki…\n\n💬 Aapki zindagi ki woh neki kaunsi hai jo aap mushkil waqt mein yaad karenge?\n\n📖 Reference: Sahih al-Bukhari 2272",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#UrduKahani",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "Trapped in a cave… no way out 😱 then all three did this",
+        "alts": [],
+        "description": "A stormy night. Three travellers take shelter in a cave… and a giant rock seals it shut.\nNo one will hear them. No help is coming. Then they tried one last thing…\n\n💬 Which good deed would you remember in your hardest moment?\n\n📖 Reference: Sahih al-Bukhari 2272",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#AnimatedStory",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 225, "zoom": 1.3, "focus": [0.4, 0.55]}, "bottom": {"at": 1515, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "TEEN AADMI, EK CHATTAN", "en": "THREE MEN, ONE BOULDER"}, "lines": {"ur": ["GUFA BAND…", "AB KYA?!"], "en": ["CAVE SEALED…", "NOW WHAT?!"]}, "ribbon": {"ur": "Sahih Bukhari 2272", "en": "Sahih Bukhari 2272"}},
+  "cover": {
+    "top": {
+      "at": 225,
+      "zoom": 1.3,
+      "focus": [
+        0.4,
+        0.55
+      ]
+    },
+    "bottom": {
+      "at": 1515,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "TEEN AADMI, EK CHATTAN",
+      "en": "THREE MEN, ONE BOULDER"
+    },
+    "lines": {
+      "ur": [
+        "GUFA BAND…",
+        "AB KYA?!"
+      ],
+      "en": [
+        "CAVE SEALED…",
+        "NOW WHAT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 2272",
+      "en": "Sahih Bukhari 2272"
+    }
+  },
   "thumbnail": {
     "at": 110,
     "text": {

@@ -30,7 +30,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 483, "zoom": 1.4, "focus": [0.5, 0.5]}, "bottom": {"at": 1052, "zoom": 1.3, "focus": [0.5, 0.8]}, "label": {"ur": "EK DIN EK SAWAAL…", "en": "ONE DAY, ONE QUESTION…"}, "lines": {"ur": ["KAHAN HAIN", "BADSHAH?!"], "en": ["WHERE ARE", "THE KINGS?!"]}, "ribbon": {"ur": "Sahih Bukhari 7382", "en": "Sahih Bukhari 7382"}},
+  "cover": {
+    "top": {
+      "at": 483,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 1052,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.8
+      ]
+    },
+    "label": {
+      "ur": "EK DIN EK SAWAAL…",
+      "en": "ONE DAY, ONE QUESTION…"
+    },
+    "lines": {
+      "ur": [
+        "KAHAN HAIN",
+        "BADSHAH?!"
+      ],
+      "en": [
+        "WHERE ARE",
+        "THE KINGS?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 7382",
+      "en": "Sahih Bukhari 7382"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -122,7 +157,7 @@
       "ur": {
         "title": "Kahan hain zameen ke badshah? 👑",
         "alts": [],
-        "description": "Sone ke takht, hazaaron ke lashkar… phir ek din ek sawal.\n\n💬 Aur aap… kis cheez par itrate hain?\n📩 Us dost ko bhejiye jo apne ohde par naaz karta hai.\n\n📖 Sahih al-Bukhari 7382",
+        "description": "Sone ke takht, hazaaron ke lashkar… phir ek din ek sawal.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih al-Bukhari 7382",
         "hashtags": [
           "#Qayamat",
           "#SahihBukhari",
@@ -134,7 +169,7 @@
       "en": {
         "title": "Where are the kings of the earth? 👑",
         "alts": [],
-        "description": "Thrones of gold, armies in thousands… then one day, one question.\n\n💬 And you… what are you proud of?\n📩 Send this to a friend proud of his status.\n\n📖 Sahih al-Bukhari 7382",
+        "description": "Thrones of gold, armies in thousands… then one day, one question.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih al-Bukhari 7382",
         "hashtags": [
           "#DayOfJudgement",
           "#SahihBukhari",
@@ -146,9 +181,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "Badshahon ki Hadith… ghar walon ko zaroor sunayein",
+        "title": "Ek din ek sawal poocha jayega… jiska jawab koi badshah nahi dega? 👑",
         "alts": [],
-        "description": "Qayamat ke din Allah zameen aur aasman ko lapet dega… phir ek sawal.\n\n💬 Aur aap… kis cheez par itrate hain?\n👨‍👩‍👧 Ghar walon se share kijiye.\n\n📖 Sahih al-Bukhari 7382",
+        "description": "Qayamat ke din Allah zameen aur aasman ko lapet dega… phir ek sawal.\n\n💬 Aur aap… kis cheez par itrate hain?\n\n📖 Sahih al-Bukhari 7382",
         "hashtags": [
           "#Qayamat",
           "#SahihBukhari",
@@ -158,9 +193,9 @@
         ]
       },
       "en": {
-        "title": "The Hadith of the kings… share it with your family",
+        "title": "One day a question will be asked… and no king will answer? 👑",
         "alts": [],
-        "description": "On the Day of Resurrection Allah will fold the earth and the heavens… then one question.\n\n💬 And you… what are you proud of?\n👨‍👩‍👧 Share it with your family.\n\n📖 Sahih al-Bukhari 7382",
+        "description": "On the Day of Resurrection Allah will fold the earth and the heavens… then one question.\n\n💬 And you… what are you proud of?\n\n📖 Sahih al-Bukhari 7382",
         "hashtags": [
           "#DayOfJudgement",
           "#SahihBukhari",

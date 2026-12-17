@@ -34,7 +34,42 @@
   },
   "assets": [],
   "captionColor": "#ffc46b",
-  "cover": {"top": {"at": 75, "zoom": 1.5, "focus": [0.5, 0.45]}, "bottom": {"at": 689, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "RAAT KO SURAJ…", "en": "THE SUN AT NIGHT…"}, "lines": {"ur": ["KAHAN JAATA", "HAI?!"], "en": ["WHERE DOES", "IT GO?!"]}, "ribbon": {"ur": "Sahih Bukhari 3199", "en": "Sahih Bukhari 3199"}},
+  "cover": {
+    "top": {
+      "at": 75,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "bottom": {
+      "at": 689,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "RAAT KO SURAJ…",
+      "en": "THE SUN AT NIGHT…"
+    },
+    "lines": {
+      "ur": [
+        "KAHAN JAATA",
+        "HAI?!"
+      ],
+      "en": [
+        "WHERE DOES",
+        "IT GO?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 3199",
+      "en": "Sahih Bukhari 3199"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -196,7 +231,7 @@
     "instagram": {
       "ur": {
         "title": "Raat ko suraj kahan jaata hai? 🌅",
-        "description": "Jo dost sawaal poochta rehta hai, use ye reel bhejiye. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
+        "description": "Jo dost sawaal poochta rehta hai, use ye reel bhejiye. 🌅\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sajda",
           "#SahihBukhari",
@@ -207,7 +242,7 @@
       },
       "en": {
         "title": "Where does the sun go at night? 🌅",
-        "description": "Send this to a friend who keeps asking big questions. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
+        "description": "Send this to a friend who keeps asking big questions. 🌅\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
         "hashtags": [
           "#Sujood",
           "#SahihBukhari",
@@ -220,7 +255,7 @@
     "facebook": {
       "ur": {
         "title": "Raat ko suraj kahan jaata hai? 🌅",
-        "description": "Ghar walon ke saath share karein. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
+        "description": "Ghar walon ke saath share karein. 🌅\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: suraj roz Arsh ke neeche sajda karke dobara nikalne ki ijazat leta hai; ek din ijazat nahi milegi aur wo maghrib se nikalega.\n🎨 Ladka ek misaal (tasawwur) hai aur suraj ka manzar tasawwur par mabni hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sajda",
           "#SahihBukhari",
@@ -231,7 +266,7 @@
       },
       "en": {
         "title": "Where does the sun go at night? 🌅",
-        "description": "Share it with your family. 🌅\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
+        "description": "Share it with your family. 🌅\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Reference: Sahih al-Bukhari 3199 https://sunnah.com/bukhari:3199 · Sahih Muslim 158 https://sunnah.com/muslim:158 · Hadith: the sun prostrates beneath the Throne each night and is given permission to rise; one day permission will not be given and it will rise from the west.\n🎨 The boy is an example (imagined) and the look of the sun's journey is imagined; the Hadith words are real.",
         "hashtags": [
           "#Sujood",
           "#SahihBukhari",

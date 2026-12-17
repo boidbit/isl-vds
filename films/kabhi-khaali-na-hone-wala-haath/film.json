@@ -34,7 +34,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 1025, "zoom": 1.4, "focus": [0.5, 0.4]}, "bottom": {"at": 295, "zoom": 1.3, "focus": [0.5, 0.55]}, "label": {"ur": "AAKHRI ROTI…", "en": "HIS LAST ROTI…"}, "lines": {"ur": ["DE DOON?", "KAL KYA?!"], "en": ["GIVE IT?", "THEN WHAT?!"]}, "ribbon": {"ur": "Sahih Bukhari 7419", "en": "Sahih Bukhari 7419"}},
+  "cover": {
+    "top": {
+      "at": 1025,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "bottom": {
+      "at": 295,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "AAKHRI ROTI…",
+      "en": "HIS LAST ROTI…"
+    },
+    "lines": {
+      "ur": [
+        "DE DOON?",
+        "KAL KYA?!"
+      ],
+      "en": [
+        "GIVE IT?",
+        "THEN WHAT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 7419",
+      "en": "Sahih Bukhari 7419"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -251,7 +286,7 @@
     "instagram": {
       "ur": {
         "title": "Aakhri roti… de doon? 🫓",
-        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal? 🫓\n\nJo dost dene se darta hai, use ye reel bhejiye.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal? 🫓\n\nJo dost dene se darta hai, use ye reel bhejiye.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sadqa",
           "#SahihBukhari",
@@ -262,7 +297,7 @@
       },
       "en": {
         "title": "My last roti… give it? 🫓",
-        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow? 🫓\n\nSend this to a friend who is afraid to give.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
+        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow? 🫓\n\nSend this to a friend who is afraid to give.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Charity",
           "#SahihBukhari",
@@ -275,7 +310,7 @@
     "facebook": {
       "ur": {
         "title": "Aakhri roti… aur Allah ka vaada 🫓",
-        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal?\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "Tave par aakhri roti, darwaze par ek bhookha… de di to kal?\n\nApne ghar walon ke saath share karein.\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 Roti wala ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sadqa",
           "#SahihBukhari",
@@ -286,7 +321,7 @@
       },
       "en": {
         "title": "The last roti… and Allah's promise 🫓",
-        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow?\n\nShare this with your family.\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
+        "description": "The last roti on the pan, a hungry man at the door… give it, and tomorrow?\n\nShare this with your family.\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Reference: Sahih al-Bukhari 7419 · 4684 https://sunnah.com/bukhari:4684\n🎨 The roti seller is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Charity",
           "#SahihBukhari",

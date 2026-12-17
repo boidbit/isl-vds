@@ -113,9 +113,96 @@
         "#Sunnah",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ek billi ki wajah se jahannam?! 😢 Us aurat ne aisa kya kiya…",
+        "alts": [],
+        "description": "Ek aangan. Ek lakdi ka pinjra. Andar ek chhoti si billi, jo baar baar bahar dekhti hai…\nAur ek aurat, jo roz uske saamne se guzar jaati hai. Phir kya hua?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 2365\n(Kahani mein kuch hisse, jaise pinjra aur aakhri seekh wala manzar, tasawwur par mabni hain. Hadith ka hissa bilkul usi tarah hai.)",
+        "hashtags": [
+          "#Reham",
+          "#SahihBukhari",
+          "#SabaqAmozKahani",
+          "#Islam",
+          "#JaanwaronParReham"
+        ]
+      },
+      "en": {
+        "title": "Hell because of a cat?! 😢 What did this woman do…",
+        "alts": [],
+        "description": "A courtyard. A wooden cage. Inside, a little cat keeps looking out…\nAnd a woman walks past it every day. What happened next?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 2365\n(Some parts of the story, like the cage and the final lesson scene, are imagined. The Hadith part is told exactly.)",
+        "hashtags": [
+          "#Mercy",
+          "#SahihBukhari",
+          "#Storytelling",
+          "#Islam",
+          "#KindnessToAnimals"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek billi ki wajah se jahannam?! 😢 Us aurat ne aisa kya kiya…",
+        "alts": [],
+        "description": "Ek aangan. Ek lakdi ka pinjra. Andar ek chhoti si billi, jo baar baar bahar dekhti hai…\nAur ek aurat, jo roz uske saamne se guzar jaati hai. Phir kya hua?\n\n💬 Aapke ghar ya gali mein koi jaanwar hai jiska aap khayal rakhte hain?\n\n📖 Reference: Sahih al-Bukhari 2365\n(Kahani mein kuch hisse, jaise pinjra aur aakhri seekh wala manzar, tasawwur par mabni hain. Hadith ka hissa bilkul usi tarah hai.)",
+        "hashtags": [
+          "#Reham",
+          "#SahihBukhari",
+          "#SabaqAmozKahani",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "Hell because of a cat?! 😢 What did this woman do…",
+        "alts": [],
+        "description": "A courtyard. A wooden cage. Inside, a little cat keeps looking out…\nAnd a woman walks past it every day. What happened next?\n\n💬 Is there an animal near your home that you look after?\n\n📖 Reference: Sahih al-Bukhari 2365\n(Some parts of the story, like the cage and the final lesson scene, are imagined. The Hadith part is told exactly.)",
+        "hashtags": [
+          "#Mercy",
+          "#SahihBukhari",
+          "#Storytelling",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 60, "zoom": 1.5, "focus": [0.35, 0.62]}, "bottom": {"at": 375, "zoom": 1.2, "focus": [0.6, 0.35]}, "label": {"ur": "EK BILLI KI WAJAH SE…", "en": "BECAUSE OF A CAT…"}, "lines": {"ur": ["EK BILLI…", "JAHANNAM?!"], "en": ["ONE CAT…", "HELLFIRE?!"]}, "ribbon": {"ur": "Sahih Bukhari 2365", "en": "Sahih Bukhari 2365"}},
+  "cover": {
+    "top": {
+      "at": 60,
+      "zoom": 1.5,
+      "focus": [
+        0.35,
+        0.62
+      ]
+    },
+    "bottom": {
+      "at": 375,
+      "zoom": 1.2,
+      "focus": [
+        0.6,
+        0.35
+      ]
+    },
+    "label": {
+      "ur": "EK BILLI KI WAJAH SE…",
+      "en": "BECAUSE OF A CAT…"
+    },
+    "lines": {
+      "ur": [
+        "EK BILLI…",
+        "JAHANNAM?!"
+      ],
+      "en": [
+        "ONE CAT…",
+        "HELLFIRE?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 2365",
+      "en": "Sahih Bukhari 2365"
+    }
+  },
   "thumbnail": {
     "at": 100,
     "text": {

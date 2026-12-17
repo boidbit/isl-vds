@@ -34,7 +34,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 949, "zoom": 1.2, "focus": [0.5, 0.4]}, "bottom": {"at": 289, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "TARAZU PAR KYA RAKHA?", "en": "WHAT WENT ON THE SCALE?"}, "lines": {"ur": ["SABSE BHAARI…", "WAZAN ZERO?!"], "en": ["THE HEAVIEST…", "WEIGHS ZERO?!"]}, "ribbon": {"ur": "Sahih Bukhari 7563", "en": "Sahih Bukhari 7563"}},
+  "cover": {
+    "top": {
+      "at": 949,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "bottom": {
+      "at": 289,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "TARAZU PAR KYA RAKHA?",
+      "en": "WHAT WENT ON THE SCALE?"
+    },
+    "lines": {
+      "ur": [
+        "SABSE BHAARI…",
+        "WAZAN ZERO?!"
+      ],
+      "en": [
+        "THE HEAVIEST…",
+        "WEIGHS ZERO?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 7563",
+      "en": "Sahih Bukhari 7563"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -242,7 +277,7 @@
     "instagram": {
       "ur": {
         "title": "Sabse bhaari cheez… wazan zero? ⚖️",
-        "description": "100 kilo ki boriyan uthata hai… par sabse bhaari cheez ka wazan kuch nahi tha ⚖️\n\nJo dost kehta hai 'waqt nahi', use ye reel bhejiye.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "100 kilo ki boriyan uthata hai… par sabse bhaari cheez ka wazan kuch nahi tha ⚖️\n\nJo dost kehta hai 'waqt nahi', use ye reel bhejiye.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Zikr",
           "#SahihBukhari",
@@ -253,7 +288,7 @@
       },
       "en": {
         "title": "The heaviest thing… weighed nothing? ⚖️",
-        "description": "He lifts 100-kilo sacks… but the heaviest thing he carried weighed nothing ⚖️\n\nSend this to the friend who says 'I have no time.'\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
+        "description": "He lifts 100-kilo sacks… but the heaviest thing he carried weighed nothing ⚖️\n\nSend this to the friend who says 'I have no time.'\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Dhikr",
           "#SahihBukhari",
@@ -266,7 +301,7 @@
     "facebook": {
       "ur": {
         "title": "Do halke kalime, tarazu mein bhaari ⚖️",
-        "description": "Mandi ka hammal, masjid ka waqt nahi… par uske honth hilte rehte hain.\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "Mandi ka hammal, masjid ka waqt nahi… par uske honth hilte rehte hain.\n\nApne ghar walon ke saath share karein.\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Zikr",
           "#SahihBukhari",
@@ -277,7 +312,7 @@
       },
       "en": {
         "title": "Two light phrases, heavy on the scale ⚖️",
-        "description": "A market porter with no time for the masjid… but his lips keep moving.\n\nShare this with your family.\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
+        "description": "A market porter with no time for the masjid… but his lips keep moving.\n\nShare this with your family.\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Reference: Sahih al-Bukhari 7563 https://sunnah.com/bukhari:7563\n🎨 Hamid is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Dhikr",
           "#SahihBukhari",

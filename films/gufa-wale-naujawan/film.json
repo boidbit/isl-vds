@@ -356,7 +356,7 @@
       "ur": {
         "title": "Ek purana sikka… aur kaanpte haath 😳",
         "alts": [],
-        "description": "Ek naujawan ne dukaan par chaandi ka sikka rakha… aur dukaandaar ke haath kaanpne lage. Kyun?\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n📩 Us dost ko bhejiye jo sach ke raaste par akela hai.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
+        "description": "Ek naujawan ne dukaan par chaandi ka sikka rakha… aur dukaandaar ke haath kaanpne lage. Kyun?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahKahf",
           "#Quran",
@@ -368,7 +368,7 @@
       "en": {
         "title": "An old coin… and shaking hands 😳",
         "alts": [],
-        "description": "A young man placed a silver coin on the counter… and the shopkeeper's hands began to shake. Why?\n\n💬 And you… what would you leave for the truth?\n📩 Send this to a friend who feels alone on the path of truth.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
+        "description": "A young man placed a silver coin on the counter… and the shopkeeper's hands began to shake. Why?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
         "hashtags": [
           "#Miracle",
           "#Quran",
@@ -382,7 +382,7 @@
       "ur": {
         "title": "Chaandi ka ek sikka jisne poora sheher hila diya… 😳",
         "alts": [],
-        "description": "Ek purana sikka, kaanpte haath, aur Quran ka ek ajooba. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n👨‍👩‍👧 Apne ghar walon ke saath share karein.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
+        "description": "Ek purana sikka, kaanpte haath, aur Quran ka ek ajooba. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… haq ke liye kya chhod sakte hain?\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Tilawat: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahKahf",
           "#Quran",
@@ -394,7 +394,7 @@
       "en": {
         "title": "A silver coin that shook a whole city… 😳",
         "alts": [],
-        "description": "An old coin, shaking hands, and a wonder from the Quran. Watch it with your family.\n\n💬 And you… what would you leave for the truth?\n👨‍👩‍👧 Share it with your family.\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
+        "description": "An old coin, shaking hands, and a wonder from the Quran. Watch it with your family.\n\n💬 And you… what would you leave for the truth?\n\n📖 Quran, Surah Al-Kahf 18:9-26 · Recitation: Mishary Rashid Alafasy",
         "hashtags": [
           "#Miracle",
           "#Quran",
@@ -405,7 +405,42 @@
       }
     }
   },
-  "cover": {"top": {"at": 205, "zoom": 1.3, "focus": [0.5, 0.42]}, "bottom": {"at": 2283, "zoom": 1.5, "focus": [0.5, 0.35]}, "label": {"ur": "CHAANDI KA EK SIKKA", "en": "ONE SILVER COIN"}, "lines": {"ur": ["DUKAANDAAR KE", "HAATH KAANPE?!"], "en": ["THE SHOPKEEPER’S", "HANDS SHOOK?!"]}, "ribbon": {"ur": "Quran 18:9-26", "en": "Quran 18:9-26"}},
+  "cover": {
+    "top": {
+      "at": 205,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "bottom": {
+      "at": 2283,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    "label": {
+      "ur": "CHAANDI KA EK SIKKA",
+      "en": "ONE SILVER COIN"
+    },
+    "lines": {
+      "ur": [
+        "DUKAANDAAR KE",
+        "HAATH KAANPE?!"
+      ],
+      "en": [
+        "THE SHOPKEEPER’S",
+        "HANDS SHOOK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Quran 18:9-26",
+      "en": "Quran 18:9-26"
+    }
+  },
   "thumbnail": {
     "at": 205,
     "text": {

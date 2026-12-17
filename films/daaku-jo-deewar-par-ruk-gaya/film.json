@@ -37,7 +37,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 482, "zoom": 1.3, "focus": [0.5, 0.5]}, "bottom": {"at": 731, "zoom": 1.2, "focus": [0.5, 0.7]}, "label": {"ur": "SABSE KHATARNAAK DAAKU", "en": "THE MOST FEARED BANDIT"}, "lines": {"ur": ["EK AYAT…", "DAAKU RUK GAYA?!"], "en": ["ONE VERSE…", "HE FROZE?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 482,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 731,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    "label": {
+      "ur": "SABSE KHATARNAAK DAAKU",
+      "en": "THE MOST FEARED BANDIT"
+    },
+    "lines": {
+      "ur": [
+        "EK AYAT…",
+        "DAAKU RUK GAYA?!"
+      ],
+      "en": [
+        "ONE VERSE…",
+        "HE FROZE?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 482,
     "text": {
@@ -232,7 +267,7 @@
       "ur": {
         "title": "Daaku jo deewar par ruk gaya 🌙",
         "alts": [],
-        "description": "Gunah ke liye deewar par chadha tha… ek ayat ne rok diya.\n\n📩 Us dost ko bhejiye jo sochta hai, der ho gayi.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
+        "description": "Gunah ke liye deewar par chadha tha… ek ayat ne rok diya.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
         "hashtags": [
           "#Tauba",
           "#Quran",
@@ -244,7 +279,7 @@
       "en": {
         "title": "The bandit who stopped on the wall 🌙",
         "alts": [],
-        "description": "He climbed a wall to sin… one verse stopped him.\n\n📩 Send this to a friend who thinks it's too late.\n➕ Follow for more stories like this.\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
+        "description": "He climbed a wall to sin… one verse stopped him.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
         "hashtags": [
           "#Tawbah",
           "#Quran",
@@ -256,9 +291,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "Ek daaku ki tauba… ghar walon ko zaroor sunayein",
+        "title": "Sabse khatarnaak daaku… ek ayat sun kar deewar par ruk gaya 🌙",
         "alts": [],
-        "description": "Poora kaafila jis daaku se darta tha… ek ayat ne uski zindagi badal di.\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
+        "description": "Poora kaafila jis daaku se darta tha… ek ayat ne uski zindagi badal di.\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Siyar A'lam an-Nubala (riwayat) · Quran 57:16",
         "hashtags": [
           "#Tauba",
           "#Quran",
@@ -268,9 +303,9 @@
         ]
       },
       "en": {
-        "title": "A bandit's repentance… share it with your family",
+        "title": "The most feared bandit… stopped on a wall by one verse 🌙",
         "alts": [],
-        "description": "A whole caravan feared him… one verse changed his life.\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
+        "description": "A whole caravan feared him… one verse changed his life.\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Siyar A'lam an-Nubala (report) · Quran 57:16",
         "hashtags": [
           "#Tawbah",
           "#Quran",

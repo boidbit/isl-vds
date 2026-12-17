@@ -50,7 +50,42 @@
     "sfx-breeze"
   ],
   "captionColor": "#f5c64f",
-  "cover": {"top": {"at": 0, "zoom": 1.3, "focus": [0.5, 0.55]}, "bottom": {"at": 383, "zoom": 1.4, "focus": [0.5, 0.65]}, "label": {"ur": "SHARAABI KO MILA…", "en": "A DRUNK MAN FOUND…"}, "lines": {"ur": ["EK KAAGAZ…", "KYA KIYA?!"], "en": ["A PAPER…", "HE DID WHAT?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 0,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "bottom": {
+      "at": 383,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    "label": {
+      "ur": "SHARAABI KO MILA…",
+      "en": "A DRUNK MAN FOUND…"
+    },
+    "lines": {
+      "ur": [
+        "EK KAAGAZ…",
+        "KYA KIYA?!"
+      ],
+      "en": [
+        "A PAPER…",
+        "HE DID WHAT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -141,7 +176,7 @@
     "instagram": {
       "ur": {
         "title": "Raste ka kaagaz… ek sharaabi ki kahani 🤲",
-        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n📩 Gunah me kho gaye dost ko ye reel bhejiye.\n➕ Aisi auliya ki kahaniyon ke liye follow karein.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar aur Bishr ke do dialogue tasawwur par mabni hain.",
+        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar aur Bishr ke do dialogue tasawwur par mabni hain.",
         "hashtags": [
           "#Tauba",
           "#BishrAlHafi",
@@ -152,7 +187,7 @@
       },
       "en": {
         "title": "The paper on the road… a drunkard's story 🤲",
-        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n📩 Send this reel to a friend who feels lost in sin.\n➕ Follow for more stories of the saints.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes and Bishr's two short lines are imagined.",
+        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes and Bishr's two short lines are imagined.",
         "hashtags": [
           "#Repentance",
           "#BishrAlHafi",
@@ -164,8 +199,8 @@
     },
     "facebook": {
       "ur": {
-        "title": "Raste ka kaagaz… ye kahani ghar walon ko sunaiye",
-        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n👨‍👩‍👧 Ye kahani apne ghar walon ke saath share kijiye.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar aur Bishr ke do dialogue tasawwur par mabni hain.",
+        "title": "Raste me pada ek kaagaz… sharaabi ne uske saath kya kiya? 🤲",
+        "description": "Raat bhar sharaab me dooba ek aadmi… raaste me use ek kaagaz mila. Phir ek khwab…\n\n💬 Aur aap… zameen par Allah ka naam dikhe, to?\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Ye Hadith nahi, auliya ka waqia hai.\n🎨 Manzar aur Bishr ke do dialogue tasawwur par mabni hain.",
         "hashtags": [
           "#Tauba",
           "#BishrAlHafi",
@@ -175,8 +210,8 @@
         ]
       },
       "en": {
-        "title": "The paper on the road… share this story with your family",
-        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n👨‍👩‍👧 Share this story with your family.\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes and Bishr's two short lines are imagined.",
+        "title": "A drunk man found a paper on the road… what did he do? 🤲",
+        "description": "A man lost in drink found a paper on the road. Then a dream…\n\n💬 And you… seeing Allah's name on the ground, what would you do?\n\n📖 Tazkirat al-Awliya (Fariduddin Attar), Bishr al-Hafi chapter; also Kitab al-Tawwabin (Ibn Qudamah). Not a Hadith: a story of the saints.\n🎨 The scenes and Bishr's two short lines are imagined.",
         "hashtags": [
           "#Repentance",
           "#BishrAlHafi",

@@ -57,7 +57,42 @@
     "ur": true,
     "en": true
   },
-  "cover": {"top": {"at": 588, "zoom": 2.0, "focus": [0.55, 0.42]}, "bottom": {"at": 1830, "zoom": 1.6, "focus": [0.55, 0.4]}, "label": {"ur": "OONT KHO GAYA…", "en": "HIS CAMEL VANISHED…"}, "lines": {"ur": ["ALLAH SE", "ULTA JUMLA?!"], "en": ["HE SAID THAT", "TO ALLAH?!"]}, "ribbon": {"ur": "Sahih Muslim 2747", "en": "Sahih Muslim 2747"}},
+  "cover": {
+    "top": {
+      "at": 588,
+      "zoom": 2.0,
+      "focus": [
+        0.55,
+        0.42
+      ]
+    },
+    "bottom": {
+      "at": 1830,
+      "zoom": 1.6,
+      "focus": [
+        0.55,
+        0.4
+      ]
+    },
+    "label": {
+      "ur": "OONT KHO GAYA…",
+      "en": "HIS CAMEL VANISHED…"
+    },
+    "lines": {
+      "ur": [
+        "ALLAH SE",
+        "ULTA JUMLA?!"
+      ],
+      "en": [
+        "HE SAID THAT",
+        "TO ALLAH?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2747",
+      "en": "Sahih Muslim 2747"
+    }
+  },
   "thumbnail": {
     "at": 600,
     "text": {
@@ -274,7 +309,7 @@
     "instagram": {
       "ur": {
         "title": "Oont kho gaya… phir zubaan ulat gayi 🐪",
-        "description": "Registan, na paani na saaya… aur oont gaayab. Phir ek ulta jumla. Kyun?\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n📩 Us dost ko bhejiye jo sochta hai uske gunah maaf nahi honge.\n\n📖 Sahih Muslim 2747",
+        "description": "Registan, na paani na saaya… aur oont gaayab. Phir ek ulta jumla. Kyun?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih Muslim 2747",
         "hashtags": [
           "#Tauba",
           "#SahihMuslim",
@@ -285,7 +320,7 @@
       },
       "en": {
         "title": "His camel vanished… then his tongue slipped 🐪",
-        "description": "A desert, no water, no shade… and the camel was gone. Then an upside-down sentence. Why?\n\n💬 And you… when did you last truly repent?\n📩 Send this to a friend who thinks he can't be forgiven.\n\n📖 Sahih Muslim 2747",
+        "description": "A desert, no water, no shade… and the camel was gone. Then an upside-down sentence. Why?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih Muslim 2747",
         "hashtags": [
           "#Repentance",
           "#SahihMuslim",
@@ -298,7 +333,7 @@
     "facebook": {
       "ur": {
         "title": "Registan ka Oont: ek musafir aur ek ulta jumla 🐪",
-        "description": "Musafir ka sab kuch oont par tha… aur oont kho gaya. Aakhir tak dekhiye.\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
+        "description": "Musafir ka sab kuch oont par tha… aur oont kho gaya. Aakhir tak dekhiye.\n\n💬 Aur aap… kab aakhri baar sachchi tauba ki?\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
         "hashtags": [
           "#Tauba",
           "#SahihMuslim",
@@ -309,7 +344,7 @@
       },
       "en": {
         "title": "The Desert Camel: a traveller and an upside-down sentence 🐪",
-        "description": "Everything he owned was on his camel… and the camel was gone. Watch till the end.\n\n💬 And you… when did you last truly repent?\n👨‍👩‍👧 Share it with your family.\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
+        "description": "Everything he owned was on his camel… and the camel was gone. Watch till the end.\n\n💬 And you… when did you last truly repent?\n\n📖 Sahih Muslim 2747 https://sunnah.com/muslim:2747",
         "hashtags": [
           "#Repentance",
           "#SahihMuslim",

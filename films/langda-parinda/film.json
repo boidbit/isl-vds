@@ -36,7 +36,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 75, "zoom": 1.5, "focus": [0.5, 0.4]}, "bottom": {"at": 765, "zoom": 1.4, "focus": [0.5, 0.6]}, "label": {"ur": "EK LANGDA PARINDA", "en": "A CRIPPLED BIRD"}, "lines": {"ur": ["TAJIR NE", "KAMAANA CHHODA?!"], "en": ["THE MERCHANT…", "QUIT WORK?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 75,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "bottom": {
+      "at": 765,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    "label": {
+      "ur": "EK LANGDA PARINDA",
+      "en": "A CRIPPLED BIRD"
+    },
+    "lines": {
+      "ur": [
+        "TAJIR NE",
+        "KAMAANA CHHODA?!"
+      ],
+      "en": [
+        "THE MERCHANT…",
+        "QUIT WORK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -251,7 +286,7 @@
       "ur": {
         "title": "Langda parinda 🕊️",
         "alts": [],
-        "description": "Ek parinde ne tajir ko dukaan band karne par majboor kar diya… phir ek sawaal.\n\n📩 Us dost ko bhejiye jo kehta hai, sab qismat mein likha hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
+        "description": "Ek parinde ne tajir ko dukaan band karne par majboor kar diya… phir ek sawaal.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
         "hashtags": [
           "#Rizq",
           "#ShaqiqBalkhi",
@@ -263,7 +298,7 @@
       "en": {
         "title": "The crippled bird 🕊️",
         "alts": [],
-        "description": "One bird made a merchant shut his shop… then one question.\n\n📩 Send this to a friend who says it's all written in fate.\n➕ Follow for more stories like this.\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
+        "description": "One bird made a merchant shut his shop… then one question.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
         "hashtags": [
           "#Trust",
           "#ShaqiqBalkhi",
@@ -275,9 +310,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "Kaunsa parinda banna hai… ghar walon ko zaroor sunayein",
+        "title": "Ek langda parinda… aur tajir ne kamaana hi chhod diya? 🤯",
         "alts": [],
-        "description": "Ek tajir ne parinda dekh kar kamaana chhod diya… phir kya hua?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
+        "description": "Ek tajir ne parinda dekh kar kamaana chhod diya… phir kya hua?\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Shaqiq Balkhi ka mashhoor waqia (Hadith nahi)",
         "hashtags": [
           "#Rizq",
           "#ShaqiqBalkhi",
@@ -287,9 +322,9 @@
         ]
       },
       "en": {
-        "title": "Which bird will you be… share it with your family",
+        "title": "A crippled bird… and a merchant quit working? 🤯",
         "alts": [],
-        "description": "A merchant saw a bird and quit working… then what?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
+        "description": "A merchant saw a bird and quit working… then what?\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 A well-known story of Shaqiq Balkhi (not a Hadith)",
         "hashtags": [
           "#Trust",
           "#ShaqiqBalkhi",

@@ -36,7 +36,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 1109, "zoom": 1.3, "focus": [0.5, 0.7]}, "bottom": {"at": 718, "zoom": 1.4, "focus": [0.25, 0.45]}, "label": {"ur": "BAGHDAD KA BADA PEHELWAN", "en": "BAGHDAD’S TOP WRESTLER"}, "lines": {"ur": ["KAMZOR SE", "HAAR GAYA?!"], "en": ["BEATEN BY", "A WEAKLING?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 1109,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.7
+      ]
+    },
+    "bottom": {
+      "at": 718,
+      "zoom": 1.4,
+      "focus": [
+        0.25,
+        0.45
+      ]
+    },
+    "label": {
+      "ur": "BAGHDAD KA BADA PEHELWAN",
+      "en": "BAGHDAD’S TOP WRESTLER"
+    },
+    "lines": {
+      "ur": [
+        "KAMZOR SE",
+        "HAAR GAYA?!"
+      ],
+      "en": [
+        "BEATEN BY",
+        "A WEAKLING?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 469,
     "text": {
@@ -231,7 +266,7 @@
       "ur": {
         "title": "Pehelwan jo jaan boojh kar haara 🤍",
         "alts": [],
-        "description": "Use koi gira nahi saka tha… phir kaan mein ek baat.\n\n📩 Us dost ko bhejiye jo har baat mein jeetna chahta hai.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
+        "description": "Use koi gira nahi saka tha… phir kaan mein ek baat.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
         "hashtags": [
           "#Insaniyat",
           "#JunaidBaghdadi",
@@ -243,7 +278,7 @@
       "en": {
         "title": "The wrestler who lost on purpose 🤍",
         "alts": [],
-        "description": "No one could bring him down… then one whisper.\n\n📩 Send this to a friend who always has to win.\n➕ Follow for more stories like this.\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
+        "description": "No one could bring him down… then one whisper.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
         "hashtags": [
           "#Kindness",
           "#JunaidBaghdadi",
@@ -255,9 +290,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "Asli jeet kya hai… ghar walon ko zaroor sunayein",
+        "title": "Baghdad ka sabse bada pehelwan… ek kamzor aadmi se haar gaya? 🤯",
         "alts": [],
-        "description": "Baghdad ka champion ek kamzor aadmi se haar gaya… kyun?\n\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n➕ Page follow karein.\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
+        "description": "Baghdad ka champion ek kamzor aadmi se haar gaya… kyun?\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Junaid Baghdadi ka mashhoor waqia (Hadith nahi)",
         "hashtags": [
           "#Insaniyat",
           "#JunaidBaghdadi",
@@ -267,9 +302,9 @@
         ]
       },
       "en": {
-        "title": "What is a real victory… share it with your family",
+        "title": "Baghdad's greatest wrestler… lost to a frail man? 🤯",
         "alts": [],
-        "description": "Baghdad's champion lost to a frail man… why?\n\n👨‍👩‍👧 Share it with your family.\n➕ Follow the page.\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
+        "description": "Baghdad's champion lost to a frail man… why?\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 A well-known story about Junaid Baghdadi (not a Hadith)",
         "hashtags": [
           "#Kindness",
           "#JunaidBaghdadi",

@@ -33,7 +33,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 1226, "zoom": 1.5, "focus": [0.5, 0.65]}, "bottom": {"at": 75, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "SUI KI NOK PAR…", "en": "ON A NEEDLE’S TIP…"}, "lines": {"ur": ["SIRF 1", "BOOND?!"], "en": ["JUST ONE", "DROP?!"]}, "ribbon": {"ur": "Sahih Muslim 2577", "en": "Sahih Muslim 2577"}},
+  "cover": {
+    "top": {
+      "at": 1226,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    "bottom": {
+      "at": 75,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "SUI KI NOK PAR…",
+      "en": "ON A NEEDLE’S TIP…"
+    },
+    "lines": {
+      "ur": [
+        "SIRF 1",
+        "BOOND?!"
+      ],
+      "en": [
+        "JUST ONE",
+        "DROP?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2577",
+      "en": "Sahih Muslim 2577"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -233,7 +268,7 @@
     "instagram": {
       "ur": {
         "title": "Sui ki nok par ek boond… kya raaz hai? 💧",
-        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya. 💧\n\nJo dost maangne se jhijhakta hai, use ye reel bhejiye.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya. 💧\n\nJo dost maangne se jhijhakta hai, use ye reel bhejiye.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Dua",
           "#SahihMuslim",
@@ -244,7 +279,7 @@
       },
       "en": {
         "title": "One drop on a needle… what's the secret? 💧",
-        "description": "His children slept hungry… and Karim was too shy to ask. 💧\n\nSend this to a friend who's shy to ask Allah.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
+        "description": "His children slept hungry… and Karim was too shy to ask. 💧\n\nSend this to a friend who's shy to ask Allah.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Dua",
           "#SahihMuslim",
@@ -257,7 +292,7 @@
     "facebook": {
       "ur": {
         "title": "Sui ki nok par ek boond… Allah ke khazane ka raaz 💧",
-        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya.\n\nApne ghar walon ke saath share karein.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
+        "description": "Bachche bhooke so gaye… aur Karim dua maangne se jhijhak gaya.\n\nApne ghar walon ke saath share karein.\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim ek misaal hai, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Dua",
           "#SahihMuslim",
@@ -268,7 +303,7 @@
       },
       "en": {
         "title": "One drop on a needle… the secret of Allah's treasure 💧",
-        "description": "His children slept hungry… and Karim was too shy to ask.\n\nShare this with your family.\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
+        "description": "His children slept hungry… and Karim was too shy to ask.\n\nShare this with your family.\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Reference: Sahih Muslim 2577 https://sunnah.com/muslim:2577\n🎨 Karim is an example; the words of the Hadith are real.",
         "hashtags": [
           "#Dua",
           "#SahihMuslim",

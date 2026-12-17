@@ -90,9 +90,96 @@
         "#IslamicReminder",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ek hi gunah… teesri baar? 😢 Phir bhi woh usi darwaaze par kyun gaya?",
+        "alts": [],
+        "description": "Ek aadmi, ek gunah… aur raat ke andhere mein ek hi darwaaza.\nWoh gira, laut aaya. Phir gira… phir laut aaya. Teesri baar uske Rab ne kya farmaya?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nHadith ka matlab: jo banda gunah ke baad sachche dil se Allah se maafi maangta hai aur jaanta hai ki uska Rab maaf karta hai, Allah use maaf karta hai; tauba ka darwaaza band nahi hota.\nKahani mein jagah aur manzar (gali, darwaaza, baarish) tasawwur par mabni hain; dua aur Rab ke alfaz Hadith se hain.",
+        "hashtags": [
+          "#Tauba",
+          "#SahihMuslim",
+          "#UrduKahani",
+          "#Islam",
+          "#Maafi"
+        ]
+      },
+      "en": {
+        "title": "The same sin… a third time? 😢 Why did he still go back to that door?",
+        "alts": [],
+        "description": "One man, one sin… and one door in the dark of night.\nHe fell and came back. He fell again… and came back again. What did his Lord say the third time?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nMeaning: when a servant sins and sincerely asks Allah for forgiveness, knowing that his Lord forgives, Allah forgives him; the door of repentance does not close.\nThe places and scenery (lane, door, rain) are imagined; the prayer and the words of his Lord are from the Hadith.",
+        "hashtags": [
+          "#Repentance",
+          "#SahihMuslim",
+          "#Wisdom",
+          "#Islam",
+          "#Istighfar"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek hi gunah… teesri baar? 😢 Phir bhi woh usi darwaaze par kyun gaya?",
+        "alts": [],
+        "description": "Ek aadmi, ek gunah… aur raat ke andhere mein ek hi darwaaza.\nWoh gira, laut aaya. Phir gira… phir laut aaya. Teesri baar uske Rab ne kya farmaya?\n\n💬 Aur aap… kitni baar laut kar aaye ho?\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nHadith ka matlab: jo banda gunah ke baad sachche dil se Allah se maafi maangta hai aur jaanta hai ki uska Rab maaf karta hai, Allah use maaf karta hai; tauba ka darwaaza band nahi hota.\nKahani mein jagah aur manzar (gali, darwaaza, baarish) tasawwur par mabni hain; dua aur Rab ke alfaz Hadith se hain.",
+        "hashtags": [
+          "#Tauba",
+          "#SahihMuslim",
+          "#UrduKahani",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "The same sin… a third time? 😢 Why did he still go back to that door?",
+        "alts": [],
+        "description": "One man, one sin… and one door in the dark of night.\nHe fell and came back. He fell again… and came back again. What did his Lord say the third time?\n\n💬 And you… how many times have you come back?\n\n📖 Reference: Sahih Muslim 2758 https://sunnah.com/muslim:2758\nMeaning: when a servant sins and sincerely asks Allah for forgiveness, knowing that his Lord forgives, Allah forgives him; the door of repentance does not close.\nThe places and scenery (lane, door, rain) are imagined; the prayer and the words of his Lord are from the Hadith.",
+        "hashtags": [
+          "#Repentance",
+          "#SahihMuslim",
+          "#Wisdom",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 615, "zoom": 1.5, "focus": [0.5, 0.4]}, "bottom": {"at": 375, "zoom": 1.4, "focus": [0.45, 0.5]}, "label": {"ur": "EK HI GUNAH…", "en": "THE SAME SIN…"}, "lines": {"ur": ["TEESRI BAAR", "BHI?!"], "en": ["A THIRD TIME", "TOO?!"]}, "ribbon": {"ur": "Sahih Muslim 2758", "en": "Sahih Muslim 2758"}},
+  "cover": {
+    "top": {
+      "at": 615,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "bottom": {
+      "at": 375,
+      "zoom": 1.4,
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    "label": {
+      "ur": "EK HI GUNAH…",
+      "en": "THE SAME SIN…"
+    },
+    "lines": {
+      "ur": [
+        "TEESRI BAAR",
+        "BHI?!"
+      ],
+      "en": [
+        "A THIRD TIME",
+        "TOO?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2758",
+      "en": "Sahih Muslim 2758"
+    }
+  },
   "thumbnail": {
     "at": 1240,
     "text": {

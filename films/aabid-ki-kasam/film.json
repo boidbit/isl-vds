@@ -99,9 +99,96 @@
         "#Deen",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Saari umr ki ibadat… ek jumle se khatam? 😨 Usne aisa kya keh diya?",
+        "alts": [],
+        "description": "Bani Israel ke ek shehar mein do aadmi, bhaiyon jaise. Ek raat bhar ibadat karta, doosra gunahon mein doobta.\nEk raat aabid ne gusse mein ek kasam kha li… aur wahi ek jumla sab kuch badal gaya.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nHadith ka matlab: kisi ke baare mein kasam kha kar yeh kehna ki Allah use maaf nahi karega, bahut bada gunah hai; maafi aur faisla sirf Allah ke haath mein hai.\nKahani mein jagah aur manzar (shehar, chirag, qabrein) tasawwur par mabni hain; alfaz aur waqiya Hadith se hain.",
+        "hashtags": [
+          "#Maafi",
+          "#SahihMuslim",
+          "#Kahani",
+          "#Islam",
+          "#BaniIsrael"
+        ]
+      },
+      "en": {
+        "title": "A lifetime of worship… erased by one sentence? 😨 What did he say?",
+        "alts": [],
+        "description": "In a town of the Children of Israel lived two men, close like brothers. One prayed all night, the other kept falling into sin.\nOne night the worshipper swore an angry oath… and that single sentence changed everything.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nMeaning: swearing that Allah will not forgive someone is a grave sin; forgiveness and judgement belong to Allah alone.\nThe places and scenery (town, lamp, graves) are imagined; the words and events are from the Hadith.",
+        "hashtags": [
+          "#Forgiveness",
+          "#SahihMuslim",
+          "#Inspiration",
+          "#Islam",
+          "#Judgement"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Saari umr ki ibadat… ek jumle se khatam? 😨 Usne aisa kya keh diya?",
+        "alts": [],
+        "description": "Bani Israel ke ek shehar mein do aadmi, bhaiyon jaise. Ek raat bhar ibadat karta, doosra gunahon mein doobta.\nEk raat aabid ne gusse mein ek kasam kha li… aur wahi ek jumla sab kuch badal gaya.\n\n💬 Aur aap… kya kabhi kisi ko maafi ke laayak nahi samjha?\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nHadith ka matlab: kisi ke baare mein kasam kha kar yeh kehna ki Allah use maaf nahi karega, bahut bada gunah hai; maafi aur faisla sirf Allah ke haath mein hai.\nKahani mein jagah aur manzar (shehar, chirag, qabrein) tasawwur par mabni hain; alfaz aur waqiya Hadith se hain.",
+        "hashtags": [
+          "#Maafi",
+          "#SahihMuslim",
+          "#Kahani",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "A lifetime of worship… erased by one sentence? 😨 What did he say?",
+        "alts": [],
+        "description": "In a town of the Children of Israel lived two men, close like brothers. One prayed all night, the other kept falling into sin.\nOne night the worshipper swore an angry oath… and that single sentence changed everything.\n\n💬 And you… ever judged someone beyond forgiveness?\n\n📖 Reference: Sahih Muslim 2621 https://sunnah.com/muslim:2621 · Sunan Abi Dawud 4901 (Sahih) https://sunnah.com/abudawud:4901\nMeaning: swearing that Allah will not forgive someone is a grave sin; forgiveness and judgement belong to Allah alone.\nThe places and scenery (town, lamp, graves) are imagined; the words and events are from the Hadith.",
+        "hashtags": [
+          "#Forgiveness",
+          "#SahihMuslim",
+          "#Inspiration",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 825, "zoom": 1.7, "focus": [0.5, 0.3]}, "bottom": {"at": 1175, "zoom": 1.4, "focus": [0.5, 0.42]}, "label": {"ur": "SAARI UMR KI IBADAT", "en": "A LIFETIME OF WORSHIP"}, "lines": {"ur": ["EK JUMLA…", "SAB KHATAM?!"], "en": ["ONE SENTENCE…", "ALL GONE?!"]}, "ribbon": {"ur": "Sahih Muslim 2621", "en": "Sahih Muslim 2621"}},
+  "cover": {
+    "top": {
+      "at": 825,
+      "zoom": 1.7,
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "bottom": {
+      "at": 1175,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "label": {
+      "ur": "SAARI UMR KI IBADAT",
+      "en": "A LIFETIME OF WORSHIP"
+    },
+    "lines": {
+      "ur": [
+        "EK JUMLA…",
+        "SAB KHATAM?!"
+      ],
+      "en": [
+        "ONE SENTENCE…",
+        "ALL GONE?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2621",
+      "en": "Sahih Muslim 2621"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {

@@ -39,7 +39,42 @@
   "fitVoice": true,
   "transitions": "none",
   "handheld": 0.15,
-  "cover": {"top": {"at": 30, "zoom": 1.3, "focus": [0.5, 0.6]}, "bottom": {"at": 922, "zoom": 1.2, "focus": [0.55, 0.72]}, "label": {"ur": "SAB BOLE: SHAHEED!", "en": "EVERYONE SAID: MARTYR!"}, "lines": {"ur": ["EK CHADAR…", "SAB ULTA?!"], "en": ["ONE SHEET…", "CHANGED ALL?!"]}, "ribbon": {"ur": "Sahih Bukhari 4234", "en": "Sahih Bukhari 4234"}},
+  "cover": {
+    "top": {
+      "at": 30,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    "bottom": {
+      "at": 922,
+      "zoom": 1.2,
+      "focus": [
+        0.55,
+        0.72
+      ]
+    },
+    "label": {
+      "ur": "SAB BOLE: SHAHEED!",
+      "en": "EVERYONE SAID: MARTYR!"
+    },
+    "lines": {
+      "ur": [
+        "EK CHADAR…",
+        "SAB ULTA?!"
+      ],
+      "en": [
+        "ONE SHEET…",
+        "CHANGED ALL?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 4234",
+      "en": "Sahih Bukhari 4234"
+    }
+  },
   "thumbnail": {
     "at": 30,
     "text": {
@@ -214,7 +249,7 @@
     "instagram": {
       "ur": {
         "title": "Shaheed… ya nahi? 😨",
-        "description": "Ek teer, ek chadar, aur do tasme. Aakhir tak dekhiye.\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n📩 Us dost ko bhejiye jise ye yaad dilana ho.\n📖 Sahih al-Bukhari 4234",
+        "description": "Ek teer, ek chadar, aur do tasme. Aakhir tak dekhiye.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih al-Bukhari 4234",
         "hashtags": [
           "#Amanat",
           "#SahihBukhari",
@@ -225,7 +260,7 @@
       },
       "en": {
         "title": "A martyr… or not? 😨",
-        "description": "One arrow, one sheet, two straps. Watch till the end.\n\n💬 And you… anything small left to return?\n📩 Send it to a friend who needs the reminder.\n📖 Sahih al-Bukhari 4234",
+        "description": "One arrow, one sheet, two straps. Watch till the end.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih al-Bukhari 4234",
         "hashtags": [
           "#Honesty",
           "#SahihBukhari",
@@ -238,7 +273,7 @@
     "facebook": {
       "ur": {
         "title": "Ek chadar ka raaz… 😨",
-        "description": "Sab ne mubarakbaad di… lekin baat kuch aur thi.\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n📖 Sahih al-Bukhari 4234",
+        "description": "Sab ne mubarakbaad di… lekin baat kuch aur thi.\n\n💬 Aur aap… koi chhoti cheez lautani baaki hai?\n📖 Sahih al-Bukhari 4234",
         "hashtags": [
           "#Amanat",
           "#SahihBukhari",
@@ -249,7 +284,7 @@
       },
       "en": {
         "title": "The secret of one sheet… 😨",
-        "description": "Everyone congratulated him… but the truth was different.\n\n💬 And you… anything small left to return?\n👨‍👩‍👧 Share it with your family.\n📖 Sahih al-Bukhari 4234",
+        "description": "Everyone congratulated him… but the truth was different.\n\n💬 And you… anything small left to return?\n📖 Sahih al-Bukhari 4234",
         "hashtags": [
           "#Honesty",
           "#SahihBukhari",

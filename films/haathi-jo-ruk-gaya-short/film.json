@@ -42,7 +42,42 @@
     "ur": true,
     "en": true
   },
-  "cover": {"top": {"at": 2882, "zoom": 1.4, "focus": [0.5, 0.32]}, "bottom": {"at": 75, "zoom": 1.3, "focus": [0.4, 0.55]}, "label": {"ur": "MAKKAH SAAMNE THA…", "en": "MAKKAH WAS AHEAD…"}, "lines": {"ur": ["HAATHI…", "BAITH GAYA?!"], "en": ["THE ELEPHANT…", "KNELT?!"]}, "ribbon": {"ur": "Surah Al-Fil 105", "en": "Surah Al-Fil 105"}},
+  "cover": {
+    "top": {
+      "at": 2882,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.32
+      ]
+    },
+    "bottom": {
+      "at": 75,
+      "zoom": 1.3,
+      "focus": [
+        0.4,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "MAKKAH SAAMNE THA…",
+      "en": "MAKKAH WAS AHEAD…"
+    },
+    "lines": {
+      "ur": [
+        "HAATHI…",
+        "BAITH GAYA?!"
+      ],
+      "en": [
+        "THE ELEPHANT…",
+        "KNELT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Surah Al-Fil 105",
+      "en": "Surah Al-Fil 105"
+    }
+  },
   "thumbnail": {
     "at": 30,
     "text": {
@@ -329,7 +364,7 @@
     "instagram": {
       "ur": {
         "title": "Makkah saamne tha… aur haathi baith gaya 🐘",
-        "description": "Duniya ki sabse taaqatwar fauj… aur uska sabse bada haathi Makkah ke saamne baith gaya. Kyun?\n\n💬 Aur aap… apna sabse bada darr kis ke hawale karte hain?\n📩 Us dost ko bhejiye jo kisi badi mushkil ke saamne akela hai.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Tilawat: Mishary Rashid Alafasy",
+        "description": "Duniya ki sabse taaqatwar fauj… aur uska sabse bada haathi Makkah ke saamne baith gaya. Kyun?\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Tilawat: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahAlFil",
           "#SahihMuslim",
@@ -340,7 +375,7 @@
       },
       "en": {
         "title": "Makkah was ahead… and the elephant knelt 🐘",
-        "description": "The mightiest army of its time… and its greatest elephant knelt in front of Makkah. Why?\n\n💬 And you… who do you hand your biggest fear to?\n📩 Send this to a friend who feels alone in front of a huge problem.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Recitation: Mishary Rashid Alafasy",
+        "description": "The mightiest army of its time… and its greatest elephant knelt in front of Makkah. Why?\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Quran, Surah Al-Fil 105 · Sahih Muslim 1355 · Recitation: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahAlFil",
           "#SahihMuslim",

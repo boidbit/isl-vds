@@ -34,7 +34,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 0, "zoom": 1.2, "focus": [0.4, 0.62]}, "bottom": {"at": 731, "zoom": 1.5, "focus": [0.55, 0.6]}, "label": {"ur": "AAPKE JISM MEIN 360 JODD", "en": "YOU HAVE 360 JOINTS"}, "lines": {"ur": ["HAR EK KA", "SADQA?!"], "en": ["EACH ONE OWES", "CHARITY?!"]}, "ribbon": {"ur": "Sahih Muslim 1007", "en": "Sahih Muslim 1007"}},
+  "cover": {
+    "top": {
+      "at": 0,
+      "zoom": 1.2,
+      "focus": [
+        0.4,
+        0.62
+      ]
+    },
+    "bottom": {
+      "at": 731,
+      "zoom": 1.5,
+      "focus": [
+        0.55,
+        0.6
+      ]
+    },
+    "label": {
+      "ur": "AAPKE JISM MEIN 360 JODD",
+      "en": "YOU HAVE 360 JOINTS"
+    },
+    "lines": {
+      "ur": [
+        "HAR EK KA",
+        "SADQA?!"
+      ],
+      "en": [
+        "EACH ONE OWES",
+        "CHARITY?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 1007",
+      "en": "Sahih Muslim 1007"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -215,7 +250,7 @@
     "instagram": {
       "ur": {
         "title": "Aapke jism mein 360 jodd hain… har ek ka sadqa baaki hai 🤔",
-        "description": "Jo dost kehta hai 'time nahi', use ye reel bhejiye. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
+        "description": "Jo dost kehta hai 'time nahi', use ye reel bhejiye. 🤔\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sadqa",
           "#SahihMuslim",
@@ -226,7 +261,7 @@
       },
       "en": {
         "title": "Your body has 360 joints… each owes a charity 🤔",
-        "description": "Send this to a friend who says 'no time'. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
+        "description": "Send this to a friend who says 'no time'. 🤔\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
         "hashtags": [
           "#Charity",
           "#SahihMuslim",
@@ -239,7 +274,7 @@
     "facebook": {
       "ur": {
         "title": "Aapke jism mein 360 jodd… har ek ka sadqa baaki hai 🤔",
-        "description": "Ghar walon ke saath share karein. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
+        "description": "Ghar walon ke saath share karein. 🤔\n\n💬 Aap kya sochte hain? Comment mein batayein 👇\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan aur uski subah ek misaal (tasawwur) hain, Hadith ke alfaaz asli hain.",
         "hashtags": [
           "#Sadqa",
           "#SahihMuslim",
@@ -250,7 +285,7 @@
       },
       "en": {
         "title": "Your body has 360 joints… each owes a charity 🤔",
-        "description": "Share it with your family. 🤔\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
+        "description": "Share it with your family. 🤔\n\n💬 What do you think? Tell us in the comments 👇\n\n📖 Reference: Sahih Muslim 1007 https://sunnah.com/muslim:1007 · Sahih Muslim 720 https://sunnah.com/muslim:720\n🎨 Irfan and his morning are an example (imagined); the Hadith words are real.",
         "hashtags": [
           "#Charity",
           "#SahihMuslim",

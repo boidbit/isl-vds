@@ -50,7 +50,42 @@
     "sfx-chime"
   ],
   "captionColor": "#9fe870",
-  "cover": {"top": {"at": 60, "zoom": 1.5, "focus": [0.5, 0.55]}, "bottom": {"at": 1435, "zoom": 1.2, "focus": [0.5, 0.5]}, "label": {"ur": "DO BAAGH, EK NEHAR", "en": "TWO GARDENS, ONE RIVER"}, "lines": {"ur": ["EK JUMLA…", "SAB TABAH?!"], "en": ["ONE SENTENCE…", "ALL RUINED?!"]}, "ribbon": {"ur": "Quran 18:32-44", "en": "Quran 18:32-44"}},
+  "cover": {
+    "top": {
+      "at": 60,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "bottom": {
+      "at": 1435,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "label": {
+      "ur": "DO BAAGH, EK NEHAR",
+      "en": "TWO GARDENS, ONE RIVER"
+    },
+    "lines": {
+      "ur": [
+        "EK JUMLA…",
+        "SAB TABAH?!"
+      ],
+      "en": [
+        "ONE SENTENCE…",
+        "ALL RUINED?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Quran 18:32-44",
+      "en": "Quran 18:32-44"
+    }
+  },
   "thumbnail": {
     "at": 60,
     "text": {
@@ -333,7 +368,7 @@
       "ur": {
         "title": "Ek jumla jo usne nahi kaha… 😳",
         "alts": [],
-        "description": "Do baagh, ek nehar, aur ek ghamand.\n\n💬 Apni nayi cheez dekh kar aap kya kehte hain?\n📩 Us dost ko bhejiye jo abhi photo post karne wala hai.\n\n📖 Surah Al-Kahf 18:32-44",
+        "description": "Do baagh, ek nehar, aur ek ghamand.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Surah Al-Kahf 18:32-44",
         "hashtags": [
           "#Shukr",
           "#Quran",
@@ -345,7 +380,7 @@
       "en": {
         "title": "One sentence he never said… 😳",
         "alts": [],
-        "description": "Two gardens, one river, and one proud heart.\n\n💬 What do you say when you see your new things?\n📩 Send this to the friend who's about to post a photo.\n\n📖 Surah Al-Kahf 18:32-44",
+        "description": "Two gardens, one river, and one proud heart.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Surah Al-Kahf 18:32-44",
         "hashtags": [
           "#Gratitude",
           "#Quran",

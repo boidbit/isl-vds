@@ -101,9 +101,96 @@
         "#Deen",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Teen aadmi, ek hi sawaal… sirf ek paas hua 😮 Aap hote to?",
+        "alts": [],
+        "description": "Ek kodhi, ek ganja aur ek andha. Teeno ki zindagi badal gayi… teeno ki waadiyan jaanwaron se bhar gayin.\nPhir ek din ek gareeb musafir unke darwaze par aaya… aur teeno ka imtihaan shuru hua.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 3464 https://sunnah.com/bukhari:3464\nHadith ka matlab: Rasoolullah ﷺ ne Bani Israil ke teen aadmiyon (ek kodhi, ek ganja aur ek andha) ka zikr kiya jinhe Allah ne aazmaya. Unhe sehat aur maal diya gaya, phir unhi ki purani haalat wale ek musafir ne unse madad maangi. Poori Hadith link par padhein.\n(Kahani mein gaon, ghar, kapde aur manzar tasawwur par mabni hain. Hadith ka hissa waisa hi bataya gaya hai.)",
+        "hashtags": [
+          "#Shukr",
+          "#SahihBukhari",
+          "#LifeLessons",
+          "#Islam",
+          "#Imtihaan"
+        ]
+      },
+      "en": {
+        "title": "Three men, one question… only one passed 😮 Would you?",
+        "alts": [],
+        "description": "A leper, a bald man and a blind man. All three lives changed… their valleys filled with herds.\nThen one day a poor traveller came to their doors… and the test began.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 3464 https://sunnah.com/bukhari:3464\nMeaning of the Hadith: the Prophet ﷺ told of three men of Bani Israil (a leper, a bald man and a blind man) whom Allah tested. They were given health and wealth, then a traveller in their old condition asked them for help. Read the full Hadith at the link.\n(The village, houses, clothes and settings are imagined. The Hadith part is told as it is.)",
+        "hashtags": [
+          "#Gratitude",
+          "#SahihBukhari",
+          "#Storytelling",
+          "#Islam",
+          "#TheTest"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Teen aadmi, ek hi sawaal… sirf ek paas hua 😮 Aap hote to?",
+        "alts": [],
+        "description": "Ek kodhi, ek ganja aur ek andha. Teeno ki zindagi badal gayi… teeno ki waadiyan jaanwaron se bhar gayin.\nPhir ek din ek gareeb musafir unke darwaze par aaya… aur teeno ka imtihaan shuru hua.\n\n💬 Aap teeno mein se kaun hote? Sach batana.\n\n📖 Reference: Sahih al-Bukhari 3464 https://sunnah.com/bukhari:3464\nHadith ka matlab: Rasoolullah ﷺ ne Bani Israil ke teen aadmiyon (ek kodhi, ek ganja aur ek andha) ka zikr kiya jinhe Allah ne aazmaya. Unhe sehat aur maal diya gaya, phir unhi ki purani haalat wale ek musafir ne unse madad maangi. Poori Hadith link par padhein.\n(Kahani mein gaon, ghar, kapde aur manzar tasawwur par mabni hain. Hadith ka hissa waisa hi bataya gaya hai.)",
+        "hashtags": [
+          "#Shukr",
+          "#SahihBukhari",
+          "#LifeLessons",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "Three men, one question… only one passed 😮 Would you?",
+        "alts": [],
+        "description": "A leper, a bald man and a blind man. All three lives changed… their valleys filled with herds.\nThen one day a poor traveller came to their doors… and the test began.\n\n💬 Which of the three would you be? Be honest.\n\n📖 Reference: Sahih al-Bukhari 3464 https://sunnah.com/bukhari:3464\nMeaning of the Hadith: the Prophet ﷺ told of three men of Bani Israil (a leper, a bald man and a blind man) whom Allah tested. They were given health and wealth, then a traveller in their old condition asked them for help. Read the full Hadith at the link.\n(The village, houses, clothes and settings are imagined. The Hadith part is told as it is.)",
+        "hashtags": [
+          "#Gratitude",
+          "#SahihBukhari",
+          "#Storytelling",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 2435, "zoom": 1.2, "focus": [0.5, 0.45]}, "bottom": {"at": 24, "zoom": 1.3, "focus": [0.5, 0.4]}, "label": {"ur": "TEEN AADMI, EK SAWAAL", "en": "THREE MEN, ONE QUESTION"}, "lines": {"ur": ["SIRF EK", "PAAS HUA?!"], "en": ["ONLY ONE…", "PASSED?!"]}, "ribbon": {"ur": "Sahih Bukhari 3464", "en": "Sahih Bukhari 3464"}},
+  "cover": {
+    "top": {
+      "at": 2435,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "bottom": {
+      "at": 24,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "label": {
+      "ur": "TEEN AADMI, EK SAWAAL",
+      "en": "THREE MEN, ONE QUESTION"
+    },
+    "lines": {
+      "ur": [
+        "SIRF EK",
+        "PAAS HUA?!"
+      ],
+      "en": [
+        "ONLY ONE…",
+        "PASSED?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 3464",
+      "en": "Sahih Bukhari 3464"
+    }
+  },
   "thumbnail": {
     "at": 24,
     "text": {

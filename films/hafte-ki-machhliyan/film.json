@@ -54,7 +54,42 @@
     "sfx-wood-knock"
   ],
   "captionColor": "#6fe3e0",
-  "cover": {"top": {"at": 1060, "zoom": 1.6, "focus": [0.5, 0.3]}, "bottom": {"at": 1181, "zoom": 1.3, "focus": [0.5, 0.55]}, "label": {"ur": "SIRF SANICHAR KO…", "en": "ONLY ON ONE DAY…"}, "lines": {"ur": ["MACHHLIYAN…", "CHALAKI KYA?!"], "en": ["THE FISH…", "THE TRICK?!"]}, "ribbon": {"ur": "Quran 7:163-166", "en": "Quran 7:163-166"}},
+  "cover": {
+    "top": {
+      "at": 1060,
+      "zoom": 1.6,
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "bottom": {
+      "at": 1181,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "SIRF SANICHAR KO…",
+      "en": "ONLY ON ONE DAY…"
+    },
+    "lines": {
+      "ur": [
+        "MACHHLIYAN…",
+        "CHALAKI KYA?!"
+      ],
+      "en": [
+        "THE FISH…",
+        "THE TRICK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Quran 7:163-166",
+      "en": "Quran 7:163-166"
+    }
+  },
   "thumbnail": {
     "at": 1060,
     "text": {
@@ -406,7 +441,7 @@
       "ur": {
         "title": "Allah ke hukm mein loophole? 😳",
         "alts": [],
-        "description": "Machhliyan sirf usi din aati thin jis din pakadna mana tha… aur ek bhai ne chalaki sochi.\n\n💬 Aap teeno mein se kaun hote? Comment mein 1, 2 ya 3 likhiye.\n📩 Us dost ko bhejiye jo har baat mein loophole dhoondhta hai.\n\n📖 Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
+        "description": "Machhliyan sirf usi din aati thin jis din pakadna mana tha… aur ek bhai ne chalaki sochi.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
         "hashtags": [
           "#Nasihat",
           "#Quran",
@@ -418,7 +453,7 @@
       "en": {
         "title": "A loophole in Allah's command? 😳",
         "alts": [],
-        "description": "The fish came only on the day fishing was forbidden… and one brother found a trick.\n\n💬 Which of the three would you be? Comment 1, 2 or 3.\n📩 Send this to the friend who always finds a loophole.\n\n📖 Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
+        "description": "The fish came only on the day fishing was forbidden… and one brother found a trick.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahAlAraf",
           "#Quran",
@@ -432,7 +467,7 @@
       "ur": {
         "title": "Ek basti, teen giroh… aap kaun hote? 😳",
         "alts": [],
-        "description": "Samundar kinare ek basti, ek chalaki, aur Quran ki ek sakht chetawani. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… teeno mein se kaun hote?\n👨‍👩‍👧 Ghar walon ke saath share karein aur poochhiye wo kaun hote.\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
+        "description": "Samundar kinare ek basti, ek chalaki, aur Quran ki ek sakht chetawani. Ghar walon ke saath dekhiye.\n\n💬 Aur aap… teeno mein se kaun hote?\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Tilawat: Mishary Rashid Alafasy",
         "hashtags": [
           "#Nasihat",
           "#Quran",
@@ -444,7 +479,7 @@
       "en": {
         "title": "One town, three groups… which one are you? 😳",
         "alts": [],
-        "description": "A town by the sea, one clever trick, and a stern warning from the Quran. Watch it with your family.\n\n💬 And you… which of the three would you be?\n👨‍👩‍👧 Share it with your family and ask them which they would be.\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
+        "description": "A town by the sea, one clever trick, and a stern warning from the Quran. Watch it with your family.\n\n💬 And you… which of the three would you be?\n\n📖 Quran, Surah Al-A'raf 7:163-166 · Recitation: Mishary Rashid Alafasy",
         "hashtags": [
           "#SurahAlAraf",
           "#Quran",

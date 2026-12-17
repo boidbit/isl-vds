@@ -59,7 +59,42 @@
     "sfx-birds"
   ],
   "captionColor": "#f5c64f",
-  "cover": {"top": {"at": 1613, "zoom": 1.4, "focus": [0.65, 0.5]}, "bottom": {"at": 410, "zoom": 1.2, "focus": [0.5, 0.5]}, "label": {"ur": "AADHI RAAT, MASJID SE", "en": "THROWN OUT AT MIDNIGHT"}, "lines": {"ur": ["KAUN THA", "YE BOODHA?!"], "en": ["WHO WAS", "THIS OLD MAN?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 1613,
+      "zoom": 1.4,
+      "focus": [
+        0.65,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 410,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "label": {
+      "ur": "AADHI RAAT, MASJID SE",
+      "en": "THROWN OUT AT MIDNIGHT"
+    },
+    "lines": {
+      "ur": [
+        "KAUN THA",
+        "YE BOODHA?!"
+      ],
+      "en": [
+        "WHO WAS",
+        "THIS OLD MAN?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 120,
     "text": {
@@ -291,7 +326,7 @@
       "ur": {
         "title": "Masjid se nikaala gaya boodha… asal mein kaun tha? 😳",
         "alts": [],
-        "description": "Aadhi raat, chaukidaar ka dhakka… aur saamne ek naanbai jiski zubaan par sirf Astaghfirullah tha.\n\n💬 Aaj aapne kitni baar Astaghfirullah kaha?\n📩 Us dost ko bhejiye jo dua qubool na hone se pareshan hai.\n\n📖 Imam Ahmad bin Hanbal (rah) ka mashhoor waqia (Hadith nahi) · Surah Nuh 71:10-12",
+        "description": "Aadhi raat, chaukidaar ka dhakka… aur saamne ek naanbai jiski zubaan par sirf Astaghfirullah tha.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Imam Ahmad bin Hanbal (rah) ka mashhoor waqia (Hadith nahi) · Surah Nuh 71:10-12",
         "hashtags": [
           "#Istighfar",
           "#Quran",
@@ -303,7 +338,7 @@
       "en": {
         "title": "Thrown out of a mosque at midnight… who was he? 😳",
         "alts": [],
-        "description": "A guard's push at midnight… and a baker who said only one word: Astaghfirullah.\n\n💬 How many times did you say Astaghfirullah today?\n📩 Send this to a friend who feels their prayers are unanswered.\n\n📖 A famous story of Imam Ahmad bin Hanbal (not a Hadith) · Surah Nuh 71:10-12",
+        "description": "A guard's push at midnight… and a baker who said only one word: Astaghfirullah.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 A famous story of Imam Ahmad bin Hanbal (not a Hadith) · Surah Nuh 71:10-12",
         "hashtags": [
           "#Dua",
           "#Quran",

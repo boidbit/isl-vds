@@ -229,7 +229,7 @@
     "instagram": {
       "ur": {
         "title": "Sab bachkar nikle… ek ruka 🌿",
-        "description": "Raaste mein kaanton wali daali… sab ne dekhi, sab aage badh gaye. Phir ek musafir ruka.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n📩 Us dost ko bhejiye jo sochta hai chhoti neki se kya hoga.\n\n📖 Sahih al-Bukhari 652",
+        "description": "Raaste mein kaanton wali daali… sab ne dekhi, sab aage badh gaye. Phir ek musafir ruka.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih al-Bukhari 652",
         "hashtags": [
           "#Maafi",
           "#SahihBukhari",
@@ -240,7 +240,7 @@
       },
       "en": {
         "title": "Everyone walked past… one stopped 🌿",
-        "description": "A thorny branch on the road… everyone saw it, everyone moved on. Then a traveller stopped.\n\n💬 And you… ever moved a thorn from someone's way?\n📩 Send this to a friend who thinks small deeds don't matter.\n\n📖 Sahih al-Bukhari 652",
+        "description": "A thorny branch on the road… everyone saw it, everyone moved on. Then a traveller stopped.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih al-Bukhari 652",
         "hashtags": [
           "#Kindness",
           "#SahihBukhari",
@@ -253,7 +253,7 @@
     "facebook": {
       "ur": {
         "title": "Kaanton Wali Daali: ek chhoti neki ki kahani 🌿",
-        "description": "Raaste mein kaanton wali daali padi thi… aakhir tak dekhiye.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n👨‍👩‍👧 Bachchon ke saath share kijiye.\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
+        "description": "Raaste mein kaanton wali daali padi thi… aakhir tak dekhiye.\n\n💬 Aur aap… kabhi kisi ke raaste ka kaanta hataya?\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
         "hashtags": [
           "#Maafi",
           "#SahihBukhari",
@@ -264,7 +264,7 @@
       },
       "en": {
         "title": "The Thorny Branch: a story of one small deed 🌿",
-        "description": "A thorny branch lay on the road… watch till the end.\n\n💬 And you… ever moved a thorn from someone's way?\n👨‍👩‍👧 Share it with your children.\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
+        "description": "A thorny branch lay on the road… watch till the end.\n\n💬 And you… ever moved a thorn from someone's way?\n\n📖 Sahih al-Bukhari 652 https://sunnah.com/bukhari:652",
         "hashtags": [
           "#Kindness",
           "#SahihBukhari",
@@ -275,7 +275,42 @@
       }
     }
   },
-  "cover": {"top": {"at": 439, "zoom": 1.4, "focus": [0.5, 0.5]}, "bottom": {"at": 1210, "zoom": 1.3, "focus": [0.45, 0.6]}, "label": {"ur": "RAASTE MEIN KAANTE", "en": "THORNS ON THE ROAD"}, "lines": {"ur": ["EK KAANTA…", "PHIR?!"], "en": ["ONE THORN…", "THEN?!"]}, "ribbon": {"ur": "Sahih Bukhari 652", "en": "Sahih Bukhari 652"}},
+  "cover": {
+    "top": {
+      "at": 439,
+      "zoom": 1.4,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 1210,
+      "zoom": 1.3,
+      "focus": [
+        0.45,
+        0.6
+      ]
+    },
+    "label": {
+      "ur": "RAASTE MEIN KAANTE",
+      "en": "THORNS ON THE ROAD"
+    },
+    "lines": {
+      "ur": [
+        "EK KAANTA…",
+        "PHIR?!"
+      ],
+      "en": [
+        "ONE THORN…",
+        "THEN?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 652",
+      "en": "Sahih Bukhari 652"
+    }
+  },
   "thumbnail": {
     "at": 900,
     "text": {

@@ -107,9 +107,96 @@
         "#IslamicReminder",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Zameen khodi to sone ka matka nikla… lekin dono ne lene se inkaar kyun kiya? 🤯",
+        "alts": [],
+        "description": "Ek aadmi ne zameen khareedi… aur khudai mein sone se bhara matka nikal aaya.\nLekin asli hairat to tab hui jab dono kehte rahe: \"Ye mera nahi hai!\" Faisla kaise hua? Aakhir tak dekhiye.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih al-Bukhari 3472 · Sahih Muslim 1721",
+        "hashtags": [
+          "#Imaandari",
+          "#SahihBukhari",
+          "#MoralStory",
+          "#Islam",
+          "#Honesty"
+        ]
+      },
+      "en": {
+        "title": "He dug up a pot of gold… so why did BOTH men refuse it? 🤯",
+        "alts": [],
+        "description": "A man bought some land… and while digging, he found a pot full of gold.\nBut the real surprise came when both men kept saying: \"This isn't mine!\" How was it settled? Watch till the end.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih al-Bukhari 3472 · Sahih Muslim 1721",
+        "hashtags": [
+          "#Honesty",
+          "#SahihBukhari",
+          "#LifeLessons",
+          "#Islam",
+          "#Treasure"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Zameen khodi to sone ka matka nikla… lekin dono ne lene se inkaar kyun kiya? 🤯",
+        "alts": [],
+        "description": "Ek aadmi ne zameen khareedi… aur khudai mein sone se bhara matka nikal aaya.\nLekin asli hairat to tab hui jab dono kehte rahe: \"Ye mera nahi hai!\" Faisla kaise hua? Aakhir tak dekhiye.\n\n💬 Aapko ye matka milta to aap kya karte? Sach batana 😄\n\n📖 Reference: Sahih al-Bukhari 3472 · Sahih Muslim 1721",
+        "hashtags": [
+          "#Imaandari",
+          "#SahihBukhari",
+          "#MoralStory",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "He dug up a pot of gold… so why did BOTH men refuse it? 🤯",
+        "alts": [],
+        "description": "A man bought some land… and while digging, he found a pot full of gold.\nBut the real surprise came when both men kept saying: \"This isn't mine!\" How was it settled? Watch till the end.\n\n💬 If you found this pot, what would you do? Be honest 😄\n\n📖 Reference: Sahih al-Bukhari 3472 · Sahih Muslim 1721",
+        "hashtags": [
+          "#Honesty",
+          "#SahihBukhari",
+          "#LifeLessons",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 495, "zoom": 1.5, "focus": [0.5, 0.45]}, "bottom": {"at": 180, "zoom": 1.5, "focus": [0.6, 0.65]}, "label": {"ur": "ZAMEEN KHODI TO…", "en": "THEY DUG THE GROUND…"}, "lines": {"ur": ["DONO NE", "INKAAR KIYA?!"], "en": ["BOTH MEN", "REFUSED IT?!"]}, "ribbon": {"ur": "Sahih Bukhari 3472", "en": "Sahih Bukhari 3472"}},
+  "cover": {
+    "top": {
+      "at": 495,
+      "zoom": 1.5,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "bottom": {
+      "at": 180,
+      "zoom": 1.5,
+      "focus": [
+        0.6,
+        0.65
+      ]
+    },
+    "label": {
+      "ur": "ZAMEEN KHODI TO…",
+      "en": "THEY DUG THE GROUND…"
+    },
+    "lines": {
+      "ur": [
+        "DONO NE",
+        "INKAAR KIYA?!"
+      ],
+      "en": [
+        "BOTH MEN",
+        "REFUSED IT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 3472",
+      "en": "Sahih Bukhari 3472"
+    }
+  },
   "thumbnail": {
     "at": 150,
     "text": {

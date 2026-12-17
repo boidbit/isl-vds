@@ -95,9 +95,96 @@
         "#Deen",
         "#Shorts"
       ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Raat bhar Sahaba ne Nabi ﷺ ko dhoonda… subah unhone kahan se aate dekha? 😳",
+        "alts": [],
+        "description": "Ek raat Sahaba ne Nabi ﷺ ko apni jagah par na paaya… waadiyon aur ghaatiyon mein dhoondha, aur phir aayi unki zindagi ki sabse buri raat.\nSubah ko Nabi ﷺ ne bataya ke raat ko kahan the… aur jinnat ne kya poochha tha.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nNabi ﷺ ne bataya ke jinnat ke ek bulane wale ke saath gaye aur unhe Quran sunaya; jinnat ne apne khane ke baare mein poocha to farmaya: har wo haddi jis par Allah ka naam liya gaya ho, unke haath mein gosht se dhaki hogi, aur gobar unke jaanwaron ka chara hai. Phir in cheezon se istinja karne se mana farmaya.\nKahani ki tasweerein tasawwur par mabni hain; Hadith ka matlab wahi hai.",
+        "hashtags": [
+          "#Jinn",
+          "#SahihMuslim",
+          "#Kahani",
+          "#Islam",
+          "#KamSuniHadith"
+        ]
+      },
+      "en": {
+        "title": "The Companions searched all night for the Prophet ﷺ… where had he been? 😳",
+        "alts": [],
+        "description": "One night the Companions could not find the Prophet ﷺ. They searched the valleys and the hills, and it became the worst night of their lives.\nAt dawn he told them where he had been… and what the Jinn had asked him.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nThe Prophet ﷺ went with an inviter of the Jinn and recited the Quran to them. When they asked about their provision he said: every bone on which the name of Allah was mentioned will be covered with flesh in their hands, and every dropping is fodder for their animals. He then forbade cleaning oneself with them.\nThe pictures are imagined; the meaning is the Hadith's.",
+        "hashtags": [
+          "#Jinn",
+          "#SahihMuslim",
+          "#MoralStories",
+          "#Islam",
+          "#LittleKnownHadith"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Raat bhar Sahaba ne Nabi ﷺ ko dhoonda… subah unhone kahan se aate dekha? 😳",
+        "alts": [],
+        "description": "Ek raat Sahaba ne Nabi ﷺ ko apni jagah par na paaya… waadiyon aur ghaatiyon mein dhoondha, aur phir aayi unki zindagi ki sabse buri raat.\nSubah ko Nabi ﷺ ne bataya ke raat ko kahan the… aur jinnat ne kya poochha tha.\n\n💬 Aur aap… ye Hadith kitno ko batayenge?\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nNabi ﷺ ne bataya ke jinnat ke ek bulane wale ke saath gaye aur unhe Quran sunaya; jinnat ne apne khane ke baare mein poocha to farmaya: har wo haddi jis par Allah ka naam liya gaya ho, unke haath mein gosht se dhaki hogi, aur gobar unke jaanwaron ka chara hai. Phir in cheezon se istinja karne se mana farmaya.\nKahani ki tasweerein tasawwur par mabni hain; Hadith ka matlab wahi hai.",
+        "hashtags": [
+          "#Jinn",
+          "#SahihMuslim",
+          "#Kahani",
+          "#Islam",
+          "#Family"
+        ]
+      },
+      "en": {
+        "title": "The Companions searched all night for the Prophet ﷺ… where had he been? 😳",
+        "alts": [],
+        "description": "One night the Companions could not find the Prophet ﷺ. They searched the valleys and the hills, and it became the worst night of their lives.\nAt dawn he told them where he had been… and what the Jinn had asked him.\n\n💬 And you… how many people will you tell this Hadith to?\n\n📖 Reference: Sahih Muslim 450 https://sunnah.com/muslim:450\nThe Prophet ﷺ went with an inviter of the Jinn and recited the Quran to them. When they asked about their provision he said: every bone on which the name of Allah was mentioned will be covered with flesh in their hands, and every dropping is fodder for their animals. He then forbade cleaning oneself with them.\nThe pictures are imagined; the meaning is the Hadith's.",
+        "hashtags": [
+          "#Jinn",
+          "#SahihMuslim",
+          "#MoralStories",
+          "#Islam",
+          "#Family"
+        ]
+      }
     }
   },
-  "cover": {"top": {"at": 880, "zoom": 1.5, "focus": [0.4, 0.35]}, "bottom": {"at": 1250, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "RAAT BHAR TALASH…", "en": "A NIGHT-LONG SEARCH…"}, "lines": {"ur": ["WOH KAHAN", "GAYE THE?!"], "en": ["WHERE HAD", "HE BEEN?!"]}, "ribbon": {"ur": "Sahih Muslim 450", "en": "Sahih Muslim 450"}},
+  "cover": {
+    "top": {
+      "at": 880,
+      "zoom": 1.5,
+      "focus": [
+        0.4,
+        0.35
+      ]
+    },
+    "bottom": {
+      "at": 1250,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "label": {
+      "ur": "RAAT BHAR TALASH…",
+      "en": "A NIGHT-LONG SEARCH…"
+    },
+    "lines": {
+      "ur": [
+        "WOH KAHAN",
+        "GAYE THE?!"
+      ],
+      "en": [
+        "WHERE HAD",
+        "HE BEEN?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 450",
+      "en": "Sahih Muslim 450"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {

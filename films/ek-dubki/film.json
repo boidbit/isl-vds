@@ -1,308 +1,343 @@
 {
-  "cover": {"top": {"at": 1316, "zoom": 1.2, "focus": [0.5, 0.45]}, "bottom": {"at": 0, "zoom": 1.3, "focus": [0.5, 0.5]}, "label": {"ur": "QAYAMAT KA SACH", "en": "THE TRUTH OF JUDGEMENT DAY"}, "lines": {"ur": ["SIRF 1 DUBKI…", "SAB BHULA DI?!"], "en": ["JUST 1 DIP…", "FORGOT ALL?!"]}, "ribbon": {"ur": "Sahih Muslim 2807", "en": "Sahih Muslim 2807"}},
- "id": "ek-dubki",
- "title": "Ek Dubki",
- "fps": 30,
- "format": "short",
- "motionBlur": 1,
- "fitVoice": true,
- "source": {
-  "references": [
-   "Sahih Muslim 2807 https://sunnah.com/muslim:2807"
+  "cover": {
+    "top": {
+      "at": 1316,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "bottom": {
+      "at": 0,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "label": {
+      "ur": "QAYAMAT KA SACH",
+      "en": "THE TRUTH OF JUDGEMENT DAY"
+    },
+    "lines": {
+      "ur": [
+        "SIRF 1 DUBKI…",
+        "SAB BHULA DI?!"
+      ],
+      "en": [
+        "JUST 1 DIP…",
+        "FORGOT ALL?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Muslim 2807",
+      "en": "Sahih Muslim 2807"
+    }
+  },
+  "id": "ek-dubki",
+  "title": "Ek Dubki",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih Muslim 2807 https://sunnah.com/muslim:2807"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, grave, gripping, natural unhurried pace; a hushed question at the start, serious and heavy for the rich man, a sudden sharp hush at the dip into the Fire, the rich man's answer quoted broken and trembling, a slow sad turn for the poor man, wonder and warmth at the dip into Paradise, his answer quoted amazed, almost laughing through tears, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic voice: deep, grave, gripping, natural unhurried pace; a hushed question at the start, serious and heavy for the rich man, a sudden sharp hush at the dip into the Fire, the rich man's answer quoted broken and trembling, a slow sad turn for the poor man, wonder and warmth at the dip into Paradise, his answer quoted amazed, almost laughing through tears, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.15,
+      "en": 1.15
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "1 dubki… sab bhool gaya?",
+      "en": "One dip… forgot it all?"
+    },
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
   ],
-  "verified": false
- },
- "voice": {
-  "enabled": true,
-  "model": "gemini-3.8-flash-tts",
-  "speakers": {
-   "narrator": {
-    "voice": "Algenib",
-    "style": "Hindi-Urdu Hindustani dastango, cinematic voice: deep, grave, gripping, natural unhurried pace; a hushed question at the start, serious and heavy for the rich man, a sudden sharp hush at the dip into the Fire, the rich man's answer quoted broken and trembling, a slow sad turn for the poor man, wonder and warmth at the dip into Paradise, his answer quoted amazed, almost laughing through tears, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
-    "styleEn": "English storyteller, cinematic voice: deep, grave, gripping, natural unhurried pace; a hushed question at the start, serious and heavy for the rich man, a sudden sharp hush at the dip into the Fire, the rich man's answer quoted broken and trembling, a slow sad turn for the poor man, wonder and warmth at the dip into Paradise, his answer quoted amazed, almost laughing through tears, the last question soft and slow. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
-   }
+  "captions": {
+    "ur": true,
+    "en": true
   },
-  "tempo": {
-   "ur": 1.15,
-   "en": 1.15
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi Hadith kahaniyon ke liye subscribe kijiye.",
+      "voiceText": "ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।",
+      "en": {
+        "text": "Subscribe for more stories from the Hadith."
+      },
+      "style": "warm"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Dukhi dost ko bhejiye, aur follow karein.",
+      "voiceText": "दुखी दोस्त को भेजिए, और फ़ॉलो करें।",
+      "en": {
+        "text": "Send this to a hurting friend, and follow."
+      },
+      "style": "warm"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ghar walon se share kijiye, aur page follow karein.",
+      "voiceText": "घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।",
+      "en": {
+        "text": "Share it with your family, and follow the page."
+      },
+      "style": "warm"
+    }
   },
-  "maxPause": 0.15,
-  "endingsCall": "same"
- },
- "assets": [],
- "captionColor": "#ffd25a",
- "thumbnail": {
-  "at": 0,
-  "text": {
-   "ur": "1 dubki… sab bhool gaya?",
-   "en": "One dip… forgot it all?"
+  "publish": {
+    "ur": {
+      "title": "Poori zindagi ki aish… sirf 1 second mein bhool gaya? 😨",
+      "alts": [
+        "Sabse ameer aur sabse gareeb… dono ko sirf ek dubki. Phir kya hua?",
+        "Ek dubki, ek sawaal… aakhir tak dekhna"
+      ],
+      "description": "Duniya ka sabse aish wala aadmi… aur duniya ka sabse dukhi aadmi. Qayamat ke din dono ko sirf ek dubki di jayegi, aur phir dono se ek hi sawaal poocha jayega…\n\n💬 Aur aap… kis dubki ki taiyari kar rahe hain?\n\n📖 Reference: Sahih Muslim 2807 https://sunnah.com/muslim:2807 · Rasoolullah ﷺ ne bataya ki jahannam ki ek dubki duniya ki saari aish bhula degi, aur jannat ki ek dubki duniya ka saara dukh mita degi.\n🎨 Mahal, daawat, garibi aur Qayamat ka maidan sirf tasawwur (imagination) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Qayamat",
+        "#SahihMuslim",
+        "#Kahani",
+        "#Islam",
+        "#Jannat",
+        "#Ummah",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "A lifetime of luxury… forgotten in 1 second? 😨",
+      "alts": [
+        "The richest and the poorest… each dipped just once. Then what?",
+        "One dip, one question… watch till the end"
+      ],
+      "description": "The most pampered man on earth… and the most miserable man on earth. On the Day of Judgement each is dipped just once, and then each is asked the same question…\n\n💬 And you… which dip are you preparing for?\n\n📖 Reference: Sahih Muslim 2807 https://sunnah.com/muslim:2807 · The Prophet ﷺ said that one dip in the Fire will make a man forget all the comfort of this world, and one dip in Paradise will wipe out all its hardship.\n🎨 The palace, the feast, the poverty and the plain of Judgement are imagination; the words of the Hadith are real.\n\n🔔 Subscribe for more stories from the Hadith.",
+      "hashtags": [
+        "#DayOfJudgement",
+        "#SahihMuslim",
+        "#Wisdom",
+        "#Islam",
+        "#Jannah",
+        "#Ummah",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "1 dubki… aur poori zindagi bhool gaya? 😨",
+        "alts": [],
+        "description": "Duniya ka sabse aish wala aur sabse dukhi aadmi… dono ko sirf ek dubki.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Sahih Muslim 2807",
+        "hashtags": [
+          "#Qayamat",
+          "#SahihMuslim",
+          "#Islam",
+          "#LifeLessons",
+          "#Jannat"
+        ]
+      },
+      "en": {
+        "title": "One dip… and a whole life forgotten? 😨",
+        "alts": [],
+        "description": "The most pampered man on earth and the most miserable… each dipped just once.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Sahih Muslim 2807",
+        "hashtags": [
+          "#DayOfJudgement",
+          "#SahihMuslim",
+          "#Islam",
+          "#LifeLessons",
+          "#Jannah"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Poori zindagi ki aish… sirf 1 second mein bhool gaya? 😨",
+        "alts": [],
+        "description": "Qayamat ke din sabse aish wale aur sabse dukhi aadmi ko sirf ek dubki di jayegi… phir ek sawaal.\n\n💬 Aur aap… kis dubki ki taiyari kar rahe hain?\n\n📖 Sahih Muslim 2807",
+        "hashtags": [
+          "#Qayamat",
+          "#SahihMuslim",
+          "#Ummah",
+          "#Family",
+          "#UrduKahani"
+        ]
+      },
+      "en": {
+        "title": "A lifetime of luxury… forgotten in 1 second? 😨",
+        "alts": [],
+        "description": "On the Day of Judgement the most pampered and the most miserable man are each dipped just once… then asked one question.\n\n💬 And you… which dip are you preparing for?\n\n📖 Sahih Muslim 2807",
+        "hashtags": [
+          "#DayOfJudgement",
+          "#SahihMuslim",
+          "#Ummah",
+          "#Family",
+          "#Storytelling"
+        ]
+      }
+    }
   },
-  "zoom": 1,
-  "focus": [
-   0.5,
-   0.5
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Poori zindagi aish ki… ek second mein sab bhool gaya. Kaise?",
+          "voiceText": "पूरी ज़िंदगी ऐश की… एक सेकंड में सब भूल गया। कैसे?",
+          "en": {
+            "text": "A whole life of luxury… forgotten in one second. How?"
+          },
+          "style": "hushed, curious"
+        }
+      ]
+    },
+    {
+      "id": "s2-ameer",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne bataya: duniya ka sabse aish wala jahannami laaya jayega.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: दुनिया का सबसे ऐश वाला जहन्नमी लाया जाएगा।",
+          "en": {
+            "text": "The Prophet ﷺ said: the most pampered man on earth, headed for Hell, is brought."
+          },
+          "style": "grave"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Use aag mein bas ek dubki di jayegi.",
+          "voiceText": "उसे आग में बस एक डुबकी दी जाएगी।",
+          "en": {
+            "text": "He is dipped in the Fire, just once."
+          },
+          "style": "sharp hush"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Poocha jayega: kabhi aaram dekha?",
+          "voiceText": "पूछा जाएगा: कभी आराम देखा?",
+          "en": {
+            "text": "He's asked: ever seen any comfort?"
+          },
+          "style": "grave, slow"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Kahega: Nahi, Allah ki qasam… kabhi nahi!",
+          "voiceText": "कहेगा: नहीं, अल्लाह की क़सम… कभी नहीं!",
+          "en": {
+            "text": "He says: No, by Allah… never!"
+          },
+          "style": "broken, trembling"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Saari aish… ek dubki ne bhula di.",
+          "voiceText": "सारी ऐश… एक डुबकी ने भुला दी।",
+          "en": {
+            "text": "All that luxury… gone in one dip."
+          },
+          "style": "heavy"
+        }
+      ],
+      "place": {
+        "ur": "Qayamat ka din",
+        "en": "The Day of Judgement"
+      }
+    },
+    {
+      "id": "s4-gareeb",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir duniya ka sabse dukhi jannati laaya jayega.",
+          "voiceText": "फिर दुनिया का सबसे दुखी जन्नती लाया जाएगा।",
+          "en": {
+            "text": "Then the most miserable man on earth, headed for Paradise."
+          },
+          "style": "slow, sad"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Use jannat mein ek dubki di jayegi.",
+          "voiceText": "उसे जन्नत में एक डुबकी दी जाएगी।",
+          "en": {
+            "text": "He is dipped in Paradise, just once."
+          },
+          "style": "wonder"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Poocha jayega: kabhi takleef dekhi?",
+          "voiceText": "पूछा जाएगा: कभी तकलीफ़ देखी?",
+          "en": {
+            "text": "He's asked: ever seen any hardship?"
+          },
+          "style": "gentle"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Kahega: Nahi, Allah ki qasam… kabhi nahi!",
+          "voiceText": "कहेगा: नहीं, अल्लाह की क़सम… कभी नहीं!",
+          "en": {
+            "text": "He says: No, by Allah… never!"
+          },
+          "style": "amazed, laughing through tears"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Saara dukh… ek dubki ne mita diya.",
+          "voiceText": "सारा दुख… एक डुबकी ने मिटा दिया।",
+          "en": {
+            "text": "All that pain… gone in one dip."
+          },
+          "style": "warm"
+        }
+      ]
+    },
+    {
+      "id": "s6-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kis dubki ki taiyari kar rahe hain?",
+          "voiceText": "और आप… किस डुबकी की तैयारी कर रहे हैं?",
+          "en": {
+            "text": "And you… which dip are you preparing for?"
+          },
+          "style": "soft, slow"
+        }
+      ]
+    }
   ]
- },
- "languages": [
-  "ur",
-  "en"
- ],
- "captions": {
-  "ur": true,
-  "en": true
- },
- "captionWords": 2,
- "transitions": "none",
- "handheld": 0.12,
- "endings": {
-  "youtube": {
-   "speaker": "narrator",
-   "text": "Aisi Hadith kahaniyon ke liye subscribe kijiye.",
-   "voiceText": "ऐसी हदीस कहानियों के लिए सब्सक्राइब कीजिए।",
-   "en": {
-    "text": "Subscribe for more stories from the Hadith."
-   },
-   "style": "warm"
-  },
-  "instagram": {
-   "speaker": "narrator",
-   "text": "Dukhi dost ko bhejiye, aur follow karein.",
-   "voiceText": "दुखी दोस्त को भेजिए, और फ़ॉलो करें।",
-   "en": {
-    "text": "Send this to a hurting friend, and follow."
-   },
-   "style": "warm"
-  },
-  "facebook": {
-   "speaker": "narrator",
-   "text": "Ghar walon se share kijiye, aur page follow karein.",
-   "voiceText": "घर वालों से शेयर कीजिए, और पेज फ़ॉलो करें।",
-   "en": {
-    "text": "Share it with your family, and follow the page."
-   },
-   "style": "warm"
-  }
- },
- "publish": {
-  "ur": {
-   "title": "Poori zindagi ki aish… sirf 1 second mein bhool gaya? 😨",
-   "alts": [
-    "Sabse ameer aur sabse gareeb… dono ko sirf ek dubki. Phir kya hua?",
-    "Ek dubki, ek sawaal… aakhir tak dekhna"
-   ],
-   "description": "Duniya ka sabse aish wala aadmi… aur duniya ka sabse dukhi aadmi. Qayamat ke din dono ko sirf ek dubki di jayegi, aur phir dono se ek hi sawaal poocha jayega…\n\n💬 Aur aap… kis dubki ki taiyari kar rahe hain?\n\n📖 Reference: Sahih Muslim 2807 https://sunnah.com/muslim:2807 · Rasoolullah ﷺ ne bataya ki jahannam ki ek dubki duniya ki saari aish bhula degi, aur jannat ki ek dubki duniya ka saara dukh mita degi.\n🎨 Mahal, daawat, garibi aur Qayamat ka maidan sirf tasawwur (imagination) hain, Hadith ke alfaaz asli hain.\n\n🔔 Aisi Hadith ki kahaniyon ke liye subscribe karein.",
-   "hashtags": [
-    "#Qayamat",
-    "#SahihMuslim",
-    "#Kahani",
-    "#Islam",
-    "#Jannat",
-    "#Ummah",
-    "#Shorts"
-   ]
-  },
-  "en": {
-   "title": "A lifetime of luxury… forgotten in 1 second? 😨",
-   "alts": [
-    "The richest and the poorest… each dipped just once. Then what?",
-    "One dip, one question… watch till the end"
-   ],
-   "description": "The most pampered man on earth… and the most miserable man on earth. On the Day of Judgement each is dipped just once, and then each is asked the same question…\n\n💬 And you… which dip are you preparing for?\n\n📖 Reference: Sahih Muslim 2807 https://sunnah.com/muslim:2807 · The Prophet ﷺ said that one dip in the Fire will make a man forget all the comfort of this world, and one dip in Paradise will wipe out all its hardship.\n🎨 The palace, the feast, the poverty and the plain of Judgement are imagination; the words of the Hadith are real.\n\n🔔 Subscribe for more stories from the Hadith.",
-   "hashtags": [
-    "#DayOfJudgement",
-    "#SahihMuslim",
-    "#Wisdom",
-    "#Islam",
-    "#Jannah",
-    "#Ummah",
-    "#Shorts"
-   ]
-  },
-  "instagram": {
-   "ur": {
-    "title": "1 dubki… aur poori zindagi bhool gaya? 😨",
-    "alts": [],
-    "description": "Duniya ka sabse aish wala aur sabse dukhi aadmi… dono ko sirf ek dubki.\n\n💬 Aur aap… kis dubki ki taiyari kar rahe hain?\n📩 Us dost ko bhejiye jo aaj dukh mein hai.\n\n📖 Sahih Muslim 2807",
-    "hashtags": [
-     "#Qayamat",
-     "#SahihMuslim",
-     "#Islam",
-     "#LifeLessons",
-     "#Jannat"
-    ]
-   },
-   "en": {
-    "title": "One dip… and a whole life forgotten? 😨",
-    "alts": [],
-    "description": "The most pampered man on earth and the most miserable… each dipped just once.\n\n💬 And you… which dip are you preparing for?\n📩 Send this to a friend who is hurting today.\n\n📖 Sahih Muslim 2807",
-    "hashtags": [
-     "#DayOfJudgement",
-     "#SahihMuslim",
-     "#Islam",
-     "#LifeLessons",
-     "#Jannah"
-    ]
-   }
-  },
-  "facebook": {
-   "ur": {
-    "title": "Ek dubki ki Hadith… ghar walon ko zaroor sunayein",
-    "alts": [],
-    "description": "Qayamat ke din sabse aish wale aur sabse dukhi aadmi ko sirf ek dubki di jayegi… phir ek sawaal.\n\n💬 Aur aap… kis dubki ki taiyari kar rahe hain?\n👨‍👩‍👧 Ghar walon se share kijiye.\n\n📖 Sahih Muslim 2807",
-    "hashtags": [
-     "#Qayamat",
-     "#SahihMuslim",
-     "#Ummah",
-     "#Family",
-     "#UrduKahani"
-    ]
-   },
-   "en": {
-    "title": "The Hadith of one dip… share it with your family",
-    "alts": [],
-    "description": "On the Day of Judgement the most pampered and the most miserable man are each dipped just once… then asked one question.\n\n💬 And you… which dip are you preparing for?\n👨‍👩‍👧 Share it with your family.\n\n📖 Sahih Muslim 2807",
-    "hashtags": [
-     "#DayOfJudgement",
-     "#SahihMuslim",
-     "#Ummah",
-     "#Family",
-     "#Storytelling"
-    ]
-   }
-  }
- },
- "scenes": [
-  {
-   "id": "s1-hook",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Poori zindagi aish ki… ek second mein sab bhool gaya. Kaise?",
-     "voiceText": "पूरी ज़िंदगी ऐश की… एक सेकंड में सब भूल गया। कैसे?",
-     "en": {
-      "text": "A whole life of luxury… forgotten in one second. How?"
-     },
-     "style": "hushed, curious"
-    }
-   ]
-  },
-  {
-   "id": "s2-ameer",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Rasoolullah ﷺ ne bataya: duniya ka sabse aish wala jahannami laaya jayega.",
-     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने बताया: दुनिया का सबसे ऐश वाला जहन्नमी लाया जाएगा।",
-     "en": {
-      "text": "The Prophet ﷺ said: the most pampered man on earth, headed for Hell, is brought."
-     },
-     "style": "grave"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Use aag mein bas ek dubki di jayegi.",
-     "voiceText": "उसे आग में बस एक डुबकी दी जाएगी।",
-     "en": {
-      "text": "He is dipped in the Fire, just once."
-     },
-     "style": "sharp hush"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Poocha jayega: kabhi aaram dekha?",
-     "voiceText": "पूछा जाएगा: कभी आराम देखा?",
-     "en": {
-      "text": "He's asked: ever seen any comfort?"
-     },
-     "style": "grave, slow"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Kahega: Nahi, Allah ki qasam… kabhi nahi!",
-     "voiceText": "कहेगा: नहीं, अल्लाह की क़सम… कभी नहीं!",
-     "en": {
-      "text": "He says: No, by Allah… never!"
-     },
-     "style": "broken, trembling"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Saari aish… ek dubki ne bhula di.",
-     "voiceText": "सारी ऐश… एक डुबकी ने भुला दी।",
-     "en": {
-      "text": "All that luxury… gone in one dip."
-     },
-     "style": "heavy"
-    }
-   ],
-   "place": {
-    "ur": "Qayamat ka din",
-    "en": "The Day of Judgement"
-   }
-  },
-  {
-   "id": "s4-gareeb",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Phir duniya ka sabse dukhi jannati laaya jayega.",
-     "voiceText": "फिर दुनिया का सबसे दुखी जन्नती लाया जाएगा।",
-     "en": {
-      "text": "Then the most miserable man on earth, headed for Paradise."
-     },
-     "style": "slow, sad"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Use jannat mein ek dubki di jayegi.",
-     "voiceText": "उसे जन्नत में एक डुबकी दी जाएगी।",
-     "en": {
-      "text": "He is dipped in Paradise, just once."
-     },
-     "style": "wonder"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Poocha jayega: kabhi takleef dekhi?",
-     "voiceText": "पूछा जाएगा: कभी तकलीफ़ देखी?",
-     "en": {
-      "text": "He's asked: ever seen any hardship?"
-     },
-     "style": "gentle"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Kahega: Nahi, Allah ki qasam… kabhi nahi!",
-     "voiceText": "कहेगा: नहीं, अल्लाह की क़सम… कभी नहीं!",
-     "en": {
-      "text": "He says: No, by Allah… never!"
-     },
-     "style": "amazed, laughing through tears"
-    },
-    {
-     "speaker": "narrator",
-     "text": "Saara dukh… ek dubki ne mita diya.",
-     "voiceText": "सारा दुख… एक डुबकी ने मिटा दिया।",
-     "en": {
-      "text": "All that pain… gone in one dip."
-     },
-     "style": "warm"
-    }
-   ]
-  },
-  {
-   "id": "s6-sawal",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Aur aap… kis dubki ki taiyari kar rahe hain?",
-     "voiceText": "और आप… किस डुबकी की तैयारी कर रहे हैं?",
-     "en": {
-      "text": "And you… which dip are you preparing for?"
-     },
-     "style": "soft, slow"
-    }
-   ]
-  }
- ]
 }

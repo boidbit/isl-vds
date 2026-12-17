@@ -31,7 +31,42 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
-  "cover": {"top": {"at": 0, "zoom": 1.6, "focus": [0.4, 0.5]}, "bottom": {"at": 75, "zoom": 1.5, "focus": [0.3, 0.55]}, "label": {"ur": "MEHMAAN BHOOKE THE", "en": "THE GUESTS WERE HUNGRY"}, "lines": {"ur": ["18 ROTIYAN", "WAPAS KYUN?!"], "en": ["18 LOAVES…", "SENT BACK?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 0,
+      "zoom": 1.6,
+      "focus": [
+        0.4,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 75,
+      "zoom": 1.5,
+      "focus": [
+        0.3,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "MEHMAAN BHOOKE THE",
+      "en": "THE GUESTS WERE HUNGRY"
+    },
+    "lines": {
+      "ur": [
+        "18 ROTIYAN",
+        "WAPAS KYUN?!"
+      ],
+      "en": [
+        "18 LOAVES…",
+        "SENT BACK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 0,
     "text": {
@@ -123,7 +158,7 @@
       "ur": {
         "title": "18 rotiyan wapas kyun? 🍞",
         "alts": [],
-        "description": "Ghar mein sirf 2 rotiyan thi… aur usne woh bhi de di.\n\n💬 Aur aap… tangi mein bhi dete hain?\n📩 Us dost ko bhejiye jo tangi mein dena chhod raha hai.\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
+        "description": "Ghar mein sirf 2 rotiyan thi… aur usne woh bhi de di.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
         "hashtags": [
           "#Sadqa",
           "#SahihMuslim",
@@ -135,7 +170,7 @@
       "en": {
         "title": "Why send back 18 loaves? 🍞",
         "alts": [],
-        "description": "Only 2 loaves at home… and she gave even those away.\n\n💬 And you… still give when money's tight?\n📩 Send this to a friend who stopped giving in hard times.\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
+        "description": "Only 2 loaves at home… and she gave even those away.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
         "hashtags": [
           "#Charity",
           "#SahihMuslim",
@@ -147,9 +182,9 @@
     },
     "facebook": {
       "ur": {
-        "title": "2 rotiyan ki kahani… ghar walon ko zaroor sunayein",
+        "title": "Mehmaan bhookhe the… phir bhi 18 rotiyan wapas kyun ki? 🍞",
         "alts": [],
-        "description": "Mehmaan bhookhe the, phir bhi 18 rotiyan wapas… kyun?\n\n💬 Aur aap… tangi mein bhi dete hain?\n👨‍👩‍👧 Ghar walon ke saath share kijiye.\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
+        "description": "Mehmaan bhookhe the, phir bhi 18 rotiyan wapas… kyun?\n\n💬 Aur aap… tangi mein bhi dete hain?\n\n📖 Tazkirat al-Awliya (riwayat) · Quran 6:160",
         "hashtags": [
           "#Sadqa",
           "#SahihMuslim",
@@ -159,9 +194,9 @@
         ]
       },
       "en": {
-        "title": "The story of 2 loaves… share it with your family",
+        "title": "The guests were hungry… so why did she send back 18 loaves? 🍞",
         "alts": [],
-        "description": "The guests were hungry, yet 18 loaves went back… why?\n\n💬 And you… still give when money's tight?\n👨‍👩‍👧 Share it with your family.\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
+        "description": "The guests were hungry, yet 18 loaves went back… why?\n\n💬 And you… still give when money's tight?\n\n📖 Tazkirat al-Awliya (story) · Quran 6:160",
         "hashtags": [
           "#Charity",
           "#SahihMuslim",

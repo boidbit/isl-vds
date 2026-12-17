@@ -243,7 +243,7 @@
       "ur": {
         "title": "Aadhi raat… badshah ki chhat par kaun tha? 😳",
         "alts": [],
-        "description": "Aadhi raat ko Balkh ke badshah ki chhat par qadmon ki aahat… \"Kaun hai upar?!\" Aur jo jawab aaya, usne sab badal diya.\n\n💬 Aur aap… Allah ko kahan dhoondh rahe hain?\n📩 Us dost ko bhejiye jise ye sawaal sunna chahiye.\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Hadith nahi) · Bukhari 6416",
+        "description": "Aadhi raat ko Balkh ke badshah ki chhat par qadmon ki aahat… \"Kaun hai upar?!\" Aur jo jawab aaya, usne sab badal diya.\n\n📩 Ye kahani apne kisi ek ko bhej do, jise ye sunkar dil naram ho.\n\n📖 Ibrahim bin Adham (rah) ka mashhoor waqia (Tazkiratul Auliya, Masnavi). Ye Hadith nahi hai. Sabaq ki jad: Sahih Bukhari 6416",
         "hashtags": [
           "#Imaan",
           "#SahihBukhari",
@@ -255,7 +255,7 @@
       "en": {
         "title": "Midnight… who was on the king's roof? 😳",
         "alts": [],
-        "description": "At midnight, footsteps crossed the roof of the King of Balkh… \"Who is up there?!\" And the answer changed everything.\n\n💬 And you… where are you looking for Allah?\n📩 Send this to a friend who needs this question.\n\n📖 A famous story of Ibrahim bin Adham (not a Hadith) · Bukhari 6416",
+        "description": "At midnight, footsteps crossed the roof of the King of Balkh… \"Who is up there?!\" And the answer changed everything.\n\n📩 Send this story to one person whose heart it would soften.\n\n📖 A famous story of Ibrahim bin Adham (Tazkiratul Auliya, Masnavi). Not a Hadith. The lesson comes from Sahih Bukhari 6416",
         "hashtags": [
           "#IbrahimBinAdham",
           "#SahihBukhari",
@@ -292,7 +292,42 @@
       }
     }
   },
-  "cover": {"top": {"at": 67, "zoom": 1.2, "focus": [0.5, 0.5]}, "bottom": {"at": 982, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "AADHI RAAT, SHAHI CHHAT", "en": "MIDNIGHT ON THE ROOF"}, "lines": {"ur": ["CHHAT PAR", "KAUN?!"], "en": ["WHO’S ON", "THE ROOF?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
+  "cover": {
+    "top": {
+      "at": 67,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 982,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "label": {
+      "ur": "AADHI RAAT, SHAHI CHHAT",
+      "en": "MIDNIGHT ON THE ROOF"
+    },
+    "lines": {
+      "ur": [
+        "CHHAT PAR",
+        "KAUN?!"
+      ],
+      "en": [
+        "WHO’S ON",
+        "THE ROOF?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Mashhoor waqia",
+      "en": "Famous story"
+    }
+  },
   "thumbnail": {
     "at": 280,
     "text": {
