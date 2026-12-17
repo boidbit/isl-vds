@@ -2,17 +2,14 @@ OK  s1-chahat#0          100%  script: In Paradise, one man already had everythi
                          heard:  In paradise, one man already had everything, yet he was asking Allah for one more thing.
 OK  s1-chahat#1          100%  script: Allah asked: "Haven't you been given all that you desire?"
                          heard:  Allah asked, haven't you been given all that you desire?
-BAD s1-chahat#2           70%  script: Yes, my Lord… but I love to farm.
-                         heard:  Yes, my lord, but...
-                         !! missing at end: 'lvtfrm'
-                         !! does not match the script (70%)
-BAD s2-kheti#0            92%  script: Permission was given. He hurried, dug the earth and sowed the seeds…
-                         heard:  I love to farm. Permission was given. He hurried, dug the earth, and sowed the seeds.
-                         !! extra at start: 'lvtfrm'
+OK  s1-chahat#2          100%  script: Yes, my Lord… but I love to farm.
+                         heard:  Yes, my lord, but I love to farm.
+OK  s2-kheti#0           100%  script: Permission was given. He hurried, dug the earth and sowed the seeds…
+                         heard:  Permission was given. He hurried, dug the earth, and sowed the seeds.
 OK  s2-kheti#1           100%  script: And in the blink of an eye the plants grew, ripened, and were harvested!
                          heard:  and in the blink of an eye, the plants grew, ripened, and were harvested.
 OK  s2-kheti#2           100%  script: The grain was piled in heaps… like mountains.
-                         heard:  The grain was piled in heaps like mountains.
+                         heard:  The grain was piled in heaps, like mountains.
 OK  s2-kheti#3           100%  script: Allah said: "Take it, son of Adam… for nothing ever satisfies you!"
                          heard:  Allah said, Take it, son of Adam, for nothing ever satisfies you.
 OK  s3-dehaati#0         100%  script: The Prophet ﷺ was telling this. A bedouin sitting near him said:
@@ -27,7 +24,4 @@ OK  outro-youtube#0      100%  script: Send this story to a tired friend.
                          heard:  Send this story to a tired friend.
 
 salawat: script 2x, heard 2x
-RESULT: 3 problem(s):
-  s1-chahat#2: missing at end: 'lvtfrm'
-  s1-chahat#2: does not match the script (70%)
-  s2-kheti#0: extra at start: 'lvtfrm'
+RESULT: OK, every clip says exactly its line

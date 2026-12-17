@@ -1,75 +1,42 @@
-BAD s1-chahat#0           77%  script: जन्नत में एक आदमी को सब कुछ मिल चुका था… फिर भी वो अल्लाह से एक चीज़ माँग रहा था।
-                         heard:  जन्नत में एक आदमी को सबकुछ मिल चुगा था पिर भी वो अला से...
-                         !! missing at end: 'लहसएकचजमगरहथ'
-BAD s1-chahat#1           31%  script: अल्लाह ने पूछा: "क्या तुझे वो सब नहीं मिला जो तू चाहता था?"
-                         heard:  एक चीज़ मांग रहा था। अल्ला ने पुछा,
-                         !! extra at start: 'एकचजमगरहथ'
-                         !! missing at end: 'कयतझवसबनहमलजतचहतथ'
-                         !! does not match the script (31%)
-BAD s1-chahat#2           17%  script: मिला, या रब… लेकिन मुझे खेती करना पसंद है।
-                         heard:  क्या तुझे वो सब नहीं मिला जो तू चाता था?
-                         !! extra at start: 'कयतझवसबनह'
-                         !! extra at end: 'जतचतथ'
-                         !! missing at end: 'यरबलकनमझखतकरनपसदह'
-                         !! does not match the script (17%)
-BAD s2-kheti#0            17%  script: इजाज़त मिली। उसने जल्दी से ज़मीन खोदी और बीज डाल दिए…
-                         heard:  मिला यार अब लिकिन मुझे खेती करना पसंद है।
-                         !! missing at start: 'इजजत'
-                         !! extra at end: 'यरअबलकनमझखतकरनपसदह'
-                         !! missing at end: 'उसनजलदसजमनखदऔरबजडलदए'
-                         !! does not match the script (17%)
-BAD s2-kheti#1            16%  script: और पलक झपकते ही पौधे उगे, पके, और कट भी गए!
-                         heard:  इजासत मेली, उसने जल्दी से जमीन खोदी और बीश डाल दी हैं।
-                         !! extra at start: 'इजसतमलउसनजलदसजमनखद'
-                         !! extra at end: 'बशडलदह'
-                         !! missing at end: 'पलकझपकतहपधउगपकऔरकटभगए'
-                         !! does not match the script (16%)
-BAD s2-kheti#2            26%  script: अनाज के ढेर लग गए… पहाड़ों जैसे।
-                         heard:  और पलक जबकते ही पौधे उगे पके और कट भी गए.
-                         !! extra at start: 'औरपलकजबकतहपधउगपकऔरकटभ'
-                         !! missing at start: 'अनजकढरलग'
-                         !! missing at end: 'पहडजस'
-                         !! does not match the script (26%)
-BAD s2-kheti#3            30%  script: अल्लाह ने फ़रमाया: "ले, ऐ आदम के बेटे… तुझे तो कुछ भरता ही नहीं!"
-                         heard:  अनाज के डहेर लगगगगाएं, पहाँ हो चैसे। हल्ला ने फरमाया,
-                         !! extra at start: 'अनजकडहरलगगगगएपहहचसह'
-                         !! missing at end: 'लऐआदमकबटतझतकछभरतहनह'
-                         !! does not match the script (30%)
-BAD s3-dehaati#0          71%  script: ये बात रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम बता रहे थे। पास बैठा एक देहाती बोला:
-                         heard:  लेए आदम के बेटे, तुझे तो कुछ भरता ही नहीं। ये बात रसूल उल्ला सल्लालाहु अलेही वसल्लम बता रहे थे। पास पैथा एक देहादी बोला।
-                         !! extra at start: 'लएआदमकबटतझतकछभरतहनह'
+OK  s1-chahat#0           93%  script: जन्नत में एक आदमी को सब कुछ मिल चुका था… फिर भी वो अल्लाह से एक चीज़ माँग रहा था।
+                         heard:  जन्नत में एक आदमी को सब कुछ मिल चुगा था पिर भी वो अल्ला से एक चीज़ मांग रहा था
+BAD s1-chahat#1           86%  script: अल्लाह ने पूछा: "क्या तुझे वो सब नहीं मिला जो तू चाहता था?"
+                         heard:  ताने पूछा, क्या तुझे वो सब नहीं मिला जो तू चाता था?
+                         !! missing at start: 'अललह'
+OK  s1-chahat#2           89%  script: मिला, या रब… लेकिन मुझे खेती करना पसंद है।
+                         heard:  मिला या अब, लेकिन मुझे खेटी करना पसंद है
+OK  s2-kheti#0            88%  script: इजाज़त मिली। उसने जल्दी से ज़मीन खोदी और बीज डाल दिए…
+                         heard:  इजाजत मेली, उसने जल्दी से जमीन कोदी और भीज डाल दी हैं।
+OK  s2-kheti#1            83%  script: और पलक झपकते ही पौधे उगे, पके, और कट भी गए!
+                         heard:  और पलग जबकते ही पौधे उगे पके और कटवी गए।
+BAD s2-kheti#2            71%  script: अनाज के ढेर लग गए… पहाड़ों जैसे।
+                         heard:  अनाज के डहेर लगगगाएं पाहाँ हो चैसे हला
+                         !! extra at end: 'हचसहल'
+BAD s2-kheti#3            56%  script: अल्लाह ने फ़रमाया: "ले, ऐ आदम के बेटे… तुझे तो कुछ भरता ही नहीं!"
+                         heard:  तुझे तो कुछ भरता ही नहीं।
+                         !! missing at start: 'अललहनफरमयलऐआदमकबट'
+OK  s3-dehaati#0          88%  script: ये बात रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम बता रहे थे। पास बैठा एक देहाती बोला:
+                         heard:  ये बात रसूल उल्ला सल्लालाहु अलेही वसल्लम पता रहे थे। पास पैथा एक देहाती बोला।
 OK  s3-dehaati#1          98%  script: "ये क़ुरैश या अंसार का होगा… वही किसान हैं, हम तो नहीं!"
                          heard:  ये कुरैश्या अनसार का होगा, वही केसान है, हम तो नहीं।
-OK  s3-dehaati#2          93%  script: ये सुनकर रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम मुस्कुरा दिए।
-                         heard:  ये सुनकर रसूल ला सल्ललालाहु अलेही वसल्लम मुस्कुरा दिये
-OK  s4-sawal#0           100%  script: और आप… जन्नत में सबसे पहले क्या माँगेंगे?
-                         heard:  और आप जन्नत में सबसे पहले क्या मांगेंगे?
-OK  outro-youtube#0       80%  script: थके हुए दोस्त को ये कहानी भेज दो।
-                         heard:  तके हुई दोस्त को ये कहानी भेश दो।
+BAD s3-dehaati#2          83%  script: ये सुनकर रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम मुस्कुरा दिए।
+                         heard:  ये सुनका रसूल लाग सल्लिल्लाहु अलेही वसल्म मृस्कुरा दिये और आप
+                         !! extra at end: 'यऔरआप'
+BAD s4-sawal#0            68%  script: और आप… जन्नत में सबसे पहले क्या माँगेंगे?
+                         heard:  जन्नत में सबसे पहले क्या मांगेंगे? तके हुई पाँ पाँ पाँ पाँ पाँ पाँ पाँ.
+                         !! missing at start: 'औरआप'
+                         !! extra at end: 'तकहईपपपपपपप'
+BAD outro-youtube#0       77%  script: थके हुए दोस्त को ये कहानी भेज दो।
+                         heard:  दोस्त को ये कहानी भेश दो।
+                         !! missing at start: 'थकहए'
 
-salawat: script 2x, heard 2x
-RESULT: 24 problem(s):
-  s1-chahat#0: missing at end: 'लहसएकचजमगरहथ'
-  s1-chahat#1: extra at start: 'एकचजमगरहथ'
-  s1-chahat#1: missing at end: 'कयतझवसबनहमलजतचहतथ'
-  s1-chahat#1: does not match the script (31%)
-  s1-chahat#2: extra at start: 'कयतझवसबनह'
-  s1-chahat#2: extra at end: 'जतचतथ'
-  s1-chahat#2: missing at end: 'यरबलकनमझखतकरनपसदह'
-  s1-chahat#2: does not match the script (17%)
-  s2-kheti#0: missing at start: 'इजजत'
-  s2-kheti#0: extra at end: 'यरअबलकनमझखतकरनपसदह'
-  s2-kheti#0: missing at end: 'उसनजलदसजमनखदऔरबजडलदए'
-  s2-kheti#0: does not match the script (17%)
-  s2-kheti#1: extra at start: 'इजसतमलउसनजलदसजमनखद'
-  s2-kheti#1: extra at end: 'बशडलदह'
-  s2-kheti#1: missing at end: 'पलकझपकतहपधउगपकऔरकटभगए'
-  s2-kheti#1: does not match the script (16%)
-  s2-kheti#2: extra at start: 'औरपलकजबकतहपधउगपकऔरकटभ'
-  s2-kheti#2: missing at start: 'अनजकढरलग'
-  s2-kheti#2: missing at end: 'पहडजस'
-  s2-kheti#2: does not match the script (26%)
-  s2-kheti#3: extra at start: 'अनजकडहरलगगगगएपहहचसह'
-  s2-kheti#3: missing at end: 'लऐआदमकबटतझतकछभरतहनह'
-  s2-kheti#3: does not match the script (30%)
-  s3-dehaati#0: extra at start: 'लएआदमकबटतझतकछभरतहनह'
+salawat: script 2x, heard 1x
+RESULT: 8 problem(s):
+  s1-chahat#1: missing at start: 'अललह'
+  s2-kheti#2: extra at end: 'हचसहल'
+  s2-kheti#3: missing at start: 'अललहनफरमयलऐआदमकबट'
+  s3-dehaati#2: extra at end: 'यऔरआप'
+  s4-sawal#0: missing at start: 'औरआप'
+  s4-sawal#0: extra at end: 'तकहईपपपपपपप'
+  outro-youtube#0: missing at start: 'थकहए'
+  salawat said 1x in the clips, script has it 2x (split over two clips or repeated?)
