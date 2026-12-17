@@ -192,7 +192,7 @@ const planAt = (f: number): Plan => {
       focus: [0.5, 1.2, -2.0],
       range: 3,
       actors: bazaarCast(f),
-      face: { who: "mazdoor", a: 0, b: K.PALMS, s0: 1.3, push: 0.12, x: VW * 0.66, y: 1700, light: "l", pose: { brow: -0.7, lookX: -0.75, lookY: 0.1, mouth: "neutral", tilt: -3, turn: lerp(-0.45, -0.3, k) } },
+      face: { who: "mazdoor", a: 0, b: K.PALMS, s0: 1.3, push: 0.12, x: VW * 0.66, y: 1380, light: "l", pose: { brow: -0.7, lookX: -0.75, lookY: 0.1, mouth: "neutral", tilt: -3, turn: lerp(-0.45, -0.3, k) } },
       tone: TONE.sun,
       dust: true,
     };
@@ -200,7 +200,7 @@ const planAt = (f: number): Plan => {
   if (f < K.PUSH) {
     const k = ck(f, K.PALMS, K.PUSH);
     return faceBg(f, [3.2, 1.6, 3.2], [0.4, 1.4, -2.4], {
-      face: { who: "mazdoor", a: K.PALMS, b: K.PUSH, s0: 1.6, push: 0.2, y: 1440, light: "l", pose: { hands: "dua", handsUp: lerp(0.55, 0.9, ik(f, K.PALMS, K.PALMS + 20)), brow: -0.75, lookX: lerp(-0.45, 0, k), lookY: lerp(0.1, 0.85, ik(f, K.PALMS, K.PALMS + 18)), mouth: "neutral", tilt: lerp(-3, 4, k), turn: lerp(-0.35, -0.1, k) } },
+      face: { who: "mazdoor", a: K.PALMS, b: K.PUSH, s0: 1.6, push: 0.2, y: 1160, light: "l", pose: { hands: "dua", handsUp: lerp(0.55, 0.9, ik(f, K.PALMS, K.PALMS + 20)), brow: -0.75, lookX: lerp(-0.45, 0, k), lookY: lerp(0.1, 0.85, ik(f, K.PALMS, K.PALMS + 18)), mouth: "neutral", tilt: lerp(-3, 4, k), turn: lerp(-0.35, -0.1, k) } },
       tone: TONE.sun,
     });
   }
@@ -215,7 +215,7 @@ const planAt = (f: number): Plan => {
   if (f < K.SAF) {
     const k = ck(f, K.KAISE, K.SAF);
     return faceBg(f, [3.5, 1.65, 3.6], [-0.5, 1.6, -4], {
-      face: { who: "mazdoor", a: K.KAISE, b: K.SAF, s0: 1.75, push: 0.35, y: 1640, light: "l", pose: { brow: lerp(0.1, 0.75, ik(f, K.KAISE, K.KAISE + 16)), wide: 0.35 * ik(f, K.KAISE, K.KAISE + 16), lookX: -0.3, lookY: -0.35, mouth: "neutral", tilt: lerp(0, -5, k), turn: lerp(-0.3, -0.05, k) } },
+      face: { who: "mazdoor", a: K.KAISE, b: K.SAF, s0: 1.75, push: 0.35, y: 1450, light: "l", pose: { brow: lerp(0.1, 0.75, ik(f, K.KAISE, K.KAISE + 16)), wide: 0.35 * ik(f, K.KAISE, K.KAISE + 16), lookX: -0.3, lookY: -0.35, mouth: "neutral", tilt: lerp(0, -5, k), turn: lerp(-0.3, -0.05, k) } },
       tone: TONE.sun,
     });
   }
@@ -253,7 +253,7 @@ const planAt = (f: number): Plan => {
   if (f < K.LIFT) {
     const k = ck(f, K.HOPE, K.LIFT);
     return faceBg(f, [MX - 0.9, 1.0, MDN.HALL_Z + 1.6], [MX + 2.5, 1.3, MDN.HALL_Z - 2], {
-      face: { who: "mazdoor", a: K.HOPE, b: K.LIFT, s0: 1.7, push: 0.3, y: 1660, light: "r", pose: { brow: lerp(-0.2, 0.7, ik(f, K.HOPE + 30, K.LIFT - 10)), wide: 0.4 * ik(f, K.HOPE + 40, K.LIFT - 6), lookX: -0.4, lookY: 0.05, mouth: "neutral", tilt: lerp(3, -2, k), turn: -0.3 } },
+      face: { who: "mazdoor", a: K.HOPE, b: K.LIFT, s0: 1.7, push: 0.3, y: 1450, light: "r", pose: { brow: lerp(-0.2, 0.7, ik(f, K.HOPE + 30, K.LIFT - 10)), wide: 0.4 * ik(f, K.HOPE + 40, K.LIFT - 6), lookX: -0.4, lookY: 0.05, mouth: "neutral", tilt: lerp(3, -2, k), turn: -0.3 } },
       tone: TONE.shade,
       shafts: true,
     });
@@ -262,7 +262,7 @@ const planAt = (f: number): Plan => {
   if (f < K.FINGERS) {
     const k = ck(f, K.LIFT, K.FINGERS);
     return faceBg(f, [MX - 0.4, 1.0, MDN.HALL_Z + 1.5], [MX + 2.8, 1.25, MDN.HALL_Z - 2], {
-      face: { who: "mazdoor", a: K.LIFT, b: K.FINGERS, s0: 1.6, push: 0.2, y: 1440, light: "r", pose: { hands: "dua", handsUp: lerp(0.55, 1, ik(f, K.LIFT + 6, K.FINGERS - 10)), brow: 0.2, lookX: 0, lookY: lerp(0.3, 0.75, k), mouth: "neutral", tilt: 2, turn: lerp(-0.2, 0, k) } },
+      face: { who: "mazdoor", a: K.LIFT, b: K.FINGERS, s0: 1.6, push: 0.2, y: 1160, light: "r", pose: { hands: "dua", handsUp: lerp(0.55, 1, ik(f, K.LIFT + 6, K.FINGERS - 10)), brow: 0.2, lookX: 0, lookY: lerp(0.3, 0.75, k), mouth: "neutral", tilt: 2, turn: lerp(-0.2, 0, k) } },
       tone: TONE.shade,
     });
   }
@@ -274,7 +274,7 @@ const planAt = (f: number): Plan => {
   }
   if (f < K.TWIST)
     return faceBg(f, [MX + 0.4, 1.0, MDN.HALL_Z + 1.5], [MX - 2.8, 1.25, MDN.HALL_Z - 2], {
-      face: { who: "mazdoor", a: K.COUNT_CU, b: K.TWIST, s0: 1.7, push: 0.25, y: 1660, light: "r", motes: true, pose: { brow: 0.5, lookX: 0, lookY: 0.55, mouth: "smile", talk: 0.15 + 0.2 * Math.abs(Math.sin(f / 3)), tilt: -2 + 2 * sn(f, 13), turn: 0.1 } },
+      face: { who: "mazdoor", a: K.COUNT_CU, b: K.TWIST, s0: 1.7, push: 0.25, y: 1450, light: "r", motes: true, pose: { brow: 0.5, lookX: 0, lookY: 0.55, mouth: "smile", talk: 0.15 + 0.2 * Math.abs(Math.sin(f / 3)), tilt: -2 + 2 * sn(f, 13), turn: 0.1 } },
       tone: TONE.shade,
     });
   // ---------------------------------------------------------------- s4: the twist
@@ -292,13 +292,13 @@ const planAt = (f: number): Plan => {
   }
   if (f < K.ASK)
     return faceBg(f, [MX + 0.6, 1.0, MDN.HALL_Z + 1.5], [MX - 2.8, 1.25, MDN.HALL_Z - 2], {
-      face: { who: "mazdoor", a: K.SMILE, b: K.ASK, s0: 1.7, push: 0.2, y: 1660, light: "r", motes: true, pose: { brow: 0.5, lookX: 0.1, lookY: -0.15, mouth: "smile", eyeOpen: f > K.SMILE + 20 && f < K.SMILE + 32 ? 0.1 : 1, tilt: 3, turn: 0.05 } },
+      face: { who: "mazdoor", a: K.SMILE, b: K.ASK, s0: 1.7, push: 0.2, y: 1450, light: "r", motes: true, pose: { brow: 0.5, lookX: 0.1, lookY: -0.15, mouth: "smile", eyeOpen: f > K.SMILE + 20 && f < K.SMILE + 32 ? 0.1 : 1, tilt: 3, turn: 0.05 } },
       tone: TONE.warm,
       shafts: true,
     });
   // ---------------------------------------------------------------- s6: the question
   return faceBg(f, [MX + 0.6, 1.0, MDN.HALL_Z + 1.5], [MX - 2.8, 1.25, MDN.HALL_Z - 2], {
-    face: { who: "mazdoor", a: K.ASK, b: B("s6-sawal"), s0: 1.6, push: 0.15, y: 1440, light: "r", pose: { hands: "dua", handsUp: lerp(0.6, 0.95, ik(f, K.ASK, K.ASK + 20)), brow: 0.35, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, turn: lerp(0.1, 0, ik(f, K.ASK, K.ASK + 30)) } },
+    face: { who: "mazdoor", a: K.ASK, b: B("s6-sawal"), s0: 1.6, push: 0.15, y: 1160, light: "r", pose: { hands: "dua", handsUp: lerp(0.6, 0.95, ik(f, K.ASK, K.ASK + 20)), brow: 0.35, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, turn: lerp(0.1, 0, ik(f, K.ASK, K.ASK + 30)) } },
     tone: TONE.warm,
   });
 };
@@ -575,22 +575,21 @@ const CoverPic: React.FC<{ f: number; plan?: Plan; filter: string }> = ({ f, pla
         <World f={f} plan={p} />
       </World3D>
       <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0 }}>
-        {p.kind === "face" && p.face ? <FaceCU f={f} spec={p.face} tone={p.tone} /> : <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => p.tone} />}
+        {plan ? <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => p.tone} /> : <Picture f={f} />}
       </svg>
     </AbsoluteFill>
   );
 };
-const COVER_FACE = K.PALMS + 30; // the labourer looks at his empty palms
-const goldPlan = (): Plan => ({ kind: "world", shot: sh([1.0, 1.3, 1.5], [0.0, 1.05, -2.8], 36), focus: [0.1, 1.1, -2.4], range: 2.4, actors: bazaarCast(30), tone: TONE.sun });
+const COVER_FACE = 20; // the labourer glances at the rich man giving gold behind him (cold doubt)
 type CoverText = { label: [string, string]; lines: [string[], string[]] };
 const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
   const i = lang === "en" ? 1 : 0;
   return (
     <HighCtrThumb
       top={<CoverPic f={COVER_FACE} filter="brightness(1.12) saturate(1.05) hue-rotate(10deg)" />}
-      bottom={<CoverPic f={30} plan={goldPlan()} filter="brightness(1.08) saturate(1.2)" />}
-      topShift={-330}
-      bottomShift={-420}
+      bottom={<CoverPic f={K.FINGERS + 40} filter="brightness(1.1) saturate(1.2)" />}
+      topShift={-480}
+      bottomShift={-740}
       label={t.label[i]}
       lines={t.lines[i]}
       colors={["#ffd83a", "#ffffff"]}
