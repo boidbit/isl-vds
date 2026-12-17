@@ -131,7 +131,7 @@ than the 402K reel yet stayed at 1.5-11.6K. Spend the effort on the story's shar
 Every film gets the split cover (cold doubt face on top, warm impossible thing below, a 2-4 word question in the owner's
 yellow outlined caps, red label = the reel's hook words, honest ribbon: "Mashhoor waqia" for a non-Hadith story, the exact
 reference for a Hadith), built from the film's own frames, ur + en. Recipe, checks and the first example
-(`nastik-jo-khud-haar-gaya`, `docs/thumb-examples/nastik-kashti-khud-*.jpg`): skill `new-film` 3c3. Never reveal the ending on it.
+(`nastik-jo-khud-haar-gaya`, `docs/thumb-examples/nastik-cover-*.jpg`; 3 text options each time, two lines yellow + white `?!`): skill `new-film` 3c3. Never reveal the ending on it.
 
 ## Reading a reel (owner, 2026-12-15)
 Judge every reel by **skip % and share % (shares / views)**, read at ~3 h and again at 24 h from the owner's insights

@@ -774,24 +774,35 @@ const ThumbBottom: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const ThumbSplit: React.FC<{ lang: Lang }> = ({ lang }) => (
-  <HighCtrThumb
-    top={<ThumbTop />}
-    bottom={<ThumbBottom />}
-    topShift={0}
-    bottomShift={-470}
-    label={lang === "en" ? "THE IMAM WAS LATE\u2026" : "IMAM DER SE AAYE\u2026"}
-    lines={lang === "en" ? ["THE BOAT BUILT", "ITSELF?"] : ["KASHTI KHUD", "BAN GAYI?"]}
-    ribbon={lang === "en" ? "Famous story" : "Mashhoor waqia"}
-    charW={0.7}
-  />
-);
-
+type CoverText = { label: [string, string]; lines: [string[], string[]]; ribbon: [string, string] };
+const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
+  const i = lang === "en" ? 1 : 0;
+  return (
+    <HighCtrThumb
+      top={<ThumbTop />}
+      bottom={<ThumbBottom />}
+      topShift={0}
+      bottomShift={-470}
+      label={t.label[i]}
+      lines={t.lines[i]}
+      colors={["#ffd83a", "#ffffff"]}
+      ribbon={t.ribbon[i]}
+      charW={0.7}
+    />
+  );
+};
+const RIB: [string, string] = ["Mashhoor waqia", "Famous story"];
+/** Three text options (owner, 2026-12-17: "text aisa ho ki CTR high ho"): stake + shock, quote + one word, the debate question. */
+const COVERS = [
+  mkCover({ label: ["IMAM DER SE AAYE\u2026", "THE IMAM WAS LATE\u2026"], lines: [["EK KASHTI\u2026", "NASTIK CHUP?!"], ["ONE BOAT\u2026", "ATHEIST SILENT?!"]], ribbon: RIB }),
+  mkCover({ label: ["KASHTI KHUD BAN GAYI?", "THE BOAT BUILT ITSELF?"], lines: [["NASTIK BOLA:", "NAMUMKIN!"], ["THE ATHEIST:", "IMPOSSIBLE!"]], ribbon: RIB }),
+  mkCover({ label: ["IMAM KA 1 SAWAAL", "THE IMAM'S 1 QUESTION"], lines: [["DUNIYA KHUD", "BAN GAYI?!"], ["THE WORLD BUILT", "ITSELF?!"]], ribbon: RIB }),
+];
 
 export const nastikHaarVisuals: FilmVisuals = {
   scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   sfx: SFX,
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
   // thumbnails[0] replaces the default frame cover (thumb-<id>)
-  thumbnails: [ThumbSplit],
+  thumbnails: COVERS,
 };

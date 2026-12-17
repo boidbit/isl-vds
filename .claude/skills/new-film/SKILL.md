@@ -186,6 +186,12 @@ cover can stay as a later variant). Recipe, in this order (write the 6 answers i
 1. **The impossible claim = the question.** From the story pick the ONE thing a viewer cannot believe (a boat that builds
    itself, a drop that outweighs a mountain, a dog that saves a sinner) and write it as 2-4 words + "?" in the viewer's
    voice ("KASHTI KHUD BAN GAYI?", "SIRF 1 BOOND?"). Curiosity gap: it names the puzzle, NEVER the answer or the ending.
+   **Text feel (owner, 2026-12-17: "maja nahi aaya, text aisa ho ki CTR high ho"; the plain question alone was too flat):** copy the owner's own
+   covers ("SIRF 1 SECOND... SAB KHATAM?!"): TWO lines, line 1 gold-yellow = the small setup / cost / quote, line 2 white with a red glow
+   (`colors` of `HighCtrThumb`) = the one-word shock, ending in "?!" or "!"; short punchy words so the letters get huge ("NAMUMKIN!" fills the width);
+   the puzzle goes into the red label when the big text is a quote. ALWAYS show 3 text options on the same picture
+   (stake+shock "EK KASHTI… / NASTIK CHUP?!", quote+one word "NASTIK BOLA: / NAMUMKIN!", the debate question "DUNIYA KHUD / BAN GAYI?!"),
+   say which one you recommend and why; the owner picks. Words stay inside the source's meaning (a quote must be in the story).
 2. **Two moments, two temperatures.** Top, cold blue/dark: the doubt, problem or the sneering side (a face, laughing,
    afraid, shocked: eyes + mouth readable at thumb size, `mouth: "laugh"` exists in `FrontFace.tsx` for a real laugh, talk 0).
    Bottom, warm gold: the impossible thing itself (planks flying into a boat, the light, the door), no person needed.
@@ -203,7 +209,7 @@ Build: `ThumbTop` / `ThumbBottom` = `World3D` + the film's own world component a
 `MusafirFront` for the face; `topShift` / `bottomShift` slide the picture inside its half. Render with
 `REMOTION_BROWSER=... npx remotion still src/index.ts thumb-<id>[-en] out.png --gl=swangle`. LOOK at it at full size
 before showing the owner: face readable? text not on the face? no Imam face? no stub hands? Save the result as
-`docs/thumb-examples/<id>-ur.jpg` / `-en.jpg`; first example: `nastik-kashti-khud-ur.jpg` (nastik-jo-khud-haar-gaya).
+`docs/thumb-examples/<id>-ur.jpg` / `-en.jpg`; first examples: `nastik-cover-1..3-ur.jpg` (nastik-jo-khud-haar-gaya: `thumbnails` = 3 text options via `mkCover`).
 Offer 2 text options to the owner when unsure (question vs. label). Honest expectation: the cover is seen on profile / Explore /
 search only (~10-15% of Instagram views), so it is a hope for clicks and for a grid that looks like one channel, not a proven
 lever; the first 3 s of the video and the share design stay the main work.
