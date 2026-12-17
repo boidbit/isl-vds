@@ -133,6 +133,11 @@ yellow outlined caps, red label = the reel's hook words, honest ribbon: "Mashhoo
 reference for a Hadith), built from the film's own frames, ur + en. Recipe, checks and the first example
 (`nastik-jo-khud-haar-gaya`, `docs/thumb-examples/nastik-cover-*.jpg`; two lines, yellow + white, ending `?!`): skill `new-film` 3c3. **Claude picks the text itself and builds the cover for every film without asking (owner, 2026-12-17)**; the owner sees the final ur + en cover with one line why. Never reveal the ending on it.
 
+**Cover pipeline (owner, 2026-12-17: "sari stories ke thumbnail, 300 KB tak, page ke thumbnail button par"):** `film.json` `cover` block
+(top/bottom frame + zoom/focus, label, 2 lines, ribbon, ur + en) → `Thumbnail.tsx` → `scripts/covers.ts` → **JPEG <= 300 KB**
+`<id>[-en]-thumb.jpg` in release `film-<id>` (workflow `covers.yml` films=all, or `render-film.yml`); the page's Thumbnail button serves it
+(`build-site.mjs` prefers jpg over the old 3 MB png). Every NEW film gets its `cover` block (51 films done 2026-12-17; `ameer-se-aage-kaun` still to do). Skill `new-film` 3c3.
+
 ## Reading a reel (owner, 2026-12-15)
 Judge every reel by **skip % and share % (shares / views)**, read at ~3 h and again at 24 h from the owner's insights
 screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% of the views). Each row in
