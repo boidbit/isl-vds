@@ -758,7 +758,7 @@ def shop(side, zc, kind, idx):
             put(o)
             FIRE_ONLY.append(o)
             FLAMES.append((o, em, nz, sc_, rng.uniform(0, 6.28)))
-        FIRE_L.append((light("fireL", "POINT", V(sx * 2.7, 1.4, zc), None, 500, (1.0, 0.42, 0.12), size=0.6), 500, rng.uniform(0, 6.28)))
+        FIRE_L.append((light("fireL", "POINT", V(sx * 2.7, 1.4, zc), None, 320, (1.0, 0.42, 0.12), size=0.6), 320, rng.uniform(0, 6.28)))
         FIRE_L.append((light("fireR", "POINT", V(sx * 3.4, H + H2 + 1.2, zc), None, 350, (1.0, 0.36, 0.1), size=0.8), 350, rng.uniform(0, 6.28)))
         # a fallen burnt beam
         fb = cyl3("fallen", (sx * 1.6, 0.18, zc + 0.4), 0.09, 1.8, M["char"], axis="x", segs=8)
