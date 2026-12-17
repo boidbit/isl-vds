@@ -381,8 +381,8 @@ const planAt = (f: number): Plan => {
   if (f < L6) {
     // "kat bhi gaye": wide from the front, the field turns to stubble and the first heap rises
     const s = moveShot(f, K.CUT, L6, sh([FX + 1.0, 1.5, 4.0], [FX - 1.6, 1.1, -9], 46), sh([FX - 1.0, 1.7, 3.2], [FX - 2.0, 1.3, -10], 44));
-    const a = P("kisan", KISAN, H_K, [FX - 1.8, 0, -1.0], [0, 0, -1], { ...base(f, 5), hold: null, grip: false, lean: 4, headTilt: -6, armF: [28 + 20 * ik(f, K.CUT, L6), 24], armB: [24, 20], brow: 0.8, mouth: "smile", look: 0.2 }, { hero: true, light: "l" });
-    return { kind: "world", shot: drift(f, s, 0.014), focus: [FX - 1.8, 1.1, -3], range: 7, actors: [a], tone: TONE.sun, dust: true };
+    const a = P("kisan", KISAN, H_K, [FX - 0.7, 0, -1.0], [0, 0, -1], { ...base(f, 5), hold: null, grip: false, lean: 4, headTilt: -6, armF: [28 + 20 * ik(f, K.CUT, L6), 24], armB: [24, 20], brow: 0.8, mouth: "smile", look: 0.2 }, { hero: true, light: "l" });
+    return { kind: "world", shot: drift(f, s, 0.014), focus: [FX - 1.2, 1.1, -3], range: 7, actors: [a], tone: TONE.sun, dust: true };
   }
   // ---------------------------------------------------------------- "pahaadon jaise": the camera rises from the man to the heaps
   if (f < L7) {
