@@ -7,6 +7,27 @@ Newest first. Urdu Instagram account unless noted.
 From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
 not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
+### daaku-jo-deewar-par-ruk-gaya (Fuzail bin Iyaz), read at ~12-13 h (17 Dec, 07:12 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-13 h)
+**REVIEW ONLY (owner, 2026-12-17): "bas review ke liye rakho, iske basis par change nahi: data kam hai, har reel par kuch alag hoga". No rule, skill or
+script changes from this row.** The owner's own reading: shares are what we lack, and some ask lines ("is dost ko bhejiye jo gunah karta hai") do not get shares.
+Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the khandar campfire frame with the travellers and Fuzail
+from behind). Length on the retention graph **0:41** vs the film's ~49-50 s estimate (script v3), so something was cut or the file was sped up: ask.
+Numbers: views **1,920** (about 0.7x the account's "typical reel" line at 12 h; typical ~2.7K), viewers 1,630 (1.18 views per viewer), avg watch **13 s of 41 s
+(32%)**, **skip 38.3%** (IG: "higher" than typical; the person-first band was 21-37.5%, so this sits just above it), shares 17 = **0.89% of views**
+(IG tile 1.0%, per viewers; "higher" than the account typical, which is low), likes 123 (6.4% of views, tile 7.6%), saves 15 (0.78%, tile 0.9%),
+reposts 3 (0.16%), comments 0, follows 5 (0.26% of views; tiny count). Sources: Reels tab 86.7%, Explore 9.5%, Feed 2.0%.
+Views over time: ~1.5K by ~2-3 h, ~1.9K by ~6 h, then flat; the typical reel keeps climbing to ~3.5K by 1 d.
+Retention (read off the graph, +-5-8 points): ~70% at ~2 s, ~50% at ~5 s, ~40% at ~10-12 s, ~30% at ~15-20 s, ~25% at ~35 s, ~8% at 0:41.
+Hits: 38-44% at ~37 s; raste-ka-kaagaz ~46% at ~36 s. So it loses more in the first 20 s and stays lower all the way.
+Frame 0 was a person (Fuzail from behind on the wall), so the hook gate rule was followed; skip still came in at 38.3%.
+Reading (observations only): (1) share 0.89% is far below the hits (3.5-5.7%) and below the CTA-era median (1.4%); with ~32% watch there was
+no flat middle either, so neither engine (shares, watch time) ran. (2) The ask used: "Us dost ko bhejiye jo sochta hai, der ho gayi." (it names a
+friend who feels he sinned and is late). Owner's hypothesis, n = small and NOT a rule: sending that line means telling a friend "tu gunahgaar hai",
+so people do not send. Cross-check from `film.json` endings: nearly all 32 IG endings use the same template "Jo dost <X> hai, use ye bhejiye"; the two
+hits' asks name a feeling or a situation of the friend ("Mayoos dost" 402K, "dua qubool na hone se pareshan" 87K), not a fault; one-off look at 2 hits.
+(3) Not checked: the second retention drop (~10-20 s) falls where the film has the tilawat card + first Fuzail line; frame-by-frame look not done.
+(4) Caveats: ONE reel, ~12 h not 24 h, the story is a tauba (outside the 2 hits' pattern), posted-with unknown. Read again at 24 h and ask how it was posted.
+
 ### raste-ka-kaagaz (Bishr al-Hafi), read at ~13 h (16 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-14 h)
 Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the jug-pouring frame, the owner's pick, not the
 film.json design thumbnail). Length on the retention graph **0:41** = our IG file (44.6 s) uploaded at **1.1x speed** (owner, 16 Dec: "isko 1.1x speed par upload kiya tha"), nothing cut; the speed-up may have helped the flat curve (faster pace), n=1. Owner's hypothesis (16 Dec): with a ~6% share rate this reel would also have gone to lakhs, shares were what held it back; next reel is therefore built strictly on the hit formula (pain -> 5 s key -> ordinary man -> twist at the end) to test exactly that.
