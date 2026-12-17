@@ -104,7 +104,7 @@ const fireActors = (f: number): Act[] => {
   if (f < K1 - 2) {
     // in the lane before his shop, staring at the fire up the bazaar, then at the man running towards him
     const k = ik(f, K0 + 10, K0 + 30);
-    const face = norm(mix3(norm([0.55, 0, 0.84]), toCrier, k));
+    const face = norm(mix3(norm([0.4, 0, 0.92]), toCrier, k));
     list.push(sari(f, SARI_FRONT, face, { brow: -0.8, sweat: 0.7, eyeOpen: 1.15, look: f < K0 ? -0.6 : 0.2, mouth: "open", armF: [22, 34], armB: [18, 30], lean: 4 }));
   } else if (f < M0 + 2) {
     // "Alhamdulillah!": relief, both hands come up, palms open, eyes close
@@ -188,8 +188,8 @@ const head = (p: V3, y: number): V3 => [p[0], y, p[2]];
 const SH = head(SARI_FRONT, 1.56);
 const front = (p: V3, d: V3, dist: number, y: number, side = 0): V3 => [p[0] + d[0] * dist - d[2] * side, y, p[2] + d[2] * dist + d[0] * side];
 // frame 0: Sari's frightened face in the lane, the next-door shop burning behind him
-const F_A = sh([0.85, 1.45, 2.75], [-1.62, 1.5, 0.02], 34);
-const F_B = sh([0.62, 1.48, 2.2], [-1.6, 1.52, -0.05], 30);
+const F_A = sh([-1.0, 1.5, 3.1], [-1.6, 1.5, -0.3], 32);
+const F_B = sh([-1.05, 1.48, 2.6], [-1.6, 1.5, -0.3], 29);
 // the burning bazaar from high up the lane, Sari small before his shop
 const W_A = sh([0.6, 4.6, 8.6], [-0.7, 1.3, -4.0], 46);
 const W_B = sh([0.4, 3.7, 7.1], [-0.8, 1.2, -3.2], 44);
@@ -197,14 +197,15 @@ const W_B = sh([0.4, 3.7, 7.1], [-0.8, 1.2, -3.2], 44);
 const C_A = sh([-0.95, 1.55, 2.0], [0.2, 1.45, -3.0], 36);
 const C_B = sh([-0.9, 1.55, 1.85], [-0.3, 1.45, -1.6], 38);
 // Sari's face: "Alhamdulillah!"
-const R_A = sh(front(SARI_FRONT, toCrier, 2.5, 1.55, 0.35), SH, 21);
-const R_B = sh(front(SARI_FRONT, toCrier, 2.3, 1.53, 0.3), SH, 19);
+// (from across the lane, so his own shop stands whole behind him)
+const R_A = sh([0.45, 1.55, 0.0], SH, 21);
+const R_B = sh([0.3, 1.54, 0.05], SH, 19);
 // over his back towards the burning shops, the neighbour on his knees
-const B_A = sh([-2.45, 1.7, 1.75], [1.4, 1.25, -3.1], 44);
-const B_B = sh([-2.3, 1.62, 1.45], [1.35, 1.2, -2.9], 40);
+const B_A = sh([-1.8, 1.9, 4.2], [-0.22, 1.25, -1.58], 50);
+const B_B = sh([-1.72, 1.8, 3.75], [-0.2, 1.22, -1.6], 47);
 // his face falls (3/4, fire light on it)
-const D_A = sh(front(SARI_FRONT, toFire, 2.35, 1.56, 0.9), SH, 22);
-const D_B = sh(front(SARI_FRONT, toFire, 2.2, 1.54, 0.85), SH, 19);
+const D_A = sh([0.55, 1.56, -0.25], SH, 22);
+const D_B = sh([0.42, 1.54, -0.2], SH, 19);
 // thirty years later: his shop at night from the lane, the lamp, old Sari kneeling
 const SI_H: V3 = head(SARI_IN, FL + 1.0);
 const T_A = sh([-1.05, 1.55, -0.85], [-3.45, FL + 0.8, 0.05], 40);
@@ -216,8 +217,8 @@ const QS_H: V3 = head(SAAIL_AT, FL + 1.06);
 const Q_A = sh([-4.3, FL + 1.2, -0.6], [-2.6, FL + 0.98, 0.62], 34);
 const Q_B = sh([-4.2, FL + 1.18, -0.55], [-2.6, FL + 1.0, 0.62], 31);
 // the answer: his face, from the young man's side
-const AN_A = sh(front(SARI_IN, toSaail, 1.85, FL + 1.06, 0.3), SI_H, 21);
-const AN_B = sh(front(SARI_IN, toSaail, 1.72, FL + 1.04, 0.26), SI_H, 19);
+const AN_A = sh([-2.15, FL + 1.06, 0.2], SI_H, 21);
+const AN_B = sh([-2.25, FL + 1.04, 0.15], SI_H, 19);
 // "…mera dil sirf apne liye khush hua": both in profile, the shelves behind
 const MID = mix3(SARI_IN, SAAIL_AT, 0.5);
 const P_A = sh(front(MID, [-toSaail[2], 0, toSaail[0]], -1.55, FL + 1.03), head(MID, FL + 0.86), 34);
@@ -359,7 +360,7 @@ const thumbText = (size: number, color: string, stroke = 18): React.CSSPropertie
   letterSpacing: -1,
 });
 export const THUMB_AT = 40;
-const THUMB_SHOT = sh([0.55, 1.42, 2.3], [-1.6, 1.46, -0.15], 30);
+const THUMB_SHOT = sh([-1.0, 1.46, 2.8], [-1.6, 1.48, -0.4], 30);
 
 // ------------------------------------------------------------------ plates (Blender, blender/anim/ek-alhamdulillah-ki-maafi.py)
 export const PLATE_FILM = "ek-alhamdulillah-ki-maafi";

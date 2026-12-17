@@ -758,8 +758,8 @@ def shop(side, zc, kind, idx):
             put(o)
             FIRE_ONLY.append(o)
             FLAMES.append((o, em, nz, sc_, rng.uniform(0, 6.28)))
-        FIRE_L.append((light("fireL", "POINT", V(sx * 2.7, 1.4, zc), None, 1500, (1.0, 0.42, 0.12), size=0.6), 1500, rng.uniform(0, 6.28)))
-        FIRE_L.append((light("fireR", "POINT", V(sx * 3.4, H + H2 + 1.2, zc), None, 900, (1.0, 0.36, 0.1), size=0.8), 900, rng.uniform(0, 6.28)))
+        FIRE_L.append((light("fireL", "POINT", V(sx * 2.7, 1.4, zc), None, 500, (1.0, 0.42, 0.12), size=0.6), 500, rng.uniform(0, 6.28)))
+        FIRE_L.append((light("fireR", "POINT", V(sx * 3.4, H + H2 + 1.2, zc), None, 350, (1.0, 0.36, 0.1), size=0.8), 350, rng.uniform(0, 6.28)))
         # a fallen burnt beam
         fb = cyl3("fallen", (sx * 1.6, 0.18, zc + 0.4), 0.09, 1.8, M["char"], axis="x", segs=8)
         fb.rotation_euler = (R(12), R(78), R(24))
@@ -796,6 +796,13 @@ hide_from_shadows(LAMP_FL)
 put(LAMP_FL)
 LAMP_L = light("lampL", "POINT", V(LAMP[0] + 0.06, LAMP[1] + 0.2, LAMP[2]), None, 30, (1.0, 0.66, 0.36), size=0.04)
 LAMP_FILL = light("lampFill", "AREA", V(-3.0, 2.4, 0.2), V(-3.6, 0, 0.0), 14, (1.0, 0.7, 0.45), size=1.6)
+# shelves with jars and a hanging cloth on both side walls of Sari's shop (seen behind him in the close shots)
+for sz in (-1.22, 1.22):
+    for k, y in enumerate((1.05, 1.65)):
+        box3("sshelf", (-3.75, y, sz), (1.9, 0.05, 0.3), M["plank"], bevel=0.01)
+        for j in range(4):
+            lathe3("sjar", POT, M["jar" if (j + k) % 2 else "jar2"], (-4.45 + j * 0.45, y + 0.025, sz), s=0.3 + 0.06 * ((j + k + (sz > 0)) % 3))
+    box3("scloth", (-2.75, 1.9, sz * 1.04), (0.7, 1.1, 0.02), M["awn3" if sz > 0 else "awn2"], bevel=0)
 
 # the ends of the lane: a gate with a dome and a minaret beyond (far, -z), a house across the near end (+z)
 for sx in (-1, 1):
@@ -878,7 +885,7 @@ def smoke_box(name, p, s, dens, color):
 
 if not CHEAP:
     smoke_box("smoke_hi", (0.8, 7.0, -5.0), (13.0, 5.0, 13.0), 0.16, "#4a3e36")
-    smoke_box("smoke_lane", (0.3, 2.6, -6.5), (4.2, 5.2, 11.0), 0.035, "#8a7060")
+    smoke_box("smoke_lane", (0.3, 2.6, -6.5), (4.2, 5.2, 11.0), 0.05, "#4a3a32")
 EMB = []
 emm = mat_simple("ember", "#ffb040", emit="#ffa030", es=60.0)
 for k in range(90):
@@ -890,9 +897,9 @@ for k in range(90):
     FIRE_ONLY.append(o)
     side = 1 if k % 2 else -1
     EMB.append((o, side * rng.uniform(0.2, 3.5), rng.uniform(-9.5, 2.5), rng.uniform(0, 7), rng.uniform(0.5, 1.6), rng.uniform(0, 6.28)))
-GLOW = light("glow", "AREA", V(0.4, 3.4, -5.0), V(0.4, 9, -5.0), 2500, (1.0, 0.4, 0.12), size=8.0)  # lights the smoke from below
+GLOW = light("glow", "AREA", V(0.4, 3.4, -5.0), V(0.4, 9, -5.0), 1200, (1.0, 0.4, 0.12), size=8.0)  # lights the smoke from below
 FACE = light("facefire", "POINT", V(0.9, 1.8, -1.2), None, 140, (1.0, 0.5, 0.2), size=0.8)  # the burning shops across the lane on Sari
-FIRE_L.append((GLOW, 2500, 1.3))
+FIRE_L.append((GLOW, 1200, 1.3))
 FIRE_L.append((FACE, 140, 2.1))
 # moon / sun, sky fill
 SUN = light("sun", "SUN", V(0, 10, 0), None, 0.3, (0.6, 0.7, 1.0), size=1.5)
@@ -1041,7 +1048,7 @@ def apply(st, w):
             fl = 1 + 0.12 * math.sin(t * 9 + ph) + 0.08 * math.sin(t * 17 + ph * 2)
             o.scale = (s0[0] * (1 + 0.06 * math.sin(t * 7 + ph)), s0[1] * (1 + 0.06 * math.cos(t * 6 + ph)), s0[2] * (0.6 + 0.4 * fire) * fl)
             nz.inputs["W"].default_value = t * 1.6 + ph
-            em.inputs["Strength"].default_value = 14.0 * fl
+            em.inputs["Strength"].default_value = 8.0 * fl
         for lt, e0, ph in FIRE_L:
             lt.data.energy = e0 * fire * (1 + 0.15 * math.sin(t * 11 + ph) + 0.1 * math.sin(t * 23 + ph * 1.7))
         for nz in SMOKE:
@@ -1059,8 +1066,8 @@ def apply(st, w):
         LAMP_L.data.energy = 0
         LAMP_FILL.data.energy = 0
         if HAZE:
-            HAZE_N.inputs["Density"].default_value = 0.014
-            HAZE_N.inputs["Color"].default_value = hexc("#f2c8a0")
+            HAZE_N.inputs["Density"].default_value = 0.006
+            HAZE_N.inputs["Color"].default_value = hexc("#8a6a58")
     else:
         for lt, e0, ph in FIRE_L:
             lt.data.energy = 0
