@@ -1089,9 +1089,9 @@ def apply(st, w):
             lo, mi, tp = (mixc(DAWN0[i], DAWN1[i], dawn) for i in range(3))
             set_sky(lo, mi, tp, 1.4 + dawn * 0.8, 0.0)
             aim_sun(SUN, (-0.18, 0.2 + dawn * 0.12, -1.0))
-            SUN.data.energy = 1.4 + 2.2 * dawn
+            SUN.data.energy = 2.0 + 2.6 * dawn
             SUN.data.color = (1.0, 0.8, 0.6)
-            FILL.data.energy = 150
+            FILL.data.energy = 240
             FILL.data.color = (0.75, 0.8, 1.0)
             LAMP_L.data.energy = 0
             LAMP_FILL.data.energy = 0
