@@ -63,8 +63,21 @@ def tail_sound(file, last_word_at):
 problems, report = [], []
 sal_script = sal_heard = 0
 for key, text in lines:
-    want = norm(text)
     words = heard.get(key, [])
+    if any("\u0600" <= c <= "\u06ff" for c in text):
+        # a clip spoken in ARABIC (a dua): Whisper is forced to hi/en, so it cannot spell it; only check that speech exists
+        # and that nothing loud follows it. The owner (or an Arabic check) listens to it: the report says so.
+        iss = [] if len(words) >= 5 else ["Arabic clip: Whisper heard fewer than 5 words (silent or cut?)"]
+        if words and key in timing:
+            extra = tail_sound(f"public/{timing[key]['file']}", words[-1][1])
+            if extra > 0.1:
+                iss.append(f"{extra}s of sound after the last word (stray half word?)")
+        report.append(f"{'OK ' if not iss else 'BAD'} {key:20s} ARABIC (not spell-checked, listen)  script: {text}\n{'':25s}heard:  {' '.join(w for w, _ in words)}")
+        for i in iss:
+            report.append(f"{'':25s}!! {i}")
+            problems.append(f"{key}: {i}")
+        continue
+    want = norm(text)
     got = norm(" ".join(w for w, _ in words))
     sal_script += text.count("ﷺ") + text.lower().count("wasallam") + text.count("वसल्लम")
     sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("sallam" if lang == "en" else "वसल्लम")) or "ﷺ" in w)
