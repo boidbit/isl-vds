@@ -1,0 +1,304 @@
+{
+  "id": "ameer-se-aage-kaun",
+  "title": "Ameer Se Aage Kaun?",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 595 (https://sunnah.com/muslim:595)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: natural, steady, a touch brisk, never slow; low and a little hurt at the start, a spark of mystery on 'Kaise?', quiet and honest on the complaint, warm and lifting on the Prophet's promise, a hushed reveal on 'sirf ungliyan', calm counting, a held breath and a gentle twist on 'Lekin', soft wonder on Allah's grace, the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: natural, steady, a touch brisk, never slow; low and a little hurt at the start, a spark of mystery on 'How?', quiet and honest on the complaint, warm and lifting on the Prophet's promise, a hushed reveal on 'just fingers', calm counting, a held breath and a gentle twist on 'But', soft wonder on Allah's grace, the last question soft and personal. Read exactly the given words, nothing added or left out. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-crowd-murmur",
+    "sfx-coins",
+    "sfx-camel-bell",
+    "sfx-step-sand",
+    "sfx-breeze",
+    "sfx-pigeon",
+    "sfx-cloth",
+    "sfx-heartbeat-slow",
+    "sfx-chime",
+    "sfx-magic-shimmer"
+  ],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "Khaali haath… phir bhi aage?",
+      "en": "Empty hands… still ahead?"
+    },
+    "zoom": 1.15,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-bazaar",
+      "place": {
+        "ur": "Madinah ka bazaar",
+        "en": "A market in Madinah"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ameer sona baant rahe the… aur is mazdoor ke haath khaali the.",
+          "voiceText": "अमीर सोना बाँट रहे थे… और इस मज़दूर के हाथ ख़ाली थे।",
+          "en": {
+            "text": "The rich were giving away gold… and this labourer's hands were empty."
+          },
+          "style": "low and close, a little hurt; a breath on the pause"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Phir bhi, ye ameeron se aage nikalne wala tha. Kaise?",
+          "voiceText": "फिर भी, ये अमीरों से आगे निकलने वाला था। कैसे?",
+          "en": {
+            "text": "Yet he would get ahead of the rich. How?"
+          },
+          "style": "a sudden spark of mystery; 'Kaise?' short and curious"
+        }
+      ]
+    },
+    {
+      "id": "s2-shikayat",
+      "place": {
+        "ur": "Madinah ki masjid",
+        "en": "The mosque of Madinah"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Namaz barabar… bas sadqa nahi.",
+          "voiceText": "नमाज़ बराबर… बस सदक़ा नहीं।",
+          "en": {
+            "text": "Prayer, the same… only charity, he couldn't give."
+          },
+          "style": "quiet, honest, a little sad"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne farmaya: \"Ek cheez sikhaun, jisse aage walon ko pakad lo?\"",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: \"एक चीज़ सिखाऊँ, जिससे आगे वालों को पकड़ लो?\"",
+          "en": {
+            "text": "The Prophet ﷺ said: \"Shall I teach you something, to catch up with those ahead?\"",
+            "voiceText": "The Prophet, peace be upon him, said: \"Shall I teach you something, to catch up with those ahead?\""
+          },
+          "style": "warm and lifting, the promise of a secret"
+        }
+      ]
+    },
+    {
+      "id": "s3-ungliyan",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Na paisa, na mehnat… sirf ungliyan.",
+          "voiceText": "न पैसा, न मेहनत… सिर्फ़ उँगलियाँ।",
+          "en": {
+            "text": "No money, no labour… just fingers."
+          },
+          "style": "a hushed reveal, slow on 'sirf ungliyan'"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Har namaz ke baad: SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 33.",
+          "voiceText": "हर नमाज़ के बाद: सुब्हानअल्लाह तैंतीस, अल्हम्दुलिल्लाह तैंतीस, अल्लाहु अकबर तैंतीस।",
+          "en": {
+            "text": "After every prayer: SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 33.",
+            "voiceText": "After every prayer: SubhanAllah thirty-three, Alhamdulillah thirty-three, Allahu Akbar thirty-three."
+          },
+          "style": "calm and clear, counting gently"
+        }
+      ]
+    },
+    {
+      "id": "s4-twist",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lekin… ameeron ne bhi sun liya, aur padhne lage.",
+          "voiceText": "लेकिन… अमीरों ने भी सुन लिया, और पढ़ने लगे।",
+          "en": {
+            "text": "But… the rich heard it too, and did the same."
+          },
+          "style": "a held breath on 'Lekin', then a twist, almost a smile"
+        }
+      ]
+    },
+    {
+      "id": "s5-fazl",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aap ﷺ ne farmaya: \"Ye Allah ka fazl hai, jise chahe de.\"",
+          "voiceText": "आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: \"ये अल्लाह का फ़ज़्ल है, जिसे चाहे दे।\"",
+          "en": {
+            "text": "The Prophet ﷺ said: \"This is Allah's grace, He gives it to whom He wills.\"",
+            "voiceText": "The Prophet said: \"This is Allah's grace, He gives it to whom He wills.\""
+          },
+          "style": "soft, warm wonder"
+        }
+      ]
+    },
+    {
+      "id": "s6-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj ginenge?",
+          "voiceText": "और आप… आज गिनेंगे?",
+          "en": {
+            "text": "And you… will you count today?"
+          },
+          "style": "soft, slow and personal"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Aisi kahaniyon ke liye subscribe karein.",
+      "voiceText": "ऐसी कहानियों के लिए सब्सक्राइब करें।",
+      "en": {
+        "text": "For more stories like this, subscribe."
+      },
+      "style": "warm, brisk"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Gareeb dost ko ye raaz bhejiye.",
+      "voiceText": "ग़रीब दोस्त को ये राज़ भेजिए।",
+      "en": {
+        "text": "Send this to a friend with empty hands."
+      },
+      "style": "warm, personal, brisk"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Ye raaz ghar walon ko sunaiye.",
+      "voiceText": "ये राज़ घर वालों को सुनाइए।",
+      "en": {
+        "text": "Share this secret with your family."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Mazdoor ke haath khaali… phir bhi ameeron se aage kaise? 🤲",
+      "alts": [
+        "Na paisa, na mehnat… phir bhi ameeron se aage? 🤲",
+        "Gareeb ka ek raaz… jo ameeron ne bhi chura liya"
+      ],
+      "description": "Ameer sona baant rahe the, aur ek mazdoor ke haath khaali the… phir bhi woh ameeron se aage nikalne wala tha. Kaise? 🤲\n\n💬 Aur aap… aaj ginenge?\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nGareeb Muhajireen ne kaha ki maaldaar sadqa aur ghulam aazad karke aage nikal gaye. Nabi ﷺ ne har namaz ke baad 33 baar SubhanAllah, Alhamdulillah, Allahu Akbar sikhaya; maaldaron ne bhi yahi kiya to farmaya: \"Ye Allah ka fazl hai, jise chahe de.\" (Muslim 595 mein 33/33/33 hai; Sahih Bukhari 843 ki riwayat mein Allahu Akbar 34 baar bhi aaya hai.)\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Zikr",
+        "#SahihMuslim",
+        "#Kahani",
+        "#Rajab",
+        "#Islam",
+        "#Tasbeeh",
+        "#Deen",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "Empty hands… so how did he get ahead of the rich? 🤲",
+      "alts": [
+        "No money, no labour… still ahead of the rich? 🤲",
+        "A poor man's secret… that the rich copied"
+      ],
+      "description": "The rich were giving away gold, and a labourer's hands were empty… yet he would get ahead of them. How? An Islamic story from the Hadith. 🤲\n\n💬 And you… will you count today?\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nThe poor emigrants said the wealthy had gone ahead by giving charity and freeing slaves. The Prophet ﷺ taught them to say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times after every prayer; when the wealthy did the same, he said: \"This is Allah's grace, He gives it to whom He wills.\" (Muslim 595 has 33/33/33; the narration in Sahih Bukhari 843 also mentions Allahu Akbar 34 times.)\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Dhikr",
+        "#SahihMuslim",
+        "#AnimatedStory",
+        "#Rajab",
+        "#Islam",
+        "#Reminder",
+        "#Deen",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Khaali haath… phir bhi ameeron se aage? 🤲",
+        "description": "Ameer sona baant rahe the, aur ek mazdoor ke haath khaali the… phir bhi woh ameeron se aage nikalne wala tha. Kaise? 🤲\n\n💬 Aur aap… aaj ginenge?\n📩 Gareeb dost ko ye reel bhejiye.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nGareeb Muhajireen ne kaha ki maaldaar sadqa aur ghulam aazad karke aage nikal gaye. Nabi ﷺ ne har namaz ke baad 33 baar SubhanAllah, Alhamdulillah, Allahu Akbar sikhaya; maaldaron ne bhi yahi kiya to farmaya: \"Ye Allah ka fazl hai, jise chahe de.\" (Muslim 595 mein 33/33/33 hai; Sahih Bukhari 843 ki riwayat mein Allahu Akbar 34 baar bhi aaya hai.)\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.\n\n",
+        "hashtags": [
+          "#Zikr",
+          "#SahihMuslim",
+          "#Islam",
+          "#UrduKahani",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "Empty hands… still ahead of the rich? 🤲",
+        "description": "The rich were giving away gold, and a labourer's hands were empty… yet he would get ahead of them. How? An Islamic story from the Hadith. 🤲\n\n💬 And you… will you count today?\n📩 Send this reel to a friend with empty hands.\n➕ Follow for more stories like this.\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nThe poor emigrants said the wealthy had gone ahead by giving charity and freeing slaves. The Prophet ﷺ taught them to say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times after every prayer; when the wealthy did the same, he said: \"This is Allah's grace, He gives it to whom He wills.\" (Muslim 595 has 33/33/33; the narration in Sahih Bukhari 843 also mentions Allahu Akbar 34 times.)\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.\n\n",
+        "hashtags": [
+          "#Dhikr",
+          "#SahihMuslim",
+          "#Islam",
+          "#Wisdom",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Gareeb ka raaz… ye ghar walon ko sunaiye",
+        "description": "Ameer sona baant rahe the, aur ek mazdoor ke haath khaali the… phir bhi woh ameeron se aage nikalne wala tha. Kaise? 🤲\n\n💬 Aur aap… aaj ginenge?\n👨‍👩‍👧 Ye kahani apne ghar walon ke saath share kijiye.\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nGareeb Muhajireen ne kaha ki maaldaar sadqa aur ghulam aazad karke aage nikal gaye. Nabi ﷺ ne har namaz ke baad 33 baar SubhanAllah, Alhamdulillah, Allahu Akbar sikhaya; maaldaron ne bhi yahi kiya to farmaya: \"Ye Allah ka fazl hai, jise chahe de.\" (Muslim 595 mein 33/33/33 hai; Sahih Bukhari 843 ki riwayat mein Allahu Akbar 34 baar bhi aaya hai.)\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.\n\n",
+        "hashtags": [
+          "#Zikr",
+          "#SahihMuslim",
+          "#Deen",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A poor man's secret… share it with your family",
+        "description": "The rich were giving away gold, and a labourer's hands were empty… yet he would get ahead of them. How? An Islamic story from the Hadith. 🤲\n\n💬 And you… will you count today?\n👨‍👩‍👧 Share this story with your family.\n\n📖 Reference: Sahih Muslim 595 https://sunnah.com/muslim:595\nThe poor emigrants said the wealthy had gone ahead by giving charity and freeing slaves. The Prophet ﷺ taught them to say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times after every prayer; when the wealthy did the same, he said: \"This is Allah's grace, He gives it to whom He wills.\" (Muslim 595 has 33/33/33; the narration in Sahih Bukhari 843 also mentions Allahu Akbar 34 times.)\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.\n\n",
+        "hashtags": [
+          "#Dhikr",
+          "#SahihMuslim",
+          "#Deen",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}

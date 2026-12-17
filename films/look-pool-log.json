@@ -262,6 +262,36 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "ameer-se-aage-kaun",
+   "date": "2026-12-17",
+   "picks": [
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 8801,
+     "role": "lead"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 2,
+     "seed": 8802,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 0,
+     "seed": 8803,
+     "role": "side"
+    },
+    {
+     "id": "pardesi",
+     "palette": 1,
+     "seed": 8804,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
