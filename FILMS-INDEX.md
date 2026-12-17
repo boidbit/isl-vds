@@ -40,7 +40,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | jurayj-ki-gawahi | Jurayj ki Gawahi | Bukhari 3436; Muslim 2550 | main | film-jurayj-ki-gawahi (2026-11-30) |
 | kaanton-wali-daali | Kaanton Wali Daali | Bukhari 652 | main | film-kaanton-wali-daali (2026-12-13) |
 | kabhi-khaali-na-hone-wala-haath | Kabhi Khaali Na Hone Wala Haath | Bukhari 7419; Bukhari 4684 | main | film-kabhi-khaali-na-hone-wala-haath (2026-12-14) |
-| khaali-ghar-ka-chor | Khaali Ghar ka Chor | A well-known waqia of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis; also told in Arabic collections of the salaf's sayings): a thief found nothing in his house; Malik asked whether he wanted something of the Hereafter, told him to make wudu and pray two rak'ahs, took him to the mosque and said 'he came to rob us, and we robbed him'. Not a Hadith. | main | - |
+| khaali-ghar-ka-chor | Khaali Ghar ka Chor | A well-known waqia of Malik bin Dinar (Ibn al-Jawzi, al-Mawa'iz wal-Majalis; also told in Arabic collections of the salaf's sayings): a thief found nothing in his house; Malik asked whether he wanted something of the Hereafter, told him to make wudu and pray two rak'ahs, took him to the mosque and said 'he came to rob us, and we robbed him'. Not a Hadith. | main | film-khaali-ghar-ka-chor (2026-12-16) |
 | khauf-ki-wasiyat | Jisne Khauf-e-Khuda Mein Khud ko Jalane ki Wasiyat Ki (owner script, 2026-11-30) | Bukhari 3481 | main | - |
 | laal-mohar | Laal Mohar (ek misaal, Sahih al-Bukhari 6133) | Bukhari 6133 | main | - |
 | laal-patti-aur-cheel | Laal Patti aur Cheel | Bukhari 439 | main | film-laal-patti-aur-cheel (2026-11-29) |
@@ -70,7 +70,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | sau-qatl-ki-tauba | Sau Qatl Ki Tauba | Muslim 2766; Bukhari 3470 | main | film-sau-qatl-ki-tauba (2026-12-04) |
 | sheher-ke-kinare-daudta-aadmi | Sheher ke kinare se daudta Aadmi | Quran 36:20 | main | film-sheher-ke-kinare-daudta-aadmi (2026-12-09) |
 | sone-ka-matka | Sone Se Bhara Matka | Bukhari 3472; Muslim 1721 | main | film-sone-ka-matka (2026-11-27) |
-| tapakti-chhat | Tapakti Chhat (Hasan Basri ka mashhoor waqia + Bukhari 6014 / Muslim 2625), v1: owner ki script se, ~50 s | Bukhari 6014; Muslim 2625 | main | - |
+| tapakti-chhat | Tapakti Chhat (Hasan Basri ka mashhoor waqia + Bukhari 6014 / Muslim 2625), v1: owner ki script se, ~50 s | Bukhari 6014; Muslim 2625 | main | film-tapakti-chhat (2026-12-16) |
 | teen-aadmi-ek-imtihaan | Teen Aadmi, Ek Imtihaan | Bukhari 3464 | main | film-teen-aadmi-ek-imtihaan (2026-11-29) |
 | teen-ghalat-haath | Teen Ghalat Haath | Bukhari 1421; Muslim 1022 | main | film-teen-ghalat-haath (2026-11-30) |
 | teen-sau-saath-jodd | Teen Sau Saath Jodd | Muslim 1007; Muslim 720 | main | film-teen-sau-saath-jodd (2026-12-14) |
