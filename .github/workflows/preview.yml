@@ -31,6 +31,14 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Blender world frames (films made with skill blender-world)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "blender/anim/$FILM.py" ]; then
+            gh release download "anim-$FILM" -p frames.tar -D /tmp --clobber
+            mkdir -p "public/anim/$FILM" && tar xf /tmp/frames.tar -C "public/anim/$FILM" && ls "public/anim/$FILM" | wc -l
+          fi
       - name: Frame sheets
         if: inputs.sheets
         run: |

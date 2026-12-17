@@ -46,7 +46,8 @@ import { pehelwanJunaidVisuals } from "./PehelwanJunaid";
 import langdaParindaJson from "../../../films/langda-parinda/film.json";
 import { langdaParindaVisuals } from "./LangdaParinda";
 import khaaliGharJson from "../../../films/khaali-ghar-ka-chor/film.json";
-import { khaaliGharChorVisuals } from "./KhaaliGharChor";
+import { khaaliGharChorVisuals, khaaliGharChorToonVisuals } from "./KhaaliGharChor";
+import khaaliGharToonJson from "../../../films/khaali-ghar-ka-chor-toon/film.json";
 import { rabiaDoRotiyanVisuals } from "./RabiaDoRotiyan";
 import kabhiKhaaliJson from "../../../films/kabhi-khaali-na-hone-wala-haath/film.json";
 import { kabhiKhaaliVisuals } from "./KabhiKhaali";
@@ -124,6 +125,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "pehelwan-jo-jaan-boojh-kar-haara": { film: FilmSchema.parse(pehelwanJunaidJson), visuals: pehelwanJunaidVisuals },
   "langda-parinda": { film: FilmSchema.parse(langdaParindaJson), visuals: langdaParindaVisuals },
   "khaali-ghar-ka-chor": { film: FilmSchema.parse(khaaliGharJson), visuals: khaaliGharChorVisuals },
+  "khaali-ghar-ka-chor-toon": { film: FilmSchema.parse(khaaliGharToonJson), visuals: khaaliGharChorToonVisuals },
   "kabhi-khaali-na-hone-wala-haath": { film: FilmSchema.parse(kabhiKhaaliJson), visuals: kabhiKhaaliVisuals },
   "do-halke-kalime": { film: FilmSchema.parse(doHalkeKalimeJson), visuals: doHalkeKalimeVisuals },
   "hafte-ki-machhliyan": { film: FilmSchema.parse(hafteJson), visuals: hafteKiMachhliyanVisuals },

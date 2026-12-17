@@ -15,6 +15,8 @@ import { tr, type FilmVisuals, type SceneCtx, type SceneVisual } from "../film/t
 import { CameraRig, moveShot, PostFX, Blob, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
 import { Ghar, GHAR, Masjid, MASJID } from "../../three-d/library/KhaaliGhar3D";
 import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
+import { PlateImage } from "../library/Plate";
+import { worldFrame } from "../library/AnimWorld";
 import type { MusafirPose } from "../Musafir";
 import { poolLook, poolScale } from "../library/LookPool";
 import { L, R } from "./KhaaliGharChorClock";
@@ -455,6 +457,57 @@ const MASJID_SOLIDS: [number, number, number, number, number, number][] = [
   [MASJID.X, MASJID.X + 0.4, 0, MASJID.H, -8.2, 0.2],
 ];
 
+// ------------------------------------------------------------------ toon remake (owner 2026-12-17: "characters purane bs environment naya rahega")
+// khaali-ghar-ka-chor-toon: the SAME camera, people and timing; the three.js world is replaced by Blender Cycles plates
+// (blender/anim/khaali-ghar-ka-chor-toon.py) rendered from the exact per-frame camera exported by khaaliGharPlateState.
+export const PLATE_FILM = "khaali-ghar-ka-chor-toon";
+export const PLATE_FRAMES = 1490; // = FRAMES in the Blender script (nominal 0..1489)
+const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+const r4v = (v: V3): V3 => [r4(v[0]), r4(v[1]), r4(v[2])];
+/** Everything the Blender plate of nominal frame f needs (camera, set state, puppet spots for shadow proxies). */
+export const khaaliGharPlateState = (f: number, so?: Shot) => {
+  const s = shotAt(f);
+  const shot = so ?? s.shot;
+  return {
+    f,
+    place: placeAt(f),
+    t: r4(f / 30),
+    mat: r4(ik(f, MAT0, MAT1)),
+    lid: r4(ik(f, LID0, LID1)),
+    ripple: f >= J0 && f < J0 + 62 ? 1 : 0,
+    dawn: r4(ik(f, J0 + 70, R.sajda[1] + 4)),
+    light: r4(ck(f, R.fajr[0], R.naam[1] + 120)),
+    cam: { pos: r4v(shot.pos), at: r4v(shot.at), fov: r4(shot.fov ?? 40), roll: r4(shot.roll ?? 0) },
+    focus: r4v(so ? shot.at : s.focus),
+    range: so ? 80 : s.range,
+    actors: actorsAt(f, shot).map((a) => ({ key: a.key, at: r4v(a.at), h: r4(a.pose.kneel ? a.h * (1 - 0.38 * (a.pose.kneel ?? 0)) : a.h) })),
+  };
+};
+export const THUMB_PLATE_SHOT = THUMB_SHOT;
+const plateSrc = (f: number) => `anim/${PLATE_FILM}/f${String(worldFrame(f, PLATE_FRAMES)).padStart(4, "0")}.jpg`;
+const ThumbCardToon: React.FC<{ lang: Lang }> = ({ lang }) => (
+  <AbsoluteFill style={{ background: "#030a08" }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <PlateImage src={`anim/${PLATE_FILM}/thumb.jpg`} w={1080} h={1920} />
+      <Picture f={THUMB_AT} so={THUMB_SHOT} />
+    </svg>
+    <div style={{ position: "absolute", top: 1240, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-2deg)" }}>
+      <div style={{ ...thumbText(lang === "en" ? 92 : 86, "#ffffff", 13), whiteSpace: "nowrap" }}>{lang === "en" ? "Who sat in" : "Khaali ghar mein"}</div>
+      <div style={{ ...thumbText(lang === "en" ? 92 : 98, "#ffd83a", 16), marginTop: 12, whiteSpace: "nowrap" }}>{lang === "en" ? "the dark house?" : "kaun baitha tha?"}</div>
+    </div>
+  </AbsoluteFill>
+);
+const sceneToon = (id: SceneId, beats: number[]): SceneVisual => ({
+  nominal: [R[id][0], R[id][1]],
+  beats,
+  render: (f) => (
+    <>
+      <PlateImage src={plateSrc(f)} w={1080} h={1920} />
+      <Picture f={f} />
+    </>
+  ),
+});
+
 export const khaaliGharChorVisuals: FilmVisuals = {
   scenes: {
     kooda: scene("kooda", [K0]),
@@ -479,4 +532,18 @@ export const khaaliGharChorVisuals: FilmVisuals = {
       solids: p === "ghar" ? ROOM_SOLIDS : MASJID_SOLIDS,
     };
   },
+};
+
+export const khaaliGharChorToonVisuals: FilmVisuals = {
+  ...khaaliGharChorVisuals,
+  scenes: {
+    kooda: sceneToon("kooda", [K0]),
+    talaash: sceneToon("talaash", [T0]),
+    awaaz: sceneToon("awaaz", [A0, A1, A2]),
+    sawaal: sceneToon("sawaal", [S0, S1, S2]),
+    sajda: sceneToon("sajda", [J0]),
+    fajr: sceneToon("fajr", [F0, F1]),
+    naam: sceneToon("naam", [N0]),
+  },
+  thumbnails: [ThumbCardToon],
 };
