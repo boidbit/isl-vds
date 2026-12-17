@@ -2,32 +2,32 @@
 export const R = {
  "s1-chahat": [
   0,
-  334
+  444
  ],
  "s2-kheti": [
-  334,
-  771
+  444,
+  870
  ],
  "s3-dehaati": [
-  771,
+  870,
   1275
  ],
  "s4-sawal": [
   1275,
-  1383
+  1393
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-chahat#0": 9,
- "s1-chahat#1": 155,
- "s1-chahat#2": 247,
- "s2-kheti#0": 343,
- "s2-kheti#1": 446,
- "s2-kheti#2": 549,
- "s2-kheti#3": 635,
- "s3-dehaati#0": 780,
- "s3-dehaati#1": 1023,
- "s3-dehaati#2": 1154,
+ "s1-chahat#1": 201,
+ "s1-chahat#2": 320,
+ "s2-kheti#0": 453,
+ "s2-kheti#1": 541,
+ "s2-kheti#2": 627,
+ "s2-kheti#3": 718,
+ "s3-dehaati#0": 879,
+ "s3-dehaati#1": 1037,
+ "s3-dehaati#2": 1153,
  "s4-sawal#0": 1284
 };
-export const TOTAL = 1383;
+export const TOTAL = 1393;
