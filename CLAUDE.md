@@ -127,6 +127,12 @@ that person's problem, never a cosmic or general line ("Aasmaan aur zameen baneâ
 the hook further: those 16 reels had shares from 0% to 5.7% and views from 1.5K to 402K, and 11 of them had a lower skip
 than the 402K reel yet stayed at 1.5-11.6K. Spend the effort on the story's share design instead.
 
+## Cover = creative suspense, never basic (owner, 2026-12-17: "idea 1 jaise creative aur suspenseful thumbnail har story ke liye")
+Every film gets the split cover (cold doubt face on top, warm impossible thing below, a 2-4 word question in the owner's
+yellow outlined caps, red label = the reel's hook words, honest ribbon: "Mashhoor waqia" for a non-Hadith story, the exact
+reference for a Hadith), built from the film's own frames, ur + en. Recipe, checks and the first example
+(`nastik-jo-khud-haar-gaya`, `docs/thumb-examples/nastik-kashti-khud-*.jpg`): skill `new-film` 3c3. Never reveal the ending on it.
+
 ## Reading a reel (owner, 2026-12-15)
 Judge every reel by **skip % and share % (shares / views)**, read at ~3 h and again at 24 h from the owner's insights
 screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% of the views). Each row in

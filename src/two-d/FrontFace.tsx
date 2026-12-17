@@ -35,7 +35,7 @@ export type FrontPose = {
   lookY: number; // -1..1 pupils up/down
   brow: number; // -1 worried .. 0 .. +1 raised
   wide: number; // 0..1 eyes wide open in wonder/shock
-  mouth: Mouth;
+  mouth: Mouth | "laugh"; // laugh = wide open mouth with teeth + tongue (cover shots: set talk 0)
   talk: number; // 0..1 lip-flap
   tilt: number; // degrees head tilt
   turn: number; // -1..1 small head turn (features shift, 3/4 feel)
@@ -334,6 +334,14 @@ export const MusafirFront: React.FC<{
             {...st}
             strokeWidth={C.lips === "thin" ? 3 : 4}
           />
+        );
+      case "laugh":
+        return (
+          <g {...st} strokeWidth={4}>
+            <path d={`M ${fx - 34 * lw} ${mouthY - 6} Q ${fx} ${mouthY + 2} ${fx + 34 * lw} ${mouthY - 6} Q ${fx + 30 * lw} ${mouthY + 44} ${fx} ${mouthY + 46} Q ${fx - 30 * lw} ${mouthY + 44} ${fx - 34 * lw} ${mouthY - 6} Z`} fill="#6e1f1f" />
+            <path d={`M ${fx - 31 * lw} ${mouthY - 3} Q ${fx} ${mouthY + 4} ${fx + 31 * lw} ${mouthY - 3} L ${fx + 29 * lw} ${mouthY + 9} Q ${fx} ${mouthY + 14} ${fx - 29 * lw} ${mouthY + 9} Z`} fill="#fbf4e6" stroke="none" />
+            <ellipse cx={fx} cy={mouthY + 36} rx={15 * lw} ry={8} fill="#c4504a" stroke="none" />
+          </g>
         );
       case "open":
         return (
