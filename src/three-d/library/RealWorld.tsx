@@ -210,7 +210,7 @@ const bladeGeometry = (base: string, tip: string, w = 0.045, tipLean = 0.05) => 
 export type BladePt = [number, number, number]; // x, z, height (m)
 
 /** Thousands of blades in ONE draw call; the wind is a vertex-shader wave driven by `t` (seconds). */
-export const Blades: React.FC<{ pts: BladePt[]; t: number; base?: string; tip?: string; w?: number; wind?: number; seed?: number }> = ({
+export const Blades: React.FC<{ pts: BladePt[]; t: number; base?: string; tip?: string; w?: number; wind?: number; seed?: number; grow?: number; ripe?: number }> = ({
   pts,
   t,
   base = "#3d5a1a",
@@ -218,17 +218,22 @@ export const Blades: React.FC<{ pts: BladePt[]; t: number; base?: string; tip?: 
   w = 0.045,
   wind = 1,
   seed = 1,
+  grow = 1,
+  ripe = 0,
 }) => {
   const geo = useMemo(() => bladeGeometry(base, tip, w), [base, tip, w]);
   const { mat, uni } = useMemo(() => {
-    const uni = { uT: { value: 0 }, uW: { value: wind } };
+    const uni = { uT: { value: 0 }, uW: { value: wind }, uG: { value: 1 }, uR: { value: 0 } };
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, side: THREE.DoubleSide });
     mat.onBeforeCompile = (sh) => {
       sh.uniforms.uT = uni.uT;
       sh.uniforms.uW = uni.uW;
-      sh.vertexShader = "uniform float uT; uniform float uW;\n" + sh.vertexShader.replace(
+      sh.uniforms.uG = uni.uG;
+      sh.uniforms.uR = uni.uR;
+      sh.vertexShader = "uniform float uT; uniform float uW; uniform float uG; uniform float uR;\n" + sh.vertexShader.replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
+        transformed.y *= uG;
         #ifdef USE_INSTANCING
         vec4 iw = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
         float hh = position.y * position.y;
@@ -236,11 +241,19 @@ export const Blades: React.FC<{ pts: BladePt[]; t: number; base?: string; tip?: 
         transformed.x += wave * uW * hh;
         transformed.z += wave * uW * hh * 0.6;
         #endif`,
+      ).replace(
+        "#include <color_vertex>",
+        `#include <color_vertex>
+        #ifdef USE_COLOR
+        vColor.rgb = mix(vColor.rgb, clamp(vColor.rgb * vec3(1.25, 1.05, 0.5) + vec3(0.16, 0.1, 0.0), 0.0, 1.0), uR);
+        #endif`,
       );
     };
     return { mat, uni };
   }, [wind]);
   uni.uT.value = t;
+  uni.uG.value = grow;
+  uni.uR.value = ripe;
   const mesh = useMemo(() => {
     const m = new THREE.InstancedMesh(geo, mat, pts.length);
     const o = new THREE.Object3D();
