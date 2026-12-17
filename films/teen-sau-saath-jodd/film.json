@@ -34,6 +34,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 0, "zoom": 1.2, "focus": [0.4, 0.62]}, "bottom": {"at": 731, "zoom": 1.5, "focus": [0.55, 0.6]}, "label": {"ur": "AAPKE JISM MEIN 360 JODD", "en": "YOU HAVE 360 JOINTS"}, "lines": {"ur": ["HAR EK KA", "SADQA?!"], "en": ["EACH ONE OWES", "CHARITY?!"]}, "ribbon": {"ur": "Sahih Muslim 1007", "en": "Sahih Muslim 1007"}},
   "thumbnail": {
     "at": 0,
     "text": {

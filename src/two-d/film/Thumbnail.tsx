@@ -19,13 +19,14 @@ export const thumbnailSize = (filmId: string) => (FILMS[filmId].film.format === 
 const RED = "#ff2b2b";
 
 /** One frame of a film's own world + people (1080x1920 shorts), zoomed so that `focus` (0..1) lands on (540, y). */
-export const FilmFrame: React.FC<{ filmId: string; at: number; zoom?: number; focus?: [number, number]; y?: number; tint?: "cold" | "warm" }> = ({
+export const FilmFrame: React.FC<{ filmId: string; at: number; zoom?: number; focus?: [number, number]; y?: number; tint?: "cold" | "warm"; win?: number }> = ({
   filmId,
   at,
   zoom = 1,
   focus = [0.5, 0.5],
   y = 960,
   tint,
+  win = 1920,
 }) => {
   const { film, visuals } = FILMS[filmId];
   const entry = Object.entries(visuals.scenes).find(([, v]) => at >= v.nominal[0] && at < v.nominal[1]) ?? Object.entries(visuals.scenes)[0];
@@ -34,7 +35,8 @@ export const FilmFrame: React.FC<{ filmId: string; at: number; zoom?: number; fo
   const sw = VW;
   const sh = VH;
   const tx = Math.min(0, Math.max(sw - sw * zoom, sw / 2 - focus[0] * sw * zoom));
-  const ty = Math.min(0, Math.max(sh - sh * zoom, y - focus[1] * sh * zoom));
+  // `win` = the visible height (960 for a cover half): the picture may slide down to its bottom edge inside that window
+  const ty = Math.min(0, Math.max(win - sh * zoom, y - focus[1] * sh * zoom));
   const look = lookOf(film.look);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -76,8 +78,8 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur", varia
     const en = lang === "en";
     return (
       <HighCtrThumb
-        top={<FilmFrame filmId={filmId} at={cv.top.at} zoom={cv.top.zoom} focus={cv.top.focus as [number, number]} y={cv.top.y ?? 560} tint="cold" />}
-        bottom={<FilmFrame filmId={filmId} at={cv.bottom.at} zoom={cv.bottom.zoom} focus={cv.bottom.focus as [number, number]} y={cv.bottom.y ?? 370} tint="warm" />}
+        top={<FilmFrame filmId={filmId} at={cv.top.at} zoom={cv.top.zoom} focus={cv.top.focus as [number, number]} y={cv.top.y ?? 560} tint="cold" win={960} />}
+        bottom={<FilmFrame filmId={filmId} at={cv.bottom.at} zoom={cv.bottom.zoom} focus={cv.bottom.focus as [number, number]} y={cv.bottom.y ?? 370} tint="warm" win={960} />}
         label={(en && cv.label.en) || cv.label.ur}
         lines={(en && cv.lines.en) || cv.lines.ur}
         colors={["#ffd83a", "#ffffff"]}

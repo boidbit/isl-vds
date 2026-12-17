@@ -50,6 +50,7 @@
     "sfx-chime"
   ],
   "captionColor": "#9fe870",
+  "cover": {"top": {"at": 60, "zoom": 1.5, "focus": [0.5, 0.55]}, "bottom": {"at": 1435, "zoom": 1.2, "focus": [0.5, 0.5]}, "label": {"ur": "DO BAAGH, EK NEHAR", "en": "TWO GARDENS, ONE RIVER"}, "lines": {"ur": ["EK JUMLA…", "SAB TABAH?!"], "en": ["ONE SENTENCE…", "ALL RUINED?!"]}, "ribbon": {"ur": "Quran 18:32-44", "en": "Quran 18:32-44"}},
   "thumbnail": {
     "at": 60,
     "text": {

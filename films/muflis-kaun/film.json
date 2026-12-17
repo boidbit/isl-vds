@@ -164,6 +164,7 @@
     "ur": true,
     "en": true
   },
+  "cover": {"top": {"at": 1241, "zoom": 1.4, "focus": [0.5, 0.4]}, "bottom": {"at": 60, "zoom": 1.4, "focus": [0.5, 0.4]}, "label": {"ur": "NAMAZ, ROZA, ZAKAT SAB", "en": "PRAYER, FASTING, CHARITY"}, "lines": {"ur": ["PHIR BHI", "KANGAAL?!"], "en": ["YET…", "BANKRUPT?!"]}, "ribbon": {"ur": "Sahih Muslim 2581", "en": "Sahih Muslim 2581"}},
   "thumbnail": {
     "at": 60,
     "text": {

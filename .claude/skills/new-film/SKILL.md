@@ -207,7 +207,19 @@ if the owner asks). Show the owner the FINAL cover (ur + en) with ONE line on wh
    (label y 262+, lines centred on y 960, ribbon y 1548); Islamic rules (a revered Imam / Prophet / Companion has NO face on
    the cover: use the other side of the story: his opponent, the crowd, the miracle); hands shown only with wrist, fingers,
    thumb (hands gate); no line that mocks the religion; ur AND en text (`lang` prop, wider caps `charW` 0.7 for W/M/D).
-Build: `ThumbTop` / `ThumbBottom` = `World3D` + the film's own world component at ONE chosen frame with a hand-set `Shot`
+**Automatic cover from `film.json` (owner, 2026-12-17: "sari stories ke thumbnail isi tarike se, size 300 KB tak, page ke thumbnail button par upload"):**
+no hand-built `ThumbTop`/`ThumbBottom` any more for ordinary films. Add ONE `cover` block to `film.json` (schema `CoverSchema`):
+`{top:{at,zoom,focus[x,y]}, bottom:{...}, label:{ur,en}, lines:{ur:[l1,l2],en:[..]}, ribbon:{ur,en}}`. `at` = a frame number of the
+film (find it with `npx tsx scripts/covers.ts probe <id>`: one PNG per scene; on GitHub the matrix `cover-probe.yml`, artifact `probe-<id>`),
+`focus` = the point of that frame that lands at the middle of its half (face centre, y ~0.4-0.5), `zoom` 1.0-1.5 (never so tight that the
+head is cut or the face sits under the text; the picture may slide down to the half's bottom edge). Top = the doubting face / problem
+(no revered Imam / Prophet / Companion face; use a back view or the other people), bottom = the impossible thing. `Thumbnail.tsx` then
+draws `HighCtrThumb` from it (`FilmFrame` cold / warm tint); a film with its own `visuals.thumbnails` and no `cover` keeps the old design.
+**Size: every cover is a JPEG <= 300 KB** (`covers.ts render` / `scripts/jpeg300.sh`, loop over ffmpeg q 2..28; ~200-290 KB at 1080x1920), named
+`<id>[-en]-thumb.jpg` in release `film-<id>`; `build-site.mjs` prefers it, so the page's 🖼 Thumbnail button serves the small file.
+Render a whole set: workflow `covers.yml` (input `films` = ids or `all`; uploads + dispatches `pages.yml`); `render-film.yml` does it for one film.
+Local test: `npx tsx scripts/covers.ts render <id> --lang ur --out <dir>` (~12 s a cover). Look at every result in a montage before pushing.
+Old hand-built route: `ThumbTop` / `ThumbBottom` = `World3D` + the film's own world component at ONE chosen frame with a hand-set `Shot`
 (a low, close camera; try 3-4 `Shot`s as temporary `thumbnails[]` probes at `--scale=0.5`, ~20 s each, then delete the probes) +
 `MusafirFront` for the face; `topShift` / `bottomShift` slide the picture inside its half. Render with
 `REMOTION_BROWSER=... npx remotion still src/index.ts thumb-<id>[-en] out.png --gl=swangle`. LOOK at it at full size

@@ -36,6 +36,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 1109, "zoom": 1.3, "focus": [0.5, 0.7]}, "bottom": {"at": 718, "zoom": 1.4, "focus": [0.25, 0.45]}, "label": {"ur": "BAGHDAD KA BADA PEHELWAN", "en": "BAGHDAD’S TOP WRESTLER"}, "lines": {"ur": ["KAMZOR SE", "HAAR GAYA?!"], "en": ["BEATEN BY", "A WEAKLING?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
   "thumbnail": {
     "at": 469,
     "text": {

@@ -33,6 +33,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 1226, "zoom": 1.5, "focus": [0.5, 0.65]}, "bottom": {"at": 75, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "SUI KI NOK PAR…", "en": "ON A NEEDLE’S TIP…"}, "lines": {"ur": ["SIRF 1", "BOOND?!"], "en": ["JUST ONE", "DROP?!"]}, "ribbon": {"ur": "Sahih Muslim 2577", "en": "Sahih Muslim 2577"}},
   "thumbnail": {
     "at": 0,
     "text": {

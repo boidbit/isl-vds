@@ -31,6 +31,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 0, "zoom": 1.6, "focus": [0.4, 0.5]}, "bottom": {"at": 75, "zoom": 1.5, "focus": [0.3, 0.55]}, "label": {"ur": "MEHMAAN BHOOKE THE", "en": "THE GUESTS WERE HUNGRY"}, "lines": {"ur": ["18 ROTIYAN", "WAPAS KYUN?!"], "en": ["18 LOAVES…", "SENT BACK?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
   "thumbnail": {
     "at": 0,
     "text": {

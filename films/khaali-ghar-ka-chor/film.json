@@ -36,6 +36,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 366, "zoom": 1.4, "focus": [0.5, 0.45]}, "bottom": {"at": 0, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "KHAALI GHAR, ANDHERA", "en": "AN EMPTY HOUSE, THE DARK"}, "lines": {"ur": ["CHOR KO", "AWAAZ AAYI?!"], "en": ["A VOICE", "IN THE DARK?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
   "thumbnail": {
     "at": 0,
     "text": {

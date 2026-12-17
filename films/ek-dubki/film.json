@@ -1,4 +1,5 @@
 {
+  "cover": {"top": {"at": 1316, "zoom": 1.2, "focus": [0.5, 0.45]}, "bottom": {"at": 0, "zoom": 1.3, "focus": [0.5, 0.5]}, "label": {"ur": "QAYAMAT KA SACH", "en": "THE TRUTH OF JUDGEMENT DAY"}, "lines": {"ur": ["SIRF 1 DUBKI…", "SAB BHULA DI?!"], "en": ["JUST 1 DIP…", "FORGOT ALL?!"]}, "ribbon": {"ur": "Sahih Muslim 2807", "en": "Sahih Muslim 2807"}},
  "id": "ek-dubki",
  "title": "Ek Dubki",
  "fps": 30,

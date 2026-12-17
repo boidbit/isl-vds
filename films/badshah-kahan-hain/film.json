@@ -30,6 +30,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 483, "zoom": 1.4, "focus": [0.5, 0.5]}, "bottom": {"at": 1052, "zoom": 1.3, "focus": [0.5, 0.8]}, "label": {"ur": "EK DIN EK SAWAAL…", "en": "ONE DAY, ONE QUESTION…"}, "lines": {"ur": ["KAHAN HAIN", "BADSHAH?!"], "en": ["WHERE ARE", "THE KINGS?!"]}, "ribbon": {"ur": "Sahih Bukhari 7382", "en": "Sahih Bukhari 7382"}},
   "thumbnail": {
     "at": 0,
     "text": {

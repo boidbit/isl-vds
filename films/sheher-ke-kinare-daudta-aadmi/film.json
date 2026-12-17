@@ -35,6 +35,7 @@
   },
   "assets": [],
   "captionColor": "#ffd166",
+  "cover": {"top": {"at": 200, "zoom": 1.8, "focus": [0.5, 0.5]}, "bottom": {"at": 545, "zoom": 1.5, "focus": [0.5, 0.55]}, "label": {"ur": "SHEHER KE KINARE SE…", "en": "FROM THE EDGE OF THE CITY…"}, "lines": {"ur": ["AE MERI", "QAUM!"], "en": ["O MY", "PEOPLE!"]}, "ribbon": {"ur": "Quran 36:20-27", "en": "Quran 36:20-27"}},
   "thumbnail": {
     "at": 200,
     "text": {

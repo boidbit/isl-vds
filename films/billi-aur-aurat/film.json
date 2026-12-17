@@ -115,6 +115,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 60, "zoom": 1.5, "focus": [0.35, 0.62]}, "bottom": {"at": 375, "zoom": 1.2, "focus": [0.6, 0.35]}, "label": {"ur": "EK BILLI KI WAJAH SE…", "en": "BECAUSE OF A CAT…"}, "lines": {"ur": ["EK BILLI…", "JAHANNAM?!"], "en": ["ONE CAT…", "HELLFIRE?!"]}, "ribbon": {"ur": "Sahih Bukhari 2365", "en": "Sahih Bukhari 2365"}},
   "thumbnail": {
     "at": 100,
     "text": {

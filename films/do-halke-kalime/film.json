@@ -34,6 +34,7 @@
   },
   "assets": [],
   "captionColor": "#ffd25a",
+  "cover": {"top": {"at": 949, "zoom": 1.2, "focus": [0.5, 0.4]}, "bottom": {"at": 289, "zoom": 1.2, "focus": [0.5, 0.55]}, "label": {"ur": "TARAZU PAR KYA RAKHA?", "en": "WHAT WENT ON THE SCALE?"}, "lines": {"ur": ["SABSE BHAARI…", "WAZAN ZERO?!"], "en": ["THE HEAVIEST…", "WEIGHS ZERO?!"]}, "ribbon": {"ur": "Sahih Bukhari 7563", "en": "Sahih Bukhari 7563"}},
   "thumbnail": {
     "at": 0,
     "text": {

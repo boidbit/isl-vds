@@ -1,4 +1,5 @@
 {
+  "cover": {"top": {"at": 456, "zoom": 1.4, "focus": [0.5, 0.45]}, "bottom": {"at": 710, "zoom": 1.2, "focus": [0.5, 0.4]}, "label": {"ur": "99 REGISTER EK TARAF", "en": "99 SCROLLS ON ONE SIDE"}, "lines": {"ur": ["EK PARCHI…", "BHAARI KYA?!"], "en": ["ONE SMALL CARD…", "HEAVIER?!"]}, "ribbon": {"ur": "Tirmidhi 2639", "en": "Tirmidhi 2639"}},
  "id": "register-aur-parchi",
  "title": "99 Register aur ek Parchi",
  "fps": 30,

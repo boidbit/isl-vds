@@ -109,6 +109,7 @@
       ]
     }
   },
+  "cover": {"top": {"at": 495, "zoom": 1.5, "focus": [0.5, 0.45]}, "bottom": {"at": 180, "zoom": 1.5, "focus": [0.6, 0.65]}, "label": {"ur": "ZAMEEN KHODI TO…", "en": "THEY DUG THE GROUND…"}, "lines": {"ur": ["DONO NE", "INKAAR KIYA?!"], "en": ["BOTH MEN", "REFUSED IT?!"]}, "ribbon": {"ur": "Sahih Bukhari 3472", "en": "Sahih Bukhari 3472"}},
   "thumbnail": {
     "at": 150,
     "text": {

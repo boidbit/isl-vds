@@ -59,6 +59,7 @@
     "sfx-birds"
   ],
   "captionColor": "#f5c64f",
+  "cover": {"top": {"at": 1613, "zoom": 1.4, "focus": [0.65, 0.5]}, "bottom": {"at": 410, "zoom": 1.2, "focus": [0.5, 0.5]}, "label": {"ur": "AADHI RAAT, MASJID SE", "en": "THROWN OUT AT MIDNIGHT"}, "lines": {"ur": ["KAUN THA", "YE BOODHA?!"], "en": ["WHO WAS", "THIS OLD MAN?!"]}, "ribbon": {"ur": "Mashhoor waqia", "en": "Famous story"}},
   "thumbnail": {
     "at": 120,
     "text": {
