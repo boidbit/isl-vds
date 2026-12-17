@@ -1430,7 +1430,10 @@
    "branches": [
     "claude/bold-thompson-2qbtf0"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-17",
+    "assets": 11
+   }
   },
   {
    "slug": "jo-aaj-bhi-dhans-raha-hai",
