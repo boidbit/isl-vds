@@ -184,3 +184,13 @@ least 4 covers (Ek jumla, Maango, Chhat par oont nahi milta, Baadal se awaaz) al
 about half the tiles are brown / orange / red. What does not: 3D worlds (night mosque, hall, sea, cave, skyscrapers), the gold
 Arabic cards. Inconsistent, not same: 5+ cover text styles. One off-brand tile (the CareMasjid app promo, row 2). LOOKS-LOG already
 says the white-beard buzurg is overused. No data yet on whether this costs follows: need Insights "Profile visits" + "Follows".
+
+## Competitor benchmark (owner screenshots, 2026-12-17; REVIEW ONLY, no rule changed)
+Owner: "itne basic channel 1 mahine me hi itne aage, hum kuch to galat kar rahe hain". Two Instagram accounts (both verified):
+
+| Account | Posts | Followers | What the grid / reels show |
+|---|---|---|---|
+| deen.in.pixels ("Hadith Animations") | 78 (~1 month, so ~2-3 a day) | 64.4K | SAME template every post: one fixed girl in a teal hijab + one big symbol object (hourglass+ram, curtain, knots), a Hadith chip on top ("Sahih Bukhari 4730"), a 4-word question title ("MAUT KO BHI ZABAH?", "GHUSSA AAYE TO KYA KAREIN?", "SHAITAN KI 3 GAANTHEIN?", "MAIN BEHTAR HOON?", "SIRF 1 AMAL?", "ACHI BAAT YA CHUP!"). Views on the 6 visible: 17.3K / 59.7K / 86K. Two reels opened: 11.8K likes / 8,160 shares / 4,531 saves, and 3.1K likes / 1,820 shares / 593 saves. Basic 2D animation. Famous Hadith, NOT unheard ones. |
+| barakah.within | 483 | 72.1K | Dark text-over-photo/illustration reels about du'a, healing, tawakkul; pinned ones 1.3M / 1M / 470K views. Opened reel (Masjid-e-Nabawi chandelier photo + text "Not every du'a is long"): 81K likes, 36.4K shares, 34.6K saves. Bio sells a Gumroad "Rajab Du'a Booklet" (monetisation). |
+
+Read: shares / likes on their ordinary posts = 58% and 69% (deen.in.pixels), 45% (barakah). Ours: ek-dubki 10%, jannat 8.5%, samundar-aur-sui 9%, daaku 14%, naanbai 29%, and only the 402K hit 63%. Their TYPICAL post behaves like our hit. They are not story channels; they are "useful or send-to-someone" reminders in one repeating template, at a volume of several a day; ours are 18 one-off films in ~3 weeks, each a new look (no brand to follow: follows 0.07-0.13% of views). The "story already heard" guess is NOT supported (they use well-known Hadith). Unknown from screenshots: watch time, length, promotion/Meta Verified effect, audio, hashtags. Proposed (owner decides): a cheap daily "series lane" (fixed host + template + Hadith chip + 4-word question title, ~20 s) beside the long films.
