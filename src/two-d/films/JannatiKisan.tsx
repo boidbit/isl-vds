@@ -105,8 +105,13 @@ const TREES = [
   { x: FX + 6, z: -25, s: 1.35, r: 2.5, g: 2 },
   { x: FX - 20, z: -16, s: 1.5, r: 1.6, g: 0 },
   { x: FX + 21, z: -17, s: 1.4, r: 4.0, g: 1 },
+  { x: FX - 7.5, z: -6, s: 1.1, r: 5.0, g: 2 },
+  { x: FX + 8, z: -5, s: 1.15, r: 2.2, g: 1 },
+  { x: FX - 26, z: -4, s: 1.5, r: 0.9, g: 2 },
+  { x: FX + 27, z: -6, s: 1.5, r: 3.3, g: 0 },
+  ...Array.from({ length: 12 }, (_, i) => ({ x: FX - 44 + i * 8 + (i % 3) * 2, z: -30 - (i % 4) * 4, s: 1.7 + (i % 3) * 0.2, r: i * 1.3, g: i % 3 })),
 ];
-const GRASS_TUFTS = scatterPoints(2600, [FX - 40, FX + 40, -30, 9], (x, z) => (x > PLOT[0] - 0.4 && x < PLOT[1] + 0.4 && z > PLOT[2] - 0.4 && z < PLOT[3] + 0.4) || Math.abs(z - 3.2) < 1.1, 17);
+const GRASS_TUFTS = scatterPoints(7000, [FX - 22, FX + 22, -24, 8], (x, z) => (x > PLOT[0] - 0.4 && x < PLOT[1] + 0.4 && z > PLOT[2] - 0.4 && z < PLOT[3] + 0.4) || Math.abs(z - 3.2) < 1.1, 17);
 
 /** crop and heaps over time */
 const cropAt = (f: number): { grow: number; ripe: number; heap: number } => {
@@ -231,10 +236,23 @@ const Seeds: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** soft green hills behind the farm (instead of the desert dunes) */
+const GreenHills: React.FC = () => (
+  <group>
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+      <mesh key={i} position={[FX - 90 + i * 30, -3, -75 - (i % 3) * 14]} scale={[34 + (i % 2) * 8, 11 + (i % 3) * 3, 20]}>
+        <sphereGeometry args={[1, 24, 14]} />
+        <meshStandardMaterial color={new THREE.Color(0.32 + (i % 3) * 0.04, 0.5, 0.2)} roughness={1} />
+      </mesh>
+    ))}
+  </group>
+);
+
 const FarmWorld: React.FC<{ f: number; t: number }> = ({ f, t }) => {
   const c = cropAt(f);
   return (
     <>
+      <GreenHills />
       <Ground />
       <Channel t={t} />
       <Hut x={FX - 17} z={-7} />
@@ -304,24 +322,23 @@ const planAt = (f: number): Plan => {
   if (f < K.UP) {
     // frame 0: his face (right) beside the bare plot; the green garden behind him; the camera slides from the garden to the plot
     const k = ck(f, 0, K.GLANCE);
-    const s = moveShot(f, 0, K.UP, sh([FX - 5.8, 1.5, 4.2], [FX - 12.5, 1.5, -7], 40), sh([FX - 2.2, 1.35, 3.4], [FX + 0.6, 0.9, -5.4], 38));
+    const s = moveShot(f, 0, K.UP, sh([FX + 1.8, 1.25, 4.4], [FX - 1.6, 0.45, -4], 54), sh([FX + 1.4, 1.3, 4.0], [FX - 0.2, 0.5, -4.5], 50));
     return {
       kind: "face",
       shot: drift(f, s, 0.012),
       focus: [FX - 4, 1.2, -4],
       range: 12,
       actors: empty,
-      face: { who: "kisan", a: 0, b: K.UP, s0: 1.35, push: 0.1, x: VW * 0.68, y: 1390, light: "l", pose: { brow: 0.2, lookX: lerp(-0.7, -0.55, k), lookY: 0.05, mouth: "neutral", tilt: -3, turn: -0.4 } },
+      face: { who: "kisan", a: 0, b: K.UP, s0: 1.05, push: 0.1, x: VW * 0.72, y: 1330, light: "l", pose: { brow: 0.2, lookX: lerp(-0.7, -0.55, k), lookY: 0.05, mouth: "neutral", tilt: -3, turn: -0.4 } },
       tone: TONE.sun,
     };
   }
   if (f < L3) {
-    // Allah asks: he looks up, front close-up (the question is told, never shown)
+    // Allah asks: the whole man in his garden, hoe planted, he looks up (the question is told, never shown)
     const k = ck(f, K.UP, L3);
-    return faceBg(f, [FX - 1.4, 1.5, 3.6], [FX + 0.4, 1.2, -6], {
-      face: { who: "kisan", a: K.UP, b: L3, s0: 1.7, push: 0.25, y: 1440, light: "l", pose: { brow: lerp(0.3, 0.6, k), lookX: 0, lookY: lerp(0.5, 0.75, k), mouth: "neutral", tilt: 2, turn: 0.05 } },
-      tone: TONE.sun,
-    });
+    const s = moveShot(f, K.UP, L3, sh([FX - 3.4, 0.95, 3.4], [FX - 0.7, 1.45, 0.7], 46), sh([FX - 2.5, 1.05, 2.4], [FX - 0.6, 1.55, 0.7], 40));
+    const a = P("kisan", KISAN, H_K, KISAN_AT, [-0.5, 0, 1], kisanPose(f, { headTilt: lerp(-6, -12, k), brow: lerp(0.3, 0.6, k), look: 0.8, armF: [10, 22] }), { hero: true, light: "r" });
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [FX - 0.6, 1.3, 0.7], range: 6, actors: [a], tone: TONE.sun, dust: true };
   }
   if (f < L4) {
     // "Mila, ya Rab… lekin mujhe kheti karna pasand hai": his own voice
