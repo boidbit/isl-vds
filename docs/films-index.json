@@ -95,6 +95,21 @@
    }
   },
   {
+   "slug": "aadha-seb-real",
+   "title": "Aadha Seb, Poori Zindagi (real world)",
+   "first_line": "<!-- aadha-seb-real: SAME story, voice, cameras and puppets as `aadha-seb`; only the environment is new (real-world kit: Poly Haven CC0 text",
+   "refs": [
+    "Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376)",
+    "Tirmidhi 614"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/youthful-clarke-gy25gv"
+   ],
+   "release": null
+  },
+  {
    "slug": "baadal-aur-baagh-ka-raaz",
    "title": "Baadal Aur Baagh Ka Raaz",
    "first_line": "Baadal Aur Baagh Ka Raaz (owner's script)",
@@ -1470,7 +1485,9 @@
    ],
    "on_main": true,
    "archived_on_main": false,
-   "branches": [],
+   "branches": [
+    "claude/youthful-clarke-gy25gv"
+   ],
    "release": null
   },
   {
