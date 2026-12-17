@@ -25,12 +25,15 @@ const meta = {
         poster: `${file(l)}.jpg`,
         thumb: film.thumbnail || film.cover ? `${file(l)}-thumb.jpg` : null, // JPEG <= 300 KB (scripts/jpeg300.sh)
         publish: film.publish[l as "ur" | "en"] ?? null,
-        // Instagram / Facebook versions (own ending), when the render made them
+        // Instagram / Facebook: their own ending version when the render made one, else (new films, 2026-12-17: ONE video per
+        // language) the main mp4 with that account's own caption + hashtags.
         platforms: Object.fromEntries(
-          (["instagram", "facebook"] as const)
-            .map((p) => [p, `${file(l)}-${PLATFORM_CODE[p]}`] as const)
-            .filter(([, f]) => existsSync(join(root, "out", `${f}.mp4`)))
-            .map(([p, f]) => [p, { full: `${f}.mp4`, preview: `${f}-preview.mp4`, publish: film.publish[p]?.[l as "ur" | "en"] ?? null }]),
+          (["instagram", "facebook"] as const).flatMap((p) => {
+            const f = `${file(l)}-${PLATFORM_CODE[p]}`;
+            const pub = film.publish[p]?.[l as "ur" | "en"] ?? null;
+            if (existsSync(join(root, "out", `${f}.mp4`))) return [[p, { full: `${f}.mp4`, preview: `${f}-preview.mp4`, publish: pub }]];
+            return film.endings && pub ? [[p, { full: `${file(l)}.mp4`, preview: `${file(l)}-preview.mp4`, publish: pub }]] : [];
+          }),
         ),
       },
     ]),

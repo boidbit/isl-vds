@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FilmSchema, LANGS, PLATFORMS, TimingSchema, lineKey, localLine, outroKey, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
+import { FilmSchema, LANGS, endingPlatforms, TimingSchema, lineKey, localLine, outroKey, sceneLines, speakerVoice, voiceDir, type Film, type Lang, type Timing } from "../src/two-d/film/schema";
 import { SR, splitAligned, splitByWeight, trim, type Pcm } from "./audio-split";
 import { makeTilawat } from "./tilawat";
 
@@ -212,8 +212,8 @@ film.scenes.forEach((sc) =>
 // or in a narrator call of their own ("separate": films voiced before endings existed)
 const SEPARATE_ENDINGS = film.voice.endingsCall === "separate";
 const endingEntries: Entry[] = film.endings
-  ? PLATFORMS.map((p) => {
-      const l = localLine(film.endings![p], lang);
+  ? endingPlatforms(film).map((p) => {
+      const l = localLine(film.endings![p]!, lang);
       return { key: outroKey(p), speaker: "narrator", text: l.voiceText.trim(), style: l.style, ending: true };
     })
   : [];

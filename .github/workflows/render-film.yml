@@ -182,11 +182,11 @@ jobs:
         run: |
           if [ "$L" = ur ]; then ID="film-$FILM"; N="$FILM"; else ID="film-$FILM-$L"; N="$FILM-$L"; fi
           S=$(npx tsx scripts/film-outro.ts "$FILM" "$L" 2>/dev/null | tail -1)
-          [ -n "$S" ] || { echo "no platform endings in film.json"; exit 0; }
+          [ -n "$S" ] || { echo "no separate Instagram/Facebook endings: one video per language"; exit 0; }
           COMPS=$(npx remotion compositions src/index.ts --gl=swangle 2>/dev/null)
           for P in ig fb; do
             TOT=$(echo "$COMPS" | awk -v id="$ID-$P" '$1 == id { print $4 }')
-            [ -n "$TOT" ] || { echo "::warning::composition $ID-$P not found"; continue; }
+            [ -n "$TOT" ] || { echo "no own $P ending: the main video is used for it"; continue; }
             # render only the ending, then join it to the main picture cut at the same frame
             npx remotion render src/index.ts "$ID-$P" "parts/tail-$P.mkv" --frames=$S-$((TOT - 1)) --codec=h264-mkv --audio-codec=pcm-16 --crf=18 --gl=swangle --timeout=900000
             SEC=$(awk -v s="$S" 'BEGIN { printf "%.4f", s / 30 }')

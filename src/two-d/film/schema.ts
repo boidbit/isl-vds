@@ -144,9 +144,10 @@ export const FilmSchema = z.object({
     })
     .default({}),
   assets: z.array(z.string()).default([]),
-  /** Story-specific call to action per platform, spoken by the narrator after the last scene (~2-2.5 s): YouTube =
-   * subscribe, Instagram = send to a friend, Facebook = share with family: ONE ask, no "follow" in the voice (2026-12-15). Each platform video differs only here. */
-  endings: z.object({ youtube: LineSchema, instagram: LineSchema, facebook: LineSchema }).optional(),
+  /** Closing call to action, spoken by the narrator after the last scene (~2-2.5 s), ONE ask, no "follow" in the voice (2026-12-15).
+   * NEW FILMS (owner, 2026-12-17): only `youtube` is written and it is the ONE ending for every account (a share ask, e.g. "ye kahani kisi
+   * ek ko bhej do"); one mp4 per language. `instagram` / `facebook` stay optional for older films that have their own ending versions. */
+  endings: z.object({ youtube: LineSchema, instagram: LineSchema.optional(), facebook: LineSchema.optional() }).optional(),
   /** Title / description / hashtags per channel: ur/en = YouTube; instagram/facebook = those accounts (5 hashtags each). */
   publish: z
     .object({
@@ -242,3 +243,7 @@ export const TimingSchema = z.object({
   ),
 });
 export type Timing = z.infer<typeof TimingSchema>;
+
+/** Platforms that get their own video: always YouTube (the main one), plus Instagram / Facebook only when the film has its own ending for them. */
+export const endingPlatforms = (film: { endings?: { instagram?: unknown; facebook?: unknown } }): Platform[] =>
+  film.endings ? PLATFORMS.filter((p) => p === "youtube" || !!(film.endings as Record<string, unknown>)[p]) : ["youtube"];

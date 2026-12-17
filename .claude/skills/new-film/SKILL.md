@@ -141,15 +141,16 @@ ending** (no outcome, no moral answer) in title or description: open a loop the 
 - Never call the series "sachchi kahani": some films will add fictional parts. If a film adds fiction to a Hadith
   story, say so in the description ("kahani mein kuch hisse tasawwur par mabni hain") and keep the Hadith part exact.
 
-## 3b2. Platform endings + 6 accounts (owner, 2026-12-07)
-The owner posts on 6 accounts: YouTube, Instagram, Facebook × Urdu, English. Only the LAST part differs per platform;
-the render job re-renders only that tail (`film-<id>[-en]-ig|-fb`), never the whole film.
-- `film.json` → `endings: {youtube, instagram, facebook}`: each one narrator line (`text`, `voiceText`, `en.text`,
-  `style`), **~2-2.5 s and ONE ask only (owner, 2026-12-15: no "follow karein" in the voice)**, written for THIS story,
-  never a fixed slogan: YouTube = why subscribe ("aisi kahaniyan aati rahengi"); Instagram = send it to a friend who has
-  the story's problem ("Jo dost dua qubool na hone se pareshan hai… use ye reel bhejiye"); Facebook = share with family.
-  The follow ask goes into the caption / bio. Old films keep their endings (no re-voice). The on-screen CTA badge in
-  `FilmPlayer.tsx` is unchanged.
+## 3b2. ONE ending, 2 videos, 6 accounts (owner, 2026-12-17, replaces the 3 platform endings of 2026-12-07)
+The owner still posts on 6 accounts (YouTube, Instagram, Facebook × Urdu, English) and the page keeps the 6 ticks, but a film now
+renders only TWO videos: `film-<id>` (ur) and `film-<id>-en`. Same mp4 on every account; only caption + hashtags differ per account
+(`publish.ur|en` = YouTube, `publish.instagram|facebook.ur|en`, 5 hashtags each, still written for every film). Reason: no proof
+that 3 different endings help (follows 0.07% -> 0.13%, tiny + confounded) and 6 mp4 = 6 downloads/uploads for the owner.
+- `film.json` -> `endings: { youtube: {...} }` only: the ONE ending for every account, ~2-2.5 s, ONE ask, a SHARE ask written for
+  THIS story ("Jo dost ... use ye kahani bhej do"). No "follow/subscribe" in the voice; the follow ask goes into the caption / bio.
+  `instagram` / `facebook` endings stay optional and only exist on older films (they keep their `-ig|-fb` mp4s, no re-voice).
+- Render makes no `-ig|-fb` files when those endings are absent; `scripts/film-meta.ts` points the IG/FB buttons of the page at the
+  main mp4 with the account's own caption, so the ticks and captions work as before.
 - Voice in the SAME Gemini call (`voice.endingsCall: "same"`, default), so a language still costs one request.
   "separate" only when adding endings to an already voiced film.
 - The last story scene ends on the story's own end line; the endings come after it (scene `outro`, player adds the

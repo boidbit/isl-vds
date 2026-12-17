@@ -48,7 +48,7 @@ for (const id of ids) {
     if (film.voice.enabled) film.scenes.forEach((s) => sceneLines(s).length === 0 && warnings.push(`Scene "${s.id}" has no spoken lines`));
     // platform endings + per-account captions (owner, 2026-12-07)
     if (film.endings && film.languages.includes("en"))
-      Object.entries(film.endings).forEach(([p, l]) => !l.en?.text && errors.push(`Ending "${p}": English text missing`));
+      Object.entries(film.endings).forEach(([p, l]) => l && !l.en?.text && errors.push(`Ending "${p}": English text missing`));
     if (film.endings)
       for (const p of ["instagram", "facebook"] as const)
         for (const l of film.languages) {

@@ -85,7 +85,7 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
   });
   // platform ending: one narrator line after the last scene; the picture continues the last scene (nominal 1:1)
   if (film.endings) {
-    const l = localLine(film.endings[platform], lang);
+    const l = localLine(film.endings[platform] ?? film.endings.youtube, lang);
     const v = film.voice.enabled ? timing?.lines[outroKey(platform)] : undefined;
     const t0 = Math.round(LEAD_SECONDS * fps);
     const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
