@@ -146,6 +146,11 @@ reference for a Hadith), built from the film's own frames, ur + en. Recipe, chec
 `<id>[-en]-thumb.jpg` in release `film-<id>` (workflow `covers.yml` films=all, or `render-film.yml`); the page's Thumbnail button serves it
 (`build-site.mjs` prefers jpg over the old 3 MB png). Every NEW film gets its `cover` block (51 films done 2026-12-17; `ameer-se-aage-kaun` still to do). Skill `new-film` 3c3.
 
+## Competitor reels (owner, 2026-12-17: "itni mehnat kar rahe hain, ye bhi yaad rakho")
+`films/COMPETITOR-REELS.md`: deeni_toon.s dua reels (233K likes / 169K shares / 124K saves on the exam-interview dua). Pattern = utility dua, not a story:
+pain or coming day → one short dua with its source → save + send to someone. Learn the pattern, never copy script or look, keep our honesty rules
+(real source + grade, no claims about Allah's intent, no "aameen" bait). A "dua reel" is allowed as an experiment pick in story-craft step 0.
+
 ## Reading a reel (owner, 2026-12-15)
 Judge every reel by **skip % and share % (shares / views)**, read at ~3 h and again at 24 h from the owner's insights
 screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% of the views). Each row in
