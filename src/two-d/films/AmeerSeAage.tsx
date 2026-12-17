@@ -298,7 +298,7 @@ const planAt = (f: number): Plan => {
     });
   // ---------------------------------------------------------------- s6: the question
   return faceBg(f, [MX + 0.6, 1.0, MDN.HALL_Z + 1.5], [MX - 2.8, 1.25, MDN.HALL_Z - 2], {
-    face: { who: "mazdoor", a: K.ASK, b: B("s6-sawal"), s0: 1.6, push: 0.15, y: 1160, light: "r", pose: { hands: "dua", handsUp: lerp(0.6, 0.95, ik(f, K.ASK, K.ASK + 20)), brow: 0.35, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, turn: lerp(0.1, 0, ik(f, K.ASK, K.ASK + 30)) } },
+    face: { who: "mazdoor", a: K.ASK, b: B("s6-sawal"), s0: 1.6, push: 0.15, y: 1160 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "r", pose: { hands: "dua", handsUp: lerp(0.6, 0.95, ik(f, K.ASK, K.ASK + 20)), brow: 0.35, lookX: 0, lookY: 0, mouth: "smile", tilt: 0, turn: lerp(0.1, 0, ik(f, K.ASK, K.ASK + 30)) } },
     tone: TONE.warm,
   });
 };
