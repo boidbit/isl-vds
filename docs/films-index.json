@@ -1,5 +1,5 @@
 {
- "generated_from": "73 branches + releases",
+ "generated_from": "74 branches + releases",
  "films": [
   {
    "slug": "aabid-ki-kasam",
@@ -1488,7 +1488,10 @@
    "branches": [
     "claude/youthful-clarke-gy25gv"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-17",
+    "assets": 10
+   }
   },
   {
    "slug": "khauf-ki-wasiyat",
