@@ -13,7 +13,7 @@ AskUserQuestion, recommend one for this story with a reason). Short = story ~44-
 Longer = more scenes and the same rules; the ending part still ~4 s. Never squeeze a story into 50 s by a faster voice
 or cut heart lines (owner, 2026-12-07): recommend the longer format when the story needs it.
 
-**Style (owner, 2026-12-04, + Gol-Sir Toon 2026-12-08): ask "Ink, Blender ya Gol-Sir Toon?" once per new film** (CLAUDE.md
+**Style (owner, 2026-12-04, + Gol-Sir Toon 2026-12-08, + Hybrid 3D Real 2026-12-17): ask "Ink, Blender, Gol-Sir Toon ya Hybrid 3D Real?" once per new film** (Hybrid 3D Real = skill `hybrid-3d` 9b: three.js world with real photo textures + look-pool cut-outs, first film `aadha-seb-real`; always list it as an option) (CLAUDE.md
 "Styles"). Gol-Sir Toon = skill `golsir-toon` (toon 3D world + round-head 2D people). Ink = skill `ink-style`
 (voice.yml → scenes with the ink kit → its checklist → one contact sheet → render-film). Blender = skill
 `blender-world` + `motion-bar`. Blender order: steps 0-3c here (story, Islamic check, film.json, publish, thumbnail) → voice.yml (voice
