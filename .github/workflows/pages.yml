@@ -25,6 +25,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Make sure ffmpeg is available (old PNG covers to JPEG)
+        run: which ffmpeg || ((sudo apt-get update || true) && sudo apt-get install -y ffmpeg)
       - name: Collect rendered films from releases
         run: |
           mkdir -p _site/videos

@@ -1,6 +1,7 @@
 // Build the videos page: merge every release's meta.json into _site/data.json.
 // Run by .github/workflows/pages.yml after the release files are downloaded into _site/videos/<id>/.
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 const out = process.argv[2] ?? "_site";
@@ -30,7 +31,22 @@ for (const id of readdirSync(dir)) {
     const tp = v.thumb ? v.thumb.replace(/\.jpg$/, ".png") : null;
     const tf = [tj, tp].find((x) => x && existsSync(join(dir, id, x)));
     if (tf && tf === tj && tp && existsSync(join(dir, id, tp))) rmSync(join(dir, id, tp)); // keep the site small
-    v.thumb = tf ? `videos/${id}/${tf}` : null;
+    let tfin = tf;
+    if (tf && tf.endsWith(".png")) {
+      // a 3 MB PNG cover of an old film: squeeze it to a JPEG <= 300 KB at build time (ffmpeg, quality loop)
+      const src = join(dir, id, tf);
+      const dst = src.replace(/\.png$/, ".jpg");
+      for (let q = 2; q <= 28; q++) {
+        const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", "-i", src, "-q:v", String(q), "-pix_fmt", "yuvj420p", dst]);
+        if (r.status !== 0 || !existsSync(dst)) break;
+        if (statSync(dst).size <= 300000) {
+          rmSync(src);
+          tfin = tf.replace(/\.png$/, ".jpg");
+          break;
+        }
+      }
+    }
+    v.thumb = tfin ? `videos/${id}/${tfin}` : null;
     v.full = `https://github.com/${repo}/releases/download/film-${id}/${v.full}`;
     for (const [p, pv] of Object.entries(v.platforms ?? {})) {
       pv.preview = existsSync(join(dir, id, pv.preview)) ? `videos/${id}/${pv.preview}` : null;
