@@ -401,7 +401,7 @@ const planAt = (f: number): Plan => {
   if (f < L8)
     return faceBg(f, [FX + 1.6, 1.5, 3.4], [FX - 5, 3.4, -16], {
       range: 14,
-      face: { who: "kisan", a: L7 + 70, b: L8, s0: 1.7, push: 0.2, y: 1450, light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, brow: 0.55, lookX: 0.1, lookY: 0.1, mouth: "smile", tilt: 3, turn: 0.1 } },
+      face: { who: "kisan", a: L7 + 70, b: L8, s0: 1.7, push: 0.2, y: 1450, light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, holdW: 50, brow: 0.55, lookX: 0.1, lookY: 0.1, mouth: "smile", tilt: 3, turn: 0.1 } },
       tone: TONE.warm,
     });
   // ---------------------------------------------------------------- s3: the masjid of Madinah, the listeners
@@ -438,7 +438,7 @@ const planAt = (f: number): Plan => {
   // ---------------------------------------------------------------- s4: the question: back on the farm, the farmer smiling with an ear of wheat
   return faceBg(f, [FX + 1.8, 1.5, 3.2], [FX - 5, 3.2, -16], {
     range: 14,
-    face: { who: "kisan", a: L11, b: B("s4-sawal"), s0: 1.65, push: 0.15, y: 1160 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, brow: 0.5, lookX: 0, lookY: 0, mouth: "smile", tilt: 2, turn: 0.05 } },
+    face: { who: "kisan", a: L11, b: B("s4-sawal"), s0: 1.65, push: 0.15, y: 1160 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "l", held: "ear", pose: { hands: "hold", handsUp: 0.95, holdW: 50, brow: 0.5, lookX: 0, lookY: 0, mouth: "smile", tilt: 2, turn: 0.05 } },
     tone: TONE.warm,
   });
 };
