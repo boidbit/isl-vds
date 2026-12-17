@@ -107,7 +107,10 @@
    "branches": [
     "claude/youthful-clarke-gy25gv"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-17",
+    "assets": 10
+   }
   },
   {
    "slug": "baadal-aur-baagh-ka-raaz",
@@ -576,6 +579,20 @@
     "date": "2026-11-30",
     "assets": 11
    }
+  },
+  {
+   "slug": "ek-alhamdulillah-ki-maafi",
+   "title": "Ek Alhamdulillah ki Maafi (toon set)",
+   "first_line": "Ek Alhamdulillah ki Maafi (Sari Saqati), v1, 2026-12-17",
+   "refs": [
+    "Sari as-Saqati's own report (al-Khatib al-Baghdadi, Tarikh Baghdad, biography of Sari as-Saqati; Ibn al-Jawzi, Sifat al-Safwa): a fire broke out in the Karkh market of Baghdad, he was told his shop was spared and said 'Alhamdulillah', then regretted that he had wished good for himself above the Muslims, and asked Allah's forgiveness for that one Alhamdulillah for thirty years. A report about a later wali, not a Hadith.",
+    "Bukhari 13",
+    "Muslim 45"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [],
+   "release": null
   },
   {
    "slug": "ek-daana-zyada",

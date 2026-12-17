@@ -1,0 +1,240 @@
+{
+  "id": "ek-alhamdulillah-ki-maafi",
+  "title": "Ek Alhamdulillah ki Maafi (toon set)",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sari as-Saqati's own report (al-Khatib al-Baghdadi, Tarikh Baghdad, biography of Sari as-Saqati; Ibn al-Jawzi, Sifat al-Safwa): a fire broke out in the Karkh market of Baghdad, he was told his shop was spared and said 'Alhamdulillah', then regretted that he had wished good for himself above the Muslims, and asked Allah's forgiveness for that one Alhamdulillah for thirty years. A report about a later wali, not a Hadith.",
+      "Bukhari 13",
+      "Muslim 45"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic: urgent and breathless in the burning bazaar at the start, a glad shout quoted, then the gladness draining into a slow heavy silence as he turns and sees the ashes, quiet wonder for the thirty years, a curious simple question, and warm, soft and slow for the Prophet's words at the end. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "sari": {
+        "voice": "Iapetus",
+        "style": "Hindi-Urdu speaking a gentle Baghdad merchant: first a quick, relieved, breathless Alhamdulillah; later, thirty years older, slow, soft and humble, ashamed of himself, a little catch in the voice, never preachy or angry. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.05
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Sawab ke liye share karo.",
+      "voiceText": "सवाब के लिए शेयर करो।",
+      "en": {
+        "text": "Share it for the reward."
+      },
+      "style": "warm, personal"
+    },
+    "instagram": {
+      "speaker": "narrator",
+      "text": "Sawab ke liye share karo.",
+      "voiceText": "सवाब के लिए शेयर करो।",
+      "en": {
+        "text": "Share it for the reward."
+      },
+      "style": "warm, personal"
+    },
+    "facebook": {
+      "speaker": "narrator",
+      "text": "Sawab ke liye share karo.",
+      "voiceText": "सवाब के लिए शेयर करो।",
+      "en": {
+        "text": "Share it for the reward."
+      },
+      "style": "warm, personal"
+    }
+  },
+  "scenes": [
+    {
+      "id": "aag",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Baghdad ke bazaar mein aag lagi… Sari Saqati ki dukaan bhi wahin thi.",
+          "voiceText": "बग़दाद के बाज़ार में आग लगी… सरी सक़ती की दुकान भी वहीं थी।",
+          "en": {
+            "text": "Fire broke out in the Baghdad bazaar… and Sari Saqati's shop was right there."
+          },
+          "style": "urgent, breathless"
+        }
+      ]
+    },
+    {
+      "id": "khabar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek aadmi chillaya: \"Sari! Aapki dukaan bach gayi!\"",
+          "voiceText": "एक आदमी चिल्लाया: \"सरी! आपकी दुकान बच गई!\"",
+          "en": {
+            "text": "A man shouted: \"Sari! Your shop is safe!\""
+          },
+          "style": "the man quoted: a glad, loud shout"
+        },
+        {
+          "speaker": "sari",
+          "text": "Alhamdulillah!",
+          "voiceText": "अल्हम्दुलिल्लाह!",
+          "en": {
+            "text": "Alhamdulillah!"
+          },
+          "style": "quick, relieved, breathless"
+        }
+      ]
+    },
+    {
+      "id": "mudkar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir unhone mud kar dekha… padosiyon ki dukaanein raakh ho rahi thin.",
+          "voiceText": "फिर उन्होंने मुड़ कर देखा… पड़ोसियों की दुकानें राख हो रही थीं।",
+          "en": {
+            "text": "Then he turned and looked… his neighbours' shops were turning to ash."
+          },
+          "style": "the gladness draining into a slow heavy silence"
+        }
+      ]
+    },
+    {
+      "id": "tees",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tees saal tak woh us ek Alhamdulillah ki maafi maangte rahe.",
+          "voiceText": "तीस साल तक वो उस एक अल्हम्दुलिल्लाह की माफ़ी माँगते रहे।",
+          "en": {
+            "text": "For thirty years, he kept asking forgiveness for that one Alhamdulillah."
+          },
+          "style": "quiet wonder, slow"
+        }
+      ]
+    },
+    {
+      "id": "sawaal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kisi ne poocha: \"Alhamdulillah kehna gunah tha?\"",
+          "voiceText": "किसी ने पूछा: \"अल्हम्दुलिल्लाह कहना गुनाह था?\"",
+          "en": {
+            "text": "Someone asked: \"Was saying Alhamdulillah a sin?\""
+          },
+          "style": "a curious, simple question"
+        },
+        {
+          "speaker": "sari",
+          "text": "Nahi. Gunah ye tha ki bhai jal rahe the… aur mera dil sirf apne liye khush hua.",
+          "voiceText": "नहीं। गुनाह ये था कि भाई जल रहे थे… और मेरा दिल सिर्फ़ अपने लिए ख़ुश हुआ।",
+          "en": {
+            "text": "No. The sin was… my brothers were burning, and my heart was glad only for me."
+          },
+          "style": "old, soft, humble, ashamed, a catch in the voice"
+        }
+      ]
+    },
+    {
+      "id": "hadith",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne farmaya: tum mein koi momin nahi… jab tak bhai ke liye wahi na chaho, jo apne liye chahte ho.",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: तुम में कोई मोमिन नहीं… जब तक भाई के लिए वही न चाहो, जो अपने लिए चाहते हो।",
+          "en": {
+            "text": "The Prophet ﷺ said: none of you truly believes… until he wants for his brother what he wants for himself."
+          },
+          "style": "warm, soft and slow"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Dukaan bach gayi, usne kaha Alhamdulillah… phir 30 saal maafi maangi 😢",
+      "alts": [
+        "Ek Alhamdulillah ki maafi 30 saal tak kyun?",
+        "Bazaar jal raha tha, sirf ek dukaan bachi…"
+      ],
+      "description": "Baghdad ke bazaar mein aag lagi. Sari Saqati ki dukaan bach gayi, unhone kaha Alhamdulillah… aur phir tees saal tak usi ek lafz ki maafi maangte rahe. Kyun?\n\n📖 Hazrat Sari Saqati ka waqia (Tarikh Baghdad, Sifat al-Safwa). Yeh Hadith nahi. Aakhri baat: Sahih Bukhari 13, Sahih Muslim 45.\n🎨 Kahani mein kuch hisse tasawwur par mabni hain.\n\n🤲 Sawab ke liye share karo.",
+      "hashtags": [
+        "#Alhamdulillah",
+        "#Baghdad",
+        "#IslamicStory",
+        "#Rajab",
+        "#Islam",
+        "#Sunnah",
+        "#Bhaichara",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Ek Alhamdulillah ki maafi 🔥",
+        "alts": [],
+        "description": "Dukaan bach gayi, unhone kaha Alhamdulillah… phir tees saal maafi kyun maangi?\n\n🤲 Sawab ke liye share karo.\n➕ Aisi kahaniyon ke liye follow karein.\n\n📖 Sari Saqati ka waqia (Hadith nahi) · Bukhari 13",
+        "hashtags": [
+          "#Alhamdulillah",
+          "#IslamicStory",
+          "#Islam",
+          "#Bhaichara",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Ek Alhamdulillah ki maafi, ghar walon ko zaroor sunayein",
+        "alts": [],
+        "description": "Bazaar jal raha tha, sirf unki dukaan bachi… phir unhone tees saal maafi kyun maangi?\n\n🤲 Sawab ke liye share karo.\n➕ Page follow karein.\n\n📖 Sari Saqati ka waqia (Hadith nahi) · Bukhari 13",
+        "hashtags": [
+          "#Alhamdulillah",
+          "#IslamicStory",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
