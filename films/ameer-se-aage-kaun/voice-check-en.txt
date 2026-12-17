@@ -1,13 +1,13 @@
-OK  s1-bazaar#0           99%  script: The rich were giving away gold… and this labourer's hands were empty.
-                         heard:  The rich were giving away gold, and this laborer's hands were empty. Yet.
-OK  s1-bazaar#1           97%  script: Yet he would get ahead of the rich. How?
-                         heard:  he would get ahead of the rich. How?
+OK  s1-bazaar#0          100%  script: The rich were giving away gold… and this labourer's hands were empty.
+                         heard:  The rich were giving away gold, and this laborer's hands were empty.
+OK  s1-bazaar#1          100%  script: Yet he would get ahead of the rich. How?
+                         heard:  Yet he would get ahead of the rich. How?
 OK  s2-shikayat#0        100%  script: Prayer, the same… only charity, he couldn't give.
                          heard:  Prayer? The same. Only charity. He couldn't give.
-OK  s2-shikayat#1         97%  script: The Prophet, peace be upon him, said: "Shall I teach you something, to catch up with those ahead?"
-                         heard:  The prophet, peace be upon him, said, shall I teach you something to catch up with those ahead? No money.
-OK  s3-ungliyan#0         89%  script: No money, no labour… just fingers.
-                         heard:  No labor, just fingers.
+OK  s2-shikayat#1        100%  script: The Prophet, peace be upon him, said: "Shall I teach you something, to catch up with those ahead?"
+                         heard:  The Prophet, peace be upon him, said, Shall I teach you something to catch up with those ahead?
+OK  s3-ungliyan#0        100%  script: No money, no labour… just fingers.
+                         heard:  No money, no labor, just fingers.
 BAD s3-ungliyan#1         73%  script: After every prayer: SubhanAllah thirty-three, Alhamdulillah thirty-three, Allahu Akbar thirty-three.
                          heard:  After every prayer, Subhanallah 33, Alhamdulillah 33, Allahu Akbar 33.
                          !! missing at end: 'thrtthr'
@@ -17,7 +17,7 @@ OK  s4-twist#0           100%  script: But… the rich heard it too, and did the
 OK  s5-fazl#0            100%  script: The Prophet, peace be upon him, said: "This is Allah's grace, He gives it to whom He wills."
                          heard:  The Prophet, peace be upon him, said, This is Allah's grace. He gives it to whom He wills.
 OK  s6-sawal#0           100%  script: And you… will you count today?
-                         heard:  And you, will you count today?
+                         heard:  And you? Will you count today?
 OK  outro-youtube#0      100%  script: For more stories like this, subscribe.
                          heard:  For more stories like this, subscribe.
 OK  outro-instagram#0    100%  script: Send this to a friend with empty hands.
