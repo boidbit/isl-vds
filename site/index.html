@@ -438,9 +438,9 @@ const pick = (f, a) => {
   const pv = a.p !== "youtube" ? v.platforms?.[a.p] : null;
   return { full: pv?.full || v.full, preview: pv?.preview || v.preview, poster: v.thumb || v.poster, thumb: v.thumb, publish: (a.p === "youtube" ? v.publish : pv?.publish) || null, own: a.p === "youtube" || !!pv, fallback: v.publish };
 };
-/** Instagram / Facebook buttons exist only for films rendered with that platform's own ending (2026-12-07 onwards);
- * every older film has the YouTube buttons only. */
-const inAcc = (f, a) => a.p === "youtube" || !!f.videos?.[a.l]?.platforms?.[a.p];
+/** All 6 account buttons (YT / IG / FB x ur / en) show on every film that has a video in that language (owner, 2026-12-17: "sab dikha do,
+ * track aasani se ho"). A film without its own IG/FB version uses the main video + the YouTube text as caption (see `pick`). */
+const inAcc = (f, a) => !!f.videos?.[a.l];
 const shown = (f) => ACCOUNTS.filter((a) => inAcc(f, a));          // buttons on the card
 const live = (f) => shown(f).filter((a) => f.videos?.[a.l]);       // accounts with a video to post now
 const selOf = (f) => {
