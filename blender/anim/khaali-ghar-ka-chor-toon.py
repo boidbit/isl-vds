@@ -48,7 +48,7 @@ OUT = arg("--out", "out/khaali-ghar-toon")
 W = arg("--w", 240)
 TW = arg("--thumbw", 1080)
 SAMPLES = arg("--samples", 24)
-EXPO = arg("--expo", 0.0)
+EXPO = arg("--expo", 1.1)
 CHEAP = arg("--cheap", 0)
 SPEC = arg("--frames", "1-%d" % FRAMES)
 if SPEC.startswith("L:"):
@@ -374,15 +374,15 @@ M = {
     "yardwall": band_mat(mat_img("yardwall", plaster(dark="#9a7c58", light="#e0c49a", seed=3, cracks=16), scale=(0.7, 0.7, 0.7), rough=0.92, bump=0.4), 0.45),
     "earth": mat_img("earth", earth(), scale=(0.35, 0.35, 0.35), rough=0.97, bump=0.5),
     "floor": mat_img("floor", earth(dark="#6a543c", light="#a08464", seed=8), scale=(0.5, 0.5, 0.5), rough=0.95, bump=0.35),
-    "mat": mat_img("mat", weave(), scale=(0.7, 0.7, 0.7), rough=0.75, bump=0.5, sheen=0.3),
-    "mats": mat_img("mats", weave(c1="#e0bc78", c2="#b08848", seed=13), scale=(0.6, 0.6, 0.6), rough=0.75, bump=0.5, sheen=0.3),
+    "mat": mat_img("mat", weave(), scale=(1.7, 1.7, 1.7), rough=0.75, bump=0.5, sheen=0.3),
+    "mats": mat_img("mats", weave(c1="#e0bc78", c2="#b08848", seed=13), scale=(1.5, 1.5, 1.5), rough=0.75, bump=0.5, sheen=0.3),
     "thatch": mat_img("thatch", thatch(), scale=(1.2, 1.2, 1.2), rough=0.9, bump=0.6),
     "trunk": mat_img("trunk", trunk(), scale=(1.5, 1.5, 0.6), rough=0.9, bump=0.8),
     "beam": mat_img("beam", trunk(seed=19), scale=(2.4, 2.4, 2.4), rough=0.9, bump=0.6),
     "sack": mat_img("sack", burlap(), scale=(1.4, 1.4, 1.4), rough=1.0, bump=0.4, sheen=0.5),
     "shawl": mat_img("shawl", cloth_border(base="#3e5a50", seed=21), coord="Generated", proj="FLAT", rough=0.9, bump=0.1, sheen=0.6),
     "cloth": mat_img("cloth", cloth_border(), coord="Generated", proj="FLAT", rough=0.9, bump=0.1, sheen=0.5),
-    "bricks": mat_img("bricks", bricks(), scale=(0.45, 0.45, 0.45), rough=0.93, bump=0.45),
+    "bricks": mat_img("bricks", bricks(), scale=(0.8, 0.8, 0.8), rough=0.93, bump=0.45),
     "carved": mat_img("carved", carved_band(), scale=(2.2, 2.2, 2.2), rough=0.8, bump=0.9),
     "matka": clay_mat("matka", "#a25a32", band="#e8d0a0", band_z=(0.42, 0.5)),
     "clay": clay_mat("clay", "#9a5a38"),
@@ -390,7 +390,8 @@ M = {
     "soot": mat_simple("soot", "#1a120c", rough=0.95),
     "wood": mat_simple("wood", "#4a3220", rough=0.8),
     "rope": mat_simple("rope", "#8a6a3a", rough=1.0),
-    "niche": mat_simple("niche", "#1e1810", rough=1.0),
+    "niche": mat_simple("niche", "#4a3a28", rough=1.0),
+    "mihrab": mat_img("mihrab", plaster(dark="#8a7050", light="#c8b08a", seed=40, cracks=4), scale=(0.8, 0.8, 0.8), rough=0.9, bump=0.3),
     "stone": clay_mat("stone", "#8e8270", rough=0.9),
     "water": mat_simple("water", "#0a1e1c", rough=0.04, coat=0.0),
     "frond": mat_simple("frond", "#2f6a3a", rough=0.6, sheen=0.4),
@@ -675,7 +676,7 @@ box3("cloth", (MALIK[0], 0.03, MALIK[2] - 0.15), (0.72, 0.012, 1.0), M["cloth"],
 box3("y_front", (0, YWH / 2, YWZ + 0.2), (8.8, YWH, 0.4), M["yardwall"], bevel=0.06, wob=0.04, cuts=10)
 box3("y_left", (-4.4, YWH / 2, 2.3), (0.4, YWH, 5.2), M["yardwall"], bevel=0.06, wob=0.04, cuts=8)
 box3("y_right", (4.4, YWH / 2, 2.3), (0.4, YWH, 5.2), M["yardwall"], bevel=0.06, wob=0.04, cuts=8)
-box3("y_cap", (0, YWH + 0.05, YWZ + 0.2), (8.9, 0.1, 0.5), M["beam"], bevel=0.02)
+box3("y_cap", (0, YWH + 0.05, YWZ + 0.2), (8.9, 0.1, 0.5), M["yardwall"], bevel=0.04, wob=0.02, cuts=6)
 for i, (x, z, h) in enumerate(((1.6, 4.25, 0.32), (2.2, 4.3, 0.22), (1.1, 4.32, 0.18), (2.6, 4.1, 0.12))):
     box3("rubble%d" % i, (x, h / 2, z), (0.5, h, 0.4), M["stone"], bevel=0.06, roty=0.4 * i, wob=0.03, cuts=2)
 # tandoor oven: clay cone, sooty mouth, a few dead sticks
@@ -708,15 +709,32 @@ for i in range(8):  # roofs beyond the front wall (seen from the wall-top shots)
 # the moon (milk white) far behind the front wall
 bm = bmesh.new()
 bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=9)
-moon = new_obj("moon", bm, [mat_simple("moonM", "#f6fff4", emit="#f2fff0", es=30.0)], smooth=True, sub=0)
+moonM = bpy.data.materials.new("moonM")
+moonM.use_nodes = True
+_n = moonM.node_tree
+_n.nodes.remove(_n.nodes["Principled BSDF"])
+_em = _n.nodes.new("ShaderNodeEmission")
+_nz = _n.nodes.new("ShaderNodeTexNoise")
+_nz.inputs["Scale"].default_value = 0.35
+_nz.inputs["Detail"].default_value = 4.0
+_rp = _n.nodes.new("ShaderNodeValToRGB")
+_rp.color_ramp.elements[0].position = 0.42
+_rp.color_ramp.elements[0].color = hexc("#b8c8bc")
+_rp.color_ramp.elements[1].position = 0.6
+_rp.color_ramp.elements[1].color = hexc("#fbfff6")
+_n.links.new(_nz.outputs["Fac"], _rp.inputs[0])
+_n.links.new(_rp.outputs[0], _em.inputs["Color"])
+_em.inputs["Strength"].default_value = 6.0
+_n.links.new(_em.outputs[0], _n.nodes["Material Output"].inputs["Surface"])
+moon = new_obj("moon", bm, [moonM], smooth=True, sub=0)
 moon.location = V(*MOON)
 hide_from_shadows(moon)
 moon.visible_diffuse = False
 put(moon)
 # dust in the moon shaft
 MOTES = []
-mm = mat_simple("mote", "#eafff2", emit="#eafff2", es=8.0)
-for k in range(70):
+mm = mat_simple("mote", "#eafff2", emit="#eafff2", es=2.5)
+for k in range(28):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.006)
     o = new_obj("mote", bm, [mm], smooth=True, sub=0)
@@ -748,10 +766,12 @@ def light(name, kind, loc, target, energy, color, size=0.5, spot=None, blend=0.3
 
 moon_dir = (V(0, 0, 0) - V(*MOON)).normalized()
 G_SUN = light("moonlight", "SUN", V(0, 10, 0), V(0, 10, 0) + moon_dir, 1.0, (0.86, 0.96, 0.9), size=1.0)
-G_SHAFT = light("shaft", "SPOT", V(HX + 0.45, roofY + 1.3, HZ - 0.6), V(*MAT), 900, (0.88, 1.0, 0.94), size=0.12, spot=24, blend=0.25)
+G_SHAFT = light("shaft", "SPOT", V(HX + 0.45, roofY + 1.3, HZ - 0.6), V(*MAT), 2200, (0.88, 1.0, 0.94), size=0.12, spot=24, blend=0.25)
 G_DOOR = light("doorspill", "AREA", V(0, 1.4, 1.2), V(0, 0.4, -1.5), 30, (0.66, 0.86, 0.8), size=1.0)
-G_FILL = light("roomfill", "AREA", V(1.6, 2.3, -1.0), V(0.5, 0, -2.6), 9, (0.55, 0.75, 0.72), size=2.5)
-G_RIM = light("yardrim", "AREA", V(0, 4.0, 9.0), V(0, 1.2, 2.0), 60, (0.7, 0.9, 0.84), size=4.0)
+G_FILL = light("roomfill", "AREA", V(1.6, 2.3, -1.0), V(0.5, 0, -2.6), 45, (0.55, 0.75, 0.72), size=2.5)
+G_RIM = light("yardrim", "AREA", V(0, 4.0, 9.0), V(0, 1.2, 2.0), 260, (0.7, 0.9, 0.84), size=4.0)
+G_YARD = light("yardsky", "AREA", V(0, 7.0, 2.0), V(0, 0, 2.0), 900, (0.6, 0.78, 0.9), size=9.0)
+G_INNER = light("wallbounce", "AREA", V(0, 0.6, 3.6), V(0, 1.6, 6.0), 160, (0.62, 0.8, 0.82), size=6.0)
 
 
 def volume_box(name, p, s, density, color, aniso=0.4):
@@ -772,7 +792,7 @@ def volume_box(name, p, s, density, color, aniso=0.4):
 
 
 if not CHEAP:
-    G_HAZE, G_HAZE_N = volume_box("room_haze", (0, H / 2, (ZB + ZF) / 2), (X1 - X0 - 0.05, H - 0.05, ZF - ZB - 0.05), 0.05, "#f2fff6", 0.55)
+    G_HAZE, G_HAZE_N = volume_box("room_haze", (0, H / 2, (ZB + ZF) / 2), (X1 - X0 - 0.05, H - 0.05, ZF - ZB - 0.05), 0.03, "#f2fff6", 0.55)
     volume_box("yard_haze", (0, 2.5, 2.3), (8.6, 5.0, 4.5), 0.006, "#dff2ea", 0.3)
 
 # ================================================================== MASJID (old Basra mosque at pearl Fajr)
@@ -786,8 +806,8 @@ box3("m_floor", (0, 0.01, -4.0), (2 * MX, 0.02, 8.2), M["floor"], bevel=0)
 for r in range(5):
     box3("m_mat%d" % r, (0, 0.03, -1 - r * 1.4), (2 * MX - 0.4, 0.016, 1.2), M["mats"], bevel=0.004)
 box3("m_qibla", (0, MH / 2, QZ - 0.2), (2 * MX + 0.8, MH, 0.4), M["bricks"], bevel=0.04, wob=0.02, cuts=6)
-box3("m_mihrab", (0, 1.15, QZ + 0.03), (1.0, 2.3, 0.06), M["niche"], bevel=0)
-cyl3("m_mihrab_arch", (0, 2.3, QZ + 0.03), 0.5, 0.06, M["niche"], axis="z", segs=28)
+box3("m_mihrab", (0, 1.15, QZ + 0.03), (1.0, 2.3, 0.06), M["mihrab"], bevel=0)
+cyl3("m_mihrab_arch", (0, 2.3, QZ + 0.03), 0.5, 0.06, M["mihrab"], axis="z", segs=28)
 for sx in (-1, 1):  # carved plaster frame round the mihrab
     box3("m_band_s", (sx * 0.68, 1.4, QZ + 0.06), (0.26, 2.8, 0.06), M["carved"], bevel=0.01)
 box3("m_band_t", (0, 2.95, QZ + 0.06), (1.62, 0.3, 0.06), M["carved"], bevel=0.01)
@@ -795,7 +815,7 @@ box3("m_left", (-MX - 0.2, MH / 2, -4), (0.4, MH, 8.4), M["mwall"], bevel=0.05, 
 box3("m_right", (MX + 0.2, MH / 2, -4), (0.4, MH, 8.4), M["mwall"], bevel=0.05, wob=0.02, cuts=6)
 for x in COLS_X:
     for z in COLS_Z + (FZ,):
-        cyl3("m_col", (x, MH / 2, z), 0.17, MH, M["trunk"], r2=0.15, segs=14)
+        cyl3("m_col", (x, MH / 2, z), 0.19, MH, M["mwall"], r2=0.16, segs=18, bevel=0.01)
         box3("m_cap", (x, MH - 0.1, z), (0.5, 0.14, 0.5), M["beam"], bevel=0.02)
 for i in range(9):
     cyl3("m_beam%d" % i, (0, MH + 0.02, -0.2 - i * 0.98), 0.09, 2 * MX + 0.8, M["beam"], axis="x", segs=12)
@@ -836,10 +856,10 @@ box3("minaret_top", (6.2, 9.2, 1.2), (1.4, 0.3, 1.4), M["beam"], bevel=0.03)
 box3("minaret_lantern", (6.2, 9.75, 1.2), (0.7, 0.8, 0.7), M["mwall"], bevel=0.05)
 M_SUN = light("dawnsun", "SUN", V(0, 10, 0), V(0, 10, 0) - V(0.45, 0.22, 0.85).normalized() * 1.0 + V(0, 0, 0) * 0, 3.0, (1.0, 0.86, 0.8), size=3.0)
 M_SUN.rotation_euler = (-V(0.45, 0.22, 0.85).normalized()).to_track_quat("-Z", "Y").to_euler()
-M_GAP = [light("gap%d" % i, "SPOT", V(x, MH + 1.5, -2.25), V(x + 0.9, 0, -0.9), 600, (1.0, 0.9, 0.92), size=0.2, spot=16, blend=0.4) for i, x in enumerate((-2.0, 3.0))]
+M_GAP = [light("gap%d" % i, "SPOT", V(x, MH + 1.5, -2.25), V(x + 0.9, 0, -0.9), 1500, (1.0, 0.9, 0.92), size=0.2, spot=16, blend=0.4) for i, x in enumerate((-2.0, 3.0))]
 M_FILL = light("mfill", "AREA", V(0, 2.6, 1.6), V(0, 1, -5), 120, (1.0, 0.92, 0.9), size=6.0)
 if not CHEAP:
-    volume_box("m_haze", (0, MH / 2, -3.9), (2 * MX - 0.1, MH - 0.05, 8.0), 0.012, "#fff0f0", 0.45)
+    volume_box("m_haze", (0, MH / 2, -3.9), (2 * MX - 0.1, MH - 0.05, 8.0), 0.03, "#fff0f0", 0.45)
 
 # ================================================================== shadow proxies at the puppet spots
 CUR[0] = "proxy"
@@ -911,7 +931,7 @@ def mixc(a, b, k):
     return [a[i] * (1 - k) + b[i] * k for i in range(3)] + [1.0]
 
 
-NIGHT = (hexc("#1f3a33"), hexc("#0c2420"), hexc("#030d0c"))
+NIGHT = (hexc("#3a6a74"), hexc("#16405a"), hexc("#06142a"))
 PREDAWN = (hexc("#a88aa0"), hexc("#5a5880"), hexc("#1c2448"))
 FAJR = (hexc("#f2dcd2"), hexc("#b4a8c4"), hexc("#4a5a8a"))
 
@@ -964,13 +984,13 @@ def apply(st, w):
         dawn = st["dawn"]
         moonk = 1 - dawn * 0.6
         lo, mi, tp = (mixc(NIGHT[i], PREDAWN[i], dawn) for i in range(3))
-        set_sky(lo, mi, tp, 0.9 + dawn * 1.2, 2.0 * (1 - dawn) + 0.2)
+        set_sky(lo, mi, tp, 1.2 + dawn * 1.2, 1.6 * (1 - dawn) + 0.2)
         cloud = 0.85 + 0.15 * math.sin(t * 0.35)
         G_SUN.data.energy = 0.7 * moonk + 0.5 * dawn
         G_SUN.data.color = mixc((0.86, 0.96, 0.9), (0.84, 0.8, 0.95), dawn)[:3]
-        G_SHAFT.data.energy = 900 * cloud * (0.55 + moonk * 0.45)
+        G_SHAFT.data.energy = 2200 * cloud * (0.55 + moonk * 0.45)
         G_SHAFT.data.color = mixc((0.88, 1.0, 0.94), (0.86, 0.78, 1.0), dawn)[:3]
-        G_DOOR.data.energy = 30 + dawn * 70
+        G_DOOR.data.energy = 60 + dawn * 120
         G_DOOR.data.color = mixc((0.66, 0.86, 0.8), (0.8, 0.74, 0.94), dawn)[:3]
         moon.hide_render = dawn > 0.95
         # the curtain sways; the mat corner; the lid; the ripple; palms; dust in the shaft
@@ -992,14 +1012,14 @@ def apply(st, w):
         a1 = V(*MAT)
         for o, u, vv, sp, ph in MOTES:
             p = a0.lerp(a1, (u + t * 0.01 * sp) % 1)
-            o.location = p + Vector((0.35 * math.sin(ph + t * 0.3 * sp), 0.35 * math.cos(ph * 1.3 + t * 0.21), 0.1 * math.sin(t * 0.5 + ph)))
+            o.location = p + Vector((0.14 * math.sin(ph + t * 0.3 * sp), 0.14 * math.cos(ph * 1.3 + t * 0.21), 0.06 * math.sin(t * 0.5 + ph)))
     else:
         L = 0.55 + st["light"] * 0.45
         lo, mi, tp = (mixc(PREDAWN[i], FAJR[i], L) for i in range(3))
         set_sky(lo, mi, tp, 1.4 + st["light"] * 1.0, 0.0)
         M_SUN.data.energy = 1.5 + st["light"] * 2.5
         for gp in M_GAP:
-            gp.data.energy = 350 + st["light"] * 500
+            gp.data.energy = 900 + st["light"] * 1500
         lev = 1 - st["light"] * 0.5
         for lt, fl, i in LAMPS:
             f = lev * (1 + math.sin(t * 11 + i) * 0.06 + math.sin(t * 23 + i * 2) * 0.04)
@@ -1054,7 +1074,7 @@ rl = nt.nodes.new("CompositorNodeRLayers")
 gl = nt.nodes.new("CompositorNodeGlare")
 gl.glare_type = "FOG_GLOW"
 gl.quality = "HIGH"
-gl.threshold = 0.8
+gl.threshold = 1.5
 gl.size = 7
 gl.mix = -0.6
 cb_ = nt.nodes.new("CompositorNodeColorBalance")
