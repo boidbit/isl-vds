@@ -24,8 +24,15 @@ Reading (observations only): (1) share 0.89% is far below the hits (3.5-5.7%) an
 no flat middle either, so neither engine (shares, watch time) ran. (2) The ask used: "Us dost ko bhejiye jo sochta hai, der ho gayi." (it names a
 friend who feels he sinned and is late). Owner's hypothesis, n = small and NOT a rule: sending that line means telling a friend "tu gunahgaar hai",
 so people do not send. Cross-check from `film.json` endings: nearly all 32 IG endings use the same template "Jo dost <X> hai, use ye bhejiye"; the two
-hits' asks name a feeling or a situation of the friend ("Mayoos dost" 402K, "dua qubool na hone se pareshan" 87K), not a fault; one-off look at 2 hits.
-(3) Not checked: the second retention drop (~10-20 s) falls where the film has the tilawat card + first Fuzail line; frame-by-frame look not done.
+hits' asks name a feeling or a situation of the friend ("Mayoos dost" 402K, "dua qubool na hone se pareshan" 87K), not a fault. Cross-check against
+every reel with a known share rate (17 Dec): feeling-named asks 5.7% / 3.5% / 0.75% (ek-dubki "dukhi dost"); fault-named asks 2.0% (hafte-ki-machhliyan
+"loophole dhoondhta hai") / 0.89% (this reel) / 0.43% (raste-ka-kaagaz "bhatke") / 0.4% (mahal-ki-chhat "Allah ko bhool gaya"). Leans the owner's way
+(fault-named median ~0.7%, none above 2%) but is NOT clean: ek-dubki breaks it on the feeling side, and "Imam der se aaye" got 5.0% with no send ask at
+all. n is 7 reels; a hint to look at again with more reels, not a finding.
+(3) Checked 17 Dec from the voice clips (not frame by frame): Urdu line 1 = 6.69 s, line 2 = 1.99 s, then the tilawat clip (a real qari recording of
+57:16, `deewar-2.wav`) runs **9.35 s**, so roughly 9-19 s of the reel is Arabic audio with no story told; that is exactly where retention goes ~40% -> ~30%.
+Same shape as kabhi-khaali (an information block right after the hook cost ~30 points). The IG ask clip is 3.65 s (target ~2-2.5 s). Both are
+observations on ONE reel; the 16 Dec rule (no qari audio, ayat as text card + our narrator's tarjuma) already removes this block for new films.
 (4) Caveats: ONE reel, ~12 h not 24 h, the story is a tauba (outside the 2 hits' pattern), posted-with unknown. Read again at 24 h and ask how it was posted.
 
 ### raste-ka-kaagaz (Bishr al-Hafi), read at ~13 h (16 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-14 h)
