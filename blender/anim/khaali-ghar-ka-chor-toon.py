@@ -48,7 +48,7 @@ OUT = arg("--out", "out/khaali-ghar-toon")
 W = arg("--w", 240)
 TW = arg("--thumbw", 1080)
 SAMPLES = arg("--samples", 24)
-EXPO = arg("--expo", 1.1)
+EXPO = arg("--expo", 0.55)
 CHEAP = arg("--cheap", 0)
 SPEC = arg("--frames", "1-%d" % FRAMES)
 if SPEC.startswith("L:"):
@@ -267,7 +267,7 @@ def bricks(n=512, seed=12):
     img = hx("#c49a6c")[None, None, :] * tint[..., None]
     img[mortar] = hx("#e2cdb0")
     v = fbm(n, seed + 1)
-    pl = v > 0.55  # plaster patches over the bricks
+    pl = v > 0.36  # plaster patches over the bricks
     img[pl] = img[pl] * 0.2 + (hx("#efe2cc")[None, :] * (0.9 + 0.15 * v[pl][:, None])) * 0.8
     hgt = np.where(mortar, 0.0, 0.7) * (~pl) + pl * 0.9
     img *= (0.92 + 0.12 * vnoise(n, 50, seed + 2))[..., None]
@@ -378,7 +378,7 @@ M = {
     "mats": mat_img("mats", weave(c1="#e0bc78", c2="#b08848", seed=13), scale=(1.5, 1.5, 1.5), rough=0.75, bump=0.5, sheen=0.3),
     "thatch": mat_img("thatch", thatch(), scale=(1.2, 1.2, 1.2), rough=0.9, bump=0.6),
     "trunk": mat_img("trunk", trunk(), scale=(1.5, 1.5, 0.6), rough=0.9, bump=0.8),
-    "beam": mat_img("beam", trunk(seed=19), scale=(2.4, 2.4, 2.4), rough=0.9, bump=0.6),
+    "beam": clay_mat("beam", "#6a4a2e", rough=0.8),
     "sack": mat_img("sack", burlap(), scale=(1.4, 1.4, 1.4), rough=1.0, bump=0.4, sheen=0.5),
     "shawl": mat_img("shawl", cloth_border(base="#3e5a50", seed=21), coord="Generated", proj="FLAT", rough=0.9, bump=0.1, sheen=0.6),
     "cloth": mat_img("cloth", cloth_border(), coord="Generated", proj="FLAT", rough=0.9, bump=0.1, sheen=0.5),
@@ -392,7 +392,7 @@ M = {
     "rope": mat_simple("rope", "#8a6a3a", rough=1.0),
     "niche": mat_simple("niche", "#4a3a28", rough=1.0),
     "mihrab": mat_img("mihrab", plaster(dark="#8a7050", light="#c8b08a", seed=40, cracks=4), scale=(0.8, 0.8, 0.8), rough=0.9, bump=0.3),
-    "stone": clay_mat("stone", "#8e8270", rough=0.9),
+    "stone": clay_mat("stone", "#6e6454", rough=0.9),
     "water": mat_simple("water", "#0a1e1c", rough=0.04, coat=0.0),
     "frond": mat_simple("frond", "#2f6a3a", rough=0.6, sheen=0.4),
     "frond2": mat_simple("frond2", "#4a8a3a", rough=0.6, sheen=0.4),
@@ -678,7 +678,7 @@ box3("y_left", (-4.4, YWH / 2, 2.3), (0.4, YWH, 5.2), M["yardwall"], bevel=0.06,
 box3("y_right", (4.4, YWH / 2, 2.3), (0.4, YWH, 5.2), M["yardwall"], bevel=0.06, wob=0.04, cuts=8)
 box3("y_cap", (0, YWH + 0.05, YWZ + 0.2), (8.9, 0.1, 0.5), M["yardwall"], bevel=0.04, wob=0.02, cuts=6)
 for i, (x, z, h) in enumerate(((1.6, 4.25, 0.32), (2.2, 4.3, 0.22), (1.1, 4.32, 0.18), (2.6, 4.1, 0.12))):
-    box3("rubble%d" % i, (x, h / 2, z), (0.5, h, 0.4), M["stone"], bevel=0.06, roty=0.4 * i, wob=0.03, cuts=2)
+    box3("rubble%d" % i, (x, h / 2, z), (0.5, h, 0.4), M["stone"], bevel=0.02, roty=0.4 * i, wob=0.07, cuts=4)
 # tandoor oven: clay cone, sooty mouth, a few dead sticks
 lathe3("oven", [(0.56, 0.0), (0.52, 0.3), (0.4, 0.7), (0.24, 0.86), (0.2, 0.88)], M["clay2"], OVEN, segs=28)
 cyl3("oven_mouth", (OVEN[0], 0.875, OVEN[2]), 0.2, 0.02, M["soot"], segs=24)
@@ -770,8 +770,8 @@ G_SHAFT = light("shaft", "SPOT", V(HX + 0.45, roofY + 1.3, HZ - 0.6), V(*MAT), 2
 G_DOOR = light("doorspill", "AREA", V(0, 1.4, 1.2), V(0, 0.4, -1.5), 30, (0.66, 0.86, 0.8), size=1.0)
 G_FILL = light("roomfill", "AREA", V(1.6, 2.3, -1.0), V(0.5, 0, -2.6), 45, (0.55, 0.75, 0.72), size=2.5)
 G_RIM = light("yardrim", "AREA", V(0, 4.0, 9.0), V(0, 1.2, 2.0), 260, (0.7, 0.9, 0.84), size=4.0)
-G_YARD = light("yardsky", "AREA", V(0, 7.0, 2.0), V(0, 0, 2.0), 900, (0.6, 0.78, 0.9), size=9.0)
-G_INNER = light("wallbounce", "AREA", V(0, 0.6, 3.6), V(0, 1.6, 6.0), 160, (0.62, 0.8, 0.82), size=6.0)
+G_YARD = light("yardsky", "AREA", V(0, 7.0, 2.0), V(0, 0, 2.0), 420, (0.6, 0.78, 0.9), size=9.0)
+G_INNER = light("wallbounce", "AREA", V(0, 0.6, 3.6), V(0, 1.6, 6.0), 110, (0.62, 0.8, 0.82), size=6.0)
 
 
 def volume_box(name, p, s, density, color, aniso=0.4):
@@ -826,8 +826,8 @@ box3("m_roofmud2", (0, MH + 0.26, -0.9), (2 * MX + 0.9, 0.14, 1.7), M["mwall"], 
 LAMPS = []
 for i, x in enumerate((-3.6, 0.0, 3.6)):
     for j, z in enumerate((-3.1, -6.2)):
-        cyl3("lamp_cord", (x, 2.5 + 0.55, z), 0.006, 1.1, M["rope"], segs=4)
-        lathe3("lamp", [(0.03, -0.05), (0.12, 0.0), (0.1, 0.05), (0.06, 0.07)], M["clay2"], (x, 2.47, z), segs=18, sub=0)
+        hide_from_shadows(cyl3("lamp_cord", (x, 2.5 + 0.55, z), 0.006, 1.1, M["rope"], segs=4))
+        hide_from_shadows(lathe3("lamp", [(0.03, -0.05), (0.12, 0.0), (0.1, 0.05), (0.06, 0.07)], M["clay2"], (x, 2.47, z), segs=18, sub=0))
         fl = mat_simple("flame%d" % (i * 2 + j), "#ffc070", emit="#ffb050", es=40.0).copy()
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=8, radius=0.025)
