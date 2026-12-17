@@ -8,5 +8,5 @@
 6. N: Aur aap… aaj raat kis apne ke liye ye padhenge?
 
 End line (on screen): "Dua baap se beton tak." + Sahih al-Bukhari 3371
-Ending (share): "Jis maa ka bachcha bechain hai, use ye dua bhej do."
+Ending (share): "Jise tum sabse zyada chahte ho, use ye dua bhej do."
 Arabic on screen (line 3-4): source text of Bukhari 3371, harakat as in the source (۔ source.md).
