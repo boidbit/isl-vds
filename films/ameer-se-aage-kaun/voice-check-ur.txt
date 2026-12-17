@@ -2,42 +2,30 @@ OK  s1-bazaar#0           96%  script: अमीर सोना बाँट �
                          heard:  अमीर सुना बाट रहे थे और इस मसदूर के हाथ खाली थे।
 OK  s1-bazaar#1           97%  script: फिर भी, ये अमीरों से आगे निकलने वाला था। कैसे?
                          heard:  फिर भी यह अमीरों से आगे निकलने वाला था. कैसे?
-BAD s2-shikayat#0         80%  script: नमाज़ बराबर… बस सदक़ा नहीं।
-                         heard:  नमाज बराबर बस सदका नहीं नवीज सल लाहू
-                         !! extra at end: 'नवजसललह'
-BAD s2-shikayat#1         82%  script: नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "एक चीज़ सिखाऊँ, जिससे आगे वालों को पकड़ लो?"
-                         heard:  तु अलेही वसल्लम ने फरमाया, एक चीज़ सिकाओं, जिस से आगे वालों को पकड़ लो।
-                         !! missing at start: 'नबसललललह'
+OK  s2-shikayat#0        100%  script: नमाज़ बराबर… बस सदक़ा नहीं।
+                         heard:  नमाज बराबर। बस सदका नहीं।
+BAD s2-shikayat#1         92%  script: नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "एक चीज़ सिखाऊँ, जिससे आगे वालों को पकड़ लो?"
+                         heard:  नभीज सललालाहु अलही वसल्लम ने फरमाया, एक चीज़ सिखाउं, जिससे आगे वालों को पकड लो।
+                         !! extra at start: 'नभजस'
+                         !! missing at start: 'नबसल'
 OK  s3-ungliyan#0        100%  script: न पैसा, न मेहनत… सिर्फ़ उँगलियाँ।
                          heard:  ना पैसा ना महनत सिर्फ उंग्लियां
-OK  s3-ungliyan#1         85%  script: हर नमाज़ के बाद: सुब्हानअल्लाह तैंतीस, अल्हम्दुलिल्लाह तैंतीस, अल्लाहु अकबर तैंतीस।
-                         heard:  हर नमाज के बाद सुपान ल्ला तेंटीस अल्हम्दु लिल्ला तेंटीस अल्लाहु अक्बर तेंटीस
-BAD s4-twist#0            68%  script: लेकिन… अमीरों ने भी सुन लिया, और पढ़ने लगे।
-                         heard:  लेकिन अमीरू ने भी सुन लिया और पढ़ने लगे आप सल्लाला हुले वसल्लम ने फर्माया
-                         !! extra at end: 'आपसलललहलवसललमनफरमय'
-BAD s5-fazl#0             53%  script: आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "ये अल्लाह का फ़ज़्ल है, जिसे चाहे दे।"
-                         heard:  ये अला का फ़जल है। जिसे चाहे दे।
-                         !! missing at start: 'आपसललललहअलहवसललमनफरमय'
-                         !! does not match the script (53%)
-OK  s6-sawal#0           100%  script: और आप… आज गिनेंगे?
-                         heard:  और आप आज गिनेंगे?
+OK  s3-ungliyan#1         84%  script: हर नमाज़ के बाद: सुब्हानअल्लाह तैंतीस, अल्हम्दुलिल्लाह तैंतीस, अल्लाहु अकबर तैंतीस।
+                         heard:  हर नमाज के बाद सुभान ल्ला तेंटीस अल्हांदु लिल्ला तेंटीस अल्लाहु अक्बर तेंटीस
+OK  s4-twist#0           100%  script: लेकिन… अमीरों ने भी सुन लिया, और पढ़ने लगे।
+                         heard:  लेकिन अमीरों ने भी सुन लिया और पढ़ने लगे
+OK  s5-fazl#0             90%  script: आप सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "ये अल्लाह का फ़ज़्ल है, जिसे चाहे दे।"
+                         heard:  आपसल अला हुले वसल्लम ने फरमाया, ये अला का फ़जल है, जिसे चाहे दे।
+OK  s6-sawal#0            88%  script: और आप… आज गिनेंगे?
+                         heard:  और आज गिनेंगे?
 OK  outro-youtube#0      100%  script: ऐसी कहानियों के लिए सब्सक्राइब करें।
                          heard:  ऐसी कहानियों के लिए सब्सक्राइब करें।
-OK  outro-instagram#0     85%  script: ग़रीब दोस्त को ये राज़ भेजिए।
-                         heard:  घरीब दोस्त को ये राज भेजिये।
-OK  outro-facebook#0      92%  script: ये राज़ घर वालों को सुनाइए।
-                         heard:  ये राज घर्वालों को सुनाइये।
-!! cut at 16.42s is inside speech
-!! cut at 47.36s is inside speech
-!! cut at 59.838s is inside speech
+OK  outro-instagram#0     77%  script: ग़रीब दोस्त को ये राज़ भेजिए।
+                         heard:  घरीप दोस्त को ये राज भेजिये।
+OK  outro-facebook#0     100%  script: ये राज़ घर वालों को सुनाइए।
+                         heard:  ये राज घर्वालों को सुनाइए।
 
 salawat: script 2x, heard 2x
-RESULT: 8 problem(s):
-  s2-shikayat#0: extra at end: 'नवजसललह'
-  s2-shikayat#1: missing at start: 'नबसललललह'
-  s4-twist#0: extra at end: 'आपसलललहलवसललमनफरमय'
-  s5-fazl#0: missing at start: 'आपसललललहअलहवसललमनफरमय'
-  s5-fazl#0: does not match the script (53%)
-  cut at 16.42s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 47.36s of the raw take is inside speech (half a word goes to the wrong line)
-  cut at 59.838s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: 2 problem(s):
+  s2-shikayat#1: extra at start: 'नभजस'
+  s2-shikayat#1: missing at start: 'नबसल'
