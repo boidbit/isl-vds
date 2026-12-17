@@ -125,7 +125,8 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
-    "claude/fervent-pasteur-i33tx3"
+    "claude/fervent-pasteur-i33tx3",
+    "claude/youthful-clarke-gy25gv"
    ],
    "release": null
   },
