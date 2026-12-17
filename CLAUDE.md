@@ -74,6 +74,13 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
+## TODO: caption fix for ALL films, Instagram + Facebook together (owner, 2026-12-17: "baaki sare caption bhi fix karna, insta aur fb ke ek sath dekhenge")
+NOT started; only noted. When the owner says go, review `publish.instagram|facebook.{ur,en}` of every film in one pass and show him a before/after list first. Findings from `ek-alhamdulillah-ki-maafi`:
+- A waqia / athar (Sari Saqati etc.) must NOT carry a Hadith reference (the caption said "Hadith nahi · Bukhari 13": confusing, viewers will correct it in comments). Name the real source (e.g. Tarikh Baghdad, Sifat al-Safwa); check `source.references` + the on-screen reference of such films too.
+- Facebook caption: hook line, then a QUESTION to the viewer ("Aap hote to kya karte? Comment mein batayein"), not "share karo / follow karein" in the text (the follow ask is unproven; Meta limits "engagement bait" such as forced likes/shares/tags; a plain ask is not proven to be penalised). Short, ~2-4 lines, source line at the end, 5 hashtags.
+- Keep the trend hashtags from `site/trends.json`; skip tags nobody searches (`#SariSaqati`-type).
+- Pending owner OK: new text for `ek-alhamdulillah-ki-maafi` (hook "Bazaar jal raha tha, sirf unki dukaan bachi… phir unhone 30 saal tak maafi kyun maangi? 💔" + question + "Sari Saqati ka mashhoor waqia (Tarikh Baghdad, Sifat al-Safwa). Ye Hadith nahi hai." + `#Alhamdulillah #IslamicStory #Sunnah #Family #Rajab`).
+
 ## Script format: always the same (owner, 2026-12-15: "isi format me script diya karoge jb bhi kaam aage badega")
 Every time a script is shown to the owner (3 picks, first draft, after his edit, after a story-craft rewrite, final
 before the voice, the heard transcript after the voice) it uses ONE format, so he can compare picks and spot changes at
