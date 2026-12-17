@@ -10,8 +10,8 @@ not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-on
 ### daaku-jo-deewar-par-ruk-gaya (Fuzail bin Iyaz), read at ~12-13 h (17 Dec, 07:12 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-13 h)
 **REVIEW ONLY (owner, 2026-12-17): "bas review ke liye rakho, iske basis par change nahi: data kam hai, har reel par kuch alag hoga". No rule, skill or
 script changes from this row.** The owner's own reading: shares are what we lack, and some ask lines ("is dost ko bhejiye jo gunah karta hai") do not get shares.
-Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the khandar campfire frame with the travellers and Fuzail
-from behind). Length on the retention graph **0:41** vs the film's ~49-50 s estimate (script v3), so something was cut or the file was sped up: ask.
+Posted with (owner, 17 Dec): **1.1x speed, nothing cut** (so the first line AND the spoken IG ask "Us dost ko bhejiye jo sochta hai, der ho gayi" were both
+posted; the tilawat block too). Length on the graph **0:41** = our IG file (~45 s by my arithmetic) / 1.1. Same 1.1x as raste-ka-kaagaz. Cover not asked.
 Numbers: views **1,920** (about 0.7x the account's "typical reel" line at 12 h; typical ~2.7K), viewers 1,630 (1.18 views per viewer), avg watch **13 s of 41 s
 (32%)**, **skip 38.3%** (IG: "higher" than typical; the person-first band was 21-37.5%, so this sits just above it), shares 17 = **0.89% of views**
 (IG tile 1.0%, per viewers; "higher" than the account typical, which is low), likes 123 (6.4% of views, tile 7.6%), saves 15 (0.78%, tile 0.9%),
@@ -33,7 +33,7 @@ all. n is 7 reels; a hint to look at again with more reels, not a finding.
 57:16, `deewar-2.wav`) runs **9.35 s**, so roughly 9-19 s of the reel is Arabic audio with no story told; that is exactly where retention goes ~40% -> ~30%.
 Same shape as kabhi-khaali (an information block right after the hook cost ~30 points). The IG ask clip is 3.65 s (target ~2-2.5 s). Both are
 observations on ONE reel; the 16 Dec rule (no qari audio, ayat as text card + our narrator's tarjuma) already removes this block for new films.
-(4) Caveats: ONE reel, ~12 h not 24 h, the story is a tauba (outside the 2 hits' pattern), posted-with unknown. Read again at 24 h and ask how it was posted.
+(4) Caveats: ONE reel, ~12 h not 24 h, the story is a tauba (outside the 2 hits' pattern), posted-with known (1.1x, nothing cut). Read again at 24 h.
 
 ### raste-ka-kaagaz (Bishr al-Hafi), read at ~13 h (16 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-14 h)
 Posted with: NOT ASKED YET (hook line kept/cut? spoken CTA yes/no/text-only? cover = the jug-pouring frame, the owner's pick, not the
