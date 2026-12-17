@@ -39,7 +39,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | istighfar-wala-naanbai | Istighfar Wala Naanbai | Imam Ahmad bin Hanbal (rah) se mansoob mashhoor waqia (Hadith nahi, sanad sabit nahi); Quran 71:10 | main | film-istighfar-wala-naanbai (2026-12-07) |
 | jahaz-ka-suraakh | Jahaz Ka Suraakh | Bukhari 2493; Bukhari 2686 | main | film-jahaz-ka-suraakh (2026-12-04) |
 | jannat-ka-aakhri-aadmi | Jannat ka Aakhri Aadmi | Bukhari 6571; Muslim 186 | main | film-jannat-ka-aakhri-aadmi (2026-12-12) |
-| jannati-kisan | Jannati Kisan | Bukhari 7519 | main | - |
+| jannati-kisan | Jannati Kisan | Bukhari 7519 | main | film-jannati-kisan (2026-12-17) |
 | jo-aaj-bhi-dhans-raha-hai | Jo Aaj Bhi Dhans Raha Hai | Bukhari 5789; Muslim 91a; Quran 17:37 | main archive/films; ccr-2aa8b50a-p4venp, claude/bold-thompson-2qbtf0 | film-jo-aaj-bhi-dhans-raha-hai (2026-11-29) |
 | jurayj-ki-gawahi | Jurayj ki Gawahi | Bukhari 3436; Muslim 2550 | main | film-jurayj-ki-gawahi (2026-11-30) |
 | kaanton-wali-daali | Kaanton Wali Daali | Bukhari 652 | main | film-kaanton-wali-daali (2026-12-13) |
