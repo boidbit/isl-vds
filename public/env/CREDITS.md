@@ -9,3 +9,11 @@ CC0 = no credit needed, no restriction; this list is for our own record.
 - `rock_wall` by Dario Barresi, Charlotte Baglioni: https://polyhaven.com/a/rock_wall
 - `leafy_grass` by Charlotte Baglioni: https://polyhaven.com/a/leafy_grass
 - `bark_brown_02` by Rob Tuytel: https://polyhaven.com/a/bark_brown_02
+- `stony_dirt_path` by eye-candy.xyz: https://polyhaven.com/a/stony_dirt_path
+- `clay_plaster` by Amal Kumar: https://polyhaven.com/a/clay_plaster
+- `clay_floor_001` by Dimitrios Savva, Rico Cilliers: https://polyhaven.com/a/clay_floor_001
+- `raked_dirt` by Dario Barresi, Dimitrios Savva: https://polyhaven.com/a/raked_dirt
+- `plastered_wall_04` by Rob Tuytel: https://polyhaven.com/a/plastered_wall_04
+- `dirty_carpet` by Rohit Seervi: https://polyhaven.com/a/dirty_carpet
+- `quatrefoil_jacquard_fabric` by colormass, Rico Cilliers: https://polyhaven.com/a/quatrefoil_jacquard_fabric
+- `wood_planks_dirt` by Rob Tuytel: https://polyhaven.com/a/wood_planks_dirt

@@ -92,3 +92,13 @@ once per frame, so anything loaded async (textures) needs an `advance()` after i
 a texture-photo ground needs a colour multiplier above 1 (`new THREE.Color(1.6, 1.5, 1.3)`), photos of wood are dark; cut-outs are
 an SVG layer ABOVE the canvas, so keep 3D foreground (fence, trunk) off the cut-outs on screen. Render cost at 0.5 scale ~8-10 s/frame
 (4 cores), so test at 0.5 and render finals on GitHub.
+
+### 9b. Real places for a story (first film `aadha-seb-real`, owner 2026-12-17: "is par aadha seb banao")
+`RealOrchard.tsx` (orchard rows of bark-tube trees + 300 leaf-cluster cards per tree in ONE InstancedMesh, rubble wall with a photo stone texture,
+grass/lane ground) and `RealPlaces.tsx` (road with palms/fields/trees, mud house + yard + woven charpai + lantern, lamp-lit hujra with a lathe
+clay diya, jacquard curtain, carpet, a real doorway opening). Recipe that worked: same SEB positions as the old set so cameras and puppets
+stay; box helper `bx()` scales uv PER FACE (1 texture tile = N metres) and groups parts by material (one draw call each); `M` material has
+`em` (self-light in the albedo colour, 0.2) so shaded faces never go black; leaves must be SMALL ovals on twigs (a radial star of big leaves
+reads as a palm); outdoor night/dawn needs `ambBoost` (~2.1 / 1.45), the lamp-lit room a warm ambient + a ceiling fill; low dawn sun throws
+tree shadows 30 m, so shaded walls need `em`; wrap each place in `<group visible={zone}>` by camera focus x (invisible groups cost nothing).
+Stills for a check take ~2.5 min each at `--scale=0.5` (bundling ~40 s); run batches with `setsid nohup`, never poll faster than 2 min.

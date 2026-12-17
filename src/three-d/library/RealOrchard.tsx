@@ -88,7 +88,7 @@ const tube = (pts: V3[], r0: number, r1: number, seg = 8, uvPer = 1.6): THREE.Bu
 // ------------------------------------------------------------------ one apple tree (shape only; instanced later)
 type Tree = { wood: THREE.BufferGeometry; cards: V3[]; apples: { p: V3; ripe: number }[] };
 
-const makeTree = (seed: number, nCards: number, nApples: number): Tree => {
+export const makeTree = (seed: number, nCards: number, nApples: number): Tree => {
   const parts: THREE.BufferGeometry[] = [];
   const lean = (hash2(seed, 1) - 0.5) * 0.18;
   parts.push(tube([[0, -0.1, 0], [lean * 0.4, 0.7, 0.03], [lean, 1.45, -0.02]], 0.23, 0.15, 9, 1.8));
@@ -192,7 +192,7 @@ const leafTex = () => {
 };
 
 /** All leaf-cluster cards of many trees in ONE draw call; wind + alpha-tested shadows. */
-const LeafCards: React.FC<{ mats: THREE.Matrix4[]; t: number; shadows?: boolean }> = ({ mats, t, shadows = true }) => {
+export const LeafCards: React.FC<{ mats: THREE.Matrix4[]; t: number; shadows?: boolean }> = ({ mats, t, shadows = true }) => {
   const { mesh, uni } = useMemo(() => {
     const tex = leafTex();
     const uni = { uT: { value: 0 } };
@@ -227,7 +227,7 @@ const LeafCards: React.FC<{ mats: THREE.Matrix4[]; t: number; shadows?: boolean 
   return <primitive object={mesh} />;
 };
 
-const Fruit: React.FC<{ items: { m: THREE.Matrix4; ripe: number }[] }> = ({ items }) => {
+export const Fruit: React.FC<{ items: { m: THREE.Matrix4; ripe: number }[] }> = ({ items }) => {
   const mesh = useMemo(() => {
     const geo = new THREE.SphereGeometry(0.075, 12, 9);
     // slightly apple-shaped: wider at the shoulder, dimple at the top
@@ -253,7 +253,7 @@ const Fruit: React.FC<{ items: { m: THREE.Matrix4; ripe: number }[] }> = ({ item
 };
 
 // ------------------------------------------------------------------ the orchard (rows behind the wall) + the limb over the wall
-const placeMat = (x: number, y: number, z: number, sc: number, ry: number) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sc, sc, sc));
+export const placeMat = (x: number, y: number, z: number, sc: number, ry: number) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sc, sc, sc));
 
 export const RealOrchard: React.FC<{ t: number; ripe?: number; rows?: number }> = ({ t, ripe = 0.85, rows = 5 }) => {
   const bark = usePBR("bark_brown_02", [1, 1]);

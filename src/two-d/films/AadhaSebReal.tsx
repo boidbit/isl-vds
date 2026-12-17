@@ -22,7 +22,8 @@ import { tr, type FilmVisuals, type SceneCtx, type SceneVisual } from "../film/t
 import { blink, VH, VW } from "../kit";
 import { CameraRig, moveShot, PostFX, Blob, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
 import { Birds } from "../../three-d/library/Baagh3D";
-import { Apple3D, FarHills, Hujra, Leaves, OwnerHouse, RoadSide, SEB, SebSky } from "../../three-d/library/Orchard3D";
+import { Apple3D, FarHills, Leaves, SEB, SebSky } from "../../three-d/library/Orchard3D";
+import { RealHouse, RealHujra, RealRoadside } from "../../three-d/library/RealPlaces";
 import { RealOrchard, RealSebGround, RealSebLights, RealStoneWall } from "../../three-d/library/RealOrchard";
 import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
 import { MusafirAny, SIDE_VIEW } from "../MusafirViews";
@@ -512,18 +513,30 @@ const World: React.FC<{ f: number; plan?: Plan }> = ({ f, plan }) => {
   const p = plan ?? planAt(f);
   const ap = p.apple;
   const at: V3 = [p.focus[0], 0, p.focus[2]];
+  const fx = p.focus[0];
+  // outdoors the old night / dawn tables are too black for photo textures: lift the sky light (the hujra is lamp-lit, left alone)
+  const amb = fx > 100 ? 1 : p.u > 0.24 && p.u < 0.6 ? 2.1 : p.u >= 0.6 && p.u < 0.8 ? 1.45 : p.u > 0.9 ? 1.3 : 1;
   return (
     <>
       <CameraRig shot={p.shot} />
       <SebSky u={p.u} />
-      <RealSebLights u={p.u} at={at} shadow={24} />
+      <RealSebLights u={p.u} at={at} shadow={24} ambBoost={amb} />
       <RealSebGround t={t} />
       <FarHills />
-      <RealStoneWall x0={-48} x1={42} z={SEB.WALL_Z} />
-      <RealOrchard t={t} />
-      <RoadSide t={t} />
-      <OwnerHouse t={t} lit={p.lit ?? 0} dawn={p.u > 0.6 && p.u < 0.9 ? 1 : 0} />
-      <Hujra t={t} part={p.part ?? 0} />
+      {/* each place is only drawn while the camera is near it (invisible groups cost nothing) */}
+      <group visible={fx < 70}>
+        <RealStoneWall x0={-48} x1={42} z={SEB.WALL_Z} />
+        <RealOrchard t={t} />
+      </group>
+      <group visible={fx > 30 && fx < 150}>
+        <RealRoadside t={t} />
+      </group>
+      <group visible={fx > 30 && fx < 125}>
+        <RealHouse t={t} lit={p.lit ?? 0} em={p.u > 0.24 && p.u < 0.6 ? 0.07 : 0.2} />
+      </group>
+      <group visible={fx > 100}>
+        <RealHujra t={t} part={p.part ?? 0} />
+      </group>
       {ap && <Apple3D at={ap.at} rot={ap.rot} s={1.15} />}
       {f < K.BITE_CU && <Leaves t={t} at={[0.5, 0, -1]} n={10} spread={7} color="#5f7f2a" />}
       {p.birds && <Birds t={t} from={[70, 5, 0]} dir={[0.3, 0.05, -1]} n={7} speed={4} color="#2a2a30" />}

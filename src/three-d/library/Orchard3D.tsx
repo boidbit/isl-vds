@@ -159,7 +159,7 @@ const plasterTex = (base: string, seed: number) =>
       c.stroke();
     }
   }, [3, 1.4]);
-const carpetTex = () =>
+export const carpetTex = () =>
   canvasTex(512, 512, (c) => {
     c.fillStyle = "#7a1e22";
     c.fillRect(0, 0, 512, 512);
@@ -197,7 +197,7 @@ const carpetTex = () =>
       c.fillRect(hash2(i, 1) * 512, hash2(i, 2) * 512, 3, 3);
     }
   });
-const curtainTex = () =>
+export const curtainTex = () =>
   canvasTex(256, 512, (c) => {
     c.fillStyle = "#6a1428";
     c.fillRect(0, 0, 256, 512);
