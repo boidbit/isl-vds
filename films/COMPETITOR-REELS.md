@@ -8,6 +8,7 @@ Only the public numbers from his screenshots. We learn the PATTERN; our scripts,
 |---|---|---|
 | nazar / buri nazar dua (script pasted; Sahih Muslim 2708 + Falaq 113:5) | dua + hifazat, "kaam ruk gaye, thakan, buri nazar" | "million views" (owner) |
 | exam / interview dua, screenshot 2026-12-17 (badge "SAHIH IBN HIBBAN 974", Ash-Sharh 94:5-6) | "Allahumma la sahla illa ma ja'altahu sahla…" | 233K likes, 3,065 comments, 169K shares, 124K saves |
+| nazar dua, screenshot 2026-12-17 (badge "SAHIH MUSLIM 2708") | Arabic dua in glowing gold letters + roman under it, light beam, moon, one small character praying | 194K likes, 1,278 comments, 120K shares, 85K saves |
 
 **Template (both reels use the same 8 beats):** (1) "Allah ne tumhe is video tak bheja, aakhir tak suno" (2) a pain or a coming day the viewer has
 (nazar, exam, interview) (3) one short dua, Arabic + roman + meaning, source badge on top (4) "tayyari bhi karo, asaani Allah se" (5) "save karo,
@@ -26,3 +27,5 @@ mixed 2708, a travel-stop hadith, with "subah shaam 3 baar"). A dua with a wrong
 source + grade (hadith from `npm run hadith`; Ibn Hibban / Abu Dawud etc. are not in that tool: check sunnah.com / dorar before use and say "Hasan/Sahih" honestly),
 Arabic card, our own tarjuma, ONE warm share ask ("kisi apne ko bhej do jiska kal exam hai"), no "aameen" bait, follow only in the caption.
 Candidate duas: Bukhari 3371 (nazar, for the children), Muslim 2708 (new place), Ash-Sharh 94:5-6 (ayat card, our tarjuma, no qari), exam/interview dua (Ibn Hibban 974, verify first).
+
+**Owner's look request (2026-12-17):** show the Arabic NOT on a gold card but like this reel: glowing letters over a night scene, roman under it; the narrator says the Arabic FIRST, then the tarjuma, creatively (our version keeps a person in frame).
