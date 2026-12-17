@@ -1,0 +1,238 @@
+{
+  "id": "nazar-se-hifazat",
+  "title": "Nazar Se Hifazat",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 3371 https://sunnah.com/bukhari:3371",
+      "Sahih Muslim 2708 https://sunnah.com/muslim:2708"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": false,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani storyteller, intimate and warm at night: soft, steady, unhurried, a hush of worry at the start, reverent and clear on the Arabic dua (say the Arabic exactly as written, every word, no changes), comforting on its meaning, bright on the new place, the last question slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, intimate and warm at night: soft, steady, unhurried, a hush of worry at the start, reverent and clear on the Arabic dua (say the Arabic exactly as written, every word, no changes), comforting on its meaning, bright on the new place, the last question slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.05,
+      "en": 1.05
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "scenes": [
+    {
+      "id": "s1-maa",
+      "place": {
+        "ur": "Ghar, raat",
+        "en": "At home, at night"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bachcha bina wajah ruwansa hai… maa soch rahi hai: kahin kisi ki nazar to nahi lag gayi?",
+          "voiceText": "बच्चा बिना वजह रुवांसा है… माँ सोच रही है: कहीं किसी की नज़र तो नहीं लग गई?",
+          "en": {
+            "text": "The child is crying for no reason… the mother wonders: could it be the evil eye?"
+          },
+          "style": "soft, worried and close, a hush of fear on the last question"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ apne nawaason Hasan aur Husain ke liye ek dua padhte the, aur farmate: tumhare walid Ibrahim bhi Ismail aur Ishaq ke liye yehi padhte the.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम अपने नवासों हसन और हुसैन के लिए एक दुआ पढ़ते थे, और फ़रमाते: तुम्हारे वालिद इब्राहीम भी इस्माईल और इसहाक़ के लिए यही पढ़ते थे।",
+          "en": {
+            "text": "The Prophet ﷺ used to recite a dua for his grandsons, Hasan and Husain, and say: your forefather Ibrahim used to recite this for Ismail and Ishaq."
+          },
+          "style": "warm and gentle, a story passed from father to child, soft awe"
+        }
+      ]
+    },
+    {
+      "id": "s2-dua",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "A'udhu bi kalimatillahit-tammati min kulli shaytanin wa hammatin wa min kulli aynin lammah",
+          "voiceText": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "en": {
+            "text": "A'udhu bi kalimatillahit-tammati min kulli shaytanin wa hammatin wa min kulli aynin lammah",
+            "voiceText": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ"
+          },
+          "style": "reverent, clear and unhurried, a calm recitation of the Arabic dua exactly as written, every word whole, a hush before and after"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Yani: main Allah ke mukammal kalimaat ki panah mangta hoon… har shaitan se, har zehreeli cheez se, aur har buri nazar se.",
+          "voiceText": "यानी: मैं अल्लाह के मुकम्मल कलिमात की पनाह माँगता हूँ… हर शैतान से, हर ज़हरीली चीज़ से, और हर बुरी नज़र से।",
+          "en": {
+            "text": "It means: I seek refuge in Allah's perfect words… from every devil, from every poisonous pest, and from every evil eye."
+          },
+          "style": "soft and sure, comforting, each danger named gently, relief on the last words"
+        }
+      ]
+    },
+    {
+      "id": "s3-jagah",
+      "place": {
+        "ur": "Nayi jagah",
+        "en": "A new place"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne ye bhi farmaya: nayi jagah utarkar ye keh lo, to wahan se jaane tak koi cheez nuksan nahi degi.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने ये भी फ़रमाया: नई जगह उतरकर ये कह लो, तो वहाँ से जाने तक कोई चीज़ नुक़सान नहीं देगी।",
+          "en": {
+            "text": "The Prophet ﷺ also said: when you stop at a new place and say this, nothing will harm you until you leave."
+          },
+          "style": "bright and reassuring, a small smile"
+        }
+      ]
+    },
+    {
+      "id": "s4-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj raat kis apne ke liye ye padhenge?",
+          "voiceText": "और आप… आज रात किस अपने के लिए ये पढ़ेंगे?",
+          "en": {
+            "text": "And you… who will you recite this for tonight?"
+          },
+          "style": "soft, slow and personal"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Jise tum sabse zyada chahte ho, use ye dua bhej do.",
+      "voiceText": "जिसे तुम सबसे ज़्यादा चाहते हो, उसे ये दुआ भेज दो।",
+      "en": {
+        "text": "Send this dua to the one you love most."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "assets": [
+    "sfx-crickets",
+    "sfx-baby-cry",
+    "sfx-cloth",
+    "sfx-breeze",
+    "sfx-heartbeat-slow",
+    "sfx-magic-shimmer",
+    "sfx-wings",
+    "sfx-step-sand",
+    "sfx-chime"
+  ],
+  "publish": {
+    "ur": {
+      "title": "Bachcha bina wajah ruwansa… kya nazar lag gayi? 💔",
+      "alts": [
+        "Rasoolullah ﷺ apne nawaason ke liye ye dua padhte the…",
+        "Nazar se hifazat ki wo dua jo Ibrahim se chali aa rahi hai"
+      ],
+      "description": "Bachcha bina wajah ruwansa hai, maa ko lagta hai kisi ki nazar lag gayi… ek dua hai jo Ibrahim ne apne beton ke liye padhi, aur Rasoolullah ﷺ ne apne nawaason ke liye. Dekhiye…\n\n💬 Aur aap… aaj raat kis apne ke liye ye padhenge?\n\n📖 Reference: Sahih al-Bukhari 3371 https://sunnah.com/bukhari:3371 + Sahih Muslim 2708 https://sunnah.com/muslim:2708\nHadith ka matlab: Rasoolullah ﷺ Hasan aur Husain ke liye Allah ke mukammal kalimaat ki panah maangte the; aur jo nayi jagah utarkar ye padhe, wahan se jaane tak use koi cheez nuksan nahi degi.\n🎨 Maa-bachche ka manzar tasawwur par mabni hai; dua aur Hadith asli hain.\n\n🔔 Aisi duaon ke liye subscribe karein.",
+      "hashtags": [
+        "#Dua",
+        "#SahihBukhari",
+        "#UrduKahani",
+        "#Rajab",
+        "#NazarKiDua",
+        "#Islam",
+        "#Nazar",
+        "#IslamicReminder",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "A child cries for no reason… is it the evil eye? 💔",
+      "alts": [
+        "The dua the Prophet ﷺ recited for his grandsons",
+        "The protection dua passed from Ibrahim to Muhammad ﷺ"
+      ],
+      "description": "A child cries for no reason and his mother wonders: could it be the evil eye? There is a dua Ibrahim recited for his sons and the Prophet ﷺ recited for his grandsons. Watch…\n\n💬 And you… who will you recite this for tonight?\n\n📖 Reference: Sahih al-Bukhari 3371 https://sunnah.com/bukhari:3371 + Sahih Muslim 2708 https://sunnah.com/muslim:2708\nHadith meaning: the Prophet ﷺ sought Allah's perfect words as refuge for Hasan and Husain; and whoever stops at a new place and says this, nothing will harm him until he leaves.\n🎨 The mother-and-child scene is imagined; the dua and Hadith are real.\n\n🔔 Subscribe for more duas and Hadith stories.",
+      "hashtags": [
+        "#Dua",
+        "#SahihBukhari",
+        "#LifeLessons",
+        "#Rajab",
+        "#DuaForProtection",
+        "#Islam",
+        "#IslamicReminder",
+        "#AnimatedStory",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Bachcha bina wajah ruwansa… kya nazar lag gayi? 💔",
+        "description": "Bachcha bina wajah ruwansa… kya nazar lag gayi? 💔\nJise tum sabse zyada chahte ho, use ye dua bhej do.\n📖 Sahih Bukhari 3371 + Sahih Muslim 2708. Maa-bachche ka manzar tasawwur hai, dua asli hai.",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#Islam",
+          "#Nazar",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A child cries for no reason… the evil eye? 💔",
+        "description": "A child cries for no reason… the evil eye? 💔\nSend this dua to the one you love most.\n📖 Sahih al-Bukhari 3371 + Sahih Muslim 2708. The scene is imagined, the dua is real.",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#Islam",
+          "#AnimatedStory",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Bachcha bina wajah ruwansa… kya nazar lag gayi? 💔",
+        "description": "Bachcha bina wajah ruwansa… kya nazar lag gayi? 💔\nAap apne bachchon ya apno ke liye kaun si dua padhte hain? Comment mein batayein.\n📖 Sahih Bukhari 3371 + Sahih Muslim 2708.",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#IslamicReminder",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A child cries for no reason… the evil eye? 💔",
+        "description": "A child cries for no reason… the evil eye? 💔\nWhat dua do you recite for your family? Tell us in the comments.\n📖 Sahih al-Bukhari 3371 + Sahih Muslim 2708.",
+        "hashtags": [
+          "#Dua",
+          "#SahihBukhari",
+          "#IslamicReminder",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
