@@ -792,10 +792,10 @@ const mkCover = (t: CoverText): React.FC<{ lang: Lang }> => ({ lang }) => {
   );
 };
 const RIB: [string, string] = ["Mashhoor waqia", "Famous story"];
-/** Three text options (owner, 2026-12-17: "text aisa ho ki CTR high ho"): stake + shock, quote + one word, the debate question. */
+/** Cover texts (owner, 2026-12-17: Claude picks): [0] = chosen (quote + one word), [1] stake + shock, [2] the debate question. */
 const COVERS = [
-  mkCover({ label: ["IMAM DER SE AAYE\u2026", "THE IMAM WAS LATE\u2026"], lines: [["EK KASHTI\u2026", "NASTIK CHUP?!"], ["ONE BOAT\u2026", "ATHEIST SILENT?!"]], ribbon: RIB }),
   mkCover({ label: ["KASHTI KHUD BAN GAYI?", "THE BOAT BUILT ITSELF?"], lines: [["NASTIK BOLA:", "NAMUMKIN!"], ["THE ATHEIST:", "IMPOSSIBLE!"]], ribbon: RIB }),
+  mkCover({ label: ["IMAM DER SE AAYE\u2026", "THE IMAM WAS LATE\u2026"], lines: [["EK KASHTI\u2026", "NASTIK CHUP?!"], ["ONE BOAT\u2026", "ATHEIST SILENT?!"]], ribbon: RIB }),
   mkCover({ label: ["IMAM KA 1 SAWAAL", "THE IMAM'S 1 QUESTION"], lines: [["DUNIYA KHUD", "BAN GAYI?!"], ["THE WORLD BUILT", "ITSELF?!"]], ribbon: RIB }),
 ];
 
