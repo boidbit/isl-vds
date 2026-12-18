@@ -1,0 +1,302 @@
+{
+  "id": "qiyamat-ke-paanch-sawaal",
+  "title": "Qiyamat ke paanch sawaal",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Jami` at-Tirmidhi 2416 https://sunnah.com/tirmidhi:2416"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: a hushed, tight dread on the stuck feet, then clear and steady on the five questions (each question its own beat, a small breath before the next), soft and sad on the one word he remembers, grave and respectful on the Hadith, warm hope rising on 'kadam abhi chal rahe hain' and the quiet 'aaj kar lo', the last question soft, slow and personal. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: a hushed, tight dread on the stuck feet, then clear and steady on the five questions (each question its own beat, a small breath before the next), soft and sad on the one word he remembers, grave and respectful on the Hadith, warm hope rising on 'your feet are still walking' and the quiet 'do it today', the last question soft, slow and personal. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "naujawan": {
+        "voice": "Puck",
+        "style": "Hindi-Urdu speaking a young man in his twenties: frightened and breathless, a crack in the voice, struggling to stay calm; quiet, ashamed and small on 'kal'",
+        "styleEn": "English speaking a young man in his twenties: frightened and breathless, a crack in the voice, struggling to stay calm; quiet, ashamed and small on 'tomorrow'"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-breeze",
+    "sfx-crowd-murmur",
+    "sfx-step-sand",
+    "sfx-cloth",
+    "sfx-birds",
+    "sfx-chime"
+  ],
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-atke",
+      "place": {
+        "ur": "Qiyamat ka maidaan",
+        "en": "The Plain of Judgement"
+      },
+      "lines": [
+        {
+          "speaker": "naujawan",
+          "text": "Mere kadam… hil kyun nahi rahe?",
+          "voiceText": "मेरे क़दम… हिल क्यों नहीं रहे?",
+          "en": {
+            "text": "My feet… why won't they move?"
+          },
+          "style": "frightened, breathless, straining; the voice cracks on the last word"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Qiyamat ka din… ek naujawan ke kadam zameen se chipak gaye.",
+          "voiceText": "क़यामत का दिन… एक नौजवान के क़दम ज़मीन से चिपक गए।",
+          "en": {
+            "text": "Judgement Day. A young man's feet are stuck."
+          },
+          "style": "a hushed, tight dread; the last words drop low"
+        }
+      ]
+    },
+    {
+      "id": "s2-umr-jawani",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pehla sawaal: zindagi kahan guzari?",
+          "voiceText": "पहला सवाल: ज़िंदगी कहाँ गुज़ारी?",
+          "en": {
+            "text": "First: where did you spend your life?"
+          },
+          "style": "clear and steady, weighty; a small breath after it"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Doosra: jawani kis kaam mein lagayi?",
+          "voiceText": "दूसरा: जवानी किस काम में लगाई?",
+          "en": {
+            "text": "Second: what did you do with your youth?"
+          },
+          "style": "clear and steady, a touch softer; a small breath after it"
+        }
+      ]
+    },
+    {
+      "id": "s3-maal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Teesra: paisa kahan se kamaya? Chautha: kahan lagaya?",
+          "voiceText": "तीसरा: पैसा कहाँ से कमाया? चौथा: कहाँ लगाया?",
+          "en": {
+            "text": "Third: where did your money come from? Fourth: where did it go?"
+          },
+          "style": "two quick beats, steady, the second a little lower"
+        }
+      ]
+    },
+    {
+      "id": "s4-ilm",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Paanchwa: jo jaana, us par kya amal kiya?",
+          "voiceText": "पाँचवाँ: जो जाना, उस पर क्या अमल किया?",
+          "en": {
+            "text": "Fifth: what did you do with what you knew?"
+          },
+          "style": "slow and heavy, the last question lands softly"
+        }
+      ]
+    },
+    {
+      "id": "s5-lafz",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Woh jawab dhoondhta raha… bas ek lafz yaad aaya.",
+          "voiceText": "वो जवाब ढूँढता रहा… बस एक लफ़्ज़ याद आया।",
+          "en": {
+            "text": "He searched for answers… every question brought back one word."
+          },
+          "style": "soft and sad, almost a whisper on the last words"
+        },
+        {
+          "speaker": "naujawan",
+          "text": "Kal… kal se shuru karta.",
+          "voiceText": "कल… कल से शुरू करता।",
+          "en": {
+            "text": "Tomorrow… I'd start tomorrow."
+          },
+          "style": "quiet, ashamed, small; barely above a whisper"
+        }
+      ]
+    },
+    {
+      "id": "s6-hadith",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne farmaya: paanch sawaalon se pehle insaan ke kadam nahi hilenge.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: पाँच सवालों से पहले इंसान के क़दम नहीं हिलेंगे।",
+          "en": {
+            "text": "The Prophet ﷺ said: a person's feet won't move until five questions are asked."
+          },
+          "style": "grave, respectful and clear, the same calm as one reading a Hadith"
+        }
+      ]
+    },
+    {
+      "id": "s7-aaj",
+      "place": {
+        "ur": "Subah ki raah",
+        "en": "A morning road"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tumhare kadam abhi chal rahe hain… jo kal pe tala hai, aaj kar lo.",
+          "voiceText": "तुम्हारे क़दम अभी चल रहे हैं… जो कल पे टाला है, आज कर लो।",
+          "en": {
+            "text": "But your feet are still walking… do today what you put off for tomorrow."
+          },
+          "style": "warm hope rising, then a quiet, close 'aaj kar lo' like a friend's hand on the shoulder"
+        }
+      ]
+    },
+    {
+      "id": "s8-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… woh kaam kaunsa hai?",
+          "voiceText": "और आप… वो काम कौन सा है?",
+          "en": {
+            "text": "And you… which one is it?"
+          },
+          "style": "soft, slow and personal; the last question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Jiske saath aaj ek neki shuru karni hai, use bhej do.",
+      "voiceText": "जिसके साथ आज एक नेकी शुरू करनी है, उसे भेज दो।",
+      "en": {
+        "text": "Send this to the one you'd start a good deed with today."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Qiyamat ka din, kadam zameen se chipak gaye… woh 5 sawaal kaun se? 😨",
+      "alts": [
+        "Ek naujawan ke kadam Qiyamat mein ruk gaye… aakhir tak dekhiye 😨",
+        "Rab ke saamne kadam tab tak nahi hilenge jab tak… 😨"
+      ],
+      "description": "Qiyamat ka din. Ek naujawan ke kadam zameen se chipak gaye… aur ek lafz ne sab badal diya. Aage dekhiye…\n\n💬 Aur aap… woh kaam kaunsa hai jo aap ne kal pe tala hai?\n\n📖 Reference: Jami` at-Tirmidhi 2416 https://sunnah.com/tirmidhi:2416\nHadith ka matlab: Qiyamat ke din insaan ke kadam apne Rab ke saamne tab tak nahi hilenge jab tak us se paanch cheezon ke bare mein na poocha jaye: umr kahan guzari, jawani kis kaam mein lagayi, maal kahan se kamaya aur kahan kharch kiya, aur jo ilm tha us par kya amal kiya.\n⚖️ Darja: Albani aur Shakir ne Hasan kaha, kuch ulama (Bashar Awad Maarouf, Zubair Ali Zai) ne Daif; Tirmidhi ne Gharib kaha. Isi mazmoon ki mazboot riwayat Abu Barzah se hai (Tirmidhi 2417, Hasan Sahih).\n🎨 Naujawan aur uski baatein tasawwur par mabni hain; Hadith mein sirf paanch sawaal hain.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Akhirat",
+        "#Tirmidhi",
+        "#UrduKahani",
+        "#Rajab",
+        "#Qiyamat",
+        "#Islam",
+        "#Yaad",
+        "#IslamicReminder",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "His feet were stuck on Judgement Day… what were the 5 questions? 😨",
+      "alts": [
+        "A young man could not move on Judgement Day… watch to the end 😨",
+        "5 questions before a single step: a Hadith 😨"
+      ],
+      "description": "On Judgement Day a young man's feet were stuck to the ground… and one word changed everything. Watch to the end.\n\n💬 And you… which good deed have you put off for tomorrow?\n\n📖 Reference: Jami` at-Tirmidhi 2416 https://sunnah.com/tirmidhi:2416\nMeaning: on the Day of Judgement a person's feet will not move from before his Lord until he is asked about five things: his life and what he did with it, his youth and what he wore it out in, his wealth and how he earned and spent it, and what he did with what he knew.\n⚖️ Grading: Hasan according to Albani and Shakir; Da'if according to Bashar Awad Maarouf and Zubair Ali Zai; Tirmidhi calls it Gharib. The same theme has a stronger narration from Abu Barzah (Tirmidhi 2417, Hasan Sahih).\n🎨 The young man and his words are imagined; the Hadith itself only lists the five questions.\n\n🔔 Subscribe for more Hadith stories.",
+      "hashtags": [
+        "#Tirmidhi",
+        "#Storytelling",
+        "#Islam",
+        "#Rajab",
+        "#Akhirah",
+        "#IslamicReminder",
+        "#AnimatedStory",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Qiyamat ka din, kadam zameen se chipak gaye… woh 5 sawaal kaun se? 😨",
+        "description": "Qiyamat ka din, kadam zameen se chipak gaye… phir ek lafz yaad aaya 😨\nYe kahani apne kisi ek ko bhej do, jiske saath aaj ek neki shuru karni hai.\n\n📖 Tirmidhi 2416 https://sunnah.com/tirmidhi:2416 (darja: Albani Hasan, kuch ulama Daif)\n🎨 Naujawan aur uski baatein tasawwur par mabni hain.",
+        "hashtags": [
+          "#Akhirat",
+          "#Tirmidhi",
+          "#Islam",
+          "#HindiKahani",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "His feet were stuck on Judgement Day… what were the 5 questions? 😨",
+        "description": "His feet were stuck on Judgement Day… then one word came back to him 😨\nSend this to the one you'd start a good deed with today.\n\n📖 Tirmidhi 2416 https://sunnah.com/tirmidhi:2416 (grade: Hasan per Albani, Da'if per some scholars)\n🎨 The young man and his words are imagined.",
+        "hashtags": [
+          "#Tirmidhi",
+          "#Islam",
+          "#AnimatedStory",
+          "#IslamicReminder",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Qiyamat ka din, kadam zameen se chipak gaye… woh 5 sawaal kaun se? 😨",
+        "description": "Qiyamat ka din, kadam zameen se chipak gaye… aur ek lafz ne sab badal diya 😨\n\nAap ne kaun sa kaam kal pe tala hua hai? Comment mein batayein.\n\n📖 Tirmidhi 2416 https://sunnah.com/tirmidhi:2416 (darja: Albani Hasan, kuch ulama Daif)\n🎨 Naujawan aur uski baatein tasawwur par mabni hain.",
+        "hashtags": [
+          "#Akhirat",
+          "#Tirmidhi",
+          "#IslamicReminder",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "His feet were stuck on Judgement Day… what were the 5 questions? 😨",
+        "description": "His feet were stuck on Judgement Day… and one word changed everything 😨\n\nWhich good deed have you put off for tomorrow? Tell us in the comments.\n\n📖 Tirmidhi 2416 https://sunnah.com/tirmidhi:2416 (grade: Hasan per Albani, Da'if per some scholars)\n🎨 The young man and his words are imagined.",
+        "hashtags": [
+          "#Tirmidhi",
+          "#IslamicReminder",
+          "#Family",
+          "#StoryTime",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
