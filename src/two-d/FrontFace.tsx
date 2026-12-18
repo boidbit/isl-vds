@@ -117,7 +117,7 @@ const Eye: React.FC<{
         cy={y}
         rx={rx}
         ry={ry}
-        fill="#fffaf0"
+        fill={p.eyeOpen > 0.3 ? "#fffaf0" : look.skin}
         {...st}
         strokeWidth={4}
       />

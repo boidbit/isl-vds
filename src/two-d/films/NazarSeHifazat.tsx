@@ -165,7 +165,7 @@ const planAt = (f: number): Plan => {
   if (f < K.CALM_W)
     return faceBg(f, [0.4, 0.95, 2.2], [-1.5, 1.2, -4.0], {
       range: 7,
-      face: { who: "ladka", a: K.CALM, b: K.CALM_W, s0: 1.75, push: 0.15, y: 1450, light: "r", pose: { brow: lerp(-0.5, 0.3, ck(f, K.CALM, K.CALM_W)), eyeOpen: lerp(0.3, 1, ck(f, K.CALM + 20, K.CALM_W)), mouth: f > K.CALM + 50 ? "smile" : "sad", lookX: lerp(0.4, -0.2, ck(f, K.CALM, K.CALM_W)), lookY: 0.1, tilt: lerp(5, -1, ck(f, K.CALM, K.CALM_W)), turn: 0.1, tear: lerp(0.9, 0, ck(f, K.CALM, K.CALM + 60)) } },
+      face: { who: "ladka", a: K.CALM, b: K.CALM_W, s0: 1.75, push: 0.15, y: 1450, light: "r", pose: { brow: lerp(-0.5, 0.3, ck(f, K.CALM, K.CALM_W)), eyeOpen: lerp(0.55, 1, ck(f, K.CALM + 20, K.CALM_W)), mouth: f > K.CALM + 50 ? "smile" : "sad", lookX: lerp(0.4, -0.2, ck(f, K.CALM, K.CALM_W)), lookY: lerp(0.6, 0.1, ck(f, K.CALM, K.CALM_W)), tilt: lerp(5, -1, ck(f, K.CALM, K.CALM_W)), turn: 0.1, tear: lerp(0.9, 0, ck(f, K.CALM, K.CALM + 60)) } },
       tone: TONE.warm,
     });
   if (f < K.PRAY) {
