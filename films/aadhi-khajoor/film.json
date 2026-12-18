@@ -325,5 +325,41 @@
         ]
       }
     }
+  },
+  "cover": {
+    "top": {
+      "at": 40,
+      "zoom": 1.35,
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "bottom": {
+      "at": 1883,
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "JAB TUM AKELE KHADE HOGE",
+      "en": "WHEN YOU STAND ALONE"
+    },
+    "lines": {
+      "ur": [
+        "SIRF AADHI",
+        "KHAJOOR?!"
+      ],
+      "en": [
+        "ONLY HALF",
+        "A DATE?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 7512",
+      "en": "Sahih Bukhari 7512"
+    }
   }
 }
