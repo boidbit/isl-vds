@@ -337,7 +337,7 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const lFrom: P2 = [-220, 1700];
   const rFrom: P2 = [1060, 1960];
   const lw: P2 = [lerp(300, 220, brk), lerp(1060, 1090, brk) + lower * 110 + tremble];
-  const rw: P2 = [lerp(640, 720, brk) + give * 80, lerp(1110, 1130, brk) - give * 190 - tremble];
+  const rw: P2 = [lerp(640, 720, brk) + give * 130, lerp(1110, 1130, brk) - give * 120 - tremble];
   // centre of a palm: 15 hand units up the arm from the wrist
   const palm = (from: P2, w: P2, d = 15): P2 => {
     const dx = w[0] - from[0], dy = w[1] - from[1];
@@ -348,13 +348,13 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const pl = palm(lFrom, lw), pr = palm(rFrom, rw);
   const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 + 12} /></g>;
   const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 - 12} /></g>;
-  const boyFrom: P2 = [1320, 560];
-  const bw: P2 = taken ? [lerp(905, 1240, away), lerp(720, 600, away)] : [lerp(1260, 905, reach), lerp(600, 720, reach)];
+  const boyFrom: P2 = [1340, 1270];
+  const bw: P2 = taken ? [lerp(920, 1260, away), lerp(960, 1180, away)] : [lerp(1270, 920, reach), lerp(1200, 960, reach)];
   const bk = 6.4;
   return (
     <g>
-      <Arm from={lFrom} wrist={lw} k={K} {...manArm} mode="open" thumb={1} curl={0.22} after={halfL} />
-      <Arm from={rFrom} wrist={rw} k={K} {...manArm} mode="open" thumb={-1} curl={taken ? 0.3 : 0.2} after={halfR} />
+      <Arm from={lFrom} wrist={lw} k={K} {...manArm} mode="open" thumb={1} curl={0.36} after={halfL} />
+      <Arm from={rFrom} wrist={rw} k={K} {...manArm} mode="open" thumb={-1} curl={taken ? 0.42 : 0.34} after={halfR} />
       {whole && (
         <g transform={`translate(${(pl[0] + pr[0]) / 2} ${(pl[1] + pr[1]) / 2 - 6}) scale(${s})`}>
           <DateBig r={10} rot={-20 + brk * 8} />
