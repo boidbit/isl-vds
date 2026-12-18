@@ -64,9 +64,9 @@ type Place = "maidan" | "kothri";
 const placeAt = (f: number): Place => (f >= R.raat[0] && f < R.saal[1] ? "kothri" : "maidan");
 
 // ------------------------------------------------------------------ people (Look pool, films/look-pool-log.json)
-const MAN = { ...poolLook("buzurg-ganja", 9101, 0), tall: 1 }; // the labourer: followed the whole film
+const MAN = { ...poolLook("mazdoor", 9111, 1), tall: 1 }; // the labourer (owner 2026-12-18: the bald buzurg looked basic; head-wrap + stubble reads from every side)
 const BOY = { ...poolLook("ladka", 9102, 0), tall: 1, robe: "#5f7d92", robeShade: "#4a6274" }; // the hungry boy (worn, faded kurta)
-const HM = 1.7 * poolScale("buzurg-ganja");
+const HM = 1.7 * poolScale("mazdoor");
 const HB = 1.72 * poolScale("ladka");
 const base = (f: number): Partial<MusafirPose> => ({ time: f / 30, step: 0, walk: 0 });
 type Act = Puppet3DActor;
@@ -95,7 +95,7 @@ const BOY_GO: V3 = [1.7, 0, 2.4];
 const shiver = (f: number, a = 1) => a * (Math.sin(f * 2.1) * 0.6 + Math.sin(f * 3.7) * 0.4);
 const walkPose = (f: number, on: boolean): Partial<MusafirPose> => ({ walk: on ? 1 : 0, step: f / 5.4 });
 
-const man = (f: number, at: V3, face: V3, p: Partial<MusafirPose>, holdF?: React.ReactNode): Act => ({ key: "man", at, face, h: HM, look: MAN, hero: true, pose: { ...base(f), ...p }, holdF });
+const man = (f: number, at: V3, face: V3, p: Partial<MusafirPose>, holdF?: React.ReactNode): Act => ({ key: "man", at, face, h: HM, look: MAN, hero: true, light: "l", pose: { ...base(f), ...p }, holdF });
 
 /** The labourer in the hut (raat, dastak, aadha). */
 const manK = (f: number, talkM: number): Act | null => {
@@ -127,7 +127,7 @@ const manK = (f: number, talkM: number): Act | null => {
   return man(f, AT_IN, toBoy, { ...cold, lean: 6, brow: -0.3, mouth: speaking && talkM > 0.05 ? "open" : "neutral", talk: talkM, armF: [82, 14], armB: [40, 70], headTilt: 6 }, heldDate(true));
 };
 
-const boy = (f: number, at: V3, face: V3, p: Partial<MusafirPose>, holdF?: React.ReactNode): Act => ({ key: "boy", at, face, h: HB, look: BOY, pose: { ...base(f), ...p }, holdF });
+const boy = (f: number, at: V3, face: V3, p: Partial<MusafirPose>, holdF?: React.ReactNode): Act => ({ key: "boy", at, face, h: HB, look: BOY, light: "l", pose: { ...base(f), ...p }, holdF });
 /** The hungry boy at the door (only once the door opens), then walking away with the half in his fist. */
 const boyK = (f: number, talkN: number): Act | null => {
   if (f < OPEN0 + 6) return null;
@@ -144,7 +144,7 @@ const boyK = (f: number, talkN: number): Act | null => {
 /** The labourer on the Day: standing alone, afraid; turns right, left, then towards the Fire. */
 const manM = (f: number, talkM: number): Act => {
   const afraid = { brow: -0.85, sweat: 0.6, mouth: "sad" as const, eyeOpen: 1.08, lean: 6 };
-  if (f < R.akela[1]) return man(f, MAIDAN.MAN, [Math.sin(f / 37) * 0.08, 0, -1], { ...afraid, armF: [12, 18], armB: [-8, 16], look: Math.sin(f / 23) * 0.8, headTilt: Math.sin(f / 31) * 4 });
+  if (f < R.akela[1]) return man(f, MAIDAN.MAN, [Math.sin(f / 37) * 0.08, 0, -1], { ...afraid, armF: [34 + Math.sin(f / 17) * 6, 58 + Math.sin(f / 13) * 5], armB: [28 + Math.sin(f / 19) * 5, 52], look: Math.sin(f / 23) * 0.8, headTilt: Math.sin(f / 31) * 4 });
   if (f < R.daayein[0]) return man(f, MAIDAN.MAN, [0, 0, -1], afraid);
   if (f < PAN_R) {
     // "Ya Allah… mere paas toh kuch bhi nahi": empty hands opened a little in front of him
@@ -153,15 +153,15 @@ const manM = (f: number, talkM: number): Act => {
   }
   if (f < R.baayein[0]) {
     const k = ik(f, PAN_R - 6, PAN_R + 20);
-    return man(f, MAIDAN.MAN, norm(mix3([0, 0, -1], [0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: 0.9 * k, headTilt: 10 * k });
+    return man(f, MAIDAN.MAN, norm(mix3([0, 0, -1], [0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: 0.9 * k, headTilt: 10 * k, armF: [lerp(20, 36, k) + Math.sin(f / 15) * 4, 26], armB: [lerp(10, 30, k), 24] });
   }
   if (f < R.aag[0]) {
     const k = ik(f, R.baayein[0], R.baayein[0] + 26);
-    return man(f, MAIDAN.MAN, norm(mix3([0.75, 0, -0.66], [-0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: lerp(0.9, -0.9, k), headTilt: 10 });
+    return man(f, MAIDAN.MAN, norm(mix3([0.75, 0, -0.66], [-0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: lerp(0.9, -0.9, k), headTilt: 10 + Math.sin(f / 21) * 3, armF: [36 + Math.sin(f / 15) * 4, 26], armB: [30, 24] });
   }
   // the Fire ahead; then the half date between them; a warm light comes up on his face
   const warm = ik(f, DATE0, DATE1);
-  return man(f, MAIDAN.MAN, [0, 0, -1], { ...afraid, brow: lerp(-0.9, -0.2, warm), sweat: lerp(0.8, 0.2, warm), eyeOpen: lerp(1.15, 1.0, warm), mouth: warm > 0.5 ? "neutral" : "sad", headTilt: lerp(-2, 12, warm), armF: [14, 18], armB: [-8, 16] });
+  return man(f, MAIDAN.MAN, [0, 0, -1], { ...afraid, brow: lerp(-0.9, -0.2, warm), sweat: lerp(0.8, 0.2, warm), eyeOpen: lerp(1.15, 1.0, warm), mouth: warm > 0.5 ? "neutral" : "sad", headTilt: lerp(-2, 12, warm), lean: lerp(6, -4, ik(f, R.aag[0], R.aag[0] + 40)) + warm * 8, armF: [lerp(lerp(18, 58, ik(f, R.aag[0], R.aag[0] + 40)), 26, warm), lerp(30, 40, warm)], armB: [lerp(lerp(8, 46, ik(f, R.aag[0], R.aag[0] + 40)), 20, warm), 30] });
 };
 
 // ------------------------------------------------------------------ camera (pan/push inside each shot, soft dips between)
@@ -171,9 +171,11 @@ const K_HEAD: V3 = [AT_IN[0], 1.3, AT_IN[2]];
 /** aim for face closes: a little below the head, the camera far back with a long lens (cut-outs are scaled by the
  * distance to their feet, so a near camera at head height shrinks and drops the head) */
 const C_HEAD: V3 = [0, 1.3, 0];
+const C_MID: V3 = [0, 1.16, 0]; // owner 2026-12-18: chest-up medium shots, not a face filling the screen
+const K_MID: V3 = [AT_IN[0], 1.14, AT_IN[2]];
 const SEGS: Seg[] = [
   // akela: frame 0 = his afraid face lit orange by the fire (person + problem), push in; then crane back: alone on the ash plain
-  { a: 0, b: inLine(N1, R.akela[1], 0.55), s0: sh([0.3, 1.5, -3.6], C_HEAD, 15), s1: sh([0.22, 1.48, -3.3], C_HEAD, 13), focus: M_HEAD, range: 1.4, close: true },
+  { a: 0, b: inLine(N1, R.akela[1], 0.55), s0: sh([0.3, 1.45, -3.6], C_MID, 25), s1: sh([0.22, 1.42, -3.3], C_MID, 22), focus: M_HEAD, range: 1.4, close: true },
   { a: inLine(N1, R.akela[1], 0.55), b: R.akela[1], s0: sh([0.5, 1.7, -3.0], [0, 1.2, 0], 36), s1: sh([1.1, 2.6, -6.2], [0, 0.9, 0.4], 42), focus: [0, 1, 0], range: 6 },
   // raat: the frozen lane, he walks home (tracked); inside he sits; his palm with one date
   { a: R.raat[0], b: RA_IN, s0: sh([3.3, 1.55, 3.7], [-1.6, 1.0, 1.5], 34), s1: sh([2.5, 1.5, 3.4], [0, 1.0, 1.0], 34), focus: [-1, 1, 1.4], range: 5, out: 1, track: 1.0 },
@@ -181,14 +183,14 @@ const SEGS: Seg[] = [
   { a: PALM0, b: R.raat[1], s0: sh([0.4, 1.0, -0.9], [-1.0, 0.55, -1.9], 34), s1: sh([0.3, 0.95, -1.0], [-1.0, 0.5, -1.95], 32), focus: SIT, range: 0.6, insert: "palm" },
   // dastak: the knock (he sits, the door shakes), he goes and opens it; the boy in the doorway over his shoulder
   { a: R.dastak[0], b: C3 + 10, s0: sh([1.85, 1.35, -2.95], [-0.4, 0.95, -0.7], 44), s1: sh([1.6, 1.3, -2.8], [-0.25, 1.0, -0.4], 42), focus: [-0.4, 1, -0.9], range: 3, track: 0.95 },
-  { a: C3 + 10, b: R.dastak[1], s0: sh([0.32, 1.18, -2.75], [0.06, 0.92, 0.78], 16), s1: sh([0.26, 1.14, -2.45], [0.06, 0.9, 0.78], 14.5), focus: [0.06, 0.9, 0.78], range: 1.2, close: true, out: 1 },
+  { a: C3 + 10, b: R.dastak[1], s0: sh([0.32, 1.12, -2.75], [0.06, 0.8, 0.78], 25), s1: sh([0.26, 1.1, -2.45], [0.06, 0.8, 0.78], 23), focus: [0.06, 0.9, 0.78], range: 1.2, close: true, out: 1 },
   // aadha: his face from the boy's side (the pause), then the hands macro: break, half held out, the boy takes it
-  { a: R.aadha[0], b: HANDS0, s0: sh([0.28, 1.46, 3.25], K_HEAD, 13), s1: sh([0.22, 1.44, 2.95], K_HEAD, 11.5), focus: K_HEAD, range: 1.2, close: true, out: 0.6 },
+  { a: R.aadha[0], b: HANDS0, s0: sh([0.28, 1.4, 3.25], K_MID, 22), s1: sh([0.22, 1.38, 2.95], K_MID, 20), focus: K_HEAD, range: 1.2, close: true, out: 0.6 },
   { a: HANDS0, b: R.aadha[1], s0: sh([0.25, 1.15, 0.9], [-0.6, 0.8, -2.6], 40), s1: sh([0.2, 1.12, 0.75], [-0.6, 0.8, -2.6], 38), focus: [0, 1, 0.6], range: 0.3, insert: "hands", out: 0.5 },
   // saal: outside, the door closes, the boy walks away; the camera cranes up over the frozen roofs
   { a: R.saal[0], b: R.saal[1], s0: sh([1.3, 1.3, 3.7], [0.1, 1.0, 0.6], 40), s1: sh([2.2, 3.3, 4.15], [1.0, 0.5, 1.6], 48), focus: [0.5, 1, 1.2], range: 7, out: 1 },
   // daayein: "Ya Allah…" close; then a slow swing to his right: his own deeds
-  { a: R.daayein[0], b: PAN_R, s0: sh([0.3, 1.5, -3.5], C_HEAD, 13), s1: sh([0.24, 1.49, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
+  { a: R.daayein[0], b: PAN_R, s0: sh([0.3, 1.45, -3.5], C_MID, 22), s1: sh([0.24, 1.43, -3.2], C_MID, 20), focus: M_HEAD, range: 1.2, close: true },
   { a: PAN_R, b: R.daayein[1], s0: sh([-1.2, 1.55, -1.7], [0.05, 1.2, 0], 34), s1: sh([-4.4, 1.7, 0.2], [2.6, 0.4, 0.7], 34), focus: [2.4, 0.3, 0.6], range: 5 },
   // baayein: the same swing on, across him, to his left: the same deeds
   { a: R.baayein[0], b: R.baayein[1], s0: sh([4.0, 1.65, 0.0], [-2.0, 0.6, 0.5], 36), s1: sh([4.5, 1.75, 0.3], [-2.6, 0.4, 0.7], 34), focus: [-2.4, 0.3, 0.6], range: 5 },
@@ -196,7 +198,7 @@ const SEGS: Seg[] = [
   { a: R.aag[0], b: N9, s0: sh([1.0, 1.55, 4.9], [0.2, 0.95, -6], 34), s1: sh([0.85, 1.5, 4.3], [0.15, 1.0, -6], 33), focus: [0, 1, -30], range: 40 },
   { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.22, 0.85, -0.05], [0, 0.34, -2.2], 32), focus: MAIDAN.DATE, range: 2.5, noMan: true },
   // hadith: his face, warm now in the glow; then a crane high above: one small man, a small light, the Fire
-  { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.25, 1.42, -3.5], C_HEAD, 13), s1: sh([0.2, 1.42, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
+  { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.25, 1.4, -3.5], C_MID, 23), s1: sh([0.2, 1.4, -3.2], C_MID, 21), focus: M_HEAD, range: 1.2, close: true },
   { a: inLine(N10, R.hadith[1], 0.3), b: R.hadith[1] + 420, s0: sh([0.6, 2.2, 2.4], [0, 0.6, -2], 44), s1: sh([0.2, 8.5, 6.5], [0, 0, -6], 48), focus: [0, 0.5, -2], range: 14 },
 ];
 const segAt = (f: number): Seg => SEGS.find((s) => f < s.b) ?? SEGS[SEGS.length - 1];
@@ -377,9 +379,9 @@ const Picture: React.FC<{ f: number; so?: Shot; ctx?: SceneCtx }> = ({ f, so, ct
   const tm = ctx ? ctx.talk("mazdoor") : 0;
   const glow = ik(f, DATE0, DATE1);
   const light = (m: { a: Act }) => {
-    if (p === "maidan") return `sepia(${(0.22 + glow * 0.12).toFixed(2)}) saturate(${(0.98 + glow * 0.08).toFixed(2)}) brightness(${(0.9 + glow * 0.1).toFixed(2)}) hue-rotate(-8deg)`;
+    if (p === "maidan") return `sepia(${(0.06 + glow * 0.06).toFixed(2)}) saturate(${(1.04 + glow * 0.06).toFixed(2)}) brightness(${(0.98 + glow * 0.06).toFixed(2)})`;
     const outside = m.a.at[2] > 0.3 || (s.seg.out ?? 0) > 0.5;
-    return outside ? "saturate(0.7) brightness(0.86) hue-rotate(16deg)" : "sepia(0.22) saturate(0.92) brightness(0.92)";
+    return outside ? "saturate(0.88) brightness(0.96) hue-rotate(6deg)" : "sepia(0.07) saturate(1.02) brightness(0.99)";
   };
   const ins = !so && s.seg.insert ? insertFade(f, s.seg) : 0;
   return (
