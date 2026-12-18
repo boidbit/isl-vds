@@ -20,7 +20,7 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   nahi karna, alag alag sochna"):** 2 hits are too few to be a rule. Every set of 3 picks must differ in feeling
   (awe / mystery / warmth / suspense / hope), structure and format; at least ONE pick is a deliberate experiment outside
   the 2 hits' pattern (pain → key → ordinary man). A low share score alone never kills a pick; say it and let the owner decide.
-- Skills (in `.claude/skills/`): `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
+- Skills (in `.claude/skills/`): **`video-styles` (owner, 2026-12-18: catalogue of all styles; every story offers the options and asks the owner)**, `new-film` (script → film.json → visuals → contact sheet), `story-craft` (hook,
   structure, heart, reveal, ending from the source; story ideas list), `film-assets`
   (reuse/build/register assets), `lively-motion` (no flat/dead frames: quality bar for every scene),
   `fast-and-alive` (pace in real seconds: a new picture every 3-5 s with smooth dissolves (owner, 2026-12-04), faster voice, quick puppets, living front
@@ -157,7 +157,9 @@ screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% o
 `films/REELS-LOG.md` also says what was posted: first line kept or cut, spoken CTA yes / no / text-only, length in
 seconds. The owner edits at upload, so ask when it is not clear; never assume it from `film.json`.
 
-## Styles (owner, 2026-12-04): two styles, ask every new film
+## Styles (owner, 2026-12-04; 2026-12-18: "har story me option diye jayenge aur mujhse pucha jayega")
+**Full catalogue + how to ask: skill `video-styles` (9 styles incl. Hybrid 3D Real with CC0 photo textures and the Blender toon studio look). EVERY new story:
+show the options, recommend one with a reason, and ASK the owner; never choose a style silently.** The older notes below stay as detail.
 Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason
 (owner, 2026-12-04: "jo bhi style hai, puchna hai konsa le aur konsa best rahega"). Options: Ink (3 rang, haath ki
 drawing jaisa), Blender (3D duniya + 2D log), Ink + Blender (Blender world in ink colours + outlines, ink SVG people;
