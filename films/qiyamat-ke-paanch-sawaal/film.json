@@ -39,7 +39,14 @@
     "sfx-step-sand",
     "sfx-cloth",
     "sfx-birds",
-    "sfx-chime"
+    "sfx-chime",
+    "sfx-desert-bed",
+    "sfx-heartbeat-slow",
+    "sfx-coins",
+    "sfx-sand-thud",
+    "sfx-paper",
+    "sfx-breath-sigh",
+    "sfx-rooster-dawn"
   ],
   "captionColor": "#ffd25a",
   "languages": [
