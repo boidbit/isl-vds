@@ -13,17 +13,17 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | aadha-seb | Aadha Seb, Poori Zindagi | Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376); Tirmidhi 614 | main | film-aadha-seb (2026-12-16) |
 | aadha-seb-real | Aadha Seb, Poori Zindagi (real world) | Mashhoor waqia: Thabit (Imam Abu Hanifa ke walid) se mansoob; Hadith nahi, sanad sabit nahi (Islamweb fatwa 228376); Tirmidhi 614 | main | film-aadha-seb-real (2026-12-17) |
 | ameer-se-aage-kaun | Ameer Se Aage Kaun? | Muslim 595 | main | film-ameer-se-aage-kaun (2026-12-17) |
-| baadal-aur-baagh-ka-raaz | Baadal Aur Baagh Ka Raaz | Muslim 2984a | main archive/films; claude/adoring-newton-hixrxk, claude/bold-thompson-2qbtf0 | film-baadal-aur-baagh-ka-raaz (2026-11-27) |
+| baadal-aur-baagh-ka-raaz | Baadal Aur Baagh Ka Raaz | Muslim 2984a | main archive/films; claude/adoring-einstein-835ce8, claude/adoring-newton-hixrxk | film-baadal-aur-baagh-ka-raaz (2026-11-27) |
 | badshah-kahan-hain | Badshah Kahan Hain? | Bukhari 7382 | main | film-badshah-kahan-hain (2026-12-13) |
 | billi-aur-aurat | Billi aur Aurat | Bukhari 2365 | main | film-billi-aur-aurat (2026-11-27) |
-| charwaha-aur-iman | Charwaha Se Sky Scraper? | Muslim 1a | main archive/films; claude/bold-thompson-2qbtf0, claude/eloquent-cerf-8prtlq | - |
+| charwaha-aur-iman | Charwaha Se Sky Scraper? | Muslim 1a | main archive/films; claude/adoring-einstein-835ce8, claude/bold-thompson-2qbtf0 | - |
 | chinti-aur-lashkar | Chinti aur Lashkar | Quran 27:17 | main | film-chinti-aur-lashkar (2026-11-30) |
 | chori-ki-chadar | Chori ki Chadar | Bukhari 4234 | main | film-chori-ki-chadar (2026-12-12) |
 | daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya | Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith; Quran 57:16 | main | film-daaku-jo-deewar-par-ruk-gaya (2026-12-15) |
 | daakuon-ke-saamne-bachcha | Daakuon Ke Saamne Bachcha | Bahjat-ul-Asrar (waqia); Bukhari 6094 | main | film-daakuon-ke-saamne-bachcha (2026-12-06) |
 | do-baagh-wala | Do Baagh Wala | Quran 18:32 | main | film-do-baagh-wala (2026-12-07) |
 | do-halke-kalime | Do Halke Kalime | Bukhari 7563; Bukhari 6406 | main | film-do-halke-kalime (2026-12-14) |
-| do-khazane | Do Khazane | Bukhari 6412 | main archive/films; ccr-58acd966-bbqci1, claude/bold-thompson-2qbtf0 | film-do-khazane (2026-11-30) |
+| do-khazane | Do Khazane | Bukhari 6412 | main archive/films; ccr-58acd966-bbqci1, claude/adoring-einstein-835ce8 | film-do-khazane (2026-11-30) |
 | ek-alhamdulillah-ki-maafi | Ek Alhamdulillah ki Maafi (toon set) | Sari as-Saqati's own report (al-Khatib al-Baghdadi, Tarikh Baghdad, biography of Sari as-Saqati; Ibn al-Jawzi, Sifat al-Safwa): a fire broke out in the Karkh market of Baghdad, he was told his shop was spared and said 'Alhamdulillah', then regretted that he had wished good for himself above the Muslims, and asked Allah's forgiveness for that one Alhamdulillah for thirty years. A report about a later wali, not a Hadith.; Bukhari 13; Muslim 45 | main | film-ek-alhamdulillah-ki-maafi (2026-12-17) |
 | ek-daana-zyada | Ek Daana Zyada | Quran 17:35 | main | film-ek-daana-zyada (2026-12-05) |
 | ek-dubki | Ek Dubki | Muslim 2807 | main | film-ek-dubki (2026-12-13) |
@@ -40,7 +40,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | jahaz-ka-suraakh | Jahaz Ka Suraakh | Bukhari 2493; Bukhari 2686 | main | film-jahaz-ka-suraakh (2026-12-04) |
 | jannat-ka-aakhri-aadmi | Jannat ka Aakhri Aadmi | Bukhari 6571; Muslim 186 | main | film-jannat-ka-aakhri-aadmi (2026-12-12) |
 | jannati-kisan | Jannati Kisan | Bukhari 7519 | main | film-jannati-kisan (2026-12-17) |
-| jo-aaj-bhi-dhans-raha-hai | Jo Aaj Bhi Dhans Raha Hai | Bukhari 5789; Muslim 91a; Quran 17:37 | main archive/films; ccr-2aa8b50a-p4venp, claude/bold-thompson-2qbtf0 | film-jo-aaj-bhi-dhans-raha-hai (2026-11-29) |
+| jo-aaj-bhi-dhans-raha-hai | Jo Aaj Bhi Dhans Raha Hai | Bukhari 5789; Muslim 91a; Quran 17:37 | main archive/films; ccr-2aa8b50a-p4venp, claude/adoring-einstein-835ce8 | film-jo-aaj-bhi-dhans-raha-hai (2026-11-29) |
 | jurayj-ki-gawahi | Jurayj ki Gawahi | Bukhari 3436; Muslim 2550 | main | film-jurayj-ki-gawahi (2026-11-30) |
 | kaanton-wali-daali | Kaanton Wali Daali | Bukhari 652 | main | film-kaanton-wali-daali (2026-12-13) |
 | kabhi-khaali-na-hone-wala-haath | Kabhi Khaali Na Hone Wala Haath | Bukhari 7419; Bukhari 4684 | main | film-kabhi-khaali-na-hone-wala-haath (2026-12-14) |
@@ -62,7 +62,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | pehelwan-jo-jaan-boojh-kar-haara | Pehelwan jo Jaan Boojh kar Haara | Popular waqia about Junaid Baghdadi (told in modern Urdu books and bayans, e.g. Makhzan-e-Akhlaq p. 441); no proven sanad, not in early biographies, not a Hadith | main | film-pehelwan-jo-jaan-boojh-kar-haara (2026-12-16) |
 | phir-gunah-phir-tauba | Phir Gunah, Phir Tauba | Muslim 2758 | main | film-phir-gunah-phir-tauba (2026-12-05) |
 | pyasa-kutta | Pyase Kutte Ki Kahani | Bukhari 2363 | main | film-pyasa-kutta (2026-11-27) |
-| qarz-maaf-karne-wala-tajir | Qarz Maaf Karne Wala Tajir | Bukhari 2078; Bukhari 2077 | main archive/films; ccr-4e9c1153-m9pd8x, claude/bold-thompson-2qbtf0 | film-qarz-maaf-karne-wala-tajir (2026-11-29) |
+| qarz-maaf-karne-wala-tajir | Qarz Maaf Karne Wala Tajir | Bukhari 2078; Bukhari 2077 | main archive/films; ccr-4e9c1153-m9pd8x, claude/adoring-einstein-835ce8 | film-qarz-maaf-karne-wala-tajir (2026-11-29) |
 | raah-chalta-aadmi | Raah Chalta Aadmi Bhi Maaf | Bukhari 6408 | main | film-raah-chalta-aadmi (2026-12-14) |
 | raaste-ka-musafir | Raaste Ka Musafir (Sahih Muslim 2567) - from issue #26 | Muslim 2567 | main | - |
 | raat-ko-suraj-kahan | Raat Ko Suraj Kahan Jaata Hai | Bukhari 3199; Muslim 158 | main | film-raat-ko-suraj-kahan (2026-12-15) |
