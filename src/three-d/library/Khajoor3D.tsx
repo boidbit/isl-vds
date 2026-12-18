@@ -527,21 +527,28 @@ export const HalfDate3D: React.FC<{ at: V3; t: number; on: number }> = ({ at, t,
   const pulse = 1 + 0.08 * Math.sin(t * 3);
   return (
     <group position={at} scale={0.9 + 0.1 * on}>
-      <mesh scale={[0.14, 0.08, 0.075]} rotation={[0, 0.5, 0]}>
+      {/* a date split lengthwise, lying cut face up: the skin dome below, the amber flesh and its groove on top */}
+      <group rotation={[0, 0.5, 0]}>
+      <mesh scale={[0.17, 0.07, 0.06]} rotation={[Math.PI / 2, 0, 0]}>
         <sphereGeometry args={[1, 18, 12, 0, Math.PI]} />
         <meshStandardMaterial color="#6a2e14" roughness={0.45} emissive="#ffb24a" emissiveIntensity={0.55 * on * pulse} side={THREE.DoubleSide} />
       </mesh>
-      <mesh rotation={[0, 0.5, 0]} scale={[0.14, 0.08, 1]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[0.17, 0.07, 1]} position={[0, 0.001, 0]}>
         <circleGeometry args={[1, 18]} />
-        <meshStandardMaterial color="#c8843c" roughness={0.6} emissive="#ffd27a" emissiveIntensity={0.9 * on * pulse} side={THREE.DoubleSide} />
+        <meshStandardMaterial color="#c8843c" roughness={0.6} emissive="#ffd27a" emissiveIntensity={0.55 * on * pulse} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh position={[0, 0.004, 0]} scale={[0.11, 1, 0.012]}>
+        <boxGeometry args={[1, 0.004, 1]} />
+        <meshStandardMaterial color="#7a4420" roughness={0.8} />
+      </mesh>
+      </group>
+      <mesh>
+        <sphereGeometry args={[0.15, 14, 10]} />
+        <meshBasicMaterial color="#ffd27a" transparent opacity={0.08 * on * pulse} depthWrite={false} toneMapped={false} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.24, 14, 10]} />
-        <meshBasicMaterial color="#ffd27a" transparent opacity={0.14 * on * pulse} depthWrite={false} toneMapped={false} />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.55, 14, 10]} />
-        <meshBasicMaterial color="#ffc060" transparent opacity={0.04 * on} depthWrite={false} toneMapped={false} />
+        <sphereGeometry args={[0.42, 14, 10]} />
+        <meshBasicMaterial color="#ffc060" transparent opacity={0.025 * on} depthWrite={false} toneMapped={false} />
       </mesh>
       <pointLight color="#ffc870" intensity={2.4 * on * pulse} distance={2.2} decay={1.6} />
     </group>

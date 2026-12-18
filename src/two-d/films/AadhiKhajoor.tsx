@@ -91,7 +91,7 @@ const IN: V3 = [0.0, 0, -0.6];
 const SIT: V3 = [KOTHRI.CHARPAI[0] + 0.15, 0, KOTHRI.CHARPAI[2] + 0.38];
 const AT_IN: V3 = [-0.3, 0, -0.38]; // just inside, at the hinge side, holding the door
 const BOY_AT: V3 = [0.06, 0, 0.78];
-const BOY_GO: V3 = [2.6, 0, 2.0];
+const BOY_GO: V3 = [1.7, 0, 2.4];
 const shiver = (f: number, a = 1) => a * (Math.sin(f * 2.1) * 0.6 + Math.sin(f * 3.7) * 0.4);
 const walkPose = (f: number, on: boolean): Partial<MusafirPose> => ({ walk: on ? 1 : 0, step: f / 5.4 });
 
@@ -123,7 +123,7 @@ const manK = (f: number, talkM: number): Act | null => {
   const toBoy = norm(sub(BOY_AT, AT_IN));
   const open = ik(f, OPEN0, OPEN1);
   const speaking = f >= M4 - 2;
-  if (f < M4 - 4) return man(f, AT_IN, toBoy, { ...cold, armF: [42, 82], armB: [lerp(10, 70, open), 18], headTilt: f > N4 ? 14 : 4, brow: f > N4 ? -0.9 : 0.4, eyeOpen: f > N4 ? 0.75 : 1.1, look: f > N4 + 30 ? 0.4 : 0 }, heldDate(false));
+  if (f < M4 - 4) return man(f, AT_IN, toBoy, { ...cold, armF: [16, 26], armB: [lerp(10, 34, open), 16], headTilt: f > N4 ? 14 : 4, brow: f > N4 ? -0.9 : 0.4, eyeOpen: f > N4 ? 0.75 : 1.1, look: f > N4 + 30 ? 0.4 : 0 }, heldDate(false));
   return man(f, AT_IN, toBoy, { ...cold, lean: 6, brow: -0.3, mouth: speaking && talkM > 0.05 ? "open" : "neutral", talk: talkM, armF: [82, 14], armB: [40, 70], headTilt: 6 }, heldDate(true));
 };
 
@@ -181,20 +181,20 @@ const SEGS: Seg[] = [
   { a: PALM0, b: R.raat[1], s0: sh([0.4, 1.0, -0.9], [-1.0, 0.55, -1.9], 34), s1: sh([0.3, 0.95, -1.0], [-1.0, 0.5, -1.95], 32), focus: SIT, range: 0.6, insert: "palm" },
   // dastak: the knock (he sits, the door shakes), he goes and opens it; the boy in the doorway over his shoulder
   { a: R.dastak[0], b: C3 + 10, s0: sh([1.85, 1.35, -2.95], [-0.4, 0.95, -0.7], 44), s1: sh([1.6, 1.3, -2.8], [-0.25, 1.0, -0.4], 42), focus: [-0.4, 1, -0.9], range: 3, track: 0.95 },
-  { a: C3 + 10, b: R.dastak[1], s0: sh([0.32, 1.18, -2.75], [0.06, 0.92, 0.78], 16), s1: sh([0.26, 1.14, -2.45], [0.06, 0.9, 0.78], 14.5), focus: [0.06, 0.9, 0.78], range: 1.2, close: true, out: 0.6 },
+  { a: C3 + 10, b: R.dastak[1], s0: sh([0.32, 1.18, -2.75], [0.06, 0.92, 0.78], 16), s1: sh([0.26, 1.14, -2.45], [0.06, 0.9, 0.78], 14.5), focus: [0.06, 0.9, 0.78], range: 1.2, close: true, out: 1 },
   // aadha: his face from the boy's side (the pause), then the hands macro: break, half held out, the boy takes it
   { a: R.aadha[0], b: HANDS0, s0: sh([0.28, 1.46, 3.25], K_HEAD, 13), s1: sh([0.22, 1.44, 2.95], K_HEAD, 11.5), focus: K_HEAD, range: 1.2, close: true, out: 0.6 },
-  { a: HANDS0, b: R.aadha[1], s0: sh([0.5, 1.2, -1.3], [0, 1.0, 0.6], 30), s1: sh([0.45, 1.15, -1.1], [0, 1.0, 0.6], 28), focus: [0, 1, 0.4], range: 0.5, insert: "hands" },
+  { a: HANDS0, b: R.aadha[1], s0: sh([0.25, 1.15, 0.9], [-0.6, 0.8, -2.6], 40), s1: sh([0.2, 1.12, 0.75], [-0.6, 0.8, -2.6], 38), focus: [0, 1, 0.6], range: 0.3, insert: "hands", out: 0.5 },
   // saal: outside, the door closes, the boy walks away; the camera cranes up over the frozen roofs
-  { a: R.saal[0], b: R.saal[1], s0: sh([1.3, 1.3, 3.7], [0.1, 1.0, 0.6], 40), s1: sh([2.3, 6.4, 4.15], [0.6, 0.3, 0.9], 50), focus: [0.5, 1, 1.2], range: 7, out: 1 },
+  { a: R.saal[0], b: R.saal[1], s0: sh([1.3, 1.3, 3.7], [0.1, 1.0, 0.6], 40), s1: sh([2.2, 3.3, 4.15], [1.0, 0.5, 1.6], 48), focus: [0.5, 1, 1.2], range: 7, out: 1 },
   // daayein: "Ya Allah…" close; then a slow swing to his right: his own deeds
   { a: R.daayein[0], b: PAN_R, s0: sh([0.3, 1.5, -3.5], C_HEAD, 13), s1: sh([0.24, 1.49, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
   { a: PAN_R, b: R.daayein[1], s0: sh([-1.2, 1.55, -1.7], [0.05, 1.2, 0], 34), s1: sh([-4.4, 1.7, 0.2], [2.6, 0.4, 0.7], 34), focus: [2.4, 0.3, 0.6], range: 5 },
   // baayein: the same swing on, across him, to his left: the same deeds
   { a: R.baayein[0], b: R.baayein[1], s0: sh([4.0, 1.65, 0.0], [-2.0, 0.6, 0.5], 36), s1: sh([4.5, 1.75, 0.3], [-2.6, 0.4, 0.7], 34), focus: [-2.4, 0.3, 0.6], range: 5 },
   // aag: over his shoulder at the Fire, which rises; then a low glide past him to the glowing half date
-  { a: R.aag[0], b: N9, s0: sh([0.25, 1.65, 1.7], [0, 1.2, -12], 44), s1: sh([0.2, 1.6, 1.25], [0, 1.25, -12], 42), focus: [0, 1, -30], range: 40 },
-  { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.14, 0.45, -1.05], [0, 0.3, -2.2], 38), focus: MAIDAN.DATE, range: 2.5, noMan: true },
+  { a: R.aag[0], b: N9, s0: sh([0.7, 2.0, 4.4], [0, 1.2, -12], 30), s1: sh([0.55, 1.9, 3.7], [0, 1.25, -12], 30), focus: [0, 1, -30], range: 40 },
+  { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.18, 0.72, -0.35], [0, 0.32, -2.2], 34), focus: MAIDAN.DATE, range: 2.5, noMan: true },
   // hadith: his face, warm now in the glow; then a crane high above: one small man, a small light, the Fire
   { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.25, 1.42, -3.5], C_HEAD, 13), s1: sh([0.2, 1.42, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
   { a: inLine(N10, R.hadith[1], 0.3), b: R.hadith[1] + 420, s0: sh([0.6, 2.2, 2.4], [0, 0.6, -2], 44), s1: sh([0.2, 8.5, 6.5], [0, 0, -6], 48), focus: [0, 0.5, -2], range: 14 },
@@ -285,17 +285,19 @@ const Arm: React.FC<{ from: P2; wrist: P2; k: number; sleeve: string; sleeveShad
 const DateBig: React.FC<{ half?: boolean; r?: number; rot?: number; glow?: number }> = ({ half, r = 6.2, rot = 0, glow = 0 }) => (
   <g transform={`rotate(${rot})`}>
     {glow > 0 && <ellipse cx={0} cy={0} rx={r * 2.4} ry={r * 1.8} fill="#ffcc70" opacity={0.25 * glow} />}
-    <ellipse cx={0} cy={0} rx={r} ry={r * 0.58} fill="#5a200e" stroke={OUT} strokeWidth={0.7} />
+    <ellipse cx={0} cy={0} rx={r} ry={r * 0.42} fill={half ? "#6e3416" : "#7a3a18"} stroke={OUT} strokeWidth={0.7} />
+    <path d={`M ${-r * 0.98} 0 Q ${-r * 1.08} ${-r * 0.06} ${-r * 0.9} ${-r * 0.14}`} stroke="#3a1a08" strokeWidth={0.6} fill="none" />
     {half ? (
       <>
-        <ellipse cx={0} cy={-r * 0.1} rx={r * 0.9} ry={r * 0.34} fill="#c98a4c" stroke={OUT} strokeWidth={0.4} />
-        <path d={`M ${-r * 0.55} ${-r * 0.1} Q 0 ${-r * 0.02} ${r * 0.55} ${-r * 0.1}`} stroke="#7a4a24" strokeWidth={0.7} fill="none" />
+        <ellipse cx={0} cy={-r * 0.04} rx={r * 0.88} ry={r * 0.3} fill="#d09a5a" stroke={OUT} strokeWidth={0.4} />
+        <path d={`M ${-r * 0.62} ${-r * 0.04} L ${r * 0.62} ${-r * 0.04}`} stroke="#8a5428" strokeWidth={1.1} strokeLinecap="round" fill="none" />
+        <ellipse cx={-r * 0.3} cy={-r * 0.16} rx={r * 0.25} ry={r * 0.05} fill="#f0c890" opacity={0.6} />
       </>
     ) : (
       <>
-        <path d={`M ${-r * 0.7} ${-r * 0.1} Q ${-r * 0.2} ${-r * 0.4} ${r * 0.5} ${-r * 0.25}`} stroke="#8a3e1c" strokeWidth={0.5} fill="none" />
-        <path d={`M ${-r * 0.5} ${r * 0.2} Q 0 ${r * 0.05} ${r * 0.6} ${r * 0.18}`} stroke="#2e0e04" strokeWidth={0.5} fill="none" />
-        <ellipse cx={-r * 0.35} cy={-r * 0.25} rx={r * 0.22} ry={r * 0.08} fill="#d88a5a" opacity={0.6} />
+        <path d={`M ${-r * 0.7} ${-r * 0.08} Q ${-r * 0.2} ${-r * 0.28} ${r * 0.5} ${-r * 0.18}`} stroke="#a85a2c" strokeWidth={0.5} fill="none" />
+        <path d={`M ${-r * 0.5} ${r * 0.16} Q 0 ${r * 0.04} ${r * 0.6} ${r * 0.14}`} stroke="#3e1606" strokeWidth={0.5} fill="none" />
+        <ellipse cx={-r * 0.3} cy={-r * 0.2} rx={r * 0.32} ry={r * 0.06} fill="#e8a070" opacity={0.7} />
       </>
     )}
   </g>
@@ -331,10 +333,10 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const lower = ik(f, at(0.5), at(0.9));
   const K = 7;
   const s = K * HAND_K;
-  const lFrom: P2 = [230, 2100];
-  const rFrom: P2 = [870, 2100];
-  const lw: P2 = [lerp(468, 380, brk), lerp(1240, 1265, brk) + lower * 120 + tremble];
-  const rw: P2 = [lerp(612, 700, brk) + give * 150, lerp(1240, 1260, brk) - give * 130 - tremble + lower * 40 * (taken ? 1 : 0)];
+  const lFrom: P2 = [-160, 1900];
+  const rFrom: P2 = [1000, 2140];
+  const lw: P2 = [lerp(330, 250, brk), lerp(1330, 1360, brk) + lower * 110 + tremble];
+  const rw: P2 = [lerp(620, 690, brk) + give * 90, lerp(1380, 1400, brk) - give * 170 - tremble];
   // centre of a palm: 15 hand units up the arm from the wrist
   const palm = (from: P2, w: P2, d = 15): P2 => {
     const dx = w[0] - from[0], dy = w[1] - from[1];
@@ -343,10 +345,10 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   };
   const whole = brk < 0.45;
   const pl = palm(lFrom, lw), pr = palm(rFrom, rw);
-  const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={8} rot={180 + 12} /></g>;
-  const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={8} rot={180 - 12} /></g>;
-  const boyFrom: P2 = [1340, 1560];
-  const bw: P2 = taken ? [lerp(905, 1240, away), lerp(1135, 1420, away)] : [lerp(1290, 905, reach), lerp(1480, 1135, reach)];
+  const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 + 12} /></g>;
+  const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 - 12} /></g>;
+  const boyFrom: P2 = [1300, 860];
+  const bw: P2 = taken ? [lerp(890, 1220, away), lerp(1000, 860, away)] : [lerp(1240, 890, reach), lerp(880, 1000, reach)];
   const bk = 5.4;
   return (
     <g>
@@ -354,11 +356,11 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
       <Arm from={rFrom} wrist={rw} k={K} {...manArm} mode="open" thumb={-1} curl={taken ? 0.3 : 0.2} after={halfR} />
       {whole && (
         <g transform={`translate(${(pl[0] + pr[0]) / 2} ${(pl[1] + pr[1]) / 2 - 6}) scale(${s})`}>
-          <DateBig r={9.5} rot={brk * 8} />
+          <DateBig r={10} rot={-20 + brk * 8} />
         </g>
       )}
       {(reach > 0 || taken) && (
-        <Arm from={boyFrom} wrist={bw} k={bk} {...boyArm} mode="open" thumb={1} curl={taken ? lerp(0.25, 0.62, close) : lerp(0.1, 0.2, reach)} after={taken ? <g transform="translate(0 14)"><DateBig half r={8 * (K / bk)} rot={200} /></g> : undefined} />
+        <Arm from={boyFrom} wrist={bw} k={bk} {...boyArm} mode="open" thumb={1} curl={taken ? lerp(0.25, 0.62, close) : lerp(0.1, 0.2, reach)} after={taken ? <g transform="translate(0 14)"><DateBig half r={9 * (K / bk)} rot={200} /></g> : undefined} />
       )}
     </g>
   );
