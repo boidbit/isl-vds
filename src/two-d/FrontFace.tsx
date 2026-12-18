@@ -110,6 +110,14 @@ const Eye: React.FC<{
   const pr = (10 - p.wide * 2) * s * (look.pupil ?? 1);
   const lid = Math.max(0, Math.min(0.6, look.lid ?? 0));
   const lidMid = y - ry * (1 - 2 * lid);
+  // closed eye (sleep, prayer, a blink): one soft downward curve with a tiny lash tick, no white slit
+  if (p.eyeOpen <= 0.3)
+    return (
+      <g transform={`rotate(${-(look.tilt ?? 0) * side} ${x} ${y})`}>
+        <path d={`M ${x - rx} ${y - 2} Q ${x} ${y + 12 * s} ${x + rx} ${y - 2}`} fill="none" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+        <path d={`M ${x + side * rx * 0.9} ${y + 1} l ${side * 6 * s} ${3 * s}`} fill="none" stroke={OUT} strokeWidth={3.5} strokeLinecap="round" />
+      </g>
+    );
   return (
     <g transform={`rotate(${-(look.tilt ?? 0) * side} ${x} ${y})`}>
       <ellipse
@@ -117,7 +125,7 @@ const Eye: React.FC<{
         cy={y}
         rx={rx}
         ry={ry}
-        fill="#fffaf0"
+        fill={p.eyeOpen > 0.3 ? "#fffaf0" : look.skin}
         {...st}
         strokeWidth={4}
       />

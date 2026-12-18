@@ -1,416 +1,366 @@
-// Nazar Se Hifazat (Sahih al-Bukhari 3371 + Sahih Muslim 2708): Ink style (library/Ink.tsx), a "dua reel".
-// A mother, her crying child and the old dua that goes from hand to head. The Arabic dua is spoken first, then its
-// tarjuma; on screen the Arabic letters rise like a golden arch over mother and child (Amiri font, harakat from the
-// source text of Bukhari 3371), the roman meaning under each phrase, dark wisps (no shapes, no figures) dissolve in the
-// light. Islamic rules: the Prophet ﷺ, Ibrahim, Hasan and Husain are never drawn: only the unnamed mother, child,
-// grandmother and a traveller (tasawwur, said in the description). People come from the look pool (inkPoolLook).
+// Nazar Se Hifazat (nazar-se-hifazat, Short 9:16, Sahih al-Bukhari 3371 + Sahih Muslim 2708): Hybrid 3D Real, MODERN world.
+// Owner (2026-12-18): "hybrid 3d modern world me 2.5d puppet" (the first Ink version was all front-facing, flat). Now a real 3D camera in
+// a modern flat at night (window with a lit city, sofa, rug, lamp) and a modern city street at dusk (glass towers, lamps, cars, a hotel),
+// with our 2D look-pool puppets standing in it (front / side / back / top views from the camera), and close-up faces over a blurred 3D room.
+// A dua reel: the narrator speaks the Arabic dua FIRST, then its tarjuma; the Arabic glows on screen (AmiriQuran, harakat from the Bukhari text),
+// the roman under each phrase. Dark wisps (no figures) leave the room through the window. The Prophet ﷺ, Ibrahim, Hasan and Husain are never
+// drawn; unnamed mother, child, grandmother and a traveller only (tasawwur, said in the description).
+// People (look pool, logged): maa 9001 p0, ladka 9002 p1, nani 9003 p2, naujawan 9005 p2.
 // Nominal frames = the Urdu voice clock (NazarSeHifazatClock).
 
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { tr, type FilmVisuals, type SceneVisual } from "../film/types";
+import type { Lang } from "../film/schema";
+import { tr, type FilmVisuals, type SceneCtx, type SceneVisual } from "../film/types";
 import { useAmiriQuran } from "../film/Tilawat";
-import { ARMS, Bricks, C, cam, Glow, Hut, InkGrain, InkShots, io, k01, ManBack, ManFull, ManSide, Moon, outE, rnd, Stars, type InkShot, type ArmPose } from "../library/Ink";
-import { inkPoolLook, type InkPick } from "../library/InkPool";
+import { blink, VH, VW } from "../kit";
+import { CameraRig, moveShot, PostFX, Blob, type Shot, type V3 } from "../../three-d/library/World3D";
+import { RealSebLights } from "../../three-d/library/RealOrchard";
+import { SebSky } from "../../three-d/library/Orchard3D";
+import { Dust3D, Shafts3D } from "../../three-d/library/Feel3D";
+import { ModernFlat, ModernStreet, RM, ST, SuitCase, Wisps3D } from "../../three-d/library/RealModern";
+import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
+import type { Look, MusafirPose } from "../Musafir";
+import { MusafirFront, type FrontPose } from "../FrontFace";
+import { poolLook, poolScale } from "../library/LookPool";
 import { L, R } from "./NazarSeHifazatClock";
 
-// ---------------------------------------------------------------- the people (look pool, ink adapter; picks logged)
-const MAA = inkPoolLook("maa", 9001, 0);
-const LADKA = inkPoolLook("ladka", 9002, 1);
-const NANI = inkPoolLook("nani", 9003, 2);
-const NAUJ = inkPoolLook("naujawan", 9005, 2);
+type SId = keyof typeof R;
+const SIDS = Object.keys(R) as SId[];
+const cl = (v: number) => Math.max(0, Math.min(1, v));
+const ck = (f: number, a: number, b: number) => cl((f - a) / Math.max(1, b - a));
+const io = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const ik = (f: number, a: number, b: number) => io(ck(f, a, b));
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const sn = (f: number, p: number, ph = 0) => Math.sin(f / p + ph);
+const sh = (pos: V3, at: V3, fov = 40, roll = 0): Shot => ({ pos, at, fov, roll });
+const drift = (f: number, s: Shot, a = 0.02): Shot => ({ ...s, pos: [s.pos[0] + sn(f, 37) * a, s.pos[1] + sn(f, 29) * a * 0.7, s.pos[2] + sn(f, 43) * a * 0.5] });
 
-const f1 = (n: number) => Math.round(n * 10) / 10;
-/** place a pick: feet at (x, feet), s = body scale, drawn about the feet (the Ink puppet's local feet are (500,1000)) */
-const Pl: React.FC<{ x: number; feet: number; s: number; pick: InkPick; flip?: boolean; children: React.ReactNode }> = ({ x, feet, s, pick, flip, children }) => (
-  <g transform={`translate(${f1(x)} ${f1(feet)}) scale(${Math.round(s * pick.sx * (flip ? -1 : 1) * 1000) / 1000} ${Math.round(s * pick.sy * 1000) / 1000}) translate(-500 -1000)`}>{children}</g>
-);
-const Shadow: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => <ellipse cx={x} cy={y + 6} rx={w} ry={w * 0.14} fill={C.ink} opacity={0.4} />;
+// ------------------------------------------------------------------ people (random look pool, logged in films/look-pool-log.json)
+const MAA: Partial<Look> = poolLook("maa", 9001, 0);
+const LADKA: Partial<Look> = poolLook("ladka", 9002, 1);
+const NANI: Partial<Look> = poolLook("nani", 9003, 2);
+const NAUJ: Partial<Look> = poolLook("naujawan", 9005, 2);
+const H_M = 1.7 * poolScale("maa");
+const H_C = 1.72 * poolScale("ladka");
+const H_N = 1.62 * poolScale("nani");
+const H_T = 1.76 * poolScale("naujawan");
+const base = (f: number, seed: number): Partial<MusafirPose> => ({ time: f / 30, step: 0, walk: 0, eyeOpen: blink(f, seed) });
 
-// ---------------------------------------------------------------- the room, the window, the night
-const Motes: React.FC<{ t: number; x0: number; y0: number; w: number; h: number; n?: number; color?: string }> = ({ t, x0, y0, w, h, n = 14, color = C.yelL }) => (
-  <g>
-    {Array.from({ length: n }, (_, k) => (
-      <circle key={k} cx={x0 + rnd(k + 3) * w + Math.sin(t / 30 + k) * 18} cy={y0 + ((rnd(k + 40) * h - t * (0.5 + rnd(k) * 0.6) + h * 4) % h)} r={2 + rnd(k + 9) * 4} fill={color} opacity={0.25 + 0.4 * rnd(k + 5)} />
-    ))}
-  </g>
-);
-
-/** A night room: dusky wall, a window with the moon and stars, a warm lamp pool on the floor. Floor line at y=1560. */
-const Room: React.FC<{ t: number; id: string; warm?: number }> = ({ t, id, warm = 0.5 }) => (
-  <g>
-    <rect x={-500} y={-500} width={2080} height={2060} fill="#2a2f78" />
-    <g opacity={0.35}>
-      <g transform="translate(-500 -300)">
-        <Bricks w={2080} h={1860} seed={31} tint="#3b3f96" line={0.4} />
-      </g>
-    </g>
-    <rect x={-500} y={1560} width={2080} height={900} fill="#3b2a66" stroke={C.ink} strokeWidth={7} />
-    <rect x={-500} y={1700} width={2080} height={900} fill="#2a1d4e" opacity={0.5} />
-    {/* the window */}
-    <clipPath id={`${id}-w`}>
-      <path d="M640 840 L640 520 C640 380 940 380 940 520 L940 840 Z" />
-    </clipPath>
-    <g clipPath={`url(#${id}-w)`}>
-      <rect x={600} y={340} width={380} height={520} fill="#16236a" />
-      <rect x={600} y={600} width={380} height={260} fill="#2648b4" opacity={0.6} />
-      <g transform="translate(640 380) scale(0.35)">
-        <Stars t={t} n={26} h={1000} />
-      </g>
-      <Moon x={820} y={560} r={58} />
-    </g>
-    <path d="M640 840 L640 520 C640 380 940 380 940 520 L940 840 Z" fill="none" stroke={C.ink} strokeWidth={10} />
-    <path d="M790 400 L790 840 M640 640 L940 640" stroke={C.ink} strokeWidth={7} />
-    <rect x={618} y={836} width={344} height={26} rx={6} fill="#3b2a66" stroke={C.ink} strokeWidth={7} />
-    <Glow id={`${id}-m`} cx={800} cy={1180} r={520} color={C.blueL} o={0.2} />
-    {/* the lamp pool */}
-    <Glow id={`${id}-l`} cx={260} cy={1300} r={760} color={C.yel} o={0.3 * warm * 2} />
-    <path d="M120 1560 L420 1560 L520 1700 L40 1700 Z" fill="#c8434a" stroke={C.ink} strokeWidth={6} opacity={0.65} />
-  </g>
-);
-
-// ---------------------------------------------------------------- scene 1: the mother, the crying child (0-522)
-/** Mother stands behind her child; her right hand rests on his head. */
-const MotherChild: React.FC<{ t: number; x?: number; feet?: number; s?: number; cry?: number; calm?: number; hand?: number; smile?: number }> = ({ t, x = 430, feet = 1560, s = 1.12, cry = 1, calm = 0, hand = 1, smile = 0 }) => {
-  const c = cry * (1 - calm);
-  const rArm: ArmPose = { sh: 20 + 6 * (1 - hand), el: -42 * hand - 8, open: 1 };
-  return (
-    <g>
-      <Shadow x={x} y={feet} w={190 * s} />
-      <Pl x={x} feet={feet} s={s} pick={MAA}>
-        <ManFull t={t} kind="folk" look={MAA.look} mood={{ eye: 0.9, brow: 0.4 * (1 - calm) + 0.2 * smile, mouth: 0, lookX: 0.3, lookY: 0.9, smile: smile * 0.7 }} l={ARMS.down} r={rArm} />
-      </Pl>
-      <Shadow x={x + 190 * s} y={feet + 40} w={120 * s} />
-      <Pl x={x + 190 * s} feet={feet + 40} s={s * 1.02} pick={LADKA}>
-        <ManFull t={t + 7} kind="folk" kid look={LADKA.look} mood={{ eye: calm < 0.5 ? 0.18 + 0.67 * calm * 2 : 0.85 - 0.73 * (calm - 0.5) * 2, brow: 0.7 * c, mouth: 0.85 * c, lookX: 0, lookY: 0.2, smile: 0.5 * calm * calm }} l={ARMS.down} r={ARMS.down} sway={c > 0.3 ? 1 : 0} />
-      </Pl>
-      {c > 0.3 &&
-        [0, 1].map((k) => {
-          const p = ((t * 0.045 + k * 0.5) % 1);
-          return <ellipse key={k} cx={x + 190 * s + (k ? 30 : -30) * s} cy={feet + 40 - 700 * s * 0.76 + p * 140} rx={9} ry={15} fill={C.blueL} opacity={(1 - p) * 0.9} />;
-        })}
-    </g>
-  );
-};
-
-const s1A = (t: number, len: number) => {
-  const p = io(t / len);
-  return (
-    <g transform={cam(520 + 30 * p, 880 + 20 * p, 1.28 - 0.1 * p, t, 2.5, 0.8 - 1.2 * p)}>
-      <Room t={t} id="s1a" />
-      <MotherChild t={t} />
-      <Motes t={t} x0={0} y0={400} w={1080} h={1100} n={10} />
-    </g>
-  );
-};
-
-const blink = (t: number, at: number) => (t > at && t < at + 4 ? 0.12 : 1);
-
-/** close-up on the mother's face (the full puppet, zoomed): worried, her eyes go to the child */
-const s1B = (t: number, len: number) => {
-  const p = io(t / len);
-  return (
-    <g transform={cam(446 + 20 * p, 690 + 30 * p, 2.7 + 0.35 * p, t, 3, -1.5 + 3 * p)}>
-      <Room t={t} id="s1b" warm={0.8} />
-      <MotherChild t={t} cry={1} />
-    </g>
-  );
-};
-
-/** three generations: each hand on the next head / shoulder, a gold light that travels down the row */
-const s1C = (t: number, len: number) => {
-  const p = io(t / len);
-  const feet = 1560;
-  const xN = 250;
-  const xM = 560;
-  const xL = 830;
-  const g1 = io(k01(t, 40, 90));
-  const g2 = io(k01(t, 90, 140));
-  return (
-    <g transform={cam(540 + 40 * (1 - p), 900, 1.0 + 0.12 * p, t, 2.5, 1.0 - 1.4 * p)}>
-      <Room t={t + 20} id="s1c" warm={0.7} />
-      <Shadow x={xN} y={feet} w={170} />
-      <Pl x={xN} feet={feet} s={1.0} pick={NANI}>
-        <ManFull t={t} kind="folk" look={NANI.look} mood={{ eye: 0.9, brow: 0.15, mouth: 0, lookX: 0.5, lookY: 0, smile: 0.5 }} l={ARMS.down} r={{ sh: 70 * g1 + 8, el: -20 * g1, open: 1 }} />
-      </Pl>
-      <Shadow x={xM} y={feet} w={190} />
-      <Pl x={xM} feet={feet} s={1.1} pick={MAA}>
-        <ManFull t={t + 4} kind="folk" look={MAA.look} mood={{ eye: 0.9, brow: 0, mouth: 0, lookX: 0.4, lookY: 0.3, smile: 0.3 }} l={ARMS.down} r={{ sh: 40 * g2 + 8, el: -20 * g2, open: 1 }} />
-      </Pl>
-      <Shadow x={xL} y={feet} w={120} />
-      <Pl x={xL} feet={feet} s={1.05} pick={LADKA}>
-        <ManFull t={t + 9} kind="folk" kid look={LADKA.look} mood={{ eye: 0.5, brow: 0.2, mouth: 0, lookX: 0, lookY: 0.1, smile: 0.2 }} l={ARMS.down} r={ARMS.down} />
-      </Pl>
-      {/* the light: nani's hand → the mother's head → the child's head */}
-      <Glow id="s1c-g1" cx={xM - 40} cy={840} r={260 * g1} color={C.yel} o={0.6 * g1 * (1 - 0.4 * g2)} />
-      <Glow id="s1c-g2" cx={xL - 10} cy={1010} r={240 * g2} color={C.yel} o={0.65 * g2} />
-      <Motes t={t} x0={100} y0={400} w={900} h={1100} n={16} />
-    </g>
-  );
-};
-
-/** close-up on the child: the crying stops, the eyes close, a small smile */
-const s1D = (t: number, len: number) => {
-  const p = io(t / len);
-  const calm = io(k01(t, 15, 120));
-  return (
-    <g transform={cam(650 - 10 * p, 1125 - 20 * p, 3.0 + 0.3 * p, t, 3, 1.2 - 2.4 * p)}>
-      <Room t={t + 40} id="s1d" warm={1} />
-      <Glow id="s1d-g" cx={640} cy={1100} r={420} color={C.yel} o={0.25 * calm} />
-      <MotherChild t={t} cry={1} calm={calm} />
-    </g>
-  );
-};
-
-// ---------------------------------------------------------------- scene 2: the dua, spoken in Arabic, then its meaning (522-1008)
-const Night: React.FC<{ t: number; id: string }> = ({ t, id }) => (
-  <g>
-    <rect x={-500} y={-500} width={2080} height={2100} fill="#10164f" />
-    <Stars t={t} n={46} h={1200} />
-    <Moon x={960} y={120} r={56} glow={C.yel} />
-    <rect x={-500} y={1790} width={2080} height={900} fill="#201a4a" stroke={C.ink} strokeWidth={7} />
-    {/* the beam */}
-    <linearGradient id={`${id}-b`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stopColor={C.yelL} stopOpacity={0.1} />
-      <stop offset="1" stopColor={C.yel} stopOpacity={0.34} />
-    </linearGradient>
-    <path d="M400 -200 L680 -200 L940 1800 L140 1800 Z" fill={`url(#${id}-b)`} />
-    <ellipse cx={540} cy={1810} rx={430} ry={46} fill={C.yel} opacity={0.28} />
-  </g>
-);
-
-/** dark wisps (no figures): they drift to the beam and dissolve at `at` (nominal local frame) */
-const Wisp: React.FC<{ t: number; k: number; from: number; at: number }> = ({ t, k, from, at }) => {
-  const arrive = io(k01(t, 0, at));
-  const gone = k01(t, at, at + 26);
-  if (gone >= 1) return null;
-  const x = from + (560 - from) * arrive * 0.62;
-  const y = 1200 + k * 160 - 30 * arrive + Math.sin(t / 14 + k) * 16;
-  return (
-    <g opacity={(1 - gone) * 0.85} transform={`translate(${f1(x)} ${f1(y)}) scale(${1 + gone * 0.7})`}>
-      <path d="M-120 20 C-80 -70 -10 -40 20 -80 C70 -130 120 -60 90 -10 C140 20 60 80 0 60 C-50 90 -110 70 -120 20 Z" fill="#2b1f4d" stroke="#6b5aa8" strokeWidth={4} />
-      <path d="M-60 10 C-30 -20 10 -10 40 -30" stroke="#6b5aa8" strokeWidth={4} fill="none" opacity={0.7} />
-    </g>
-  );
-};
-
-const s2A = (t: number, len: number) => {
-  const p = io(t / len);
-  const raise = io(k01(t, 10, 50));
-  const rn = Math.sin(t / 12);
-  return (
-    <g transform={cam(540, 1000 + 10 * p, 1.0 + 0.04 * p, t, 2, 0.8 - 1.4 * p)}>
-      <Night t={t} id="s2a" />
-      <Shadow x={420} y={1790} w={150} />
-      <Pl x={420} feet={1790} s={0.76} pick={MAA}>
-        <ManFull t={t} kind="folk" look={MAA.look} mood={{ eye: 0.1 + 0.15 * (rn > 0.8 ? 1 : 0), brow: 0.2, mouth: 0.1 + 0.1 * Math.max(0, Math.sin(t / 3)), lookX: 0, lookY: 0.3 }} l={{ sh: ARMS.pray.sh * raise + 8, el: ARMS.pray.el * raise, open: 1 }} r={{ sh: ARMS.pray.sh * raise + 8, el: ARMS.pray.el * raise, open: 1 }} />
-      </Pl>
-      <Shadow x={610} y={1810} w={100} />
-      <Pl x={610} feet={1810} s={0.78} pick={LADKA}>
-        <ManFull t={t + 6} kind="folk" kid look={LADKA.look} mood={{ eye: 0.2, brow: 0.2, mouth: 0, lookX: 0, lookY: 0.2, smile: 0.25 }} l={ARMS.down} r={ARMS.down} />
-      </Pl>
-      <Wisp t={t} k={0} from={1250} at={T.w1 - 522} />
-      <Wisp t={t} k={1} from={1320} at={T.w2 - 522} />
-      <Wisp t={t} k={2} from={-260} at={T.w3 - 522} />
-      <Glow id="s2a-g" cx={540} cy={1480} r={380 + 40 * Math.sin(t / 10)} color={C.yel} o={0.22 + 0.2 * io(k01(t, 150, 260))} />
-      <Motes t={t} x0={200} y0={900} w={700} h={900} n={18} />
-    </g>
-  );
-};
-
-/** the same night from behind: mother and child face the light, the wisps break on it */
-const s2B = (t: number, len: number) => {
-  const p = io(t / len);
-  return (
-    <g transform={cam(540, 1000 + 10 * p, 1.0 - 0.04 * p, t, 2.5, -1.2 + 2 * p)}>
-      <Night t={t + 50} id="s2b" />
-      <Shadow x={460} y={1790} w={150} />
-      <Pl x={460} feet={1790} s={0.76} pick={MAA}>
-        <ManBack t={t} look={MAA.look} walk={0} />
-      </Pl>
-      <Shadow x={640} y={1810} w={100} />
-      <Pl x={640} feet={1810} s={0.78} pick={LADKA}>
-        <ManBack t={t + 5} look={LADKA.look} walk={0} />
-      </Pl>
-      <Wisp t={t + 220} k={0} from={1250} at={T.w1 - 522 - (743 - 522) + 220 + 30} />
-      <Wisp t={t + 220} k={1} from={1320} at={T.w2 - 522 - (743 - 522) + 220 + 30} />
-      <Wisp t={t + 220} k={2} from={-260} at={T.w3 - 522 - (743 - 522) + 220 + 30} />
-      {Array.from({ length: 6 }, (_, k) => {
-        const r = 150 + k * 130 + ((t * 1.6) % 130);
-        return <circle key={k} cx={540} cy={1450} r={r} fill="none" stroke={C.yelL} strokeWidth={4} opacity={Math.max(0, 0.4 - r / 1100)} />;
-      })}
-      <Motes t={t} x0={150} y0={800} w={800} h={1000} n={20} />
-    </g>
-  );
-};
-
-// the key frames of the dua scene (nominal): Arabic phrases, tarjuma phrases, wisps dissolving
+// ------------------------------------------------------------------ key frames (the Urdu voice)
+const L1 = L["s1-maa#0"];
+const L2 = L["s1-maa#1"];
+const L3 = L["s2-dua#0"];
+const L4 = L["s2-dua#1"];
+const L5 = L["s3-jagah#0"];
+const L6 = L["s4-sawal#0"];
 const T = {
-  ar1: L["s2-dua#0"] + 8,
-  ar2: L["s2-dua#0"] + 78,
-  ar3: L["s2-dua#0"] + 142,
-  tj1: L["s2-dua#1"] + 40,
-  tj2: L["s2-dua#1"] + 112,
-  tj3: L["s2-dua#1"] + 190,
-  w1: L["s2-dua#1"] + 122,
-  w2: L["s2-dua#1"] + 156,
-  w3: L["s2-dua#1"] + 205,
+  ar1: L3 + 8,
+  ar2: L3 + 78,
+  ar3: L3 + 142,
+  tj1: L4 + 40,
+  tj2: L4 + 112,
+  tj3: L4 + 190,
+  w1: L4 + 122,
+  w2: L4 + 156,
+  w3: L4 + 205,
+};
+const K = {
+  FACE_M: 104, // the mother's worry
+  LINE: L2 + 3, // three generations
+  CALM: 340, // the child calms
+  CALM_W: 430,
+  PRAY: R["s2-dua"][0],
+  BACK: 750, // wisps leave through the window
+  WALK: R["s3-jagah"][0],
+  DUA: 1108,
+  DOOR: 1190,
+  HOME: R["s4-sawal"][0],
+  FACE_E: L6 + 70,
+  END_CARD: L6 + 88,
 };
 
-// ---------------------------------------------------------------- scene 3: a new place (1008-1279)
-const Dusk: React.FC<{ t: number; id: string }> = ({ t, id }) => (
-  <g>
-    <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stopColor="#16236a" />
-      <stop offset="0.7" stopColor="#d4625c" />
-      <stop offset="1" stopColor="#f5c64f" />
-    </linearGradient>
-    <rect x={-800} y={-600} width={2680} height={2100} fill={`url(#${id}-s)`} />
-    <Stars t={t} n={30} h={650} />
-    <Moon x={880} y={380} r={52} />
-    <path d="M-300 1360 C0 1260 250 1330 520 1290 C800 1250 1000 1340 1500 1280 L1500 1500 L-300 1500 Z" fill="#5a3a2c" stroke={C.ink} strokeWidth={6} />
-    <rect x={-800} y={1480} width={2680} height={1200} fill="#c0766a" stroke={C.ink} strokeWidth={7} />
-    <rect x={-800} y={1680} width={2680} height={1200} fill="#9b4f4d" opacity={0.5} />
-  </g>
-);
+// ------------------------------------------------------------------ people on stage
+const P = (key: string, look: Partial<Look>, h: number, at: V3, face: V3, pose: Partial<MusafirPose>, extra: Partial<Puppet3DActor> = {}): Puppet3DActor => ({ key, at, face, h, look, pose, light: "r", ...extra });
 
-const s3A = (t: number, len: number) => {
-  const p = t / len;
-  const x = -120 + 780 * io(p);
+const cry = (f: number) => ({ eyeOpen: 0.3 + 0.12 * Math.sin(f / 5), brow: -0.7, mouth: "sad" as const, headTilt: 9 + 2 * sn(f, 6), look: 0.2 });
+const calmKid = (k: number) => ({ eyeOpen: lerp(0.25, 1, ck(k, 0.2, 0.8)), brow: lerp(-0.5, 0.25, k), mouth: (k > 0.6 ? "smile" : "neutral") as "smile" | "neutral", headTilt: lerp(9, 0, k), look: 0 });
+
+/** s1 + s4: mother, child, (grandmother) in the flat. `k` = how calm the child is (0 crying .. 1 calm). */
+const flatPeople = (f: number, k: number, who: { nani?: boolean; hand?: boolean; arrangement?: "front" | "row" | "home" }): Puppet3DActor[] => {
+  const arr = who.arrangement ?? "front";
+  const out: Puppet3DActor[] = [];
+  const kid = k < 0.5 ? { ...cry(f), ...(k > 0 ? {} : {}) } : calmKid(k);
+  const mAt: V3 = arr === "row" ? [-0.15, 0, -0.1] : arr === "home" ? [0.15, 0, -0.35] : [0.3, 0, -0.35];
+  const cAt: V3 = arr === "row" ? [1.15, 0, 0.1] : arr === "home" ? [-0.5, 0, 0.0] : [-0.3, 0, 0.0];
+  const nAt: V3 = arr === "row" ? [-1.6, 0, -0.3] : [1.05, 0, -0.6];
+  out.push(
+    P("maa", MAA, H_M, mAt, arr === "row" ? [0.7, 0, 0.7] : [-0.25, 0, 1], { ...base(f, 5), lean: 3, headTilt: -3 + 2 * sn(f, 31), armF: who.hand ? [68, 12] : [10, 18], armB: [4, 14], brow: k < 0.5 ? -0.35 : 0.3, mouth: k < 0.6 ? "neutral" : "smile", look: -0.4 }, { hero: true }),
+  );
+  out.push(P("ladka", LADKA, H_C, cAt, arr === "row" ? [-0.5, 0, 1] : [0.3, 0, 1], { ...base(f, 9), lean: 2, armF: [6, 12], armB: [2, 10], ...kid }));
+  if (who.nani) out.push(P("nani", NANI, H_N, nAt, arr === "row" ? [0.8, 0, 0.6] : [-0.6, 0, 0.8], { ...base(f, 13), lean: 4, headTilt: 3, armF: [10, 20], armB: [6, 16], brow: 0.3, mouth: "smile", look: 0.2 }));
+  return out;
+};
+
+/** s2: mother and child kneel on the rug and pray (dua hands), eyes soft */
+const prayers = (f: number, at: V3, face: V3, glow: number): Puppet3DActor[] => {
+  const pr = (seed: number, tilt: number): Partial<MusafirPose> => ({ ...base(f, seed), kneel: 1, lean: 5, headTilt: tilt + 1.5 * sn(f, 27, seed), armF: [48, 78], armB: [48, 78], eyeOpen: 0.22 + 0.1 * Math.sin(f / 40 + seed), brow: 0.15 + 0.3 * glow, mouth: glow > 0.6 ? "smile" : "neutral", look: -0.2 });
+  const side: V3 = [face[2] * 0.75, 0, -face[0] * 0.75];
+  return [
+    P("maa", MAA, H_M, at, face, pr(5, 6), { hero: true }),
+    P("ladka", LADKA, H_C, [at[0] + side[0], 0, at[2] + side[2]], face, pr(9, 8)),
+  ];
+};
+
+/** s3: the traveller walks the pavement, stops at the hotel, back to the camera */
+const WALK_X = ST.X + 5.2;
+const trav = (f: number): { a: Puppet3DActor; z: number; x: number } => {
+  if (f < K.DUA) {
+    const k = ck(f, K.WALK, K.DUA);
+    const z = lerp(4.5, -3.0, io(k));
+    return { z, x: WALK_X, a: P("tr", NAUJ, H_T, [WALK_X, 0, z], [0, 0, -1], { ...base(f, 5), walk: 1, step: f / 3.3, lean: 4, headTilt: 2, armF: [10, 12], armB: [-8, 12], brow: 0.1, mouth: "neutral", look: 0.2 }, { hero: true, light: "l" }) };
+  }
+  const k = ck(f, K.DUA, K.DOOR);
+  const z = lerp(-3.0, ST.HOTEL_Z + 0.3, io(k));
+  const standing = f >= K.DOOR - 6;
+  const x = lerp(WALK_X, ST.X + 5.6, ik(f, K.DOOR - 30, K.DOOR + 10));
+  const face: V3 = f < K.DOOR - 40 ? [0.2, 0, -1] : [1, 0, 0];
+  return { z, x, a: P("tr", NAUJ, H_T, [x, 0, z], face, { ...base(f, 5), walk: standing ? 0 : 1, step: f / 3.4, lean: 3, headTilt: -2, armF: standing ? [60 + 14 * ik(f, K.DOOR + 10, K.DOOR + 40), 50] : [10, 12], armB: standing ? [58, 52] : [-8, 12], brow: 0.3, mouth: "neutral", look: 0.3 }, { hero: true, light: "l" }) };
+};
+
+// ------------------------------------------------------------------ the shot plan
+const TONE = {
+  night: "brightness(1.02) saturate(1.08)",
+  warm: "brightness(1.04) saturate(1.1) sepia(0.1)",
+  dusk: "brightness(1.0) saturate(1.1) hue-rotate(-3deg)",
+};
+type Kind = "face" | "world";
+type FaceSpec = { who: "maa" | "ladka" | "nani" | "nauj"; pose: Partial<FrontPose>; s0?: number; push?: number; x?: number; y?: number; light?: "l" | "r"; a: number; b: number };
+type Plan = { kind: Kind; shot: Shot; focus: V3; range: number; actors: Puppet3DActor[]; face?: FaceSpec; tone?: string; bloom?: number; beam?: boolean; glow?: { at: V3; i: number }; street?: boolean; extra?: React.ReactNode };
+const empty: Puppet3DActor[] = [];
+const faceBg = (f: number, pos: V3, at: V3, extra: Partial<Plan>): Plan => ({ kind: "face", shot: drift(f, sh(pos, at, 40), 0.012), focus: pos, range: 0.3, actors: empty, ...extra });
+
+const wispFrom: V3 = [-0.2, 1.0, -0.7];
+const wispTo: V3 = [-0.2, 1.7, RM.Z0 - 0.5];
+
+const planAt = (f: number): Plan => {
+  // ---------------------------------------------------------------- s1: a crying child, a worried mother, the old dua
+  if (f < K.FACE_M) {
+    // frame 0: mother + crying child in the flat, the lit window and city behind; the camera pushes in and drifts round
+    const s = moveShot(f, 0, K.FACE_M, sh([2.3, 1.0, 4.0], [0.1, 0.72, -0.3], 46), sh([1.3, 1.05, 3.0], [0.1, 0.78, -0.3], 44));
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [0.1, 0.9, -0.3], range: 5, actors: flatPeople(f, 0, { hand: true }), tone: TONE.night };
+  }
+  if (f < K.LINE)
+    return faceBg(f, [0.9, 1.4, 1.6], [-0.9, 1.4, -4.0], {
+      range: 9,
+      face: { who: "maa", a: K.FACE_M, b: K.LINE, s0: 1.75, push: 0.2, y: 1450, light: "r", pose: { brow: -0.45, lookX: lerp(-0.5, -0.3, ck(f, K.FACE_M, K.LINE)), lookY: 0.15, mouth: "neutral", tilt: -3, turn: -0.15 } },
+      tone: TONE.night,
+    });
+  if (f < K.CALM) {
+    // three generations in a row: the camera slides from grandmother to the child; a gold glow travels with it ("the dua goes down")
+    const k = ck(f, K.LINE, K.CALM);
+    const s = moveShot(f, K.LINE, K.CALM, sh([-2.3, 1.1, 3.8], [-1.4, 0.95, -0.3], 52), sh([1.8, 1.1, 3.6], [0.8, 0.95, 0.0], 50));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [lerp(-1.5, 0.9, k), 0.95, 0], range: 5, actors: flatPeople(f, 0, { nani: true, arrangement: "row", hand: true }), tone: TONE.night, glow: { at: [lerp(-1.6, 1.1, io(k)), 1.3, 0.9], i: 7 * Math.sin(Math.PI * Math.min(1, k * 1.1)) } };
+  }
+  if (f < K.CALM_W)
+    return faceBg(f, [0.4, 0.95, 2.2], [-1.5, 1.2, -4.0], {
+      range: 7,
+      face: { who: "ladka", a: K.CALM, b: K.CALM_W, s0: 1.75, push: 0.15, y: 1450, light: "r", pose: { brow: lerp(-0.5, 0.3, ck(f, K.CALM, K.CALM_W)), eyeOpen: lerp(0.55, 1, ck(f, K.CALM + 20, K.CALM_W)), mouth: f > K.CALM + 50 ? "smile" : "sad", lookX: lerp(0.4, -0.2, ck(f, K.CALM, K.CALM_W)), lookY: lerp(0.6, 0.1, ck(f, K.CALM, K.CALM_W)), tilt: lerp(5, -1, ck(f, K.CALM, K.CALM_W)), turn: 0.1, tear: lerp(0.9, 0, ck(f, K.CALM, K.CALM + 60)) } },
+      tone: TONE.warm,
+    });
+  if (f < K.PRAY) {
+    // low angle on mother and the calm child, her hand on his head
+    const s = moveShot(f, K.CALM_W, K.PRAY, sh([1.1, 0.42, 2.7], [0.15, 0.95, -0.3], 52), sh([0.5, 0.5, 2.4], [0.15, 1.0, -0.3], 48));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [0.15, 0.9, -0.3], range: 4.5, actors: flatPeople(f, 1, { hand: true }), tone: TONE.warm };
+  }
+  // ---------------------------------------------------------------- s2: the dua (Arabic first), then the tarjuma; the wisps leave through the window
+  if (f < K.BACK) {
+    const k = ck(f, K.PRAY, K.BACK);
+    const s = moveShot(f, K.PRAY, K.BACK, sh([-1.0, 1.85, 3.0], [0.35, 0.9, 0.0], 44), sh([1.2, 1.55, 3.0], [0.4, 0.8, 0.0], 40));
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [0.4, 0.7, 0.0], range: 4, actors: prayers(f, [0.1, 0, 0.0], [0.15, 0, 1], 0), tone: TONE.night, beam: true, bloom: 0.5, glow: { at: [0.4, 1.6, 0.4], i: 2 + 2 * Math.sin(k * 6) } };
+  }
+  if (f < R["s2-dua"][1]) {
+    const k = ck(f, K.BACK, R["s2-dua"][1]);
+    const w = ik(f, T.w1, T.w3 + 30);
+    const s = moveShot(f, K.BACK, R["s2-dua"][1], sh([-0.1, 1.2, 2.9], [-0.2, 1.35, -3.6], 52), sh([-0.2, 1.15, 1.9], [-0.2, 1.4, -3.8], 48));
+    return {
+      kind: "world",
+      shot: drift(f, s, 0.01),
+      focus: [0.5, 1.2, -2.2],
+      range: 10,
+      actors: prayers(f, [0.1, 0, -0.5], [0, 0, -1], w),
+      tone: TONE.night,
+      beam: true,
+      bloom: 0.5 + 0.3 * w,
+      glow: { at: [0.4, 1.5, -0.2], i: 2 + 4 * w },
+      extra: <Wisps3D f={f} from={wispFrom} to={wispTo} t0={T.w1 - 30} t1={T.w3 + 10} n={22} />,
+    };
+  }
+  // ---------------------------------------------------------------- s3: a new place: a modern street at dusk, a hotel
+  if (f < K.DUA) {
+    // tracking: the camera walks backwards ahead of him; towers, lamps and cars converge behind him
+    const tv = trav(f);
+    const s = moveShot(f, K.WALK, K.DUA, sh([WALK_X - 1.7, 1.05, 0.2], [WALK_X, 1.0, 3.8], 48), sh([WALK_X - 1.9, 1.0, -6.0], [WALK_X, 1.0, -2.6], 46));
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [WALK_X, 1, tv.z], range: 6, actors: [tv.a], tone: TONE.dusk, street: true, extra: <SuitCase at={[tv.x - 0.55, 0, tv.z + 0.15]} yaw={0.3} /> };
+  }
+  if (f < K.DOOR) {
+    // he steps off, stops and says the dua (open palms): the lit lobby blurs behind him
+    return faceBg(f, [ST.X + 3.5, 1.45, ST.HOTEL_Z + 3.3], [ST.X + 10, 1.8, ST.HOTEL_Z - 1.2], {
+      range: 10,
+      face: { who: "nauj", a: K.DUA, b: K.DOOR, s0: 1.55, push: 0.15, y: 1250, light: "l", pose: { hands: "dua", handsUp: ik(f, K.DUA + 8, K.DUA + 40), brow: 0.35, lookX: lerp(0.1, -0.1, ck(f, K.DUA, K.DOOR)), lookY: 0.1, mouth: "neutral", tilt: -2, turn: 0.1, eyeOpen: 0.85 } },
+      tone: TONE.dusk,
+      street: true,
+    });
+  }
+  if (f < K.HOME) {
+    // the door opens, warm light spills over him (back view): low camera, slow orbit
+    const tv = trav(f);
+    const s = moveShot(f, K.DOOR, K.HOME, sh([ST.X + 2.4, 0.8, ST.HOTEL_Z + 3.6], [ST.X + 6.6, 1.2, ST.HOTEL_Z - 0.4], 52), sh([ST.X + 3.4, 0.85, ST.HOTEL_Z + 2.8], [ST.X + 6.9, 1.35, ST.HOTEL_Z - 0.4], 46));
+    return { kind: "world", shot: drift(f, s, 0.012), focus: [ST.X + 6, 1.2, ST.HOTEL_Z], range: 8, actors: [tv.a], tone: TONE.warm, street: true, extra: <SuitCase at={[tv.x - 0.2, 0, tv.z + 0.7]} yaw={1.2} /> };
+  }
+  // ---------------------------------------------------------------- s4: back home: the question to the viewer
+  if (f < K.FACE_E) {
+    const s = moveShot(f, K.HOME, K.FACE_E, sh([1.0, 1.15, 3.7], [0.0, 0.95, -0.4], 48), sh([0.5, 1.1, 2.8], [0.0, 0.95, -0.4], 44));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [0, 0.95, -0.3], range: 5, actors: flatPeople(f, 1, { nani: true, arrangement: "home", hand: true }), tone: TONE.warm, glow: { at: [0, 1.4, 0.8], i: 3 } };
+  }
+  return faceBg(f, [0.6, 1.3, 2.0], [-1.0, 1.3, -4.0], {
+    range: 9,
+    face: { who: "maa", a: K.FACE_E, b: R["s4-sawal"][1] + 200, s0: 1.7, push: 0.15, y: 1180 + 300 * ik(f, K.END_CARD - 12, K.END_CARD + 8), light: "r", pose: { brow: 0.45, lookX: 0, lookY: 0, mouth: "smile", tilt: 3, turn: 0.05 } },
+    tone: TONE.warm,
+    glow: { at: [0, 1.4, 0.8], i: 3 },
+  });
+};
+
+// ------------------------------------------------------------------ 3D world: the flat at x = 0, the street at x = 60
+const World: React.FC<{ f: number; plan?: Plan }> = ({ f, plan }) => {
+  const t = f / 30;
+  const p = plan ?? planAt(f);
+  const inFlat = p.shot.pos[0] < 30;
+  const warm = ik(f, T.w1, T.w3 + 30) * (f < K.WALK ? 1 : 0) + (f >= K.HOME ? 1 : 0);
+  const door = ik(f, K.DOOR, K.DOOR + 40);
+  const at: V3 = [p.focus[0], 0, p.focus[2]];
   return (
-    <g transform={cam(440 + 140 * p, 1300, 1.0 + 0.1 * p, t, 3, -0.8 + 1.2 * p)}>
-      <Dusk t={t} id="s3a" />
-      <g transform="translate(560 120) scale(0.78)">
-        <Hut open={0} t={t} seed={44} />
+    <>
+      <CameraRig shot={p.shot} />
+      <SebSky u={inFlat ? 0.45 : 0.2} />
+      {!inFlat && <RealSebLights u={0.2} at={at} shadow={24} boost={1.1} ambBoost={2.6} />}
+      <group visible={inFlat}>
+        <ModernFlat t={t} lamp={f >= K.PRAY && f < K.BACK ? 0.75 : 1} warm={Math.min(1, warm)} />
+      </group>
+      <group visible={!inFlat}>
+        <ModernStreet t={t} lamps={1} door={door} />
+      </group>
+      {p.glow && <pointLight position={p.glow.at} color="#ffcc66" intensity={p.glow.i} distance={9} decay={1.7} />}
+      {p.beam && <Shafts3D beams={[{ from: [0.3, RM.H, 0.1], to: [0.3, 0, 0.1], r: 1.0 }]} opacity={0.075} />}
+      {inFlat && <Dust3D c={[0.3, 1.2, 0]} t={t} r={3.2} n={120} color="#ffe8b8" size={0.02} />}
+      {p.extra}
+      {p.actors
+        .filter((a) => a.at[1] < 0.1)
+        .map((a) => (
+          <Blob key={a.key} x={a.at[0]} z={a.at[2]} r={a.h * 0.22} opacity={0.35} />
+        ))}
+      <PostFX focus={p.focus} range={p.range} bloom={p.bloom ?? 0.35} saturation={0.12} contrast={0.1} brightness={0.0} />
+    </>
+  );
+};
+
+// ------------------------------------------------------------------ 2D layer: puppets standing in the 3D, close-up faces
+const LOOKOF = { maa: MAA, ladka: LADKA, nani: NANI, nauj: NAUJ } as const;
+
+const FaceCU: React.FC<{ f: number; spec: FaceSpec; tone?: string }> = ({ f, spec, tone }) => {
+  const k = ck(f, spec.a, spec.b);
+  const s = (spec.s0 ?? 1.7) + (spec.push ?? 0.2) * io(k);
+  const x = (spec.x ?? VW / 2) + sn(f, 46) * 10 + (1 - io(k)) * 14;
+  const y = (spec.y ?? 1650) + sn(f, 53) * 5;
+  return (
+    <>
+      <rect width={VW} height={VH} fill="#0a0c18" opacity={0.1} />
+      <g transform={`translate(${x} ${y})`} style={tone ? { filter: tone } : undefined}>
+        <MusafirFront x={0} y={0} s={s} look={LOOKOF[spec.who]} pose={{ t: f / 30, eyeOpen: blink(f, 5), ...spec.pose }} light={spec.light} />
       </g>
-      <Shadow x={x} y={1690} w={200} />
-      <Pl x={x} feet={1690} s={0.95} pick={NAUJ}>
-        <ManSide t={t} look={NAUJ.look} walk={1} />
-      </Pl>
-      <Motes t={t} x0={0} y0={900} w={1080} h={700} n={10} color={C.cream} />
-    </g>
+    </>
   );
 };
 
-const s3B = (t: number, len: number) => {
-  const p = io(t / len);
-  const arms = io(k01(t, 10, 40));
-  const ring = k01(t, 40, 100);
-  return (
-    <g transform={cam(540, 1180 - 30 * p, 1.02 + 0.14 * p, t, 2.5, 1.0 - 1.6 * p)}>
-      <Dusk t={t + 30} id="s3b" />
-      <g transform="translate(380 190) scale(0.7)">
-        <Hut open={io(k01(t, 70, 130))} t={t} seed={44} />
-      </g>
-      {/* the dome of light that rises over him and the hut */}
-      <Glow id="s3b-g" cx={540} cy={1250} r={620 * io(ring)} color={C.yel} o={0.4 * io(ring)} />
-      {ring > 0 && ring < 1 && <ellipse cx={540} cy={1280} rx={700 * ring} ry={300 * ring} fill="none" stroke={C.yelL} strokeWidth={5} opacity={1 - ring} />}
-      <Shadow x={330} y={1690} w={160} />
-      <Pl x={330} feet={1690} s={0.92} pick={NAUJ}>
-        <ManFull t={t} kind="folk" look={NAUJ.look} mood={{ eye: 0.1 + 0.15 * (Math.sin(t / 12) > 0.8 ? 1 : 0), brow: 0.2, mouth: 0.1 + 0.1 * Math.max(0, Math.sin(t / 3)), lookX: 0, lookY: 0.2 }} l={{ sh: ARMS.pray.sh * arms + 8, el: ARMS.pray.el * arms, open: 1 }} r={{ sh: ARMS.pray.sh * arms + 8, el: ARMS.pray.el * arms, open: 1 }} />
-      </Pl>
-      <Motes t={t} x0={100} y0={700} w={900} h={900} n={16} />
-    </g>
-  );
+const Picture: React.FC<{ f: number; ctx?: SceneCtx }> = ({ f }) => {
+  const p = planAt(f);
+  if (p.kind === "face" && p.face)
+    return (
+      <>
+        {p.actors.length > 0 && <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => `${p.tone ?? ""} blur(1.5px)`} />}
+        <FaceCU f={f} spec={p.face} tone={p.tone} />
+      </>
+    );
+  if (!p.actors.length) return null;
+  return <Puppets3D shot={p.shot} actors={p.actors} heroMinPx={0} filter={() => p.tone} />;
 };
 
-// ---------------------------------------------------------------- scene 4: tonight (1279-end)
-const s4A = (t: number, len: number) => {
-  const p = io(t / len);
-  return (
-    <g transform={cam(540, 980 + 30 * p, 1.02 - 0.08 * p, t, 2, -0.8 + 1.0 * p)}>
-      <Room t={t + 60} id="s4a" warm={1} />
-      <Shadow x={830} y={1560} w={150} />
-      <Pl x={830} feet={1560} s={0.95} pick={NANI}>
-        <ManFull t={t} kind="folk" look={NANI.look} mood={{ eye: 0.9, brow: 0.1, mouth: 0, lookX: -0.4, lookY: 0.2, smile: 0.5 }} l={ARMS.down} r={ARMS.down} />
-      </Pl>
-      <MotherChild t={t} x={360} feet={1560} s={0.98} cry={0} calm={1} hand={1} smile={1} />
-      <Glow id="s4a-g" cx={430} cy={900} r={520} color={C.yel} o={0.28} />
-      <Motes t={t} x0={0} y0={400} w={1080} h={1100} n={14} />
-    </g>
-  );
-};
-
-// ---------------------------------------------------------------- scene table
-const scene = (id: keyof typeof R, shots: InkShot[], beats?: (number | null)[], extra = 0): SceneVisual => {
-  const [a, b] = R[id] as readonly [number, number];
-  const range: [number, number] = [a, b + extra];
-  return { nominal: [a, b], beats, render: (f) => <InkShots f={f} id={id} range={range} shots={shots} /> };
-};
-
-const visualsScenes: Record<string, SceneVisual> = {
-  "s1-maa": scene(
-    "s1-maa",
-    [
-      { at: 0, draw: s1A },
-      { at: 104, draw: s1B },
-      { at: 188, draw: s1C },
-      { at: 340, draw: s1D },
-    ],
-    [null, L["s1-maa#1"]],
-  ),
-  "s2-dua": scene("s2-dua", [
-    { at: 522, draw: s2A },
-    { at: 750, draw: s2B },
-  ]),
-  "s3-jagah": scene("s3-jagah", [
-    { at: 1008, draw: s3A },
-    { at: 1108, draw: s3B },
-  ]),
-  // the last scene keeps drawing under the ending, so its range is extended
-  "s4-sawal": scene("s4-sawal", [{ at: 1279, draw: s4A }], undefined, 600),
-};
-
-// ---------------------------------------------------------------- overlay: hook, the Arabic dua + tarjuma, end card
+// ------------------------------------------------------------------ overlay: hook, the Arabic dua + tarjuma, end card
 const AR = ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ", "مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ", "وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ"];
 const MEAN = {
   ur: ["Allah ke mukammal kalimaat ki panah", "har shaitan se, har zehreeli cheez se", "aur har buri nazar se"],
   en: ["in Allah's perfect words I seek refuge", "from every devil, every poisonous pest", "and from every evil eye"],
 };
 const ROMAN = ["A'udhu bi kalimatillahit-tammati", "min kulli shaytanin wa hammatin", "wa min kulli aynin lammah"];
-
-const textStyle = (size: number): React.CSSProperties => ({
+const YEL = "#ffd25a";
+const textStyle = (size: number, color = YEL): React.CSSProperties => ({
   fontFamily: "Inter, 'DejaVu Sans', sans-serif",
   fontWeight: 900,
   fontSize: size,
-  color: C.yel,
+  color,
   textAlign: "center",
-  WebkitTextStroke: `${Math.round(size / 9)}px ${C.ink}`,
+  WebkitTextStroke: `${Math.round(size / 9)}px #14100a`,
   paintOrder: "stroke fill",
   textShadow: "0 8px 18px rgba(0,0,0,0.45)",
 });
-
-const END_CARD = L["s4-sawal#0"] + 88;
+const END_CARD = K.END_CARD;
 const DUA_A = R["s2-dua"][0] + 6;
 const DUA_B = R["s2-dua"][1] - 4;
+const outE = (k: number) => 1 - Math.pow(1 - k, 3);
 
 const Phrase: React.FC<{ f: number; at: number; ar: string; roman: string; mean: string; y: number; show: number }> = ({ f, at, ar, roman, mean, y, show }) => {
-  const k = outE(k01(f, at, at + 18));
-  const m = outE(k01(f, show, show + 16));
+  const k = outE(ck(f, at, at + 18));
+  const m = outE(ck(f, show, show + 16));
   const glow = 0.55 + 0.25 * Math.sin(f / 9);
   if (k <= 0) return null;
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 22}px)` }}>
-      <div style={{ fontFamily: "AmiriQuran, 'DejaVu Sans', serif", fontSize: 80, lineHeight: 1.2, direction: "rtl", color: "#ffe6a0", textShadow: `0 0 ${24 * glow}px rgba(245,198,79,${glow}), 0 4px 10px rgba(0,0,0,0.5)` }}>{ar}</div>
-      <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 600, fontSize: 28, color: C.cream, opacity: 0.8, marginTop: 12, letterSpacing: 0.5 }}>{roman}</div>
-      <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 40, color: C.yelL, marginTop: 8, opacity: m, transform: `translateY(${(1 - m) * 10}px)`, textShadow: `0 2px 8px ${C.ink}` }}>{mean}</div>
+      <div style={{ fontFamily: "AmiriQuran, 'DejaVu Sans', serif", fontSize: 80, lineHeight: 1.2, direction: "rtl", color: "#ffe6a0", textShadow: `0 0 ${24 * glow}px rgba(245,198,79,${glow}), 0 4px 10px rgba(0,0,0,0.6)` }}>{ar}</div>
+      <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 600, fontSize: 28, color: "#f4ecd8", opacity: 0.85, marginTop: 12, letterSpacing: 0.5, textShadow: "0 2px 6px #000" }}>{roman}</div>
+      <div style={{ fontFamily: "Inter, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: 40, color: "#ffe28a", marginTop: 8, opacity: m, transform: `translateY(${(1 - m) * 10}px)`, textShadow: "0 2px 8px #000" }}>{mean}</div>
     </div>
   );
 };
 
-const Overlay: React.FC<{ f: number; lang: "ur" | "en" }> = ({ f, lang }) => {
+const DIPS: { at: number; col: string; w: number }[] = [
+  { at: K.FACE_M, col: "#0c1020", w: 5 },
+  { at: K.LINE, col: "#0c1020", w: 5 },
+  { at: K.CALM, col: "#0c1020", w: 5 },
+  { at: K.CALM_W, col: "#16100c", w: 5 },
+  { at: K.PRAY, col: "#0c1020", w: 8 },
+  { at: K.BACK, col: "#0c1020", w: 6 },
+  { at: K.WALK, col: "#241a30", w: 9 },
+  { at: K.DUA, col: "#241a30", w: 5 },
+  { at: K.DOOR, col: "#241a30", w: 5 },
+  { at: K.HOME, col: "#0c1020", w: 9 },
+  { at: K.FACE_E, col: "#16100c", w: 5 },
+];
+
+const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   useAmiriQuran();
-  const hook = f < 80 ? Math.min(1, f / 8) * (1 - k01(f, 66, 80)) : 0;
+  const hook = f < 80 ? Math.min(1, f / 8) * (1 - ck(f, 66, 80)) : 0;
+  const dip = Math.max(0, ...DIPS.map((d) => 1 - Math.abs(f - d.at) / d.w));
+  const dipCol = DIPS.reduce((b, d) => (Math.abs(f - d.at) < Math.abs(f - b.at) ? d : b)).col;
   return (
     <AbsoluteFill>
-      <InkGrain f={f} />
       {hook > 0 && (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 330, opacity: hook }}>
-          <div style={{ ...textStyle(76), lineHeight: 1.12, maxWidth: 940 }}>{tr(lang, { ur: "Bachcha ruwansa…\nkya nazar lag gayi?", en: "A child crying…\nthe evil eye?" })}</div>
+          <div style={{ ...textStyle(76), lineHeight: 1.12, maxWidth: 940, whiteSpace: "pre-line" }}>{tr(lang, { ur: "Bachcha ruwansa…\nkya nazar lag gayi?", en: "A child crying…\nthe evil eye?" })}</div>
         </AbsoluteFill>
       )}
       {f >= DUA_A && f < DUA_B && (
-        <AbsoluteFill style={{ opacity: Math.min(1, (f - DUA_A) / 10) * (1 - k01(f, DUA_B - 14, DUA_B)) }}>
+        <AbsoluteFill style={{ opacity: Math.min(1, (f - DUA_A) / 10) * (1 - ck(f, DUA_B - 14, DUA_B)) }}>
+          <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(6,8,20,0.62) 0%, rgba(6,8,20,0.5) 38%, rgba(6,8,20,0) 56%)" }} />
           {AR.map((a, i) => (
             <Phrase key={i} f={f} at={[T.ar1, T.ar2, T.ar3][i]} ar={a} roman={ROMAN[i]} mean={MEAN[lang][i]} y={[170, 385, 600][i]} show={[T.tj1, T.tj2, T.tj3][i]} />
           ))}
@@ -418,38 +368,57 @@ const Overlay: React.FC<{ f: number; lang: "ur" | "en" }> = ({ f, lang }) => {
       )}
       {f >= END_CARD && (
         <AbsoluteFill style={{ alignItems: "center", paddingTop: 170, opacity: Math.min(1, (f - END_CARD) / 10) }}>
-          <div style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 32, color: C.cream, marginBottom: 18, textShadow: `0 2px 6px ${C.ink}` }}>Sahih al-Bukhari 3371</div>
+          <div style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 32, color: "#f4ecd8", marginBottom: 18, textShadow: "0 2px 6px #14100a" }}>Sahih al-Bukhari 3371</div>
           <div style={{ ...textStyle(92), maxWidth: 900, lineHeight: 1.1 }}>{tr(lang, { ur: "Dua baap se beton tak.", en: "A dua, parent to child." })}</div>
         </AbsoluteFill>
       )}
+      {dip > 0 && <AbsoluteFill style={{ background: dipCol, opacity: io(dip) * 0.6 }} />}
     </AbsoluteFill>
   );
 };
 
-// ---------------------------------------------------------------- sounds (nominal frames)
+// ------------------------------------------------------------------ sounds (real CC0 recordings already in the library; nominal frames)
 const s = (file: string, at: number, volume: number, until?: number) => ({ file: `sfx/real/${file}`, at, volume, ...(until !== undefined ? { until } : {}) });
 const g = (file: string, at: number, volume: number) => ({ file: `sfx/${file}`, at, volume });
 
+const scene = (id: SId): SceneVisual => ({
+  nominal: [R[id][0], R[id][1]],
+  world: (f) => <World f={f} />,
+  render: (f, ctx) => <Picture f={f} ctx={ctx} />,
+  ...(id === "s1-maa" ? { beats: [null, L2] } : {}),
+});
+
 export const nazarSeHifazatVisuals: FilmVisuals = {
-  scenes: visualsScenes,
+  scenes: Object.fromEntries(SIDS.map((id) => [id, scene(id)])),
   // the overlay draws the Arabic + its meaning itself: the word captions step aside there
   noCaptions: (f) => f >= DUA_A && f < DUA_B,
   sfx: [
-    s("crickets.mp3", 0, 0.25, 1008),
-    s("baby-cry.mp3", 6, 0.32, 150),
-    s("breath-sigh.mp3", 150, 0.3),
-    s("magic-shimmer.mp3", 232, 0.4),
-    s("magic-shimmer.mp3", 282, 0.4),
-    s("heartbeat-slow.mp3", 360, 0.3, 522),
+    s("room-fan.mp3", 0, 0.12, K.WALK),
+    s("baby-cry.mp3", 6, 0.3, K.CALM),
+    s("breath-sigh.mp3", K.CALM + 40, 0.3),
+    s("magic-shimmer.mp3", 232, 0.35),
+    s("magic-shimmer.mp3", 282, 0.35),
+    s("heartbeat-slow.mp3", 360, 0.25, K.PRAY),
     s("magic-shimmer.mp3", T.ar1, 0.35),
-    s("breeze.mp3", 540, 0.25, 1008),
     s("magic-shimmer.mp3", T.w1, 0.4),
     s("magic-shimmer.mp3", T.w3, 0.45),
-    s("step-sand.mp3", 1010, 0.35, 1100),
-    s("breeze.mp3", 1010, 0.25, 1279),
-    s("magic-shimmer.mp3", 1150, 0.4),
-    s("crickets.mp3", 1279, 0.2, 1400),
+    s("city-street.mp3", K.WALK - 4, 0.22, K.HOME),
+    s("footsteps-stone.mp3", K.WALK, 0.35, K.DUA),
+    s("door.mp3", K.DOOR + 4, 0.35),
+    s("magic-shimmer.mp3", K.DOOR + 10, 0.4),
+    s("room-fan.mp3", K.HOME, 0.1, K.HOME + 140),
     g("chime.wav", END_CARD, 0.45),
   ],
   overlay: (f, lang) => <Overlay f={f} lang={lang} />,
+  inspect: (f: number) => {
+    const p = planAt(f);
+    return {
+      closeUp: p.kind !== "world",
+      shot: p.shot,
+      actors: p.actors.map((x) => ({ key: x.key, at: x.at, h: x.pose.kneel ? x.h * 0.62 : x.h, face: x.face })),
+      solids: [],
+    };
+  },
 };
+
+void L1;
