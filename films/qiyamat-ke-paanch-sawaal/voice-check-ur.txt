@@ -1,0 +1,53 @@
+OK  s1-atke#0             86%  script: मेरे क़दम… हिल क्यों नहीं रहे?
+                         heard:  मेरे गदम लिए हिल कियो नहीं रहे।
+BAD s1-atke#1             79%  script: क़यामत का दिन… एक नौजवान के क़दम ज़मीन से चिपक गए।
+                         heard:  कयामत का दिन, एक नौज़बान के खड़म जमीन से चिपक गए। पहला सवाल
+                         !! extra at end: 'पहलसवल'
+BAD s2-umr-jawani#0       59%  script: पहला सवाल: ज़िंदगी कहाँ गुज़ारी?
+                         heard:  जिन्दगी कहां गोजारी हैं। तुस्रा।
+                         !! missing at start: 'पहलसवलज'
+                         !! extra at end: 'हतसर'
+OK  s2-umr-jawani#1       75%  script: दूसरा: जवानी किस काम में लगाई?
+                         heard:  जवानी किसका में लगए?
+OK  s3-maal#0            100%  script: तीसरा: पैसा कहाँ से कमाया? चौथा: कहाँ लगाया?
+                         heard:  तीसरा पैसा कहां से कमाया? चौथा कहां लगाया?
+BAD s4-ilm#0              44%  script: पाँचवाँ: जो जाना, उस पर क्या अमल किया?
+                         heard:  पाचवा, जो जाना अब पाचवा, जो जाना अब पाचवा.
+                         !! extra at end: 'अबपचवजजनअबपचव'
+                         !! missing at end: 'उसपरकयअमलकय'
+                         !! does not match the script (44%)
+BAD s5-lafz#0             26%  script: वो जवाब ढूँढता रहा… बस एक लफ़्ज़ याद आया।
+                         heard:  उस पर क्यामल किया? वो जबाब थुंदा रहा.
+                         !! extra at start: 'उसपरकयमलकय'
+                         !! missing at end: 'बसएकलफजयदआय'
+                         !! does not match the script (26%)
+BAD s5-lafz#1             18%  script: कल… कल से शुरू करता।
+                         heard:  बस एक लवद ज्यादा आया!
+                         !! extra at end: 'वदजयदआय'
+                         !! missing at end: 'कलसशरकरत'
+                         !! does not match the script (18%)
+BAD s6-hadith#0           88%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: पाँच सवालों से पहले इंसान के क़दम नहीं हिलेंगे।
+                         heard:  कल से शुरू करता रसूल ल्ला सल्लल्लाहु अलही वसल्लम ने फरमाया पाथ सवालो से पहले इनसान के कदम नहीं हिलेंगे
+                         !! extra at start: 'कलसशरकरत'
+OK  s7-aaj#0              94%  script: तुम्हारे क़दम अभी चल रहे हैं… जो कल पे टाला है, आज कर लो।
+                         heard:  तुहारे कडम अभी चल रहे हैं। जो कल पे टाला हैं, आज कर लो।
+OK  s8-sawal#0           100%  script: और आप… वो काम कौन सा है?
+                         heard:  और आप, वो काम कौन्सा है?
+OK  outro-youtube#0       91%  script: जिसके साथ आज एक नेकी शुरू करनी है, उसे भेज दो।
+                         heard:  जिसके साथ आज एक निकी शुरू करनी हैं, उसे भेश तो.
+
+salawat: script 1x, heard 1x
+RESULT: 13 problem(s):
+  s1-atke#1: extra at end: 'पहलसवल'
+  s2-umr-jawani#0: missing at start: 'पहलसवलज'
+  s2-umr-jawani#0: extra at end: 'हतसर'
+  s4-ilm#0: extra at end: 'अबपचवजजनअबपचव'
+  s4-ilm#0: missing at end: 'उसपरकयअमलकय'
+  s4-ilm#0: does not match the script (44%)
+  s5-lafz#0: extra at start: 'उसपरकयमलकय'
+  s5-lafz#0: missing at end: 'बसएकलफजयदआय'
+  s5-lafz#0: does not match the script (26%)
+  s5-lafz#1: extra at end: 'वदजयदआय'
+  s5-lafz#1: missing at end: 'कलसशरकरत'
+  s5-lafz#1: does not match the script (18%)
+  s6-hadith#0: extra at start: 'कलसशरकरत'

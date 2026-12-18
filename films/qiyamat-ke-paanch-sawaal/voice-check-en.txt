@@ -1,0 +1,69 @@
+OK  s1-atke#0            100%  script: My feet… why won't they move?
+                         heard:  My feet, why won't they move?
+OK  s1-atke#1            100%  script: Judgement Day. A young man's feet are stuck.
+                         heard:  Judgement Day. A young man's feet are stuck.
+OK  s2-umr-jawani#0      100%  script: First: where did you spend your life?
+                         heard:  First, where did you spend your life?
+OK  s2-umr-jawani#1      100%  script: Second: what did you do with your youth?
+                         heard:  Second, what did you do with your youth?
+BAD s3-maal#0             86%  script: Third: where did your money come from? Fourth: where did it go?
+                         heard:  Third, where did your money come from? Fourth.
+                         !! missing at end: 'whrddtg'
+BAD s4-ilm#0              27%  script: Fifth: what did you do with what you knew?
+                         heard:  Where did it go? Fifth.
+                         !! extra at start: 'whrddtg'
+                         !! missing at end: 'whtdddwthwhtknw'
+                         !! does not match the script (27%)
+BAD s5-lafz#0             44%  script: He searched for answers… every question brought back one word.
+                         heard:  What did you do with what you knew? He searched for answers.
+                         !! extra at start: 'whtdddwthwhtknw'
+                         !! missing at end: 'vrqstnbrghtbcknwrd'
+                         !! does not match the script (44%)
+BAD s5-lafz#1             36%  script: Tomorrow… I'd start tomorrow.
+                         heard:  Every question brought back one word.
+                         !! missing at start: 'tmrrwd'
+                         !! extra at end: 'nbrghtbcknwrd'
+                         !! missing at end: 'rttmrrw'
+                         !! does not match the script (36%)
+BAD s6-hadith#0           49%  script: The Prophet ﷺ said: a person's feet won't move until five questions are asked.
+                         heard:  Tomorrow, let's start tomorrow. The Prophet salallahu alaihi wa sallam said,
+                         !! extra at start: 'tmrrwltsstrttmrrw'
+                         !! missing at end: 'prsnsftwntmvntlfvqstnsrskd'
+                         !! does not match the script (49%)
+BAD s7-aaj#0              41%  script: But your feet are still walking… do today what you put off for tomorrow.
+                         heard:  A person's feet won't move until five questions are asked, but your feet are still walking.
+                         !! extra at start: 'prsnsftwntmvntlfvqstnsrskd'
+                         !! missing at end: 'dtdwhtptfffrtmrrw'
+                         !! does not match the script (41%)
+BAD s8-sawal#0            31%  script: And you… which one is it?
+                         heard:  Do today what you put off for tomorrow.
+                         !! extra at end: 'tptfffrtmrrw'
+                         !! missing at end: 'chnst'
+                         !! does not match the script (31%)
+BAD outro-youtube#0       84%  script: Send this to the one you'd start a good deed with today.
+                         heard:  And you, which one is it? Send this to the one you'd start a good deed with today.
+                         !! extra at start: 'ndwhchnst'
+
+salawat: script 1x, heard 1x
+RESULT: 21 problem(s):
+  s3-maal#0: missing at end: 'whrddtg'
+  s4-ilm#0: extra at start: 'whrddtg'
+  s4-ilm#0: missing at end: 'whtdddwthwhtknw'
+  s4-ilm#0: does not match the script (27%)
+  s5-lafz#0: extra at start: 'whtdddwthwhtknw'
+  s5-lafz#0: missing at end: 'vrqstnbrghtbcknwrd'
+  s5-lafz#0: does not match the script (44%)
+  s5-lafz#1: missing at start: 'tmrrwd'
+  s5-lafz#1: extra at end: 'nbrghtbcknwrd'
+  s5-lafz#1: missing at end: 'rttmrrw'
+  s5-lafz#1: does not match the script (36%)
+  s6-hadith#0: extra at start: 'tmrrwltsstrttmrrw'
+  s6-hadith#0: missing at end: 'prsnsftwntmvntlfvqstnsrskd'
+  s6-hadith#0: does not match the script (49%)
+  s7-aaj#0: extra at start: 'prsnsftwntmvntlfvqstnsrskd'
+  s7-aaj#0: missing at end: 'dtdwhtptfffrtmrrw'
+  s7-aaj#0: does not match the script (41%)
+  s8-sawal#0: extra at end: 'tptfffrtmrrw'
+  s8-sawal#0: missing at end: 'chnst'
+  s8-sawal#0: does not match the script (31%)
+  outro-youtube#0: extra at start: 'ndwhchnst'
