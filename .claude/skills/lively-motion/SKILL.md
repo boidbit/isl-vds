@@ -167,3 +167,18 @@ Studio/maps/SaaS/video-editing and Studio-editing advice that our code-built pla
 are copied above. If a special effect is needed later, read just that file from GitHub:
 `remotion-dev/skills/skills/remotion-markup/<topic>.md` (e.g. `light-leaks.md`, `transitions.md`, `effects.md`,
 `arabic-text.md` for Urdu script captions).
+
+## The hero is never a statue, and every question / beat is VISUALISED on him (owner, 2026-12-18, qiyamat-ke-paanch-sawaal)
+Owner: "aadmi ko sidha khada kyo kar dete ho, aise hook hi nahi banegi; 99 register me unlimited register khulte hain, isme aisa kyo nahi?
+sawal ko usi aadmi par visualize to kar sakte ho." Abstract visuals are NOT forbidden: the only bans are Allah / Prophets / angels /
+named Companions on screen, and an object or effect alone in the first 3 s. After frame 0 use big imagination on the ordinary man:
+- **One visual per question or beat, in the world around HIM** (99-register model: scrolls unroll from his feet to the horizon). Done in
+  `QiyamatPaanch.tsx`: life = footprint trail whose light races to the horizon (glowing pillars), youth = golden sand running out of his hands,
+  money = coins stream in to a mountain then fly out in arcs to the crowd, knowledge = tomes push out of the ground + pages whirl, search = he spins
+  in the whirl. Reusable pieces there: `Swarm` (instanced bits animated from the frame), `GlowPrints`, `SandStream`, `CoinFlow`, `BookRows`, `Pages`, `Cracks`.
+- **A stuck / waiting / listening man still ACTS** (feet can be fixed, everything else moves): heave every ~1 s (`pull`), lean 20-25 degrees, twist
+  (`face` yaw changes the view: profile / 3/4 / back, never front for more than ~1 s), arms reach, hands cup, hand to face, head tracks the effect.
+- **Check the view, not only the pose:** a front view hides lean and arm reach. Pick the yaw so the camera sees 3/4 or profile (`face` should differ from the
+  camera's azimuth by 50-100 degrees). A walk is shown in PROFILE with a camera that keeps pace (`moveShot(..., k => k)` linear), never a man walking straight at us.
+- First sheet check: any 3 s stretch where the hero looks like the same standing pose = fix before the owner sees it.
+

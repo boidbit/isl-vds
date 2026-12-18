@@ -197,6 +197,13 @@ pardesi: different build, age, beard or none, headwear or bare head, skin range,
 **Ink style:** `inkPoolLook(id, seed, palette)` in `src/two-d/library/InkPool.ts` turns a pick into an Ink `ManLook` + body scale (colours, headwear, beard, skin, build, height; the Ink puppet has no moustache or nose variety).
 The long-white-beard buzurg in a white turban is NOT in the pool (it was on every cover); only if the story needs him and the owner says so.
 
+## Hero acting + the 99-register man (owner, 2026-12-18, qiyamat-ke-paanch-sawaal)
+- "Aadmi sidha khada ho jata hai, hook nahi banti": the hero is never a standing statue; every question / beat gets a big visual around HIM
+  (the 99-register model: scrolls unroll from his feet to the horizon); abstract imagery is allowed (only Allah / Prophets / angels / named Companions and
+  an object-only opener are banned). Details: skill `lively-motion` last section.
+- The lead of `register-aur-parchi` (`makeFace(6201, { age: 0.42 })`, cap + white turban, off-white robe) is the owner's favourite: he asked for him instead of a
+  pool face ("character me maja nahi aa raha"). Offer him as the lead option when a story's hero is an ordinary man; the pool still serves the crowd.
+
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
   shadow, hand or voice acting. A figure who might be a Prophet is not shown at all; tell it through narration,
