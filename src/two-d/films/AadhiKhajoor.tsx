@@ -193,8 +193,8 @@ const SEGS: Seg[] = [
   // baayein: the same swing on, across him, to his left: the same deeds
   { a: R.baayein[0], b: R.baayein[1], s0: sh([4.0, 1.65, 0.0], [-2.0, 0.6, 0.5], 36), s1: sh([4.5, 1.75, 0.3], [-2.6, 0.4, 0.7], 34), focus: [-2.4, 0.3, 0.6], range: 5 },
   // aag: over his shoulder at the Fire, which rises; then a low glide past him to the glowing half date
-  { a: R.aag[0], b: N9, s0: sh([0.7, 2.0, 4.4], [0, 1.2, -12], 30), s1: sh([0.55, 1.9, 3.7], [0, 1.25, -12], 30), focus: [0, 1, -30], range: 40 },
-  { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.18, 0.72, -0.35], [0, 0.32, -2.2], 34), focus: MAIDAN.DATE, range: 2.5, noMan: true },
+  { a: R.aag[0], b: N9, s0: sh([1.0, 1.55, 4.9], [0.2, 0.95, -6], 34), s1: sh([0.85, 1.5, 4.3], [0.15, 1.0, -6], 33), focus: [0, 1, -30], range: 40 },
+  { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.22, 0.85, -0.05], [0, 0.34, -2.2], 32), focus: MAIDAN.DATE, range: 2.5, noMan: true },
   // hadith: his face, warm now in the glow; then a crane high above: one small man, a small light, the Fire
   { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.25, 1.42, -3.5], C_HEAD, 13), s1: sh([0.2, 1.42, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
   { a: inLine(N10, R.hadith[1], 0.3), b: R.hadith[1] + 420, s0: sh([0.6, 2.2, 2.4], [0, 0.6, -2], 44), s1: sh([0.2, 8.5, 6.5], [0, 0, -6], 48), focus: [0, 0.5, -2], range: 14 },
@@ -331,12 +331,13 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const close = ik(f, at(0.7), at(0.76));
   const away = ik(f, at(0.78), at(0.98));
   const lower = ik(f, at(0.5), at(0.9));
-  const K = 7;
+  const K = 8.4;
   const s = K * HAND_K;
-  const lFrom: P2 = [-160, 1900];
-  const rFrom: P2 = [1000, 2140];
-  const lw: P2 = [lerp(330, 250, brk), lerp(1330, 1360, brk) + lower * 110 + tremble];
-  const rw: P2 = [lerp(620, 690, brk) + give * 90, lerp(1380, 1400, brk) - give * 170 - tremble];
+  // the hands sit above the captions (which run at ~y 1260)
+  const lFrom: P2 = [-220, 1700];
+  const rFrom: P2 = [1060, 1960];
+  const lw: P2 = [lerp(300, 220, brk), lerp(1060, 1090, brk) + lower * 110 + tremble];
+  const rw: P2 = [lerp(640, 720, brk) + give * 80, lerp(1110, 1130, brk) - give * 190 - tremble];
   // centre of a palm: 15 hand units up the arm from the wrist
   const palm = (from: P2, w: P2, d = 15): P2 => {
     const dx = w[0] - from[0], dy = w[1] - from[1];
@@ -347,9 +348,9 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const pl = palm(lFrom, lw), pr = palm(rFrom, rw);
   const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 + 12} /></g>;
   const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 - 12} /></g>;
-  const boyFrom: P2 = [1300, 860];
-  const bw: P2 = taken ? [lerp(890, 1220, away), lerp(1000, 860, away)] : [lerp(1240, 890, reach), lerp(880, 1000, reach)];
-  const bk = 5.4;
+  const boyFrom: P2 = [1320, 560];
+  const bw: P2 = taken ? [lerp(905, 1240, away), lerp(720, 600, away)] : [lerp(1260, 905, reach), lerp(600, 720, reach)];
+  const bk = 6.4;
   return (
     <g>
       <Arm from={lFrom} wrist={lw} k={K} {...manArm} mode="open" thumb={1} curl={0.22} after={halfL} />
@@ -382,7 +383,7 @@ const Picture: React.FC<{ f: number; so?: Shot; ctx?: SceneCtx }> = ({ f, so, ct
   const ins = !so && s.seg.insert ? insertFade(f, s.seg) : 0;
   return (
     <g>
-      <g opacity={1 - ins}>
+      <g opacity={!so && s.seg.insert ? 0 : 1 - ins}>
         <Puppets3D shot={shot} actors={actorsAt(f, shot, tn, tm)} filter={light} />
       </g>
       {ins > 0 && (

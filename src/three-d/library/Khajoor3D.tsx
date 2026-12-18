@@ -543,14 +543,10 @@ export const HalfDate3D: React.FC<{ at: V3; t: number; on: number }> = ({ at, t,
       </mesh>
       </group>
       <mesh>
-        <sphereGeometry args={[0.15, 14, 10]} />
-        <meshBasicMaterial color="#ffd27a" transparent opacity={0.08 * on * pulse} depthWrite={false} toneMapped={false} />
+        <sphereGeometry args={[0.11, 14, 10]} />
+        <meshBasicMaterial color="#ffd27a" transparent opacity={0.06 * on * pulse} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh>
-        <sphereGeometry args={[0.42, 14, 10]} />
-        <meshBasicMaterial color="#ffc060" transparent opacity={0.025 * on} depthWrite={false} toneMapped={false} />
-      </mesh>
-      <pointLight color="#ffc870" intensity={2.4 * on * pulse} distance={2.2} decay={1.6} />
+      <pointLight color="#ffc870" intensity={1.1 * on * pulse} distance={1.4} decay={1.8} />
     </group>
   );
 };
