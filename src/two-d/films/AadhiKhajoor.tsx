@@ -337,7 +337,7 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const lFrom: P2 = [-220, 1700];
   const rFrom: P2 = [1060, 1960];
   const lw: P2 = [lerp(300, 220, brk), lerp(1060, 1090, brk) + lower * 110 + tremble];
-  const rw: P2 = [lerp(640, 720, brk) + give * 130, lerp(1110, 1130, brk) - give * 120 - tremble];
+  const rw: P2 = [lerp(640, 720, brk) + give * 10, lerp(1110, 1130, brk) - give * 50 - tremble];
   // centre of a palm: 15 hand units up the arm from the wrist
   const palm = (from: P2, w: P2, d = 15): P2 => {
     const dx = w[0] - from[0], dy = w[1] - from[1];
@@ -348,8 +348,9 @@ const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const pl = palm(lFrom, lw), pr = palm(rFrom, rw);
   const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 + 12} /></g>;
   const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={9} rot={180 - 12} /></g>;
-  const boyFrom: P2 = [1340, 1270];
-  const bw: P2 = taken ? [lerp(920, 1260, away), lerp(960, 1180, away)] : [lerp(1270, 920, reach), lerp(1200, 960, reach)];
+  // the boy's hand comes in level from the right edge, palm open, and meets the man's palm
+  const boyFrom: P2 = [1460, 800];
+  const bw: P2 = taken ? [lerp(980, 1300, away), lerp(770, 760, away)] : [lerp(1300, 980, reach), lerp(760, 770, reach)];
   const bk = 6.4;
   return (
     <g>
