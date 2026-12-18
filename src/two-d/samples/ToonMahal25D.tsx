@@ -63,8 +63,8 @@ export const mahalShot = (f: number): Shot => {
 
 // beats (frames): walk 0-112, looks up at the chandelier 116-190, dissolve to the chest-up front puppet 196-205,
 // hands rise in dua 212-252, holds the dua to the end
-const FRONT0 = 196;
-const FRONT1 = 205;
+const FRONT0 = 199;
+const FRONT1 = 204;
 
 const pose = (f: number): Partial<MusafirPose> => {
   const t = f / 30;
