@@ -386,9 +386,9 @@ const planAt = (f: number, tk = 0): Plan => {
   // ---------------------------------------------------------------- s6: the Hadith: the camera rises over everyone who stands there
   if (f < K.S7) {
     const k = ck(f, K.S6, K.S7);
-    const s = moveShot(f, K.S6, K.S7, sh([0.7, 1.3, 3.8], [0, 1.25, 0], 40), sh([-2, 24, 26], [0, 0, -14], 64));
+    const s = moveShot(f, K.S6, K.S7, sh([0.7, 1.3, 3.8], [0, 1.25, 0], 40), sh([-2.6, 8.5, 12.5], [0.3, 1.2, -9], 58));
     const a = hero(f, stuck(f, { lean: 4, headTilt: lerp(-8, -2, k), armF: [8, 14], armB: [6, 12], brow: -0.8, mouth: "sad", sweat: 0.2 }));
-    return { kind: "world", shot: drift(f, s, 0.01), focus: [0, lerp(1.2, 0.5, k), lerp(0, -14, k)], range: lerp(5, 40, k), actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [0, lerp(1.2, 1.0, k), lerp(0, -6, k)], range: lerp(5, 30, k), actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   // ---------------------------------------------------------------- s7: the flip: the stuck feet, then the same feet walking on a morning road
   if (f < K.ROAD) {
