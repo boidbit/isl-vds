@@ -226,7 +226,7 @@ export const Diya: React.FC<{ at: V3; t: number; power?: number; s?: number }> =
 // ------------------------------------------------------------------ light presets (new: frost steel night, ash plain)
 export const FROST_NIGHT: Light = { top: "#0c0f18", mid: "#2a2e40", low: "#5c5a6c", sun: [-0.45, 0.62, 0.62], sunCol: "#d6e0f4", sunI: 0.95, amb: "#4a5066", ambI: 0.5, fog: "#2a2c3a", near: 10, far: 90, stars: 0.6 };
 export const ROOM_DARK: Light = { top: "#0c0f18", mid: "#2a2e40", low: "#5c5a6c", sun: [-0.45, 0.62, 0.62], sunCol: "#b8c6e8", sunI: 0.45, amb: "#3a3c4e", ambI: 0.34, fog: "#1a1a24", near: 8, far: 60, stars: 0.6 };
-export const ASH_PLAIN: Light = { top: "#16121a", mid: "#3a2e34", low: "#c0603a", sun: [0, 0.08, -1], sunCol: "#ff8a4a", sunI: 1.6, amb: "#5a5056", ambI: 0.55, fog: "#4a3a3a", near: 18, far: 160, stars: 0 };
+export const ASH_PLAIN: Light = { top: "#1e1820", mid: "#5a3a34", low: "#b0502e", sun: [0, 0.38, -1], sunCol: "#ff9a5a", sunI: 2.3, amb: "#9a8480", ambI: 1.05, fog: "#5e4440", near: 22, far: 170, stars: 0 };
 
 // ------------------------------------------------------------------ Kothri (the labourer's hut)
 export const KOTHRI = {
@@ -467,25 +467,25 @@ const DEEDS: { at: V3; kind: 0 | 1; s: number }[] = Array.from({ length: 14 }, (
 const DeedLamp: React.FC<{ at: V3; t: number; s: number; seed: number; glow: number }> = ({ at, t, s, seed, glow }) => {
   const fl = glow * (0.55 + 0.1 * Math.sin(t * 7 + seed));
   return (
-    <group position={at} scale={s}>
+    <group position={at} scale={s * 1.9}>
       <mesh geometry={diyaGeo} scale={1.6}>
-        <meshStandardMaterial color="#5a4a40" roughness={0.9} side={THREE.DoubleSide} />
+        <meshStandardMaterial color="#7a6250" roughness={0.9} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0.09, 0.09, 0]} scale={[0.025, 0.05, 0.025]}>
         <sphereGeometry args={[1, 8, 6]} />
-        <meshBasicMaterial color={new THREE.Color("#ffcc88").multiplyScalar(1.4 * fl)} toneMapped={false} />
+        <meshBasicMaterial color={new THREE.Color("#ffcc88").multiplyScalar(2.2 * fl)} toneMapped={false} />
       </mesh>
       <mesh position={[0.09, 0.1, 0]}>
         <sphereGeometry args={[0.14, 10, 8]} />
-        <meshBasicMaterial color="#ffb070" transparent opacity={0.1 * fl} depthWrite={false} />
+        <meshBasicMaterial color="#ffb070" transparent opacity={0.16 * fl} depthWrite={false} />
       </mesh>
     </group>
   );
 };
 const DeedStone: React.FC<{ at: V3; s: number; seed: number }> = ({ at, s, seed }) => (
-  <mesh position={[at[0], 0.07 * s, at[2]]} scale={[0.16 * s, 0.1 * s, 0.13 * s]} rotation={[0, seed, 0]} castShadow receiveShadow>
+  <mesh position={[at[0], 0.13 * s, at[2]]} scale={[0.3 * s, 0.19 * s, 0.25 * s]} rotation={[0, seed, 0]} castShadow receiveShadow>
     <dodecahedronGeometry args={[1, 0]} />
-    <meshStandardMaterial color="#4a4446" roughness={1} flatShading />
+    <meshStandardMaterial color="#7a7274" roughness={1} flatShading />
   </mesh>
 );
 
@@ -527,23 +527,23 @@ export const HalfDate3D: React.FC<{ at: V3; t: number; on: number }> = ({ at, t,
   const pulse = 1 + 0.08 * Math.sin(t * 3);
   return (
     <group position={at} scale={0.9 + 0.1 * on}>
-      <mesh scale={[0.11, 0.065, 0.06]} rotation={[0, 0.5, 0]}>
+      <mesh scale={[0.14, 0.08, 0.075]} rotation={[0, 0.5, 0]}>
         <sphereGeometry args={[1, 18, 12, 0, Math.PI]} />
         <meshStandardMaterial color="#6a2e14" roughness={0.45} emissive="#ffb24a" emissiveIntensity={0.55 * on * pulse} side={THREE.DoubleSide} />
       </mesh>
-      <mesh rotation={[0, 0.5, 0]} scale={[0.11, 0.065, 1]}>
+      <mesh rotation={[0, 0.5, 0]} scale={[0.14, 0.08, 1]}>
         <circleGeometry args={[1, 18]} />
         <meshStandardMaterial color="#c8843c" roughness={0.6} emissive="#ffd27a" emissiveIntensity={0.9 * on * pulse} side={THREE.DoubleSide} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.55, 14, 10]} />
-        <meshBasicMaterial color="#ffd27a" transparent opacity={0.16 * on * pulse} depthWrite={false} toneMapped={false} />
+        <sphereGeometry args={[0.24, 14, 10]} />
+        <meshBasicMaterial color="#ffd27a" transparent opacity={0.14 * on * pulse} depthWrite={false} toneMapped={false} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[1.6, 14, 10]} />
-        <meshBasicMaterial color="#ffc060" transparent opacity={0.05 * on} depthWrite={false} toneMapped={false} />
+        <sphereGeometry args={[0.55, 14, 10]} />
+        <meshBasicMaterial color="#ffc060" transparent opacity={0.04 * on} depthWrite={false} toneMapped={false} />
       </mesh>
-      <pointLight color="#ffc870" intensity={5 * on * pulse} distance={4} decay={1.5} />
+      <pointLight color="#ffc870" intensity={2.4 * on * pulse} distance={2.2} decay={1.6} />
     </group>
   );
 };
@@ -555,7 +555,7 @@ export const Maidan: React.FC<{ t: number; fire?: number; date?: number; deeds?:
       <Atmosphere L={L} at={[0, 0, -4]} shadow={14} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -40]} receiveShadow>
         <planeGeometry args={[400, 300]} />
-        <meshStandardMaterial map={tex("ash", [40, 30], ashTex)} roughness={1} color={new THREE.Color(1.1, 1.02, 1.0)} />
+        <meshStandardMaterial map={tex("ash", [40, 30], ashTex)} roughness={1} color={new THREE.Color(1.45, 1.32, 1.28)} />
       </mesh>
       {/* low ash ridges far away, cut out against the fire */}
       {Array.from({ length: 14 }, (_, i) => (

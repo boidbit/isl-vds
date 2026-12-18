@@ -2,54 +2,54 @@
 export const R = {
  "akela": [
   0,
-  304
+  212
  ],
  "raat": [
-  304,
-  600
+  212,
+  414
  ],
  "dastak": [
-  600,
-  785
+  414,
+  537
  ],
  "aadha": [
-  785,
-  1049
+  537,
+  761
  ],
  "saal": [
-  1049,
-  1251
+  761,
+  859
  ],
  "daayein": [
-  1251,
-  1606
+  859,
+  1109
  ],
  "baayein": [
-  1606,
-  1704
+  1109,
+  1192
  ],
  "aag": [
-  1704,
-  1923
+  1192,
+  1376
  ],
  "hadith": [
-  1923,
-  2173
+  1376,
+  1556
  ]
 } as const;
 export const L: Record<string, number> = {
  "akela#0": 9,
- "raat#0": 313,
- "dastak#0": 609,
- "dastak#1": 683,
- "aadha#0": 794,
- "aadha#1": 935,
- "saal#0": 1058,
- "daayein#0": 1260,
- "daayein#1": 1370,
- "baayein#0": 1615,
- "aag#0": 1713,
- "aag#1": 1775,
- "hadith#0": 1932
+ "raat#0": 221,
+ "dastak#0": 423,
+ "dastak#1": 464,
+ "aadha#0": 546,
+ "aadha#1": 651,
+ "saal#0": 770,
+ "daayein#0": 868,
+ "daayein#1": 961,
+ "baayein#0": 1118,
+ "aag#0": 1201,
+ "aag#1": 1263,
+ "hadith#0": 1385
 };
-export const TOTAL = 2173;
+export const TOTAL = 1556;

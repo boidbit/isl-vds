@@ -12,7 +12,7 @@ import { AbsoluteFill, interpolate } from "remotion";
 import type { Lang } from "../film/schema";
 import { tr, type FilmVisuals, type SceneCtx, type SceneVisual } from "../film/types";
 import { CameraRig, moveShot, PostFX, Blob, World3D, type Shot, type V3 } from "../../three-d/library/World3D";
-import { Kothri, KOTHRI, Maidan, MAIDAN, Breath } from "../../three-d/library/Khajoor3D";
+import { Kothri, KOTHRI, Maidan, MAIDAN } from "../../three-d/library/Khajoor3D";
 import { Puppets3D, type Puppet3DActor } from "../library/Puppet3D";
 import type { MusafirPose } from "../Musafir";
 import { Hand } from "../Hand";
@@ -102,13 +102,13 @@ const manK = (f: number, talkM: number): Act | null => {
   const cold = { lean: 10, brow: -0.6, mouth: "sad" as const, eyeOpen: 0.85 };
   if (f < RA_IN) {
     const k = ik(f, R.raat[0] + 4, RA_IN);
-    return man(f, mix3(LANE0, DOOR_OUT, k), norm(sub(DOOR_OUT, LANE0)), { ...walkPose(f, k < 0.98), ...cold, armF: [62, 96], armB: [56, 98], headTilt: 8 }, heldDate(false));
+    return man(f, mix3(LANE0, DOOR_OUT, k), norm(sub(DOOR_OUT, LANE0)), { ...walkPose(f, k < 0.98), ...cold, armF: [26, 44], armB: [-6, 14], headTilt: 8 }, heldDate(false));
   }
   if (f < RA_SIT) {
     const k = ik(f, RA_IN, RA_SIT - 4);
     const at = k < 0.45 ? mix3(DOOR_OUT, IN, k / 0.45) : mix3(IN, SIT, (k - 0.45) / 0.55);
     const to = k < 0.45 ? sub(IN, DOOR_OUT) : sub(SIT, IN);
-    return man(f, at, norm(to), { ...walkPose(f, k < 0.98), ...cold, armF: [60, 92], armB: [-6, 14] }, heldDate(false));
+    return man(f, at, norm(to), { ...walkPose(f, k < 0.98), ...cold, armF: [26, 44], armB: [-6, 14] }, heldDate(false));
   }
   if (f < RISE0) {
     // sitting on the edge of the charpai, the date in his fist; the knock snaps his head to the door
@@ -131,14 +131,14 @@ const boy = (f: number, at: V3, face: V3, p: Partial<MusafirPose>, holdF?: React
 /** The hungry boy at the door (only once the door opens), then walking away with the half in his fist. */
 const boyK = (f: number, talkN: number): Act | null => {
   if (f < OPEN0 + 6) return null;
-  const hug = { armF: [70, 112] as [number, number], armB: [66, 114] as [number, number] };
+  const hug = { armF: [38, 62] as [number, number], armB: [34, 64] as [number, number] };
   if (f < R.aadha[1]) {
     const child = f >= C3 && f < N4 - 4;
     return boy(f, [BOY_AT[0] + shiver(f, 0.008), 0, BOY_AT[2]], [0, 0, -1], { ...hug, lean: 8, brow: -0.9, mouth: child && talkN > 0.05 ? "open" : "sad", talk: child ? talkN : 0, eyeOpen: 1.05, look: f > N4 ? 0.2 : 0 });
   }
   // saal: he walks off down the frozen lane, the half held to his chest
   const k = ik(f, N5 + 4, R.saal[1] - 10);
-  return boy(f, mix3(BOY_AT, BOY_GO, k), norm(sub(BOY_GO, BOY_AT)), { ...walkPose(f, k > 0.01 && k < 0.99), armF: [64, 104], armB: [-8, 14], lean: 6, brow: 0.2, mouth: "neutral" }, heldDate(true));
+  return boy(f, mix3(BOY_AT, BOY_GO, k), norm(sub(BOY_GO, BOY_AT)), { ...walkPose(f, k > 0.01 && k < 0.99), armF: [40, 58], armB: [-8, 14], lean: 6, brow: 0.2, mouth: "neutral" }, heldDate(true));
 };
 
 /** The labourer on the Day: standing alone, afraid; turns right, left, then towards the Fire. */
@@ -153,11 +153,11 @@ const manM = (f: number, talkM: number): Act => {
   }
   if (f < R.baayein[0]) {
     const k = ik(f, PAN_R - 6, PAN_R + 20);
-    return man(f, MAIDAN.MAN, norm(mix3([0, 0, -1], [0.75, 0, -0.66], k)), { ...afraid, look: 0.9 * k, headTilt: 10 * k });
+    return man(f, MAIDAN.MAN, norm(mix3([0, 0, -1], [0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: 0.9 * k, headTilt: 10 * k });
   }
   if (f < R.aag[0]) {
     const k = ik(f, R.baayein[0], R.baayein[0] + 26);
-    return man(f, MAIDAN.MAN, norm(mix3([0.75, 0, -0.66], [-0.75, 0, -0.66], k)), { ...afraid, look: lerp(0.9, -0.9, k), headTilt: 10 });
+    return man(f, MAIDAN.MAN, norm(mix3([0.75, 0, -0.66], [-0.75, 0, -0.66], k)), { ...afraid, mouth: "neutral", look: lerp(0.9, -0.9, k), headTilt: 10 });
   }
   // the Fire ahead; then the half date between them; a warm light comes up on his face
   const warm = ik(f, DATE0, DATE1);
@@ -167,25 +167,28 @@ const manM = (f: number, talkM: number): Act => {
 // ------------------------------------------------------------------ camera (pan/push inside each shot, soft dips between)
 type Seg = { a: number; b: number; s0: Shot; s1: Shot; focus: V3; range: number; close?: boolean; out?: number; insert?: "palm" | "hands"; track?: number; noMan?: boolean };
 const M_HEAD: V3 = [0, 1.42, 0];
-const K_HEAD: V3 = [AT_IN[0], 1.4, AT_IN[2]];
+const K_HEAD: V3 = [AT_IN[0], 1.3, AT_IN[2]];
+/** aim for face closes: a little below the head, the camera far back with a long lens (cut-outs are scaled by the
+ * distance to their feet, so a near camera at head height shrinks and drops the head) */
+const C_HEAD: V3 = [0, 1.3, 0];
 const SEGS: Seg[] = [
   // akela: frame 0 = his afraid face lit orange by the fire (person + problem), push in; then crane back: alone on the ash plain
-  { a: 0, b: inLine(N1, R.akela[1], 0.55), s0: sh([0.18, 1.5, -1.95], M_HEAD, 27), s1: sh([0.12, 1.47, -1.55], M_HEAD, 25), focus: M_HEAD, range: 1.4, close: true },
+  { a: 0, b: inLine(N1, R.akela[1], 0.55), s0: sh([0.3, 1.5, -3.6], C_HEAD, 15), s1: sh([0.22, 1.48, -3.3], C_HEAD, 13), focus: M_HEAD, range: 1.4, close: true },
   { a: inLine(N1, R.akela[1], 0.55), b: R.akela[1], s0: sh([0.5, 1.7, -3.0], [0, 1.2, 0], 36), s1: sh([1.1, 2.6, -6.2], [0, 0.9, 0.4], 42), focus: [0, 1, 0], range: 6 },
   // raat: the frozen lane, he walks home (tracked); inside he sits; his palm with one date
-  { a: R.raat[0], b: RA_IN, s0: sh([-3.0, 1.45, 4.15], [-2.4, 1.0, 1.6], 40), s1: sh([0.6, 1.5, 3.95], [0, 1.0, 1.0], 40), focus: [0, 1, 1.4], range: 5, out: 1, track: 1.0 },
+  { a: R.raat[0], b: RA_IN, s0: sh([3.3, 1.55, 3.7], [-1.6, 1.0, 1.5], 34), s1: sh([2.5, 1.5, 3.4], [0, 1.0, 1.0], 34), focus: [-1, 1, 1.4], range: 5, out: 1, track: 1.0 },
   { a: RA_IN, b: PALM0, s0: sh([1.9, 1.4, -2.9], [-0.5, 0.85, -1.0], 44), s1: sh([1.7, 1.32, -2.75], [-0.7, 0.8, -1.4], 42), focus: SIT, range: 3, track: 0.85 },
   { a: PALM0, b: R.raat[1], s0: sh([0.4, 1.0, -0.9], [-1.0, 0.55, -1.9], 34), s1: sh([0.3, 0.95, -1.0], [-1.0, 0.5, -1.95], 32), focus: SIT, range: 0.6, insert: "palm" },
   // dastak: the knock (he sits, the door shakes), he goes and opens it; the boy in the doorway over his shoulder
   { a: R.dastak[0], b: C3 + 10, s0: sh([1.85, 1.35, -2.95], [-0.4, 0.95, -0.7], 44), s1: sh([1.6, 1.3, -2.8], [-0.25, 1.0, -0.4], 42), focus: [-0.4, 1, -0.9], range: 3, track: 0.95 },
-  { a: C3 + 10, b: R.dastak[1], s0: sh([0.26, 1.02, -1.15], [0.06, 0.92, 0.78], 30), s1: sh([0.2, 0.98, -0.85], [0.06, 0.9, 0.78], 27), focus: [0.06, 0.9, 0.78], range: 1.2, close: true },
+  { a: C3 + 10, b: R.dastak[1], s0: sh([0.32, 1.18, -2.75], [0.06, 0.92, 0.78], 16), s1: sh([0.26, 1.14, -2.45], [0.06, 0.9, 0.78], 14.5), focus: [0.06, 0.9, 0.78], range: 1.2, close: true, out: 0.6 },
   // aadha: his face from the boy's side (the pause), then the hands macro: break, half held out, the boy takes it
-  { a: R.aadha[0], b: HANDS0, s0: sh([0.14, 1.36, 0.55], K_HEAD, 24), s1: sh([0.1, 1.34, 0.36], K_HEAD, 22), focus: K_HEAD, range: 1.2, close: true },
+  { a: R.aadha[0], b: HANDS0, s0: sh([0.28, 1.46, 3.25], K_HEAD, 13), s1: sh([0.22, 1.44, 2.95], K_HEAD, 11.5), focus: K_HEAD, range: 1.2, close: true, out: 0.6 },
   { a: HANDS0, b: R.aadha[1], s0: sh([0.5, 1.2, -1.3], [0, 1.0, 0.6], 30), s1: sh([0.45, 1.15, -1.1], [0, 1.0, 0.6], 28), focus: [0, 1, 0.4], range: 0.5, insert: "hands" },
   // saal: outside, the door closes, the boy walks away; the camera cranes up over the frozen roofs
   { a: R.saal[0], b: R.saal[1], s0: sh([1.3, 1.3, 3.7], [0.1, 1.0, 0.6], 40), s1: sh([2.3, 6.4, 4.15], [0.6, 0.3, 0.9], 50), focus: [0.5, 1, 1.2], range: 7, out: 1 },
   // daayein: "Ya Allah…" close; then a slow swing to his right: his own deeds
-  { a: R.daayein[0], b: PAN_R, s0: sh([0.2, 1.48, -1.45], M_HEAD, 22), s1: sh([0.16, 1.47, -1.25], M_HEAD, 21), focus: M_HEAD, range: 1.2, close: true },
+  { a: R.daayein[0], b: PAN_R, s0: sh([0.3, 1.5, -3.5], C_HEAD, 13), s1: sh([0.24, 1.49, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
   { a: PAN_R, b: R.daayein[1], s0: sh([-1.2, 1.55, -1.7], [0.05, 1.2, 0], 34), s1: sh([-4.4, 1.7, 0.2], [2.6, 0.4, 0.7], 34), focus: [2.4, 0.3, 0.6], range: 5 },
   // baayein: the same swing on, across him, to his left: the same deeds
   { a: R.baayein[0], b: R.baayein[1], s0: sh([4.0, 1.65, 0.0], [-2.0, 0.6, 0.5], 36), s1: sh([4.5, 1.75, 0.3], [-2.6, 0.4, 0.7], 34), focus: [-2.4, 0.3, 0.6], range: 5 },
@@ -193,7 +196,7 @@ const SEGS: Seg[] = [
   { a: R.aag[0], b: N9, s0: sh([0.25, 1.65, 1.7], [0, 1.2, -12], 44), s1: sh([0.2, 1.6, 1.25], [0, 1.25, -12], 42), focus: [0, 1, -30], range: 40 },
   { a: N9, b: R.aag[1], s0: sh([0.9, 0.62, 0.2], [0, 0.32, -2.2], 40), s1: sh([0.14, 0.45, -1.05], [0, 0.3, -2.2], 38), focus: MAIDAN.DATE, range: 2.5, noMan: true },
   // hadith: his face, warm now in the glow; then a crane high above: one small man, a small light, the Fire
-  { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.15, 1.36, -1.4], M_HEAD, 22), s1: sh([0.12, 1.36, -1.2], M_HEAD, 21), focus: M_HEAD, range: 1.2, close: true },
+  { a: R.hadith[0], b: inLine(N10, R.hadith[1], 0.3), s0: sh([0.25, 1.42, -3.5], C_HEAD, 13), s1: sh([0.2, 1.42, -3.2], C_HEAD, 12), focus: M_HEAD, range: 1.2, close: true },
   { a: inLine(N10, R.hadith[1], 0.3), b: R.hadith[1] + 420, s0: sh([0.6, 2.2, 2.4], [0, 0.6, -2], 44), s1: sh([0.2, 8.5, 6.5], [0, 0, -6], 48), focus: [0, 0.5, -2], range: 14 },
 ];
 const segAt = (f: number): Seg => SEGS.find((s) => f < s.b) ?? SEGS[SEGS.length - 1];
@@ -236,8 +239,6 @@ const World: React.FC<{ f: number; so?: Shot; sharp?: boolean }> = ({ f, so, sha
       <CameraRig shot={shot} />
       {p === "kothri" && <Kothri t={t} door={door} shake={knock} outside={s.seg.out ?? 0} />}
       {p === "maidan" && <Maidan t={t} fire={fire} date={date} />}
-      {p === "kothri" && mk && mk.at[2] > 0.25 && <Breath at={[mk.at[0] + mk.face[0] * 0.12, HM * 0.86, mk.at[2] + mk.face[2] * 0.12]} t={t} dir={mk.face} />}
-      {p === "kothri" && bk && <Breath at={[bk.at[0], HB * 0.84, bk.at[2] - 0.1]} t={t + 0.4} dir={[0, 0, -1]} on={0.9} />}
       {actors
         .filter((a) => a.at[1] < 0.05)
         .map((a) => (
@@ -306,42 +307,58 @@ const boyArm = { sleeve: BOY.robe, sleeveShade: BOY.robeShade, skin: BOY.skin ??
 const PalmInsert: React.FC<{ f: number }> = ({ f }) => {
   const q = ck(f, PALM0, R.raat[1]);
   const tr0 = Math.sin(f * 1.9) * 3 + Math.sin(f * 3.1) * 2;
-  const wrist: P2 = [560 + tr0, 1290 - q * 40];
+  const wrist: P2 = [540 + tr0, 1330 - q * 40];
   return (
     <g>
-      <Arm from={[700, 2050]} wrist={wrist} k={7.2} {...manArm} mode="open" thumb={-1} curl={lerp(0.12, 0.45, ik(f, PALM0 + 40, R.raat[1]))} after={<g transform="translate(0 15)"><DateBig rot={8} /></g>} />
+      <Arm from={[660, 2150]} wrist={wrist} k={10} {...manArm} mode="open" thumb={-1} curl={lerp(0.12, 0.45, ik(f, PALM0 + 40, R.raat[1]))} after={<g transform="translate(0 15)"><DateBig r={8} rot={8} /></g>} />
     </g>
   );
 };
 
-/** aadha: the two fists break the date; the right hand opens with one half and holds it out; the boy's small hand
- * comes in and takes it (the half is on the boy's fist from the same frame his fingers close on it). */
+/** aadha: macro of his two open palms, the one date lying across them; he breaks it (the hands part, a half on each
+ * palm); the right palm carries its half towards the boy, whose small open hand comes in; the half moves onto the
+ * boy's palm in the same frame the hands meet, his fingers close on it and his hand goes back. */
 const HandsInsert: React.FC<{ f: number }> = ({ f }) => {
   const T = R.aadha[1] - HANDS0;
   const at = (k: number) => HANDS0 + T * k;
   const tremble = Math.sin(f * 1.7) * 2.5;
-  const brk = ik(f, BREAK - 4, BREAK + 6); // the twist apart
-  const open = ik(f, at(0.34), at(0.44)); // right fist opens into a palm
-  const reach = ik(f, at(0.5), at(0.72)); // the boy's hand comes in
-  const taken = f >= at(0.73);
-  const away = ik(f, at(0.76), at(0.98));
-  const lower = ik(f, at(0.3), at(0.6));
-  // man's left fist (keeps his half), right hand (gives)
-  const lw: P2 = [lerp(505, 380, brk), lerp(1060, 1080, brk) + lower * 360 + tremble];
-  const rw: P2 = [lerp(600, 690, brk) + open * 20, lerp(1060, 1050, brk) - open * 70 - tremble];
-  const beforeWhole = brk < 0.5;
-  const leftDate = beforeWhole ? undefined : <g transform="translate(3 41)"><DateBig half r={5.6} rot={-150 + brk * 20} /></g>;
-  const rightFistDate = beforeWhole ? undefined : <g transform="translate(-3 41)"><DateBig half r={5.6} rot={150 - brk * 20} /></g>;
-  const palmDate = !taken ? <g transform="translate(0 15)"><DateBig half r={5.6} rot={180} /></g> : undefined;
-  const boyFrom: P2 = [1260, 1300];
-  const bw: P2 = taken ? [lerp(790, 1090, away), lerp(1000, 1180, away)] : [lerp(1180, 790, reach), lerp(1240, 1000, reach)];
+  const brk = ik(f, BREAK - 4, BREAK + 8); // the hands part
+  const give = ik(f, at(0.42), at(0.6)); // right palm moves towards the boy
+  const reach = ik(f, at(0.48), at(0.68)); // the boy's hand comes in
+  const taken = f >= at(0.7);
+  const close = ik(f, at(0.7), at(0.76));
+  const away = ik(f, at(0.78), at(0.98));
+  const lower = ik(f, at(0.5), at(0.9));
+  const K = 7;
+  const s = K * HAND_K;
+  const lFrom: P2 = [230, 2100];
+  const rFrom: P2 = [870, 2100];
+  const lw: P2 = [lerp(468, 380, brk), lerp(1240, 1265, brk) + lower * 120 + tremble];
+  const rw: P2 = [lerp(612, 700, brk) + give * 150, lerp(1240, 1260, brk) - give * 130 - tremble + lower * 40 * (taken ? 1 : 0)];
+  // centre of a palm: 15 hand units up the arm from the wrist
+  const palm = (from: P2, w: P2, d = 15): P2 => {
+    const dx = w[0] - from[0], dy = w[1] - from[1];
+    const l = Math.hypot(dx, dy) || 1;
+    return [w[0] + (dx / l) * d * s, w[1] + (dy / l) * d * s];
+  };
+  const whole = brk < 0.45;
+  const pl = palm(lFrom, lw), pr = palm(rFrom, rw);
+  const halfL = whole ? undefined : <g transform="translate(0 15)"><DateBig half r={8} rot={180 + 12} /></g>;
+  const halfR = whole || taken ? undefined : <g transform="translate(0 15)"><DateBig half r={8} rot={180 - 12} /></g>;
+  const boyFrom: P2 = [1340, 1560];
+  const bw: P2 = taken ? [lerp(905, 1240, away), lerp(1135, 1420, away)] : [lerp(1290, 905, reach), lerp(1480, 1135, reach)];
+  const bk = 5.4;
   return (
     <g>
-      {beforeWhole && <g transform={`translate(${(lw[0] + rw[0]) / 2} ${lw[1] - 285})`}><g transform={`scale(${7 * HAND_K})`}><DateBig r={6} rot={0} /></g></g>}
-      <Arm from={[150, 2100]} wrist={lw} k={7} {...manArm} mode="fist" thumb={-1} before={leftDate} />
-      <Arm from={[940, 2100]} wrist={rw} k={7} {...manArm} mode={open > 0.5 ? "open" : "fist"} thumb={open > 0.5 ? -1 : 1} curl={0.18} before={open > 0.5 ? undefined : rightFistDate} after={open > 0.5 ? palmDate : undefined} />
+      <Arm from={lFrom} wrist={lw} k={K} {...manArm} mode="open" thumb={1} curl={0.22} after={halfL} />
+      <Arm from={rFrom} wrist={rw} k={K} {...manArm} mode="open" thumb={-1} curl={taken ? 0.3 : 0.2} after={halfR} />
+      {whole && (
+        <g transform={`translate(${(pl[0] + pr[0]) / 2} ${(pl[1] + pr[1]) / 2 - 6}) scale(${s})`}>
+          <DateBig r={9.5} rot={brk * 8} />
+        </g>
+      )}
       {(reach > 0 || taken) && (
-        <Arm from={boyFrom} wrist={bw} k={5.4} {...boyArm} mode={taken ? "fist" : "open"} thumb={-1} curl={taken ? 0.2 : lerp(0.1, 0.35, reach)} before={taken ? <g transform="translate(-2 40)"><DateBig half r={5.6 * (7 / 5.4)} rot={170} /></g> : undefined} />
+        <Arm from={boyFrom} wrist={bw} k={bk} {...boyArm} mode="open" thumb={1} curl={taken ? lerp(0.25, 0.62, close) : lerp(0.1, 0.2, reach)} after={taken ? <g transform="translate(0 14)"><DateBig half r={8 * (K / bk)} rot={200} /></g> : undefined} />
       )}
     </g>
   );
@@ -507,4 +524,9 @@ export const aadhiKhajoorVisuals: FilmVisuals = {
       solids: placeAt(f) === "kothri" ? HUT_SOLIDS : [],
     };
   },
+};
+/** for scripts/debugging: the cut-outs and the shot at a nominal frame */
+export const aadhiKhajoorDebug = (f: number) => {
+  const s = shotAt(f);
+  return { shot: s.shot, actors: actorsAt(f, s.shot) };
 };
