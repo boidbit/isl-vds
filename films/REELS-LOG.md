@@ -33,6 +33,18 @@ below the typical line (~3K at 5 h). Retention (+-5-8): ~65% at 3 s, ~50% at 7 s
 better in the middle than the 3 h read (more viewers, so this is a sample change, not a trend). Owner's question (18 Dec): "sab top notch, phir bhi koi guarantee nahi ki
 Insta aage bheje: sab uski meharbani par?" Answer given: mostly the platform decides who gets a wider batch (not visible to us), but skip/share rates are
 necessary inputs, and we control the hook, the middle, the ask and the post time. Skip + share were good here and reach is still small: same as "Imam der se aaye".
+**Update, read at ~11.5 h (18 Dec, 16:25 on the owner's phone; graph line ends at ~12 h). The "stuck in the first batch" reading above was too early.**
+Views **2,150**, viewers 1,682, avg watch **19 s of 42 s (45%)**, **skip 26.8%** ("lower"), share tile **4.8%** (count 56 = 2.6% of views, 3.3% of viewers),
+likes 250 (tile 14.2%, = 11.6% of views), saves 56 (tile 3.2%, 2.6% of views), reposts 6 (0.3%), comments 0, follows 4. Sources: Reels tab 88.4%, Explore 7.7%, Feed 2.2%.
+Views: 229 (3 h) -> 499 (5 h) -> 2,150 (11.5 h): the curve steepened (~+250/h between 5 h and 11.5 h) instead of going flat; the typical reel is ~3.4K at 12 h,
+so this one is ~0.63x typical and still climbing (daaku was 1.9K at 12-13 h and flat). Retention (+-5-8): ~70% at 4 s, ~55% at 8 s, ~45% at 12 s, ~38% at 20 s,
+~33% at 30 s, ~30% at 38 s, ~12% at 0:42 (hits: 57-65% at 5 s, 49-54% at 8-15 s, 42-46% at 25 s, ~25% at 46 s). As the audience widened skip fell
+31.9% -> 26.8% and avg watch rose 13 -> 16 -> 19 s: the later viewers (Reels tab, non-followers) watched better than the first small batch.
+Compare daaku at the same age: skip 38.3% vs 26.8%, avg watch 32% vs 45%, shares 0.89% vs 2.6% (count-based). Tile note: the share tile (4.8%) again does not equal
+shares / viewers (3.3%); its base is ~half of the viewers (3 h: 89, 5 h: 191, 11.5 h: ~1,170 for 5 / 13 / 56 shares), while likes and saves tiles use ~viewers.
+On the tile scale 4.8% is inside the hits' 4.3-6.7%; on counts 2.6% is below them (3.5-5.7%). Say both.
+Reading (observations only, n = 1): IG did widen it, in waves and late (the first ~5 h were small, 05:00 post). So "good skip + good share but stuck at 3 h" was not final;
+"Imam der se aaye" may also have been read too early (it was logged at its own age). Reading again at 24 h; owner wants to know if it keeps climbing.
 
 ### daaku-jo-deewar-par-ruk-gaya (Fuzail bin Iyaz), read at ~12-13 h (17 Dec, 07:12 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-13 h)
 **REVIEW ONLY (owner, 2026-12-17): "bas review ke liye rakho, iske basis par change nahi: data kam hai, har reel par kuch alag hoga". No rule, skill or
