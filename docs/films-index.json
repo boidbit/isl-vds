@@ -144,7 +144,10 @@
    "branches": [
     "claude/project-thread-famael"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-18",
+    "assets": 11
+   }
   },
   {
    "slug": "ameer-se-aage-kaun",
