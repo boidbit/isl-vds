@@ -1,0 +1,365 @@
+{
+  "id": "aadhi-khajoor",
+  "title": "Aadhi Khajoor",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "fitVoice": true,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 7512",
+      "Sahih al-Bukhari 6539",
+      "Sahih Muslim 1016"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and grave: a low held-breath hush for the Day of Judgement at the start, quiet and warm for the cold night at home, a small shivering child's voice when quoting the hungry boy, plain for the years passing, slow suspense and fear when he looks right, left and ahead, then soft wonder for the half date, warm and firm for the Hadith. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and grave: a low held-breath hush for the Day of Judgement at the start, quiet and warm for the cold night at home, a small shivering child's voice when quoting the hungry boy, plain for the years passing, slow suspense and fear when he looks right, left and ahead, then soft wonder for the half date, warm and firm for the Hadith. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "mazdoor": {
+        "voice": "Iapetus",
+        "style": "Hindi-Urdu speaking a poor, thin, tired old labourer (about sixty): gentle and kind at the door of his bare room on a cold night, a small smile; later alone on the Day of Judgement a frightened, trembling whisper. Never preachy. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking a poor, thin, tired old labourer (about sixty): gentle and kind at the door of his bare room on a cold night, a small smile; later alone on the Day of Judgement a frightened, trembling whisper. Never preachy. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.0,
+      "en": 1.0
+    },
+    "maxPause": 0.2,
+    "endingsCall": "same"
+  },
+  "assets": [],
+  "captionColor": "#ffd25a",
+  "thumbnail": {
+    "at": 0,
+    "text": {
+      "ur": "",
+      "en": ""
+    },
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "captionWords": 2,
+  "transitions": "none",
+  "handheld": 0.12,
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Ye kahani kisi ek ko bhej do… shayad aaj koi bhookha khana kha le.",
+      "voiceText": "ये कहानी किसी एक को भेज दो… शायद आज कोई भूखा खाना खा ले।",
+      "en": {
+        "text": "Send this to one person… maybe someone hungry eats tonight."
+      },
+      "style": "warm, personal, soft"
+    }
+  },
+  "scenes": [
+    {
+      "id": "akela",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek din aisa aayega jab tum akele khade hoge… aur tumhare aur Allah ke beech koi tarjuman nahi hoga.",
+          "voiceText": "एक दिन ऐसा आएगा जब तुम अकेले खड़े होगे… और तुम्हारे और अल्लाह के बीच कोई तर्जुमान नहीं होगा।",
+          "en": {
+            "text": "One day, you will stand alone… with no interpreter between you and Allah."
+          },
+          "style": "low, grave, a held breath"
+        }
+      ]
+    },
+    {
+      "id": "raat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kai saal pehle, thand ki ek raat. Din bhar ki mazdoori ke baad uske haath mein bas ek khajoor thi.",
+          "voiceText": "कई साल पहले, ठंड की एक रात। दिन भर की मज़दूरी के बाद उसके हाथ में बस एक खजूर थी।",
+          "en": {
+            "text": "Years earlier, on a cold night. After a whole day's labour, all he had in his hand was one date."
+          },
+          "style": "quiet, warm, tired, a cold night"
+        }
+      ]
+    },
+    {
+      "id": "dastak",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Darwaze par dastak hui.",
+          "voiceText": "दरवाज़े पर दस्तक हुई।",
+          "en": {
+            "text": "A knock at the door."
+          },
+          "style": "short, a little tense"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Chacha… subah se kuch nahi khaya.",
+          "voiceText": "चाचा… सुबह से कुछ नहीं खाया।",
+          "en": {
+            "text": "Uncle… I haven't eaten since morning."
+          },
+          "style": "the hungry child quoted: small, shivering, thin voice"
+        }
+      ]
+    },
+    {
+      "id": "aadha",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek pal ke liye woh ruka… phir khajoor tod di.",
+          "voiceText": "एक पल के लिए वो रुका… फिर खजूर तोड़ दी।",
+          "en": {
+            "text": "For a moment he stopped… then he broke the date in two."
+          },
+          "style": "slow, a pause, then soft"
+        },
+        {
+          "speaker": "mazdoor",
+          "text": "Bas yahi hai… le, aadha tu kha le.",
+          "voiceText": "बस यही है… ले, आधा तू खा ले।",
+          "en": {
+            "text": "This is all I have… here, you eat half."
+          },
+          "style": "gentle, tired, kind, a small smile"
+        }
+      ]
+    },
+    {
+      "id": "saal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Saal guzar gaye. Woh raat use yaad bhi nahi rahi.",
+          "voiceText": "साल गुज़र गए। वो रात उसे याद भी नहीं रही।",
+          "en": {
+            "text": "Years passed. He did not even remember that night."
+          },
+          "style": "plain, time passing"
+        }
+      ]
+    },
+    {
+      "id": "daayein",
+      "lines": [
+        {
+          "speaker": "mazdoor",
+          "text": "Ya Allah… mere paas toh kuch bhi nahi.",
+          "voiceText": "या अल्लाह… मेरे पास तो कुछ भी नहीं।",
+          "en": {
+            "text": "O Allah… I have nothing at all."
+          },
+          "style": "a frightened whisper, trembling"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aaj woh akela khada hai. Daayein dekhta hai… sirf uske apne amal.",
+          "voiceText": "आज वो अकेला खड़ा है। दाएँ देखता है… सिर्फ़ उसके अपने अमल।",
+          "en": {
+            "text": "Today he stands alone. He looks to his right… only his own deeds."
+          },
+          "style": "grave, slow, suspense"
+        }
+      ]
+    },
+    {
+      "id": "baayein",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Baayein dekhta hai… wahi amal.",
+          "voiceText": "बाएँ देखता है… वही अमल।",
+          "en": {
+            "text": "He looks to his left… the same deeds."
+          },
+          "style": "grave, slower"
+        }
+      ]
+    },
+    {
+      "id": "aag",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Saamne dekhta hai… aag.",
+          "voiceText": "सामने देखता है… आग।",
+          "en": {
+            "text": "He looks ahead… the Fire."
+          },
+          "style": "fear, a hush on the last word"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur aag aur uske beech… ek aadhi khajoor.",
+          "voiceText": "और आग और उसके बीच… एक आधी खजूर।",
+          "en": {
+            "text": "And between him and the Fire… half a date."
+          },
+          "style": "the turn: soft, warm, wonder"
+        }
+      ]
+    },
+    {
+      "id": "hadith",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne farmaya: \"Aag se bacho, chahe aadhi khajoor de kar.\"",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: \"आग से बचो, चाहे आधी खजूर दे कर।\"",
+          "en": {
+            "text": "The Prophet ﷺ said: \"Save yourself from the Fire, even with half a date.\"",
+            "voiceText": "The Prophet, peace be upon him, said: \"Save yourself from the Fire, even with half a date.\""
+          },
+          "style": "warm, firm, slow"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "ur": {
+      "title": "Qiyamat ke din woh akela tha… phir saamne aag aur ek aadhi khajoor? 😢",
+      "alts": [
+        "Daayein amal, baayein amal, saamne aag… aur ek aadhi khajoor",
+        "Ek thandi raat ki aadhi khajoor… saalon baad kahan mili?"
+      ],
+      "description": "Ek garib mazdoor ke paas thandi raat mein sirf ek khajoor thi… aur darwaze par dastak hui. Saalon baad, Qiyamat ke din, woh akela khada hai.\n\nAap us raat uski jagah hote to kya karte?\n\n📖 Sahih Bukhari 7512, 6539 · Sahih Muslim 1016: Rasoolullah ﷺ ne farmaya, aag se bacho chahe aadhi khajoor de kar.\n🎨 Kahani mein mazdoor aur bachche ka hissa tasawwur par mabni hai; Hadith ka hissa asal hai.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#AadhiKhajoor",
+        "#Sadqa",
+        "#Qiyamat",
+        "#Hadith",
+        "#IslamicStory",
+        "#Islam",
+        "#Rajab",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "Alone on Judgement Day… then the Fire, and half a date? 😢",
+      "alts": [
+        "Deeds on his right, deeds on his left, the Fire ahead… and half a date",
+        "One cold night, half a date… where did he find it years later?"
+      ],
+      "description": "A poor labourer had only one date on a cold night… then a knock at the door. Years later, on the Day of Judgement, he stands alone. An Islamic story from a Hadith about charity.\n\nWhat would you have done that night?\n\n📖 Sahih Bukhari 7512, 6539 · Sahih Muslim 1016: the Prophet ﷺ said, save yourself from the Fire even with half a date given in charity.\n🎨 The labourer and the child are imagined; the Hadith part is exact.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Charity",
+        "#SahihBukhari",
+        "#StoryTime",
+        "#Islam",
+        "#HalfADate",
+        "#Rajab",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Aadhi khajoor 🌙",
+        "alts": [],
+        "description": "Qiyamat ke din woh akela tha… saamne aag. Phir ek aadhi khajoor? 💔\n\n📩 Ye kahani apne kisi ek ko bhej do, shayad aaj koi bhookha khana kha le.\n\n📖 Sahih Bukhari 7512",
+        "hashtags": [
+          "#Sadqa",
+          "#Hadith",
+          "#Islam",
+          "#LifeLessons",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "Half a date 🌙",
+        "alts": [],
+        "description": "Alone on Judgement Day… the Fire ahead. Then half a date? 💔\n\n📩 Send this to one person, maybe someone hungry eats tonight.\n\n📖 Sahih Bukhari 7512",
+        "hashtags": [
+          "#Charity",
+          "#Hadith",
+          "#Islam",
+          "#Inspiration",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Qiyamat ke din woh akela tha… phir saamne aag aur ek aadhi khajoor? 😢",
+        "alts": [],
+        "description": "Ek thandi raat, ek khajoor, darwaze par ek bhookha bachcha…\n\n💬 Aap us raat uski jagah hote to kya karte? Comment mein batayein 👇\n\n📖 Sahih Bukhari 7512",
+        "hashtags": [
+          "#Sadqa",
+          "#Hadith",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "Alone on Judgement Day… then the Fire, and half a date? 😢",
+        "alts": [],
+        "description": "One cold night, one date, a hungry child at the door…\n\n💬 What would you have done that night? Tell us in the comments 👇\n\n📖 Sahih Bukhari 7512",
+        "hashtags": [
+          "#Charity",
+          "#Hadith",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  },
+  "cover": {
+    "top": {
+      "at": 40,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "bottom": {
+      "at": 1346,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.62
+      ]
+    },
+    "label": {
+      "ur": "JAB TUM AKELE KHADE HOGE",
+      "en": "WHEN YOU STAND ALONE"
+    },
+    "lines": {
+      "ur": [
+        "SIRF AADHI",
+        "KHAJOOR?!"
+      ],
+      "en": [
+        "ONLY HALF",
+        "A DATE?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 7512",
+      "en": "Sahih Bukhari 7512"
+    }
+  }
+}

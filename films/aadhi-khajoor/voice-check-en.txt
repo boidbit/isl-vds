@@ -1,0 +1,32 @@
+OK  akela#0              100%  script: One day, you will stand alone… with no interpreter between you and Allah.
+                         heard:  One day you will stand alone with no interpreter between you and Allah.
+OK  raat#0               100%  script: Years earlier, on a cold night. After a whole day's labour, all he had in his hand was one date.
+                         heard:  Years earlier, on a cold night, after a whole day's labor, all he had in his hand was one date.
+OK  dastak#0             100%  script: A knock at the door.
+                         heard:  A knock at the door.
+OK  dastak#1             100%  script: Uncle… I haven't eaten since morning.
+                         heard:  Uncle, I haven't eaten since morning.
+OK  aadha#0              100%  script: For a moment he stopped… then he broke the date in two.
+                         heard:  For a moment, he stopped, then he broke the date in two.
+OK  aadha#1              100%  script: This is all I have… here, you eat half.
+                         heard:  This is all I have here. You eat half.
+OK  saal#0               100%  script: Years passed. He did not even remember that night.
+                         heard:  Years passed, he did not even remember that night.
+OK  daayein#0             96%  script: O Allah… I have nothing at all.
+                         heard:  Oh Allah, I have nothing at all.
+OK  daayein#1            100%  script: Today he stands alone. He looks to his right… only his own deeds.
+                         heard:  Today, he stands alone. He looks to his right, only his own deeds.
+OK  baayein#0            100%  script: He looks to his left… the same deeds.
+                         heard:  He looks to his left, the same deeds.
+OK  aag#0                100%  script: He looks ahead… the Fire.
+                         heard:  He looks ahead, the fire.
+OK  aag#1                100%  script: And between him and the Fire… half a date.
+                         heard:  and between him and the fire, half a date.
+OK  hadith#0             100%  script: The Prophet, peace be upon him, said: "Save yourself from the Fire, even with half a date."
+                         heard:  The Prophet, peace be upon him, said, Save yourself from the fire, even with half a date.
+OK  outro-youtube#0      100%  script: Send this to one person… maybe someone hungry eats tonight.
+                         heard:  Send this to one person. Maybe someone hungry eats tonight.
+
+salawat: script 0x, heard 1x
+RESULT: 1 problem(s):
+  salawat said 1x in the clips, script has it 0x (split over two clips or repeated?)

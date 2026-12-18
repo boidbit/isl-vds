@@ -376,6 +376,24 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "aadhi-khajoor",
+   "date": "2026-12-18",
+   "picks": [
+    {
+     "id": "mazdoor",
+     "palette": 1,
+     "seed": 9111,
+     "role": "lead"
+    },
+    {
+     "id": "ladka",
+     "palette": 0,
+     "seed": 9102,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
