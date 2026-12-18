@@ -139,7 +139,7 @@
     "Bukhari 6539",
     "Muslim 1016"
    ],
-   "on_main": false,
+   "on_main": true,
    "archived_on_main": false,
    "branches": [
     "claude/project-thread-famael"
