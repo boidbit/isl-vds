@@ -5,7 +5,7 @@
 3. N (Arabic, spoken first): أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ
 4. N: Yani: main Allah ke mukammal kalimaat ki panah mangta hoon… har shaitan se, har zehreeli cheez se, aur har buri nazar se.
 5. N: Rasoolullah ﷺ ne ye bhi farmaya: nayi jagah utarkar ye keh lo, to wahan se jaane tak koi cheez nuksan nahi degi.
-6. N: Aur aap… aaj raat kis apne ke liye ye padhenge?
+6. N: Aur aap… aaj raat kis apne ke liye padhenge?
 
 End line (on screen): "Dua baap se beton tak." + Sahih al-Bukhari 3371
 Ending (share): "Jise tum sabse zyada chahte ho, use ye dua bhej do."

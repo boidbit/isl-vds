@@ -65,14 +65,18 @@ sal_script = sal_heard = 0
 for key, text in lines:
     words = heard.get(key, [])
     if any("\u0600" <= c <= "\u06ff" for c in text):
-        # a clip spoken in ARABIC (a dua): Whisper is forced to hi/en, so it cannot spell it; only check that speech exists
-        # and that nothing loud follows it. The owner (or an Arabic check) listens to it: the report says so.
-        iss = [] if len(words) >= 5 else ["Arabic clip: Whisper heard fewer than 5 words (silent or cut?)"]
+        # a clip spoken in ARABIC (a dua): word-times.py made Whisper listen in Arabic; compare the letter skeleton
+        # (harakat dropped) with the script's Arabic. Whisper may "correct" a known dua to its usual wording, so the
+        # bar is loose (70%); the owner still listens once.
+        want_a = norm(text)
+        got_a = norm(" ".join(w for w, _ in words))
+        ratio_a = difflib.SequenceMatcher(None, want_a, got_a, autojunk=False).ratio()
+        iss = [] if ratio_a >= 0.7 else [f"Arabic clip does not match the script ({ratio_a:.0%})"]
         if words and key in timing:
             extra = tail_sound(f"public/{timing[key]['file']}", words[-1][1])
             if extra > 0.1:
                 iss.append(f"{extra}s of sound after the last word (stray half word?)")
-        report.append(f"{'OK ' if not iss else 'BAD'} {key:20s} ARABIC (not spell-checked, listen)  script: {text}\n{'':25s}heard:  {' '.join(w for w, _ in words)}")
+        report.append(f"{'OK ' if not iss else 'BAD'} {key:20s} {ratio_a:4.0%} ARABIC  script: {text}\n{'':25s}heard:  {' '.join(w for w, _ in words)}")
         for i in iss:
             report.append(f"{'':25s}!! {i}")
             problems.append(f"{key}: {i}")
@@ -80,7 +84,9 @@ for key, text in lines:
     want = norm(text)
     got = norm(" ".join(w for w, _ in words))
     sal_script += text.count("ﷺ") + text.lower().count("wasallam") + text.count("वसल्लम")
-    sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("sallam" if lang == "en" else "वसल्लम")) or "ﷺ" in w)
+    sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("sallam" if lang == "en" else "सल्लम")) or "ﷺ" in w)
+    if lang == "en":  # Whisper often writes the spoken salawat as its meaning
+        sal_heard += " ".join(w.lower().strip(",.") for w, _ in words).count("peace be upon him")
     sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
     ratio = sm.ratio()
     blocks = [b for b in sm.get_matching_blocks() if b.size >= 2]
