@@ -1,0 +1,101 @@
+BAD akela#0               87%  script: एक दिन ऐसा आएगा जब तुम अकेले खड़े होगे… और तुम्हारे और अल्लाह के बीच कोई तर्जुमान नहीं होगा।
+                         heard:  एक दिन ऐसा आएगा जब तुम अकेले खड़े होगे और तुम्हारे और अल्लहा की बीच कोई तर्जुमान नहीं होगा कही साल पहले तंट की एक रात
+                         !! extra at end: 'कहसलपहलतटकएकरत'
+BAD raat#0                46%  script: कई साल पहले, ठंड की एक रात। दिन भर की मज़दूरी के बाद उसके हाथ में बस एक खजूर थी।
+                         heard:  दिनबहर की मस्दूरी के बाद उसके हात में बस एक खजूर थी। दर्वाजे पर दस्तक हुई, जाजा, सूबा से कुछ नहीं काया, एक पल के लिए वो रुका।
+                         !! missing at start: 'कईसलपहलठडकएकरत'
+                         !! extra at end: 'दरवजपरदसतकहईजजसबसकछनहकयएकपलकलएवरक'
+                         !! does not match the script (46%)
+BAD dastak#0              23%  script: दरवाज़े पर दस्तक हुई।
+                         heard:  फिर खजूर तोड़ दी, बस यही ही है।
+                         !! does not match the script (23%)
+BAD dastak#1               8%  script: चाचा… सुबह से कुछ नहीं खाया।
+                         heard:  ले, आधा तू खाले, साल गुजर गई।
+                         !! does not match the script (8%)
+BAD aadha#0               24%  script: एक पल के लिए वो रुका… फिर खजूर तोड़ दी।
+                         heard:  वो रात उसे याद भी नहीं रही। एक दिन ऐसा आएका जब तुम अकेले खड़े होगे।
+                         !! extra at start: 'वरतउसयदभनहरह'
+                         !! extra at end: 'खडहग'
+                         !! missing at end: 'एवरकफरखजरतडद'
+                         !! does not match the script (24%)
+BAD aadha#1               17%  script: बस यही है… ले, आधा तू खा ले।
+                         heard:  और तुम्हारे और अल्ला के बीच कोई तर्जुमान नहीं हुगा।
+                         !! extra at start: 'औरतमहरऔरअललकबचकईतरजमनन'
+                         !! missing at end: 'लआधतखल'
+                         !! does not match the script (17%)
+BAD saal#0                14%  script: साल गुज़र गए। वो रात उसे याद भी नहीं रही।
+                         heard:  काई साल पहले तंड की एक रात दिनबर की मसदूरी के बाद उसके हाथ में बस एक खजूर थी
+                         !! missing at end: 'गएवरतउसयदभनहरह'
+                         !! does not match the script (14%)
+BAD daayein#0             41%  script: या अल्लाह… मेरे पास तो कुछ भी नहीं।
+                         heard:  दर्वाजे पर दस्तक हुई। चाचा, सुबह से कुछ नहीं खाया।
+                         !! extra at start: 'दरवजपरद'
+                         !! missing at start: 'यअललहमरप'
+                         !! does not match the script (41%)
+BAD daayein#1             22%  script: आज वो अकेला खड़ा है। दाएँ देखता है… सिर्फ़ उसके अपने अमल।
+                         heard:  एक पल के लिए वो रुका, फिर खजूर दोड़ दी। बस यही है, ले आदा तू खाले, साल गुजर गए।
+                         !! extra at start: 'एकपल'
+                         !! missing at start: 'आजवअ'
+                         !! extra at end: 'एवरकफरखजरदडदबसयहहलआदतखलसलगजरगए'
+                         !! missing at end: 'खडहदएदखतहसरफउसकअपनअमल'
+                         !! does not match the script (22%)
+BAD baayein#0             29%  script: बाएँ देखता है… वही अमल।
+                         heard:  और आथ उसे याद भी नहीं रही। यहल्ला!
+                         !! does not match the script (29%)
+BAD aag#0                 32%  script: सामने देखता है… आग।
+                         heard:  मेरे पास तो कुछ भी नहीं।
+                         !! does not match the script (32%)
+BAD aag#1                 18%  script: और आग और उसके बीच… एक आधी खजूर।
+                         heard:  आज वो अकेला खड़ा है। दाएं देखता है सिर्फ उसके अपने हमल।
+                         !! extra at start: 'आजवअकलखडहदएदखतहसरफ'
+                         !! missing at start: 'औरआगऔर'
+                         !! extra at end: 'अपनहमल'
+                         !! missing at end: 'बचएकआधखजर'
+                         !! does not match the script (18%)
+BAD hadith#0              43%  script: रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: "आग से बचो, चाहे आधी खजूर दे कर।"
+                         heard:  बाएं देखता है वही ही अमल सामने देखता है आग और आग और उसके बीच एक आधी खजूर
+                         !! extra at start: 'बएदखतहवह'
+                         !! missing at start: 'रसलललहसलललल'
+                         !! does not match the script (43%)
+BAD outro-youtube#0       49%  script: ये कहानी किसी एक को भेज दो… शायद आज कोई भूखा खाना खा ले।
+                         heard:  रसूरुल्लाज सललालाहु अले वाले वसल्लम ने फर्माया आग से बचो चाहे आदी खजुर देकर ये कहानी किसी एक को भेश दो शैद आज कोई भुका खाना खाले
+                         !! extra at start: 'रसरललजसलललहअलवलवसललमनफरमयआगसबचचहआदखजरदकर'
+                         !! does not match the script (49%)
+
+salawat: script 1x, heard 1x
+RESULT: 35 problem(s):
+  akela#0: extra at end: 'कहसलपहलतटकएकरत'
+  raat#0: missing at start: 'कईसलपहलठडकएकरत'
+  raat#0: extra at end: 'दरवजपरदसतकहईजजसबसकछनहकयएकपलकलएवरक'
+  raat#0: does not match the script (46%)
+  dastak#0: does not match the script (23%)
+  dastak#1: does not match the script (8%)
+  aadha#0: extra at start: 'वरतउसयदभनहरह'
+  aadha#0: extra at end: 'खडहग'
+  aadha#0: missing at end: 'एवरकफरखजरतडद'
+  aadha#0: does not match the script (24%)
+  aadha#1: extra at start: 'औरतमहरऔरअललकबचकईतरजमनन'
+  aadha#1: missing at end: 'लआधतखल'
+  aadha#1: does not match the script (17%)
+  saal#0: missing at end: 'गएवरतउसयदभनहरह'
+  saal#0: does not match the script (14%)
+  daayein#0: extra at start: 'दरवजपरद'
+  daayein#0: missing at start: 'यअललहमरप'
+  daayein#0: does not match the script (41%)
+  daayein#1: extra at start: 'एकपल'
+  daayein#1: missing at start: 'आजवअ'
+  daayein#1: extra at end: 'एवरकफरखजरदडदबसयहहलआदतखलसलगजरगए'
+  daayein#1: missing at end: 'खडहदएदखतहसरफउसकअपनअमल'
+  daayein#1: does not match the script (22%)
+  baayein#0: does not match the script (29%)
+  aag#0: does not match the script (32%)
+  aag#1: extra at start: 'आजवअकलखडहदएदखतहसरफ'
+  aag#1: missing at start: 'औरआगऔर'
+  aag#1: extra at end: 'अपनहमल'
+  aag#1: missing at end: 'बचएकआधखजर'
+  aag#1: does not match the script (18%)
+  hadith#0: extra at start: 'बएदखतहवह'
+  hadith#0: missing at start: 'रसलललहसलललल'
+  hadith#0: does not match the script (43%)
+  outro-youtube#0: extra at start: 'रसरललजसलललहअलवलवसललमनफरमयआगसबचचहआदखजरदकर'
+  outro-youtube#0: does not match the script (49%)
