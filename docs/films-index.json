@@ -2287,7 +2287,10 @@
     "claude/adoring-einstein-835ce8",
     "claude/bold-thompson-2qbtf0"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-18",
+    "assets": 11
+   }
   },
   {
    "slug": "pehelwan-jo-jaan-boojh-kar-haara",
