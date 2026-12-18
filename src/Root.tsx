@@ -25,6 +25,7 @@ import { HandsTest } from "./two-d/HandsTest";
 import { MountainGallery } from "./two-d/library/MountainGallery";
 import { VillageGallery } from "./two-d/library/VillageGallery";
 import { SAMPLE_HOOK_FRAMES, SampleHook2D } from "./two-d/samples/SampleHook2D";
+import { MAHAL25_FRAMES, ToonMahal25D } from "./two-d/samples/ToonMahal25D";
 import { INK_TEST_FRAMES, InkStyleTest } from "./two-d/samples/InkStyleTest";
 
 // Each story gets two compositions: landscape for YouTube and portrait for Shorts.
@@ -86,6 +87,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="test-3d-qabeela" component={QabeelaTest3D} durationInFrames={TEST3D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ink-style-test" component={InkStyleTest} durationInFrames={INK_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="sample-hook-2d" component={SampleHook2D} durationInFrames={SAMPLE_HOOK_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="sample-toon-mahal-25d" component={ToonMahal25D} durationInFrames={MAHAL25_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="demo-2d" component={Demo2D} durationInFrames={DEMO_2D_FRAMES} fps={30} width={1920} height={1080} />
     {STORIES.map((story) => {
       const { totalFrames } = computeStoryTiming(story);
