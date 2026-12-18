@@ -62,10 +62,6 @@
   "scenes": [
     {
       "id": "s1-atke",
-      "place": {
-        "ur": "Qiyamat ka maidaan",
-        "en": "The Plain of Judgement"
-      },
       "lines": [
         {
           "speaker": "naujawan",
@@ -304,6 +300,42 @@
           "#Rajab"
         ]
       }
+    }
+  },
+  "cover": {
+    "top": {
+      "at": 540,
+      "zoom": 1.55,
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "bottom": {
+      "at": 120,
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "label": {
+      "ur": "QIYAMAT KA DIN",
+      "en": "JUDGEMENT DAY"
+    },
+    "lines": {
+      "ur": [
+        "5 SAWAAL…",
+        "KADAM ATKE?!"
+      ],
+      "en": [
+        "5 QUESTIONS…",
+        "FEET STUCK?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Tirmidhi 2416",
+      "en": "Tirmidhi 2416"
     }
   }
 }

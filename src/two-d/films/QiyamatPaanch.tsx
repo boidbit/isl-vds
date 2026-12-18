@@ -8,8 +8,8 @@
 // The flip (line 10) is a different world: a warm morning road with palms and trees, saturated, birds: the same bare feet that were stuck
 // now walk. No red glow (the two reels that opened on a red Jahannam glow had 48-55% skip).
 // Frame 0: the naujawan's face + body (a person, a problem): he leans, hands at his knees, pulling at feet that are sunk in the clay.
-// People (random look pool): lead = naujawan (9301, pal 2), barefoot (sandal = skin); the crowd = 15 near puppets from every archetype
-// + ~900 simple far figures (instanced), all unnamed ordinary people.
+// People (random look pool): lead = naujawan (9301, pal 2), barefoot (sandal = skin); the crowd = 26 near puppets from every archetype
+// + ~2800 simple far figures (instanced), all unnamed ordinary people.
 // Nominal frames = the Urdu voice (QiyamatPaanchClock.ts, scripts/voice-clock.py).
 
 import React, { useMemo } from "react";
@@ -52,10 +52,10 @@ const H_HERO = 1.78 * poolScale("naujawan");
 const base = (f: number, seed: number): Partial<MusafirPose> => ({ time: f / 30, step: 0, walk: 0, eyeOpen: blink(f, seed) });
 
 const CROWD_IDS = ["dukaandaar", "mazdoor", "ameer", "kisan", "pardesi", "ladka", "maa", "nani", "buzurg-ganja", "naujawan"] as const;
-const CROWD = Array.from({ length: 15 }, (_, i) => {
+const CROWD = Array.from({ length: 26 }, (_, i) => {
   const id = CROWD_IDS[i % CROWD_IDS.length];
   const a = hash2(i, 1) * Math.PI * 2;
-  const r = 4.8 + hash2(i, 2) * 19;
+  const r = 4.8 + hash2(i, 2) * 25;
   let x = Math.sin(a) * r;
   const z = -Math.cos(a) * r;
   if (Math.abs(x) < 2.8) x = (x < 0 ? -1 : 1) * (2.8 + hash2(i, 3) * 2.2); // the trail corridor stays free
@@ -112,14 +112,14 @@ const PRINTS = Array.from({ length: 34 }, (_, i) => {
   return { x: 0.55 * Math.sin(z * 0.17) + (i % 2 ? 0.17 : -0.17), z, yaw: 0.06 * Math.cos(z * 0.17) };
 });
 const FAR = (() => {
-  const n = 900;
+  const n = 2800;
   return Array.from({ length: n }, (_, i) => {
     const a = hash2(i, 11) * Math.PI * 2;
-    const r = 24 + 100 * Math.pow(hash2(i, 12), 1.7);
-    return { x: Math.sin(a) * r, z: -Math.cos(a) * r, c: hash2(i, 13), s: 0.9 + hash2(i, 14) * 0.25 };
+    const r = 34 + 100 * Math.pow(hash2(i, 12), 1.35);
+    return { x: Math.sin(a) * r, z: -Math.cos(a) * r, c: hash2(i, 13), s: 1.0 + hash2(i, 14) * 0.3 };
   }).filter((p) => !(Math.abs(p.x) < 2.8));
 })();
-const ROBES = ["#b9a98c", "#8b7a62", "#cfc2a4", "#6f6a58", "#a8927a", "#d9d0b8", "#7a8a70", "#9a7a62"];
+const ROBES = ["#e8e0cc", "#cfc2a4", "#f0ead8", "#9fb0c0", "#b9a98c", "#dcd2b8", "#8fa890", "#c9a890", "#f4f0e4", "#7f8fb0"];
 
 const PlainGround: React.FC = () => {
   const mud = usePBR("mud_cracked_dry_03", [150, 150]);
@@ -135,12 +135,12 @@ const PlainGround: React.FC = () => {
 /** ~900 simple standing figures (capsule body + sphere head, instanced): the rest of mankind far behind the 15 drawn puppets */
 const FarCrowd: React.FC = () => {
   const { body, head } = useMemo(() => {
-    const bm = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.22, 1.0, 3, 8), new THREE.MeshStandardMaterial({ roughness: 1 }), FAR.length);
-    const hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.115, 8, 6), new THREE.MeshStandardMaterial({ roughness: 1 }), FAR.length);
+    const bm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.33, 1.45, 10), new THREE.MeshStandardMaterial({ roughness: 1 }), FAR.length);
+    const hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), new THREE.MeshStandardMaterial({ roughness: 1 }), FAR.length);
     const o = new THREE.Object3D();
     const col = new THREE.Color();
     FAR.forEach((p, i) => {
-      o.position.set(p.x, 0.72 * p.s, p.z);
+      o.position.set(p.x, 0.725 * p.s, p.z);
       o.scale.set(p.s, p.s, p.s);
       o.updateMatrix();
       bm.setMatrixAt(i, o.matrix);
@@ -273,7 +273,7 @@ const RoadWorld: React.FC<{ t: number }> = ({ t }) => {
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[RX, 0.02, -45]} receiveShadow>
         <planeGeometry args={[4.4, 190]} />
-        <meshStandardMaterial map={path.map} normalMap={path.normalMap} normalScale={new THREE.Vector2(1.6, 1.6)} roughnessMap={path.roughnessMap} color={new THREE.Color(1.45, 1.2, 0.95)} roughness={1} />
+        <meshStandardMaterial map={path.map} normalMap={path.normalMap} normalScale={new THREE.Vector2(1.6, 1.6)} roughnessMap={path.roughnessMap} color={new THREE.Color(2.6, 2.15, 1.7)} roughness={1} />
       </mesh>
       <Blades pts={ROAD_GRASS} t={t} base="#3d6a1e" tip="#a2cf52" w={0.04} wind={0.9} seed={5} />
       <Stones n={120} box={[RX - 3.2, RX - 2.3, -50, 10]} />
@@ -305,7 +305,7 @@ type Plan = { kind: "face" | "world"; shot: Shot; focus: V3; range: number; acto
 
 const hero = (f: number, pose: Partial<MusafirPose>, over: Partial<Puppet3DActor> = {}): Puppet3DActor => ({ key: "hero", at: [0, 0, 0], face: [0, 0, 1], h: H_HERO, look: HEROLOOK, pose: { ...base(f, 7), ...pose }, hero: true, light: "l", ...over });
 /** the stuck man: leaning, hands pulling at his knees, straining */
-const stuck = (f: number, over: Partial<MusafirPose> = {}): Partial<MusafirPose> => ({ lean: 12 + 5 * sn(f, 4.5), headTilt: 8, armF: [44, 30], armB: [40, 26], brow: -0.8, mouth: "pant", look: 0.1, sweat: 0.7, ...over });
+const stuck = (f: number, over: Partial<MusafirPose> = {}): Partial<MusafirPose> => ({ lean: 15 + 6 * sn(f, 4.5), headTilt: 8, armF: [24 + 6 * sn(f, 4.5), 5], armB: [20 + 6 * sn(f, 4.5, 1.5), 5], brow: -0.8, mouth: "pant", look: 0.1, sweat: 0.7, ...over });
 const roadHero = (f: number, z: number, over: Partial<MusafirPose> = {}): Puppet3DActor =>
   hero(f, { walk: 1, step: f / 3.0, lean: 4, headTilt: 1, armF: [10, 18], armB: [8, 16], brow: 0.25, mouth: "neutral", look: 0.2, ...over }, { at: [RX, 0, z], face: [0, 0, 1], light: "r" });
 
@@ -316,13 +316,13 @@ const planAt = (f: number, tk = 0): Plan => {
   const crowd = crowdActors(f);
   // ---------------------------------------------------------------- s1: frame 0 = the man stuck; then the reveal of the whole plain
   if (f < H2) {
-    const s = moveShot(f, 0, H2, sh([2.6, 0.8, 4.3], [0, 1.05, 0], 48), sh([1.5, 1.0, 3.0], [0, 1.2, 0], 42));
+    const s = moveShot(f, 0, H2, sh([1.9, 0.95, 3.3], [0, 1.15, 0], 44), sh([1.2, 1.05, 2.4], [0, 1.25, 0], 40));
     return { kind: "world", shot: drift(f, s, 0.012), focus: [0, 1.0, 0], range: 6, actors: [hero(f, stuck(f, { talk: tk })), ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   if (f < K.REVEAL) {
     const k = ck(f, H2, K.REVEAL);
-    const s = moveShot(f, H2, K.REVEAL, sh([1.2, 0.35, 2.6], [0, 0.5, 0], 46), sh([-5, 7.5, 15], [0, 1.0, -8], 58));
-    return { kind: "world", shot: drift(f, s, 0.01), focus: [0, lerp(0.5, 1.0, k), lerp(0, -8, k)], range: lerp(3, 18, k), actors: [hero(f, stuck(f)), ...crowd], tone: TONE.plain, dust: true, clods: true };
+    const s = moveShot(f, H2, K.REVEAL, sh([1.2, 1.05, 2.4], [0, 1.25, 0], 40), sh([-2.6, 2.8, 6.0], [0, 1.1, -3], 52));
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [0, lerp(0.5, 1.1, k), lerp(0, -3, k)], range: lerp(3, 12, k), actors: [hero(f, stuck(f)), ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   if (f < K.S2)
     return faceBg(f, [0.9, 1.45, 3.2], [0, 1.2, -6], {
@@ -333,7 +333,7 @@ const planAt = (f: number, tk = 0): Plan => {
     });
   // ---------------------------------------------------------------- s2: "zindagi kahan guzari?" (the trail of footprints) and "jawani" (his own hands)
   if (f < Q2) {
-    const s = moveShot(f, K.S2, Q2, sh([0.4, 1.0, -30], [0, 1.0, 0], 40), sh([0.3, 1.2, -6.4], [0, 1.1, 0], 44));
+    const s = moveShot(f, K.S2, Q2, sh([0.4, 1.0, -24], [0, 1.0, 0], 40), sh([0.3, 1.2, -6.4], [0, 1.1, 0], 44));
     return { kind: "world", shot: drift(f, s, 0.012), focus: [0, 1.0, -3], range: 12, actors: [hero(f, stuck(f, { lean: 10, headTilt: 6, armF: [10, 16], armB: [8, 14], sweat: 0.4 }), { face: [0, 0, 1] }), ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   if (f < Q3) {
@@ -345,9 +345,9 @@ const planAt = (f: number, tk = 0): Plan => {
   if (f < K.FACE_COIN) {
     const k = ck(f, Q3, K.FACE_COIN);
     const sc = ik(f, K.COIN_DOWN, K.COIN_DOWN + 46);
-    const s: Shot = { pos: orbit(lerp(-0.9, 0.55, io(k)), 3.2, 0.55), at: [0.45, 0.45, 0.3], fov: 42 };
+    const s: Shot = { pos: orbit(lerp(-0.9, 0.55, io(k)), 4.0, 0.85), at: [0.35, 0.75, 0.3], fov: 46 };
     const a = hero(f, stuck(f, { lean: 6, headTilt: lerp(18, 14, sc), armF: [10, 16], armB: [8, 14], brow: lerp(-0.4, -0.85, sc), mouth: sc > 0.3 ? "sad" : "neutral", sweat: 0.3 }));
-    return { kind: "world", shot: drift(f, s, 0.01), focus: [0.45, 0.45, 0.3], range: 3, actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [0.35, 0.75, 0.3], range: 4, actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   if (f < K.S4)
     return faceBg(f, [0.8, 1.45, 3.0], [0, 1.2, -6], {
@@ -358,9 +358,9 @@ const planAt = (f: number, tk = 0): Plan => {
     });
   // ---------------------------------------------------------------- s4: "jo jaana, us par kya amal kiya?" the closed books at his feet
   if (f < K.FACE_BOOK) {
-    const s = moveShot(f, K.S4, K.FACE_BOOK, sh([-1.9, 0.6, 2.7], [-0.6, 0.25, 0.5], 44), sh([-1.05, 0.45, 1.7], [-0.7, 0.22, 0.5], 36));
+    const s = moveShot(f, K.S4, K.FACE_BOOK, sh([-2.1, 0.85, 3.5], [-0.35, 0.6, 0.5], 48), sh([-1.5, 0.75, 2.7], [-0.4, 0.6, 0.5], 46));
     const a = hero(f, stuck(f, { lean: 8, headTilt: 24, armF: [10, 16], armB: [8, 14], brow: -0.7, mouth: "neutral", sweat: 0.3 }));
-    return { kind: "world", shot: drift(f, s, 0.01), focus: [-0.7, 0.3, 0.5], range: 2.4, actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
+    return { kind: "world", shot: drift(f, s, 0.01), focus: [-0.4, 0.5, 0.5], range: 3.2, actors: [a, ...crowd], tone: TONE.plain, dust: true, clods: true };
   }
   if (f < K.S5)
     return faceBg(f, [0.9, 1.45, 3.2], [0, 1.2, -6], {
@@ -402,7 +402,7 @@ const planAt = (f: number, tk = 0): Plan => {
   }
   if (f < K.S8) {
     const z = lerp(1.0, 2.4, ck(f, K.SIDE, K.S8));
-    const s = moveShot(f, K.SIDE, K.S8, sh([RX + 3.8, 1.25, 2.2], [RX, 1.0, 1.3], 38), sh([RX + 3.4, 1.2, 3.4], [RX, 1.0, 2.6], 36));
+    const s = moveShot(f, K.SIDE, K.S8, sh([RX + 1.7, 1.25, 5.4], [RX, 1.0, 1.3], 40), sh([RX + 1.5, 1.2, 6.2], [RX, 1.0, 2.5], 38));
     return { kind: "world", shot: drift(f, s, 0.012), focus: [RX, 1.0, z], range: 4, actors: [roadHero(f, z, { brow: 0.35, mouth: "smile", look: -0.2 })], tone: TONE.road, dust: true, road: true, bloom: 0.5 };
   }
   // ---------------------------------------------------------------- s8: the question: his face in the morning light
@@ -531,9 +531,9 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
   return (
     <AbsoluteFill>
       {f < 66 && (
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 300, opacity: interpolate(f, [0, 3, 54, 66], [0.9, 1, 1, 0], { extrapolateRight: "clamp" }) }}>
-          <div style={{ ...textStyle(104, "#ffe28a"), maxWidth: 1000, lineHeight: 1.04 }}>{tr(lang, { ur: "Qiyamat ka din…", en: "Judgement Day…" })}</div>
-          <div style={{ ...textStyle(112, "#ffffff"), maxWidth: 1000, lineHeight: 1.04, marginTop: 4 }}>{tr(lang, { ur: "kadam hil nahi rahe!", en: "his feet won't move!" })}</div>
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 210, opacity: interpolate(f, [0, 3, 54, 66], [0.9, 1, 1, 0], { extrapolateRight: "clamp" }) }}>
+          <div style={{ ...textStyle(92, "#ffe28a"), maxWidth: 1040, lineHeight: 1.04, whiteSpace: "nowrap" }}>{tr(lang, { ur: "Qiyamat ka din…", en: "Judgement Day…" })}</div>
+          <div style={{ ...textStyle(lang === "en" ? 84 : 96, "#ffffff"), maxWidth: 1040, lineHeight: 1.04, marginTop: 4, whiteSpace: "nowrap" }}>{tr(lang, { ur: "kadam chipak gaye!", en: "his feet are stuck!" })}</div>
         </AbsoluteFill>
       )}
       {f >= K.END_CARD && (
