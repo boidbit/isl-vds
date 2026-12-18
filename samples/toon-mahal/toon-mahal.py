@@ -27,6 +27,9 @@ def arg(n, d):
     return type(d)(argv[argv.index(n) + 1]) if n in argv else d
 
 
+FRAMES = arg("--len", FRAMES)  # samples/toon-mahal-25d: 300 (10 s)
+PEOPLE = arg("--people", 1)  # 0 = empty hall (a 2D puppet is composed on top later)
+CAMS = arg("--cams", "")  # per-frame three.js camera JSON (samples/toon-mahal-25d/cams.json); "" = the sample's own move
 OUT = arg("--out", "out/toon-mahal")
 W = arg("--w", 540)
 SAMPLES = arg("--samples", 48)
@@ -404,68 +407,69 @@ for k in range(40):
        e1=1.0, e2=1.0, nu=4, nv=8, rot=Quaternion((0, 0, 1), random.uniform(0, 6.28)), sub=0)
 
 # ------------------------------------------------------------------ people
-hero = Toon("hero", looks.hero())
-elder = Toon("elder", looks.elder(), loc=(-1.25, 5.4, 0), heading=R(28))
-boy = Toon("boy", looks.boy(), loc=(1.05, 4.6, 0), heading=R(-35))
+if PEOPLE:
+    hero = Toon("hero", looks.hero())
+    elder = Toon("elder", looks.elder(), loc=(-1.25, 5.4, 0), heading=R(28))
+    boy = Toon("boy", looks.boy(), loc=(1.05, 4.6, 0), heading=R(-35))
 
-# hero timeline: stands, hears/feels the hall, looks up at the light, awe, hand to heart, a soft smile
-for f in range(1, FRAMES + 1, 2):
-    up = span(f, 26, 62)
-    back = span(f, 112, 150)
-    pitch = lerp(lerp(-3, 20, up), 14, back)
-    yaw = lerp(lerp(6, -4, up), -1, back)
-    roll = lerp(0, 3.5, span(f, 70, 140))
-    breath = 0.004 * math.sin(f / 30 * 2 * math.pi * 0.28)
-    hero.head_rot(yaw, pitch + breath * 80, roll, f)
-    hero.root.location = (0, 0, breath * 0.5)
-    hero.root.keyframe_insert("location", frame=f)
-    hero.eyes_look(lerp(lerp(8, -6, span(f, 22, 50)), 0, back), lerp(lerp(-4, 14, span(f, 22, 50)), 6, back), f)
-    hero.brow(lerp(lerp(0, 0.014, span(f, 34, 58)), 0.006, span(f, 100, 130)), lerp(0, -6, span(f, 34, 58)), f)
-    o = span(f, 56, 74) * (1 - 0.3 * span(f, 104, 128))
-    hero.mouth_shape(0.0 if f < 56 else max(0.06, 0.8 * o), lerp(0.25, 0.75, span(f, 100, 130)), f)
-    # lids: open wider in awe, blinks at 16 and 120
-    base = lerp(-28, -40, span(f, 34, 58))
-    bl = max(0.0, 1 - abs(f - 17) / 4.0) + max(0.0, 1 - abs(f - 121) / 4.0)
-    hero.lid(lerp(base, 90, min(bl, 1)), f)
-    # arms
-    looks.pose_down(hero, f, sway=0.004 * math.sin(f / 22.0), sides=(1,))
-    t = span(f, 66, 96)
-    if t <= 0.0:
-        looks.pose_down(hero, f, sway=0.004 * math.sin(f / 22.0), sides=(-1,))
-    elif t >= 1.0:
-        looks.pose_heart(hero, f, breath=breath)
-    else:
-        # blend: lift through a midpoint in front of the belly so the hand never cuts through the body
-        S = hero.shoulder[-1]
-        down = S + Vector((-0.045, -0.028, -0.424))
-        heart = Vector((-0.004, -0.165, 0.79))
-        mid = Vector((-0.09, -0.2, 0.62))
-        q = (1 - t) ** 2 * down + 2 * (1 - t) * t * mid + t * t * heart
-        fd = Vector((-0.1, -0.06, -1.0)).lerp(Vector((0.93, -0.05, 0.36)), t)
-        pn = Vector((1, 0.35, 0)).lerp(Vector((0, 1, 0)), t)
-        hero.arm_pose(-1, q, Vector((-0.25, 1.0, -0.1)).lerp(Vector((-0.7, 0.25, -1.0)), t), fd, pn)
-        from toon import FLAT, RELAX
+    # hero timeline: stands, hears/feels the hall, looks up at the light, awe, hand to heart, a soft smile
+    for f in range(1, FRAMES + 1, 2):
+        up = span(f, 26, 62)
+        back = span(f, 112, 150)
+        pitch = lerp(lerp(-3, 20, up), 14, back)
+        yaw = lerp(lerp(6, -4, up), -1, back)
+        roll = lerp(0, 3.5, span(f, 70, 140))
+        breath = 0.004 * math.sin(f / 30 * 2 * math.pi * 0.28)
+        hero.head_rot(yaw, pitch + breath * 80, roll, f)
+        hero.root.location = (0, 0, breath * 0.5)
+        hero.root.keyframe_insert("location", frame=f)
+        hero.eyes_look(lerp(lerp(8, -6, span(f, 22, 50)), 0, back), lerp(lerp(-4, 14, span(f, 22, 50)), 6, back), f)
+        hero.brow(lerp(lerp(0, 0.014, span(f, 34, 58)), 0.006, span(f, 100, 130)), lerp(0, -6, span(f, 34, 58)), f)
+        o = span(f, 56, 74) * (1 - 0.3 * span(f, 104, 128))
+        hero.mouth_shape(0.0 if f < 56 else max(0.06, 0.8 * o), lerp(0.25, 0.75, span(f, 100, 130)), f)
+        # lids: open wider in awe, blinks at 16 and 120
+        base = lerp(-28, -40, span(f, 34, 58))
+        bl = max(0.0, 1 - abs(f - 17) / 4.0) + max(0.0, 1 - abs(f - 121) / 4.0)
+        hero.lid(lerp(base, 90, min(bl, 1)), f)
+        # arms
+        looks.pose_down(hero, f, sway=0.004 * math.sin(f / 22.0), sides=(1,))
+        t = span(f, 66, 96)
+        if t <= 0.0:
+            looks.pose_down(hero, f, sway=0.004 * math.sin(f / 22.0), sides=(-1,))
+        elif t >= 1.0:
+            looks.pose_heart(hero, f, breath=breath)
+        else:
+            # blend: lift through a midpoint in front of the belly so the hand never cuts through the body
+            S = hero.shoulder[-1]
+            down = S + Vector((-0.045, -0.028, -0.424))
+            heart = Vector((-0.004, -0.165, 0.79))
+            mid = Vector((-0.09, -0.2, 0.62))
+            q = (1 - t) ** 2 * down + 2 * (1 - t) * t * mid + t * t * heart
+            fd = Vector((-0.1, -0.06, -1.0)).lerp(Vector((0.93, -0.05, 0.36)), t)
+            pn = Vector((1, 0.35, 0)).lerp(Vector((0, 1, 0)), t)
+            hero.arm_pose(-1, q, Vector((-0.25, 1.0, -0.1)).lerp(Vector((-0.7, 0.25, -1.0)), t), fd, pn)
+            from toon import FLAT, RELAX
 
-        hero.hand[-1].pose({k: tuple(lerp(a, b, t) for a, b in zip(RELAX[k], FLAT[k])) for k in RELAX}, spread=lerp(1, 0.3, t),
-                           thumb=(lerp(14, 4, t), lerp(18, 6, t), lerp(12, 4, t)), thumb_in=lerp(6, -8, t))
-        hero.key_arm(-1, f)
-        hero.hand[-1].key(f)
+            hero.hand[-1].pose({k: tuple(lerp(a, b, t) for a, b in zip(RELAX[k], FLAT[k])) for k in RELAX}, spread=lerp(1, 0.3, t),
+                               thumb=(lerp(14, 4, t), lerp(18, 6, t), lerp(12, 4, t)), thumb_in=lerp(6, -8, t))
+            hero.key_arm(-1, f)
+            hero.hand[-1].key(f)
 
-for who, ph in ((elder, 0.0), (boy, 1.3)):
-    for f in range(1, FRAMES + 1, 6):
-        who.head_rot(10 * math.sin(f / 40 + ph), 14 + 4 * math.sin(f / 33 + ph), 0, f)
-        who.eyes_look(0, 10, f)
-        who.lid(-30 if who is boy else -12, f)
-        who.brow(0.006, 0, f)
-        who.mouth_shape(0.0, 0.4, f)
-    if who is elder:
-        looks.pose_behind(elder, 1)
-    else:
-        looks.pose_down(boy, 1)
-for who in (elder, boy):  # background blinks
-    for f0 in (40, 110) if who is elder else (70,):
-        for f, a in ((f0 - 3, -20), (f0, 90), (f0 + 3, -20)):
-            who.lid(a, f)
+    for who, ph in ((elder, 0.0), (boy, 1.3)):
+        for f in range(1, FRAMES + 1, 6):
+            who.head_rot(10 * math.sin(f / 40 + ph), 14 + 4 * math.sin(f / 33 + ph), 0, f)
+            who.eyes_look(0, 10, f)
+            who.lid(-30 if who is boy else -12, f)
+            who.brow(0.006, 0, f)
+            who.mouth_shape(0.0, 0.4, f)
+        if who is elder:
+            looks.pose_behind(elder, 1)
+        else:
+            looks.pose_down(boy, 1)
+    for who in (elder, boy):  # background blinks
+        for f0 in (40, 110) if who is elder else (70,):
+            for f, a in ((f0 - 3, -20), (f0, 90), (f0 + 3, -20)):
+                who.lid(a, f)
 
 # ------------------------------------------------------------------ light
 world = bpy.data.worlds.new("w")
@@ -550,19 +554,57 @@ cd.dof.aperture_blades = 7
 cam = bpy.data.objects.new("cam", cd)
 link(cam)
 sc.camera = cam
-for f in range(1, FRAMES + 1, 3):
-    t = ease((f - 1) / (FRAMES - 1))
-    loc = Vector((lerp(0.62, 0.2, t), lerp(-3.3, -1.32, t), lerp(0.98, 1.05, t)))
-    loc += Vector((0.006 * math.sin(f / 17), 0, 0.004 * math.sin(f / 23)))
-    tgt = Vector((lerp(0.05, 0.0, t), lerp(0.8, 0.0, t), lerp(1.42, 1.06, t)))
-    cam.location = loc
-    cam.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
-    cam.keyframe_insert("location", frame=f)
-    cam.keyframe_insert("rotation_euler", frame=f)
-    cd.lens = lerp(22, 32, t)
-    cd.keyframe_insert("lens", frame=f)
-    cd.dof.focus_distance = (Vector((0, -0.17, 1.2)) - loc).length
-    cd.dof.keyframe_insert("focus_distance", frame=f)
+if not CAMS:
+    for f in range(1, FRAMES + 1, 3):
+        t = ease((f - 1) / (FRAMES - 1))
+        loc = Vector((lerp(0.62, 0.2, t), lerp(-3.3, -1.32, t), lerp(0.98, 1.05, t)))
+        loc += Vector((0.006 * math.sin(f / 17), 0, 0.004 * math.sin(f / 23)))
+        tgt = Vector((lerp(0.05, 0.0, t), lerp(0.8, 0.0, t), lerp(1.42, 1.06, t)))
+        cam.location = loc
+        cam.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+        cd.lens = lerp(22, 32, t)
+        cd.keyframe_insert("lens", frame=f)
+        cd.dof.focus_distance = (Vector((0, -0.17, 1.2)) - loc).length
+        cd.dof.keyframe_insert("focus_distance", frame=f)
+else:
+    import json
+
+    TO_B = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))  # three.js (x, y up, z) -> Blender (x, -z, y)
+    camj = json.load(open(CAMS))["frames"]
+    cd.dof.aperture_fstop = 2.4
+    # invisible stand-in at the puppet's spot: casts the real hall shadow under the 2D man
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.2, radius2=0.15, depth=1.0)
+    prox = new_obj("proxy", bm, [mat_simple("proxyM", "#808080")], smooth=True, sub=0)
+    for flag in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
+        setattr(prox, flag, False)
+    prev = None
+    for st in camj:
+        f = st["f"] + 1
+        c = st["cam"]
+        pos, at = Vector(c["pos"]), Vector(c["at"])
+        roll = R(c.get("roll", 0.0))
+        upv = Vector((math.sin(roll), math.cos(roll), 0))
+        z = (pos - at).normalized()
+        x = upv.cross(z).normalized()
+        y = z.cross(x)
+        rot = TO_B @ Matrix((x, y, z)).transposed()
+        cam.location = TO_B @ pos
+        cam.rotation_euler = rot.to_euler("XYZ", prev) if prev else rot.to_euler("XYZ")
+        prev = cam.rotation_euler.copy()
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+        cd.lens = cd.sensor_height / (2 * math.tan(R(c["fov"]) / 2))
+        cd.keyframe_insert("lens", frame=f)
+        cd.dof.focus_distance = max(0.3, (Vector(st["focus"]) - pos).length)
+        cd.dof.keyframe_insert("focus_distance", frame=f)
+        a, h = Vector(st["actor"]["at"]), st["actor"]["h"]
+        prox.location = TO_B @ a + Vector((0, 0, h * 0.5))
+        prox.scale = (1, 0.7, h)
+        prox.keyframe_insert("location", frame=f)
+        prox.keyframe_insert("scale", frame=f)
 
 # ------------------------------------------------------------------ render + grade
 r = sc.render
