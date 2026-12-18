@@ -18,7 +18,7 @@ import { poolLook, poolScale } from "../library/LookPool";
 import { placePuppets, type Puppet3DActor } from "../library/Puppet3D";
 
 export const MAHAL25_FRAMES = 300;
-const LOOK = poolLook("naujawan", 7183, 2);
+const LOOK = { ...poolLook("naujawan", 7183, 2), age: 0 }; // a young, clean face (no age lines)
 const H = 1.72 * poolScale("naujawan");
 
 const cl = (v: number) => Math.max(0, Math.min(1, v));
@@ -49,22 +49,22 @@ export const mahalShot = (f: number): Shot => {
   const man = manAt(f);
   const pos0: V3 = [1.0, 1.45, 5.0];
   const pos1: V3 = [0.6, 1.3, 3.7];
-  const pos2: V3 = [-0.18, 1.45, 2.25];
+  const pos2: V3 = [-0.2, 1.4, 2.6];
   let pos = mixV(mixV(pos0, pos1, a), pos2, b);
   pos = [pos[0] + 0.008 * Math.sin(f / 17), pos[1] + 0.006 * Math.sin(f / 23), pos[2]];
   // look-at: down the hall over his head first, then his chest, then his face
   const at0: V3 = [0.05, 1.75, -4.0];
   const at1: V3 = [man[0], 1.2, man[2]];
-  const at2: V3 = [man[0], 1.43, man[2]];
+  const at2: V3 = [man[0], 1.28, man[2]];
   const at = mixV(mixV(at0, at1, k(f, 20, 140)), at2, b);
-  const fov = mix(mix(50, 42, a), 26, b);
+  const fov = mix(mix(50, 42, a), 31, b);
   return { pos, at, fov, roll: mix(-1.2, 0.8, k(f, 0, 299)) };
 };
 
-// beats (frames): walk 0-112, looks up at the chandelier 116-190, dissolve to the chest-up front puppet 192-210,
+// beats (frames): walk 0-112, looks up at the chandelier 116-190, dissolve to the chest-up front puppet 196-205,
 // hands rise in dua 212-252, holds the dua to the end
-const FRONT0 = 192;
-const FRONT1 = 210;
+const FRONT0 = 196;
+const FRONT1 = 205;
 
 const pose = (f: number): Partial<MusafirPose> => {
   const t = f / 30;
@@ -96,7 +96,7 @@ const frontPose = (f: number): Partial<FrontPose> => {
     t,
     eyeOpen: Math.min(blink(f, 23), mix(1, 0.72, k(f, 236, 270))),
     lookY: mix(-0.4, -0.15, up),
-    brow: mix(0.75, -0.15, k(f, 200, 250)),
+    brow: mix(0.75, 0.1, k(f, 200, 250)),
     wide: mix(0.4, 0, k(f, 196, 230)),
     mouth: f < 214 ? "open" : "neutral",
     tilt: 2 * Math.sin(t * 0.9),
