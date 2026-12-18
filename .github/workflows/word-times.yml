@@ -42,8 +42,10 @@ jobs:
         run: |
           for L in $( [ "${{ inputs.lang }}" = both ] && echo "ur en" || echo "${{ inputs.lang }}" ); do
             D=public/voice/$FILM; [ "$L" = en ] && D=$D-en
-            T="$D/raw/narrator.wav"; [ -f "$T" ] || T=$(ls "$D"/raw/narrator+*.wav | head -1)  # oneCall take: narrator+<speaker>.wav
+            T="$D/raw/narrator.wav"; [ -f "$T" ] || T=$(ls "$D"/raw/*+*.wav | head -1)  # oneCall take: <first speaker>+<second>.wav (naujawan+narrator.wav when the character speaks first)
             python3 scripts/align-cuts.py "$T" "films/$FILM/film.json" "$L" "/tmp/cuts-$L.json" "${{ inputs.model }}"
+            # voice.ts looks the cuts up by the take's name (e.g. "naujawan+narrator"), align-cuts writes the key "narrator"
+            python3 -c "import json,os,sys; f=sys.argv[1]; n=os.path.basename(sys.argv[2])[:-4]; d=json.load(open(f)); d[n]=d['narrator']; json.dump(d,open(f,'w'))" "/tmp/cuts-$L.json" "$T"
             cat "/tmp/cuts-$L.json"
             cp "/tmp/cuts-$L.json" "films/$FILM/cuts-$L.json"; cp "/tmp/cuts-$L.json.words.json" "films/$FILM/cuts-$L.words.json" 2>/dev/null || true
             VOICE_RAW=1 VOICE_CUTS="/tmp/cuts-$L.json" npm run voice -- "$FILM" --lang "$L"
