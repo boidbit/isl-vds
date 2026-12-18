@@ -1,0 +1,18 @@
+OK  s1-maa#0             100%  script: The child is crying for no reason… the mother wonders: could it be the evil eye?
+                         heard:  The child is crying for no reason. The mother wonders, could it be the evil eye?
+OK  s1-maa#1              89%  script: The Prophet ﷺ used to recite a dua for his grandsons, Hasan and Husain, and say: your forefather Ibrahim used to recite this for Ismail and Ishaq.
+                         heard:  The prophet, peace be upon him, used to recite a du 'a for his grandsons, Hasan and Husayn, and say, Your forefather Ibrahim used to recite this for Ismael and Ishaq.
+OK  s2-dua#0             ARABIC (not spell-checked, listen)  script: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ
+                         heard:  I seek refuge in the perfect words of God, from all the devil, and from all the evil eye.
+OK  s2-dua#1             100%  script: It means: I seek refuge in Allah's perfect words… from every devil, from every poisonous pest, and from every evil eye.
+                         heard:  It means I seek refuge in Allah's perfect words from every devil, from every poisonous pest, and from every evil eye.
+OK  s3-jagah#0            85%  script: The Prophet ﷺ also said: when you stop at a new place and say this, nothing will harm you until you leave.
+                         heard:  The prophet peace be upon him also said, when you stop at a new place and say this, nothing will harm you until you leave.
+OK  s4-sawal#0           100%  script: And you… who will you recite this for tonight?
+                         heard:  And you, who will you recite this for tonight?
+OK  outro-youtube#0       97%  script: Send this dua to the one you love most.
+                         heard:  Send this door to the one you love most.
+
+salawat: script 2x, heard 0x
+RESULT: 1 problem(s):
+  salawat said 0x in the clips, script has it 2x (split over two clips or repeated?)
