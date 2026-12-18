@@ -7,6 +7,26 @@ Newest first. Urdu Instagram account unless noted.
 From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
 not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
+### ameer-se-aage-kaun (Sahih Muslim 595, zikr after namaz), read at ~3 h (18 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~3 h)
+**REVIEW ONLY (same stance as the daaku row): no rule, skill or script changes from this row; n is one reel at 3 h.**
+Posted with: NOT ASKED YET (post time, speed, first line kept/cut, spoken IG ask "Gareeb dost ko ye raaz bhejiye" kept or cut). Length on the graph **0:42**.
+Cover on the screenshot = cover v2 ("KHAALI HAATH, PHIR BHI AAGE?!", red label "AMEER SONA BAANT RAHE THE…", ribbon "Sahih Muslim 595").
+Numbers: views **229**, viewers 163, avg watch **13 s of 42 s (31%)**, **skip 29.3%** (IG "lower" than typical = good; inside the 21-37.5% band),
+share tile **5.6%** ("higher"), likes 71 (tile 35.9%, "higher"), saves 13 (tile 6.6%, "higher"), reposts 0, comments 0, follows 1.
+Icon counts: shares **5** = 2.2% of views (3.1% of viewers); the 5.6% tile cannot be rebuilt from 5 shares, so the real share rate is somewhere
+between 2.2% and 5.6% (the tile's base looks like ~197 for likes/saves, a later or different count). Either way n = 5 shares, 13 saves: a tiny sample.
+Sources: Reels tab 87.2%, Explore 10.5%, Feed 1.7%.
+Views over time: ~200 views at ~3 h and almost flat after the first ~1 h; the account's typical reel is ~1.5K by 1-2 h and ~2.7K by 4 h. So the reel
+stayed in the first small test batch and was not widened. (daaku: 1.5K by 3 h.)
+Retention (read off the graph, +-5-8 points): ~60% at ~3-4 s, ~50% at ~6 s, ~35% at ~12-14 s, ~27% at ~20 s, ~25% at ~27 s, ~18% at ~38 s, ~8% at 0:42.
+Hits: 57-65% at 5 s, 49-54% at 8-15 s, 42-46% at 25 s. So: hook gate fine, but ~15 points lower than the hits by ~12 s and ~20 lower at 25 s.
+Reading (observations only): (1) Same shape as "Imam der se aaye" (skip 25%, share 5.0%, stuck at 2.7K): good skip + good share rate on a small
+base did NOT open reach. Skip + share are necessary, not sufficient; the missing piece is unknown (IG does not say). (2) The middle lost ~25 points between
+5 s and 14 s, the same place where kabhi-khaali / daaku lost theirs (information after the hook; here the "Nabi ﷺ ne farmaya ... 33/33/33" part). Hypothesis only.
+(3) Share ask here names a SITUATION of the friend ("Gareeb dost", empty hands), not a fault: another data point for the owner's feeling-vs-fault hypothesis
+(n is now 8, still not a rule). (4) Comments 0 and follows 1 again; the story has no open question for viewers to answer. (5) Post time unknown: the age
+is ~3 h at 08:17, so it was posted about 05:15; an early hour may have given a small first batch (hypothesis, ask the owner). Read again at 24 h.
+
 ### daaku-jo-deewar-par-ruk-gaya (Fuzail bin Iyaz), read at ~12-13 h (17 Dec, 07:12 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-13 h)
 **REVIEW ONLY (owner, 2026-12-17): "bas review ke liye rakho, iske basis par change nahi: data kam hai, har reel par kuch alag hoga". No rule, skill or
 script changes from this row.** The owner's own reading: shares are what we lack, and some ask lines ("is dost ko bhejiye jo gunah karta hai") do not get shares.
