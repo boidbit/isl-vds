@@ -234,5 +234,41 @@
         ]
       }
     }
+  },
+  "cover": {
+    "top": {
+      "at": 130,
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "bottom": {
+      "at": 720,
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.72
+      ]
+    },
+    "label": {
+      "ur": "BACHCHA RUWANSA…",
+      "en": "A CHILD CRYING…"
+    },
+    "lines": {
+      "ur": [
+        "KAHIN NAZAR",
+        "LAG GAYI?!"
+      ],
+      "en": [
+        "THE EVIL EYE…",
+        "OR NOT?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 3371",
+      "en": "Sahih Bukhari 3371"
+    }
   }
 }
