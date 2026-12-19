@@ -3838,6 +3838,20 @@
    }
   },
   {
+   "slug": "tum-to-badshah-ho",
+   "title": "Tum To Badshah Ho!",
+   "first_line": "Tum To Badshah Ho! (Sahih Muslim 2979)",
+   "refs": [
+    "Muslim 2979"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/nice-albattani-sybcg9"
+   ],
+   "release": null
+  },
+  {
    "slug": "uwais-ki-dua",
    "title": "Woh Jise Koi Nahi Jaanta Tha",
    "first_line": "Woh Jise Koi Nahi Jaanta Tha (Sahih Muslim 2542c, also 2542a)",
