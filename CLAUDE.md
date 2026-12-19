@@ -162,14 +162,14 @@ screenshots, never by raw views (a typical reel is ~2K; 2 of 18 reels held 91% o
 seconds. The owner edits at upload, so ask when it is not clear; never assume it from `film.json`.
 
 ## Styles (owner, 2026-12-04; 2026-12-18: "har story me option diye jayenge aur mujhse pucha jayega")
-**Full catalogue + how to ask: skill `video-styles` (9 styles incl. Hybrid 3D Real with CC0 photo textures and the Blender toon studio look). EVERY new story:
+**Full catalogue + how to ask: skill `video-styles` (9 styles incl. #3 **Asli Duniya 3D** = the old "Hybrid 3D Real" with CC0 photo textures, and the Blender toon studio look). Before EVERY video: ask, or, if the owner already named it, say the style's name (owner, 2026-12-19). EVERY new story:
 show the options, recommend one with a reason, and ASK the owner; never choose a style silently.** The older notes below stay as detail.
 Before building a new film ALWAYS ask which style, and recommend the best one for THIS story with one reason
 (owner, 2026-12-04: "jo bhi style hai, puchna hai konsa le aur konsa best rahega"). Options: Ink (3 rang, haath ki
 drawing jaisa), Blender (3D duniya + 2D log), Ink + Blender (Blender world in ink colours + outlines, ink SVG people;
 first film `jahaz-ka-suraakh` v3), Blender plates (still 3D backgrounds, `ek-khajoor-do-betiyan`), **Gol-Sir Toon**
 (owner, 2026-12-08: bright cartoon 3D duniya + gol-sir 2D log, ek-ek shabd caption, "cheez ke saath udta camera";
-skill `golsir-toon`, test `test-toon-kankar`), **Hybrid 3D Real** (owner, 2026-12-17, saved as an option, NOT the old plain Hybrid 3D: three.js world with real CC0 photo textures DOWNLOADED per film (`python3 scripts/fetch-env.py <polyhaven-id>` → `public/env/`, kit `RealWorld.tsx` / `RealOrchard.tsx` / `RealPlaces.tsx` / `RealMadinah.tsx`) + 2D look-pool cut-outs, first film `aadha-seb-real`; skill `hybrid-3d` 9b; recipe `RealOrchard.tsx` + `RealPlaces.tsx`; chosen for `jannati-kisan`). Skip the question
+skill `golsir-toon`, test `test-toon-kankar`), **Asli Duniya 3D** (= "Hybrid 3D Real", owner 2026-12-17, named 2026-12-19, saved as an option, NOT the old plain Hybrid 3D: three.js world with real CC0 photo textures DOWNLOADED per film (`python3 scripts/fetch-env.py <polyhaven-id>` → `public/env/`, kit `RealWorld.tsx` / `RealOrchard.tsx` / `RealPlaces.tsx` / `RealMadinah.tsx`) + 2D look-pool cut-outs, first film `aadha-seb-real`; skill `hybrid-3d` 9b; recipe `RealOrchard.tsx` + `RealPlaces.tsx`; chosen for `jannati-kisan`). Skip the question
 only if the owner already named the style for this film. Then explain the camera plan (how the camera moves through
 the world, scene by scene) and wait for the owner's confirmation before building. Both keep the quality bar `motion-bar`.
 - **Ink limbs (owner, 2026-12-16, raste-ka-kaagaz: "hand alag se chipka hua, baccha bhi sharma jaye"):** arms and hands are ONE jointed drawing from the shoulder (elbow, cuff over the wrist, thumb inside the palm, fingers over what they hold), contact points computed, sleepers have a body; check every such shot at full size, never only on the contact sheet. Skill `ink-style` "Limbs".
@@ -210,7 +210,7 @@ The long-white-beard buzurg in a white turban is NOT in the pool (it was on ever
 
 ## Channel identity: two narrator voices (owner, 2026-12-19)
 Voices and styles had drifted (61 films: 7 narrator voices, 6 looks). New films: narrator = `Algenib` (grave: Allah's greatness, azab, Qiyamat, jannat-jahannam, awe) or
-`Algieba` (soft: rehmat, inaam, maafi, dua, family), one per film by its mood; the style stays Hybrid 3D Real unless the owner says otherwise; the cover,
+`Algieba` (soft: rehmat, inaam, maafi, dua, family), one per film by its mood; the recommended default style is Asli Duniya 3D (Hybrid 3D Real), but the owner is still asked before every film (skill `video-styles`); the cover,
 hook-text and end-card templates stay fixed. Characters CHANGE with every story (same art style, different faces): the earlier idea of one hero in every
 film was dropped. Table in skill `new-film` step 3. Old films are not re-voiced.
 

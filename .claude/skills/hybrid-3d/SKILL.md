@@ -93,7 +93,7 @@ a texture-photo ground needs a colour multiplier above 1 (`new THREE.Color(1.6, 
 an SVG layer ABOVE the canvas, so keep 3D foreground (fence, trunk) off the cut-outs on screen. Render cost at 0.5 scale ~8-10 s/frame
 (4 cores), so test at 0.5 and render finals on GitHub.
 
-### 9b. Real places for a story (first film `aadha-seb-real`, owner 2026-12-17: "is par aadha seb banao")
+### 9b. Real places for a story = style #3 **Asli Duniya 3D** (first film `aadha-seb-real`, owner 2026-12-17: "is par aadha seb banao"; name 2026-12-19)
 `RealOrchard.tsx` (orchard rows of bark-tube trees + 300 leaf-cluster cards per tree in ONE InstancedMesh, rubble wall with a photo stone texture,
 grass/lane ground) and `RealPlaces.tsx` (road with palms/fields/trees, mud house + yard + woven charpai + lantern, lamp-lit hujra with a lathe
 clay diya, jacquard curtain, carpet, a real doorway opening). Recipe that worked: same SEB positions as the old set so cameras and puppets

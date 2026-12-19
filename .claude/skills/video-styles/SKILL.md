@@ -8,6 +8,10 @@ description: Use at the start of EVERY new film / story (new-film step 0-1) and 
 **Rule (owner, 2026-12-18, on top of 2026-12-04): for EVERY story the owner gets the style options and is asked which one.**
 Not once per project, not "same as last time": every new film. Skip the question only if the owner already named the
 style for THIS film. Ask together with length (Short / lambi) and the Arabic card questions (`new-film` 3c2).
+**Always say the style's NAME (owner, 2026-12-19, das-ghulam-ek-kalima: "ye video ki style konsi hai… har video me generation
+se pahle puchi, agar already name hai to batao konsi hai"):** before generating ANY video, either ask (list below) or, when the
+owner already named it, SAY which one it is ("Style: #3 Asli Duniya 3D") before building. Use the names of this table, never
+only a kit or skill name, and repeat the style name in the camera plan, the sheet message and the render report.
 
 ## How to ask (Hinglish, short)
 1. Show the list below as 1 line per style (name + what it looks like + cost), mark the best one for THIS story
@@ -23,7 +27,7 @@ style for THIS film. Ask together with length (Short / lambi) and the Arabic car
 |---|---|---|---|---|---|
 | 1 | **Ink** | Everything SVG, ink lines + 3 colours (cobalt, salmon, mustard), hand-drawn feel | `ink-style`, `src/two-d/library/Ink.tsx` | `sau-qatl-ki-tauba` | Cheapest, fastest, Remotion only |
 | 2 | **Hybrid 3D** | three.js real 3D world, our 2D puppets as cut-outs, colourful, camera always moving. The most used style (~25 films) | `hybrid-3d`, `src/three-d/library/*3D.tsx` | `test-3d-qabeela` | Medium; stills ~2.5 min each |
-| 3 | **Hybrid 3D Real (CC0)** | Hybrid 3D, but the world uses REAL CC0 photo textures (Polyhaven) downloaded per film: `python3 scripts/fetch-env.py <polyhaven-id>` -> `public/env/`; kit `RealWorld / RealOrchard / RealPlaces / RealMadinah / RealModern.tsx`, look-pool cut-outs. NOT the old plain Hybrid 3D | `hybrid-3d` 9 + 9b | `aadha-seb-real` (also `jannati-kisan`) | Medium; best "real place" feel; check licence CC0 per texture |
+| 3 | **Asli Duniya 3D** (old names: Hybrid 3D Real, Hybrid 3D CC0; named 2026-12-19) | For the owner: "asli photo jaisi zameen, mitti, deewar, lakdi wali 3D duniya, din se shaam tak asli dhoop, usme hamare cartoon log + bade chehre ke close-up". Hybrid 3D, but the world uses REAL CC0 photo textures (Polyhaven) downloaded per film: `python3 scripts/fetch-env.py <polyhaven-id>` -> `public/env/`; kit `RealWorld / RealOrchard / RealPlaces / RealMadinah / RealMandi / RealModern.tsx`, look-pool cut-outs. NOT the old plain Hybrid 3D | `hybrid-3d` 9 + 9b | `aadha-seb-real` (also `jannati-kisan`, `ameer-se-aage-kaun`, `das-ghulam-ek-kalima`) | Medium; best "real place" feel; check licence CC0 per texture |
 | 4 | **Gol-Sir Toon** | Bright warm toon 3D world + round-head 2D GolSir people, one-word captions, "follow the object" shot | `golsir-toon`, `GolSir.tsx`, `Toon3D.tsx` | `haathi-jo-ruk-gaya-short`, `registan-ka-oont`, `kaanton-wali-daali` | Medium; good for animals/journeys |
 | 5 | **Ink + Hybrid 3D / Ink + Blender** | 3D world in ink colours + outlines, ink SVG people | `ink-style` + `hybrid-3d` or `blender-world` | `jahaz-ka-suraakh` v3 (Blender), `chori-ki-chadar` (three.js) | Medium-heavy |
 | 6 | **Blender world + 2D people** | Fully animated Blender (Cycles) world, camera flies, real light/haze; 2D people glued to per-frame anchors. Frames render on 20 GitHub machines | `blender-world`, `blender/anim/kit.py` | `jahaz-ka-suraakh`, `ek-daana-zyada`, `godi-ka-bachcha-bola` | Heaviest; most cinematic |
@@ -34,7 +38,7 @@ style for THIS film. Ask together with length (Short / lambi) and the Arabic car
 Abandoned (never offer): the old 3D engine `src/engine`, `src/library` (except `src/two-d`), `stories/`.
 
 ## Fit hints (a starting point for "recommended", not a rule)
-- Real places, orchards, houses, markets, sky/ground feel -> **3 Hybrid 3D Real**.
+- Real places, orchards, houses, markets, sky/ground feel -> **3 Asli Duniya 3D**.
 - Animals, desert, journeys, kid-friendly warmth, one-word captions -> **4 Gol-Sir Toon**.
 - Rich interiors, night, light shafts, palace/court drama, cinematic mood -> **8 Blender toon** (if the owner is happy to test) or **6 Blender world**.
 - Quick, cheap, abstract or reflective story -> **1 Ink**.
