@@ -127,7 +127,7 @@ const TONE = {
   fire: "brightness(0.92) saturate(0.95) sepia(0.18) hue-rotate(-6deg) contrast(1.04)",
   glow: "brightness(1.22) saturate(1.05) sepia(0.12) blur(0.8px)",
   shadow: "brightness(0.06) contrast(1.4) blur(0.6px)",
-  dim: "brightness(0.58) saturate(0.75) sepia(0.3) contrast(1.12)",
+  dim: "brightness(0.3) saturate(0.6) sepia(0.4) contrast(1.3)",
   street: "brightness(1.02) saturate(1.05)",
 };
 type Extra = { trails?: { from: V3; to: V3; k: number; color?: string }[]; bolt?: { z0: number; z1: number; k: number }; flash?: number };
@@ -208,11 +208,11 @@ const planAt = (f: number): Plan => {
       [sh([-2.8, 1.0, zc + 2.5], [0, 0.95, zc - 1], 48), sh([-2.5, 1.1, zc - 0.5], [0, 0.95, zc - 5], 48)],
     ];
     // beats 2 + 3: the camera runs with him (a tracking shot), the hooks fly past
-    const track = beat >= 2 && f >= start ? sh([beat === 2 ? 2.4 : -2.5, 1.1, z + 1.6], [0, 0.9, z - 0.9], 50) : null;
+    const track = beat >= 2 && f >= start ? sh([beat === 2 ? 1.5 : -1.5, 1.45, z + 4.2], [0, 0.9, z - 2.2], 48) : null;
     const s = track ?? moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
     const who = [SAFE, HERO, WOUNDED, CRAWLER][beat];
     const vis = beat !== 1 && (beat === 0 ? f >= b0 + 4 && f < start + 2 : f >= start);
-    const runner = act(`run${beat}`, who, [0, 0, z], f, beat === 0 && f < start ? walking(f, 3.4, { lean: 4 }) : walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), {});
+    const runner = act(`run${beat}`, who, [0, 0, z], f, beat === 0 && f < start ? walking(f, 3.4, { lean: 4 }) : walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), { view: "back" });
     const tk = vis ? 1 : Math.max(0, 1 - (f - start) / 20) * (f >= start ? 1 : 0);
     const trail = { from: [0, 0, zc + (beat === 0 ? -1 : 1)] as V3, to: [0, 0, beat === 0 ? zc - 40 : z + 0.4] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
     const blink = beat === 0 ? Math.max(0, 1 - Math.abs(f - start) / 4) : 0;
