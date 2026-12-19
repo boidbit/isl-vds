@@ -17,6 +17,8 @@ The owner does not give Hadith numbers. You choose:
    main's `films/` + main's `FILMS-INDEX.md`. Without a shell, search `FILMS-INDEX.md` on main for the bare number (`2984`, not
    `2984a`). `--all` (every branch + release, minutes) only when the owner asks. The same Hadith under another title counts as made. Also skip anything with the same lesson as the last
    2 films.
+   **"Khaali haath phir bhi aage jaisi" (owner, 2026-12-19) = kam amal, zyada sawaab:** a small deed anyone can do today that
+   earns a huge reward (ameer-se-aage-kaun: 33-33-33 catches up with the rich). Not "the poor are worth more" or a gratitude reframe.
 2. Offer **3 picks** from the ideas list below (or a new one you found with `npm run hadith -- search "<english
    words>"`), each different in feeling (e.g. mystery / mercy / courage) and in place/look from the last films:
    `**Title**` (Roman Urdu) - hook line for the first 3 s - one-line story - reference - place + look - **the 4
@@ -161,7 +163,7 @@ not spoken), then the signature question.
   reason in the platform ending, aimed at the person named in share-test question 1.
 
 Then the platform ending (~2-2.5 s, ONE ask, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
-story's problem (who would this help? a problem, never a flaw: "jise ye sunkar dil naram ho, use bhejiye"; owner 2026-12-19: never "jo dost ... sharminda / gunahgaar hai"), one per YouTube / Instagram / Facebook.
+story's problem (only warm general asks: "Is kahani ko bhej do, jise ye sunkar dil naram ho", "Ye khushkhabri apno tak pahunchao"; owner 2026-12-19: never a label of the receiver, not "jo dost ... sharminda / gunahgaar hai" and not even a problem like "jo bimaari ki wajah se ghar baitha hai"; the ending is text only, no voice), one per YouTube / Instagram / Facebook.
 No "follow karein" in the voice (owner, 2026-12-15); the follow line goes in the caption.
 
 ## 5b. Gap check: no missing information (owner, 2026-12-04, from ladka-jaadugar-badshah)
