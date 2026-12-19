@@ -38,7 +38,7 @@ const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: 
         ? [pill("linear-gradient(90deg,#f58529,#dd2a7b,#8134af)", ur ? "📩 Dost ko bhejein" : "📩 Send to a friend", 0), pill("#2b2b2b", ur ? "➕ Follow karein" : "➕ Follow", 1)]
         : [pill("#1877f2", ur ? "↗ Share karein" : "↗ Share", 0), pill("#2b2b2b", ur ? "➕ Follow karein" : "➕ Follow", 1)];
   return (
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 560, gap: 22, flexDirection: "column", opacity: Math.min(1, pop * 1.4) }}>
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: common ? 1480 : 560, gap: 22, flexDirection: "column", opacity: Math.min(1, pop * 1.4) }}>
       {items}
     </AbsoluteFill>
   );
