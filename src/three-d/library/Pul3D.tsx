@@ -161,10 +161,6 @@ export const Cliffs: React.FC<{ t: number; hope?: number }> = ({ t, hope = 0.6 }
         <boxGeometry args={[240, 90, 8]} />
         <meshStandardMaterial color="#2a1c16" roughness={1} />
       </mesh>
-      <mesh position={[0, 6, PUL.Z1 - 20]}>
-        <sphereGeometry args={[9, 24, 16]} />
-        <meshBasicMaterial color="#fff0c0" transparent opacity={(0.24 + 0.03 * Math.sin(t * 0.8)) * hope} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
-      </mesh>
       <pointLight position={[0, 8, PUL.Z1 - 6]} color="#ffd27a" intensity={260 * hope} distance={70} decay={1.3} />
     </group>
   );

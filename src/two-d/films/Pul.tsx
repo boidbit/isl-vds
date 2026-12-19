@@ -125,7 +125,7 @@ const K = {
 // ------------------------------------------------------------------ the shot plan
 const TONE = {
   fire: "brightness(0.92) saturate(0.95) sepia(0.18) hue-rotate(-6deg) contrast(1.04)",
-  glow: "brightness(2.2) saturate(0.15) sepia(0.4) blur(1.2px)",
+  glow: "brightness(1.22) saturate(1.05) sepia(0.12) blur(0.8px)",
   shadow: "brightness(0.06) contrast(1.4) blur(0.6px)",
   dim: "brightness(0.42) saturate(0.7) sepia(0.35) contrast(1.15)",
   street: "brightness(1.02) saturate(1.05)",
@@ -178,7 +178,7 @@ const planAt = (f: number): Plan => {
   if (f < A("s4-amanat")) {
     const k = ck(f, A("s3-kaante"), A("s4-amanat"));
     const wz = lerp(-8, -12.5, k);
-    const s = moveShot(f, A("s3-kaante"), A("s4-amanat"), sh([2.6, 0.45, -3.5], [0, -0.8, -16], 48), sh([1.9, 0.75, wz + 4.4], [0, 0.6, wz - 0.4], 44));
+    const s = moveShot(f, A("s3-kaante"), A("s4-amanat"), sh([2.6, 0.55, -3.5], [0, 0.3, -12], 48), sh([1.9, 0.75, wz + 4.4], [0, 0.6, wz - 0.4], 44));
     const w = act("walker", WOUNDED, [0, 0, wz], f, walking(f, 4.2, { lean: 8, brow: -0.7 }));
     const snapK = Math.sin(Math.PI * ck(f, K.SNAP, K.SNAP + 26));
     return { shot: drift(f, s, 0.012), focus: [0, 0.4, wz], range: 8, actors: [w], tone: fireTone, rise: ck(f, K.RISE0, K.RISE1), snap: { z: wz - 0.6, side: 1, k: snapK }, hope: 0.3 };
@@ -207,12 +207,14 @@ const planAt = (f: number): Plan => {
       [sh([2.6, 0.7, zc + 2], [0, 0.95, zc - 2], 50), sh([2.3, 0.8, zc + 0.5], [0, 0.95, zc - 5], 50)],
       [sh([-2.8, 1.0, zc + 2.5], [0, 0.95, zc - 1], 48), sh([-2.5, 1.1, zc - 0.5], [0, 0.95, zc - 5], 48)],
     ];
-    const s = moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
+    // beats 2 + 3: the camera runs with him (a tracking shot), the hooks fly past
+    const track = beat >= 2 && f >= start ? sh([beat === 2 ? 2.3 : -2.4, 1.05, z + 2.6], [0, 0.95, z - 1.8], 50) : null;
+    const s = track ?? moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
     const who = [SAFE, HERO, WOUNDED, CRAWLER][beat];
-    const vis = beat !== 1 && (beat === 0 ? f >= b0 + 4 && f < start + 2 : f >= start && z > zc - 30);
-    const runner = act(`run${beat}`, who, [0, 0, z], f, beat === 0 && f < start ? walking(f, 3.4, { lean: 4 }) : walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), { view: beat === 0 ? undefined : "side" });
+    const vis = beat !== 1 && (beat === 0 ? f >= b0 + 4 && f < start + 2 : f >= start);
+    const runner = act(`run${beat}`, who, [0, 0, z], f, beat === 0 && f < start ? walking(f, 3.4, { lean: 4 }) : walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), {});
     const tk = vis ? 1 : Math.max(0, 1 - (f - start) / 20) * (f >= start ? 1 : 0);
-    const trail = { from: [0, 0, zc + (beat === 0 ? -1 : 1)] as V3, to: [0, 0, Math.max(z, zc - 30)] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
+    const trail = { from: [0, 0, zc + (beat === 0 ? -1 : 1)] as V3, to: [0, 0, beat === 0 ? zc - 40 : z + 0.4] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
     const blink = beat === 0 ? Math.max(0, 1 - Math.abs(f - start) / 4) : 0;
     return {
       shot: drift(f, s, 0.02),
@@ -246,9 +248,9 @@ const planAt = (f: number): Plan => {
   if (f < A("s8-anjaam")) {
     const k = ck(f, A("s7-ghisatta"), A("s8-anjaam"));
     const z = lerp(-30, -31.6, k);
-    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([4.6, 0.75, z + 1.1], [0, 0.45, z - 0.3], 42), sh([4.0, 0.65, z - 0.1], [0, 0.45, z - 0.9], 40));
-    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true, view: "side" });
-    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: () => TONE.dim, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
+    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([2.6, 1.15, z + 3.0], [0, 0.4, z - 0.6], 44), sh([2.2, 1.05, z + 2.4], [0, 0.4, z - 0.8], 42));
+    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true });
+    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: fireTone, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
   }
   // ---------------------------------------------------------------- s8: three ends: safe into the light; scratched but through; a silhouette slips off (from behind)
   if (f < A("s9-aaj")) {
