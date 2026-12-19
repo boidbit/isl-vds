@@ -21,7 +21,7 @@ const usePlan = (filmId: string, timing: Timing | null, lang: Lang = "ur", platf
 };
 
 /** The platform ending's call-to-action badge (YouTube subscribe, Instagram send + follow pill, Facebook share + follow pill; the voice has ONE ask only). */
-const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: number }> = ({ platform, lang, k, frame }) => {
+const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: number; common?: boolean }> = ({ platform, lang, k, frame, common }) => {
   const pop = easeOutBack(Math.min(1, k));
   const ur = lang === "ur";
   const pill = (bg: string, label: string, i: number) => (
@@ -29,8 +29,10 @@ const PlatformCta: React.FC<{ platform: Platform; lang: Lang; k: number; frame: 
       {label}
     </div>
   );
-  const items =
-    platform === "youtube"
+  // common = the one mp4 that goes to all 6 accounts (owner 2026-12-17/19): no YouTube "Subscribe" or Instagram "Follow" pill on it, only a neutral share pill
+  const items = common
+    ? [pill("linear-gradient(90deg,#ffd25a,#e0a52a)", ur ? "↗ Share karein" : "↗ Share", 0)]
+    : platform === "youtube"
       ? [pill("#e0261e", ur ? "🔔 Subscribe karein" : "🔔 Subscribe", 0)]
       : platform === "instagram"
         ? [pill("linear-gradient(90deg,#f58529,#dd2a7b,#8134af)", ur ? "📩 Dost ko bhejein" : "📩 Send to a friend", 0), pill("#2b2b2b", ur ? "➕ Follow karein" : "➕ Follow", 1)]
@@ -247,7 +249,7 @@ export const FilmPlayer: React.FC<FilmPlayerProps> = ({ filmId, timing, lang = "
         <TilawatCard arabic={qariLine.ayat.arabic} tarjuma={qariLine.text} refText={`Quran ${qariLine.ayat.ref}`} local={local - qariLine.from} frames={qariLine.frames} top={short ? "52%" : "33%"} maxWidth={short ? 980 : 1440} />
       )}
       {film.silent && scene.id === OUTRO_ID && scene.lines[0] && <Cartouche text={scene.lines[0].text} k={(local - 16) / 12} top="8.5%" gold />}
-      {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} />}
+      {scene.id === OUTRO_ID && <PlatformCta platform={platform} lang={lang} k={(local - 4) / 14} frame={frame} common={!film.endings?.instagram && !film.endings?.facebook} />}
       {short && chunk && !visuals.noCaptions?.(nominal) && (
         <div style={{ position: "absolute", top: "64%", left: 0, right: 0, display: "flex", justifyContent: "center", opacity: Math.min(1, (local - chunk.from + 2) / 4), transform: `translateY(${(1 - Math.min(1, (local - chunk.from + 2) / 5)) * 22}px)` }}>
           <div

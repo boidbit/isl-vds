@@ -161,7 +161,7 @@ not spoken), then the signature question.
   reason in the platform ending, aimed at the person named in share-test question 1.
 
 Then the platform ending (~2-2.5 s, ONE ask, `film.json` → `endings`, skill `new-film` 3b2): tie the call to action to the
-story's problem (who would this help? "jo dost … pareshan hai, use bhejiye"), one per YouTube / Instagram / Facebook.
+story's problem (who would this help? a problem, never a flaw: "jise ye sunkar dil naram ho, use bhejiye"; owner 2026-12-19: never "jo dost ... sharminda / gunahgaar hai"), one per YouTube / Instagram / Facebook.
 No "follow karein" in the voice (owner, 2026-12-15); the follow line goes in the caption.
 
 ## 5b. Gap check: no missing information (owner, 2026-12-04, from ladka-jaadugar-badshah)

@@ -74,6 +74,8 @@ laptop / phone browser only: never ask them to install tools or run commands loc
   `render: <id> <lang>` render a film (`issue-command.yml`); `film: <id>` issues hold a script for Claude.
 - The old 3D engine (`src/engine`, `src/library` except `src/two-d`, `stories/`) is abandoned; do not extend it.
 
+- **Share ask wording + badge (owner, 2026-12-19, allah-ka-parda: "Jo dost sharminda hai use bhej do, aesa kyo likhte hai"; "subscribe ka card kyo, saari video common rahegi"):** a spoken ending and every caption is a WARM ask ("Is kahani ko bhej do, jise ye sunkar dil naram ho", "Allah ki rehmat ki ye baat apno tak pahunchao"), never aimed at someone's fault, sin or shame (it labels the friend, and in a hidden-sins story it exposes him). Skills `new-film` 3b2 and `story-craft` §5 now say so. The common mp4 shows ONE neutral "Share" pill at the end (player `PlatformCta`, `common`), never "Subscribe" / "Follow"; only old films with their own instagram / facebook endings keep platform pills.
+
 ## TODO: caption fix for ALL films, Instagram + Facebook together (owner, 2026-12-17: "baaki sare caption bhi fix karna, insta aur fb ke ek sath dekhenge")
 NOT started; only noted. When the owner says go, review `publish.instagram|facebook.{ur,en}` of every film in one pass and show him a before/after list first. Findings from `ek-alhamdulillah-ki-maafi`:
 - A waqia / athar (Sari Saqati etc.) must NOT carry a Hadith reference (the caption said "Hadith nahi · Bukhari 13": confusing, viewers will correct it in comments). Name the real source (e.g. Tarikh Baghdad, Sifat al-Safwa); check `source.references` + the on-screen reference of such films too.
