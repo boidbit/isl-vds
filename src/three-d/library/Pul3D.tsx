@@ -287,12 +287,12 @@ export const Trail: React.FC<{ from: V3; to: V3; k: number; color?: string; w?: 
   return (
     <group position={mid} rotation={[0, yaw, 0]}>
       <mesh>
-        <boxGeometry args={[w, w * 3, len]} />
+        <boxGeometry args={[w, w * 1.4, len]} />
         <meshBasicMaterial color={color} transparent opacity={0.55 * k} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
       <mesh>
-        <boxGeometry args={[w * 4, w * 7, len]} />
-        <meshBasicMaterial color={color} transparent opacity={0.12 * k} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <boxGeometry args={[w * 2, w * 2.4, len]} />
+        <meshBasicMaterial color={color} transparent opacity={0.1 * k} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
     </group>
   );

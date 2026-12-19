@@ -127,7 +127,7 @@ const TONE = {
   fire: "brightness(0.92) saturate(0.95) sepia(0.18) hue-rotate(-6deg) contrast(1.04)",
   glow: "brightness(1.22) saturate(1.05) sepia(0.12) blur(0.8px)",
   shadow: "brightness(0.06) contrast(1.4) blur(0.6px)",
-  dim: "brightness(0.42) saturate(0.7) sepia(0.35) contrast(1.15)",
+  dim: "brightness(0.58) saturate(0.75) sepia(0.3) contrast(1.12)",
   street: "brightness(1.02) saturate(1.05)",
 };
 type Extra = { trails?: { from: V3; to: V3; k: number; color?: string }[]; bolt?: { z0: number; z1: number; k: number }; flash?: number };
@@ -208,7 +208,7 @@ const planAt = (f: number): Plan => {
       [sh([-2.8, 1.0, zc + 2.5], [0, 0.95, zc - 1], 48), sh([-2.5, 1.1, zc - 0.5], [0, 0.95, zc - 5], 48)],
     ];
     // beats 2 + 3: the camera runs with him (a tracking shot), the hooks fly past
-    const track = beat >= 2 && f >= start ? sh([beat === 2 ? 2.3 : -2.4, 1.05, z + 2.6], [0, 0.95, z - 1.8], 50) : null;
+    const track = beat >= 2 && f >= start ? sh([beat === 2 ? 2.4 : -2.5, 1.1, z + 1.6], [0, 0.9, z - 0.9], 50) : null;
     const s = track ?? moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
     const who = [SAFE, HERO, WOUNDED, CRAWLER][beat];
     const vis = beat !== 1 && (beat === 0 ? f >= b0 + 4 && f < start + 2 : f >= start);
@@ -248,9 +248,9 @@ const planAt = (f: number): Plan => {
   if (f < A("s8-anjaam")) {
     const k = ck(f, A("s7-ghisatta"), A("s8-anjaam"));
     const z = lerp(-30, -31.6, k);
-    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([2.6, 1.15, z + 3.0], [0, 0.4, z - 0.6], 44), sh([2.2, 1.05, z + 2.4], [0, 0.4, z - 0.8], 42));
-    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true });
-    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: fireTone, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
+    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([4.9, 0.8, z + 1.0], [0, 0.45, z - 0.3], 40), sh([4.4, 0.7, z - 0.1], [0, 0.45, z - 0.9], 38));
+    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true, view: "side" });
+    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: () => TONE.dim, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
   }
   // ---------------------------------------------------------------- s8: three ends: safe into the light; scratched but through; a silhouette slips off (from behind)
   if (f < A("s9-aaj")) {
@@ -329,7 +329,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         <ModernStreet t={t} lamps={1} door={0} />
       </group>
       {(ex.trails ?? []).map((tr0, i) => (
-        <Trail key={i} from={tr0.from} to={tr0.to} k={tr0.k} color={tr0.color} y={street ? 0.03 : 0.9} w={street ? 0.06 : 0.16} />
+        <Trail key={i} from={tr0.from} to={tr0.to} k={tr0.k} color={tr0.color} y={street ? 0.03 : 0.75} w={street ? 0.06 : 0.12} />
       ))}
       {p.actors
         .filter((a) => Math.abs(a.at[1]) < 0.1 && (p.tone?.(a) ?? "") !== TONE.glow)
