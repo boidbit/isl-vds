@@ -85,6 +85,12 @@ Copy the shape of `films/gufa-ke-teen/film.json` (read it, it is the newest Shor
 - **End line every film:** the last scene ends with a 3-6 word memorable line on screen (like "Bejubaan hain,
   bejaan nahi."), the reference small under it. If the script has none, write one and tell the owner. The end
   line is shown, not spoken.
+- **Two narrator voices only, chosen by the story's mood (owner, 2026-12-19, channel identity):** `voice.speakers.narrator.voice` is
+  - **`Algenib`, grave dastango (the 99-register voice)** when the film is about Allah's greatness / azab / Qiyamat / hisaab / jannat-jahannam scenes / awe;
+  - **`Algieba`, soft and warm** when it is about Allah's rehmat, inaam, maafi, dua, family and heart stories.
+  A film keeps ONE narrator voice start to end; a mixed story (azab + rehmat, like 99 register) takes the mood of most of its length, and the
+  `style` text carries the other mood in its beats. Never Fenrir / Charon / Gacrux / Sulafat for new films. The ONE character with his own voice
+  (`voice.oneCall`) may change with the scenario (age, mood), but never sounds like the narrator. Old films keep their voices.
 - **Signature question (channel identity, every film):** the narrator's last line is always "Aur aap… <question>?"
   / "And you… <question>?": 6-8 words, max 2-3 s, soft and slow, with the end-card chime, on the last shot held on
   the main character's face or the story's clue in warm light. Rules in skill `story-craft` §5. The same question

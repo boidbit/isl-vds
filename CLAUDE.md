@@ -204,6 +204,12 @@ The long-white-beard buzurg in a white turban is NOT in the pool (it was on ever
 - The lead of `register-aur-parchi` (`makeFace(6201, { age: 0.42 })`, cap + white turban, off-white robe) is the owner's favourite: he asked for him instead of a
   pool face ("character me maja nahi aa raha"). Offer him as the lead option when a story's hero is an ordinary man; the pool still serves the crowd.
 
+## Channel identity: two narrator voices (owner, 2026-12-19)
+Voices and styles had drifted (61 films: 7 narrator voices, 6 looks). New films: narrator = `Algenib` (grave: Allah's greatness, azab, Qiyamat, jannat-jahannam, awe) or
+`Algieba` (soft: rehmat, inaam, maafi, dua, family), one per film by its mood; the style stays Hybrid 3D Real unless the owner says otherwise; the cover,
+hook-text and end-card templates stay fixed. Characters CHANGE with every story (same art style, different faces): the earlier idea of one hero in every
+film was dropped. Table in skill `new-film` step 3. Old films are not re-voiced.
+
 ## Islamic content rules (non-negotiable)
 - Never depict Allah, Prophets, angels or named Companions in any form: not from behind, not as a silhouette, no
   shadow, hand or voice acting. A figure who might be a Prophet is not shown at all; tell it through narration,
