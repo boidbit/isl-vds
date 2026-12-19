@@ -11,8 +11,10 @@ Why (owner, 2026-12-15): stories made on unmerged session branches were suggeste
   python3 scripts/films-index.py check qarz            # keyword in slug / title / first script line
   npm run films:index / npm run films:check -- <query>
 
-`check` refreshes the index live first (fetch all branches) when git can reach origin; with --offline it reads the
-committed docs/films-index.json only. Exit code 0 = nothing found (free to use), 1 = already used (do not suggest).
+`check` reads MAIN only (owner, 2026-12-19: "sari branch nahi, bas main dekhni hai": every commit goes into main):
+main's films/ + archive/films/ live (fetch of main alone) plus main's committed docs/films-index.json. Seconds, not minutes.
+Give all numbers in ONE call: `npm run films:check -- 4423 6447 2979`. `--all` = the old full scan (every branch +
+releases, minutes; only when the owner asks); --offline reads the local docs/films-index.json only. Exit code 0 = nothing found (free to use), 1 = already used (do not suggest).
 Stdlib only.
 """
 from __future__ import annotations
@@ -153,14 +155,17 @@ def releases() -> dict[str, dict]:
     return out
 
 
-def build(fetch: bool) -> dict:
+def build(fetch: bool, only_main: bool = False) -> dict:
     if fetch:
-        r = subprocess.run(["git", "-C", str(ROOT), "fetch", "--quiet", "--depth", "1", "origin",
-                            "+refs/heads/*:refs/remotes/origin/*"], capture_output=True, text=True)
+        spec = f"+refs/heads/{MAIN}:refs/remotes/origin/{MAIN}" if only_main else "+refs/heads/*:refs/remotes/origin/*"
+        r = subprocess.run(["git", "-C", str(ROOT), "fetch", "--quiet", "--depth", "1", "origin", spec],
+                           capture_output=True, text=True)
         if r.returncode != 0:
             print(f"warning: fetch failed: {r.stderr.strip()}", file=sys.stderr)
     branches = [b.strip() for b in git("branch", "-r", "--format=%(refname:short)").splitlines()
                 if b.strip() and not b.strip().endswith("/HEAD") and b.strip() != "origin"]
+    if only_main:
+        branches = [b for b in branches if b == f"origin/{MAIN}"] or ["HEAD"]
     main_ref = f"origin/{MAIN}" if f"origin/{MAIN}" in branches else "HEAD"
     films: dict[str, dict] = {}
 
@@ -190,7 +195,7 @@ def build(fetch: bool) -> dict:
             for name in git("ls-tree", "--name-only", f"{b}:{base}", check=False).split():
                 if not name.endswith(".md") and not name.startswith("test-"):  # test-* folders are voice/look tests, not stories
                     add(b, f"{base}/{name}", name, archived=kind == "archive")
-    rel = releases()
+    rel = {} if only_main else releases()
     old = {}
     if JSON_OUT.exists() and not rel:
         old = {f["slug"]: f.get("release") for f in json.loads(JSON_OUT.read_text()).get("films", [])}
@@ -202,6 +207,20 @@ def build(fetch: bool) -> dict:
             films[slug] = {"slug": slug, "title": "(folder on no branch; only the release exists)", "first_line": "",
                            "refs": [], "on_main": False, "archived_on_main": False, "branches": [], "release": r}
     return {"generated_from": f"{len(branches)} branches + releases", "films": sorted(films.values(), key=lambda x: x["slug"])}
+
+
+def main_index() -> dict:
+    """Main only (owner, 2026-12-19): main's films/ live + main's committed index (which already lists every film)."""
+    idx = build(fetch=True, only_main=True)
+    committed = git("show", f"origin/{MAIN}:docs/films-index.json", check=False)
+    try:
+        extra = json.loads(committed or JSON_OUT.read_text())["films"]
+    except Exception:  # noqa: BLE001
+        extra = []
+    have = {f["slug"] for f in idx["films"]}
+    idx["films"] += [f for f in extra if f["slug"] not in have]
+    idx["generated_from"] = "main"
+    return idx
 
 
 def write(index: dict) -> None:
@@ -264,7 +283,7 @@ def check(query: str, index: dict) -> int:
         if ok:
             hits.append(f)
     if not hits:
-        print(f"'{query}': not used in any film on any branch or release. Free to suggest.")
+        print(f"'{query}': not used in any film (checked: {index.get('generated_from', 'index')}). Free to suggest.")
         return 0
     print(f"'{query}': ALREADY MADE, do not suggest as new:")
     for f in hits:
@@ -285,7 +304,7 @@ def main() -> int:
             index = json.loads(JSON_OUT.read_text())
         else:
             try:
-                index = build(fetch=True)
+                index = build(fetch=True) if "--all" in args else main_index()
             except Exception as e:  # noqa: BLE001
                 print(f"warning: live index failed ({e}); using committed docs/films-index.json", file=sys.stderr)
                 index = json.loads(JSON_OUT.read_text())

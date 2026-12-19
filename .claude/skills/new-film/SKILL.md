@@ -30,7 +30,7 @@ asks for it.
 `films/<id>/script.md` = the script exactly as pasted (add a 1-line title header only). If the owner gave only a
 Hadith number / topic, write the script yourself with skill `story-craft` and save that.
 Show it to the owner in the fixed script format (skill `story-craft` 0c, CLAUDE.md "Script format"), every time it changes.
-Before writing it, run `npm run films:check -- <number>` (all branches + releases). If it says ALREADY MADE, tell
+Before writing it, run `npm run films:check -- <number>` (main only, ~2 s; owner 2026-12-19). If it says ALREADY MADE, tell
 the owner which film (slug, branch, release) and ask whether to remake it; never present it as a new story.
 
 ## 1b. Story craft (always, before any code) → skill `story-craft`
