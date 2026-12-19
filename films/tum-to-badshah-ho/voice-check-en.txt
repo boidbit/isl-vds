@@ -6,42 +6,22 @@ OK  s1-gareeb#2          100%  script: Are we not among the poor emigrants?
                          heard:  Are we not among the poor emigrants?
 OK  s2-biwi#0            100%  script: Abdullah asked: "Do you have a wife you come home to?"
                          heard:  Abdullah asked, do you have a wife you come home to?
-BAD s2-biwi#1             67%  script: Yes, I do.
-                         heard:  Yes.
-                         !! does not match the script (67%)
-OK  s3-ghar#0             97%  script: Then he asked: "Do you have a home you live in?"
-                         heard:  I do." Then he asked, Do you have a home you live in?
-BAD s3-ghar#1             33%  script: Yes, that too.
-                         heard:  Yes.
-                         !! does not match the script (33%)
-BAD s3-ghar#2             48%  script: He said: "Then you are among the rich."
-                         heard:  That too, he said, then.
-                         !! extra at start: 'thtt'
-                         !! missing at end: 'rmngthrch'
-                         !! does not match the script (48%)
-BAD s4-khadim#0           33%  script: I even have a servant.
-                         heard:  You are among the rich.
-                         !! does not match the script (33%)
-BAD s4-khadim#1           21%  script: He said: "Then you are among the kings!"
-                         heard:  I even have a servant," he said.
-                         !! extra at start: 'vnhvsrvnt'
-                         !! missing at end: 'thnrmngthkngs'
-                         !! does not match the script (21%)
-BAD s5-shukr#0            80%  script: And you? Count your blessings today… and say: Alhamdulillah.
-                         heard:  Then you are among the kings, and you, count your blessings today and say, Alhamdulillah.
-                         !! extra at start: 'thnrmngthkngs'
+OK  s2-biwi#1            100%  script: Yes, I do.
+                         heard:  Yes, I do.
+OK  s3-ghar#0            100%  script: Then he asked: "Do you have a home you live in?"
+                         heard:  Then he asked, do you have a home you live in?
+OK  s3-ghar#1            100%  script: Yes, that too.
+                         heard:  Yes, that too.
+OK  s3-ghar#2            100%  script: He said: "Then you are among the rich."
+                         heard:  He said, Then you are among the rich.
+OK  s4-khadim#0          100%  script: I even have a servant.
+                         heard:  I even have a servant.
+OK  s4-khadim#1          100%  script: He said: "Then you are among the kings!"
+                         heard:  He said, then you are among the kings.
+OK  s5-shukr#0           100%  script: And you? Count your blessings today… and say: Alhamdulillah.
+                         heard:  and you. Count your blessings today and say, Alhamdulillah.
 OK  outro-youtube#0      100%  script: Pass this gratitude on to your own.
-                         heard:  Pass this gratitude onto your own.
+                         heard:  Pass this gratitude on to your own.
 
 salawat: script 0x, heard 0x
-RESULT: 10 problem(s):
-  s2-biwi#1: does not match the script (67%)
-  s3-ghar#1: does not match the script (33%)
-  s3-ghar#2: extra at start: 'thtt'
-  s3-ghar#2: missing at end: 'rmngthrch'
-  s3-ghar#2: does not match the script (48%)
-  s4-khadim#0: does not match the script (33%)
-  s4-khadim#1: extra at start: 'vnhvsrvnt'
-  s4-khadim#1: missing at end: 'thnrmngthkngs'
-  s4-khadim#1: does not match the script (21%)
-  s5-shukr#0: extra at start: 'thnrmngthkngs'
+RESULT: OK, every clip says exactly its line
