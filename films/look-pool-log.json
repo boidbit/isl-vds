@@ -520,6 +520,37 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "tum-to-badshah-ho",
+   "date": "2026-12-19",
+   "picks": [
+    {
+     "id": "pardesi",
+     "palette": 2,
+     "seed": 9501,
+     "role": "lead"
+    },
+    {
+     "id": "maa",
+     "palette": 1,
+     "seed": 9502,
+     "role": "side"
+    },
+    {
+     "id": "naujawan",
+     "palette": 2,
+     "seed": 9503,
+     "role": "side"
+    },
+    {
+     "id": "ladka",
+     "palette": 1,
+     "seed": 9504,
+     "role": "side"
+    }
+   ],
+   "note": "lead chosen by hand: the random draw gave mazdoor (das-ghulam's lead, picker fallback bug, fixed); pardesi = muhajir/emigrant of the story, styled fatehaal (owner). Wife = maa (age fits), not nani."
   }
  ]
 }

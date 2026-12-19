@@ -27,17 +27,20 @@ if (!ids.length) { console.log("usage: npm run hashtags -- <film-id|--all> [--la
 const low = (t) => t.toLowerCase();
 const hashed = (t) => (t.startsWith("#") ? t : "#" + t);
 // trend tags active on `date` for a channel language: hot (hand-picked, with an expiry), then season windows
-function active(lang) {
+function active(lang, id) {
   const out = [];
-  for (const h of trends.hot || []) if ([].concat(h.lang || ["en", "ur"]).includes(lang) && (!h.expires || date <= h.expires)) out.push(hashed(h.tag));
+  // tags picked for this film (hot[].films) come first, then the rest in list order
+  const mine = (h) => [].concat(h.films || []).includes(id);
+  const hot = trends.hot || [];
+  for (const h of [...hot.filter(mine), ...hot.filter((h) => !mine(h))]) if ([].concat(h.lang || ["en", "ur"]).includes(lang) && (!h.expires || date <= h.expires)) out.push(hashed(h.tag));
   for (const w of trends.seasonal || []) if (date >= w.from && date <= w.to) out.push(...(w[lang] || []).map(hashed));
   return [...new Set(out)];
 }
 const ALLTREND = new Set([...(trends.hot || []).map((h) => low(hashed(h.tag))), ...(trends.seasonal || []).flatMap((w) => [...(w.en || []), ...(w.ur || [])].map((t) => low(hashed(t))))]);
 /** Add today's trend tags to one set. YouTube: after the first 3 (max 2 tags, ur capped at 12); Instagram / Facebook: replaces the last tag (stays 5). */
-function withTrend(tags, kind, lang) {
+function withTrend(tags, kind, lang, id) {
   if (tags.some((t) => ALLTREND.has(low(t)))) return tags; // already has one: leave it
-  const add = active(lang).filter((t) => !tags.some((x) => low(x) === low(t)));
+  const add = active(lang, id).filter((t) => !tags.some((x) => low(x) === low(t)));
   if (!add.length) return tags;
   if (kind === "yt") { const out = [...tags]; out.splice(3, 0, ...add.slice(0, 2)); return out.slice(0, 9); }
   return [...tags.slice(0, 4), add[0]];
@@ -97,7 +100,7 @@ for (const id of ids) {
     for (const kind of ["yt", "ig", "fb"]) {
       const old = get(film, lang, kind);
       if (!old) continue;
-      const next = withTrend(base[kind], kind, lang);
+      const next = withTrend(base[kind], kind, lang, id);
       if (next.join(" ") === old.join(" ")) continue;
       jobs.push([pathOf(lang, kind), next]);
       lines.push(`  ${lang.toUpperCase()} ${kind.toUpperCase()}  ${old.join(" ")}\n      →  ${next.join(" ")}`);

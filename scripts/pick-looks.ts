@@ -40,6 +40,9 @@ let n = 0;
 const draw = (role: string, want: string, strict: boolean) => {
   let pool = POOL.filter((e) => matches(e, want) && !taken.has(e.id));
   let cand = pool.filter((e) => !last2.has(e.id) && (role !== "lead" || !last5Leads.has(e.id)));
+  // a lead never repeats one of the last 5 leads, even when the last 2 films used every archetype
+  // (2026-12-19: tum-to-badshah-ho drew mazdoor right after das-ghulam's mazdoor lead)
+  if (!cand.length && role === "lead") cand = pool.filter((e) => !last5Leads.has(e.id));
   if (!cand.length) cand = pool.filter((e) => !last2.has(e.id));
   if (!cand.length) cand = pool;
   if (!cand.length) return;

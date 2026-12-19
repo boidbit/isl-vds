@@ -1,0 +1,296 @@
+{
+  "id": "tum-to-badshah-ho",
+  "title": "Tum To Badshah Ho!",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 2979 (https://sunnah.com/muslim:2979)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani dastango, warm and intimate: natural, steady, a touch brisk, never slow. When he quotes the Companion's questions he sounds calm, kind and gently smiling, like a wise elder asking a friend; the answers build: a warm smile on 'ameeron mein se ho', a bright joyful lift on 'badshahon mein se ho!'. The last line soft, slow and personal, a warm smile on Alhamdulillah. The share line at the very end warm and brisk, like telling a friend. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, warm and intimate: natural, steady, a touch brisk, never slow. When he quotes the Companion's questions he sounds calm, kind and gently smiling, like a wise elder asking a friend; the answers build: a warm smile on 'among the rich', a bright joyful lift on 'among the kings!'. The last line soft, slow and personal, a warm smile on Alhamdulillah. The share line at the very end warm and brisk, like telling a friend. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "aadmi": {
+        "voice": "Enceladus",
+        "style": "Hindi-Urdu speaking a poor, tired, middle-aged labourer: breathy and low, worn out; the first line is a heavy sigh to himself, the question a little bitter and pleading; then softer and surprised as he answers, a small warm smile growing on 'Haan, wo bhi hai', and almost laughing in wonder on the servant line. Never sounds like the narrator. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English speaking a poor, tired, middle-aged labourer: breathy and low, worn out; the first line is a heavy sigh to himself, the question a little bitter and pleading; then softer and surprised as he answers, a small warm smile growing on 'Yes, that too', and almost laughing in wonder on the servant line. Never sounds like the narrator. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-village-ambience",
+    "sfx-breath-sigh",
+    "sfx-birds",
+    "sfx-children-play",
+    "sfx-door",
+    "sfx-latch",
+    "sfx-cloth",
+    "sfx-magic-shimmer",
+    "sfx-shimmer",
+    "sfx-fire-crackle",
+    "sfx-footsteps-stone",
+    "sfx-dishes",
+    "sfx-water-pour",
+    "sfx-crown-clink",
+    "sfx-wings",
+    "sfx-pigeon",
+    "sfx-crickets",
+    "sfx-chime"
+  ],
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-gareeb",
+      "place": {
+        "ur": "Ek purani gali",
+        "en": "An old lane"
+      },
+      "lines": [
+        {
+          "speaker": "aadmi",
+          "text": "Main to gareeb hoon…",
+          "voiceText": "मैं तो ग़रीब हूँ…",
+          "en": {
+            "text": "I am so poor…"
+          },
+          "style": "a heavy tired sigh, low, almost to himself"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Usne Sahabi Abdullah bin Amr radiyallahu anhu se poocha:",
+          "voiceText": "उसने सहाबी अब्दुल्लाह बिन अम्र रज़ियल्लाहु अन्हु से पूछा:",
+          "en": {
+            "text": "He asked the Companion Abdullah ibn Amr, may Allah be pleased with him:"
+          },
+          "style": "calm, respectful, clear on the name"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Kya hum gareeb muhajireen mein se nahi?",
+          "voiceText": "क्या हम ग़रीब मुहाजिरीन में से नहीं?",
+          "en": {
+            "text": "Are we not among the poor emigrants?"
+          },
+          "style": "pleading, a little bitter, a real question"
+        }
+      ]
+    },
+    {
+      "id": "s2-biwi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Unhone poocha: \"Kya tumhari biwi hai, jiske paas tum lautte ho?\"",
+          "voiceText": "उन्होंने पूछा: क्या तुम्हारी बीवी है, जिसके पास तुम लौटते हो?",
+          "en": {
+            "text": "Abdullah asked: \"Do you have a wife you come home to?\""
+          },
+          "style": "gentle, kind, a soft smile in the question"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Haan, hai.",
+          "voiceText": "हाँ, है।",
+          "en": {
+            "text": "Yes, I do."
+          },
+          "style": "softer, a little surprised, looking back at his home"
+        }
+      ]
+    },
+    {
+      "id": "s3-ghar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir poocha: \"Kya tumhara ghar hai, jismein tum rehte ho?\"",
+          "voiceText": "फिर पूछा: क्या तुम्हारा घर है, जिसमें तुम रहते हो?",
+          "en": {
+            "text": "Then he asked: \"Do you have a home you live in?\""
+          },
+          "style": "gentle, warm, unhurried"
+        },
+        {
+          "speaker": "aadmi",
+          "text": "Haan, wo bhi hai.",
+          "voiceText": "हाँ, वो भी है।",
+          "en": {
+            "text": "Yes, that too."
+          },
+          "style": "warmer, a small smile starting"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Unhone kaha: \"To tum ameeron mein se ho.\"",
+          "voiceText": "उन्होंने कहा: तो तुम अमीरों में से हो।",
+          "en": {
+            "text": "He said: \"Then you are among the rich.\""
+          },
+          "style": "warm, a gentle smile, a small lift on the last words"
+        }
+      ]
+    },
+    {
+      "id": "s4-khadim",
+      "lines": [
+        {
+          "speaker": "aadmi",
+          "text": "Mere paas to ek khadim bhi hai.",
+          "voiceText": "मेरे पास तो एक ख़ादिम भी है।",
+          "en": {
+            "text": "I even have a servant."
+          },
+          "style": "almost laughing, amazed at himself"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Unhone kaha: \"Phir to tum badshahon mein se ho!\"",
+          "voiceText": "उन्होंने कहा: फिर तो तुम बादशाहों में से हो!",
+          "en": {
+            "text": "He said: \"Then you are among the kings!\""
+          },
+          "style": "the reveal: bright and joyful, a lift on badshahon / kings"
+        }
+      ]
+    },
+    {
+      "id": "s5-shukr",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap? Aaj apni nematein gin kar dekhiye… aur kahiye: Alhamdulillah.",
+          "voiceText": "और आप? आज अपनी नेमतें गिन कर देखिए… और कहिए: अल्हम्दुलिल्लाह।",
+          "en": {
+            "text": "And you? Count your blessings today… and say: Alhamdulillah."
+          },
+          "style": "soft, slow, personal, a warm smile on Alhamdulillah"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Is shukr ki baat ko apno tak pahunchao.",
+      "voiceText": "इस शुक्र की बात को अपनों तक पहुँचाओ।",
+      "en": {
+        "text": "Pass this gratitude on to your own."
+      },
+      "style": "warm and brisk, like telling a friend"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "\"Main to gareeb hoon\"… phir 3 sawaalon ne sab badal diya 👑",
+      "alts": [
+        "Khud ko gareeb samajhta tha… aakhri jawab sunkar muskura utha 👑",
+        "Aapke paas bhi ye 3 cheezein hain? 👑"
+      ],
+      "description": "Wo bola: main to gareeb hoon… Ek Sahabi ne usse sirf teen sawaal poochhe, aur har jawab ke saath uski duniya badalti gayi. Aakhri jawab sunkar wo muskura utha. Kya tha wo jawab? 👑\n\n💬 Aur aap… aaj apni nematein ginenge?\n\n📖 Reference: Sahih Muslim 2979 https://sunnah.com/muslim:2979\nRiwayat: ek shakhs ne Abdullah bin Amr bin Aas (radiyallahu anhu) se poocha: kya hum gareeb muhajireen mein se nahi? Unhone poocha: kya tumhari biwi hai jiske paas tum lautte ho? Usne kaha haan. Poocha: kya tumhara ghar hai jismein tum rehte ho? Kaha haan. Farmaya: to tum ameeron mein se ho. Usne kaha: mere paas ek khadim bhi hai. Farmaya: phir to tum badshahon mein se ho.\nYe jawab Sahabi Abdullah bin Amr (radiyallahu anhu) ka hai, Nabi ﷺ ka qaul nahi.\n🎨 Gali, chehre aur manzar tasawwur par mabni hain; riwayat ka hissa jaisa hai waisa.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Shukr",
+        "#SahihMuslim",
+        "#Kahani",
+        "#Alhamdulillah",
+        "#Rajab",
+        "#Islam",
+        "#Nemat",
+        "#Deen",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "\"I am so poor\"… then 3 questions changed everything 👑",
+      "alts": [
+        "He thought he was poor… the last answer made him smile 👑",
+        "Do you have these 3 things too? 👑"
+      ],
+      "description": "He said: I am so poor… A Companion of the Prophet asked him just three questions, and with every answer his world changed. The last answer made him smile. What was it? An Islamic story from the Hadith. 👑\n\n💬 And you… will you count your blessings today?\n\n📖 Reference: Sahih Muslim 2979 https://sunnah.com/muslim:2979\nNarration: a man asked Abdullah ibn Amr ibn al-As (may Allah be pleased with him): are we not among the poor emigrants? He asked: do you have a wife you come home to? He said yes. Do you have a home you live in? Yes. He said: then you are among the rich. The man said: I also have a servant. He said: then you are among the kings.\nThis answer is the Companion's, not a saying of the Prophet ﷺ.\n🎨 The lane, faces and places are imagined; the narration part is as reported.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Gratitude",
+        "#SahihMuslim",
+        "#AnimatedStory",
+        "#Alhamdulillah",
+        "#Rajab",
+        "#Islam",
+        "#Blessings",
+        "#Deen",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "\"Main to gareeb hoon…\" 👑",
+        "description": "\"Main to gareeb hoon…\" Sahabi ke 3 sawaalon ne uski soch badal di 👑\nIs shukr ki baat ko apno tak pahunchao.\n📖 Sahih Muslim 2979 (Sahabi Abdullah bin Amr radiyallahu anhu ka jawab).",
+        "hashtags": [
+          "#Shukr",
+          "#SahihMuslim",
+          "#Islam",
+          "#MoralStory",
+          "#Alhamdulillah"
+        ]
+      },
+      "en": {
+        "title": "\"I am so poor…\" 👑",
+        "description": "\"I am so poor…\" Three questions from a Companion changed how he saw his life 👑\nPass this gratitude on to your own.\n📖 Sahih Muslim 2979 (the answer of Abdullah ibn Amr, may Allah be pleased with him).",
+        "hashtags": [
+          "#Gratitude",
+          "#SahihMuslim",
+          "#Islam",
+          "#Wisdom",
+          "#Alhamdulillah"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "\"Main to gareeb hoon…\" 👑",
+        "description": "\"Main to gareeb hoon…\" Sahabi ne usse sirf 3 sawaal poochhe 👑\nAap aaj apni kitni nematein gin sakte hain? Comment mein batayein.\n📖 Sahih Muslim 2979",
+        "hashtags": [
+          "#Shukr",
+          "#SahihMuslim",
+          "#Deen",
+          "#Family",
+          "#Alhamdulillah"
+        ]
+      },
+      "en": {
+        "title": "\"I am so poor…\" 👑",
+        "description": "\"I am so poor…\" A Companion asked him only 3 questions 👑\nHow many blessings can you count today? Tell us in the comments.\n📖 Sahih Muslim 2979",
+        "hashtags": [
+          "#Gratitude",
+          "#SahihMuslim",
+          "#Deen",
+          "#Family",
+          "#Alhamdulillah"
+        ]
+      }
+    }
+  }
+}
