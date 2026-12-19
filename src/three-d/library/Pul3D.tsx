@@ -25,7 +25,7 @@ export const PulSky: React.FC<{ hope?: number }> = ({ hope = 0 }) => {
   const cols = { top: mixC("#06050a", "#141226", hope), mid: mixC("#220b08", "#2e1c10", hope), low: mixC("#5a1a0c", "#8a4a1c", hope) };
   return (
     <>
-      <GardenSky cols={cols} sun={[0, 0.06, -1]} sunPower={0.9 + 0.8 * hope} />
+      <GardenSky cols={cols} sun={[0, 0.06, -1]} sunPower={0.22 + 0.25 * hope} />
       <fog attach="fog" args={["#1c0906", 30, 210]} />
       <hemisphereLight args={["#ffcfa0", "#ff4a18", 0.75]} />
       <ambientLight intensity={0.32} color="#ffe2c8" />
@@ -194,8 +194,8 @@ export const Bridge: React.FC<{ t: number; build?: number; line?: number }> = ({
       {/* the growing tip glows */}
       {build < 1 && (
         <mesh position={[0, 0.05, -len / 2]}>
-          <sphereGeometry args={[0.35 + 0.08 * Math.sin(t * 9), 16, 12]} />
-          <meshBasicMaterial color="#ffe0a0" transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <sphereGeometry args={[0.16 + 0.04 * Math.sin(t * 9), 16, 12]} />
+          <meshBasicMaterial color="#ffd070" transparent opacity={0.7} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       )}
     </group>

@@ -83,7 +83,7 @@ const crowdActors = (f: number, up = 0): Puppet3DActor[] =>
 const FAR = Array.from({ length: 1600 }, (_, i) => {
   let x = (hash2(i, 11) - 0.5) * 110;
   const z = 8 + hash2(i, 12) * 58;
-  if (Math.abs(x) < 3 && z < 20) x += x < 0 ? -3 : 3;
+  if (Math.abs(x) < 6) x += x < 0 ? -6 : 6; // keep the camera paths clear
   return { x, z, h: 1.5 + hash2(i, 13) * 0.35 };
 });
 const ROBES = ["#e8e0cc", "#cfc2a4", "#f0ead8", "#9fb0c0", "#b9a98c", "#dcd2b8", "#8fa890", "#c9a890", "#7f8fb0"];
@@ -127,6 +127,7 @@ const TONE = {
   fire: "brightness(0.92) saturate(0.95) sepia(0.18) hue-rotate(-6deg) contrast(1.04)",
   glow: "brightness(2.2) saturate(0.15) sepia(0.4) blur(1.2px)",
   shadow: "brightness(0.06) contrast(1.4) blur(0.6px)",
+  dim: "brightness(0.42) saturate(0.7) sepia(0.35) contrast(1.15)",
   street: "brightness(1.02) saturate(1.05)",
 };
 type Extra = { trails?: { from: V3; to: V3; k: number; color?: string }[]; bolt?: { z0: number; z1: number; k: number }; flash?: number };
@@ -161,7 +162,7 @@ const planAt = (f: number): Plan => {
   // ---------------------------------------------------------------- s1: frame 0 = a man at the edge of the abyss; the bridge grows out from his feet
   if (f < A("s2-dua")) {
     const k = ck(f, 0, A("s2-dua"));
-    const s = moveShot(f, 0, A("s2-dua"), sh([0.75, 1.72, 3.2], [0, 1.0, -8], 46), sh([0.5, 3.0, 5.2], [0, -1.2, -44], 54));
+    const s = moveShot(f, 0, A("s2-dua"), sh([0.45, 1.8, 3.9], [0.2, 1.0, -8], 46), sh([0.4, 3.0, 5.4], [0, -1.2, -44], 54));
     const look = hero(f, [0, 0, 0.7], { lean: 6, headTilt: lerp(18, 8, k), armF: [8 + 4 * sn(f, 9), 10], armB: [-6, 10], brow: -0.8, mouth: "neutral", look: 0 });
     return { shot: drift(f, s, 0.012), focus: [0, 1.0, lerp(0.7, -20, k)], range: lerp(4, 40, k), actors: [look, ...crowdActors(f)], tone: fireTone, build: ik(f, K.BUILD0, K.BUILD1), crowd: true, hope: 0.4 * k };
   }
@@ -199,7 +200,7 @@ const planAt = (f: number): Plan => {
     const speed = [70, 0, 22, 11][beat]; // metres per second along the bridge (beat 1 = the bolt)
     const zc = [-10, -14, -20, -26][beat]; // where the camera looks
     const start = b0 + (beat === 0 ? 14 : 6);
-    const z = zc + 7 - Math.max(0, (f - start) / 30) * speed;
+    const z = (beat === 0 ? zc - 1 : zc + 1) - Math.max(0, (f - start) / 30) * speed;
     const cams: [Shot, Shot][] = [
       [sh([2.6, 1.2, zc + 1.5], [0, 0.95, zc - 1.5], 50), sh([2.4, 1.25, zc + 0.8], [0, 0.95, zc - 3], 50)],
       [sh([-2.6, 2.4, zc + 9], [0, 0.6, zc - 14], 54), sh([-2.4, 2.6, zc + 7], [0, 0.6, zc - 18], 54)],
@@ -208,17 +209,17 @@ const planAt = (f: number): Plan => {
     ];
     const s = moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
     const who = [SAFE, HERO, WOUNDED, CRAWLER][beat];
-    const vis = beat !== 1 && f >= start && z > zc - 30;
-    const runner = act(`run${beat}`, who, [0, 0, z], f, walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), { view: "side" });
+    const vis = beat !== 1 && (beat === 0 ? f >= b0 + 4 && f < start + 2 : f >= start && z > zc - 30);
+    const runner = act(`run${beat}`, who, [0, 0, z], f, beat === 0 && f < start ? walking(f, 3.4, { lean: 4 }) : walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), { view: beat === 0 ? undefined : "side" });
     const tk = vis ? 1 : Math.max(0, 1 - (f - start) / 20) * (f >= start ? 1 : 0);
-    const trail = { from: [0, 0, zc + 9] as V3, to: [0, 0, Math.max(z, zc - 30)] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
+    const trail = { from: [0, 0, zc + (beat === 0 ? -1 : 1)] as V3, to: [0, 0, Math.max(z, zc - 30)] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
     const blink = beat === 0 ? Math.max(0, 1 - Math.abs(f - start) / 4) : 0;
     return {
       shot: drift(f, s, 0.02),
-      focus: [0, 0.9, beat === 1 ? zc - 6 : Math.max(z, zc - 6)],
+      focus: [0, 0.9, beat === 1 ? zc - 6 : Math.max(z, zc - 10)],
       range: 14,
-      actors: vis && (beat !== 0 || f < start + 6) ? [runner] : [],
-      tone: () => TONE.glow,
+      actors: vis ? [runner] : [],
+      tone: () => (beat === 0 && f < start ? TONE.fire : TONE.glow),
       rise: 1,
       hope: 0.45,
       bloom: 0.6,
@@ -245,9 +246,9 @@ const planAt = (f: number): Plan => {
   if (f < A("s8-anjaam")) {
     const k = ck(f, A("s7-ghisatta"), A("s8-anjaam"));
     const z = lerp(-30, -31.6, k);
-    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([3.6, 0.7, z + 0.9], [0, 0.45, z - 0.2], 44), sh([3.0, 0.6, z - 0.2], [0, 0.45, z - 0.9], 42));
+    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([4.6, 0.75, z + 1.1], [0, 0.45, z - 0.3], 42), sh([4.0, 0.65, z - 0.1], [0, 0.45, z - 0.9], 40));
     const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true, view: "side" });
-    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: fireTone, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
+    return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: () => TONE.dim, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
   }
   // ---------------------------------------------------------------- s8: three ends: safe into the light; scratched but through; a silhouette slips off (from behind)
   if (f < A("s9-aaj")) {
@@ -262,7 +263,7 @@ const planAt = (f: number): Plan => {
       const u = ck(f, o1, o2);
       const z = lerp(-46, -49.5, u);
       const hit = Math.sin(Math.PI * ck(f, o1 + 8, o1 + 30));
-      const s = moveShot(f, o1, o2, sh([2.4, 0.9, -45], [0, 0.85, -48], 44), sh([2.2, 0.95, -47.5], [0, 0.9, -50.5], 44));
+      const s = moveShot(f, o1, o2, sh([1.5, 1.3, -42.6], [0, 0.9, -47], 46), sh([1.3, 1.35, -45.8], [0, 0.9, -50.6], 46));
       const w = act("wounded", WOUNDED, [0, 0, z], f, walking(f, 4.5, { lean: 10 + 18 * hit, headTilt: 10 + 10 * hit, armF: [30 + 40 * hit, 40], armB: [20 + 30 * hit, 30], brow: -0.9, mouth: hit > 0.4 ? "pant" : "neutral" }));
       return { shot: drift(f, s, 0.012), focus: [0, 0.9, z], range: 5, actors: [w], tone: fireTone, rise: 1, snap: { z: z + 0.2, side: 1, k: hit }, hope: 0.3 };
     }
@@ -406,7 +407,7 @@ const Overlay: React.FC<{ f: number; lang: Lang }> = ({ f, lang }) => {
       )}
       {flash > 0 && <AbsoluteFill style={{ background: "#f4f8ff", opacity: 0.75 * flash }} />}
       {f >= K.END_CARD && (
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 190, opacity: Math.min(1, (f - K.END_CARD) / 12) }}>
+        <AbsoluteFill style={{ alignItems: "center", paddingTop: 190, opacity: Math.min(1, (f - K.END_CARD) / 12), background: "linear-gradient(rgba(10,4,2,0.72) 0%, rgba(10,4,2,0.45) 30%, rgba(10,4,2,0) 48%)" }}>
           <div style={{ ...textStyle(lang === "en" ? 86 : 92), maxWidth: 960, lineHeight: 1.1 }}>{tr(lang, { ur: "Aaj ka har amal, us din ki raftaar hai.", en: "Every deed today is your speed that day." })}</div>
           <div style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 34, color: "#f4ecd8", marginTop: 18, textShadow: "0 2px 6px #14100a" }}>Sahih Muslim 195 · Sahih al-Bukhari 7439</div>
         </AbsoluteFill>
