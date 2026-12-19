@@ -2,48 +2,48 @@
 export const R = {
  "s1-atke": [
   0,
-  187
+  288
  ],
  "s2-umr-jawani": [
-  187,
-  342
+  288,
+  461
  ],
  "s3-maal": [
-  342,
-  467
+  461,
+  630
  ],
  "s4-ilm": [
-  467,
-  576
+  630,
+  746
  ],
  "s5-lafz": [
-  576,
-  731
+  746,
+  915
  ],
  "s6-hadith": [
-  731,
-  902
+  915,
+  1112
  ],
  "s7-aaj": [
-  902,
-  1039
+  1112,
+  1233
  ],
  "s8-sawal": [
-  1039,
-  1108
+  1233,
+  1314
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-atke#0": 9,
- "s1-atke#1": 74,
- "s2-umr-jawani#0": 196,
- "s2-umr-jawani#1": 265,
- "s3-maal#0": 351,
- "s4-ilm#0": 476,
- "s5-lafz#0": 585,
- "s5-lafz#1": 676,
- "s6-hadith#0": 740,
- "s7-aaj#0": 911,
- "s8-sawal#0": 1048
+ "s1-atke#1": 65,
+ "s2-umr-jawani#0": 297,
+ "s2-umr-jawani#1": 375,
+ "s3-maal#0": 470,
+ "s4-ilm#0": 639,
+ "s5-lafz#0": 755,
+ "s5-lafz#1": 850,
+ "s6-hadith#0": 924,
+ "s7-aaj#0": 1121,
+ "s8-sawal#0": 1242
 };
-export const TOTAL = 1108;
+export const TOTAL = 1314;
