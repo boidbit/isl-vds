@@ -1,9 +1,7 @@
-BAD s1-atke#0             80%  script: My feet… why won't they move?
-                         heard:  My feet, why won't they move? Judgment.
-                         !! extra at end: 'jdgmnt'
-BAD s1-atke#1             92%  script: Judgement Day. A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
-                         heard:  A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
-                         !! missing at start: 'jdgmntd'
+OK  s1-atke#0             86%  script: My feet… why won't they move?
+                         heard:  Why won't they move?
+OK  s1-atke#1            100%  script: Judgement Day. A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
+                         heard:  Judgment Day. A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
 OK  s2-umr-jawani#0      100%  script: First: where did you spend your life?
                          heard:  First, where did you spend your life?
 OK  s2-umr-jawani#1      100%  script: Second: what did you do with your youth?
@@ -26,6 +24,4 @@ OK  outro-youtube#0      100%  script: Send this to the one you'd start a good d
                          heard:  Send this to the one you'd start a good deed with today.
 
 salawat: script 1x, heard 1x
-RESULT: 2 problem(s):
-  s1-atke#0: extra at end: 'jdgmnt'
-  s1-atke#1: missing at start: 'jdgmntd'
+RESULT: OK, every clip says exactly its line
