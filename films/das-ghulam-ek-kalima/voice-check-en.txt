@@ -1,0 +1,24 @@
+OK  s1-bazaar#0           98%  script: The rich man paid gold, ten slaves walked free… and this labourer's pocket was empty.
+                         heard:  The rich man paid gold, 10 slaves walked free, and this laborer's pocket was empty.
+OK  s2-kaise#0           100%  script: Yet by evening, his reward was the same as ten slaves. How?
+                         heard:  Yet by evening, his reward was the same as ten slaves. How?
+OK  s3-kalima#0          100%  script: No gold, no labour. He just said one phrase… a hundred times.
+                         heard:  no gold, no labor. He just said one phrase a hundred times.
+OK  s3-kalima#1          100%  script: The Prophet, peace be upon him, said: whoever says, a hundred times…
+                         heard:  The prophet, peace be upon him, said, Whoever says a hundred times,
+OK  s3-kalima#2           99%  script: La ilaha illallahu wahdahu la shareeka lahu, lahul mulku wa lahul hamdu, wa huwa ala kulli shay-in qadeer.
+                         heard:  La ilaha illallahu wahdahu la sharika lahu, lahul mulku wa lahul hamduh, wa huwa ala kulli shay 'in qadir.
+OK  s4-inaam#0           100%  script: …gets the reward of freeing ten slaves, a hundred good deeds, a hundred sins erased.
+                         heard:  gets the reward of freeing ten slaves, a hundred good deeds, a hundred sins erased.
+OK  s4-inaam#1           100%  script: And protection from Satan until evening.
+                         heard:  and protection from Satan until evening.
+OK  s5-sawal#0           100%  script: And you… will you say it a hundred times today?
+                         heard:  And you? Will you say it a hundred times today?
+BAD outro-youtube#0        0%  script: Share this treasure with your own.
+                         heard:  
+                         !! does not match the script (0%)
+
+salawat: script 0x, heard 1x
+RESULT: 2 problem(s):
+  outro-youtube#0: does not match the script (0%)
+  salawat said 1x in the clips, script has it 0x (split over two clips or repeated?)
