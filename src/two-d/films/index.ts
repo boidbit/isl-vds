@@ -69,6 +69,7 @@ import aadhaSebRealJson from "../../../films/aadha-seb-real/film.json";
 import jannatiKisanJson from "../../../films/jannati-kisan/film.json";
 import qiyamatPaanchJson from "../../../films/qiyamat-ke-paanch-sawaal/film.json";
 import allahKaPardaJson from "../../../films/allah-ka-parda/film.json";
+import pulJson from "../../../films/pul/film.json";
 import nazarSeHifazatJson from "../../../films/nazar-se-hifazat/film.json";
 import ameerSeAageJson from "../../../films/ameer-se-aage-kaun/film.json";
 import uwaisJson from "../../../films/uwais-ki-dua/film.json";
@@ -102,6 +103,7 @@ import { aadhaSebRealVisuals } from "./AadhaSebReal";
 import { jannatiKisanVisuals } from "./JannatiKisan";
 import { qiyamatPaanchVisuals } from "./QiyamatPaanch";
 import { allahKaPardaVisuals } from "./AllahKaParda";
+import { pulVisuals } from "./Pul";
 import { nazarSeHifazatVisuals } from "./NazarSeHifazat";
 import { ameerSeAageVisuals } from "./AmeerSeAage";
 import { FilmSchema, type Film } from "../film/schema";
@@ -157,6 +159,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "jannati-kisan": { film: FilmSchema.parse(jannatiKisanJson), visuals: jannatiKisanVisuals },
   "qiyamat-ke-paanch-sawaal": { film: FilmSchema.parse(qiyamatPaanchJson), visuals: qiyamatPaanchVisuals },
   "allah-ka-parda": { film: FilmSchema.parse(allahKaPardaJson), visuals: allahKaPardaVisuals },
+  pul: { film: FilmSchema.parse(pulJson), visuals: pulVisuals },
   "nazar-se-hifazat": { film: FilmSchema.parse(nazarSeHifazatJson), visuals: nazarSeHifazatVisuals },
   "ameer-se-aage-kaun": { film: FilmSchema.parse(ameerSeAageJson), visuals: ameerSeAageVisuals },
   "uwais-ki-dua": { film: FilmSchema.parse(uwaisJson), visuals: uwaisKiDuaVisuals },
