@@ -316,7 +316,7 @@ const planAt = (f: number): Plan => {
       focus: [21.6, 1.2, -1.0],
       range: 3,
       actors: [ameerAtTable(f), trader(f), ...slaveRow(f, null), ...crowd(f)],
-      face: { a: 0, b: K.ROW, s0: 1.15, push: 0.1, x: VW * 0.27, y: 1650, light: "r", pose: { brow: -0.65, lookX: 0.6, lookY: lerp(-0.35, -0.05, ik(f, 20, K.BAG)), mouth: "neutral", tilt: 3, turn: lerp(0.3, 0.42, k) } },
+      face: { a: 0, b: K.ROW, s0: 1.15, push: 0.1, x: VW * 0.27, y: 1770, light: "r", pose: { brow: -0.65, lookX: 0.6, lookY: lerp(-0.35, -0.05, ik(f, 20, K.BAG)), mouth: "neutral", tilt: 3, turn: lerp(0.3, 0.42, k) } },
       bag: f >= K.BAG ? 1 : 0,
       dust: true,
     };
