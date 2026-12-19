@@ -64,7 +64,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | phir-gunah-phir-tauba | Phir Gunah, Phir Tauba | Muslim 2758 | main | film-phir-gunah-phir-tauba (2026-12-05) |
 | pyasa-kutta | Pyase Kutte Ki Kahani | Bukhari 2363 | main | film-pyasa-kutta (2026-11-27) |
 | qarz-maaf-karne-wala-tajir | Qarz Maaf Karne Wala Tajir | Bukhari 2078; Bukhari 2077 | main archive/films; ccr-4e9c1153-m9pd8x, claude/adoring-einstein-835ce8 | film-qarz-maaf-karne-wala-tajir (2026-11-29) |
-| qiyamat-ke-paanch-sawaal | Qiyamat ke paanch sawaal | Tirmidhi 2416 | main | - |
+| qiyamat-ke-paanch-sawaal | Qiyamat ke paanch sawaal | Tirmidhi 2416 | main | film-qiyamat-ke-paanch-sawaal (2026-12-18) |
 | raah-chalta-aadmi | Raah Chalta Aadmi Bhi Maaf | Bukhari 6408 | main | film-raah-chalta-aadmi (2026-12-14) |
 | raaste-ka-musafir | Raaste Ka Musafir (Sahih Muslim 2567) - from issue #26 | Muslim 2567 | main | - |
 | raat-ko-suraj-kahan | Raat Ko Suraj Kahan Jaata Hai | Bukhari 3199; Muslim 158 | main | film-raat-ko-suraj-kahan (2026-12-15) |

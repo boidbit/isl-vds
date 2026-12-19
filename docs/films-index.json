@@ -2688,9 +2688,13 @@
    "on_main": true,
    "archived_on_main": false,
    "branches": [
+    "claude/adoring-einstein-835ce8",
     "claude/amazing-wozniak-zt7afb"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-18",
+    "assets": 11
+   }
   },
   {
    "slug": "raah-chalta-aadmi",
