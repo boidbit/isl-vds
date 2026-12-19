@@ -23,7 +23,10 @@ export const HighCtrThumb: React.FC<{
   /** fill colour per line (default gold-yellow); "#ffffff" gets a red glow, like the owner's examples (white 2nd line) */
   colors?: string[];
 }> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960, charW = 0.64, colors }) => {
-  const sizes = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
+  const raw = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
+  const oneSentence = !!colors && colors.length > 1 && colors.every((c) => c === colors[0]); // one sentence: same colour, same size
+  const sizes = oneSentence ? raw.map(() => Math.min(...raw)) : raw;
+  const labelSize = Math.max(64, Math.min(104, Math.floor(900 / (label.length * 0.66)))); // owner 2026-12-19: the red label read too small
   const block = sizes.reduce((a, s) => a + s * 1.02, 0);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -48,15 +51,15 @@ export const HighCtrThumb: React.FC<{
         }}
       />
       {/* red label */}
-      <div style={{ position: "absolute", top: 262, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: 258, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div
           style={{
             background: "#e0241c",
             color: "#ffffff",
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 50,
-            padding: "8px 30px",
+            fontSize: labelSize,
+            padding: "8px 34px",
             borderRadius: 12,
             border: "5px solid #0c0608",
             boxShadow: "0 10px 24px rgba(0,0,0,0.6)",
@@ -98,7 +101,7 @@ export const HighCtrThumb: React.FC<{
             color: "#2a1606",
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 46,
+            fontSize: 54,
             padding: "12px 70px",
             clipPath: "polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%)",
             boxShadow: "0 8px 20px rgba(0,0,0,0.5)",
