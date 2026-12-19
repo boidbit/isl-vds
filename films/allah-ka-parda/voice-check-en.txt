@@ -1,0 +1,23 @@
+OK  s1-chhupa#0          100%  script: Judgement Day. A man stands with his eyes down… afraid of the sins no one in the world ever saw.
+                         heard:  Judgment Day a man stands with his eyes down afraid of the sins. No one in the world ever saw
+OK  s2-parda#0           100%  script: He was called forward… away from everyone, close to Allah. And Allah covered him with His screen.
+                         heard:  He was called forward, away from everyone, close to Allah, and Allah covered him with his screen.
+OK  s3-sawal#0           100%  script: Then he was asked: "Do you remember that sin? And that one?"
+                         heard:  Then he was asked, Do you remember that sin and that one?
+OK  s3-sawal#1           100%  script: Yes, my Lord… yes, my Lord.
+                         heard:  Yes, my lord, yes, my lord.
+OK  s4-barbaad#0         100%  script: One sin after another, from his own mouth. And one thought in his heart: this is the end of me.
+                         heard:  One sin after another, from his own mouth, and one thought in his heart, this is the end of me.
+OK  s5-maafi#0           100%  script: Then it was said: "I hid these from the world, and today I forgive them."
+                         heard:  Then it was said, I hid these from the world, and today I forgive them.
+OK  s6-register#0        100%  script: Then he was handed the record of his good deeds.
+                         heard:  Then he was handed the record of his good deeds.
+OK  s7-hadith#0          100%  script: The Messenger of Allah ﷺ told this about the believer.
+                         heard:  The Messenger of Allah sallallahu alaihi wasallam told this about the believer.
+OK  s8-sawal#0            97%  script: And you… do you keep someone's secret safe?
+                         heard:  And you? Do you keep someone's secrets safe?
+OK  outro-youtube#0      100%  script: Send this to a friend who is ashamed of what they hide.
+                         heard:  Send this to a friend who is ashamed of what they hide.
+
+salawat: script 1x, heard 1x
+RESULT: OK, every clip says exactly its line
