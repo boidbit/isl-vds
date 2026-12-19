@@ -68,7 +68,7 @@ const CROWD_IDS = ["ameer", "nani", "buzurg-ganja", "ladka", "mazdoor", "dukaand
 const CROWD = Array.from({ length: 34 }, (_, i) => {
   const id = CROWD_IDS[i % CROWD_IDS.length];
   let x = (hash2(i, 1) - 0.5) * 22;
-  const z = 2.2 + hash2(i, 2) * 16;
+  const z = 3.8 + hash2(i, 2) * 15;
   if (Math.abs(x) < 1.6) x = (x < 0 ? -1 : 1) * (1.6 + hash2(i, 3) * 1.5);
   return { key: `c${i}`, p: person(id, 9320 + i, i % 3), at: [x, 0, z] as V3, seed: 30 + i };
 });
@@ -111,14 +111,14 @@ const at = (id: SId, u: number) => Math.round(Ln(id) + D(id) * u); // a point in
 const K = {
   BUILD0: 8,
   BUILD1: B("s1-pul") - 10,
-  DUA: at("s2-dua", 0.48), // "Allahumma sallim, sallim" (approx.; refined from word times)
+  DUA: Ln("s2-dua") + 130, // word times: "Allahumma" at 4.4 s
   RISE0: Ln("s3-kaante") + 4,
   RISE1: at("s3-kaante", 0.55),
   SNAP: at("s3-kaante", 0.7),
   PIL0: Ln("s4-amanat") + 10,
   PIL1: at("s4-amanat", 0.75),
-  SP: [Ln("s5-raftaar"), at("s5-raftaar", 0.24), at("s5-raftaar", 0.48), at("s5-raftaar", 0.7), B("s5-raftaar")],
-  OUT: [A("s8-anjaam"), at("s8-anjaam", 0.33), at("s8-anjaam", 0.64), B("s8-anjaam")],
+  SP: [Ln("s5-raftaar"), Ln("s5-raftaar") + 53, Ln("s5-raftaar") + 91, Ln("s5-raftaar") + 131, B("s5-raftaar")], // word times: koi … koi … koi … koi
+  OUT: [A("s8-anjaam"), Ln("s8-anjaam") + 58, Ln("s8-anjaam") + 128, B("s8-anjaam")], // "gir" at +159 = the drop
   END_CARD: Ln("s10-sawal") + 58,
 };
 
@@ -161,7 +161,7 @@ const planAt = (f: number): Plan => {
   // ---------------------------------------------------------------- s1: frame 0 = a man at the edge of the abyss; the bridge grows out from his feet
   if (f < A("s2-dua")) {
     const k = ck(f, 0, A("s2-dua"));
-    const s = moveShot(f, 0, A("s2-dua"), sh([0.95, 1.5, 2.9], [0.05, 0.6, -14], 50), sh([0.55, 2.9, 4.6], [0, -0.6, -46], 54));
+    const s = moveShot(f, 0, A("s2-dua"), sh([0.75, 1.72, 3.2], [0, 1.0, -8], 46), sh([0.5, 3.0, 5.2], [0, -1.2, -44], 54));
     const look = hero(f, [0, 0, 0.7], { lean: 6, headTilt: lerp(18, 8, k), armF: [8 + 4 * sn(f, 9), 10], armB: [-6, 10], brow: -0.8, mouth: "neutral", look: 0 });
     return { shot: drift(f, s, 0.012), focus: [0, 1.0, lerp(0.7, -20, k)], range: lerp(4, 40, k), actors: [look, ...crowdActors(f)], tone: fireTone, build: ik(f, K.BUILD0, K.BUILD1), crowd: true, hope: 0.4 * k };
   }
@@ -169,15 +169,15 @@ const planAt = (f: number): Plan => {
   if (f < A("s3-kaante")) {
     const k = ck(f, A("s2-dua"), A("s3-kaante"));
     const up = ik(f, A("s2-dua") + 10, A("s2-dua") + 70);
-    const s = moveShot(f, A("s2-dua"), A("s3-kaante"), sh([-5.5, 6.5, 24], [0, 2.5, -6], 50), sh([-2.4, 3.4, 13], [0, 6, -6], 54));
-    const h = hero(f, [0.7, 0, 1.6], { lean: -4, headTilt: lerp(10, -24, up), armF: [lerp(6, 26, up), 14], armB: [lerp(-4, 20, up), 14], brow: -0.6 });
+    const s = moveShot(f, A("s2-dua"), A("s3-kaante"), sh([-3.4, 2.5, 20], [0, 2.2, -4], 50), sh([-1.8, 2.0, 11.5], [0, 4.5, -4], 54));
+    const h = hero(f, [0.7, 0, 5.2], { lean: -4, headTilt: lerp(10, -24, up), armF: [lerp(6, 26, up), 14], armB: [lerp(-4, 20, up), 14], brow: -0.6 });
     return { shot: drift(f, s, 0.02), focus: [0, 1.5, lerp(10, 4, k)], range: 26, actors: [h, ...crowdActors(f, up)], tone: fireTone, crowd: true, shafts: up, hope: 0.5, bloom: 0.5 };
   }
   // ---------------------------------------------------------------- s3: hooks rise out of the depth along the edges; one swings at a walker's feet
   if (f < A("s4-amanat")) {
     const k = ck(f, A("s3-kaante"), A("s4-amanat"));
     const wz = lerp(-8, -12.5, k);
-    const s = moveShot(f, A("s3-kaante"), A("s4-amanat"), sh([2.6, 0.45, -3.5], [0, -0.8, -16], 48), sh([1.5, 0.5, wz + 3.2], [0, 0.4, wz - 0.4], 44));
+    const s = moveShot(f, A("s3-kaante"), A("s4-amanat"), sh([2.6, 0.45, -3.5], [0, -0.8, -16], 48), sh([1.9, 0.75, wz + 4.4], [0, 0.6, wz - 0.4], 44));
     const w = act("walker", WOUNDED, [0, 0, wz], f, walking(f, 4.2, { lean: 8, brow: -0.7 }));
     const snapK = Math.sin(Math.PI * ck(f, K.SNAP, K.SNAP + 26));
     return { shot: drift(f, s, 0.012), focus: [0, 0.4, wz], range: 8, actors: [w], tone: fireTone, rise: ck(f, K.RISE0, K.RISE1), snap: { z: wz - 0.6, side: 1, k: snapK }, hope: 0.3 };
@@ -193,33 +193,36 @@ const planAt = (f: number): Plan => {
   if (f < A("s6-amal")) {
     const [s0, s1, s2, s3, s4] = K.SP;
     const beat = f < s1 ? 0 : f < s2 ? 1 : f < s3 ? 2 : 3;
-    const b0 = [s0 - (Ln("s5-raftaar") - A("s5-raftaar")), s1, s2, s3][beat];
+    const b0 = [A("s5-raftaar"), s1, s2, s3][beat];
     const b1 = [s1, s2, s3, s4][beat];
     const u = ck(f, b0, b1);
-    const speed = [40, 26, 15, 9][beat]; // metres per second along the bridge
-    const z0 = -6 - beat * 4;
-    const z = z0 - Math.max(0, (f - b0 - 8) / 30) * speed;
+    const speed = [70, 0, 22, 11][beat]; // metres per second along the bridge (beat 1 = the bolt)
+    const zc = [-10, -14, -20, -26][beat]; // where the camera looks
+    const start = b0 + (beat === 0 ? 14 : 6);
+    const z = zc + 7 - Math.max(0, (f - start) / 30) * speed;
     const cams: [Shot, Shot][] = [
-      [sh([2.4, 1.1, -10], [0, 0.9, -12], 46), sh([2.2, 1.2, -11], [0, 0.9, -16], 46)],
-      [sh([-2.8, 2.2, -4], [0, 0.6, -26], 52), sh([-2.6, 2.4, -6], [0, 0.6, -30], 52)],
-      [sh([2.6, 0.6, -14], [0, 0.9, -20], 48), sh([2.4, 0.7, -18], [0, 0.9, -26], 48)],
-      [sh([-3.0, 1.0, -18], [0, 0.9, -22], 46), sh([-2.6, 1.1, -24], [0, 0.9, -30], 46)],
+      [sh([2.6, 1.2, zc + 1.5], [0, 0.95, zc - 1.5], 50), sh([2.4, 1.25, zc + 0.8], [0, 0.95, zc - 3], 50)],
+      [sh([-2.6, 2.4, zc + 9], [0, 0.6, zc - 14], 54), sh([-2.4, 2.6, zc + 7], [0, 0.6, zc - 18], 54)],
+      [sh([2.6, 0.7, zc + 2], [0, 0.95, zc - 2], 50), sh([2.3, 0.8, zc + 0.5], [0, 0.95, zc - 5], 50)],
+      [sh([-2.8, 1.0, zc + 2.5], [0, 0.95, zc - 1], 48), sh([-2.5, 1.1, zc - 0.5], [0, 0.95, zc - 5], 48)],
     ];
     const s = moveShot(f, b0, b1, cams[beat][0], cams[beat][1]);
     const who = [SAFE, HERO, WOUNDED, CRAWLER][beat];
-    const vis = f > b0 + 6 && z > -70;
-    const runner = act(`run${beat}`, who, [0, 0, z], f, walking(f, beat === 3 ? 1.6 : 2.2, { lean: 14 + beat * 2, armF: [30, 40], armB: [26, 40] }));
-    const trail = { from: [0, 0, z0] as V3, to: [0, 0, z] as V3, k: vis ? 1 - 0.6 * u : 0.4 * (1 - u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
+    const vis = beat !== 1 && f >= start && z > zc - 30;
+    const runner = act(`run${beat}`, who, [0, 0, z], f, walking(f, beat === 3 ? 1.5 : 1.9, { lean: 16, armF: [34, 44], armB: [30, 44] }), { view: "side" });
+    const tk = vis ? 1 : Math.max(0, 1 - (f - start) / 20) * (f >= start ? 1 : 0);
+    const trail = { from: [0, 0, zc + 9] as V3, to: [0, 0, Math.max(z, zc - 30)] as V3, k: beat === 1 ? 0 : tk * (1 - 0.5 * u), color: ["#fff4d0", "#d8ecff", "#ffe6b0", "#ffd28a"][beat] };
+    const blink = beat === 0 ? Math.max(0, 1 - Math.abs(f - start) / 4) : 0;
     return {
       shot: drift(f, s, 0.02),
-      focus: [0, 0.9, beat === 1 ? -20 : z],
+      focus: [0, 0.9, beat === 1 ? zc - 6 : Math.max(z, zc - 6)],
       range: 14,
-      actors: vis && beat !== 1 ? [runner] : [],
+      actors: vis && (beat !== 0 || f < start + 6) ? [runner] : [],
       tone: () => TONE.glow,
       rise: 1,
       hope: 0.45,
       bloom: 0.6,
-      extra: { trails: beat === 1 ? [] : [trail], bolt: beat === 1 ? { z0: -4, z1: -60, k: Math.max(0, 1 - Math.abs(u - 0.35) * 2.4) } : undefined, flash: beat === 1 ? Math.max(0, 1 - Math.abs(u - 0.3) * 6) : beat === 0 ? Math.max(0, 1 - Math.abs(f - b0 - 8) / 5) : 0 },
+      extra: { trails: [trail], bolt: beat === 1 ? { z0: zc + 6, z1: zc - 50, k: Math.max(0, 1 - Math.abs(u - 0.35) * 2.4) } : undefined, flash: beat === 1 ? 0.8 * Math.max(0, 1 - Math.abs(u - 0.3) * 6) : blink },
     };
   }
   // ---------------------------------------------------------------- s6: from above: many crossing, each with a light trail as long as his speed
@@ -242,8 +245,8 @@ const planAt = (f: number): Plan => {
   if (f < A("s8-anjaam")) {
     const k = ck(f, A("s7-ghisatta"), A("s8-anjaam"));
     const z = lerp(-30, -31.6, k);
-    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([2.8, 0.55, -27.5], [0, 0.35, -30.6], 44), sh([2.0, 0.5, -29.8], [0, 0.4, -31.8], 40));
-    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true });
+    const s = moveShot(f, A("s7-ghisatta"), A("s8-anjaam"), sh([3.6, 0.7, z + 0.9], [0, 0.45, z - 0.2], 44), sh([3.0, 0.6, z - 0.2], [0, 0.45, z - 0.9], 42));
+    const c = act("crawler", CRAWLER, [0, 0, z], f, crawlPose(f), { face: BACK, hero: true, view: "side" });
     return { shot: drift(f, s, 0.008), focus: [0, 0.4, z], range: 4, actors: [c], tone: fireTone, rise: 1, snap: { z: z - 1.4, side: 1, k: 0.5 + 0.5 * sn(f, 11) }, hope: 0.2 };
   }
   // ---------------------------------------------------------------- s8: three ends: safe into the light; scratched but through; a silhouette slips off (from behind)
@@ -312,7 +315,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
               { from: [12, 70, -8], to: [6, 0, 5], r: 6 },
             ]}
             color="#fff6e8"
-            opacity={0.09 * (p.shafts ?? 0)}
+            opacity={0.035 * (p.shafts ?? 0)}
           />
         )}
         {ex.bolt && <Bolt z0={ex.bolt.z0} z1={ex.bolt.z1} k={ex.bolt.k} seed={3} />}
