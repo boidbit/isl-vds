@@ -484,6 +484,42 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "das-ghulam-ek-kalima",
+   "date": "2026-12-19",
+   "picks": [
+    {
+     "id": "mazdoor",
+     "palette": 2,
+     "seed": 9401,
+     "role": "lead"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 0,
+     "seed": 9402,
+     "role": "side"
+    },
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 9403,
+     "role": "side"
+    },
+    {
+     "id": "ameer",
+     "palette": 2,
+     "seed": 9404,
+     "role": "side"
+    },
+    {
+     "id": "pardesi",
+     "palette": 0,
+     "seed": 9405,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
