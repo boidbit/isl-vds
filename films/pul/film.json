@@ -33,11 +33,8 @@
     "sfx-fire-crackle",
     "sfx-rumble",
     "sfx-thunder",
-    "sfx-wind",
     "sfx-hooves",
-    "sfx-scrape",
     "sfx-chain-jingle",
-    "sfx-shimmer",
     "sfx-crowd-murmur",
     "sfx-crowd-gasps",
     "sfx-heartbeat-slow",
@@ -45,7 +42,9 @@
     "sfx-footsteps-stone",
     "sfx-door",
     "sfx-coins",
-    "sfx-chime"
+    "sfx-chime",
+    "sfx-storm-wind",
+    "sfx-magic-shimmer"
   ],
   "captionColor": "#ffd25a",
   "languages": [
