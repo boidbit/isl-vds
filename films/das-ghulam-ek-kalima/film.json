@@ -41,7 +41,10 @@
     "sfx-pigeon",
     "sfx-birds",
     "sfx-crickets",
-    "sfx-chime"
+    "sfx-chime",
+    "sfx-keys",
+    "sfx-wood-knock",
+    "sfx-heartbeat-slow"
   ],
   "captionColor": "#ffd25a",
   "languages": [
@@ -256,5 +259,46 @@
         ]
       }
     }
+  },
+  "cover": {
+    "top": {
+      "at": 126,
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "y": 610
+    },
+    "bottom": {
+      "at": 835,
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "label": {
+      "ur": "AMEER NE SONA DIYA…",
+      "en": "RICH MAN PAID GOLD…"
+    },
+    "lines": {
+      "ur": [
+        "KHAALI JEB SE",
+        "10 GHULAM AZAAD?!"
+      ],
+      "en": [
+        "EMPTY POCKET,",
+        "10 SLAVES FREED?!"
+      ]
+    },
+    "ribbon": {
+      "ur": "Sahih Bukhari 6403",
+      "en": "Sahih Bukhari 6403"
+    },
+    "colors": [
+      "#ffd83a",
+      "#ffd83a"
+    ]
   }
 }

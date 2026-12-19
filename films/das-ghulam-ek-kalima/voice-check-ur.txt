@@ -15,11 +15,7 @@ OK  s4-inaam#1            96%  script: और शाम तक शैतान �
                          heard:  और शाम तक शेतां से हिफाजत।
 OK  s5-sawal#0            96%  script: और आप… आज ये सौ बार कहेंगे?
                          heard:  और आप, आज यह सो बार कहेंगे?
-BAD outro-youtube#0        0%  script: Ye khazana apno ke saath baanto.
-                         heard:  
-                         !! does not match the script (0%)
 
 salawat: script 1x, heard 1x
-RESULT: 2 problem(s):
+RESULT: 1 problem(s):
   s3-kalima#1: missing at start: 'नबसल'
-  outro-youtube#0: does not match the script (0%)

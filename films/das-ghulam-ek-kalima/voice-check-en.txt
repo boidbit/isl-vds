@@ -14,11 +14,6 @@ OK  s4-inaam#1           100%  script: And protection from Satan until evening.
                          heard:  and protection from Satan until evening.
 OK  s5-sawal#0           100%  script: And you… will you say it a hundred times today?
                          heard:  And you? Will you say it a hundred times today?
-BAD outro-youtube#0        0%  script: Share this treasure with your own.
-                         heard:  
-                         !! does not match the script (0%)
 
-salawat: script 0x, heard 1x
-RESULT: 2 problem(s):
-  outro-youtube#0: does not match the script (0%)
-  salawat said 1x in the clips, script has it 0x (split over two clips or repeated?)
+salawat: script 1x, heard 1x
+RESULT: OK, every clip says exactly its line

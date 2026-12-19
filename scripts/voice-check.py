@@ -37,7 +37,7 @@ def script_text(l):
 
 
 lines = [(f"{sc['id']}#{i}", script_text(l)) for sc in film["scenes"] for i, l in enumerate(sc["lines"]) if not l.get("tilawat")]
-lines += [(f"outro-{p}#0", script_text(film["endings"][p])) for p in ("youtube", "instagram", "facebook") if film.get("endings", {}).get(p)]
+lines += [(f"outro-{p}#0", script_text(film["endings"][p])) for p in ("youtube", "instagram", "facebook") if film.get("endings", {}).get(p) and not film["endings"][p].get("noVoice")]  # a text-only ending has no clip
 
 
 def tail_sound(file, last_word_at):
@@ -83,7 +83,7 @@ for key, text in lines:
         continue
     want = norm(text)
     got = norm(" ".join(w for w, _ in words))
-    sal_script += text.count("ﷺ") + text.lower().count("wasallam") + text.count("वसल्लम")
+    sal_script += text.count("ﷺ") + text.lower().count("wasallam") + text.count("वसल्लम") + (text.lower().count("peace be upon him") if lang == "en" else 0)
     sal_heard += sum(1 for w, _ in words if norm(w).endswith(norm("sallam" if lang == "en" else "सल्लम")) or "ﷺ" in w)
     if lang == "en":  # Whisper often writes the spoken salawat as its meaning
         sal_heard += " ".join(w.lower().strip(",.") for w, _ in words).count("peace be upon him")
