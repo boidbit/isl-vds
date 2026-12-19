@@ -6,51 +6,51 @@ export const R = {
  ],
  "s2-dua": [
   161,
-  416
+  448
  ],
  "s3-kaante": [
-  416,
-  625
+  448,
+  623
  ],
  "s4-amanat": [
-  625,
-  767
+  623,
+  765
  ],
  "s5-raftaar": [
-  767,
-  973
+  765,
+  971
  ],
  "s6-amal": [
-  973,
-  1120
+  971,
+  1118
  ],
  "s7-ghisatta": [
-  1120,
-  1278
+  1118,
+  1276
  ],
  "s8-anjaam": [
-  1278,
-  1477
+  1276,
+  1474
  ],
  "s9-aaj": [
-  1477,
-  1588
+  1474,
+  1586
  ],
  "s10-sawal": [
-  1588,
-  1691
+  1586,
+  1689
  ]
 } as const;
 export const L: Record<string, number> = {
  "s1-pul#0": 9,
  "s2-dua#0": 170,
- "s3-kaante#0": 425,
- "s4-amanat#0": 634,
- "s5-raftaar#0": 776,
- "s6-amal#0": 982,
- "s7-ghisatta#0": 1129,
- "s8-anjaam#0": 1287,
- "s9-aaj#0": 1486,
- "s10-sawal#0": 1597
+ "s3-kaante#0": 457,
+ "s4-amanat#0": 632,
+ "s5-raftaar#0": 774,
+ "s6-amal#0": 980,
+ "s7-ghisatta#0": 1127,
+ "s8-anjaam#0": 1285,
+ "s9-aaj#0": 1483,
+ "s10-sawal#0": 1595
 };
-export const TOTAL = 1691;
+export const TOTAL = 1689;
