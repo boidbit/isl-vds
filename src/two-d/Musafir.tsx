@@ -98,6 +98,7 @@ export type Look = typeof C & {
   blind?: number; // 0..1 clouded eyes, no pupils
   hair?: number; // 0..1 hair on a bare head (headwear "none"): 0 = bald with a shine, 1 = full hair
   crown?: string; // gold crown colour worn on top of the turban/cap (a king)
+  mend?: number; // 0..1 worn, patched clothes (a poor man, owner 2026-12-19 "fatehaal"): sewn-on patches + a frayed tear (front close-up)
 };
 
 const C = {

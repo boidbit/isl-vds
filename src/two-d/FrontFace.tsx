@@ -1169,6 +1169,19 @@ export const MusafirFront: React.FC<{
               fill={C.sash}
               {...st}
             />
+            {(C.mend ?? 0) > 0.01 && (
+              <g opacity={Math.min(1, C.mend ?? 0)}>
+                {/* sewn-on patches of older, paler cloth with crooked stitches, and a frayed tear at the shoulder */}
+                <path d="M -204 16 L -116 2 L -106 98 L -196 110 Z" fill="#b9a684" {...st} strokeWidth={3} />
+                <path d="M -192 28 L -124 16 L -116 88 L -186 98 Z" fill="none" stroke="#3a2a1a" strokeWidth={3.5} strokeDasharray="8 7" opacity={0.75} />
+                <path d="M -170 40 L -134 70 M -176 76 L -150 52" stroke="#8e7c5e" strokeWidth={4} opacity={0.5} />
+                <path d="M 92 150 L 170 138 L 180 210 L 100 220 Z" fill="#8f9a86" {...st} strokeWidth={3} />
+                <path d="M 102 160 L 162 150 L 170 200 L 108 208 Z" fill="none" stroke="#2a2a1e" strokeWidth={3.5} strokeDasharray="7 7" opacity={0.75} />
+                <path d="M 120 -168 L 146 -140 L 132 -122 L 160 -98 L 150 -84" fill="none" stroke="#24180e" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 146 -140 l 14 -6 M 132 -122 l -15 3 M 160 -98 l 13 4 M 138 -132 l -6 -12" stroke="#4a3a28" strokeWidth={3} strokeLinecap="round" />
+                <path d="M -246 300 Q -200 330 -150 300 Q -100 336 -40 304" fill="none" stroke="#3a2a1a" strokeWidth={4} opacity={0.35} />
+              </g>
+            )}
             {C.vest && (
               <>
                 <path
