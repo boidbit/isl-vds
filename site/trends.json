@@ -1,152 +1,174 @@
 {
- "checked": "2026-12-19",
- "note": "Trend tags for BOTH channels (en = English, ur = Urdu/Hindi). Used twice: scripts/hashtags.mjs bakes the ones active on build day into film.json (every new film, owner 2026-12-16), and the videos page adds anything newer at copy time (it skips tags the film already has; Instagram stays at its 5-tag cap). Only multi-week tags: no Friday-type one-day tags. 'hot' = hand-picked by Claude per film (web search first; if the search finds no real trend, own judgement, marked source:judgement) with an 'expires' date. 'seasonal' = windows with expected dates (Ramadan 2027 ~7-8 Feb, Eid al-Fitr ~9-10 Mar, Eid al-Adha ~16-17 May; moon sighting moves them by a day), started early because Ramadan / Hajj content is searched before the date. Event tags for ONE event (Isra Mi'raj, Ashura, Mawlid) go in only when the story is about it. Add the next year's windows by April 2027.",
- "hot": [
-  {
-   "tag": "#Rajab",
-   "lang": [
-    "en",
-    "ur"
-   ],
-   "why": "Rajab 1448 is running (27 Rajab = Isra Mi'raj ~5-6 Jan 2027 per IslamicFinder / timeanddate, so Rajab ~11 Dec - 9 Jan). Search found no tool that ranks tags by momentum, so this is judgement: a sacred month Muslims search for, weeks long.",
-   "source": "judgement",
-   "added": "2026-12-16",
-   "expires": "2027-01-09",
-   "label": "Rajab"
-  },
-  {
-   "tag": "#Jannah",
-   "lang": [
-    "en"
-   ],
-   "why": "Searches for Paradise stay steady for weeks and the story is about a man of Paradise; no tool ranks momentum, so judgement.",
-   "source": "judgement",
-   "added": "2026-12-17",
-   "expires": "2027-01-28",
-   "label": "Jannah"
-  },
-  {
-   "tag": "#Jannat",
-   "lang": [
-    "ur"
-   ],
-   "why": "Urdu/Hindi spelling for the same story; steady weeks-long search, judgement (no momentum data from the search).",
-   "source": "judgement",
-   "added": "2026-12-17",
-   "expires": "2027-01-28",
-   "label": "Jannat"
-  },
-  {
-   "tag": "#DuaForProtection",
-   "lang": [
-    "en"
-   ],
-   "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement.",
-   "source": "judgement",
-   "added": "2026-12-17",
-   "expires": "2027-01-28",
-   "label": "Dua for protection"
-  },
-  {
-   "tag": "#NazarKiDua",
-   "lang": [
-    "ur"
-   ],
-   "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement.",
-   "source": "judgement",
-   "added": "2026-12-17",
-   "expires": "2027-01-28",
-   "label": "Nazar ki dua"
-  },
-  {
-   "tag": "#Akhirah",
-   "lang": [
-    "en"
-   ],
-   "why": "Akhirah / Day of Judgement reminders are a steady weeks-long search topic for English-speaking Muslim viewers (Akhirah tags appear on current Hadith shorts; the 2026-12-18 search found no tool that ranks tag momentum), and this story is about the five questions on that Day; so judgement.",
-   "source": "judgement",
-   "url": "https://www.dailymotion.com/video/xastigy",
-   "added": "2026-12-18",
-   "expires": "2027-01-29",
-   "label": "Akhirah"
-  },
-  {
-   "tag": "#Qiyamat",
-   "lang": [
-    "ur"
-   ],
-   "why": "Qiyamat ke yaad-dihani wali videos Urdu/Hindi viewers mein hamesha dhoondhi jaati hain, aur Rajab ke mahine mein akhirat ki taiyari ka mauzoo aam hai; search ne koi momentum list nahi di, isliye judgement.",
-   "source": "judgement",
-   "added": "2026-12-18",
-   "expires": "2027-01-29",
-   "label": "Qiyamat"
-  },
-  {
-   "tag": "#Tawbah",
-   "lang": [
-    "en"
-   ],
-   "why": "Repentance / forgiveness is searched all year and this film is about hidden sins being forgiven; search (2026-12-19) found only undated tag lists, no momentum data, so judgement.",
-   "source": "judgement",
-   "added": "2026-12-19",
-   "expires": "2027-01-28",
-   "label": "Tawbah"
-  },
-  {
-   "tag": "#Tauba",
-   "lang": [
-    "ur"
-   ],
-   "why": "Urdu/Hindi spelling for the same story; steady weeks-long search, judgement (search found no momentum data).",
-   "source": "judgement",
-   "added": "2026-12-19",
-   "expires": "2027-01-28",
-   "label": "Tauba"
-  }
- ],
- "seasonal": [
-  {
-   "label": "Ramadan 2027",
-   "from": "2027-01-25",
-   "to": "2027-03-09",
-   "en": [
-    "#Ramadan2027",
-    "#RamadanKareem",
-    "#Ramadan"
-   ],
-   "ur": [
-    "#Ramzan2027",
-    "#RamzanMubarak",
-    "#Ramzan"
-   ]
-  },
-  {
-   "label": "Eid al-Fitr 2027",
-   "from": "2027-03-08",
-   "to": "2027-03-21",
-   "en": [
-    "#EidMubarak",
-    "#EidAlFitr"
-   ],
-   "ur": [
-    "#EidMubarak",
-    "#EidUlFitr"
-   ]
-  },
-  {
-   "label": "Hajj / Eid al-Adha 2027",
-   "from": "2027-05-06",
-   "to": "2027-05-24",
-   "en": [
-    "#Hajj2027",
-    "#EidAlAdha",
-    "#DhulHijjah"
-   ],
-   "ur": [
-    "#Hajj2027",
-    "#EidUlAdha",
-    "#BakraEid"
-   ]
-  }
- ]
+  "checked": "2026-12-19",
+  "note": "Trend tags for BOTH channels (en = English, ur = Urdu/Hindi). Used twice: scripts/hashtags.mjs bakes the ones active on build day into film.json (every new film, owner 2026-12-16), and the videos page adds anything newer at copy time (it skips tags the film already has; Instagram stays at its 5-tag cap). Only multi-week tags: no Friday-type one-day tags. 'hot' = hand-picked by Claude per film (web search first; if the search finds no real trend, own judgement, marked source:judgement) with an 'expires' date. 'seasonal' = windows with expected dates (Ramadan 2027 ~7-8 Feb, Eid al-Fitr ~9-10 Mar, Eid al-Adha ~16-17 May; moon sighting moves them by a day), started early because Ramadan / Hajj content is searched before the date. Event tags for ONE event (Isra Mi'raj, Ashura, Mawlid) go in only when the story is about it. Add the next year's windows by April 2027.",
+  "hot": [
+    {
+      "tag": "#Rajab",
+      "lang": [
+        "en",
+        "ur"
+      ],
+      "why": "Rajab 1448 is running (27 Rajab = Isra Mi'raj ~5-6 Jan 2027 per IslamicFinder / timeanddate, so Rajab ~11 Dec - 9 Jan). Search found no tool that ranks tags by momentum, so this is judgement: a sacred month Muslims search for, weeks long.",
+      "source": "judgement",
+      "added": "2026-12-16",
+      "expires": "2027-01-09",
+      "label": "Rajab"
+    },
+    {
+      "tag": "#Jannah",
+      "lang": [
+        "en"
+      ],
+      "why": "Searches for Paradise stay steady for weeks and the story is about a man of Paradise; no tool ranks momentum, so judgement.",
+      "source": "judgement",
+      "added": "2026-12-17",
+      "expires": "2027-01-28",
+      "label": "Jannah"
+    },
+    {
+      "tag": "#Jannat",
+      "lang": [
+        "ur"
+      ],
+      "why": "Urdu/Hindi spelling for the same story; steady weeks-long search, judgement (no momentum data from the search).",
+      "source": "judgement",
+      "added": "2026-12-17",
+      "expires": "2027-01-28",
+      "label": "Jannat"
+    },
+    {
+      "tag": "#DuaForProtection",
+      "lang": [
+        "en"
+      ],
+      "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement.",
+      "source": "judgement",
+      "added": "2026-12-17",
+      "expires": "2027-01-28",
+      "label": "Dua for protection"
+    },
+    {
+      "tag": "#NazarKiDua",
+      "lang": [
+        "ur"
+      ],
+      "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement.",
+      "source": "judgement",
+      "added": "2026-12-17",
+      "expires": "2027-01-28",
+      "label": "Nazar ki dua"
+    },
+    {
+      "tag": "#Akhirah",
+      "lang": [
+        "en"
+      ],
+      "why": "Akhirah / Day of Judgement reminders are a steady weeks-long search topic for English-speaking Muslim viewers (Akhirah tags appear on current Hadith shorts; the 2026-12-18 search found no tool that ranks tag momentum), and this story is about the five questions on that Day; so judgement.",
+      "source": "judgement",
+      "url": "https://www.dailymotion.com/video/xastigy",
+      "added": "2026-12-18",
+      "expires": "2027-01-29",
+      "label": "Akhirah"
+    },
+    {
+      "tag": "#Qiyamat",
+      "lang": [
+        "ur"
+      ],
+      "why": "Qiyamat ke yaad-dihani wali videos Urdu/Hindi viewers mein hamesha dhoondhi jaati hain, aur Rajab ke mahine mein akhirat ki taiyari ka mauzoo aam hai; search ne koi momentum list nahi di, isliye judgement.",
+      "source": "judgement",
+      "added": "2026-12-18",
+      "expires": "2027-01-29",
+      "label": "Qiyamat"
+    },
+    {
+      "tag": "#Tawbah",
+      "lang": [
+        "en"
+      ],
+      "why": "Repentance / forgiveness is searched all year and this film is about hidden sins being forgiven; search (2026-12-19) found only undated tag lists, no momentum data, so judgement.",
+      "source": "judgement",
+      "added": "2026-12-19",
+      "expires": "2027-01-28",
+      "label": "Tawbah"
+    },
+    {
+      "tag": "#Tauba",
+      "lang": [
+        "ur"
+      ],
+      "why": "Urdu/Hindi spelling for the same story; steady weeks-long search, judgement (search found no momentum data).",
+      "source": "judgement",
+      "added": "2026-12-19",
+      "expires": "2027-01-28",
+      "label": "Tauba"
+    },
+    {
+      "tag": "#Dhikr",
+      "lang": [
+        "en"
+      ],
+      "why": "Dhikr / remembrance reminders are searched all year; this film is a dhikr reward story. Search (2026-12-19) found only undated volume lists (best-hashtags.com, flick.social), no momentum data: judgement.",
+      "source": "judgement",
+      "added": "2026-12-19",
+      "expires": "2027-01-28",
+      "label": "Dhikr"
+    },
+    {
+      "tag": "#Zikr",
+      "lang": [
+        "ur"
+      ],
+      "why": "Urdu/Hindi spelling for the same theme; steady weeks-long search, judgement (search found no dated trend data).",
+      "source": "judgement",
+      "added": "2026-12-19",
+      "expires": "2027-01-28",
+      "label": "Zikr"
+    }
+  ],
+  "seasonal": [
+    {
+      "label": "Ramadan 2027",
+      "from": "2027-01-25",
+      "to": "2027-03-09",
+      "en": [
+        "#Ramadan2027",
+        "#RamadanKareem",
+        "#Ramadan"
+      ],
+      "ur": [
+        "#Ramzan2027",
+        "#RamzanMubarak",
+        "#Ramzan"
+      ]
+    },
+    {
+      "label": "Eid al-Fitr 2027",
+      "from": "2027-03-08",
+      "to": "2027-03-21",
+      "en": [
+        "#EidMubarak",
+        "#EidAlFitr"
+      ],
+      "ur": [
+        "#EidMubarak",
+        "#EidUlFitr"
+      ]
+    },
+    {
+      "label": "Hajj / Eid al-Adha 2027",
+      "from": "2027-05-06",
+      "to": "2027-05-24",
+      "en": [
+        "#Hajj2027",
+        "#EidAlAdha",
+        "#DhulHijjah"
+      ],
+      "ur": [
+        "#Hajj2027",
+        "#EidUlAdha",
+        "#BakraEid"
+      ]
+    }
+  ]
 }

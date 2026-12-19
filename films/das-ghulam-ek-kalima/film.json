@@ -1,0 +1,260 @@
+{
+  "id": "das-ghulam-ek-kalima",
+  "title": "Das Ghulam, Ek Kalima",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 6403 (https://sunnah.com/bukhari:6403)"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani dastango, warm and intimate: natural, steady, a touch brisk, never slow; low and a little heavy at the start on the empty pocket, a spark of mystery on 'Kaise?', a hushed reveal on 'sau baar', reverent and clear on the Arabic kalima (unhurried, every word distinct, correct Arabic pronunciation), warm wonder on the rewards, calm and safe on the evening, the last question soft and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, warm and intimate: natural, steady, a touch brisk, never slow; low and a little heavy at the start on the empty pocket, a spark of mystery on 'How?', a hushed reveal on 'a hundred times', reverent and clear on the Arabic phrase (unhurried, every word distinct, correct Arabic pronunciation), warm wonder on the rewards, calm and safe on the evening, the last question soft and personal. Read exactly the given words, nothing added or left out. STRICT: never describe anyone's face or action; speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-crowd-murmur",
+    "sfx-coins",
+    "sfx-chain-jingle",
+    "sfx-padlock",
+    "sfx-sand-thud",
+    "sfx-crowd-gasps",
+    "sfx-step-sand",
+    "sfx-breeze",
+    "sfx-cloth",
+    "sfx-magic-shimmer",
+    "sfx-pigeon",
+    "sfx-birds",
+    "sfx-crickets",
+    "sfx-chime"
+  ],
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-bazaar",
+      "place": {
+        "ur": "Purana Arab bazaar",
+        "en": "An old Arabian market"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ameer ne sona diya, das ghulam azad hue… aur is mazdoor ki jeb khaali thi.",
+          "voiceText": "अमीर ने सोना दिया, दस ग़ुलाम आज़ाद हुए… और इस मज़दूर की जेब ख़ाली थी।",
+          "en": {
+            "text": "The rich man paid gold, ten slaves walked free… and this labourer's pocket was empty."
+          },
+          "style": "low and close, a little heavy; a breath on the pause"
+        }
+      ]
+    },
+    {
+      "id": "s2-kaise",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir bhi… shaam tak iska sawaab bhi das ghulamon jitna tha. Kaise?",
+          "voiceText": "फिर भी… शाम तक इसका सवाब भी दस ग़ुलामों जितना था। कैसे?",
+          "en": {
+            "text": "Yet by evening, his reward was the same as ten slaves. How?"
+          },
+          "style": "a sudden spark of mystery; 'Kaise?' short and curious"
+        }
+      ]
+    },
+    {
+      "id": "s3-kalima",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Na sona, na mehnat. Usne bas ek kalima padha… sau baar.",
+          "voiceText": "न सोना, न मेहनत। उसने बस एक कलिमा पढ़ा… सौ बार।",
+          "en": {
+            "text": "No gold, no labour. He just said one phrase… a hundred times."
+          },
+          "style": "a hushed reveal, slow on 'sau baar'"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nabi ﷺ ne farmaya: jo sau baar kahe…",
+          "voiceText": "नबी सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: जो सौ बार कहे…",
+          "en": {
+            "text": "The Prophet ﷺ said: whoever says, a hundred times…",
+            "voiceText": "The Prophet, peace be upon him, said: whoever says, a hundred times…"
+          },
+          "style": "warm and lifting, the promise of a treasure"
+        },
+        {
+          "speaker": "narrator",
+          "text": "La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer.",
+          "voiceText": "ला इलाहा इल्लल्लाहु वहदहू ला शरीका लहू, लहुल मुल्कु व लहुल हम्दु, व हुवा अला कुल्लि शैइन क़दीर।",
+          "en": {
+            "text": "La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer.",
+            "voiceText": "La ilaha illallahu wahdahu la shareeka lahu, lahul mulku wa lahul hamdu, wa huwa ala kulli shay-in qadeer."
+          },
+          "style": "reverent, unhurried and clear, every Arabic word distinct"
+        }
+      ]
+    },
+    {
+      "id": "s4-inaam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "…use das ghulam azad karne ka sawaab, sau nekiyan, sau gunah maaf.",
+          "voiceText": "…उसे दस ग़ुलाम आज़ाद करने का सवाब, सौ नेकियाँ, सौ गुनाह माफ़।",
+          "en": {
+            "text": "…gets the reward of freeing ten slaves, a hundred good deeds, a hundred sins erased."
+          },
+          "style": "warm wonder, counting the gifts one by one"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Aur shaam tak Shaitan se hifazat.",
+          "voiceText": "और शाम तक शैतान से हिफ़ाज़त।",
+          "en": {
+            "text": "And protection from Satan until evening."
+          },
+          "style": "calm and safe, a little lower"
+        }
+      ]
+    },
+    {
+      "id": "s5-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… aaj ye sau baar kahenge?",
+          "voiceText": "और आप… आज ये सौ बार कहेंगे?",
+          "en": {
+            "text": "And you… will you say it a hundred times today?"
+          },
+          "style": "soft, slow and personal"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Ye khazana apno ke saath baanto.",
+      "en": {
+        "text": "Share this treasure with your own."
+      },
+      "noVoice": true
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Jeb khaali… phir bhi das ghulam azad karne ka sawaab? 🤲",
+      "alts": [
+        "Ameer ne sona diya, mazdoor ne kya diya? 🤲",
+        "Na sona, na mehnat… phir bhi ameer ke barabar? 🤲"
+      ],
+      "description": "Ameer ne sona diya, das ghulam azad hue… aur ek mazdoor ki jeb khaali thi. Phir bhi shaam tak uska sawaab das ghulamon jitna tha. Kaise? 🤲\n\n💬 Aur aap… aaj ye sau baar kahenge?\n\n📖 Reference: Sahih Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: jo shakhs sau baar ye kalima kahe, use das ghulam azad karne ka sawaab milta hai, sau nekiyan likhi jaati hain, sau gunah mitaaye jaate hain, aur wo us din shaam tak Shaitan se hifazat mein rehta hai; aur koi usse behtar amal nahi la sakta, siwaye uske jo isse zyada kahe.\nKalima: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi; usi ki baadshahi, usi ki tareef, aur wo har cheez par qaadir hai).\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Tasbeeh",
+        "#SahihBukhari",
+        "#LifeLessons",
+        "#Rajab",
+        "#Jannat",
+        "#Islam",
+        "#Sawaab",
+        "#Ummah",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "Empty pocket… yet the reward of freeing ten slaves? 🤲",
+      "alts": [
+        "The rich man paid gold. What did the labourer give? 🤲",
+        "No gold, no labour… equal to the rich? 🤲"
+      ],
+      "description": "A rich man paid gold and freed ten slaves… a labourer's pocket was empty. Yet by evening his reward was the same. How? An Islamic story from the Hadith. 🤲\n\n💬 And you… will you say it a hundred times today?\n\n📖 Reference: Sahih al-Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: whoever says this phrase a hundred times gets the reward of freeing ten slaves, a hundred good deeds are written for him, a hundred sins are wiped away, and it is a shield for him from Satan that day until evening; and no one brings a better deed except someone who did more.\nThe phrase: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (None has the right to be worshipped but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things).\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.\n\n🔔 Subscribe for more stories like this.",
+      "hashtags": [
+        "#Reminder",
+        "#SahihBukhari",
+        "#Inspiration",
+        "#Rajab",
+        "#Jannah",
+        "#Islam",
+        "#Ummah",
+        "#StoryTime",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Jeb khaali… phir bhi das ghulamon ka sawaab? 🤲",
+        "description": "Ameer ne sona diya, das ghulam azad hue… aur ek mazdoor ki jeb khaali thi. Phir bhi shaam tak uska sawaab das ghulamon jitna tha. Kaise? 🤲\n\n📩 Ye khazana apno ke saath baanto.\n\n📖 Reference: Sahih Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: jo shakhs sau baar ye kalima kahe, use das ghulam azad karne ka sawaab milta hai, sau nekiyan likhi jaati hain, sau gunah mitaaye jaate hain, aur wo us din shaam tak Shaitan se hifazat mein rehta hai; aur koi usse behtar amal nahi la sakta, siwaye uske jo isse zyada kahe.\nKalima: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi; usi ki baadshahi, usi ki tareef, aur wo har cheez par qaadir hai).\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.",
+        "hashtags": [
+          "#Tasbeeh",
+          "#SahihBukhari",
+          "#Islam",
+          "#MoralStory",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "Empty pocket… the reward of ten freed slaves? 🤲",
+        "description": "A rich man paid gold and freed ten slaves… a labourer's pocket was empty. Yet by evening his reward was the same. How? An Islamic story from the Hadith. 🤲\n\n📩 Share this treasure with your own.\n\n📖 Reference: Sahih al-Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: whoever says this phrase a hundred times gets the reward of freeing ten slaves, a hundred good deeds are written for him, a hundred sins are wiped away, and it is a shield for him from Satan that day until evening; and no one brings a better deed except someone who did more.\nThe phrase: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (None has the right to be worshipped but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things).\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.",
+        "hashtags": [
+          "#Reminder",
+          "#SahihBukhari",
+          "#Islam",
+          "#StoryTime",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Mazdoor ki khaali jeb… phir bhi ameer ke barabar sawaab? 🤲",
+        "description": "Ameer ne sona diya, das ghulam azad hue… aur ek mazdoor ki jeb khaali thi. Phir bhi shaam tak uska sawaab das ghulamon jitna tha. Kaise? 🤲\n\n💬 Aur aap… aaj ye sau baar kahenge? Comment mein batayein.\n\n📖 Reference: Sahih Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: jo shakhs sau baar ye kalima kahe, use das ghulam azad karne ka sawaab milta hai, sau nekiyan likhi jaati hain, sau gunah mitaaye jaate hain, aur wo us din shaam tak Shaitan se hifazat mein rehta hai; aur koi usse behtar amal nahi la sakta, siwaye uske jo isse zyada kahe.\nKalima: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi; usi ki baadshahi, usi ki tareef, aur wo har cheez par qaadir hai).\n🎨 Bazaar, chehre aur manzar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.",
+        "hashtags": [
+          "#Tasbeeh",
+          "#SahihBukhari",
+          "#Ummah",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A labourer's empty pocket… yet a rich man's reward? 🤲",
+        "description": "A rich man paid gold and freed ten slaves… a labourer's pocket was empty. Yet by evening his reward was the same. How? An Islamic story from the Hadith. 🤲\n\n💬 And you… will you say it a hundred times today? Tell us in the comments.\n\n📖 Reference: Sahih al-Bukhari 6403 https://sunnah.com/bukhari:6403\nHadith: whoever says this phrase a hundred times gets the reward of freeing ten slaves, a hundred good deeds are written for him, a hundred sins are wiped away, and it is a shield for him from Satan that day until evening; and no one brings a better deed except someone who did more.\nThe phrase: La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu, wa huwa 'ala kulli shai'in qadeer (None has the right to be worshipped but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things).\n🎨 The market, faces and places are imagined; the Hadith part is as narrated.",
+        "hashtags": [
+          "#Reminder",
+          "#SahihBukhari",
+          "#Ummah",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
