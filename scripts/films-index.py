@@ -158,7 +158,8 @@ def releases() -> dict[str, dict]:
 def build(fetch: bool, only_main: bool = False) -> dict:
     if fetch:
         spec = f"+refs/heads/{MAIN}:refs/remotes/origin/{MAIN}" if only_main else "+refs/heads/*:refs/remotes/origin/*"
-        r = subprocess.run(["git", "-C", str(ROOT), "fetch", "--quiet", "--depth", "1", "origin", spec],
+        depth = [] if only_main else ["--depth", "1"]  # a depth-1 fetch of main cuts its history: merges with main then fail
+        r = subprocess.run(["git", "-C", str(ROOT), "fetch", "--quiet", *depth, "origin", spec],
                            capture_output=True, text=True)
         if r.returncode != 0:
             print(f"warning: fetch failed: {r.stderr.strip()}", file=sys.stderr)
