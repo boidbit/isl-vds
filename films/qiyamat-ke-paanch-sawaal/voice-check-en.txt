@@ -1,7 +1,9 @@
-OK  s1-atke#0            100%  script: My feet… why won't they move?
-                         heard:  My feet, why won't they move?
-OK  s1-atke#1            100%  script: Judgement Day. A young man's feet are stuck.
-                         heard:  Judgement Day. A young man's feet are stuck.
+BAD s1-atke#0             80%  script: My feet… why won't they move?
+                         heard:  My feet, why won't they move? Judgment.
+                         !! extra at end: 'jdgmnt'
+BAD s1-atke#1             92%  script: Judgement Day. A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
+                         heard:  A young man's feet are stuck. Until he answers five questions, he cannot take a single step.
+                         !! missing at start: 'jdgmntd'
 OK  s2-umr-jawani#0      100%  script: First: where did you spend your life?
                          heard:  First, where did you spend your life?
 OK  s2-umr-jawani#1      100%  script: Second: what did you do with your youth?
@@ -12,16 +14,18 @@ OK  s4-ilm#0             100%  script: Fifth: what did you do with what you knew
                          heard:  Fifth, what did you do with what you knew?
 OK  s5-lafz#0            100%  script: He searched for answers… every question brought back one word.
                          heard:  He searched for answers. Every question brought back one word.
-OK  s5-lafz#1             88%  script: Tomorrow… I'd start tomorrow.
-                         heard:  Tomorrow. Let's start tomorrow.
-OK  s6-hadith#0          100%  script: The Prophet ﷺ said: a person's feet won't move until five questions are asked.
-                         heard:  The Prophet, sallallahu alayhi wa sallam, said, a person's feet won't move until five questions are asked.
+OK  s5-lafz#1            100%  script: Tomorrow… I'd start tomorrow.
+                         heard:  tomorrow. I'd start tomorrow.
+OK  s6-hadith#0           82%  script: The Prophet ﷺ said: a person's feet won't move until five questions are asked.
+                         heard:  The Prophet, peace be upon him, said, a person's feet won't move until five questions are asked.
 OK  s7-aaj#0             100%  script: But your feet are still walking… do today what you put off for tomorrow.
                          heard:  but your feet are still walking. Do today what you put off for tomorrow.
 OK  s8-sawal#0           100%  script: And you… which one is it?
-                         heard:  And you? Which one is it?
+                         heard:  And you, which one is it?
 OK  outro-youtube#0      100%  script: Send this to the one you'd start a good deed with today.
                          heard:  Send this to the one you'd start a good deed with today.
 
 salawat: script 1x, heard 1x
-RESULT: OK, every clip says exactly its line
+RESULT: 2 problem(s):
+  s1-atke#0: extra at end: 'jdgmnt'
+  s1-atke#1: missing at start: 'jdgmntd'
