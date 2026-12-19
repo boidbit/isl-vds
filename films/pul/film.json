@@ -1,0 +1,301 @@
+{
+  "id": "pul",
+  "title": "Pul",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih Muslim 195 https://sunnah.com/muslim:195",
+      "Sahih al-Bukhari 7439 https://sunnah.com/bukhari:7439",
+      "Sahih al-Bukhari 806 https://sunnah.com/bukhari:806"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "speakers": {
+      "narrator": {
+        "voice": "Algenib",
+        "style": "Hindi-Urdu Hindustani dastango, grave and cinematic (the 99-register voice): hushed awe at the bridge over Hell, reverent and soft on the Messengers' dua, a tight dread on the hooks, steady weight on trust and kinship, four quick beats for the speeds, slow and heavy on the crawling man, a low grave drop on the one who falls, then warm hope on 'aaj ka har amal' and a soft, slow, personal last question. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, grave and cinematic (the 99-register voice): hushed awe at the bridge over Hell, reverent and soft on the Messengers' dua, a tight dread on the hooks, steady weight on trust and kinship, four quick beats for the speeds, slow and heavy on the crawling man, a low grave drop on the one who falls, then warm hope on 'every deed today' and a soft, slow, personal last question. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-fire-crackle",
+    "sfx-rumble",
+    "sfx-thunder",
+    "sfx-wind",
+    "sfx-hooves",
+    "sfx-scrape",
+    "sfx-chain-jingle",
+    "sfx-shimmer",
+    "sfx-crowd-murmur",
+    "sfx-crowd-gasps",
+    "sfx-heartbeat-slow",
+    "sfx-breath-sigh",
+    "sfx-footsteps-stone",
+    "sfx-door",
+    "sfx-coins",
+    "sfx-chime"
+  ],
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-pul",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Qayamat ka din… Jahannam ke upar ek pul bichhaya jaayega.",
+          "voiceText": "क़यामत का दिन… जहन्नम के ऊपर एक पुल बिछाया जाएगा।",
+          "en": {
+            "text": "Judgement Day… a bridge will be laid over Hell."
+          },
+          "style": "grave and hushed, slow; a breath after 'din'"
+        }
+      ]
+    },
+    {
+      "id": "s2-dua",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Us din sirf Rasool bolenge… aur unki ek hi dua hogi: Allahumma sallim, sallim. Ya Allah, salamat rakh.",
+          "voiceText": "उस दिन सिर्फ़ रसूल बोलेंगे… और उनकी एक ही दुआ होगी: अल्लाहुम्मा सल्लिम, सल्लिम। या अल्लाह, सलामत रख।",
+          "en": {
+            "text": "That day, only the Messengers will speak… and their one prayer will be: Allahumma sallim, sallim. O Allah, keep us safe."
+          },
+          "style": "reverent and low; the dua soft and pleading, never dramatic"
+        }
+      ]
+    },
+    {
+      "id": "s3-kaante",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pul ke kinaron par kaante latke honge… jinhe pakadne ka hukm hoga, unhe pakad lenge.",
+          "voiceText": "पुल के किनारों पर काँटे लटके होंगे… जिन्हें पकड़ने का हुक्म होगा, उन्हें पकड़ लेंगे।",
+          "en": {
+            "text": "Hooks will hang along the edges of the bridge… seizing whoever they are commanded to seize."
+          },
+          "style": "tight, uneasy dread; the last words drop low"
+        }
+      ]
+    },
+    {
+      "id": "s4-amanat",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pul ke dono kinaron par amanat aur rishtedari khadi hongi.",
+          "voiceText": "पुल के दोनों किनारों पर अमानत और रिश्तेदारी खड़ी होंगी।",
+          "en": {
+            "text": "Trust and the ties of kinship will stand on both sides of the bridge."
+          },
+          "style": "steady and weighty, a little awe"
+        }
+      ]
+    },
+    {
+      "id": "s5-raftaar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Koi aankh jhapakte paar… koi bijli ki tarah… koi hawa ki tarah… koi daudte ghode ki tarah.",
+          "voiceText": "कोई आँख झपकते पार… कोई बिजली की तरह… कोई हवा की तरह… कोई दौड़ते घोड़े की तरह।",
+          "en": {
+            "text": "Some will cross in the blink of an eye… some like lightning… some like the wind… some like galloping horses."
+          },
+          "style": "four quick beats, each a touch slower than the one before"
+        }
+      ]
+    },
+    {
+      "id": "s6-amal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Har koi utni hi tezi se chalega, jitne uske amal.",
+          "voiceText": "हर कोई उतनी ही तेज़ी से चलेगा, जितने उसके अमल।",
+          "en": {
+            "text": "Each will move only as fast as their deeds carry them."
+          },
+          "style": "clear and firm, the key line"
+        }
+      ]
+    },
+    {
+      "id": "s7-ghisatta",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur ek aadmi… ghisatta hua aayega. Ek kadam… phir ek kadam.",
+          "voiceText": "और एक आदमी… घिसटता हुआ आएगा। एक क़दम… फिर एक क़दम।",
+          "en": {
+            "text": "And one man… will come crawling. One step… then another."
+          },
+          "style": "slow and heavy, almost a whisper; long breaths between the steps"
+        }
+      ]
+    },
+    {
+      "id": "s8-anjaam",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Koi bilkul salamat nikal jaayega… koi zakhmi ho kar chhoot jaayega… aur koi neeche gir jaayega.",
+          "voiceText": "कोई बिल्कुल सलामत निकल जाएगा… कोई ज़ख़्मी हो कर छूट जाएगा… और कोई नीचे गिर जाएगा।",
+          "en": {
+            "text": "Some will cross completely safe… some will get through wounded… and some will fall below."
+          },
+          "style": "three beats: relief, pain, then a low grave drop on the last"
+        }
+      ]
+    },
+    {
+      "id": "s9-aaj",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aaj ka har amal… us din ki raftaar hai.",
+          "voiceText": "आज का हर अमल… उस दिन की रफ़्तार है।",
+          "en": {
+            "text": "Every deed today… is your speed on that day."
+          },
+          "style": "warm and close, hope under the weight"
+        }
+      ]
+    },
+    {
+      "id": "s10-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… us pul par kis raftaar se chalenge?",
+          "voiceText": "और आप… उस पुल पर किस रफ़्तार से चलेंगे?",
+          "en": {
+            "text": "And you… how fast will you cross that bridge?"
+          },
+          "style": "soft, slow and personal; the last question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Jinhe us pul par apne saath dekhna chahte hain, unhe ye bhej dijiye.",
+      "voiceText": "जिन्हें उस पुल पर अपने साथ देखना चाहते हैं, उन्हें ये भेज दीजिए।",
+      "en": {
+        "text": "Send this to the ones you want beside you on that bridge."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Jahannam ke upar ek pul… aap use kis raftaar se paar karenge? 😨",
+      "alts": [
+        "Qayamat ke pul par ek aadmi ghisatta hua aayega… aakhir tak dekhiye 😨",
+        "Pul par kaante, neeche aag… sab ki raftaar alag kyun? 😨"
+      ],
+      "description": "Qayamat ka din. Jahannam ke upar ek pul… koi bijli ki tarah paar, aur ek aadmi ghisatta hua. Raftaar kis cheez se tay hogi? Aakhir tak dekhiye…\n\n💬 Aur aap… us pul par kis raftaar se chalenge?\n\n📖 Reference: Sahih Muslim 195 https://sunnah.com/muslim:195 · Sahih Bukhari 7439 https://sunnah.com/bukhari:7439 · Sahih Bukhari 806 https://sunnah.com/bukhari:806\nHadith ka matlab: Qayamat ke din Jahannam ke upar pul (Siraat) bichhaya jaayega; us par kaante (kalaleeb) honge jo hukm ke mutabiq logon ko pakdenge; amanat aur rishtedari pul ke dono taraf khadi hongi; log apne amal ke mutabiq aankh jhapakne, bijli, hawa aur tez ghodon ki tarah guzrenge, aakhri aadmi ghisatta hua; koi salamat, koi zakhmi ho kar bach jaayega, aur koi Jahannam mein gir jaayega. Us din Rasoolon ki dua hogi: Allahumma sallim sallim.\n🎨 Tasveerein samjhane ke liye hain; Rasool, farishte aur amanat/rishtedari ki koi shakl nahi dikhayi gayi.\n\n🔔 Aisi Hadith ke liye subscribe karein.",
+      "hashtags": [
+        "#Akhirat",
+        "#SahihBukhari",
+        "#MoralStory",
+        "#Rajab",
+        "#Jannat",
+        "#Islam",
+        "#Siraat",
+        "#Sunnah",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "A bridge over Hell… how fast will you cross it? 😨",
+      "alts": [
+        "One man will crawl across the bridge on Judgement Day… watch to the end 😨",
+        "Hooks on the bridge, fire below… why does everyone cross at a different speed? 😨"
+      ],
+      "description": "Judgement Day. A bridge laid over Hell… some cross like lightning, one man crawls. What decides the speed? Watch to the end.\n\n💬 And you… how fast will you cross that bridge?\n\n📖 Reference: Sahih Muslim 195 https://sunnah.com/muslim:195 · Sahih Bukhari 7439 https://sunnah.com/bukhari:7439 · Sahih Bukhari 806 https://sunnah.com/bukhari:806\nMeaning: on the Day of Judgement a bridge (the Sirat) will be laid over Hell, with hooks that seize people as they are commanded; trust and the ties of kinship will stand on its two sides; people will cross by their deeds, in the blink of an eye, like lightning, wind and swift horses, the last one crawling; some cross safe, some scratched but saved, and some fall into the Fire. That day the Messengers' only words will be: Allahumma sallim sallim (O Allah, keep us safe).\n🎨 The pictures only illustrate; no Messenger, angel, or shape for trust and kinship is shown.\n\n🔔 Subscribe for more Hadith stories.",
+      "hashtags": [
+        "#SahihBukhari",
+        "#Storytelling",
+        "#Islam",
+        "#Rajab",
+        "#Jannah",
+        "#Sunnah",
+        "#Inspiration",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Jahannam ke upar ek pul… aap use kis raftaar se paar karenge? 😨",
+        "description": "Jahannam ke upar ek pul… koi bijli ki tarah paar, aur ek aadmi ghisatta hua 😨\nYe reel unhe bhej do jinhe aap us pul par apne saath dekhna chahte hain.\n\n📖 Sahih Muslim 195 · Bukhari 7439 https://sunnah.com/muslim:195",
+        "hashtags": [
+          "#Akhirat",
+          "#SahihBukhari",
+          "#Islam",
+          "#SabaqAmozKahani",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A bridge over Hell… how fast will you cross it? 😨",
+        "description": "A bridge over Hell… some cross like lightning, one man crawls 😨\nSend this to the ones you want beside you on that bridge.\n\n📖 Sahih Muslim 195 · Bukhari 7439 https://sunnah.com/muslim:195",
+        "hashtags": [
+          "#SahihBukhari",
+          "#Islam",
+          "#Inspiration",
+          "#Sunnah",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Jahannam ke upar ek pul… aap use kis raftaar se paar karenge? 😨",
+        "description": "Jahannam ke upar ek pul… koi bijli ki tarah paar, aur ek aadmi ghisatta hua 😨\n\nAapke khayal mein us din sabse tez kaun sa amal le jaayega? Comment mein batayein.\n\n📖 Sahih Muslim 195 · Bukhari 7439 https://sunnah.com/muslim:195",
+        "hashtags": [
+          "#Akhirat",
+          "#SahihBukhari",
+          "#Sunnah",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "A bridge over Hell… how fast will you cross it? 😨",
+        "description": "A bridge over Hell… some cross like lightning, one man crawls 😨\n\nWhich deed do you think will carry people fastest that day? Tell us in the comments.\n\n📖 Sahih Muslim 195 · Bukhari 7439 https://sunnah.com/muslim:195",
+        "hashtags": [
+          "#SahihBukhari",
+          "#Sunnah",
+          "#Family",
+          "#AnimatedStory",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
