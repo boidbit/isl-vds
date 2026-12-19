@@ -45,6 +45,18 @@ shares / viewers (3.3%); its base is ~half of the viewers (3 h: 89, 5 h: 191, 11
 On the tile scale 4.8% is inside the hits' 4.3-6.7%; on counts 2.6% is below them (3.5-5.7%). Say both.
 Reading (observations only, n = 1): IG did widen it, in waves and late (the first ~5 h were small, 05:00 post). So "good skip + good share but stuck at 3 h" was not final;
 "Imam der se aaye" may also have been read too early (it was logged at its own age). Reading again at 24 h; owner wants to know if it keeps climbing.
+**Update, read at ~27 h (19 Dec, 07:52 on the owner's phone; posted ~05:00 on 18 Dec). It took off after ~12 h.** Owner's words at the read: "ab bhi nahi chali itne ache numbers par".
+Views **8,513**, viewers 6,916, avg watch **25 s of 42 s (~60%)**, **skip 24.0%**, share tile **7.4%** (count 501 = **5.9% of views**, 7.2% of viewers: the tile base now ~ matches viewers),
+likes 828 (9.7% of views, tile 11.8%), saves 172 (2.0%, tile 2.5%), reposts 31 (0.4%), comments 0, follows 13 (0.15% of views). Sources: Reels tab 91.0%, Explore 6.9%, Feed 0.8%.
+Views: 229 (3 h) -> 499 (5 h) -> 2,150 (11.5 h) -> 8,513 (~27 h). The curve steepened again after ~12 h and crossed the typical-reel line (typical plateau ~5K) at about
+the 18 -> 19 Dec turn; now ~1.7x typical and still rising. Among logged reels it is the 4th biggest (402K, 87K, 11.6K, then this; daaku 1.9K, ek-dubki 3.4K, jannat 5.2K).
+Retention (+-5-8): ~75% at 3 s, ~62% at 6 s, ~55% at 12 s, ~48% at 20 s, ~45% at 25 s, ~35% at 38 s, ~15% at 0:42. Hits: 57-65% at 5 s, 49-54% at 8-15 s, 42-46% at 25 s,
+~38% at 37 s: now inside the hits' band. Skip 31.9 -> 26.8 -> 24.0 and avg watch 13 -> 16 -> 19 -> 25 s as the audience widened: the wider (non-follower, Reels tab) audience
+watches this story better than the first small batch did.
+Reading (observations only, n = 1, NO rule change): (1) A reel with hit-level skip, shares (5.9% by count, 7.4% tile) and retention can take 12-24 h to be widened; the 3 h and 5 h reads
+(229 and 499 views) looked like a flop and were not. Read at 24 h and 48 h, not only at 3 h. (2) Same retention + share numbers as the hits, but views are 8.5K, not 87K+, so far:
+reach is still the platform's call; we do not know the ceiling yet. (3) Comments 0 and follows 0.15% again: it earns shares and saves, not conversation or follows.
+Read again at ~48 h.
 
 ### daaku-jo-deewar-par-ruk-gaya (Fuzail bin Iyaz), read at ~12-13 h (17 Dec, 07:12 on the owner's phone; Urdu IG; graph x-axis puts the age at ~12-13 h)
 **REVIEW ONLY (owner, 2026-12-17): "bas review ke liye rakho, iske basis par change nahi: data kam hai, har reel par kuch alag hoga". No rule, skill or
