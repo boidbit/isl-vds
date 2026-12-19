@@ -37,6 +37,9 @@ export const LineSchema = z.object({
    */
   /** Seconds of held silence after this line (a beat on a face, e.g. 2 s on Abraha after "mere do sau oont"). */
   pauseAfter: z.number().min(0).max(4).optional(),
+  /** Text-only line (owner, 2026-12-19): no voice for it. Used by the share ending: caption + "Share" pill on screen for ~2.5 s, silent.
+   * voice.ts never sends it to Gemini; the player ignores any old clip of it. */
+  noVoice: z.boolean().optional(),
   tilawat: z
     .object({
       ref: z.string().regex(/^\d{1,3}:\d{1,3}$/),

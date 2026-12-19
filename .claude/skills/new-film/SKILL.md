@@ -157,6 +157,7 @@ that 3 different endings help (follows 0.07% -> 0.13%, tiny + confounded) and 6 
   `instagram` / `facebook` endings stay optional and only exist on older films (they keep their `-ig|-fb` mp4s, no re-voice).
 - Render makes no `-ig|-fb` files when those endings are absent; `scripts/film-meta.ts` points the IG/FB buttons of the page at the
   main mp4 with the account's own caption, so the ticks and captions work as before.
+- **NO voice for the ending (owner, 2026-12-19): `"noVoice": true` on `endings.youtube`.** Caption + neutral "Share" pill for ~2.5 s, silent; `voice.ts` leaves it out of the Gemini call. (Older line, only for films that already have it voiced:)
 - Voice in the SAME Gemini call (`voice.endingsCall: "same"`, default), so a language still costs one request.
   "separate" only when adding endings to an already voiced film.
 - The last story scene ends on the story's own end line; the endings come after it (scene `outro`, player adds the

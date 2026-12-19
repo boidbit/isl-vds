@@ -212,7 +212,7 @@ film.scenes.forEach((sc) =>
 // or in a narrator call of their own ("separate": films voiced before endings existed)
 const SEPARATE_ENDINGS = film.voice.endingsCall === "separate";
 const endingEntries: Entry[] = film.endings
-  ? endingPlatforms(film).map((p) => {
+  ? endingPlatforms(film).filter((p) => !film.endings![p]!.noVoice).map((p) => {
       const l = localLine(film.endings![p]!, lang);
       return { key: outroKey(p), speaker: "narrator", text: l.voiceText.trim(), style: l.style, ending: true };
     })

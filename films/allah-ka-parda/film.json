@@ -186,12 +186,11 @@
   "endings": {
     "youtube": {
       "speaker": "narrator",
-      "text": "Jo dost apne chhupe gunahon se sharminda hai, use ye kahani bhej do.",
-      "voiceText": "जो दोस्त अपने छुपे गुनाहों से शर्मिंदा है, उसे ये कहानी भेज दो।",
+      "text": "Allah ki rehmat ki ye baat apno tak pahunchao.",
       "en": {
-        "text": "Send this to a friend who is ashamed of what they hide."
+        "text": "Pass this mercy of Allah on to your own."
       },
-      "style": "warm, brisk"
+      "noVoice": true
     }
   },
   "publish": {

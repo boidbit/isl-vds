@@ -85,10 +85,11 @@ export const planFilm = (film: Film, visuals: FilmVisuals, timing?: Timing | nul
   });
   // platform ending: one narrator line after the last scene; the picture continues the last scene (nominal 1:1)
   if (film.endings) {
-    const l = localLine(film.endings[platform] ?? film.endings.youtube, lang);
-    const v = film.voice.enabled ? timing?.lines[outroKey(platform)] : undefined;
+    const rawEnd = film.endings[platform] ?? film.endings.youtube;
+    const l = localLine(rawEnd, lang);
+    const v = film.voice.enabled && !rawEnd.noVoice ? timing?.lines[outroKey(platform)] : undefined;
     const t0 = Math.round(LEAD_SECONDS * fps);
-    const frames = Math.ceil((v ? v.seconds : estimateSeconds(l.text)) * fps);
+    const frames = Math.ceil((rawEnd.noVoice ? 2.5 : v ? v.seconds : estimateSeconds(l.text)) * fps);
     const line: PlannedLine = { speaker: l.speaker, text: l.text, from: t0, frames, file: v?.file, env: v?.env ?? [], words: v?.words?.map(([w, sec]): [string, number] => [w, Math.round(sec * fps)]) };
     const duration = film.silent ? Math.round(film.silent.outroSeconds * fps) : t0 + frames + Math.round(TAIL_SECONDS * fps) + Math.round(0.4 * fps);
     const n0 = scenes.length ? scenes[scenes.length - 1].nominal[1] : 0;
