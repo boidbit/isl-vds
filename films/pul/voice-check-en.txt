@@ -1,0 +1,26 @@
+OK  s1-pul#0             100%  script: Judgement Day… a bridge will be laid over Hell.
+                         heard:  Judgment day a bridge will be laid over hell
+OK  s2-dua#0             100%  script: That day, only the Messengers will speak… and their one prayer will be: Allahumma sallim, sallim. O Allah, keep us safe.
+                         heard:  That day, only the messengers will speak, and their one prayer will be, Allahumma Sallim Sallim. O Allah, keep us safe.
+OK  s3-kaante#0          100%  script: Hooks will hang along the edges of the bridge… seizing whoever they are commanded to seize.
+                         heard:  Hooks will hang along the edges of the bridge, seizing whoever they are commanded to seize.
+OK  s4-amanat#0          100%  script: Trust and the ties of kinship will stand on both sides of the bridge.
+                         heard:  trust and the ties of kinship will stand on both sides of the bridge.
+OK  s5-raftaar#0         100%  script: Some will cross in the blink of an eye… some like lightning… some like the wind… some like galloping horses.
+                         heard:  Some will cross in the blink of an eye, some like lightning, some like the wind, some like galloping horses.
+OK  s6-amal#0            100%  script: Each will move only as fast as their deeds carry them.
+                         heard:  Each will move only as fast as their deeds carry them.
+OK  s7-ghisatta#0        100%  script: And one man… will come crawling. One step… then another.
+                         heard:  and one man will come crawling one step then another.
+OK  s8-anjaam#0          100%  script: Some will cross completely safe… some will get through wounded… and some will fall below.
+                         heard:  Some will cross completely safe, some will get through wounded, and some will fall below.
+OK  s9-aaj#0             100%  script: Every deed today… is your speed on that day.
+                         heard:  Every deed today is your speed on that day.
+OK  s10-sawal#0           95%  script: And you… how fast will you cross that bridge?
+                         heard:  Then do you? How fast will you cross that bridge?
+OK  outro-youtube#0      100%  script: Send this to the ones you want beside you on that bridge.
+                         heard:  Send this to the ones you want beside you on that bridge.
+
+salawat: script 0x, heard 2x
+RESULT: 1 problem(s):
+  salawat said 2x in the clips, script has it 0x (split over two clips or repeated?)
