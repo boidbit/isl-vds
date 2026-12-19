@@ -74,10 +74,10 @@
         },
         {
           "speaker": "narrator",
-          "text": "Qiyamat ka din… ek naujawan ke kadam zameen se chipak gaye.",
-          "voiceText": "क़यामत का दिन… एक नौजवान के क़दम ज़मीन से चिपक गए।",
+          "text": "Qiyamat ka din… ek naujawan ke kadam zameen se chipak gaye. Jab tak paanch sawaalon ka jawab na de, ek kadam nahi uth sakta.",
+          "voiceText": "क़यामत का दिन… एक नौजवान के क़दम ज़मीन से चिपक गए। जब तक पाँच सवालों का जवाब न दे, एक क़दम नहीं उठ सकता।",
           "en": {
-            "text": "Judgement Day. A young man's feet are stuck."
+            "text": "Judgement Day. A young man's feet are stuck. Until he answers five questions, he cannot take a single step."
           },
           "style": "a hushed, tight dread; the last words drop low"
         }
