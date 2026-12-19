@@ -23,7 +23,7 @@ suggest it as new. A story told from the same Hadith counts as made, whatever it
 | chori-ki-chadar | Chori ki Chadar | Bukhari 4234 | main | film-chori-ki-chadar (2026-12-12) |
 | daaku-jo-deewar-par-ruk-gaya | Daaku jo Deewar par Ruk Gaya | Imam adh-Dhahabi, Siyar A'lam an-Nubala 8/423 (al-Husayn bin Hurayth from al-Fadl bin Musa): the tauba of Fudayl bin Iyad; also Ibn Asakir, Tarikh Dimashq - a report about a later wali, not a Hadith; Quran 57:16 | main | film-daaku-jo-deewar-par-ruk-gaya (2026-12-15) |
 | daakuon-ke-saamne-bachcha | Daakuon Ke Saamne Bachcha | Bahjat-ul-Asrar (waqia); Bukhari 6094 | main | film-daakuon-ke-saamne-bachcha (2026-12-06) |
-| das-ghulam-ek-kalima | Das Ghulam, Ek Kalima | Bukhari 6403 | main | - |
+| das-ghulam-ek-kalima | Das Ghulam, Ek Kalima | Bukhari 6403 | main | film-das-ghulam-ek-kalima (2026-12-19) |
 | do-baagh-wala | Do Baagh Wala | Quran 18:32 | main | film-do-baagh-wala (2026-12-07) |
 | do-halke-kalime | Do Halke Kalime | Bukhari 7563; Bukhari 6406 | main | film-do-halke-kalime (2026-12-14) |
 | do-khazane | Do Khazane | Bukhari 6412 | main archive/films; ccr-58acd966-bbqci1, claude/adoring-einstein-835ce8 | film-do-khazane (2026-11-30) |

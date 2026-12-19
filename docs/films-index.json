@@ -661,7 +661,10 @@
    "branches": [
     "claude/nice-albattani-sybcg9"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-19",
+    "assets": 11
+   }
   },
   {
    "slug": "do-baagh-wala",
