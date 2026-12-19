@@ -23,7 +23,9 @@ export const HighCtrThumb: React.FC<{
   /** fill colour per line (default gold-yellow); "#ffffff" gets a red glow, like the owner's examples (white 2nd line) */
   colors?: string[];
 }> = ({ top, bottom, topShift = 0, bottomShift = 0, label, lines, ribbon, split = 960, charW = 0.64, colors }) => {
-  const sizes = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
+  const raw = lines.map((l) => Math.min(176, Math.floor(990 / (l.length * charW))));
+  const oneSentence = !!colors && colors.length > 1 && colors.every((c) => c === colors[0]); // one sentence: same colour, same size
+  const sizes = oneSentence ? raw.map(() => Math.min(...raw)) : raw;
   const labelSize = Math.max(64, Math.min(104, Math.floor(900 / (label.length * 0.66)))); // owner 2026-12-19: the red label read too small
   const block = sizes.reduce((a, s) => a + s * 1.02, 0);
   return (

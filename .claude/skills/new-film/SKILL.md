@@ -213,6 +213,7 @@ if the owner asks). Show the owner the FINAL cover (ur + en) with ONE line on wh
    (label y 262+, lines centred on y 960, ribbon y 1548); Islamic rules (a revered Imam / Prophet / Companion has NO face on
    the cover: use the other side of the story: his opponent, the crowd, the miracle); hands shown only with wrist, fingers,
    thumb (hands gate); no line that mocks the religion; ur AND en text (`lang` prop, wider caps `charW` 0.7 for W/M/D).
+**ONE sentence, big label (owner, 2026-12-19: "2 text se maja nahi, 1 hi sentence rakho"; "upper label chota dikhta hai"):** the cover text is ONE sentence in ONE colour, broken over two lines of the same size (`cover.colors: ["#ffd83a", "#ffd83a"]`; equal colours = one sentence in `HighCtrThumb`), a curiosity question ending `?!`, not a setup + shock pair. The red label auto-sizes 64-104 px (was 50) and the ribbon is 54 px. First one: `allah-ka-parda` ("SAB GUNAAH CHHUP GAYE?!").
 **Automatic cover from `film.json` (owner, 2026-12-17: "sari stories ke thumbnail isi tarike se, size 300 KB tak, page ke thumbnail button par upload"):**
 no hand-built `ThumbTop`/`ThumbBottom` any more for ordinary films. Add ONE `cover` block to `film.json` (schema `CoverSchema`):
 `{top:{at,zoom,focus[x,y]}, bottom:{...}, label:{ur,en}, lines:{ur:[l1,l2],en:[..]}, ribbon:{ur,en}}`. `at` = a frame number of the

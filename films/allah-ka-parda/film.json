@@ -305,17 +305,21 @@
     },
     "lines": {
       "ur": [
-        "CHHUPE GUNAAH…",
-        "PARDA?!"
+        "SAB GUNAAH",
+        "CHHUP GAYE?!"
       ],
       "en": [
-        "HIDDEN SINS…",
-        "COVERED?!"
+        "EVERY SIN",
+        "HIDDEN?!"
       ]
     },
     "ribbon": {
       "ur": "Sahih Bukhari 2441",
       "en": "Sahih Bukhari 2441"
-    }
+    },
+    "colors": [
+      "#ffd83a",
+      "#ffd83a"
+    ]
   }
 }

@@ -82,7 +82,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({ filmId, lang = "ur", varia
         bottom={<FilmFrame filmId={filmId} at={cv.bottom.at} zoom={cv.bottom.zoom} focus={cv.bottom.focus as [number, number]} y={cv.bottom.y ?? 370} tint="warm" win={960} />}
         label={(en && cv.label.en) || cv.label.ur}
         lines={(en && cv.lines.en) || cv.lines.ur}
-        colors={["#ffd83a", "#ffffff"]}
+        colors={cv.colors ?? ["#ffd83a", "#ffffff"]}
         ribbon={(en && cv.ribbon.en) || cv.ribbon.ur}
         charW={0.7}
       />

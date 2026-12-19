@@ -107,6 +107,8 @@ const CoverSchema = z.object({
   /** 1-2 lines: line 1 gold-yellow (setup / quote), line 2 white with a red glow (the shock), ending ?! or ! */
   lines: z.object({ ur: z.array(z.string()).min(1).max(2), en: z.array(z.string()).min(1).max(2).optional() }),
   ribbon: z.object({ ur: z.string(), en: z.string().optional() }),
+  /** line colours; two equal colours = ONE sentence (same colour + same size on both lines; owner 2026-12-19) */
+  colors: z.array(z.string()).optional(),
 });
 
 /** `styleEn`: style prompt for the English track (else `style` is used). */
