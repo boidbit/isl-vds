@@ -394,6 +394,36 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "allah-ka-parda",
+   "date": "2026-12-19",
+   "picks": [
+    {
+     "id": "ameer",
+     "palette": 2,
+     "seed": 9201,
+     "role": "lead"
+    },
+    {
+     "id": "nani",
+     "palette": 1,
+     "seed": 9202,
+     "role": "side"
+    },
+    {
+     "id": "pardesi",
+     "palette": 2,
+     "seed": 9203,
+     "role": "side"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 1,
+     "seed": 9204,
+     "role": "side"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,285 @@
+{
+  "id": "allah-ka-parda",
+  "title": "Allah ka parda",
+  "fps": 30,
+  "format": "short",
+  "motionBlur": 1,
+  "source": {
+    "references": [
+      "Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441",
+      "Sahih Muslim 2768"
+    ],
+    "verified": false
+  },
+  "voice": {
+    "enabled": true,
+    "model": "gemini-3.8-flash-tts",
+    "oneCall": true,
+    "speakers": {
+      "narrator": {
+        "voice": "Algieba",
+        "style": "Hindi-Urdu Hindustani dastango, cinematic and intimate: a hushed dread on the man who hides his sins, quiet and gentle on each question, heavy on 'ab main barbaad', then a breath of silence and warm, tender mercy on the forgiveness, soft wonder on the register, grave and respectful on the Hadith, the last question soft, slow and personal. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+        "styleEn": "English storyteller, cinematic and intimate: a hushed dread on the man who hides his sins, quiet and gentle on each question, heavy on 'this is the end of me', then a breath of silence and warm, tender mercy on the forgiveness, soft wonder on the register, grave and respectful on the Hadith, the last question soft, slow and personal. Natural and steady, never rushed, never theatrical. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+      },
+      "banda": {
+        "voice": "Orus",
+        "style": "Hindi-Urdu speaking a man in his fifties, a respected merchant now trembling and ashamed: low, shaking, breaking on the second 'yes'",
+        "styleEn": "English speaking a man in his fifties, a respected merchant now trembling and ashamed: low, shaking, breaking on the second 'yes'"
+      }
+    },
+    "tempo": {
+      "ur": 1.1,
+      "en": 1.08
+    },
+    "maxPause": 0.15,
+    "endingsCall": "same"
+  },
+  "assets": [
+    "sfx-heartbeat-slow",
+    "sfx-crowd-murmur",
+    "sfx-paper",
+    "sfx-step-sand",
+    "sfx-cloth",
+    "sfx-chime",
+    "sfx-breath-sigh",
+    "sfx-breeze",
+    "sfx-birds"
+  ],
+  "captionColor": "#ffd25a",
+  "languages": [
+    "ur",
+    "en"
+  ],
+  "captions": {
+    "ur": true,
+    "en": true
+  },
+  "transitions": "none",
+  "handheld": 0.12,
+  "scenes": [
+    {
+      "id": "s1-chhupa",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Qiyamat ka din. Ek aadmi nazrein jhukaye khada hai… uske woh gunaah, jo duniya mein kisi ne nahi dekhe.",
+          "voiceText": "क़यामत का दिन। एक आदमी नज़रें झुकाए खड़ा है… उसके वो गुनाह, जो दुनिया में किसी ने नहीं देखे।",
+          "en": {
+            "text": "Judgement Day. A man stands with his eyes down… afraid of the sins no one in the world ever saw."
+          },
+          "style": "hushed, tight dread; the last words drop low"
+        }
+      ]
+    },
+    {
+      "id": "s2-parda",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Use bulaya gaya… sabse door, Allah ke bilkul qareeb. Aur Allah ne us par apna parda daal diya.",
+          "voiceText": "उसे बुलाया गया… सबसे दूर, अल्लाह के बिल्कुल क़रीब। और अल्लाह ने उस पर अपना पर्दा डाल दिया।",
+          "en": {
+            "text": "He was called forward… away from everyone, close to Allah. And Allah covered him with His screen."
+          },
+          "style": "slow and awed; the screen falling is soft and gentle"
+        }
+      ]
+    },
+    {
+      "id": "s3-sawal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir poocha gaya: \"Wo gunaah yaad hai? Aur wo wala?\"",
+          "voiceText": "फिर पूछा गया: \"वो गुनाह याद है? और वो वाला?\"",
+          "en": {
+            "text": "Then he was asked: \"Do you remember that sin? And that one?\""
+          },
+          "style": "quiet and gentle, each question its own small beat; never harsh"
+        },
+        {
+          "speaker": "banda",
+          "text": "Ji, mere Rab… ji, mere Rab.",
+          "voiceText": "जी, मेरे रब… जी, मेरे रब।",
+          "en": {
+            "text": "Yes, my Lord… yes, my Lord."
+          },
+          "style": "a trembling man, ashamed; the second 'yes' breaks, near tears"
+        }
+      ]
+    },
+    {
+      "id": "s4-barbaad",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ek ek gunaah, usi ki zubaan se. Aur dil mein ek hi khayal: bas, ab main barbaad.",
+          "voiceText": "एक-एक गुनाह, उसी की ज़ुबान से। और दिल में एक ही ख़याल: बस, अब मैं बर्बाद।",
+          "en": {
+            "text": "One sin after another, from his own mouth. And one thought in his heart: this is the end of me."
+          },
+          "style": "building weight, then the last words low and heavy"
+        }
+      ]
+    },
+    {
+      "id": "s5-maafi",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tab farmaya gaya: \"Duniya mein maine ye sab chhupaye rakha… aur aaj main inhein maaf karta hoon.\"",
+          "voiceText": "तब फ़रमाया गया: \"दुनिया में मैंने ये सब छुपाए रखा… और आज मैं इन्हें माफ़ करता हूँ।\"",
+          "en": {
+            "text": "Then it was said: \"I hid these from the world, and today I forgive them.\""
+          },
+          "style": "a breath of silence first; then warm, tender and slow, the heart of the film"
+        }
+      ]
+    },
+    {
+      "id": "s6-register",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Phir uske haath mein diya gaya, uski nekiyon ka register.",
+          "voiceText": "फिर उसके हाथ में दिया गया, उसकी नेकियों का रजिस्टर।",
+          "en": {
+            "text": "Then he was handed the record of his good deeds."
+          },
+          "style": "soft, wondering, warm"
+        }
+      ]
+    },
+    {
+      "id": "s7-hadith",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rasoolullah ﷺ ne ye momin ke baare mein bataya.",
+          "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने ये मोमिन के बारे में बताया।",
+          "en": {
+            "text": "The Messenger of Allah ﷺ told this about the believer."
+          },
+          "style": "grave, respectful and clear, the calm of one reading a Hadith"
+        }
+      ]
+    },
+    {
+      "id": "s8-sawal",
+      "place": {
+        "ur": "Subah ki raah",
+        "en": "A morning road"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Aur aap… kisi ka parda rakhte hain?",
+          "voiceText": "और आप… किसी का पर्दा रखते हैं?",
+          "en": {
+            "text": "And you… do you keep someone's secret safe?"
+          },
+          "style": "soft, slow and personal; the last question"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "youtube": {
+      "speaker": "narrator",
+      "text": "Jo dost apne chhupe gunahon se sharminda hai, use ye kahani bhej do.",
+      "voiceText": "जो दोस्त अपने छुपे गुनाहों से शर्मिंदा है, उसे ये कहानी भेज दो।",
+      "en": {
+        "text": "Send this to a friend who is ashamed of what they hide."
+      },
+      "style": "warm, brisk"
+    }
+  },
+  "publish": {
+    "ur": {
+      "title": "Qiyamat ka din, ek aadmi ke woh gunaah jo kisi ne nahi dekhe… phir Allah ne kya poocha? 😨",
+      "alts": [
+        "Allah ne parda daal kar poocha: wo gunaah yaad hai? 😨",
+        "Ab main barbaad… phir jo hua, aakhir tak dekhiye 🥺"
+      ],
+      "description": "Qiyamat ka din. Ek aadmi ke woh gunaah, jo duniya mein kisi ne nahi dekhe… phir use Allah ke qareeb bulaya gaya. Aage dekhiye…\n\n💬 Aur aap… kisi ka parda rakhte hain?\n\n📖 Reference: Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\nHadith ka matlab: Qiyamat ke din Allah momin ko apne qareeb karega, us par apna parda daal dega aur uske gunah ek ek karke poochega. Jab wo samajh lega ki ab barbaad hua, Allah farmayega: maine duniya mein ye sab chhupaye rakha, aaj main inhein maaf karta hoon; phir use uski nekiyon ka register diya jayega.\n⚖️ Darja: Sahih. Ye momin ke baare mein hai; isi Hadith ke aakhir mein kaafir aur munafiq ka zikr alag hai.\n🎨 Aadmi aur uski kaifiyat tasawwur par mabni hain; Hadith mein sirf sawaal, jawab aur maafi hai.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+      "hashtags": [
+        "#Akhirat",
+        "#SahihBukhari",
+        "#HindiKahani",
+        "#Rajab",
+        "#Tauba",
+        "#Islam",
+        "#Maafi",
+        "#Ummah",
+        "#Shorts"
+      ]
+    },
+    "en": {
+      "title": "On Judgement Day, a man's secret sins… then Allah asked him one thing 😨",
+      "alts": [
+        "Allah covered him with His screen and asked: do you remember that sin? 😨",
+        "He thought he was ruined… watch what happened next 🥺"
+      ],
+      "description": "On Judgement Day a man stands ashamed of the sins no one in the world ever saw… then he is called close to Allah. Watch to the end.\n\n💬 And you… do you keep someone's secret safe?\n\n📖 Reference: Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\nMeaning: on the Day of Judgement Allah will bring the believer near, cover him with His screen and ask him about his sins one by one. When he thinks he is ruined, Allah will say: I hid these for you in the world and I forgive them today; then he is given the record of his good deeds.\n⚖️ Grading: Sahih. This is about the believer; the end of the same Hadith speaks separately about disbelievers and hypocrites.\n🎨 The man and his feelings are imagined; the Hadith only gives the questions, the answers and the forgiveness.\n\n🔔 Subscribe for more Hadith stories.",
+      "hashtags": [
+        "#Mercy",
+        "#SahihBukhari",
+        "#StoryTime",
+        "#Rajab",
+        "#Tawbah",
+        "#Islam",
+        "#Ummah",
+        "#MoralStories",
+        "#Shorts"
+      ]
+    },
+    "instagram": {
+      "ur": {
+        "title": "Qiyamat ka din, ek aadmi ke woh gunaah jo kisi ne nahi dekhe… phir Allah ne kya poocha? 😨",
+        "description": "Qiyamat ka din, uske woh gunaah jo kisi ne nahi dekhe… phir Allah ne us par parda daal diya 💔\nYe kahani apne kisi ek ko bhej do, jo apne chhupe gunahon se sharminda hai.\n\n📖 Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\n🎨 Aadmi aur uski kaifiyat tasawwur par mabni hain.",
+        "hashtags": [
+          "#Akhirat",
+          "#SahihBukhari",
+          "#Islam",
+          "#Kahani",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "On Judgement Day, a man's secret sins… then Allah asked him one thing 😨",
+        "description": "On Judgement Day, the sins no one ever saw… then Allah covered him with His screen 💔\nSend this to a friend who is ashamed of what they hide.\n\n📖 Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\n🎨 The man and his feelings are imagined.",
+        "hashtags": [
+          "#Mercy",
+          "#SahihBukhari",
+          "#Islam",
+          "#MoralStories",
+          "#Rajab"
+        ]
+      }
+    },
+    "facebook": {
+      "ur": {
+        "title": "Qiyamat ka din, ek aadmi ke woh gunaah jo kisi ne nahi dekhe… phir Allah ne kya poocha? 😨",
+        "description": "Qiyamat ka din, uske woh gunaah jo kisi ne nahi dekhe… phir Allah ne us par parda daal diya 💔\n\nAap kisi ka parda rakhte hain? Comment mein batayein.\n\n📖 Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\n🎨 Aadmi aur uski kaifiyat tasawwur par mabni hain.",
+        "hashtags": [
+          "#Akhirat",
+          "#SahihBukhari",
+          "#Ummah",
+          "#Family",
+          "#Rajab"
+        ]
+      },
+      "en": {
+        "title": "On Judgement Day, a man's secret sins… then Allah asked him one thing 😨",
+        "description": "On Judgement Day, the sins no one ever saw… then Allah covered him with His screen 💔\n\nDo you keep someone's secret safe? Tell us in the comments.\n\n📖 Sahih al-Bukhari 2441 https://sunnah.com/bukhari:2441\n🎨 The man and his feelings are imagined.",
+        "hashtags": [
+          "#Mercy",
+          "#SahihBukhari",
+          "#Ummah",
+          "#Family",
+          "#Rajab"
+        ]
+      }
+    }
+  }
+}
