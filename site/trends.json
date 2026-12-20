@@ -41,11 +41,14 @@
       "lang": [
         "en"
       ],
-      "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement.",
+      "why": "Protection / evil-eye duas are searched all year and the film is one; the search found no real momentum data, so judgement. Also fits darwaze-par-kaun (leaving-home protection dua), 2026-12-20.",
       "source": "judgement",
       "added": "2026-12-17",
       "expires": "2027-01-28",
-      "label": "Dua for protection"
+      "label": "Dua for protection",
+      "films": [
+        "darwaze-par-kaun"
+      ]
     },
     {
       "tag": "#NazarKiDua",
@@ -170,6 +173,21 @@
       "films": [
         "qabar-ki-pehli-raat"
       ]
+    },
+    {
+      "tag": "#Tawakkul",
+      "lang": [
+        "en",
+        "ur"
+      ],
+      "films": [
+        "darwaze-par-kaun"
+      ],
+      "label": "Tawakkul",
+      "why": "The dua's own word (tawakkaltu 'alallah = I put my trust in Allah); trust-in-Allah reminders are a steady weeks-long search in both audiences. The 2026-12-20 searches found only undated volume lists (e.g. https://best-hashtags.com/hashtag/islamicposts/), no momentum data: judgement.",
+      "source": "judgement",
+      "added": "2026-12-20",
+      "expires": "2027-01-31"
     }
   ],
   "seasonal": [
