@@ -1,0 +1,23 @@
+OK  s1-qabristan#0       100%  script: They buried his father and left… the boy kept thinking: tonight, in the dark, all alone?
+                         heard:  They buried his father and left. The boy kept thinking, tonight, in the dark, all alone?
+OK  s1-qabristan#1       100%  script: The footsteps faded… and his father heard them.
+                         heard:  The footsteps faded, and his father heard them.
+OK  s2-sawaal#0          100%  script: Then two angels came: "What did you say about Muhammad, peace be upon him?"
+                         heard:  Then two angels came. What did you say about Muhammad, peace be upon him?
+OK  s2-sawaal#1          100%  script: Out came the words he said each morning, opening his shop:
+                         heard:  Out came the words he said each morning, opening his shop.
+OK  s2-sawaal#2          100%  script: I testify: he is Allah's servant and His Messenger.
+                         heard:  I testify He is Allah's servant and His messenger.
+OK  s3-roshni#0           94%  script: The grave widened, seventy cubits each way, full of light: "Now sleep."
+                         heard:  The grave widened, 70 cubits each way, full of light, now sleep.
+OK  s3-roshni#1          100%  script: May I go home and tell my family?
+                         heard:  May I go home and tell my family?
+OK  s4-do-raatein#0      100%  script: At home, the boy cried all night… not knowing his father wanted to bring good news.
+                         heard:  At home, the boy cried all night, not knowing his father wanted to bring good news.
+OK  s4-do-raatein#1       98%  script: The answer came: "Sleep like a newlywed… whom only his dearest one wakes."
+                         heard:  The answer came, sleep like a newlywed, who only his dearest one wakes.
+OK  s5-subah#0           100%  script: And you… what do you say each day?
+                         heard:  And you, what do you say each day?
+
+salawat: script 1x, heard 1x
+RESULT: OK, every clip says exactly its line
