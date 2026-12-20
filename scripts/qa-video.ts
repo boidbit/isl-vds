@@ -26,11 +26,13 @@ const lufs = Number(eb.match(/I:\s+(-?[\d.]+) LUFS/g)?.pop()?.match(/-?[\d.]+/)?
 const peak = Number(eb.match(/Peak:\s+(-?[\d.]+) dBFS/g)?.pop()?.match(/-?[\d.]+/)?.[0] ?? NaN);
 
 // black and white flashes, frozen stretches (>= 1.5 s with no change = a dead frame)
-const vf = stderr(["-i", vid, "-vf", "scale=270:-2,blackdetect=d=0.15:pix_th=0.08,negate,blackdetect=d=0.15:pix_th=0.06,negate,freezedetect=n=-55dB:d=1.5", "-an", "-f", "null", "-"]);
-const spans = (re: RegExp) => [...vf.matchAll(re)].map((m) => [Number(m[1]), Number(m[2])] as [number, number]);
-const blacks = spans(/black_start:([\d.]+) black_end:([\d.]+)/g);
-const black = blacks.filter((_, i) => i % 2 === 0); // first detector = real black, second (after negate) = white
-const white = blacks.filter((_, i) => i % 2 === 1);
+// two passes: both blackdetect instances log under the same name, so one pass cannot tell a black span from a white one
+// (the old "every second span is white" guess called the 2nd of three planned dark dips a white flash, qabar-ki-pehli-raat 2026-12-20)
+const vf = stderr(["-i", vid, "-vf", "scale=270:-2,blackdetect=d=0.15:pix_th=0.08,freezedetect=n=-55dB:d=1.5", "-an", "-f", "null", "-"]);
+const vw = stderr(["-i", vid, "-vf", "scale=270:-2,negate,blackdetect=d=0.15:pix_th=0.06", "-an", "-f", "null", "-"]);
+const spans = (log: string) => [...log.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as [number, number]);
+const black = spans(vf);
+const white = spans(vw);
 const fs = [...vf.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => Number(m[1]));
 const fe = [...vf.matchAll(/freeze_end: ([\d.]+)/g)].map((m) => Number(m[1]));
 const frozen = fs.map((a, i) => [a, fe[i] ?? dur] as [number, number]);
