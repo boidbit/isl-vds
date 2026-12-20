@@ -70,8 +70,12 @@ const Corner: React.FC<{ x: "left" | "right"; y: "top" | "bottom"; spin: number 
  * rays and gold motes behind it; the ayah-number rosette on top; the Arabic words light up one by one with the
  * recitation (the word being recited glows), the translation follows phrase by phrase; the reference on a ribbon.
  */
-export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: string; local: number; frames: number; top?: string; maxWidth?: number }> = ({ arabic, tarjuma, refText, local, frames, top = "50%", maxWidth = 980 }) => {
+/** `ka` / `kt` (0..1, optional): drive the Arabic word highlight and the tarjuma phrases separately (e.g. the Arabic
+ * while it is spoken, then the tarjuma while the narrator says it); both default to the card's own progress. */
+export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: string; local: number; frames: number; top?: string; maxWidth?: number; ka?: number; kt?: number }> = ({ arabic, tarjuma, refText, local, frames, top = "50%", maxWidth = 980, ka, kt }) => {
   const k = cl(local / Math.max(1, frames));
+  const kA = ka ?? k;
+  const kT = kt ?? k;
   const fade = interpolate(local, [0, 10, frames, frames + 10], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const open = ease(local / 16) * (1 - ease((local - frames) / 10));
   const ps = phrases(tarjuma);
@@ -161,9 +165,9 @@ export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: 
           {arabic && (
             <div style={{ fontFamily: "AmiriQuran, 'DejaVu Sans', serif", fontSize: 72, lineHeight: 1.8, direction: "rtl" }}>
               {words.map((w, i) => {
-                const on = cl((k - wStarts[i]) * 18);
+                const on = cl((kA - wStarts[i]) * 18);
                 const next = i + 1 < words.length ? wStarts[i + 1] : 0.95;
-                const now = k >= wStarts[i] && k < next ? 1 : 0;
+                const now = kA >= wStarts[i] && kA < next ? 1 : 0;
                 return (
                   <span
                     key={i}
@@ -189,7 +193,7 @@ export const TilawatCard: React.FC<{ arabic?: string; tarjuma: string; refText: 
           </svg>
           <div style={{ fontFamily: "'DejaVu Sans', Inter, sans-serif", fontWeight: 800, fontSize: 44, lineHeight: 1.32, color: "#fff6dc" }}>
             {ps.map((p, i) => {
-              const o = cl((k - pStarts[i]) * 14);
+              const o = cl((kT - pStarts[i]) * 14);
               return (
                 <span key={i} style={{ opacity: 0.18 + 0.82 * o }}>
                   {p}

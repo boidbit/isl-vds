@@ -30,20 +30,26 @@
   }
  },
  "assets": [
-  "sfx-wind",
+  "sfx-breeze",
+  "sfx-heartbeat-slow",
+  "sfx-rumble",
   "sfx-night-dogs",
   "sfx-rain",
-  "sfx-city-street",
-  "sfx-motorbike-idle",
+  "sfx-motorbike-pass",
+  "sfx-wall-clock",
   "sfx-latch",
-  "sfx-door",
-  "sfx-step",
-  "sfx-heartbeat-slow",
-  "sfx-whisper",
-  "sfx-riser",
+  "sfx-door-creak",
+  "sfx-slowmo",
   "sfx-shimmer",
+  "sfx-magic-shimmer",
   "sfx-rooster-dawn",
   "sfx-birds",
+  "sfx-footsteps-stone",
+  "sfx-bicycle-bell",
+  "sfx-city-street",
+  "sfx-rewind",
+  "sfx-whoosh",
+  "sfx-motorbike-start",
   "sfx-chime"
  ],
  "captionColor": "#ffd25a",
@@ -285,5 +291,46 @@
     ]
    }
   }
+ },
+ "cover": {
+  "top": {
+   "at": 366,
+   "zoom": 1.15,
+   "focus": [
+    0.42,
+    0.52
+   ]
+  },
+  "bottom": {
+   "at": 960,
+   "zoom": 1.45,
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "y": 290
+  },
+  "label": {
+   "ur": "DARWAZE PAR…",
+   "en": "AT HIS DOOR…"
+  },
+  "lines": {
+   "ur": [
+    "KAUN BAITHA",
+    "THA?!"
+   ],
+   "en": [
+    "WHO WAS",
+    "WAITING?!"
+   ]
+  },
+  "ribbon": {
+   "ur": "Sunan Abu Dawud 5095",
+   "en": "Sunan Abu Dawud 5095"
+  },
+  "colors": [
+   "#ffd83a",
+   "#ffd83a"
+  ]
  }
 }

@@ -108,3 +108,7 @@ All files below are from [Freesound](https://freesound.org), licence **CC0 1.0 (
 | `water-pour.mp3` | [pouring_water.mp3](https://freesound.org/people/Mullnet/sounds/164050/) | Mullnet | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `old-cough.mp3` | [old man cough](https://freesound.org/people/riippumattog/sounds/848383/) | riippumattog | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
 | `rooster-dawn.mp3` | [Rooster Crowing_27112016 [Processed]](https://freesound.org/people/cabled_mess/sounds/391313/) | cabled_mess | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `motorbike-pass.mp3` | [motorcycle real pass by slow Saravena, Colombia 2016.flac](https://freesound.org/people/kyles/sounds/405020/) | kyles | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `motorbike-start.mp3` | [Motorcycle Startup and Idle](https://freesound.org/people/brucehep/sounds/724080/) | brucehep | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `wall-clock.mp3` | [clock_ticking_mono.wav](https://freesound.org/people/Greaseball/sounds/666582/) | Greaseball | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |
+| `door-creak.mp3` | [Wooden_Door_Creaking_02](https://freesound.org/people/BlondPanda/sounds/778447/) | BlondPanda | [CC0](http://creativecommons.org/publicdomain/zero/1.0/) |

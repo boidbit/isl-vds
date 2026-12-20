@@ -26,3 +26,8 @@ CC0 = no credit needed, no restriction; this list is for our own record.
 - `rustic_stone_wall` by Dimitrios Savva: https://polyhaven.com/a/rustic_stone_wall
 - `blue_plaster_weathered` by Amal Kumar: https://polyhaven.com/a/blue_plaster_weathered
 - `dirt_floor` by eye-candy.xyz: https://polyhaven.com/a/dirt_floor
+- `red_brick_plaster_patch_02` by Rob Tuytel: https://polyhaven.com/a/red_brick_plaster_patch_02
+- `rough_pine_door` by Dimitrios Savva: https://polyhaven.com/a/rough_pine_door
+- `wood_peeling_paint_weathered` by Rob Tuytel, Dimitrios Savva: https://polyhaven.com/a/wood_peeling_paint_weathered
+- `brick_pavement_02` by Charlotte Baglioni: https://polyhaven.com/a/brick_pavement_02
+- `monastery_stone_floor` by Amal Kumar: https://polyhaven.com/a/monastery_stone_floor

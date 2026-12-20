@@ -75,6 +75,7 @@ import ameerSeAageJson from "../../../films/ameer-se-aage-kaun/film.json";
 import dasGhulamJson from "../../../films/das-ghulam-ek-kalima/film.json";
 import tumToBadshahJson from "../../../films/tum-to-badshah-ho/film.json";
 import qabarKiPehliRaatJson from "../../../films/qabar-ki-pehli-raat/film.json";
+import darwazeParKaunJson from "../../../films/darwaze-par-kaun/film.json";
 import uwaisJson from "../../../films/uwais-ki-dua/film.json";
 import { uwaisKiDuaVisuals } from "./UwaisKiDua";
 import daakuonJson from "../../../films/daakuon-ke-saamne-bachcha/film.json";
@@ -112,6 +113,7 @@ import { ameerSeAageVisuals } from "./AmeerSeAage";
 import { dasGhulamVisuals } from "./DasGhulam";
 import { tumToBadshahVisuals } from "./TumToBadshah";
 import { qabarKiPehliRaatVisuals } from "./QabarKiPehliRaat";
+import { darwazeParKaunVisuals } from "./DarwazeParKaun";
 import { FilmSchema, type Film } from "../film/schema";
 import type { FilmVisuals } from "../film/types";
 import { billiAurAuratVisuals } from "./BilliAurAurat";
@@ -171,6 +173,7 @@ export const FILMS: Record<string, { film: Film; visuals: FilmVisuals }> = {
   "das-ghulam-ek-kalima": { film: FilmSchema.parse(dasGhulamJson), visuals: dasGhulamVisuals },
   "tum-to-badshah-ho": { film: FilmSchema.parse(tumToBadshahJson), visuals: tumToBadshahVisuals },
   "qabar-ki-pehli-raat": { film: FilmSchema.parse(qabarKiPehliRaatJson), visuals: qabarKiPehliRaatVisuals },
+  "darwaze-par-kaun": { film: FilmSchema.parse(darwazeParKaunJson), visuals: darwazeParKaunVisuals },
   "uwais-ki-dua": { film: FilmSchema.parse(uwaisJson), visuals: uwaisKiDuaVisuals },
   "daakuon-ke-saamne-bachcha": { film: FilmSchema.parse(daakuonJson), visuals: daakuonKeSaamneVisuals },
   "nastik-jo-khud-haar-gaya": { film: FilmSchema.parse(nastikJson), visuals: nastikHaarVisuals },

@@ -364,4 +364,8 @@ export const LIBRARY: Record<string, { description: string; tags: string[]; buil
   "sfx-water-pour": { description: "pouring_water.mp3 (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-old-cough": { description: "old man cough (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
   "sfx-rooster-dawn": { description: "Rooster Crowing_27112016 [Processed] (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-motorbike-pass": { description: "Small motorcycle passing slowly in a town street (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-motorbike-start": { description: "Motorcycle start-up and idle (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-wall-clock": { description: "Wall clock ticking (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
+  "sfx-door-creak": { description: "Old wooden door creaking open (real, CC0)", tags: ["sound", "real"], builtFor: "library" },
 };

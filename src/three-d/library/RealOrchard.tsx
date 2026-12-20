@@ -11,7 +11,7 @@ import { Blades, Stones, scatterPoints, usePBR } from "./RealWorld";
 import { SEB, skyAt } from "./Orchard3D";
 
 // ------------------------------------------------------------------ light with shadows, time of day from the old sky table
-export const RealSebLights: React.FC<{ u: number; at: V3; shadow?: number; boost?: number; ambBoost?: number }> = ({ u, at, shadow = 22, boost = 1, ambBoost = 1 }) => {
+export const RealSebLights: React.FC<{ u: number; at: V3; shadow?: number; boost?: number; ambBoost?: number; sunDir?: V3 }> = ({ u, at, shadow = 22, boost = 1, ambBoost = 1, sunDir }) => {
   const s = skyAt(u);
   const light = useMemo(() => {
     const l = new THREE.DirectionalLight();
@@ -21,7 +21,8 @@ export const RealSebLights: React.FC<{ u: number; at: V3; shadow?: number; boost
     l.shadow.normalBias = 0.03;
     return l;
   }, []);
-  const sun = new THREE.Vector3(...s.sun).normalize();
+  // sunDir: an optional higher sun than the sky clock's (a bright mid-morning; the clock's own sun stays low)
+  const sun = new THREE.Vector3(...(sunDir ?? s.sun)).normalize();
   const cam = light.shadow.camera;
   cam.left = cam.bottom = -shadow;
   cam.right = cam.top = shadow;
