@@ -7,6 +7,25 @@ Newest first. Urdu Instagram account unless noted.
 From 2026-12-15 (CLAUDE.md "Reading a reel"): read each reel at ~3 h and 24 h, judge by skip % and share % (shares / views),
 not views, and add "posted with": first line kept/cut, spoken CTA yes/no/text-only, length in s (the owner edits at upload).
 
+### nazar-se-hifazat (Sahih Bukhari 3371 + Muslim 2708, dua against nazar), read at ~2 days (20 Dec, 10:56 on the owner's phone; Urdu IG; graph x-axis 18 → 20 Dec)
+**REVIEW ONLY: no rule or skill change from one reel; the 3 picks of 2026-12-20 only test the idea at the end.**
+Posted with: **not known yet** (asked the owner 2026-12-20: first line kept/cut, spoken ask, length). Length on the graph **0:46**.
+Cover: red label "BACHCHA RUWANSA…", "KAHIN NAZAR LAG GAYI?!", ribbon "Sahih Bukhari 3371".
+- Views **15,978** (viewers 13,689), avg watch **13 s of 46 s (28%)**, follows 19.
+- Rate tiles: skip **28.1%** (Lower), share **4.0%** (Higher), like 5.1% (Lower), save **2.5%** (Higher), repost 0.2% (Lower), comment 0.0% (Lower).
+- Icons: 712 likes, 1 comment, 26 reposts, **554 shares**, **354 saves**. 554 / 15,978 views = 3.5%; / 13,689 viewers = 4.05% (the tile uses viewers).
+- Sources: Reels tab 83.3%, Explore 13.5%, Feed 0.7%.
+- Views over time: steep on 18 Dec to ~13K, ~16K by 19-20 Dec, then flat.
+- Retention read-off (±5-8 pts): ~55% at 4-5 s, ~40% at 8 s, ~32% at 14 s, ~26% at 21 s, ~18% at 30 s, ~12% at 38 s, ~6-8% at the end. Hits: 57-65% at 5 s, 49-54% at 8-15 s, 42-46% at 25 s.
+- Script timing: line 1 hook (bachcha ruwansa, maa: nazar?) 0-5 s; line 2 background (Hasan-Husain, Ibrahim-Ismail-Ishaq) ~5-14 s; Arabic dua ~15-22 s; meaning, Muslim 2708 and "Aur aap…" after it.
+
+Reading (observations only):
+- Hook gate passed (skip 28.1%, inside the 21-37% person-first range).
+- Share 4.0% + save 2.5% = hit-level engine (hits 4.3-6.7%); same shape as the competitor dua reels (a utility dua: save it, send it to family).
+- The leak is the middle: from 8 s it sits ~10-20 pts under the hits. 5-14 s was information (line 2), and the dua, the thing people came for, was over by ~22 s of 46: a viewer who wants it saves it and leaves.
+- Views flattened after day 1 despite the shares: watch time is the likely brake (hypothesis, one reel).
+- Idea under test (picks of 2026-12-20): the dua / answer in the last ~10-15 s, 5-15 s = the person's problem getting worse (no background), a twist after the dua, a loop. Compare the 8 s and 25 s points of those reels with this row.
+
 ### ameer-se-aage-kaun (Sahih Muslim 595, zikr after namaz), read at ~3 h (18 Dec, 08:17 on the owner's phone; Urdu IG; graph x-axis puts the age at ~3 h)
 **REVIEW ONLY (same stance as the daaku row): no rule, skill or script changes from this row; n is one reel at 3 h.**
 Posted with (owner, 18 Dec): **about 05:00, no changes** (nothing cut, so first line + spoken IG ask kept; speed not stated). Length on the graph **0:42**.
