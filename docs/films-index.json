@@ -664,6 +664,21 @@
    }
   },
   {
+   "slug": "darwaze-par-kaun",
+   "title": "Darwaze Par Kaun?",
+   "first_line": "Darwaze Par Kaun? (Sunan Abi Dawud 5095, Sahih + Jami` at-Tirmidhi 3426, Sahih)",
+   "refs": [
+    "Abu Dawud 5095",
+    "Tirmidhi 3426"
+   ],
+   "on_main": true,
+   "archived_on_main": false,
+   "branches": [
+    "claude/elegant-faraday-fcd5ll"
+   ],
+   "release": null
+  },
+  {
    "slug": "das-ghulam-ek-kalima",
    "title": "Das Ghulam, Ek Kalima",
    "first_line": "Das Ghulam, Ek Kalima (Sahih al-Bukhari 6403): script v1, owner chose it 2026-12-19 (\"Das ghulam ek kalima par kaam karo\")",
