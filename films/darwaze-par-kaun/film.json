@@ -1,0 +1,289 @@
+{
+ "id": "darwaze-par-kaun",
+ "title": "Darwaze Par Kaun?",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Sunan Abi Dawud 5095 (Sahih, Al-Albani) https://sunnah.com/abudawud:5095",
+   "Jami` at-Tirmidhi 3426 (Sahih) https://sunnah.com/tirmidhi:3426"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": false,
+  "tempo": {
+   "ur": 1.08,
+   "en": 1.06
+  },
+  "maxPause": 0.15,
+  "endingsCall": "same",
+  "speakers": {
+   "narrator": {
+    "voice": "Algieba",
+    "style": "Hindi-Urdu Hindustani dastango, intimate and suspenseful: natural and steady, never rushed. Hushed and low at the start (someone lying in wait at a door at dawn, the young man unaware), tender worry on the mother at her window, a cold hush back at the door, tension rising on 'aaj der ho gayi thi… pair dehleez par', a held breath, then calm relief on 'aur wo ruk gaya'. Reverent, clear and unhurried on the Arabic dua (say the Arabic exactly as written, every word whole, no changes), warm and gentle on its meaning, quiet joy on 'tu bacha liya gaya', a hush of awe with a knowing smile as the devils step back, the devil's words low and defeated. The last question soft, slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+    "styleEn": "Warm, intimate English storyteller, suspenseful: natural and steady, never rushed. Hushed and low at the start (someone lying in wait at a door at dawn, the young man unaware), tender worry on the mother at her window, a cold hush back at the door, tension rising on 'Today he was late… his foot on the threshold', a held breath, then calm relief on 'and he stopped'. Reverent, clear and unhurried on the Arabic dua (say the Arabic exactly as written, every word whole, no changes), warm and gentle on its meaning, quiet joy on 'you are protected', a hush of awe with a knowing smile as the devils step back, the devil's words low and defeated. The last question soft, slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+   }
+  }
+ },
+ "assets": [
+  "sfx-wind",
+  "sfx-night-dogs",
+  "sfx-rain",
+  "sfx-city-street",
+  "sfx-motorbike-idle",
+  "sfx-latch",
+  "sfx-door",
+  "sfx-step",
+  "sfx-heartbeat-slow",
+  "sfx-whisper",
+  "sfx-riser",
+  "sfx-shimmer",
+  "sfx-rooster-dawn",
+  "sfx-birds",
+  "sfx-chime"
+ ],
+ "captionColor": "#ffd25a",
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "transitions": "none",
+ "handheld": 0.12,
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Darwaze ki ye dua apno tak pahunchao.",
+   "en": {
+    "text": "Pass this doorstep dua on to your own."
+   },
+   "noVoice": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1-ghaat",
+   "place": {
+    "ur": "Subah-subah",
+    "en": "Early morning"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Darwaze ke bahar koi ghaat lagaye baitha tha… aur use pata hi nahi tha.",
+     "voiceText": "दरवाज़े के बाहर कोई घात लगाए बैठा था… और उसे पता ही नहीं था।",
+     "en": {
+      "text": "Someone was lying in wait outside his door… and he had no idea."
+     },
+     "style": "hushed and low, a slow chill on the first half, almost a whisper at the end"
+    }
+   ]
+  },
+  {
+   "id": "s2-khidki",
+   "place": {
+    "ur": "Har raat",
+    "en": "Every night"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Maa ko sadak ka dar tha… raat bhar khidki se uski bike dhoondhti.",
+     "voiceText": "माँ को सड़क का डर था… रात भर खिड़की से उसकी बाइक ढूँढती।",
+     "en": {
+      "text": "His mother feared the road… all night she searched the window for his bike."
+     },
+     "style": "softer and tender, a mother's quiet worry"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Par darwaze par bhi koi baitha tha… jo maa ko kabhi nahi dikha.",
+     "voiceText": "पर दरवाज़े पर भी कोई बैठा था… जो माँ को कभी नहीं दिखा।",
+     "en": {
+      "text": "But someone sat at the door too… someone she never saw."
+     },
+     "style": "back to a cold hush, slower, a small pause before the second half"
+    }
+   ]
+  },
+  {
+   "id": "s3-dehleez",
+   "place": {
+    "ur": "Us subah",
+    "en": "That morning"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aaj der ho gayi thi. Darwaza khula, pair dehleez par…",
+     "voiceText": "आज देर हो गई थी। दरवाज़ा खुला, पैर दहलीज़ पर…",
+     "en": {
+      "text": "Today he was late. The door opened, his foot on the threshold…"
+     },
+     "style": "tension rising, short quick phrases, a held breath at the end"
+    },
+    {
+     "speaker": "narrator",
+     "text": "…aur wo ruk gaya, jaise roz rukta tha:",
+     "voiceText": "…और वो रुक गया, जैसे रोज़ रुकता था:",
+     "en": {
+      "text": "…and he stopped, as he did every day:"
+     },
+     "style": "release: calm and slower, a small warm smile in the voice"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Bismillahi, tawakkaltu 'alallah, la hawla wa la quwwata illa billah.",
+     "voiceText": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+     "en": {
+      "text": "Bismillahi, tawakkaltu 'alallah, la hawla wa la quwwata illa billah.",
+      "voiceText": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ"
+     },
+     "style": "reverent, clear and unhurried, a calm recitation of the Arabic dua exactly as written, every word whole, soft pauses at the commas"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Allah ke naam se, maine Allah par bharosa kiya, uske siwa na koi taaqat hai, na quwwat.",
+     "voiceText": "अल्लाह के नाम से, मैंने अल्लाह पर भरोसा किया, उसके सिवा न कोई ताक़त है, न क़ुव्वत।",
+     "en": {
+      "text": "In the name of Allah, I trust in Allah; there is no might and no power except by Allah."
+     },
+     "style": "warm and gentle, the meaning said like a promise"
+    }
+   ]
+  },
+  {
+   "id": "s4-wada",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Rasoolullah ﷺ ne farmaya: ghar se nikalte waqt jo ye kahe, usse kaha jaata hai: tujhe raah mili, kifayat hui, aur tu bacha liya gaya.",
+     "voiceText": "रसूलुल्लाह सल्लल्लाहु अलैहि वसल्लम ने फ़रमाया: घर से निकलते वक़्त जो ये कहे, उससे कहा जाता है: तुझे राह मिली, किफ़ायत हुई, और तू बचा लिया गया।",
+     "en": {
+      "text": "The Prophet ﷺ said: whoever says this when leaving home is told, you are guided, you are sufficed, you are protected.",
+      "voiceText": "The Prophet, peace be upon him, said: whoever says this when leaving home is told, you are guided, you are sufficed, you are protected."
+     },
+     "style": "warm and steady, quiet joy rising on the last three phrases"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Darwaze par baithe shaitan peeche hat gaye… aur ek doosre se bola: aise aadmi ka tu kya bigaadega?",
+     "voiceText": "दरवाज़े पर बैठे शैतान पीछे हट गए… और एक दूसरे से बोला: ऐसे आदमी का तू क्या बिगाड़ेगा?",
+     "en": {
+      "text": "The devils at the door step back… and one says to the other: what can you do to such a man?"
+     },
+     "style": "a hush of awe with a knowing smile; the devil's question low and defeated"
+    }
+   ]
+  },
+  {
+   "id": "s5-sawaal",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… kal subah darwaze par kya kahenge?",
+     "voiceText": "और आप… कल सुबह दरवाज़े पर क्या कहेंगे?",
+     "en": {
+      "text": "And you… what will you say at the door tomorrow?"
+     },
+     "style": "soft, slow and personal"
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "ur": {
+   "title": "Darwaze ke bahar koi ghaat lagaye baitha tha… aur use pata nahi tha 🚪",
+   "alts": [
+    "Maa ko sadak ka dar tha… par darwaze par kaun baitha tha? 🚪",
+    "Roz subah dehleez par ruk kar wo kya kehta tha? Aakhir tak dekhna 🚪"
+   ],
+   "description": "Roz subah wo kaam par nikalta, aur maa raat bhar khidki se uski raah dekhti. Par darwaze ke bahar bhi koi baitha tha… jo maa ko kabhi nahi dikha. Us subah use der ho gayi thi… 🚪\n\n💬 Aur aap… kal subah darwaze par kya kahenge?\n\n📖 Reference: Sunan Abi Dawud 5095 (Sahih, Al-Albani) https://sunnah.com/abudawud:5095 · Jami` at-Tirmidhi 3426 (Sahih) https://sunnah.com/tirmidhi:3426\nRiwayat ka khulasa: Rasoolullah ﷺ ne farmaya: jab aadmi ghar se nikalte waqt kahe \"Bismillahi, tawakkaltu 'alallah, la hawla wa la quwwata illa billah\", to us waqt kaha jaata hai: tujhe hidayat mili, kifayat hui aur tu bacha liya gaya. Shaitan us se door hat jaate hain, aur ek doosra shaitan kehta hai: us aadmi ka tu kya kar lega jise hidayat mili, kifayat hui aur jo bacha liya gaya?\nKahani mein maa-bete ke hisse tasawwur par mabni hain; dua aur uska inaam Hadith ke mutabiq hai.\n\n🔔 Aisi aur kahaniyon ke liye channel subscribe karein.",
+   "hashtags": [
+    "#Dua",
+    "#GharSeNikalneKiDua",
+    "#Bismillah",
+    "#Tawakkul",
+    "#Hadith",
+    "#AbuDawud",
+    "#IslamicStory",
+    "#UrduKahani",
+    "#Maa",
+    "#Islam",
+    "#Shorts"
+   ]
+  },
+  "en": {
+   "title": "Someone lay in wait outside his door… and he had no idea 🚪",
+   "alts": [
+    "His mother feared the road… but who was waiting at the door? 🚪",
+    "What did he whisper at the door every morning? Watch till the end 🚪"
+   ],
+   "description": "Every morning he left for work, and every night his mother watched the road from her window. But someone was waiting at his door too… someone she never saw. That morning, he was late… 🚪 An Islamic story from the Hadith.\n\n💬 And you… what will you say at the door tomorrow?\n\n📖 Reference: Sunan Abi Dawud 5095 (Sahih, Al-Albani) https://sunnah.com/abudawud:5095 · Jami` at-Tirmidhi 3426 (Sahih) https://sunnah.com/tirmidhi:3426\nMeaning: The Prophet ﷺ said: when a man leaves his house and says \"In the name of Allah, I trust in Allah; there is no might and no power except by Allah\", it is said to him: you are guided, sufficed and protected. The devils move away from him, and another devil says: what can you do with a man who is guided, sufficed and protected?\nThe mother-and-son parts are imagined; the dua and its reward are from the Hadith.\n\n🔔 Subscribe for more stories.",
+   "hashtags": [
+    "#Dua",
+    "#Hadith",
+    "#StoryTime",
+    "#Islam",
+    "#Protection",
+    "#Reminder",
+    "#Shorts"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "Darwaze par kaun baitha tha? 🚪",
+    "description": "Darwaze ke bahar koi ghaat lagaye baitha tha… aur use pata hi nahi tha 🚪\nDarwaze ki ye dua apno tak pahunchao.\n📖 Abu Dawud 5095 (Sahih) · Tirmidhi 3426",
+    "hashtags": [
+     "#Dua",
+     "#Bismillah",
+     "#Islam",
+     "#Kahani",
+     "#Rajab"
+    ]
+   },
+   "en": {
+    "title": "Who was waiting at his door? 🚪",
+    "description": "Someone lay in wait outside his door… and he had no idea 🚪\nPass this doorstep dua on to your own.\n📖 Abu Dawud 5095 (Sahih) · Tirmidhi 3426",
+    "hashtags": [
+     "#Dua",
+     "#Hadith",
+     "#StoryTime",
+     "#Islam",
+     "#Protection"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "Darwaze par kaun tha? 🚪",
+    "description": "Darwaze ke bahar koi ghaat lagaye baitha tha… aur use pata hi nahi tha 🚪\nAap ghar se nikalte waqt kya kehte hain? Comment mein batayein.\n📖 Abu Dawud 5095 (Sahih) · Tirmidhi 3426",
+    "hashtags": [
+     "#Dua",
+     "#Hadith",
+     "#Family",
+     "#Islam",
+     "#Maa"
+    ]
+   },
+   "en": {
+    "title": "Who was at the door? 🚪",
+    "description": "Someone lay in wait outside his door… and he had no idea 🚪\nWhat do you say when you leave home? Tell us in the comments.\n📖 Abu Dawud 5095 (Sahih) · Tirmidhi 3426",
+    "hashtags": [
+     "#Dua",
+     "#Family",
+     "#Hadith",
+     "#Islam",
+     "#Mother"
+    ]
+   }
+  }
+ }
+}

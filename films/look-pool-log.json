@@ -581,6 +581,30 @@
      "role": "side"
     }
    ]
+  },
+  {
+   "film": "darwaze-par-kaun",
+   "date": "2026-12-20",
+   "picks": [
+    {
+     "id": "mazdoor",
+     "palette": 2,
+     "seed": 9701,
+     "role": "lead"
+    },
+    {
+     "id": "maa",
+     "palette": 0,
+     "seed": 9702,
+     "role": "side"
+    },
+    {
+     "id": "kisan",
+     "palette": 1,
+     "seed": 9703,
+     "role": "side"
+    }
+   ]
   }
  ]
 }
