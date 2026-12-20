@@ -6,11 +6,10 @@ OK  s2-khidki#1          100%  script: But someone sat at the door too… someon
                          heard:  But someone sat at the door too, someone she never saw.
 OK  s3-dehleez#0         100%  script: Today he was late. The door opened, his foot on the threshold…
                          heard:  Today, he was late. The door opened, his foot on the threshold.
-BAD s3-dehleez#1          83%  script: …and he stopped, as he did every day:
-                         heard:  and he stopped, as he did every day. Bismillah.
-                         !! extra at end: 'bsmllh'
-OK  s3-dehleez#2          90% ARABIC  script: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ
-                         heard:  توكلت على الله لا حول ولا قوة إلا بالله
+OK  s3-dehleez#1         100%  script: …and he stopped, as he did every day:
+                         heard:  And he stopped, as he did every day.
+OK  s3-dehleez#2         100% ARABIC  script: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ
+                         heard:  بسم الله توكلت على الله لا حول ولا قوة إلا بالله
 OK  s3-dehleez#3         100%  script: In the name of Allah, I trust in Allah; there is no might and no power except by Allah.
                          heard:  In the name of Allah, I trust in Allah, there is no might and no power except by Allah.
 OK  s4-wada#0            100%  script: The Prophet, peace be upon him, said: whoever says this when leaving home is told, you are guided, you are sufficed, you are protected.
@@ -22,6 +21,5 @@ OK  s5-sawaal#0          100%  script: And you… what will you say at the door 
 !! cut at 22.54s is inside speech
 
 salawat: script 1x, heard 1x
-RESULT: 2 problem(s):
-  s3-dehleez#1: extra at end: 'bsmllh'
+RESULT: 1 problem(s):
   cut at 22.54s of the raw take is inside speech (half a word goes to the wrong line)
