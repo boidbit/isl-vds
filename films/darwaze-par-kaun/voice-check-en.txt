@@ -9,17 +9,15 @@ OK  s3-dehleez#0         100%  script: Today he was late. The door opened, his f
 OK  s3-dehleez#1         100%  script: …and he stopped, as he did every day:
                          heard:  And he stopped, as he did every day.
 OK  s3-dehleez#2         100% ARABIC  script: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ
-                         heard:  بسم الله توكلت على الله لا حول ولا قوة إلا بالله
+                         heard:  بسم الله توكلتُ على الله لا حول ولا قوة إلا بالله
 OK  s3-dehleez#3         100%  script: In the name of Allah, I trust in Allah; there is no might and no power except by Allah.
-                         heard:  In the name of Allah, I trust in Allah, there is no might and no power except by Allah.
+                         heard:  In the name of Allah, I trust in Allah. There is no might and no power except by Allah.
 OK  s4-wada#0            100%  script: The Prophet, peace be upon him, said: whoever says this when leaving home is told, you are guided, you are sufficed, you are protected.
                          heard:  The Prophet, peace be upon him, said, whoever says this when leaving home is told, you are guided, you are sufficed, you are protected.
 OK  s4-wada#1            100%  script: The devils at the door step back… and one says to the other: what can you do to such a man?
                          heard:  The devil's at the door, step back. And one says to the other, what can you do to such a man?
 OK  s5-sawaal#0          100%  script: And you… what will you say at the door tomorrow?
                          heard:  And you, what will you say at the door tomorrow?
-!! cut at 22.54s is inside speech
 
 salawat: script 1x, heard 1x
-RESULT: 1 problem(s):
-  cut at 22.54s of the raw take is inside speech (half a word goes to the wrong line)
+RESULT: OK, every clip says exactly its line
