@@ -1,0 +1,301 @@
+{
+ "id": "qabar-ki-pehli-raat",
+ "title": "Qabar Ki Pehli Raat",
+ "fps": 30,
+ "format": "short",
+ "motionBlur": 1,
+ "source": {
+  "references": [
+   "Sahih al-Bukhari 1338 https://sunnah.com/bukhari:1338",
+   "Jami` at-Tirmidhi 1071 (Hasan) https://sunnah.com/tirmidhi:1071"
+  ],
+  "verified": false
+ },
+ "voice": {
+  "enabled": true,
+  "model": "gemini-3.8-flash-tts",
+  "oneCall": true,
+  "speakers": {
+   "narrator": {
+    "voice": "Algieba",
+    "style": "Hindi-Urdu Hindustani dastango, warm and intimate: natural and steady, never rushed. Hushed and tender at the start (a little boy at his father's fresh grave), a whisper of awe on the footsteps, quiet and reverent on the angels' question, warm wonder and relief when the grave fills with light, a catch of grief on the boy crying at home, then peaceful and almost smiling on 'so jao, dulhe ki tarah'. The last question soft, slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+    "styleEn": "English storyteller, warm and intimate: natural and steady, never rushed. Hushed and tender at the start (a little boy at his father's fresh grave), a whisper of awe on the footsteps, quiet and reverent on the angels' question, warm wonder and relief when the grave fills with light, a catch of grief on the boy crying at home, then peaceful and almost smiling on 'sleep like a newlywed'. The last question soft, slow and personal. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+   },
+   "abba": {
+    "voice": "Iapetus",
+    "style": "Hindi-Urdu speaking a kind, plain shopkeeper father of about 45: warm, clear and gentle, a little husky. His testimony is calm, sure and peaceful, the simple words he said every morning; his question about going home is eager and joyful, a father who can't wait to give his family good news, with a small catch of longing. Never sounds like the narrator. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own",
+    "styleEn": "English speaking a kind, plain shopkeeper father of about 45: warm, clear and gentle, a little husky. His testimony is calm, sure and peaceful, the simple words he said every morning; his question about going home is eager and joyful, a father who can't wait to give his family good news, with a small catch of longing. Never sounds like the narrator. Read exactly the given words, nothing added or left out; a <long pause> tag is a silent pause, never say it. STRICT: speak ONLY the lines given, word for word, in order; never add, explain, repeat or improvise any sentence of your own"
+   }
+  },
+  "tempo": {
+   "ur": 1.08,
+   "en": 1.06
+  },
+  "maxPause": 0.15,
+  "endingsCall": "same"
+ },
+ "assets": [
+  "sfx-breeze",
+  "sfx-crows",
+  "sfx-steps-mud",
+  "sfx-dig",
+  "sfx-keys",
+  "sfx-shutter",
+  "sfx-padlock",
+  "sfx-rumble",
+  "sfx-scrape",
+  "sfx-shimmer",
+  "sfx-magic-shimmer",
+  "sfx-heartbeat-slow",
+  "sfx-crickets",
+  "sfx-room-fan",
+  "sfx-breath-sigh",
+  "sfx-cloth",
+  "sfx-rooster-dawn",
+  "sfx-birds",
+  "sfx-chime"
+ ],
+ "captionColor": "#ffd25a",
+ "languages": [
+  "ur",
+  "en"
+ ],
+ "captions": {
+  "ur": true,
+  "en": true
+ },
+ "transitions": "none",
+ "handheld": 0.12,
+ "endings": {
+  "youtube": {
+   "speaker": "narrator",
+   "text": "Ye khushkhabri apno tak pahunchao.",
+   "en": {
+    "text": "Pass this good news on to your own."
+   },
+   "noVoice": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1-qabristan",
+   "place": {
+    "ur": "Qabristan",
+    "en": "The graveyard"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Abba ko dafna kar sab laut gaye… beta sochta raha: aaj raat andhere mein, abba akele kaise?",
+     "voiceText": "अब्बा को दफ़ना कर सब लौट गए… बेटा सोचता रहा: आज रात अंधेरे में, अब्बा अकेले कैसे?",
+     "en": {
+      "text": "They buried his father and left… the boy kept thinking: tonight, in the dark, all alone?"
+     },
+     "style": "hushed and tender, a child's worry in the voice; a small break on 'abba akele kaise?'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Jaate qadmon ki aahat… abba sun rahe the.",
+     "voiceText": "जाते क़दमों की आहट… अब्बा सुन रहे थे।",
+     "en": {
+      "text": "The footsteps faded… and his father heard them."
+     },
+     "style": "a whisper of awe, slow on 'aahat', almost silent at the end"
+    }
+   ]
+  },
+  {
+   "id": "s2-sawaal",
+   "place": {
+    "ur": "Qabar ke andar",
+    "en": "Inside the grave"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Phir do farishte aaye: \"Muhammad ﷺ ke baare mein kya kehte the?\"",
+     "voiceText": "फिर दो फ़रिश्ते आए: \"मुहम्मद सल्लल्लाहु अलैहि वसल्लम के बारे में क्या कहते थे?\"",
+     "en": {
+      "text": "Then two angels came: \"What did you say about Muhammad ﷺ?\"",
+      "voiceText": "Then two angels came: \"What did you say about Muhammad, peace be upon him?\""
+     },
+     "style": "quiet and reverent, unhurried; the question clear and grave"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Zabaan par wahi aaya, jo roz dukaan kholte hue kehte the:",
+     "voiceText": "ज़बान पर वही आया, जो रोज़ दुकान खोलते हुए कहते थे:",
+     "en": {
+      "text": "Out came the words he said each morning, opening his shop:"
+     },
+     "style": "gently, a soft knowing warmth, leading into his answer"
+    },
+    {
+     "speaker": "abba",
+     "text": "Main gawahi deta hoon, woh Allah ke bande aur uske Rasool hain.",
+     "voiceText": "मैं गवाही देता हूँ, वो अल्लाह के बंदे और उसके रसूल हैं।",
+     "en": {
+      "text": "I testify: he is Allah's servant and His Messenger."
+     },
+     "style": "calm, sure and peaceful, the same simple words he said every morning; firm and clear on 'gawahi'"
+    }
+   ]
+  },
+  {
+   "id": "s3-roshni",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Qabar sattar-sattar haath chaudi ho gayi, roshan ho gayi: \"Ab so jao.\"",
+     "voiceText": "क़ब्र सत्तर-सत्तर हाथ चौड़ी हो गई, रौशन हो गई: \"अब सो जाओ।\"",
+     "en": {
+      "text": "The grave widened, seventy cubits each way, full of light: \"Now sleep.\""
+     },
+     "style": "wonder and relief opening up, warm light in the voice; tender on 'Ab so jao'"
+    },
+    {
+     "speaker": "abba",
+     "text": "Kya main ghar jaakar, ghar walon ko bata aaun?",
+     "voiceText": "क्या मैं घर जाकर, घर वालों को बता आऊँ?",
+     "en": {
+      "text": "May I go home and tell my family?"
+     },
+     "style": "eager and joyful, a father who can't wait to tell his family good news; a small catch of longing"
+    }
+   ]
+  },
+  {
+   "id": "s4-do-raatein",
+   "place": {
+    "ur": "Ghar, usi raat",
+    "en": "Home, that night"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Ghar mein beta raat bhar roya… use kya pata, abba khushkhabri dene aana chahte the.",
+     "voiceText": "घर में बेटा रात भर रोया… उसे क्या पता, अब्बा ख़ुशख़बरी देने आना चाहते थे।",
+     "en": {
+      "text": "At home, the boy cried all night… not knowing his father wanted to bring good news."
+     },
+     "style": "a catch of grief, soft and close; tender irony on 'use kya pata'"
+    },
+    {
+     "speaker": "narrator",
+     "text": "Jawab mila: \"So jao, dulhe ki tarah… jise uska sabse pyara hi jagata hai.\"",
+     "voiceText": "जवाब मिला: \"सो जाओ, दूल्हे की तरह… जिसे उसका सबसे प्यारा ही जगाता है।\"",
+     "en": {
+      "text": "The answer came: \"Sleep like a newlywed… whom only his dearest one wakes.\""
+     },
+     "style": "peaceful, almost smiling, very gentle and slow on 'dulhe ki tarah'"
+    }
+   ]
+  },
+  {
+   "id": "s5-subah",
+   "place": {
+    "ur": "Agli subah",
+    "en": "Next morning"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Aur aap… roz kya kehte hain?",
+     "voiceText": "और आप… रोज़ क्या कहते हैं?",
+     "en": {
+      "text": "And you… what do you say each day?"
+     },
+     "style": "soft, slow and personal"
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "ur": {
+   "title": "Abba ko dafna kar sab laut gaye… us raat qabar mein kya hua? 🤲",
+   "alts": [
+    "Qabar ki pehli raat… beta ghar par roya, aur abba? 🤲",
+    "Beta poochta raha: abba andhere mein akele kaise? Aakhir tak dekhna 🤲"
+   ],
+   "description": "Abba ko mitti de kar sab laut gaye. Chhota beta raat bhar sochta raha: andhere mein, akele, abba kaise honge? Us raat qabar mein jo hua, woh Rasoolullah ﷺ ne khud bataya… 🤲\n\n💬 Aur aap… roz kya kehte hain?\n\n📖 Reference: Sahih al-Bukhari 1338 https://sunnah.com/bukhari:1338 · Jami` at-Tirmidhi 1071 (Hasan) https://sunnah.com/tirmidhi:1071\nRiwayat ka khulasa: Rasoolullah ﷺ ne farmaya: dafnane ke baad murda laut-te logon ke qadmon ki aahat sunta hai. Do farishte use bitha kar poochte hain: is shakhs (Muhammad ﷺ) ke baare mein tum kya kehte the? Momin wahi kehta hai jo duniya mein kehta tha: main gawahi deta hoon ki woh Allah ke bande aur uske Rasool hain. Phir uski qabar sattar-sattar haath kushada aur roshan kar di jaati hai, aur kaha jaata hai: so jao. Woh kehta hai: kya main ghar walon ko jaakar bata doon? Kaha jaata hai: us dulhe ki tarah so jao jise uske ghar ka sabse pyara hi jagata hai. Aur munafiq kehta hai: mujhe nahi pata, log jo kehte the main bhi keh deta tha; phir use azaab hota hai.\n🎨 Beta, dukaan aur ghar tasawwur par mabni hain; Hadith ka hissa jaisa hai waisa.\n\n🔔 Aisi kahaniyon ke liye subscribe karein.",
+   "hashtags": [
+    "#Qabar",
+    "#SahihBukhari",
+    "#LifeLessons",
+    "#Akhirat",
+    "#Rajab",
+    "#Islam",
+    "#Kalima",
+    "#Deen",
+    "#Shorts"
+   ]
+  },
+  "en": {
+   "title": "His father was buried… what happened in the grave that night? 🤲",
+   "alts": [
+    "The first night in the grave… what did the Prophet ﷺ say happens? 🤲",
+    "A boy asked: is Abba alone in the dark? Watch till the end 🤲"
+   ],
+   "description": "An Islamic story from the Hadith. They buried his father, and the little boy kept wondering all night: alone, in the dark, how is Abba? What happens in the grave that first night, the Prophet ﷺ himself described… 🤲\n\n💬 And you… what do you say each day?\n\n📖 Reference: Sahih al-Bukhari 1338 https://sunnah.com/bukhari:1338 · Jami` at-Tirmidhi 1071 (Hasan) https://sunnah.com/tirmidhi:1071\nMeaning: The Prophet ﷺ said that after the burial the dead person hears the footsteps of the people leaving. Two angels make him sit and ask: what did you say about this man, Muhammad ﷺ? The believer says what he used to say: I testify that he is Allah's servant and His Messenger. His grave is widened seventy cubits by seventy and filled with light, and he is told: sleep. He asks: may I go back and tell my family? He is told: sleep like a newlywed, whom only the dearest of his family wakes. The hypocrite says: I don't know, I said what people said; and he is punished.\n🎨 The boy, the shop and the home are imagined; the Hadith part is as narrated.\n\n🔔 Subscribe for more stories like this.",
+   "hashtags": [
+    "#Hope",
+    "#SahihBukhari",
+    "#Storytelling",
+    "#Akhirah",
+    "#Afterlife",
+    "#Islam",
+    "#Grave",
+    "#Deen",
+    "#Shorts"
+   ]
+  },
+  "instagram": {
+   "ur": {
+    "title": "Us raat qabar mein kya hua? 🤲",
+    "description": "Abba ko dafna kar sab laut gaye… chhota beta sochta raha: andhere mein abba akele kaise? 🤲\nYe khushkhabri apno tak pahunchao.\n📖 Sahih Bukhari 1338 · Tirmidhi 1071 (Hasan)",
+    "hashtags": [
+     "#Qabar",
+     "#SahihBukhari",
+     "#Islam",
+     "#Kahani",
+     "#Akhirat"
+    ]
+   },
+   "en": {
+    "title": "What happened in the grave that night? 🤲",
+    "description": "They buried his father… the boy kept wondering: is Abba alone in the dark? 🤲\nPass this good news on to your own.\n📖 Sahih al-Bukhari 1338 · Tirmidhi 1071 (Hasan)",
+    "hashtags": [
+     "#Hope",
+     "#SahihBukhari",
+     "#Islam",
+     "#StoryTime",
+     "#Akhirah"
+    ]
+   }
+  },
+  "facebook": {
+   "ur": {
+    "title": "Us raat qabar mein kya hua? 🤲",
+    "description": "Abba ko dafna kar sab laut gaye… us raat qabar mein kya hua? 🤲\nAap roz kaunsi baat zabaan par rakhte hain? Comment mein batayein.\n📖 Sahih Bukhari 1338 · Tirmidhi 1071 (Hasan)",
+    "hashtags": [
+     "#Qabar",
+     "#SahihBukhari",
+     "#Deen",
+     "#Family",
+     "#Akhirat"
+    ]
+   },
+   "en": {
+    "title": "What happened in the grave that night? 🤲",
+    "description": "His father was buried… what happened in the grave that night? 🤲\nWhat words are on your lips every day? Tell us in the comments.\n📖 Sahih al-Bukhari 1338 · Tirmidhi 1071 (Hasan)",
+    "hashtags": [
+     "#Hope",
+     "#SahihBukhari",
+     "#Deen",
+     "#Family",
+     "#Akhirah"
+    ]
+   }
+  }
+ }
+}

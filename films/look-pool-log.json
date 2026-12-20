@@ -551,6 +551,36 @@
     }
    ],
    "note": "lead chosen by hand: the random draw gave mazdoor (das-ghulam's lead, picker fallback bug, fixed); pardesi = muhajir/emigrant of the story, styled fatehaal (owner). Wife = maa (age fits), not nani."
+  },
+  {
+   "film": "qabar-ki-pehli-raat",
+   "date": "2026-12-20",
+   "picks": [
+    {
+     "id": "ladka",
+     "palette": 2,
+     "seed": 9601,
+     "role": "lead"
+    },
+    {
+     "id": "nani",
+     "palette": 1,
+     "seed": 9602,
+     "role": "side"
+    },
+    {
+     "id": "dukaandaar",
+     "palette": 0,
+     "seed": 9603,
+     "role": "side"
+    },
+    {
+     "id": "buzurg-ganja",
+     "palette": 0,
+     "seed": 9604,
+     "role": "side"
+    }
+   ]
   }
  ]
 }

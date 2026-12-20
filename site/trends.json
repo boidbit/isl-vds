@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "note": "Trend tags for BOTH channels (en = English, ur = Urdu/Hindi). Used twice: scripts/hashtags.mjs bakes the ones active on build day into film.json (every new film, owner 2026-12-16), and the videos page adds anything newer at copy time (it skips tags the film already has; Instagram stays at its 5-tag cap). Only multi-week tags: no Friday-type one-day tags. 'hot' = hand-picked by Claude per film (web search first; if the search finds no real trend, own judgement, marked source:judgement) with an 'expires' date. 'seasonal' = windows with expected dates (Ramadan 2027 ~7-8 Feb, Eid al-Fitr ~9-10 Mar, Eid al-Adha ~16-17 May; moon sighting moves them by a day), started early because Ramadan / Hajj content is searched before the date. Event tags for ONE event (Isra Mi'raj, Ashura, Mawlid) go in only when the story is about it. Add the next year's windows by April 2027.",
   "hot": [
     {
@@ -68,7 +68,10 @@
       "url": "https://www.dailymotion.com/video/xastigy",
       "added": "2026-12-18",
       "expires": "2027-01-29",
-      "label": "Akhirah"
+      "label": "Akhirah",
+      "films": [
+        "qabar-ki-pehli-raat"
+      ]
     },
     {
       "tag": "#Qiyamat",
@@ -139,6 +142,34 @@
       "added": "2026-12-19",
       "expires": "2027-01-30",
       "label": "Alhamdulillah"
+    },
+    {
+      "tag": "#Afterlife",
+      "lang": [
+        "en"
+      ],
+      "label": "Afterlife",
+      "why": "Grave / barzakh story (qabar-ki-pehli-raat): the plain global word reaches viewers who never search 'Islamic'; judgement, the 2026-12-20 search found no dated trend data (afterlife / barzakh topics stay searched: https://yaqeeninstitute.org/topic/afterlife.md).",
+      "source": "judgement",
+      "added": "2026-12-20",
+      "expires": "2027-01-31",
+      "films": [
+        "qabar-ki-pehli-raat"
+      ]
+    },
+    {
+      "tag": "#Akhirat",
+      "lang": [
+        "ur"
+      ],
+      "label": "Akhirat",
+      "why": "Urdu/Hindi spelling for Akhirah, fits the grave story; judgement (search 2026-12-20 found only volume lists, e.g. https://best-hashtags.com/hashtag/qabar/, no momentum).",
+      "source": "judgement",
+      "added": "2026-12-20",
+      "expires": "2027-01-31",
+      "films": [
+        "qabar-ki-pehli-raat"
+      ]
     }
   ],
   "seasonal": [
