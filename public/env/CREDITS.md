@@ -17,3 +17,12 @@ CC0 = no credit needed, no restriction; this list is for our own record.
 - `dirty_carpet` by Rohit Seervi: https://polyhaven.com/a/dirty_carpet
 - `quatrefoil_jacquard_fabric` by colormass, Rico Cilliers: https://polyhaven.com/a/quatrefoil_jacquard_fabric
 - `wood_planks_dirt` by Rob Tuytel: https://polyhaven.com/a/wood_planks_dirt
+- `excavated_soil_wall` by Amal Kumar: https://polyhaven.com/a/excavated_soil_wall
+- `brown_mud_leaves_01` by Rob Tuytel: https://polyhaven.com/a/brown_mud_leaves_01
+- `dry_ground_01` by Rob Tuytel: https://polyhaven.com/a/dry_ground_01
+- `painted_metal_shutter` by Dario Barresi, Rico Cilliers, Charlotte Baglioni: https://polyhaven.com/a/painted_metal_shutter
+- `rusty_metal_shutter` by Charlotte Baglioni: https://polyhaven.com/a/rusty_metal_shutter
+- `damaged_plaster` by Amal Kumar: https://polyhaven.com/a/damaged_plaster
+- `rustic_stone_wall` by Dimitrios Savva: https://polyhaven.com/a/rustic_stone_wall
+- `blue_plaster_weathered` by Amal Kumar: https://polyhaven.com/a/blue_plaster_weathered
+- `dirt_floor` by eye-candy.xyz: https://polyhaven.com/a/dirt_floor
