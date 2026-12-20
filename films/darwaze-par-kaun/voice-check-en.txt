@@ -1,0 +1,33 @@
+OK  s1-ghaat#0           100%  script: Someone was lying in wait outside his door… and he had no idea.
+                         heard:  Someone was lying in wait outside his door, and he had no idea.
+OK  s2-khidki#0          100%  script: His mother feared the road… all night she searched the window for his bike.
+                         heard:  His mother feared the road. All night she searched the window for his bike.
+OK  s2-khidki#1          100%  script: But someone sat at the door too… someone she never saw.
+                         heard:  But someone sat at the door too, someone she never saw.
+BAD s3-dehleez#0          88%  script: Today he was late. The door opened, his foot on the threshold…
+                         heard:  Today he was late, the door opened, his foot on the threshold, and he stopped.
+                         !! extra at end: 'ndhstppd'
+BAD s3-dehleez#1          50%  script: …and he stopped, as he did every day:
+                         heard:  as he did every day. Bismillah.
+                         !! missing at start: 'ndhstppd'
+                         !! extra at end: 'bsmllh'
+                         !! does not match the script (50%)
+OK  s3-dehleez#2          72% ARABIC  script: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ
+                         heard:  تَوَكَلْتُوا أَلَى اللَّهُ لَا حَوْلَا وَلَا قُوَتًا إِلَّا بِاللَّهُ بسم الله
+BAD s3-dehleez#3          87%  script: In the name of Allah, I trust in Allah; there is no might and no power except by Allah.
+                         heard:  I trust in Allah. There is no might and no power except by Allah.
+                         !! missing at start: 'nthnmfllh'
+OK  s4-wada#0            100%  script: The Prophet, peace be upon him, said: whoever says this when leaving home is told, you are guided, you are sufficed, you are protected.
+                         heard:  The Prophet, peace be upon him, said, Whoever says this when leaving home is told, You are guided, you are sufficed, you are protected.
+OK  s4-wada#1            100%  script: The devils at the door step back… and one says to the other: what can you do to such a man?
+                         heard:  The devil's at the door, step back. And one says to the other, what can you do to such a man?
+OK  s5-sawaal#0          100%  script: And you… what will you say at the door tomorrow?
+                         heard:  And you, what will you say at the door tomorrow?
+
+salawat: script 1x, heard 1x
+RESULT: 5 problem(s):
+  s3-dehleez#0: extra at end: 'ndhstppd'
+  s3-dehleez#1: missing at start: 'ndhstppd'
+  s3-dehleez#1: extra at end: 'bsmllh'
+  s3-dehleez#1: does not match the script (50%)
+  s3-dehleez#3: missing at start: 'nthnmfllh'
