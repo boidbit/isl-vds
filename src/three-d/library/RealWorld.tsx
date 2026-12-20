@@ -41,17 +41,23 @@ const loadImg = (path: string, srgb: boolean) => {
 // delayRender timeout was hit (GitHub part 0 of aadha-seb-real, 2026-12-17). Now: wait a moment for the others, draw twice, release all.
 const waiting: number[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
-let lastAdvance: ((t: number) => void) | null = null;
+// every canvas that got new textures is drawn again, not only the last one: with two worlds mounted at once (the Shorts
+// loop blends frame 0 over the last frames) only the second canvas was redrawn and the first one showed its sky alone
+// (qabar-ki-pehli-raat en, 48.0 s: a lilac flash at the loop point, 2026-12-20)
+const pendingAdvance = new Set<(t: number) => void>();
 const flushLater = (advance: (t: number) => void, handle: number) => {
   waiting.push(handle);
-  lastAdvance = advance;
+  pendingAdvance.add(advance);
   if (flushTimer) clearTimeout(flushTimer);
   flushTimer = setTimeout(() => {
     flushTimer = null;
     const handles = waiting.splice(0);
+    const advances = [...pendingAdvance];
+    pendingAdvance.clear();
     let n = 0;
     const tick = () => {
-      lastAdvance?.(performance.now());
+      const now = performance.now();
+      advances.forEach((adv) => adv(now));
       if (++n < 2) requestAnimationFrame(tick);
       else handles.forEach((hd) => continueRender(hd));
     };

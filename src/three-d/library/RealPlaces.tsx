@@ -21,7 +21,7 @@ const rotate = (g: THREE.BufferGeometry, o: Rot) => {
   return g;
 };
 /** A box whose uv is scaled per face so one texture tile = `tile` metres, with a random offset per box. */
-const bx = (w: number, h: number, d: number, x: number, y: number, z: number, tile = 2, o: Rot & { seed?: number } = {}) => {
+export const bx = (w: number, h: number, d: number, x: number, y: number, z: number, tile = 2, o: Rot & { seed?: number } = {}) => {
   const g = new THREE.BoxGeometry(w, h, d);
   const uv = g.attributes.uv;
   const oo = hash2(o.seed ?? Math.round(x * 7 + y * 13 + z * 3), 3);
@@ -35,29 +35,29 @@ const bx = (w: number, h: number, d: number, x: number, y: number, z: number, ti
   rotate(g, o).translate(x, y, z);
   return g;
 };
-const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, seg = 10, o: Rot = {}) => {
+export const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, seg = 10, o: Rot = {}) => {
   const g = new THREE.CylinderGeometry(rt, rb, h, seg);
   const uv = g.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, uv.getY(i) * Math.max(0.3, h / 0.5));
   rotate(g, o).translate(x, y, z);
   return g;
 };
-const merge = (parts: THREE.BufferGeometry[]) => mergeGeometries(parts, false)!;
+export const merge = (parts: THREE.BufferGeometry[]) => mergeGeometries(parts, false)!;
 
 /** A pot turned on a lathe (matka): profile in units of `s` metres. */
-const potGeo = (s: number) => {
+export const potGeo = (s: number) => {
   const prof: [number, number][] = [[0, 0], [0.16, 0.01], [0.28, 0.1], [0.33, 0.26], [0.29, 0.42], [0.17, 0.53], [0.14, 0.62], [0.19, 0.67], [0.2, 0.7], [0.15, 0.7], [0.12, 0.62]];
   return new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * s, y * s)), 20);
 };
 
 // `em` = a little self-light in the albedo colour, so shaded faces (long dawn shadows, a night yard) never go black
-const M: React.FC<{ p: PBR; tint?: THREE.ColorRepresentation; ns?: number; r?: number; side?: THREE.Side; em?: number }> = ({ p, tint = "#ffffff", ns = 1, r = 1, side, em = 0.2 }) => (
+export const M: React.FC<{ p: PBR; tint?: THREE.ColorRepresentation; ns?: number; r?: number; side?: THREE.Side; em?: number }> = ({ p, tint = "#ffffff", ns = 1, r = 1, side, em = 0.2 }) => (
   <meshStandardMaterial map={p.map} normalMap={p.normalMap} normalScale={new THREE.Vector2(ns, ns)} roughnessMap={p.roughnessMap} color={tint} roughness={r} side={side} emissive="#ffffff" emissiveMap={p.map} emissiveIntensity={em} />
 );
 
 // soft rounded rectangle alpha so a patch of yard dirt melts into the grass
 let softRectCache: THREE.CanvasTexture | null = null;
-const softRect = () => {
+export const softRect = () => {
   if (softRectCache) return softRectCache;
   const cv = document.createElement("canvas");
   cv.width = cv.height = 128;
@@ -72,7 +72,7 @@ const softRect = () => {
 };
 
 let weaveCache: THREE.CanvasTexture | null = null;
-const weaveTex = () => {
+export const weaveTex = () => {
   if (weaveCache) return weaveCache;
   const cv = document.createElement("canvas");
   cv.width = cv.height = 128;

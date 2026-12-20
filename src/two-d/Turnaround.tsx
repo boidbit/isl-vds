@@ -39,7 +39,15 @@ const CLOTHES: Partial<Look>[] = [
 
 import { KHAIBARI as CK_KHAIBARI } from "./films/ChoriKiChadarLooks";
 import { MAIN_BIMAAR_LOOKS as MB } from "./films/MainBimaarTha";
+import { QABAR_LOOKS as QK } from "./films/QabarKiPehliRaat";
 export const TURN_ROWS: TurnRow[] = [
+  // qabar-ki-pehli-raat: the boy, his abba (the shopkeeper), nani, the mourners (look pool 9601-9607)
+  { name: "Qabar: beta (ladka 9601)", look: QK.BOY },
+  { name: "Qabar: abba (dukaandaar 9603)", look: QK.ABBA },
+  { name: "Qabar: nani (9602)", look: QK.NANI },
+  { name: "Qabar: buzurg (9604)", look: QK.ELDER },
+  { name: "Qabar: mazdoor (9605)", look: QK.MEN[0] },
+  { name: "Qabar: kisan (9606)", look: QK.MEN[1] },
   // main-bimaar-tha: a young man of today, his Nani, a hungry boy, a thirsty labourer
   { name: "Bimaar: aadmi (7201)", look: MB.AADMI },
   { name: "Bimaar: Nani (7202)", look: MB.NANI },
