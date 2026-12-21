@@ -676,7 +676,10 @@
    "branches": [
     "claude/elegant-faraday-fcd5ll"
    ],
-   "release": null
+   "release": {
+    "date": "2026-12-20",
+    "assets": 11
+   }
   },
   {
    "slug": "das-ghulam-ek-kalima",
